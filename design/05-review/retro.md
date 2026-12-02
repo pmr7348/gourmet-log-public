@@ -440,3 +440,25 @@
 
 - f8-07 완료 · 배포: G2 11:53:12 · G3 재승인 여러 회 · G5 2026-12-02T17:40:19+09:00 (sha256:0279393a…). 최종 검수 3라운드(PASS · 상한). Vercel 프로덕션 2026-12-02T17:42:09+09:00 (사용자 허락 · 코드 해시 d4854fb7… = G5 캡처 해시 · refeat-r70s2plqu → https://refeat-xi.vercel.app, 새 번들 index-BGI-Jwz4.js 서비스 확인). 공지 시작 12-02 · 시행일 12-09(배포일+7 확인). 이월 Minor: pn-10~13 · pe-06 · f5-05 · f5-06.
 - 회고 메모: 문구·규칙 동시 배정에서 seed-map contentKey 가정 57건 어긋남(코디네이터 대조로 발견) → 문구 먼저, 규칙 나중이 안전. 문구 담당이 범위 밖 키(receipt-ocr-notice)를 바꾼 것을 G3 기록 뒤에 발견 → 승인 전 「바뀐 파일」 키 목록을 배정 범위와 대조할 것. pn-09 ③ 제안이 pn-10 회귀를 만듦(검수 제안도 길이 측정 필요).
+
+### 작은 지적 정리 G 묶음 — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| ux-writer | /write-copy G (pn-10·11·12 · f5-05) | 2026-12-02T17:52:36+09:00 | 2026-12-02T17:53:22+09:00 | 1 | lint-copy PASS · 키 5곳 · 범위 밖 변경 없음 · 같은 키 notes 옛 설명 3곳 남음 |
+| ux-writer | /write-copy G 후속 (바뀐 키 notes 4곳) | 2026-12-02T17:53:25+09:00 | 2026-12-02T17:53:49+09:00 | 0 | lint-copy PASS · 값 변경 없음 |
+| rules-builder | /rules G (pn-13 · pe-06 · f5-06) | 2026-12-02T17:52:36+09:00 | 2026-12-02T17:53:58+09:00 | 1 | check-rules PASS · 21절 문구 인용 → 키 · 13-3 measure 줄 · 13-11 입력 칸 선 굵기 행 |
+| prototype-builder | /build G (f5-06 · pe-06 확인 · 문구 확인) | 2026-12-02T18:00:26+09:00 | 2026-12-02T18:17:05+09:00 | 17 | 4 게이트 PASS · 코드 해시 96fd8f92… · 입력 칸 초점·오류 2px · pe-06 이미 맞음 · 반송: 13-11 방문 상세 평상시 선 색(muted vs SEED weak) 문장 |
+| ux-auditor | /audit final polish-g 1 | 2026-12-02T18:17:08+09:00 | 2026-12-02T18:24:27+09:00 | 7 | check-audit-output-final PASS · review PASS · check-review PASS 11/11 · 대상 7건 해소 · 새 Minor pg-01(입력 칸 선 차가운 회색) · pg-02(모서리 r3/r2) · pg-03(규칙 글 3곳) |
+
+- G 묶음 완료 · 배포: G3 18:00:26 · G5 2026-12-02T18:30:13+09:00 (sha256:e12b1299…). 최종 검수 1라운드 PASS(대상 7건 해소). Vercel 프로덕션 2026-12-02T18:30:19+09:00 (사용자 허락 · 코드 해시 96fd8f92… = G5 캡처 해시 · refeat-bje8f8ij0 → https://refeat-xi.vercel.app, 새 번들 index-4rYLdH5x.js 확인). 다음: pg-01(입력 칸·체크박스 선 stroke-neutral-weak → 종이 톤) · pg-02 · pg-03.
+| rules-builder | /rules G 2라운드 (pg-01 · pg-03) | 2026-12-02T18:31:26+09:00 | 2026-12-02T18:33:28+09:00 | 2 | check-rules PASS · 4-1 stroke-neutral-weak → op-line · 영향 TextField · Checkbox · 평상시 선 대비 1.50(3:1 미달 명시) · 13-11 · 13-3 · 20-6 정정 |
+| rules-builder | /rules pg-01 사용자 결정(입력 칸 테두리 op-ink-subtle) | 2026-12-02T18:34:05+09:00 | 2026-12-02T18:35:21+09:00 | 1 | check-rules PASS · stroke-neutral-weak → op-ink-subtle · .cell-input 같은 토큰 · 대비 3.59/3.24 충족 |
+| prototype-builder | /build G 2라운드 (pg-01 · pg-02) | 2026-12-02T18:35:57+09:00 | 2026-12-02T18:49:56+09:00 | 14 | 4 게이트 PASS · 코드 해시 595e2356… · 입력 칸·체크박스 선 3.59 · 수량·단가 모서리 12 · 회귀 5화면 크기 불변 |
+| ux-auditor | /audit final polish-g 2 | 2026-12-02T18:50:01+09:00 | 2026-12-02T18:53:54+09:00 | 4 | check-audit-output-final PASS · review PASS · check-review PASS 11/11 · pg-01 · pg-02 해소 · 남은 Minor pg-03 일부 · pg-04(규칙 글만 · FieldButton 도 같은 선) |
+
+- G 2라운드 완료 · 배포: G3 18:35:57 · G5 2026-12-02T18:56:45+09:00 (sha256:497da8c7…). Vercel 프로덕션 2026-12-02T19:11:02+09:00 (사용자 허락 · 코드 해시 595e2356… = G5 캡처 해시 · refeat-krrnil6b1 → https://refeat-xi.vercel.app, index-CxS8Lt9B.js · CSS 에 stroke-neutral-weak→op-ink-subtle 확인). 남은 Minor: pg-03 일부 · pg-04 (규칙 글만).
+| rules-builder | /rules G 마무리 (pg-03 · pg-04 규칙 글) | 2026-12-02T19:11:56+09:00 | 2026-12-02T19:13:16+09:00 | 1 | check-rules PASS · 5곳 정정 · 남은 글 118행 · 635행 보충 → 후속 배정 |
+| rules-builder | /rules G 마무리 후속 (118 · 635행) | 2026-12-02T19:13:19+09:00 | 2026-12-02T19:13:49+09:00 | 1 | check-rules PASS · 부품 셋 · FieldButton 초점 보충 |
+
+- G 묶음 끝: 규칙 글 정정 G3 2026-12-02T19:23:22+09:00 (sha256:e2863abc…) · check-review PASS 유지(코드 변경 없음 · 재배포 불필요). 다음 묶음 후보: stroke-neutral-contrast → op-ink 재배선(눈으로 구분 불가) · 922 · 952행 「먹」 서술.
+- 회고 메모(G 묶음): 문구 범위 엄수 지시 + 코디네이터 키 대조로 범위 밖 변경 0. 검수 1회 = 새 Minor 3 → 2라운드로 이어짐(엄격 점검이 새 지적을 계속 만듦 — 규칙 글 정정은 코드 무관이라 G5 뒤 G3 만으로 닫음).

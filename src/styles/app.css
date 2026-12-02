@@ -468,8 +468,8 @@ body {
   width: 100%;
   min-height: var(--seed-dimension-x12);
   padding: 0 var(--seed-dimension-x2);
-  border: 1px solid var(--seed-color-stroke-neutral-muted);
-  border-radius: var(--seed-radius-r2);
+  border: 1px solid var(--seed-color-stroke-neutral-weak);
+  border-radius: var(--seed-radius-r3);
   background: var(--seed-color-bg-layer-default);
   color: var(--seed-color-fg-neutral);
   font: inherit;
@@ -946,17 +946,24 @@ html[data-modal-clip] #root {
   min-width: 0;
   border-radius: var(--seed-radius-r3);
   text-align: start;
-  transition: border-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+/* 입력 칸 선 굵기 (f5-06 · 13-11): 평상시 안쪽 1px(border) · 초점 · 오류는 안쪽 덧선 1px 을 box-shadow inset 으로 더해 합계 2px. 칸 크기 · 글 시작선은 그대로. 브라우저 기본 초점 윤곽은 끄고 이 선이 대신한다 */
+.cell-input {
+  transition:
+    border-color var(--seed-duration-d2) var(--seed-timing-function-easing),
+    box-shadow var(--seed-duration-d2) var(--seed-timing-function-easing);
 }
 .cell-input:focus,
 .cell-input:focus-visible {
   outline: none;
   border-color: var(--seed-color-stroke-neutral-contrast);
+  box-shadow: inset 0 0 0 1px var(--seed-color-stroke-neutral-contrast);
 }
 .cell-input[aria-invalid="true"],
 .cell-input[aria-invalid="true"]:focus,
 .cell-input[aria-invalid="true"]:focus-visible {
   border-color: var(--seed-color-stroke-critical-solid);
+  box-shadow: inset 0 0 0 1px var(--seed-color-stroke-critical-solid);
 }
 
 /* 영수증 읽는 중 — 느린 읽기 안내 자리(두 줄 높이)를 처음부터 비워 두고, 나타날 때 투명도만 d3 로 바뀐다 (design-rules 20-4) */

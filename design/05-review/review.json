@@ -1,10 +1,10 @@
 {
-  "round": 3,
-  "track": "f8-07",
-  "roundNote": "처리방침 변경 안내 f8-07 3회차(최대 3라운드 · 마지막). 범위: 2회차 open Minor pn-01(21-6 목표 문장) · pn-08(item-3 문장 가운데 꺾임) · pn-09(못 정하면/못 정했으면 · 지금/바뀌기 전 두 이름 · 「요청해요」 말끝) 해소 여부 + 문구 정리(item-2 · item-3 · current-before · request-before/after)와 21-6 실제 조건(ⓐ 목차 머리 첫 화면 안 · ⓑ 항목 ≤2줄 · ⓒ 끝 안내 ≤2줄 · ⓓ 문장 가운데 꺾임 피함 · 21-8 ⓖ) 대조 — policy-document.notice mobile 390×844 · mobile-min 360×800. 나머지 칸은 f8-07 2회차 판정(history/review-f8-07-2.json)을 이어받음",
+  "round": 2,
+  "track": "polish-g",
+  "roundNote": "작은 지적 정리 G 묶음 2회차(트랙 polish-g · 최대 3). 범위: 1회차 open Minor pg-01 · pg-02 · pg-03 해소 여부 + pg-01 재배선(--seed-color-stroke-neutral-weak → --op-ink-subtle, 사용자 결정 · G3 재승인 18:35:57)이 닿는 앱 전체 입력 칸 · 체크박스 회귀. 바뀐 코드: brand.css 1줄 · app.css .cell-input 2줄(선 토큰 · 모서리 r3). 바뀐 규칙: design-rules 4-1 · 13-3 pe-06 · 13-11 · 20-6.",
   "reviewedAt": "2026-12-02",
-  "captureHash": "sha256:d4854fb77afcb288a80d4d531339c382426863cb15e43cdadb8fc46d69a187b4",
-  "currentHash": "sha256:d4854fb77afcb288a80d4d531339c382426863cb15e43cdadb8fc46d69a187b4",
+  "captureHash": "sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee",
+  "currentHash": "sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -213,24 +213,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "요약 상자 → 목차",
-          "observation": "3회차: 제목 → lead(muted) → 들여쓴 항목 셋 → 끝 안내(muted) 네 층 그대로 · 목차 윗면 385(360) · 375(390) 첫 화면 안 — 측정: design/04-build/evidence/pn-r2--policy-document--notice@mobile-min--after.json · design/04-build/evidence/pn-r2--policy-document--notice@mobile--after.json"
+          "at": "visit-detail.editing",
+          "where": "입력 칸 ↔ 메뉴 카드 · 메뉴 더하기 윤곽",
+          "observation": "칸 선(--op-ink-subtle 3.59:1)이 카드 · 윤곽 버튼 선(--op-line)보다 진해 입력 칸이 먼저 읽히고, 하단 고정 「저장」이 여전히 가장 강하다 — Playwright g2-regress--after.json · 캡처 두 크기"
         },
         {
-          "at": "policy-document.notice",
-          "where": "요약 상자 안 네 층 (360)",
-          "observation": "제목 14px · 700 먹 → lead 13px muted(제목 아래 4) → 항목 13px 먹(lead 아래 12 · 들여쓰기 12) → 끝 안내 13px muted(항목 아래 12) — 머리 줄이 첫 항목처럼 읽히지 않는다(pn-03 해소) — 측정: design/04-build/evidence/pn-03--policy-document--notice@mobile-min--after.json"
-        },
-        {
-          "at": "home.policy-notice",
-          "where": "④ 보조 띠 묶음 (360 · 390 캡처)",
-          "observation": "변경 안내 띠 글 먹 · 테두리 · 「보기」 밑줄로 아래 권유 띠(muted)보다 한 단계 진하고, 방문 카드 이름 · 하단 「올리기」보다는 약하다 — 1회차 값 그대로(design/04-build/evidence/pn-06--home--policy-notice@mobile--after.json 띠 x 17 · y 266 · 356×52 · 글 13px rgb(34,32,28))"
-        },
-        {
-          "at": "policy-document.notice",
-          "where": "셋째 항목 두 줄",
-          "observation": "항목 중 하나만 두 줄 · 두 문장 — pn-08 (Minor)"
+          "at": "settings.signed-in.logout-confirm",
+          "where": "창 안 체크 줄 ↔ 버튼 줄",
+          "observation": "안 켜진 상자가 「취소」 윤곽보다 진해 고를 수 있는 곳으로 보이고, 주 행동 「로그아웃」(브랜드 면)이 가장 강함"
         }
       ]
     },
@@ -238,29 +228,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "요약 셋째 항목",
-          "observation": "3회차: 한 문장 · 360 구 경계 꺾임(pn-08 해소) · 390 은 「먹었지 / 서버에」로 앱 이름과 서버가 갈림(pn-11 Minor) — 줄 내용 design/04-build/evidence/pn-r2-summary--after.json (참고)"
+          "at": "search.default",
+          "where": "검색 칸",
+          "observation": "칸 경계가 종이 위 3.59:1 로 또렷해짐(이전 1.32) · 안 글자 크기 그대로 — Playwright g2-regress--after.json"
         },
         {
-          "at": "policy-document.notice",
-          "where": "요약 셋째 항목 (360)",
-          "observation": "「…저장하지 / 않아요. 네이버도…」로 문장 가운데서 꺾임 — pn-08 (Minor) — 측정: design/04-build/evidence/pn-08--policy-document--notice@mobile-min--audit.json"
-        },
-        {
-          "at": "policy-document.notice",
-          "where": "요약 끝 안내 (360)",
-          "observation": "세 줄(54) → 두 줄(36) · 문장마다 한 줄 — 측정: design/04-build/evidence/pn-08--policy-document--notice@mobile-min--audit.json"
-        },
-        {
-          "at": "receipt.default",
-          "where": "본문 고지 상자 (360 · 390)",
-          "observation": "바뀐 첫 문장 「영수증 사진은 네이버로 보내 글자를 읽어요.」 포함 네 문장이 문장마다 한 줄 · 상자 높이 100 — 측정: design/04-build/evidence/f8r20-notice--receipt--default@mobile-min--after.json · f8r20-notice--receipt--default@mobile--after.json. camera-review · error-connection 캡처도 네 줄 그대로"
-        },
-        {
-          "at": "settings.policy-notice",
-          "where": "처리방침 줄 보조 문구",
-          "observation": "13px · rgb(107,101,91) · 한 줄 · 라벨과 같은 x 17 — 측정: design/04-build/evidence/pn-02--settings--policy-notice@mobile-min--after.json"
+          "at": "receipt.result-row-edit",
+          "where": "고치는 줄 세 칸",
+          "observation": "칸 경계가 표 구분선과 갈려 표 안에서 입력 자리가 바로 읽힘"
         }
       ]
     },
@@ -268,24 +243,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "요약 상자 (360 시행 전)",
-          "observation": "3회차: 상자 235 · 끝 안내 54(세 줄 — 21-6 ⓒ 미달, pn-10 Minor) · 목차 윗면 385 로 첫 화면 800 안 — 측정: design/04-build/evidence/pn-r2--policy-document--notice@mobile-min--after.json"
+          "at": "visit-detail.editing",
+          "where": "칸 7~8개 모인 화면 (390)",
+          "observation": "선이 1px 그대로라 진해져도 무겁거나 빽빽해 보이지 않음 · 칸 크기 · 간격 변화 없음(measure pg-04 · 칸 300×52)"
         },
         {
-          "at": "policy-document.notice",
-          "where": "첫 화면 (360 · 390)",
-          "observation": "요약 상자 217(시행 전) · 목차 윗면 367 / 375 · 첫 절 본문까지 첫 화면 안 — 규칙 21-6 의 150 목표 글과만 어긋남 — pn-01 (Minor · 규칙 고침) — 측정: design/04-build/evidence/pn-08--policy-document--notice@mobile-min--audit.json · pn-01--policy-document--notice@mobile--after.json"
-        },
-        {
-          "at": "home.policy-notice-empty",
-          "where": "띠 ↔ 사진 고르기 (360)",
-          "observation": "띠 y 130 · 52 · 사진 고르기 y 732 · 높이 52 → 아랫면 784 ≤ 800 — 측정: design/04-build/evidence/pn-04--home--policy-notice-empty@mobile-min--after.json"
-        },
-        {
-          "at": "settings.policy-notice",
-          "where": "처리방침 줄 높이",
-          "observation": "70 → 68 (21-5 내용 + 위아래 12 · 4의 배수) — 측정: design/04-build/evidence/pn-02--settings--policy-notice@mobile-min--after.json"
+          "at": "receipt.result-row-edit",
+          "where": "고치는 줄",
+          "observation": "칸 크기 278×48 · 40×48 · 96×48 그대로(measure pg-02)"
         }
       ]
     },
@@ -293,24 +258,24 @@
       "score": 4,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "규칙 21-6 ↔ content",
-          "observation": "3회차: 21-6 이 실제 조건 ⓐ ~ ⓓ 로 바뀜(pn-01 해소) · ④ 괄호 옛 문구 남음(pn-13 Minor · 화면 영향 없음)"
+          "at": "visit-detail.editing-invalid",
+          "where": "입력 칸 평상시 선 ↔ 메뉴 카드 테두리",
+          "observation": "두 선이 같은 따뜻한 톤 · 칸이 한 단계 진함 — pg-01 해소"
         },
         {
-          "at": "home.policy-notice-empty",
-          "where": "띠 ↔ 빈 그림 아래 안내 상자",
-          "observation": "둘 다 x 17 · 폭 326(360) / 356(390) · 글 시작 31 — design/04-build/evidence/pn-r1-fx--after.json(Playwright · 참고) · 띠 measure design/04-build/evidence/pn-04--home--policy-notice-empty@mobile--after.json"
+          "at": "receipt.result-row-edit",
+          "where": "고치는 줄 세 칸 모서리",
+          "observation": "모두 12 — pg-02 해소"
         },
         {
-          "at": "home.login-nudge",
-          "where": "보조 띠 닫기 눌림",
-          "observation": "띠 다섯 모두 지름 36 원 · rgb(235,231,222) — design/04-build/evidence/pn-r1-fx--after.json(Playwright · 참고) · 코드 src/styles/account.css 372 ~ 393행"
+          "at": "receipt.result-row-edit",
+          "where": "규칙 글 20-6 · pe-06 확인 줄",
+          "observation": "한 칸 안 선 토큰 모순 · 확인 줄 306 — pg-03 남음 (Minor)"
         },
         {
-          "at": "policy-document.notice",
-          "where": "요약 ↔ 영수증 고지 · 끝 안내 이름",
-          "observation": "「못 정하면」 ↔ 「못 정했으면」 · 「지금 처리방침」 ↔ 「바뀌기 전 처리방침」 — pn-09 (Minor)"
+          "at": "visit-detail.editing",
+          "where": "규칙 글 4-1 영향 부품 · 593 · 633 · 초점 선 토큰",
+          "observation": "FieldButton 누락 · 옛 선 이름 · 초점 = op-ink 서술 — pg-04 (Minor)"
         }
       ]
     },
@@ -318,24 +283,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "끝 안내",
-          "observation": "3회차: 시행 전 적용 판 · 받는 길(문의처 요청 → 보내 드림)이 분명 · 뒤로 가기 · 목차 그대로"
+          "at": "visit-detail.editing-invalid",
+          "where": "오류 칸 ↔ 평상시 칸",
+          "observation": "오류 2px 위험색이 평상시 1px 회갈색과 뚜렷이 갈려 고칠 곳이 바로 보임"
         },
         {
-          "at": "home.default",
-          "where": "띠가 새지 않음 (360 캡처)",
-          "observation": "기간 밖 home 상태 default · login-nudge · logged-out-list · upload-late · empty · needs-check · signed-in · logged-out · error · demo-edited 캡처 어디에도 테두리 있는 변경 안내 띠가 없다. settings.default 정보 구역 처리방침 줄에 보조 문구 없음(한 줄) · policy-document.default 시행일 줄 아래 바로 구분선 → 목차(요약 상자 없음)"
-        },
-        {
-          "at": "home.policy-notice",
-          "where": "열기 · 닫기 영역",
-          "observation": "닫기 x 325 · 48×52(390) · 295 · 48×52(360) — 열기 버튼과 겹치지 않음 — 측정: design/04-build/evidence/pn-06--home--policy-notice@mobile--after.json · pn-06--home--policy-notice@mobile-min--after.json"
-        },
-        {
-          "at": "visit-detail.unmatched",
-          "where": "이월 open Minor",
-          "observation": "pe-06 · f5-05 · f5-06 상태 그대로(이번 범위 밖)"
+          "at": "settings.signed-in.logout-erase-warning",
+          "where": "체크 켜짐",
+          "observation": "먹 면 + 흰 체크로 꺼짐(빈 테두리)과 구분 — 켜짐/꺼짐이 색 하나에만 기대지 않음"
         }
       ]
     },
@@ -343,24 +298,9 @@
       "score": 4,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "요약 둘째 항목 · 끝 안내",
-          "observation": "3회차: item-2 「못 정했으면」 = 영수증 고지 · 끝 안내 「바뀌기 전 처리방침」 한 이름 · 「요청하면 보내 드려요」(pn-09 해소). 남은 것 Minor: 끝 안내 「바뀌기 전 처리방침」 연달아 되풀이(pn-10) · 저장/남기지 동사 갈림(pn-12)"
-        },
-        {
-          "at": "policy-document.notice",
-          "where": "요약 끝 안내 ↔ 12절",
-          "observation": "「바뀌기 전 처리방침」 한 이름 — pn-05 해소. 끝 안내 두 줄 안의 이름 · 말끝은 pn-09 (Minor)"
-        },
-        {
-          "at": "receipt.default",
-          "where": "고지 첫 문장",
-          "observation": "화면 「영수증 사진은 네이버로 보내 글자를 읽어요.」 = content.json receipt-ocr-notice 첫 문장 · 처리방침 요약 첫 항목 「영수증 사진은 네이버로 보내 글자를 읽어요」와 같은 말 — 측정 text: design/04-build/evidence/f8r20-notice--receipt--default@mobile-min--after.json"
-        },
-        {
-          "at": "settings.policy-notice",
-          "where": "보조 문구",
-          "observation": "「12월 9일부터 바뀌어요」 = content.json policy-notice-hint-before"
+          "at": "visit-detail.editing",
+          "where": "화면 문구",
+          "observation": "이번 라운드 문구 변경 없음 · 영향 화면 문구가 앞 회차와 같음(캡처 대조)"
         }
       ]
     }
@@ -4272,7 +4212,7 @@
       "observation": "[구현 알림 판정 — 규칙 정본과 코드의 차이] pe-01 수정으로 뒤 링크(개인정보 처리방침) 누름 칸을 아래로 뻗을 자리를 만들려고 동의 문장 감싸개에 아래 여백 x3_5 를 더해 시트가 14 높아졌다(build-log 라운드 13). 화면 판정: 문장 아래 빈자리가 위 안내 ↔ 동의 문장 사이보다 조금 넓어 보이는 정도로, 시트 아래 끝이 화면 바닥과 여유 있게 떨어져 오히려 자연스럽다. 시트는 화면 아래 일부만 차고 뒤 설정 화면 제목 · 「기록 내보내기」가 그대로 보여 짜임 · 밀도 문제는 없다(측정: 시트 (0, 538) 높이 306 · 동의 문장 (16, 778) 높이 36 — 측정: design/04-build/evidence/pe-01--login--default@mobile--audit.json). 남는 것은 규칙 글: ① design-rules 7절 「눌림 영역을 채우느라 보이는 줄 높이 · 상자 크기 · 글 시작선을 바꾸지 않는다」와 13-3 「동의 문장 링크」 · 17절 시트 행 「시트 바닥 여백 spacing-y-screen-bottom」에 이 예외가 없다. ② 13-3 은 누름 칸이 「줄 가운데에서 위아래로 (x12 − 줄 높이) ÷ 2 씩」 뻗고 겹치면 「두 줄 사이 경계선까지만」이라 적는데, 구현은 앞 링크는 위로만 · 뒤 링크는 아래로만 뻗어 각 48 을 채운다(측정 기준 「≥ x12 · 겹침 0」은 맞음). 두 링크가 위아래로 붙은 이 문장에서는 규칙 글대로 하면 x12 를 못 채워 규칙 안에서 서로 부딪친다. 사용자에게 보이는 문제는 없다",
       "suggestion": "rules-builder 가 13-3 「동의 문장 링크」에 한 줄 더한다: 「위아래로 붙은 두 링크는 줄 경계에서 한쪽으로만 뻗어 각 x12 를 채운다(앞 줄은 위로 · 뒷 줄은 아래로). 맨 아래 줄 링크의 누름 칸이 시트 바닥 여백 안에 다 들어가지 않으면 문장 아래 여백을 모자란 만큼(지금 x3_5) 더한다 — 보이는 문장 높이는 그대로, 시트가 그만큼 높아지는 것은 허용」. 7절 「상자 크기를 바꾸지 않는다」 줄과 17절 시트 바닥 여백 행에 이 예외를 가리키는 말을 붙인다. 코드 변경 없음",
       "owner": "rules-builder",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "polish-e-2",
       "fixKind": "rules",
       "designFiles": [
@@ -4282,7 +4222,9 @@
         "login.default",
         "login.cancelled",
         "login.error"
-      ]
+      ],
+      "resolvedInRound": "polish-g-1",
+      "resolution": "[polish-g-1 해소] 13-3 「동의 문장 링크」에 예외 한 가지(위아래 두 줄 링크 — 앞 줄 위로 · 뒷 줄 아래로 각 x12 · 문장 아래 여백 x3_5 · 시트가 14 높아짐 허용 · 이 문장 한정)와 확인 줄이 들어감. 화면: login.default · cancelled · error 390 · 360 동의 문장 높이 36(두 줄) · 링크 글자 칸 높이 18 · 시트 default/cancelled 306 · error 265 — 측정: design/04-build/evidence/g-pe-06--login--default@mobile--after.json 외 5개(같은 코드 해시). 누름 칸(::after)은 measure 가 못 재 Playwright design/04-build/evidence/g-pe-06-hit-areas--after.json(같은 해시 · 빌더): terms 48 · privacy 48 · 겹침 0 · 맨 아래 칸 아랫면 = 시트 아랫면. 캡처 login--default@mobile-min · login--error@mobile-min 직접 확인 — 문장 아래 여유가 두 상태 같음. 남은 규칙 글 어긋남(error 시트 265)은 pg-03"
     },
     {
       "id": "f5-01",
@@ -4402,7 +4344,7 @@
       "observation": "f5-03 으로 새로 단 제목 「메뉴를 적을 방문을 골라 주세요」가 360 에서 「메뉴를 적을 방문을 골라 / 주세요」 두 줄로 접혀 마지막 낱말 「주세요」 세 글자만 둘째 줄에 홀로 남는다(receipt--login-required--visit-picker@mobile-min · receipt--limit-reached--visit-picker@mobile-min). 제목 높이 60 · 글자 22px — 390 에서는 높이 30 한 줄(측정: design/04-build/evidence/f5-05--receipt--login-required--visit-picker@mobile-min--audit.json · design/04-build/evidence/f5-05--receipt--limit-reached--visit-picker@mobile--audit.json). 앱의 다른 시트 제목(「어느 방문에 붙일까요」 · 「로그인·회원가입」)은 360 에서도 한 줄이다. 꼬리 한 낱말이 넘어가는 모양이라 ui-detail G 에 걸리지만 뜻은 그대로 읽히고 방문 고르기는 막히지 않아 Minor",
       "suggestion": "ux-writer 가 visit-picker-title-manual 을 360 에서 한 줄에 드는 길이로 줄인다(예: 「메뉴를 적을 방문 고르기」 취지 · 시트 제목 무부호). 문구를 두면 prototype-builder 가 시트 제목에 균형 줄바꿈(text-wrap: balance)을 거는 길도 있으나 SEED 시트 제목 공통이라 문구 쪽이 먼저. 20-11 표에 이 키 행(「360 한 줄」)을 rules-builder 가 더하면 좋다",
       "owner": "ux-writer",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "ocr-f-2",
       "fixKind": "copy",
       "designFiles": [
@@ -4411,7 +4353,9 @@
       "cells": [
         "receipt.login-required.visit-picker",
         "receipt.limit-reached.visit-picker"
-      ]
+      ],
+      "resolvedInRound": "polish-g-1",
+      "resolution": "[polish-g-1 해소] visit-picker-title-manual 「메뉴를 적을 방문 고르기」 — limit-reached · login-required 시트 제목 360 · 390 모두 높이 30(한 줄 · 22px) — 측정: design/04-build/evidence/g-f505--receipt--login-required--visit-picker@mobile-min--audit.json · design/04-build/evidence/g-f505--receipt--limit-reached--visit-picker@mobile-min--audit.json · 같은 이름 @mobile. 캡처 receipt--login-required--visit-picker@mobile-min 에서 제목 한 줄 · 닫기 단추와 같은 줄 확인"
     },
     {
       "id": "f5-06",
@@ -4427,13 +4371,15 @@
       "observation": "f5-02 수정으로 오류 칸 선 색은 위험 색이 됐지만, 영수증 고치기 칸(.cell-input — 가는 선 하나)의 오류 선이 방문 상세 고치기(SEED TextField — 오류 · 초점 때 굵은 선)보다 눈에 띄게 가늘다: 증거 그림 f5-02--receipt--result-row-edit-name-empty@mobile-min 의 빨간 칸 선 ↔ visit-detail--editing-invalid@mobile-min 의 빈 이름 칸 · 수량 칸 빨간 선. 규칙 20-6 은 「칸 모양은 방문 상세 고치기의 메뉴 이름 칸과 같다 · 오류는 13-11 과 같은 모양」이라 적는다. 같은 원인으로 이번에 바뀐 초점 규칙(.cell-input:focus — 브라우저 기본 초점 윤곽을 끄고 선 색만 먹색으로)도 가는 선 하나의 색 바뀜뿐이라 SEED 입력 칸의 초점 선보다 약하다(수량 · 금액 칸 포함 · 키보드로 옮겨 갈 때 어느 칸에 있는지 덜 보임). 오류 문구 · aria-invalid 가 함께 있고 과업은 막히지 않아 Minor. 선 굵기는 measure 가 픽스처 주소를 열지 못해 재지 않았다(상대 비교만 — 수치 없음)",
       "suggestion": "prototype-builder 가 .cell-input 의 오류 · 초점 선을 방문 상세 TextField 와 같은 굵기로 맞춘다(SEED text-input 처럼 안쪽 덧선 · ::after 로 굵게 — 칸 크기는 그대로). 오류가 없는 칸의 초점도 같은 굵은 먹색 선. 고친 뒤 edit-name-empty · 수량 칸 초점을 390 · 360 으로 찍어 증거를 남긴다",
       "owner": "prototype-builder",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "ocr-f-2",
       "fixKind": "code",
       "designFiles": [],
       "cells": [
         "receipt.result-row-edit"
-      ]
+      ],
+      "resolvedInRound": "polish-g-1",
+      "resolution": "[polish-g-1 해소] .cell-input 초점 · 오류를 border 1px + box-shadow inset 1px = 2px 안쪽 선으로(app.css). 이름 · 수량 · 단가 칸 360 · 390 평상시 1px rgb(216,208,195) · 초점 2px 먹 rgb(26,28,32) · 오류 · 오류+초점 2px 위험색 rgb(190,18,60) · 칸 크기(360 이름 278×48 · 수량 40×48 · 단가 96×48)와 글 시작 x 가 네 상태 모두 같음 — Playwright design/04-build/evidence/g-f5-06-input-lines--after.json(같은 해시 · 빌더 · measure 는 초점 · 오류 상태를 못 만듦). 굵기 · 초점 색은 방문 상세 TextField(::after 2px 먹)와 같아짐. 평상시 선 색 차이는 pg-01, 같은 줄 안 모서리 차이는 pg-02"
     },
     {
       "id": "f8-01",
@@ -4858,7 +4804,7 @@
     },
     {
       "dimension": "density",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "f8-07-3",
       "cells": [
         "policy-document.notice"
@@ -4878,11 +4824,13 @@
       "fixKind": "copy",
       "designFiles": [
         "design/03-rules/content.json"
-      ]
+      ],
+      "resolvedInRound": "polish-g-1",
+      "resolution": "[polish-g-1 해소] 360 시행 전 끝 안내 높이 36(두 줄: 「그날 전까지는 바뀌기 전 처리방침이 적용돼요」 / 「그 처리방침은 문의처로 요청하면 보내 드려요」 — 문장마다 한 줄) · 상자 217 · 목차 윗면 367(첫 화면 800 안). 390 도 끝 안내 36 · 상자 217 · 목차 375 — 측정: design/04-build/evidence/g-pn--policy-document--notice@mobile-min--audit.json · design/04-build/evidence/g-pn--policy-document--notice@mobile--audit.json. 「그」가 바로 윗줄의 「바뀌기 전 처리방침」을 받아 되풀이가 사라짐(캡처 policy-document--notice 두 크기). 시행 뒤 값(360 · 390)은 빌더 Playwright design/04-build/evidence/g-policy-notice-summary--after.json(참고)"
     },
     {
       "dimension": "readability",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "f8-07-3",
       "cells": [
         "policy-document.notice"
@@ -4901,11 +4849,13 @@
       "fixKind": "copy",
       "designFiles": [
         "design/03-rules/content.json"
-      ]
+      ],
+      "resolvedInRound": "polish-g-1",
+      "resolution": "[polish-g-1 해소] content.json item-3 의 두 「먹었지 서버」 사이가 줄바꿈 없는 공백(U+00A0)으로 바뀌어 360 · 390 모두 「사진은 먹었지 서버와 네이버에, 이름·주소는 / 먹었지 서버에 저장하지 않아요」로 같은 자리에서 꺾임(캡처 policy-document--notice@mobile · @mobile-min 첫 화면 직접 확인). 항목 높이 36 두 크기 — 측정: design/04-build/evidence/g-pn--policy-document--notice@mobile--audit.json · design/04-build/evidence/g-pn--policy-document--notice@mobile-min--audit.json. lint-copy PASS"
     },
     {
       "dimension": "writing",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "f8-07-3",
       "cells": [
         "policy-document.notice",
@@ -4925,11 +4875,13 @@
       "fixKind": "copy",
       "designFiles": [
         "design/03-rules/content.json"
-      ]
+      ],
+      "resolvedInRound": "polish-g-1",
+      "resolution": "[polish-g-1 해소] 영수증 고지 넷째 문장 「이름·주소도 먹었지 서버에 저장하지 않아요」(요약 · 고지 사진 문장과 같은 동사). 상자 높이 100 · 4줄 그대로 — receipt.default 390 · 360 · error-connection 360 · camera-review 360 측정: design/04-build/evidence/g-pn12--receipt--default@mobile--audit.json · design/04-build/evidence/g-pn12--receipt--default@mobile-min--audit.json · design/04-build/evidence/g-pn12--receipt--error-connection@mobile-min--audit.json · design/04-build/evidence/g-pn12--receipt--camera-review@mobile-min--audit.json. 캡처 receipt--default@mobile-min 에서 네 문장 문장마다 한 줄 확인"
     },
     {
       "dimension": "consistency",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "f8-07-3",
       "cells": [
         "policy-document.notice"
@@ -4948,6 +4900,110 @@
       "fixKind": "rules",
       "designFiles": [
         "design/03-rules/design-rules.md"
+      ],
+      "resolvedInRound": "polish-g-1",
+      "resolution": "[polish-g-1 해소] design-rules.md 21-6 「짜임 · 글자」 ①②④ 와 「시행 전 · 뒤」 행이 문구를 옮겨 적지 않고 content.json 키(policy-change-lead-before/-after · current-before · request-before/-after · -before/-after)만 가리킴. 옛 문구 「지금 처리방침」 0"
+    },
+    {
+      "id": "pg-01",
+      "at": "visit-detail.editing",
+      "where": "방문 상세 고치기 입력 칸(날짜 · 시각 · 메뉴 이름 · 수량 · 단가) 평상시 선 ↔ 같은 화면 메뉴 카드 테두리 · 영수증 줄 고치기 칸(receipt.result-row-edit) (360 · 390)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "law:유사의 법칙"
+      ],
+      "observation": "[빌더 반송 판정 — 이질감이다, 규칙 문장만 고칠 일이 아님] 방문 상세 SEED TextField 의 평상시 안쪽 선은 rgb(220,222,227)(SEED stroke-neutral-weak = palette-gray-400, 차가운 회색)이고, 앱의 다른 선(카드 테두리 · 구분선 · 영수증 .cell-input)은 brand.css 가 muted · subtle 을 다시 꽂은 --op-line rgb(216,208,195)(누런 종이 톤)다(Playwright design/04-build/evidence/g-f5-06-input-lines--after.json rest 값 · 같은 해시). 밝기는 비슷하지만 색조가 갈려, 캡처 visit-detail--editing-invalid@mobile-min 에서 메뉴 카드(따뜻한 선) 안에 든 이름 · 단가 칸 선이 한 톤 푸르스름하게 보인다 — 같은 화면 안에서 「선」이 두 색이다. 화면을 넘어서는 방문 상세 칸과 영수증 칸(같은 역할 · 20-6 「같은 모양」)의 평상시 선 색이 다르다. 규칙 13-11 · 20-6 은 둘 다 muted 라 적어 SEED 실제와 다르다. 이번 라운드 회귀는 아니다(SEED TextField 를 쓴 search · register-confirm find-place · ClearableField 칸 공통 · 처음부터). 과업 · 읽기에 영향 없어 Minor. 참고: 설치본 SEED 에서 stroke-neutral-weak 는 text-input outline/underline 외에 checkmark(square) · radiomark · select · accordion(separated) 등도 쓰며, 이 앱에서 쓰는 것은 Checkbox(설정 · 지우기 창 체크 줄)다. palette-gray-400 은 rv-r3-08 에서 손잡이 · Slider 등 부작용 때문에 다시 꽂지 않기로 했다(design-rules 924행) — 시트 손잡이 rgb(220,222,227)도 같은 차가운 회색이지만 이 결정 범위라 지적하지 않음",
+      "suggestion": "rules-builder 가 4-1 토큰 재배선 표(117행)에 --seed-color-stroke-neutral-weak → --op-line 한 줄을 더하는 쪽을 권한다(palette-gray-400 원시값이 아니라 의미 토큰만 — 손잡이 · Slider 에 닿지 않음). 그러면 SEED TextField 평상시 선 · Checkbox 상자 선이 앱 선 색과 같아지고 13-11 · 20-6 의 「muted」 문장이 사실이 된다(색 이름은 「앱 선 색 --op-line」으로 고쳐 적기). 영향 칸: visit-detail editing 계열 · search · register-confirm find-place 입력 · 체크 줄이 있는 확인 창 — prototype-builder 가 brand.css 한 줄 뒤 이 칸들을 두 크기로 다시 찍어 선 색을 남긴다. 다른 길(규칙 문장만 SEED 실제로 고침)은 화면의 두 색을 그대로 두므로 권하지 않음 — 고르는 것은 rules-builder · G3",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "polish-g-1",
+      "fixKind": "rules+code",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "cells": [
+        "visit-detail.editing",
+        "visit-detail.editing-invalid",
+        "visit-detail.editing-no-menu",
+        "receipt.result-row-edit"
+      ],
+      "resolvedInRound": "polish-g-2",
+      "resolution": "[polish-g-2 해소] 평상시 선이 한 색이 됨 — 방문 상세 SEED TextField(edit-menu-name · qty · price · edit-total-input) · 검색 query-input · 식당 찾기 place-query 의 안쪽 1px 선과 영수증 .cell-input 테두리 1px 가 모두 rgb(140,133,122)(--op-ink-subtle) · 종이 위 3.59:1(이전 TextField rgb(220,222,227) 1.32 · 영수증 rgb(216,208,195) 1.50), Checkbox 안 켜진 테두리도 같은 색 1px · 켜지면 먹 면 rgb(34,32,28) 채움 · 테두리 0 — Playwright design/04-build/evidence/g2-regress--before.json → g2-regress--after.json(같은 해시 595e2356df52 · 두 크기, 참고 근거 — measure 는 선 색을 기록하지 않음). 칸 크기 그대로(measure: design/04-build/evidence/pg-04--visit-detail--editing@mobile-min--audit.json 메뉴 이름 칸 300×52 · 날짜 칸 202×52 · design/04-build/evidence/pg-02--receipt--result-row-edit@mobile-min--audit.json 278×48 · 40×48 · 96×48). 캡처 직접 확인: visit-detail editing · editing-invalid · editing-no-menu(360 · 390) — 칸 선이 메뉴 카드 테두리 · 「메뉴 더하기」 윤곽 · 구분선(--op-line, 옅은 베이지)보다 한 단계 진해 칸이 먼저 읽히고, 같은 따뜻한 회갈색이라 카드 안에서 푸르스름하게 떠 보이던 이질감이 사라짐. 칸 7~8개가 모인 editing 화면에서도 1px 이라 무겁지 않음. 오류 칸(2px 위험색, editing-invalid 수량 · 둘째 이름 칸)은 평상시 칸과 뚜렷이 갈림. 초점(2px 먹 · Playwright design/04-build/evidence/g-f5-06-input-lines--g2.json focus 값)과 평상시(1px 3.59:1)는 굵기 2배 · 대비 차로 구분됨. receipt.result-row-edit — 표 구분선(옅음)과 칸 선(진함) 위계가 맞음. search.default · results · register-confirm.find-place · find-place-empty — 검색 칸이 세그먼트 · 구분선보다 먼저 보이고 이질감 없음. settings.signed-in.logout-confirm(안 켜짐 상자 회갈색 테두리) ↔ logout-erase-warning(켜짐 먹 면 + 흰 체크) 구분 뚜렷, 안 켜진 상자가 「취소」 윤곽(--op-line)보다 진해 누를 곳으로 읽힘. 덤: 같은 토큰을 쓰는 SEED FieldButton(방문 상세 날짜 · 시각 칸)도 같은 선 색이 되어 같은 화면의 칸이 모두 한 색(규칙 글 누락은 pg-04)"
+    },
+    {
+      "id": "pg-02",
+      "at": "receipt.result-row-edit",
+      "where": "고치는 줄(편육) — 위 이름 칸 ↔ 아래 수량 · 단가 칸 모서리 (360 · 390)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "law:유사의 법칙"
+      ],
+      "observation": "한 줄 안에 붙어 선 입력 칸 셋의 모서리가 다르다 — 이름 칸 .cell-input--text 는 --seed-radius-r3, 수량 · 단가 칸 .cell-input 은 --seed-radius-r2(app.css 472행 · 948행). 캡처 receipt--result-row-edit@mobile-min 에서 이름 칸이 눈에 띄게 둥글고 바로 아래 숫자 칸 둘은 덜 둥글어 같은 종류 칸이 두 모양으로 보인다. 규칙 5절(155행)은 「카드 · 입력 · 안내 상자 r3」이고, 방문 상세 고치기의 이름 · 수량 · 단가 칸은 모두 같은 모서리다(캡처 visit-detail--editing-invalid@mobile-min). 이번 라운드 회귀가 아니라 f5 묶음부터 있던 모양으로, f5-06 을 닫으며 같은 줄을 엄격히 보다 드러남. 과업 영향 없어 Minor",
+      "suggestion": "prototype-builder 가 .cell-input 기본 모서리를 --seed-radius-r3 로(이름 칸과 같게 · 5절) 맞춘다. 수량 칸 폭 40 에서 r3 가 과하면 rules-builder 에 반송 — 그때는 줄 안 세 칸을 같은 값으로 두는 것이 조건. 고친 뒤 result-row-edit 360 · 390 캡처",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "polish-g-1",
+      "fixKind": "code",
+      "designFiles": [],
+      "cells": [
+        "receipt.result-row-edit"
+      ],
+      "resolvedInRound": "polish-g-2",
+      "resolution": "[polish-g-2 해소] 고치는 줄 세 칸 모서리가 모두 12(--seed-radius-r3) — Playwright design/04-build/evidence/g2-regress--after.json(이전 수량 · 단가 8). 칸 크기 그대로: 이름 278×48 · 수량 40×48 · 단가 96×48(measure: design/04-build/evidence/pg-02--receipt--result-row-edit@mobile-min--audit.json), 390 은 308×48 · 40×48 · 96×48(Playwright 같은 파일). 캡처 receipt--result-row-edit 두 크기: 세 칸이 한 모양으로 읽힘. 폭 40 수량 칸은 r3 로 둥근 정도가 크지만 글자 「1」 이 잘리지 않고 방문 상세 수량 칸과 같은 모서리라 지적하지 않음"
+    },
+    {
+      "id": "pg-03",
+      "at": "receipt.result-row-edit",
+      "where": "규칙 문서 13-11 「입력 칸 선 굵기」 행 · 20-6 「자리 · 짜임」 · 13-3 pe-06 예외 확인 줄 (화면에 보이는 문제 아님)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "prd"
+      ],
+      "observation": "[polish-g-2 일부 해소 — 남은 두 곳] ① 13-11 선 색 전환은 「--seed-duration-d2(0.1s · d1 50ms 안 씀)」로, 「오류」 행은 「문구 · 요약 줄 d3, 선 색은 d2」로 고쳐져 해소. ② 13-3 pe-06 예외 본문은 「default · cancelled 306 · error 265」로 고쳤지만 같은 줄 끝 「확인(measure, pe-06)」 목록은 여전히 「… · 시트 높이 306.」 하나로 남아 error(265)와 다시 어긋난다(design-rules.md 499행). ③ 20-6 「자리 · 짜임」 칸은 크기 차이 이유(52/16 ↔ 48/9)를 더해 해소됐으나, 같은 칸 뒷부분 「칸 모서리 · 선 · 글자는 같다(모서리 r3 · 선 --seed-color-stroke-neutral-muted …)」가 남아, 바로 앞 문장의 「선 --seed-color-stroke-neutral-weak = --op-ink-subtle」 · 실제 코드(.cell-input 은 stroke-neutral-weak — app.css 471행)와 한 칸 안에서 모순된다(1475행). 화면에 보이는 문제 아님 · 다음 사람이 규칙을 따라 다시 muted 로 돌릴 수 있어 남김",
+      "suggestion": "rules-builder 가 ② 499행 확인 목록 끝을 「시트 높이 default · cancelled 306 · error 265」로, ③ 1475행 뒷 괄호의 「선 --seed-color-stroke-neutral-muted」를 지우거나 「선 --seed-color-stroke-neutral-weak」로 고친다(앞 문장과 중복이면 괄호를 「모서리 · 글자」만 남김). 코드 변경 없음 — pg-04 와 한 번에",
+      "owner": "rules-builder",
+      "status": "open",
+      "newInRound": "polish-g-1",
+      "fixKind": "rules",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "cells": [
+        "receipt.result-row-edit",
+        "login.error"
+      ],
+      "lastCheckedRound": "polish-g-2"
+    },
+    {
+      "id": "pg-04",
+      "at": "visit-detail.editing",
+      "where": "규칙 문서 4-1 「stroke-neutral-weak 영향 부품」 · 13-8 날짜 · 시각 칸(593행) · 13-11 잠긴 합계 칸(633행) — 방문 상세 날짜 · 시각 칸(FieldButton) · 초점 선 (화면에 보이는 문제 아님)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "prd"
+      ],
+      "observation": "pg-01 재배선이 규칙 글이 말하는 범위보다 한 부품 더 닿았고, 둘레 문장 셋이 옛 값으로 남았다. ① 4-1 새 단락은 앱이 쓰는 stroke-neutral-weak 부품을 TextField · Checkbox 「둘뿐」이라 하고 InputButton 을 「앱이 쓰지 않는」 쪽에 넣었지만, 방문 상세 날짜 · 시각 칸 SEED FieldButton 은 input-button 레시피(class seed-input-button__button — measure: design/04-build/evidence/pg-04--visit-detail--editing@mobile-min--audit.json 날짜 칸 202×52)이고 설치본 input-button.css 는 평상시 선을 inset 1px var(--seed-color-stroke-neutral-weak) 로 그린다 — 캡처 visit-detail--editing@mobile · editing-no-menu@mobile-min 에서 날짜 · 시각 칸 선이 메뉴 이름 칸과 같은 진한 회갈색으로 바뀌어 있다(결과는 같은 화면 칸이 한 색이라 좋다). 빌더 회귀 스크립트 g2-regress 도 이 두 칸을 재지 않았다. ② 13-8 날짜 · 시각 칸 행(593행)은 여전히 「선 --seed-color-stroke-neutral-muted」 · 13-11 잠긴 합계 칸 행(633행)은 「입력 칸의 선 --seed-color-stroke-neutral-muted 를 빼서」라 적어 지금 입력 칸 선(--op-ink-subtle)과 다르다. ③ 4-1 새 단락은 초점 선을 「--seed-color-stroke-neutral-contrast = --op-ink · 종이 위 약 16:1」이라 하지만 brand.css 는 이 토큰을 다시 꽂지 않아 실제 초점 선은 SEED 기본 rgb(26,28,32)이다(Playwright design/04-build/evidence/g-f5-06-input-lines--g2.json focus · 방문 상세 rootAfter 와 영수증 칸 둘 다, 참고 근거). 먹 rgb(34,32,28)과 눈으로 거의 구분되지 않아 화면 문제는 아니고 글만 사실과 다르다",
+      "suggestion": "rules-builder 가 ① 4-1 영향 부품 단락에 「③ FieldButton(input-button 레시피 · 방문 상세 날짜 · 시각 칸 평상시 선 1px)」을 더하고 InputButton 을 「쓰지 않음」 목록에서 뺀다 ② 593행 · 633행의 입력 칸 선 이름을 「--seed-color-stroke-neutral-weak(= --op-ink-subtle, 4-1)」로 고친다 ③ 초점 선 설명을 실제(SEED 기본 stroke-neutral-contrast rgb(26,28,32) · 재배선 안 함)로 고치거나, 먹으로 맞추고 싶으면 4-1 재배선 표에 한 줄을 더하는 쪽을 고른다(그때만 prototype-builder 가 brand.css 한 줄 · 초점 캡처). 고칠 때 빌더 회귀 증거에 날짜 · 시각 칸을 더해 남기기를 권함. ① ② 는 코드 변경 없음",
+      "owner": "rules-builder",
+      "status": "open",
+      "newInRound": "polish-g-2",
+      "fixKind": "rules",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "cells": [
+        "visit-detail.editing",
+        "visit-detail.editing-invalid",
+        "visit-detail.editing-no-menu",
+        "receipt.result-row-edit"
       ]
     }
   ],
@@ -5882,8 +5938,80 @@
         "pn-12",
         "pn-13"
       ]
+    },
+    "polishG1": {
+      "resolved": [
+        "pn-10",
+        "pn-11",
+        "pn-12",
+        "pn-13",
+        "pe-06",
+        "f5-05",
+        "f5-06"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 3,
+        "ids": [
+          "pg-01",
+          "pg-02",
+          "pg-03"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 3
+      },
+      "openMinor": [
+        "pg-01",
+        "pg-02",
+        "pg-03"
+      ],
+      "builderReturn": "방문 상세 TextField ↔ 영수증 칸 평상시 선 색 → 이질감(pg-01 · stroke-neutral-weak 재배선 권함), 규칙 문장만 고치는 길은 권하지 않음",
+      "measuredByAuditor": [
+        "g-pn × policy-document.notice × mobile · mobile-min",
+        "g-pn12 × receipt.default × mobile · mobile-min · error-connection · camera-review × mobile-min",
+        "g-f505 × receipt.login-required.visit-picker · limit-reached.visit-picker × mobile · mobile-min",
+        "g-line × visit-detail.editing · receipt.result-row-edit × mobile-min"
+      ],
+      "builderEvidenceUsed": "g-pe-06 measure 6개는 캡처와 같은 해시 96fd8f92c799. 누름 칸 · 초점 · 오류는 Playwright(g-pe-06-hit-areas · g-f5-06-input-lines · checks/g) — 빌더 보고 같은 해시, measure 값(시트 · 링크 글자 칸 · 칸 크기)과 일치해 근거로 받아들임",
+      "regressionScan": "바뀐 코드는 .cell-input(ReceiptTable 에서만 씀) 한 곳 · 문구 4키. 직접 연 캡처: policy-document.notice 두 크기 · receipt.default · result-row-edit · login-required.visit-picker · login.default · login.error · visit-detail.editing-invalid(360) — 회귀 없음. 고지 상자는 error-connection · camera-review 도 100(측정)"
+    },
+    "polishG2": {
+      "resolved": [
+        "pg-01",
+        "pg-02"
+      ],
+      "partial": [
+        "pg-03"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "pg-04"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      },
+      "openMinor": [
+        "pg-03",
+        "pg-04"
+      ],
+      "measuredByAuditor": [
+        "pg-04 × visit-detail.editing × mobile-min (날짜 칸 · 메뉴 이름 칸)",
+        "pg-02 × receipt.result-row-edit × mobile-min (세 칸)"
+      ],
+      "builderEvidenceUsed": "선 색 · 대비 · 모서리 · 초점 · 오류 선은 measure 가 기록하지 않아 빌더 Playwright g2-regress--before/after · g-f5-06-input-lines--g2(같은 해시 595e2356df52)를 참고 근거로 씀 — measure 크기 값과 일치",
+      "regressionScan": "바뀐 코드는 brand.css 토큰 1줄(stroke-neutral-weak · 설치본에서 이 토큰을 쓰는 레시피 10개 중 앱이 쓰는 것은 text-input · checkmark · input-button) · .cell-input(ReceiptTable 에서만). 직접 연 캡처: visit-detail editing(390) · editing-invalid(360) · editing-no-menu(360) · editing date-sheet(360) · receipt.result-row-edit(360 · 390) · search default(390) · results(360) · register-confirm find-place-empty(360) · settings logout-confirm · logout-erase-warning(360). 카드 · 구분선 · 버튼 윤곽 · 시트 손잡이는 그대로 — 영향 밖 회귀 없음"
     }
   },
   "verdict": "PASS",
-  "notes": "f8-07 3회차(마지막) PASS — 위계 4 · 가독성 4 · 밀도 4 · 일관성 4 · 사용성 4 · 라이팅 4 · 미해결 Critical · Major 0. 해소 3(pn-01 · pn-08 · pn-09) · 새 Minor 4(pn-10 끝 안내 360 세 줄 · pn-11 390 「먹었지 / 서버」 꺾임 · pn-12 저장/남기지 · pn-13 규칙 글 옛 문구) · 이월 open Minor 3(pe-06 · f5-05 · f5-06). fix-list 없음(PASS — Minor 는 막지 않음). ‖ pn-10 심각도: 21-6 ⓒ · 21-8 ⓖ 는 확정 규칙이고 360 시행 전 화면에 세 줄로 보이므로 글자대로면 Major 후보지만, 이 조건의 목적(목차 머리까지 첫 화면 안 · 요약이 첫 화면을 덮지 않음)은 목차 윗면 385/800 으로 여유 있게 지켜지고, 늘어난 것은 약한 색 끝 안내 한 줄(+18) · 구 경계 꺾임이라 과업 · pyramidTarget 에 영향이 없다 — 영향으로 정해 Minor(§1 「심각도는 영향으로」). 시행 전 기간(12월 2일 ~ 8일, 7일)에만 보이는 상태다. 한 줄 제안: policy-change-request-before → 「그 처리방침은 문의처로 요청하면 보내 드려요」(19자 = current-before 와 같은 길이, 360 한 줄). ‖ 2회차 pn-09 ③ 제안에 「높이 변화 없음」이라 적은 것이 틀렸다 — 「요청하면 보내 드려요」가 길어 360 끝 안내가 2 → 3줄이 됐다. ‖ 배포 전 남은 네 Minor(pn-10 ~ pn-13)는 모두 문구 · 규칙 글 한 줄씩이라 다음 정리 묶음에 함께 넣어도 된다. 라운드 상한(3) 도달 — 더 고치려면 사용자 판단으로 새 라운드를 연다."
+  "notes": "polish-g 2회차 PASS — 위계 4 · 가독성 4 · 밀도 4 · 일관성 4 · 사용성 4 · 라이팅 4 · 미해결 Critical · Major 0. 해소 2(pg-01 · pg-02) · 일부 해소 1(pg-03 — 규칙 글 두 곳 남음) · 새 Minor 1(pg-04 규칙 글: FieldButton 누락 · 옛 선 이름 593/633 · 초점 선 토큰 서술). 남은 open Minor 2건 모두 rules-builder 규칙 글 정정(화면 문제 아님) — fix-list 없음(PASS). ‖ 시각 판정: 진해진 입력 칸 · 체크박스 선은 1px 회갈색이라 무겁거나 이질적이지 않고, 입력 칸 > 카드 · 구분선 위계 · 초점(2px 먹) ↔ 평상시 · 오류 ↔ 평상시 · 체크 켜짐 ↔ 꺼짐 구분이 모두 분명함. ‖ 수치: 크기는 measure(pg-02 · pg-04 증거), 선 색 · 대비 · 모서리는 measure 가 기록하지 않아 빌더 Playwright 증거(같은 해시)를 참고 근거로 씀. ‖ 이전 판정은 history/review-polish-g-1.json."
 }

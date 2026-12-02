@@ -1,3 +1,7 @@
+해결됨 — 라운드 polish-g 2 PASS (작은 지적 정리 G 묶음 2회차 · 2026-12-02 · 코드 해시 sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee · pg-01 · pg-02 해소 · 남은 Minor pg-03(일부) · 새 Minor pg-04 는 review.json 에만)
+
+해결됨 — 라운드 polish-g 1 PASS (작은 지적 정리 G 묶음 1회차 · 2026-12-02 · 코드 해시 sha256:96fd8f92c799009aacc0b3c869d80ea7787727c39c663b5f297634fb9ad463f5 · pn-10 · pn-11 · pn-12 · pn-13 · pe-06 · f5-05 · f5-06 해소 · 새 Minor pg-01 ~ pg-03 은 review.json 에만)
+
 해결됨 — 라운드 f8-07 3 PASS (처리방침 변경 안내 3회차 · 마지막 · 2026-12-02 · 코드 해시 sha256:d4854fb77afcb288a80d4d531339c382426863cb15e43cdadb8fc46d69a187b4 · pn-01 · pn-08 · pn-09 해소 · 새 Minor pn-10 ~ pn-13 과 이월 Minor pe-06 · f5-05 · f5-06 은 review.json 에만)
 
 해결됨 — 라운드 f8-07 2 PASS (처리방침 변경 안내 2회차 · 2026-12-02 · 코드 해시 sha256:96ad499f863ded4c0d58f5eccd295e94bb7d6218146f839121794f37ba5753df · pn-02 ~ pn-07 해소 · open Minor pn-01 · 새 Minor pn-08 · pn-09 와 이월 Minor pe-06 · f5-05 · f5-06 은 review.json 에만)

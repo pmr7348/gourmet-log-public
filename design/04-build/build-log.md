@@ -1184,3 +1184,37 @@
 - 검사 때문에 바꾼 값: 없음 · 반송·질문: 21-6 조건(끝 안내 ≤ 2줄)이 360 시행 전에서 3줄 — 수치 보고만(문구 수정 안 함)
 - 게이트: tsc 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS(9/9 · 382장 · 겹침 160/160 · 코드 해시 sha256:d4854fb77afcb288a80d4d531339c382426863cb15e43cdadb8fc46d69a187b4)
 - 재작업: 0
+
+## 라운드 22 · 2026-12-02 · 작은 지적 정리 G 묶음 (pe-06 · f5-06 · pn-10~12 · f5-05 · G3 재승인 2026-12-02T18:00:26+09:00)
+- 화면·상태 칸 그대로(111) · Custom 0 · 설치 없음 · effectiveDate 2026-12-09 그대로
+- 바꾼 코드: src/styles/app.css 한 곳 — `.cell-input` 초점 · 오류를 border 색만 바꾸던 것에서 `border`(1px 그대로) + `box-shadow: inset 0 0 0 1px` 덧선으로 합계 2px(13-11 새 행). 전환은 border-color · box-shadow 모두 `--seed-duration-d2`(0.1s · SEED 와 같음). `.cell-input--text` 의 옛 d3 전환은 위 공용 전환으로 대신(빼냄). 초점 윤곽 없음(outline none) 그대로 — 2px 선이 키보드 초점 표시
+- f5-06 증거(Playwright · design/04-build/checks/g/g-input-lines.mjs → evidence/g-f5-06-input-lines--after.json · measure 로는 초점 · 오류를 못 만들어 Playwright 로 열어 잼, 오류는 aria-invalid 속성을 DOM 에 잠깐 붙여 확인 · measure 파일 evidence/g-f5-06--receipt--result-row-edit@{mobile,mobile-min}--after.json):
+  - 전 → 후(선 굵기): 평상시 1px muted rgb(216,208,195) → 1px 그대로 · 초점 1px → 2px(border 1 + inset 1) rgb(26,28,32) · 오류 1px → 2px rgb(190,18,60) · 오류+초점 1px → 2px 위험색
+  - 칸 크기 · 글 시작선 흔들림 0: 360 이름 칸 278×48 @ (17,332) · 글 시작 x 26 · 수량 40×48 · 단가 96×48 — 평상시 · 초점 · 오류 · 오류+초점 모두 같음. 390 이름 308×48 · 수량 40×48 · 단가 96×48 같음
+  - 방문 상세 TextField(SEED text-input outline · 대조): 안쪽 1px 은 root box-shadow `rgb(220,222,227)`(`stroke-neutral-weak` 계열) · 초점 ::after 2px rgb(26,28,32) → 초점 굵기 2 · 색 먹색 = 영수증 칸과 같음. 전환 0.1s 같음
+  - 남은 차이(설계 몫): 평상시 선 색 — 방문 상세 SEED 기본 rgb(220,222,227) vs 영수증 칸(13-11 이 지정한 muted) rgb(216,208,195). 13-11 은 둘 다 muted 라 적었으나 SEED text-input 은 weak 를 쓴다 · 높이도 방문 상세 52(x13) vs 영수증 칸 48(x12). SEED 를 감싸 바꾸지 않고 그대로 둠 → rules-builder 확인 필요
+- pe-06 증거: 코드 수정 없음(이미 맞음). measure(링크 글자 칸 · 시트) evidence/g-pe-06--login--{default,cancelled,error}@{mobile,mobile-min}--after.json + 누름 칸(::after)은 measure 가 못 재서 Playwright design/04-build/checks/g/g-pe-06.mjs → evidence/g-pe-06-hit-areas--after.json: 360 · 390 모두 terms 누름 칸 48(시트 아랫면 −96 ~ −48) · privacy 48(−48 ~ 아랫면) · 겹침 0 · 맨 아래 칸 아랫면 = 시트 아랫면(≤ 만족) · default · cancelled 시트 높이 306. error 시트는 높이 265(안 내용이 달라 다름 · 누름 칸 조건은 같이 만족)
+- 문구 변경 확인(코드 수정 없음): design/04-build/checks/g/g-policy.mjs → evidence/g-policy-notice-summary--after.json · g-picker-title--after.json
+  - policy-document.notice: 끝 안내 360 시행 전 2줄(「…적용돼요 / 그 처리방침은 문의처로 요청하면 보내 드려요」) · 상자 360 217 · 390 시행 전 217 · 시행 뒤 360 217 / 390 199 · 목차 윗면 360 367 · 390 375(첫 화면 안)
+  - item-3 360 · 390 모두 「사진은 먹었지 서버와 네이버에, 이름·주소는 / 먹었지 서버에 저장하지 않아요」 2줄(먹었지 서버 붙어 있음) — 360 · 390 꺾임 같음
+  - receipt-ocr-notice: 360 · 390 default 상자 100 · 4줄(f8/notice-lines.mjs) · f8/notice.mjs 20/20 PASS(default · camera-* · error-connection · 상자 100)
+  - visit-picker-title-manual: limit-reached · login-required 시트 360 · 390 한 줄(줄 높이 30 · 높이 30)
+- 검사 때문에 바꾼 값: 없음 · 반송·질문: rules-builder — 위 방문 상세 ↔ 영수증 칸 평상시 선 색 · 높이 차이(13-11 문장과 SEED 실제값)
+- 자체 확인(참고): 전환 중 흔들림은 숫자(rect · 글 시작 x)로만 확인
+- 바꾼 파일: src/styles/app.css · design/04-build/checks/g/* · design/04-build/evidence/g-*
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(8/8) · capture PASS(9/9 · 382장 · 겹침 160/160 · 코드 해시 sha256:96fd8f92c799009aacc0b3c869d80ea7787727c39c663b5f297634fb9ad463f5)
+- 재작업: 0
+
+## 라운드 23 · 2026-12-02 · 작은 지적 정리 G 묶음 2라운드 (pg-01 · pg-02 · G3 재승인 2026-12-02T18:35:57+09:00)
+- 화면·상태 칸 그대로(111) · Custom 0 · 설치 없음 · effectiveDate 2026-12-09 그대로
+- 바꾼 코드: src/styles/brand.css — `--seed-color-stroke-neutral-weak: var(--op-ink-subtle);` 1줄(`:root[data-seed-color-mode]` 규칙 · stroke-neutral-subtle 행 옆 · 다크 모드는 앱이 같은 선택자 한 곳이라 따로 없음). src/styles/app.css `.cell-input` — 테두리 `stroke-neutral-muted` → `stroke-neutral-weak` · 모서리 `radius-r2` → `radius-r3`(수량 · 단가 칸)
+- 증거(design/04-build/checks/g/g2-regress.mjs · evidence/g2-regress--before.json · --after.json · 초점 · 오류는 g-input-lines.mjs → evidence/g-f5-06-input-lines--g2.json):
+  - 영수증 칸 평상시 선: rgb(216,208,195) 1px 대비 1.50 → rgb(140,133,122) 1px 대비 3.59 · 수량 · 단가 모서리 8 → 12(이름 칸과 같음) · 칸 크기 360 이름 278×48 · 수량 40×48 · 단가 96×48 / 390 308×48 · 40×48 · 96×48 전후 같음
+  - 방문 상세 · 검색 · 식당 찾기 TextField 평상시 선: rgb(220,222,227) 대비 1.32 → rgb(140,133,122) 대비 3.59 · 모서리 12 · 크기 52 같음
+  - Checkbox 안 켜진 테두리 1px: 대비 1.32 → 3.59 · 20×20 모서리 4 같음 · 켜진 면 먹 rgb(34,32,28) 채움 · 테두리 0
+  - 초점 2px 먹 rgb(26,28,32) · 오류 2px rgb(190,18,60) · 칸 크기 · 글 시작선 흔들림 0 (전과 같음)
+  - 약한 면(#F4F1EA) 위 대비 3.24(계산 · design-rules 4-1)
+- 검사 때문에 바꾼 값: 없음 · 반송·질문: 없음
+- 자체 확인(참고): 캡처를 직접 봄 — 입력 칸 선이 카드 · 구분선(옅은 베이지)보다 진해 칸이 먼저 읽힘. 방문 상세 고치기(칸 7개 모인 화면)도 무겁지 않고 둥근 모서리와 어울림. 체크박스는 안 켜짐 빈 테두리 회갈색 / 켜짐 먹 면 + 체크로 구분됨
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS(9/9 · 382장 · 코드 해시 sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee)
+- 재작업: 0
