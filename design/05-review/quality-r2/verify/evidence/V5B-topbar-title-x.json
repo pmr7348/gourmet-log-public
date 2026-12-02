@@ -1,0 +1,58 @@
+{
+ "/nearby?state=default@mobile": {
+  "iconX": 17,
+  "btnRight": 53,
+  "titleBoxX": 57,
+  "textLeft": 57,
+  "text": "근처에서 가본 곳"
+ },
+ "/visit-detail?state=editing@mobile": {
+  "iconX": 17,
+  "btnRight": 53,
+  "titleBoxX": 57,
+  "textLeft": 57,
+  "text": "방문 고치기"
+ },
+ "/visit-detail?state=default@mobile": {
+  "iconX": 17,
+  "btnRight": 61,
+  "titleBoxX": 65,
+  "textLeft": 65,
+  "text": "을지면옥"
+ },
+ "/place-detail?state=default@mobile": {
+  "iconX": 22,
+  "btnRight": 61,
+  "titleBoxX": 65,
+  "textLeft": null,
+  "text": ""
+ },
+ "/nearby?state=default@mobile-min": {
+  "iconX": 17,
+  "btnRight": 53,
+  "titleBoxX": 57,
+  "textLeft": 57,
+  "text": "근처에서 가본 곳"
+ },
+ "/visit-detail?state=editing@mobile-min": {
+  "iconX": 17,
+  "btnRight": 53,
+  "titleBoxX": 57,
+  "textLeft": 57,
+  "text": "방문 고치기"
+ },
+ "/visit-detail?state=default@mobile-min": {
+  "iconX": 17,
+  "btnRight": 61,
+  "titleBoxX": 65,
+  "textLeft": 65,
+  "text": "을지면옥"
+ },
+ "/place-detail?state=default@mobile-min": {
+  "iconX": 17,
+  "btnRight": 61,
+  "titleBoxX": 65,
+  "textLeft": null,
+  "text": ""
+ }
+}

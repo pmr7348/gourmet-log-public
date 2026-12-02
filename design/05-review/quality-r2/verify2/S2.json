@@ -1,0 +1,1222 @@
+{
+ "group": "S2",
+ "round": "quality-r2 최종 검수 2라운드 — 검증 2",
+ "reviewedAt": "2026-11-12",
+ "scope": "search · place-detail · settings · policy-document · map · revisit-notification · nearby (겹침 포함)",
+ "captureIndex": "design/04-build/captures/index.json",
+ "captureHash": "sha256:f8305efdf4b2378c7c45407cd419d2b91fa8990d721284212273d0a8f012d062",
+ "currentHash": "sha256:f8305efdf4b2378c7c45407cd419d2b91fa8990d721284212273d0a8f012d062",
+ "viewports": {
+  "mobile": {
+   "width": 390,
+   "height": 844
+  },
+  "mobile-min": {
+   "width": 360,
+   "height": 800
+  }
+ },
+ "imagesOpened": 90,
+ "imagesOpenedList": [
+  "design/04-build/captures/search--default@mobile.png",
+  "design/04-build/captures/search--default@mobile-min.png",
+  "design/04-build/captures/search--results@mobile.png",
+  "design/04-build/captures/search--results@mobile-min.png",
+  "design/04-build/captures/search--loading@mobile.png",
+  "design/04-build/captures/search--loading@mobile-min.png",
+  "design/04-build/captures/search--empty@mobile.png",
+  "design/04-build/captures/search--empty@mobile-min.png",
+  "design/04-build/captures/place-detail--default@mobile.png",
+  "design/04-build/captures/place-detail--default@mobile-min.png",
+  "design/04-build/captures/place-detail--default--share-card@mobile.png",
+  "design/04-build/captures/place-detail--default--share-card@mobile-min.png",
+  "design/04-build/captures/place-detail--loading@mobile.png",
+  "design/04-build/captures/place-detail--loading@mobile-min.png",
+  "design/04-build/captures/place-detail--empty@mobile.png",
+  "design/04-build/captures/place-detail--empty@mobile-min.png",
+  "design/04-build/captures/place-detail--share-fallback@mobile.png",
+  "design/04-build/captures/place-detail--share-fallback@mobile-min.png",
+  "design/04-build/captures/settings--default@mobile.png",
+  "design/04-build/captures/settings--default@mobile-min.png",
+  "design/04-build/captures/settings--default--export-toast@mobile.png",
+  "design/04-build/captures/settings--default--export-toast@mobile-min.png",
+  "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+  "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png",
+  "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+  "design/04-build/captures/settings--default--delete-all-final@mobile-min.png",
+  "design/04-build/captures/settings--default--app-soon-notification@mobile.png",
+  "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png",
+  "design/04-build/captures/settings--default--delete-all-done-toast@mobile.png",
+  "design/04-build/captures/settings--default--delete-all-done-toast@mobile-min.png",
+  "design/04-build/captures/settings--default--export-before-delete-toast@mobile.png",
+  "design/04-build/captures/settings--default--export-before-delete-toast@mobile-min.png",
+  "design/04-build/captures/policy-document--default@mobile.png",
+  "design/04-build/captures/policy-document--default@mobile-min.png",
+  "design/04-build/captures/policy-document--terms@mobile.png",
+  "design/04-build/captures/policy-document--terms@mobile-min.png",
+  "design/04-build/captures/map--default@mobile.png",
+  "design/04-build/captures/map--default@mobile-min.png",
+  "design/04-build/captures/map--default--pin-sheet@mobile.png",
+  "design/04-build/captures/map--default--pin-sheet@mobile-min.png",
+  "design/04-build/captures/map--locate-denied@mobile.png",
+  "design/04-build/captures/map--locate-denied@mobile-min.png",
+  "design/04-build/captures/map--locate-denied--location-denied@mobile.png",
+  "design/04-build/captures/map--locate-denied--location-denied@mobile-min.png",
+  "design/04-build/captures/map--locate-unsupported@mobile.png",
+  "design/04-build/captures/map--locate-unsupported@mobile-min.png",
+  "design/04-build/captures/map--locate-unsupported--location-unsupported-toast@mobile.png",
+  "design/04-build/captures/map--locate-unsupported--location-unsupported-toast@mobile-min.png",
+  "design/04-build/captures/map--locate-out-of-range@mobile.png",
+  "design/04-build/captures/map--locate-out-of-range@mobile-min.png",
+  "design/04-build/captures/map--locate-out-of-range--location-out-of-range-toast@mobile.png",
+  "design/04-build/captures/map--locate-out-of-range--location-out-of-range-toast@mobile-min.png",
+  "design/04-build/captures/map--loading@mobile.png",
+  "design/04-build/captures/map--loading@mobile-min.png",
+  "design/04-build/captures/map--empty@mobile.png",
+  "design/04-build/captures/map--empty@mobile-min.png",
+  "design/04-build/captures/map--error@mobile.png",
+  "design/04-build/captures/map--error@mobile-min.png",
+  "design/04-build/captures/revisit-notification--default@mobile.png",
+  "design/04-build/captures/revisit-notification--default@mobile-min.png",
+  "design/04-build/captures/revisit-notification--default--notification-actions@mobile.png",
+  "design/04-build/captures/revisit-notification--default--notification-actions@mobile-min.png",
+  "design/04-build/captures/revisit-notification--rated@mobile.png",
+  "design/04-build/captures/revisit-notification--rated@mobile-min.png",
+  "design/04-build/captures/nearby--default@mobile.png",
+  "design/04-build/captures/nearby--default@mobile-min.png",
+  "design/04-build/captures/nearby--ask-location@mobile.png",
+  "design/04-build/captures/nearby--ask-location@mobile-min.png",
+  "design/04-build/captures/nearby--loading@mobile.png",
+  "design/04-build/captures/nearby--loading@mobile-min.png",
+  "design/04-build/captures/nearby--empty@mobile.png",
+  "design/04-build/captures/nearby--empty@mobile-min.png",
+  "design/04-build/captures/nearby--no-location@mobile.png",
+  "design/04-build/captures/nearby--no-location@mobile-min.png",
+  "design/04-build/captures/nearby--no-places@mobile.png",
+  "design/04-build/captures/nearby--no-places@mobile-min.png"
+ ],
+ "imagesOpenedExtra": [
+  "design/04-build/motion-r2c/nav-home-to-search/frames-strip.png",
+  "design/04-build/motion-r2c/nav-home-to-settings/frames-strip.png",
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe--login-links@mobile.png",
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe--policy-default-toc-open@mobile.png",
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe--policy-toc-pressing@mobile.png",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-02-1574ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-03-1790ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-04-1807ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-06-1840ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-09-1890ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--place-detail-02-1496ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--place-detail-03-1679ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--settings-back-03-152ms.jpg",
+  "design/05-review/quality-r2/verify2/evidence/V6T-cast--settings-back-15-402ms.jpg"
+ ],
+ "probes": [
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe.json",
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe2.json",
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe3.json",
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe4.json",
+  "design/05-review/quality-r2/verify2/evidence/V6T-probe5.json"
+ ],
+ "measures": [
+  "design/04-build/evidence/rv-r2-02--place-detail--default@mobile--audit.json",
+  "design/04-build/evidence/rv-r2-02--place-detail--default@mobile-min--audit.json",
+  "design/04-build/evidence/rv-r2-04--receipt--result-for-visit--receipt-attached-toast@mobile--audit.json",
+  "design/04-build/evidence/rv-r2-04--receipt--result-for-visit--receipt-attached-toast@mobile-min--audit.json",
+  "design/04-build/evidence/rv-r2-09--map--default--pin-sheet@mobile--audit.json",
+  "design/04-build/evidence/rv-r2-09--map--default--pin-sheet@mobile-min--audit.json",
+  "design/04-build/evidence/rv-r2-18--settings--default--export-toast@mobile--audit.json",
+  "design/04-build/evidence/rv-r2-18--settings--default--export-toast@mobile-min--audit.json",
+  "design/04-build/evidence/rv-r2-38--nearby--empty@mobile--audit.json",
+  "design/04-build/evidence/rv-r2-38--nearby--empty@mobile-min--audit.json",
+  "design/04-build/evidence/rv-r2-41--search--results@mobile--audit.json",
+  "design/04-build/evidence/rv-r2-41--search--results@mobile-min--audit.json",
+  "design/04-build/evidence/V6T-001--login--default@mobile--audit.json",
+  "design/04-build/evidence/V6T-001--login--default@mobile-min--audit.json"
+ ],
+ "reviewed": [
+  {
+   "target": "search.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--default@mobile.png",
+    "design/04-build/captures/search--default@mobile-min.png"
+   ],
+   "note": "검색 칸 · 최근 검색어 칩 셋 한 줄 · 최근 기록 3행. 사용성 4: 들어갈 때 검색 칸 아래가 비었다가(모션 motion-r2c/nav-home-to-search 231~364ms 프레임 빈 화면) 한 칸에 나타남(rv-r2-21 not-fixed) · 썸네일 자리 바탕 없이 붙음(rv-r2-19)"
+  },
+  {
+   "target": "search.results",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--results@mobile.png",
+    "design/04-build/captures/search--results@mobile-min.png"
+   ],
+   "note": "식당 결과 행 아래 구분선이 본문 여백 안으로 들어옴(캡처 두 크기 — 월 머리 선과 같은 폭, rv-r2-41 fixed. 행 누름 상자는 측정상 x1 · 폭 388/358 그대로이고 선만 안으로: design/04-build/evidence/rv-r2-41--search--results@mobile--audit.json). 사용성 4: 결과가 한 칸에 바뀌고 썸네일이 따로 붙음(rv-r2-19 · 21)"
+  },
+  {
+   "target": "search.loading",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--loading@mobile.png",
+    "design/04-build/captures/search--loading@mobile-min.png"
+   ],
+   "note": "뼈대에 필터 · 개수 · 월 머리 · 날짜 열이 여전히 없음 — 결과 화면과 모양이 다름(rv-r2-20 not-fixed, 캡처 두 크기)"
+  },
+  {
+   "target": "search.empty",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--empty@mobile.png",
+    "design/04-build/captures/search--empty@mobile-min.png"
+   ],
+   "note": "제목 · 안내 한 줄씩 · 「검색어 지우기」 하단 주 행동. 그림은 범위 밖(그래픽)"
+  },
+  {
+   "target": "place-detail.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--default@mobile.png",
+    "design/04-build/captures/place-detail--default@mobile-min.png"
+   ],
+   "note": "서버 직접 확인: 스크롤로 바가 종이로 바뀐 뒤에도 뒤로 아이콘 불투명도 1 · 먹색 rgb(34,32,28) · x17, 원형 바탕만 사라짐(두 크기, design/05-review/quality-r2/verify2/evidence/V6T-probe2.json · V6T-probe--_place-detail-end@*.png, 정지 상태 측정 design/04-build/evidence/rv-r2-02--place-detail--default@mobile--audit.json). 390 최대 스크롤 256 에서 바 바뀜 끝까지(past true) — 반쯤 멈춤 해소(rv-r2-12). 360 은 바 제목 「을지면옥」 x57(rv-r2-11)"
+  },
+  {
+   "target": "place-detail.default.share-card",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--default--share-card@mobile.png",
+    "design/04-build/captures/place-detail--default--share-card@mobile-min.png"
+   ],
+   "note": "제목 · 닫기 · 카드 · 「금액은 넣지 않았어요」 · 공유하기 · 이미지로 저장. 390 캡처의 「이미지로 저장」 옅은 면은 캡처 때 마우스가 그 자리에 머문 올림 상태(서버: 두 크기 같은 ghost 버튼 · 올림 true) — 판정 안 함. 밀도 4: 시트가 화면 대부분을 덮음(앞 라운드와 같음)"
+  },
+  {
+   "target": "place-detail.loading",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--loading@mobile.png",
+    "design/04-build/captures/place-detail--loading@mobile-min.png"
+   ],
+   "note": "뼈대에 하단 「한 장으로 공유하기」 바 · 지도 링크 · 칩 줄 자리 없음(rv-r2-20 not-fixed). 사용성 4: 주소로 바로 열면 뼈대가 짧게 그려졌다 바뀜(화면 기록 design/05-review/quality-r2/verify2/evidence/V6T-cast--place-detail-*.jpg, rv-r2-03 ②)"
+  },
+  {
+   "target": "place-detail.empty",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--empty@mobile.png",
+    "design/04-build/captures/place-detail--empty@mobile-min.png"
+   ],
+   "note": "제목 · 두 문장 한 줄씩 · 「기록함으로」"
+  },
+  {
+   "target": "place-detail.share-fallback",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--share-fallback@mobile.png",
+    "design/04-build/captures/place-detail--share-fallback@mobile-min.png"
+   ],
+   "note": "안내 상자 두 문장 문장마다 한 줄 · 「이미지로 저장」 주 행동"
+  },
+  {
+   "target": "settings.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default@mobile.png",
+    "design/04-build/captures/settings--default@mobile-min.png"
+   ],
+   "note": "로그인 시트 열기 · 닫기에서 설정 본문 재마운트 · 뼈대 0 · 스크롤 359 유지(두 크기, design/05-review/quality-r2/verify2/evidence/V6T-probe.json settingsLogin) — rv-r2-03 ① fixed. 사용성 4: 처리방침 · 이용약관에서 뒤로 오면 설정이 맨 위로 돌아감(V6T-002). 로그인 시트의 「이용약관」 링크가 처리방침을 엶(V6T-001) — 시트 화면(login.default)은 이 묶음 점수 밖이라 여기에 넣지 않음"
+  },
+  {
+   "target": "settings.default.export-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--export-toast@mobile.png",
+    "design/04-build/captures/settings--default--export-toast@mobile-min.png"
+   ],
+   "note": "「내려받기 폴더에 저장했어요」 첫 줄 한 문장 · 파일 이름 둘째 줄(두 크기) — 첫 줄 반만 참 해소(rv-r2-18 fixed, design/04-build/evidence/rv-r2-18--settings--default--export-toast@mobile--audit.json 높이 58 · 글자 대비 16:1). 캡처는 전체 페이지라 토스트가 화면 아래 기준 자리(앞 라운드와 같은 캡처 방식)"
+  },
+  {
+   "target": "settings.default.delete-all-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png"
+   ],
+   "note": "가로 두 칸(취소 · 계속 지우기 장미색) · 「먼저 기록 내보내기」 링크 상자. 어둠이 화면 높이까지만 덮는 것은 전체 페이지 캡처 흔적"
+  },
+  {
+   "target": "settings.default.delete-all-final",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-final@mobile-min.png"
+   ],
+   "note": "「모두 지우기」 장미색 · 설명 한 줄"
+  },
+  {
+   "target": "settings.default.app-soon-notification",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--app-soon-notification@mobile.png",
+    "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png"
+   ],
+   "note": "두 문장 · 「닫기」 브랜드 버튼. 360 은 둘째 문장이 구 경계에서 꺾임(자연스러움)"
+  },
+  {
+   "target": "settings.default.delete-all-done-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--delete-all-done-toast@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-done-toast@mobile-min.png"
+   ],
+   "note": "빈 기록함 위 「기록을 모두 지웠어요」 — 하단 바 위에 섬(두 크기)"
+  },
+  {
+   "target": "settings.default.export-before-delete-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--export-before-delete-toast@mobile.png",
+    "design/04-build/captures/settings--default--export-before-delete-toast@mobile-min.png"
+   ],
+   "note": "확인 창을 연 채 토스트가 어둠 위 층에 밝게 섬 · 문장 꺾임은 export-toast 와 같음"
+  },
+  {
+   "target": "policy-document.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 4,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/policy-document--default@mobile.png",
+    "design/04-build/captures/policy-document--default@mobile-min.png"
+   ],
+   "note": "목차 열면 꺾쇠가 위로 · 목차 줄마다 오른쪽 › (두 크기, design/05-review/quality-r2/verify2/evidence/V6T-probe--policy-default-toc-open@mobile.png — rv-r2-37 fixed). 가독성 4: 390 「(카카오 / ·Apple·Google)」 줄머리 가운뎃점 그대로(V6T-probe.json policy.lineStarts, rv-r2-27 not-fixed). 사용성 4: 목차 머리를 손가락으로 누르는 동안 눌림 표시가 없음(V6T-003)"
+  },
+  {
+   "target": "policy-document.terms",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/policy-document--terms@mobile.png",
+    "design/04-build/captures/policy-document--terms@mobile-min.png"
+   ],
+   "note": "처리방침과 같은 틀 · 목차 꺾쇠 · › 같음. 줄머리 문장부호 없음(두 크기). 사용성 4: V6T-003 같음"
+  },
+  {
+   "target": "map.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--default@mobile.png",
+    "design/04-build/captures/map--default@mobile-min.png"
+   ],
+   "note": "핀 · 말풍선 · 동네 라벨 겹침 없음(앞 라운드와 같은 배치)"
+  },
+  {
+   "target": "map.default.pin-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--default--pin-sheet@mobile.png",
+    "design/04-build/captures/map--default--pin-sheet@mobile-min.png"
+   ],
+   "note": "서버 직접 확인(두 크기): 핀 1 → 다른 핀 누르면 시트 교체(을지면옥 → 하동관) · 지도 빈 곳 누르면 시트 닫힘 + 핀 선택 풀림 · 상호 말풍선 누르면 그 식당으로 교체 · 시트 안 빈 곳 누름은 그대로(design/05-review/quality-r2/verify2/evidence/V6T-probe.json mapPin · V6T-probe--map-after-blank@*.png). rv-r2-09 fixed. 시트 윗선 620(360: 576)이 현재 위치 버튼(위 784 / 740)을 덮지만 닫는 길이 생김(측정 design/04-build/evidence/rv-r2-09--map--default--pin-sheet@mobile--audit.json)"
+  },
+  {
+   "target": "map.locate-denied",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--locate-denied@mobile.png",
+    "design/04-build/captures/map--locate-denied@mobile-min.png"
+   ],
+   "note": "바탕 지도 map.default 와 같음"
+  },
+  {
+   "target": "map.locate-denied.location-denied",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--locate-denied--location-denied@mobile.png",
+    "design/04-build/captures/map--locate-denied--location-denied@mobile-min.png"
+   ],
+   "note": "본문 두 줄 · 닫기 | 위치 허용하기. 어둠 아래 지도 흐려짐"
+  },
+  {
+   "target": "map.locate-unsupported",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--locate-unsupported@mobile.png",
+    "design/04-build/captures/map--locate-unsupported@mobile-min.png"
+   ],
+   "note": "바탕 지도 map.default 와 같음"
+  },
+  {
+   "target": "map.locate-unsupported.location-unsupported-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--locate-unsupported--location-unsupported-toast@mobile.png",
+    "design/04-build/captures/map--locate-unsupported--location-unsupported-toast@mobile-min.png"
+   ],
+   "note": "토스트 한 줄 · 현재 위치 버튼 위"
+  },
+  {
+   "target": "map.locate-out-of-range",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--locate-out-of-range@mobile.png",
+    "design/04-build/captures/map--locate-out-of-range@mobile-min.png"
+   ],
+   "note": "바탕 지도 map.default 와 같음"
+  },
+  {
+   "target": "map.locate-out-of-range.location-out-of-range-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--locate-out-of-range--location-out-of-range-toast@mobile.png",
+    "design/04-build/captures/map--locate-out-of-range--location-out-of-range-toast@mobile-min.png"
+   ],
+   "note": "「지금 위치가 지도 밖이에요」 한 줄 · unsupported 토스트와 같은 자리"
+  },
+  {
+   "target": "map.loading",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--loading@mobile.png",
+    "design/04-build/captures/map--loading@mobile-min.png"
+   ],
+   "note": "지도 판 실물 + 가운데 둥근 뼈대 하나. 사용성 4: 주소로 바로 열면 뼈대가 짧게 보였다 바뀜(V6T-probe.json firstLoad — 앱 안 이동에서는 뼈대 안 보임, rv-r2-03 ②)"
+  },
+  {
+   "target": "map.empty",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--empty@mobile.png",
+    "design/04-build/captures/map--empty@mobile-min.png"
+   ],
+   "note": "주 버튼 「첫 기록 올리기」. 사용성 4: 「올릴 식당이 없어요」인데 핀이 꽂힌 지도 그림 그대로(rv-r2-39 not-fixed)"
+  },
+  {
+   "target": "map.error",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/map--error@mobile.png",
+    "design/04-build/captures/map--error@mobile-min.png"
+   ],
+   "note": "「다시 불러오기」. 사용성 4: 찢긴 지도 옆 신호 물결 그림 그대로(rv-r2-39 not-fixed)"
+  },
+  {
+   "target": "revisit-notification.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/revisit-notification--default@mobile.png",
+    "design/04-build/captures/revisit-notification--default@mobile-min.png"
+   ],
+   "note": "앱 아이콘 브랜드 색 · 카드 문장 변화 없음"
+  },
+  {
+   "target": "revisit-notification.default.notification-actions",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/revisit-notification--default--notification-actions@mobile.png",
+    "design/04-build/captures/revisit-notification--default--notification-actions@mobile-min.png"
+   ],
+   "note": "평가 버튼 셋 아이콘 보임(캡처). 서버: 「좋음」을 누르면 58ms 에 평가 결과로 바뀌고, 저장 실패(쓰기 요청 500)면 460ms 에 버튼 셋으로 되돌린 뒤 490ms 「저장 실패」 토스트(design/05-review/quality-r2/verify2/evidence/V6T-probe2.json notifyFail · V6T-probe--notify-rate-fail@mobile.png) — rv-r2-16 fixed. 사용성 4: 펼침 아이콘 미리 받기는 build-log 「남은 것」(rv-r2-19)"
+  },
+  {
+   "target": "revisit-notification.rated",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/revisit-notification--rated@mobile.png",
+    "design/04-build/captures/revisit-notification--rated@mobile-min.png"
+   ],
+   "note": "「좋음 평가를 남겼어요」 + 기록 보기 · 바꾸기. 사용성 4: 도장 그림 늦게 붙음은 build-log 「남은 것」(rv-r2-19)"
+  },
+  {
+   "target": "nearby.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--default@mobile.png",
+    "design/04-build/captures/nearby--default@mobile-min.png"
+   ],
+   "note": "거리 48 · 231 · 463 · 615m 가까운 순(두 크기). 사용성 4: 썸네일 자리 바탕 없이 사진이 따로 붙음(화면 기록 design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-09-1890ms.jpg — 둘째 행부터 빈칸, rv-r2-19)"
+  },
+  {
+   "target": "nearby.ask-location",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--ask-location@mobile.png",
+    "design/04-build/captures/nearby--ask-location@mobile-min.png"
+   ],
+   "note": "동심원 그림 · 위치 허용하기 brandSolid · 위치 없이 자주 간 곳 보기"
+  },
+  {
+   "target": "nearby.loading",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--loading@mobile.png",
+    "design/04-build/captures/nearby--loading@mobile-min.png"
+   ],
+   "note": "일관성 4: 뼈대 모양이 실제 행과 다름(썸네일 · 행 간격 · 거리 열 · 정렬 줄, rv-r2-20). 사용성 4: 주소로 바로 열면 뼈대가 짧게 그려진 뒤 바뀌고 그 사이 바 제목이 뼈대보다 늦게 나타남(V6T-cast--nearby-03-1790ms.jpg · 06-1840ms.jpg, rv-r2-03 ②)"
+  },
+  {
+   "target": "nearby.empty",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--empty@mobile.png",
+    "design/04-build/captures/nearby--empty@mobile-min.png"
+   ],
+   "note": "머리 「가장 가까운 가본 식당」 왼쪽 정렬 — 머리 x17 = 행 안 글 x17(측정 design/04-build/evidence/rv-r2-38--nearby--empty@mobile--audit.json · 360 같음, rv-r2-38 fixed)"
+  },
+  {
+   "target": "nearby.no-location",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--no-location@mobile.png",
+    "design/04-build/captures/nearby--no-location@mobile-min.png"
+   ],
+   "note": "안내 상자 한 줄 + 위치 허용하기 테두리 버튼 · 자주 간 순 7곳"
+  },
+  {
+   "target": "nearby.no-places",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--no-places@mobile.png",
+    "design/04-build/captures/nearby--no-places@mobile-min.png"
+   ],
+   "note": "두 문장 · 「식당 정하기」 brandSolid"
+  }
+ ],
+ "verify": [
+  {
+   "id": "rv-r2-02",
+   "severity": "Major",
+   "status": "fixed",
+   "scope": "place-detail.default (visit-detail 은 같은 부품이라 함께)",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe2.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--_place-detail-end@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--_place-detail-end@mobile-min.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--_visit-detail_v1-end@mobile.png",
+    "design/04-build/evidence/rv-r2-02--place-detail--default@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-02--place-detail--default@mobile-min--audit.json"
+   ],
+   "note": "서버에서 휠로 스크롤하며 프레임마다 바 상태를 잼(두 화면 × 두 크기). 바 바뀜 끝(past true)에서 .top-circle 불투명도 1 · 뒤로 아이콘 불투명도 1 · 색 rgb(34,32,28) · x17, 원형 바탕(top-circle__bg)만 display none. visit-detail 더 보기 아이콘도 불투명도 1. 정지 상태 measure: 아이콘 색 rgb(34,32,28) · 글자↔면 대비 16:1(스크롤 상태는 measure 가 스크롤을 못 해 probe 로 잼)"
+  },
+  {
+   "id": "rv-r2-03",
+   "severity": "Major",
+   "status": "partial",
+   "scope": "settings ↔ 로그인 시트 (①) · nearby · map · place-detail 첫 불러오기 (②)",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--settings-login-open@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--settings-login-closed@mobile-min.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe2.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe3.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-03-1790ms.jpg",
+    "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-06-1840ms.jpg",
+    "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-09-1890ms.jpg",
+    "design/05-review/quality-r2/verify2/evidence/V6T-cast--place-detail-03-1679ms.jpg"
+   ],
+   "note": "① 고쳐짐: 설정 359 스크롤 → 로그인 시트 열기 · Esc 닫기 동안 매 프레임 뼈대 0 · 표시해 둔 DOM 유지 · 스크롤 359 유지(두 크기), 닫은 뒤 문서 스크롤로 돌아와 바 제목 · 구분선이 다시 따라옴. ② 남음: 앱 안 이동(기록함 → 근처 · 지도 · 검색)은 뼈대가 한 프레임도 안 보이나, 주소로 바로 열면 근처 뼈대가 화면 기록 1790 → 1874ms 사이(약 85ms) 그려졌다 바뀌고(식당 상세 · 지도도 같음, rAF 기록 23~68ms) 그동안 바 제목이 뼈대보다 늦게 나타남. 6-6 「200ms 안이면 뼈대 없음 · 보이면 300ms」와 다름. 남은 몫은 첫 열기(주소 · 앱 첫 시작)뿐이라 Minor 로 낮춰 남길 것을 권함"
+  },
+  {
+   "id": "rv-r2-04",
+   "severity": "Major",
+   "status": "fixed",
+   "scope": "되돌리기 토스트(대표: receipt.result-for-visit.receipt-attached-toast) — 이 묶음 화면에는 되돌리기 토스트 없음",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-04--receipt--result-for-visit--receipt-attached-toast@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-04--receipt--result-for-visit--receipt-attached-toast@mobile-min--audit.json"
+   ],
+   "note": "measure(두 크기): 「되돌리기」 글자 rgb(255,253,248) · 토스트 면 rgb(34,32,28) · 대비 16:1 · 누름 상자 68×48. 앞 라운드 브랜드 색 글자(약 2.8:1) 해소"
+  },
+  {
+   "id": "rv-r2-09",
+   "severity": "Major",
+   "status": "fixed",
+   "scope": "map.default.pin-sheet",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--map-pin-swap@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--map-after-blank@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--map-after-blank@mobile-min.png",
+    "design/04-build/evidence/rv-r2-09--map--default--pin-sheet@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-09--map--default--pin-sheet@mobile-min--audit.json"
+   ],
+   "note": "두 크기: 핀 → 다른 핀 = 시트 교체(을지면옥 → 하동관), 지도 빈 곳(버튼 아닌 블록) 누름 = 시트 닫힘 · 선택 표시 0, 상호 말풍선 누름 = 그 식당 시트로 교체, 빈 곳을 눌러 끈 경우도 닫힘, 시트 안 빈 곳 누름 = 그대로. 6-5 「빈 곳이나 다른 핀을 누르면 닫히거나 바뀐다」대로"
+  },
+  {
+   "id": "rv-r2-11",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "place-detail.default 360 · visit-detail.default (같은 부품)",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe2.json"
+   ],
+   "note": "바 바뀐 뒤 제목 「을지면옥」 x57 · 뒤로 아이콘 x17(place-detail 360 · visit-detail 두 크기). place-detail 390 은 이름 줄이 바 아래로 가지 않아 바 제목이 나오지 않음(중복 없음 — 결정대로)"
+  },
+  {
+   "id": "rv-r2-12",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "place-detail.default 390",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe2.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--_place-detail-end@mobile.png"
+   ],
+   "note": "390 최대 스크롤 200 → 256, 끝에서 past true · 바 바탕 1 · 아이콘 x17. 200 에서는 바탕 0.375 로 지나가는 중간값일 뿐 멈추지 않음"
+  },
+  {
+   "id": "rv-r2-16",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "revisit-notification.default.notification-actions (방문 상세 평가 칩은 B 묶음)",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe2.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--notify-rate-fail@mobile.png"
+   ],
+   "note": "「좋음」 누름 58ms 에 결과 상자로 바뀜(응답 400ms 늦춤 조건) → 쓰기 실패면 460ms 에 버튼 셋으로 되돌리고 490ms 「저장 실패」 토스트. 낙관적 갱신 + 실패 되돌림 둘 다"
+  },
+  {
+   "id": "rv-r2-18",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "settings.default.export-toast · export-before-delete-toast",
+   "evidence": [
+    "design/04-build/captures/settings--default--export-toast@mobile.png",
+    "design/04-build/captures/settings--default--export-toast@mobile-min.png",
+    "design/04-build/evidence/rv-r2-18--settings--default--export-toast@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-18--settings--default--export-toast@mobile-min--audit.json"
+   ],
+   "note": "첫 줄 「내려받기 폴더에 저장했어요」 한 문장 · 둘째 줄 파일 이름(두 크기 · 두 토스트). 토스트 높이 58"
+  },
+  {
+   "id": "rv-r2-19",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "scope": "search · nearby 썸네일 · 알림 아이콘 · 도장",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-cast--nearby-09-1890ms.jpg",
+    "design/04-build/motion-r2c/nav-home-to-search/frames-strip.png"
+   ],
+   "note": "근처 첫 그림에서 둘째 행부터 썸네일 칸이 바탕 없이 비어 있다가 붙음. build-log 「남은 것」과 같음"
+  },
+  {
+   "id": "rv-r2-20",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "scope": "search.loading · place-detail.loading · nearby.loading",
+   "evidence": [
+    "design/04-build/captures/search--loading@mobile.png",
+    "design/04-build/captures/search--loading@mobile-min.png",
+    "design/04-build/captures/place-detail--loading@mobile.png",
+    "design/04-build/captures/place-detail--loading@mobile-min.png",
+    "design/04-build/captures/nearby--loading@mobile.png",
+    "design/04-build/captures/nearby--loading@mobile-min.png"
+   ],
+   "note": "세 화면 뼈대가 앞 라운드 캡처와 같은 모양(필터 · 월 머리 · 하단 공유 바 · 거리 열 없음)"
+  },
+  {
+   "id": "rv-r2-21",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "scope": "search.default 들어가기",
+   "evidence": [
+    "design/04-build/motion-r2c/nav-home-to-search/frames-strip.png"
+   ],
+   "note": "프레임 231 · 264 · 297 · 331 · 364ms 검색 칸 아래가 빈 종이, 397ms 에 최근 검색어 · 최근 기록이 한 칸에 나타남"
+  },
+  {
+   "id": "rv-r2-22",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "scope": "기록함 → 검색 · 설정 · 지도 전환 시작",
+   "evidence": [
+    "design/04-build/motion-r2c/nav-home-to-search/frames-strip.png",
+    "design/04-build/motion-r2c/nav-home-to-settings/frames-strip.png"
+   ],
+   "note": "누른 뒤 첫 프레임(22 · 31ms)은 그대로, 다음 프레임(131 · 155ms)에서 움직임 시작 — 프레임 간격이 커 시작 시점을 좁히지 못함. build-log 「남은 것」(전환 먼저 시작)과 같아 not-fixed"
+  },
+  {
+   "id": "rv-r2-27",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "scope": "policy-document.default 390 (이 묶음 몫만)",
+   "evidence": [
+    "design/04-build/captures/policy-document--default@mobile.png",
+    "design/04-build/captures/policy-document--default@mobile-min.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe.json"
+   ],
+   "note": "390 에서 「…로그인 제공자(카카오 / ·Apple·Google)…」 둘째 줄이 가운뎃점으로 시작(probe lineStarts 1건 · 360 · terms 0건). build-log 「남은 것」"
+  },
+  {
+   "id": "rv-r2-29",
+   "severity": "Minor",
+   "status": "partial",
+   "scope": "기록함 → 설정 · 검색 · 지도 전환 중 바",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe.json",
+    "design/04-build/motion-r2c/nav-home-to-settings/frames-strip.png",
+    "design/04-build/motion-r2c/nav-home-to-search/frames-strip.png"
+   ],
+   "note": "설정: 양쪽 바에 이름이 붙어 vt-top-bar 그룹이 생기고 상단 아이콘이 제자리(프레임 155~405ms), 하단 「올리기」도 제자리에서 사라짐. 검색: 떠나는 기록함 바는 제자리(old(vt-top-bar))지만 도착하는 검색 바에는 이름이 붙지 않아(new(vt-top-bar) 없음) 검색 칸 바가 본문과 함께 오른쪽에서 밀려 들어옴(프레임 164~231ms). 지도는 바가 없음(떠 있는 버튼은 지도 판 일부)"
+  },
+  {
+   "id": "rv-r2-37",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "policy-document.default · terms 목차",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--policy-default-toc-open@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe.json"
+   ],
+   "note": "열면 꺾쇠가 위로 바뀌고(아이콘 교체), 목차 줄마다 오른쪽 ›(두 문서 × 두 크기)"
+  },
+  {
+   "id": "rv-r2-38",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "nearby.empty",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-38--nearby--empty@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-38--nearby--empty@mobile-min--audit.json"
+   ],
+   "note": "머리 x17 · 행 안쪽 글 시작도 x17(행 상자 x1 + 여백 16) — 기준선 같음(두 크기)"
+  },
+  {
+   "id": "rv-r2-39",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "scope": "map.empty · map.error (이 묶음 몫)",
+   "evidence": [
+    "design/04-build/captures/map--empty@mobile.png",
+    "design/04-build/captures/map--empty@mobile-min.png",
+    "design/04-build/captures/map--error@mobile.png",
+    "design/04-build/captures/map--error@mobile-min.png"
+   ],
+   "note": "빈 지도 = 핀 꽂힌 지도, 오류 = 찢긴 지도 + 신호 물결 — 앞 라운드와 같은 그림. build-log 「그래픽 담당 몫」"
+  },
+  {
+   "id": "rv-r2-41",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "search.results",
+   "evidence": [
+    "design/04-build/captures/search--results@mobile.png",
+    "design/04-build/captures/search--results@mobile-min.png",
+    "design/04-build/evidence/rv-r2-41--search--results@mobile--audit.json"
+   ],
+   "note": "캡처 두 크기에서 식당 행 아래 선이 본문 여백 안에서 시작 · 끝(월 머리 선과 같은 폭). 누름 상자는 측정상 그대로 화면 폭이라 눌림 면은 넓고 선만 안쪽(CandidateRow inset → .place-row)"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V6T-001",
+   "target": [
+    "login.default",
+    "settings.default"
+   ],
+   "size": "both",
+   "area": "interaction",
+   "severity": "Major",
+   "tags": [
+    "law:피츠의 법칙",
+    "usability:예측가능성",
+    "usability:정확성",
+    "pyramid-2"
+   ],
+   "observation": "설정 → 「로그인·회원가입」 시트 맨 아래 「계속하면 이용약관과 / 개인정보 처리방침에 동의한 것으로 봅니다」에서 「이용약관」(첫 줄)을 누르면 개인정보 처리방침이 열린다. 두 링크가 위아래 줄로 붙어 있고(이용약관 위 792 · 높이 18, 처리방침 위 810 — 360: 748 · 766) 둘 다 누름 넓히기 ::after(위아래 −14 · 좌우 −8)를 가져, 아래 줄 처리방침의 넓힌 영역이 위 줄 이용약관을 통째로 덮는다. 이용약관의 가운데 · 왼쪽 · 오른쪽 어디를 눌러도 elementFromPoint = privacy-link, 실제 누름 결과 /policy-document 「개인정보 처리방침」(두 크기). 동의 문장의 문서 하나를 열 수 없다 — 설정의 「이용약관」 줄로는 열 수 있어 과업은 막히지 않음",
+   "suggestion": "두 인라인 링크의 누름 넓히기를 줄 높이 안(위아래 0 · 또는 줄 사이 절반까지)으로 줄이거나, 두 링크를 한 줄에 두지 말고 각각 x12 높이 줄로 나눈다. 나중에 쌓인 링크가 앞 링크를 덮지 않는지 elementFromPoint 로 두 크기 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": null,
+   "root": "13-6 누름 영역(x12)",
+   "evidence": [
+    "design/04-build/evidence/V6T-001--login--default@mobile--audit.json",
+    "design/04-build/evidence/V6T-001--login--default@mobile-min--audit.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe4.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--login-links@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--tap-terms-opens@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--tap-terms-opens@mobile-min.png"
+   ]
+  },
+  {
+   "id": "V6T-002",
+   "target": [
+    "settings.default"
+   ],
+   "size": "both",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:기억성",
+    "usability:예측가능성"
+   ],
+   "observation": "설정을 359 까지 내린 뒤 「개인정보 처리방침」(또는 로그인 시트 → 약관 링크)으로 갔다가 뒤로 오면 설정이 맨 위(scrollY 0)로 돌아온다. 돌아가기 전환 중 첫 프레임은 359 였다가 약 145ms 에 0 으로 튄다(V6T-probe2.json settingsBack · 화면 기록 V6T-cast--settings-back-15-402ms.jpg). 로그인 시트 → 약관 → 뒤로는 시트가 열린 설정으로 맞게 돌아오나 뒤 설정은 맨 위, 시트를 닫아도 맨 위. 6-7 ① 「뒤로 가기로 돌아옴은 지금 화면을 그대로 둔다」와 다름 — 로그인 시트에서는 스크롤을 지켰지만(rv-r2-03) 문서 화면 왕복은 같은 보존이 없다",
+   "suggestion": "설정 화면 key(settingsKey)를 문서 화면에 다녀와도 바꾸지 않거나, 이력 칸마다 스크롤 위치를 저장해 돌아가기에서 복원한다. 돌아가기 전환 첫 프레임부터 원래 위치로 그려지는지 프레임으로 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": null,
+   "root": "6-7 ① · rv-r2-03 같은 자리(settingsKey)",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe2.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe3.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-cast--settings-back-03-152ms.jpg",
+    "design/05-review/quality-r2/verify2/evidence/V6T-cast--settings-back-15-402ms.jpg"
+   ]
+  },
+  {
+   "id": "V6T-003",
+   "target": [
+    "policy-document.default",
+    "policy-document.terms"
+   ],
+   "size": "both",
+   "area": "interaction",
+   "severity": "Minor",
+   "tags": [
+    "usability:반응성",
+    "ui-detail:D",
+    "llm-inferred"
+   ],
+   "observation": "목차 머리(「목차」 + 꺾쇠)를 손가락으로 누르고 있는 동안 바탕 · 글자에 눌림 표시가 없다(터치 누름 250ms 유지 중 배경 투명, V6T-probe5.json). 마우스로는 올림 면이 생기지만 그 면이 「목차」 글자보다 안쪽에서 시작해 글자 왼쪽 끝이 면 밖으로 삐져나온다(V6T-probe--policy-default-toc-open@mobile.png). 목차 줄(›)은 앱 공통 눌림이 있어 머리만 다르다",
+   "suggestion": "목차 머리에도 앱 공통 눌림(.press — 6-10 d1 켜짐)을 걸고, 올림 · 눌림 면은 글자 기준선과 같은 왼쪽 선(본문 여백)에서 시작하게 한다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-030 · rv-r2-37",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe5.json",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--policy-toc-pressing@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/V6T-probe--policy-default-toc-open@mobile.png"
+   ]
+  }
+ ],
+ "notScored": "login.default(로그인 시트 화면 자체)는 다른 묶음 몫 — V6T-001 은 설정에서 여는 길로 찾았다. 모션 시간 · 이징 세부(rv-r2-22 시작 시점 등)는 프레임 띠 간격이 커 정밀 판정은 모션 묶음 몫. 범위 밖: 처리방침 자리 표시([시행일] 등) · 소셜 로고 · 문의 이메일",
+ "summary": {
+  "verify": {
+   "fixed": 10,
+   "partial": 2,
+   "not-fixed": 6
+  },
+  "issues": {
+   "Critical": 0,
+   "Major": 1,
+   "Minor": 2,
+   "Polish": 0
+  },
+  "below4": [],
+  "cells": 38
+ }
+}

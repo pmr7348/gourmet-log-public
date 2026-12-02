@@ -1,0 +1,2258 @@
+{
+  "baseUrl": "http://localhost:5279",
+  "routes": [
+    {
+      "screen": "onboarding",
+      "state": "default",
+      "url": "/onboarding?state=default",
+      "scenario": "onboarding.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "onboarding",
+      "state": "page-2",
+      "url": "/onboarding?state=page-2",
+      "scenario": "onboarding.page-2",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "onboarding",
+      "state": "page-3",
+      "url": "/onboarding?state=page-3",
+      "scenario": "onboarding.page-3",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "onboarding",
+      "state": "permission-denied",
+      "url": "/onboarding?state=permission-denied",
+      "scenario": "onboarding.permission-denied",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "default",
+      "url": "/scan?state=default",
+      "scenario": "scan.default",
+      "overlays": [
+        {
+          "id": "app-soon-scan-all",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "scan-all-button"
+              }
+            ],
+            "waitFor": "app-soon-dialog"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "loading",
+      "url": "/scan?state=loading",
+      "scenario": "scan.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "done",
+      "url": "/scan?state=done",
+      "scenario": "scan.done",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "done-first-saved",
+      "url": "/scan?state=done-first-saved",
+      "scenario": "scan.done-first-saved",
+      "overlays": [
+        {
+          "id": "export-note-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "export-from-note"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "empty",
+      "url": "/scan?state=empty",
+      "scenario": "scan.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "default",
+      "url": "/home?state=default",
+      "scenario": "home.default",
+      "overlays": [
+        {
+          "id": "upload-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "upload-button"
+              }
+            ],
+            "waitFor": "upload-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "needs-check",
+      "url": "/home?state=needs-check",
+      "scenario": "home.needs-check",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "demo-edited",
+      "url": "/home?state=demo-edited&demo=1",
+      "scenario": "home.demo-edited",
+      "overlays": [
+        {
+          "id": "demo-exit-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "demo-exit-button"
+              }
+            ],
+            "waitFor": "demo-exit-dialog"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "login-nudge",
+      "url": "/home?state=login-nudge",
+      "scenario": "home.login-nudge",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "signed-in",
+      "url": "/home?state=signed-in",
+      "scenario": "home.signed-in",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "logged-out",
+      "url": "/home?state=logged-out",
+      "scenario": "home.logged-out",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "logged-out-list",
+      "url": "/home?state=logged-out-list",
+      "scenario": "home.logged-out-list",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "upload-late",
+      "url": "/home?state=upload-late",
+      "scenario": "home.upload-late",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "policy-notice",
+      "url": "/home?state=policy-notice",
+      "scenario": "home.policy-notice",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "policy-notice-empty",
+      "url": "/home?state=policy-notice-empty",
+      "scenario": "home.policy-notice-empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "loading",
+      "url": "/home?state=loading",
+      "scenario": "home.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "empty",
+      "url": "/home?state=empty",
+      "scenario": "home.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "error",
+      "url": "/home?state=error",
+      "scenario": "home.error",
+      "overlays": [
+        {
+          "id": "export-now-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "error-export-link"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "default",
+      "url": "/register-confirm?state=default",
+      "scenario": "register-confirm.default",
+      "overlays": [
+        {
+          "id": "place-set-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "candidate-row-first"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "left-unmatched-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "back-button"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "loading",
+      "url": "/register-confirm?state=loading",
+      "scenario": "register-confirm.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "empty",
+      "url": "/register-confirm?state=empty",
+      "scenario": "register-confirm.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "empty-recent",
+      "url": "/register-confirm?state=empty-recent",
+      "scenario": "register-confirm.empty-recent",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "locate-denied",
+      "url": "/register-confirm?state=locate-denied",
+      "scenario": "register-confirm.locate-denied",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "no-candidates",
+      "url": "/register-confirm?state=no-candidates",
+      "scenario": "register-confirm.no-candidates",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "change-no-others",
+      "url": "/register-confirm/v1?state=change-no-others",
+      "scenario": "register-confirm.change-no-others",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "find-place",
+      "url": "/register-confirm?state=find-place",
+      "scenario": "register-confirm.find-place",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "find-place-loading",
+      "url": "/register-confirm?state=find-place-loading",
+      "scenario": "register-confirm.find-place-loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "find-place-empty",
+      "url": "/register-confirm?state=find-place-empty",
+      "scenario": "register-confirm.find-place-empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "find-place-error",
+      "url": "/register-confirm?state=find-place-error",
+      "scenario": "register-confirm.find-place-error",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "find-place-receipt",
+      "url": "/register-confirm/v3?state=find-place-receipt",
+      "scenario": "register-confirm.find-place-receipt",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "find-place-receipt-loading",
+      "url": "/register-confirm/v3?state=find-place-receipt-loading",
+      "scenario": "register-confirm.find-place-receipt-loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "error",
+      "url": "/register-confirm?state=error",
+      "scenario": "register-confirm.error",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "default",
+      "url": "/visit-detail?state=default",
+      "scenario": "visit-detail.default",
+      "overlays": [
+        {
+          "id": "more-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              }
+            ],
+            "waitFor": "more-sheet"
+          }
+        },
+        {
+          "id": "delete-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "delete-menu-item"
+              }
+            ],
+            "waitFor": "delete-dialog"
+          }
+        },
+        {
+          "id": "delete-done-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "delete-menu-item"
+              },
+              {
+                "click": "delete-confirm-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "place-changed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "change-place-menu-item"
+              },
+              {
+                "click": "candidate-row-second"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "auto-decided",
+      "url": "/visit-detail?state=auto-decided",
+      "scenario": "visit-detail.auto-decided",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "rated",
+      "url": "/visit-detail?state=rated",
+      "scenario": "visit-detail.rated",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "rated-with-reasons",
+      "url": "/visit-detail?state=rated-with-reasons",
+      "scenario": "visit-detail.rated-with-reasons",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "photo-unavailable",
+      "url": "/visit-detail?state=photo-unavailable",
+      "scenario": "visit-detail.photo-unavailable",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "unmatched",
+      "url": "/visit-detail?state=unmatched",
+      "scenario": "visit-detail.unmatched",
+      "overlays": [
+        {
+          "id": "more-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              }
+            ],
+            "waitFor": "more-sheet"
+          }
+        },
+        {
+          "id": "delete-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "delete-menu-item"
+              }
+            ],
+            "waitFor": "delete-dialog"
+          }
+        },
+        {
+          "id": "keep-without-place-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "keep-without-place-button"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "unmatched-first-saved",
+      "url": "/visit-detail?state=unmatched-first-saved",
+      "scenario": "visit-detail.unmatched-first-saved",
+      "overlays": [
+        {
+          "id": "more-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              }
+            ],
+            "waitFor": "more-sheet"
+          }
+        },
+        {
+          "id": "delete-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "delete-menu-item"
+              }
+            ],
+            "waitFor": "delete-dialog"
+          }
+        },
+        {
+          "id": "export-note-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "export-from-note"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "unmatched-kept",
+      "url": "/visit-detail?state=unmatched-kept",
+      "scenario": "visit-detail.unmatched-kept",
+      "overlays": [
+        {
+          "id": "more-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              }
+            ],
+            "waitFor": "more-sheet"
+          }
+        },
+        {
+          "id": "delete-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "delete-menu-item"
+              }
+            ],
+            "waitFor": "delete-dialog"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "save-blocked",
+      "url": "/visit-detail?state=save-blocked",
+      "scenario": "visit-detail.save-blocked",
+      "overlays": [
+        {
+          "id": "export-now-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "blocked-export-link"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "save-blocked-export-failed",
+      "url": "/visit-detail?state=save-blocked-export-failed",
+      "scenario": "visit-detail.save-blocked-export-failed",
+      "overlays": [
+        {
+          "id": "export-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "blocked-export-link"
+              }
+            ],
+            "waitFor": "export-failed-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "first-saved",
+      "url": "/visit-detail?state=first-saved",
+      "scenario": "visit-detail.first-saved",
+      "overlays": [
+        {
+          "id": "export-note-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "export-from-note"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "loading",
+      "url": "/visit-detail?state=loading",
+      "scenario": "visit-detail.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "empty",
+      "url": "/visit-detail?state=empty",
+      "scenario": "visit-detail.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "editing",
+      "url": "/visit-detail?state=editing",
+      "scenario": "visit-detail.editing",
+      "overlays": [
+        {
+          "id": "leave-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "fill": "edit-price-input",
+                "value": "12000"
+              },
+              {
+                "click": "back-button"
+              }
+            ],
+            "waitFor": "leave-dialog"
+          }
+        },
+        {
+          "id": "edit-saved-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "fill": "edit-price-input",
+                "value": "12000"
+              },
+              {
+                "click": "save-edit-button"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "edit-line-removed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-line-delete"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "date-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-date-input"
+              }
+            ],
+            "waitFor": "date-sheet"
+          }
+        },
+        {
+          "id": "time-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-time-input"
+              }
+            ],
+            "waitFor": "time-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "editing-no-menu",
+      "url": "/visit-detail?state=editing-no-menu",
+      "scenario": "visit-detail.editing-no-menu",
+      "overlays": [
+        {
+          "id": "total-mismatch-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-line-add"
+              },
+              {
+                "fill": "edit-menu-name-0",
+                "value": "냉면"
+              },
+              {
+                "fill": "edit-menu-price-0",
+                "value": "10000"
+              },
+              {
+                "click": "save-edit-button"
+              }
+            ],
+            "waitFor": "total-mismatch-dialog"
+          }
+        },
+        {
+          "id": "date-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-date-input"
+              }
+            ],
+            "waitFor": "date-sheet"
+          }
+        },
+        {
+          "id": "time-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-time-input"
+              }
+            ],
+            "waitFor": "time-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "editing-invalid",
+      "url": "/visit-detail?state=editing-invalid",
+      "scenario": "visit-detail.editing-invalid",
+      "overlays": [
+        {
+          "id": "date-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-date-input"
+              }
+            ],
+            "waitFor": "date-sheet"
+          }
+        },
+        {
+          "id": "time-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "edit-time-input"
+              }
+            ],
+            "waitFor": "time-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "default",
+      "url": "/receipt?state=default",
+      "scenario": "receipt.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "camera",
+      "url": "/receipt?state=camera",
+      "scenario": "receipt.camera",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "camera-starting",
+      "url": "/receipt?state=camera-starting",
+      "scenario": "receipt.camera-starting",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "camera-review",
+      "url": "/receipt?state=camera-review",
+      "scenario": "receipt.camera-review",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "camera-unavailable",
+      "url": "/receipt?state=camera-unavailable",
+      "scenario": "receipt.camera-unavailable",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "camera-dismissed",
+      "url": "/receipt?state=camera-dismissed",
+      "scenario": "receipt.camera-dismissed",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "camera-unavailable-no-device",
+      "url": "/receipt?state=camera-unavailable-no-device",
+      "scenario": "receipt.camera-unavailable-no-device",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "camera-unavailable-unsupported",
+      "url": "/receipt?state=camera-unavailable-unsupported",
+      "scenario": "receipt.camera-unavailable-unsupported",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "loading",
+      "url": "/receipt?state=loading",
+      "scenario": "receipt.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "result",
+      "url": "/receipt?state=result",
+      "scenario": "receipt.result",
+      "overlays": [
+        {
+          "id": "visit-picker",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "attach-receipt"
+              }
+            ],
+            "waitFor": "visit-picker-sheet"
+          }
+        },
+        {
+          "id": "replace-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "attach-receipt"
+              },
+              {
+                "click": "visit-picker-option-first"
+              }
+            ],
+            "waitFor": "replace-dialog"
+          }
+        },
+        {
+          "id": "thumb-zoom",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "receipt-thumb-zoom"
+              }
+            ],
+            "waitFor": "thumb-zoom-dialog"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "result-for-visit",
+      "url": "/receipt?state=result-for-visit",
+      "scenario": "receipt.result-for-visit",
+      "overlays": [
+        {
+          "id": "replace-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "attach-receipt"
+              }
+            ],
+            "waitFor": "replace-dialog"
+          }
+        },
+        {
+          "id": "receipt-attached-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "attach-receipt"
+              },
+              {
+                "click": "replace-confirm-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "thumb-zoom",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "receipt-thumb-zoom"
+              }
+            ],
+            "waitFor": "thumb-zoom-dialog"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "result-row-edit",
+      "url": "/receipt?state=result-row-edit",
+      "scenario": "receipt.result-row-edit",
+      "overlays": [
+        {
+          "id": "thumb-zoom",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "receipt-thumb-zoom"
+              }
+            ],
+            "waitFor": "thumb-zoom-dialog"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "error",
+      "url": "/receipt?state=error",
+      "scenario": "receipt.error",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "error-connection",
+      "url": "/receipt?state=error-connection",
+      "scenario": "receipt.error-connection",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "limit-reached",
+      "url": "/receipt?state=limit-reached",
+      "scenario": "receipt.limit-reached",
+      "overlays": [
+        {
+          "id": "visit-picker",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-menu-by-hand"
+              }
+            ],
+            "waitFor": "visit-picker-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "receipt",
+      "state": "login-required",
+      "url": "/receipt?state=login-required",
+      "scenario": "receipt.login-required",
+      "overlays": [
+        {
+          "id": "visit-picker",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-menu-by-hand"
+              }
+            ],
+            "waitFor": "visit-picker-sheet"
+          }
+        },
+        {
+          "id": "login-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "login-for-receipt"
+              }
+            ],
+            "waitFor": "login-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "search",
+      "state": "default",
+      "url": "/search?state=default",
+      "scenario": "search.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "search",
+      "state": "results",
+      "url": "/search?state=results",
+      "scenario": "search.results",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "search",
+      "state": "loading",
+      "url": "/search?state=loading",
+      "scenario": "search.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "search",
+      "state": "empty",
+      "url": "/search?state=empty",
+      "scenario": "search.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "place-detail",
+      "state": "default",
+      "url": "/place-detail?state=default",
+      "scenario": "place-detail.default",
+      "overlays": [
+        {
+          "id": "share-card",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "share-button"
+              }
+            ],
+            "waitFor": "share-card-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "place-detail",
+      "state": "loading",
+      "url": "/place-detail?state=loading",
+      "scenario": "place-detail.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "place-detail",
+      "state": "empty",
+      "url": "/place-detail?state=empty",
+      "scenario": "place-detail.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "place-detail",
+      "state": "share-fallback",
+      "url": "/place-detail?state=share-fallback",
+      "scenario": "place-detail.share-fallback",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "default",
+      "url": "/settings?state=default",
+      "scenario": "settings.default",
+      "overlays": [
+        {
+          "id": "export-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "export-button"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        },
+        {
+          "id": "delete-all-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              }
+            ],
+            "waitFor": "delete-all-dialog"
+          }
+        },
+        {
+          "id": "delete-all-final",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-all-next"
+              }
+            ],
+            "waitFor": "delete-all-final-dialog"
+          }
+        },
+        {
+          "id": "app-soon-notification",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "notification-row"
+              }
+            ],
+            "waitFor": "app-soon-dialog"
+          }
+        },
+        {
+          "id": "delete-all-done-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-all-next"
+              },
+              {
+                "click": "delete-all-final-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "export-before-delete-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "export-before-delete"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "policy-notice",
+      "url": "/settings?state=policy-notice",
+      "scenario": "settings.policy-notice",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "signed-in",
+      "url": "/settings?state=signed-in",
+      "scenario": "settings.signed-in",
+      "overlays": [
+        {
+          "id": "logout-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "logout-button"
+              }
+            ],
+            "waitFor": "logout-dialog"
+          }
+        },
+        {
+          "id": "logout-erase-warning",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "logout-button"
+              },
+              {
+                "click": "logout-erase-option"
+              }
+            ],
+            "waitFor": "logout-erase-warning"
+          }
+        },
+        {
+          "id": "logout-done-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "logout-button"
+              },
+              {
+                "click": "logout-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "delete-account-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-account-button"
+              }
+            ],
+            "waitFor": "delete-account-dialog"
+          }
+        },
+        {
+          "id": "delete-account-final",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-account-button"
+              },
+              {
+                "click": "delete-account-next"
+              }
+            ],
+            "waitFor": "delete-account-final-dialog"
+          }
+        },
+        {
+          "id": "delete-account-done-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-account-button"
+              },
+              {
+                "click": "delete-account-next"
+              },
+              {
+                "click": "delete-account-final-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "export-before-delete-account-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-account-button"
+              },
+              {
+                "click": "export-before-delete-account"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        },
+        {
+          "id": "delete-all-confirm-signed-in",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              }
+            ],
+            "waitFor": "delete-all-dialog"
+          }
+        },
+        {
+          "id": "delete-all-final-signed-in",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-all-next"
+              }
+            ],
+            "waitFor": "delete-all-final-dialog"
+          }
+        },
+        {
+          "id": "delete-all-done-toast-signed-in",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-all-next"
+              },
+              {
+                "click": "delete-all-final-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "export-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "export-button"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "signed-in-sync-pending",
+      "url": "/settings?state=signed-in-sync-pending",
+      "scenario": "settings.signed-in-sync-pending",
+      "overlays": [
+        {
+          "id": "logout-confirm-sync-pending",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "logout-button"
+              }
+            ],
+            "waitFor": "logout-dialog"
+          }
+        },
+        {
+          "id": "logout-erase-warning-sync-pending",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "logout-button"
+              },
+              {
+                "click": "logout-erase-option"
+              }
+            ],
+            "waitFor": "logout-erase-warning"
+          }
+        },
+        {
+          "id": "delete-all-confirm-kept",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              }
+            ],
+            "waitFor": "delete-all-dialog"
+          }
+        },
+        {
+          "id": "sync-now-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "sync-now"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "signed-in-expired",
+      "url": "/settings?state=signed-in-expired",
+      "scenario": "settings.signed-in-expired",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "account-deleted",
+      "url": "/settings?state=account-deleted",
+      "scenario": "settings.account-deleted",
+      "overlays": [
+        {
+          "id": "export-deleted-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "export-deleted"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        },
+        {
+          "id": "erase-deleted-confirm",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "erase-deleted-button"
+              }
+            ],
+            "waitFor": "erase-deleted-dialog"
+          }
+        },
+        {
+          "id": "erase-deleted-final",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "erase-deleted-button"
+              },
+              {
+                "click": "erase-deleted-next"
+              }
+            ],
+            "waitFor": "erase-deleted-final-dialog"
+          }
+        },
+        {
+          "id": "erase-deleted-done-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "erase-deleted-button"
+              },
+              {
+                "click": "erase-deleted-next"
+              },
+              {
+                "click": "erase-deleted-final-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "export-before-erase-deleted-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "erase-deleted-button"
+              },
+              {
+                "click": "export-before-erase-deleted"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "settings",
+      "state": "signed-in-delete-failed",
+      "url": "/settings?state=signed-in-delete-failed",
+      "scenario": "settings.signed-in-delete-failed",
+      "overlays": [
+        {
+          "id": "delete-account-failed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-account-button"
+              },
+              {
+                "click": "delete-account-next"
+              },
+              {
+                "click": "delete-account-final-ok"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "policy-document",
+      "state": "default",
+      "url": "/policy-document?state=default",
+      "scenario": "policy-document.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "policy-document",
+      "state": "notice",
+      "url": "/policy-document?state=notice",
+      "scenario": "policy-document.notice",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "policy-document",
+      "state": "terms",
+      "url": "/policy-document?state=terms",
+      "scenario": "policy-document.terms",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "default",
+      "url": "/map?state=default",
+      "scenario": "map.default",
+      "overlays": [
+        {
+          "id": "pin-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "map-pin-first"
+              }
+            ],
+            "waitFor": "pin-sheet"
+          }
+        },
+        {
+          "id": "unplaced-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "unplaced-line"
+              }
+            ],
+            "waitFor": "unplaced-sheet"
+          }
+        },
+        {
+          "id": "cluster-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "map-cluster-same"
+              }
+            ],
+            "waitFor": "cluster-sheet"
+          }
+        },
+        {
+          "id": "place-moved-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "unplaced-line"
+              },
+              {
+                "click": "change-place-from-map"
+              },
+              {
+                "click": "candidate-row-first"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "locate-denied",
+      "url": "/map?state=locate-denied",
+      "scenario": "map.locate-denied",
+      "overlays": [
+        {
+          "id": "location-denied",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "current-location-button"
+              }
+            ],
+            "waitFor": "location-denied-dialog"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "locate-unsupported",
+      "url": "/map?state=locate-unsupported",
+      "scenario": "map.locate-unsupported",
+      "overlays": [
+        {
+          "id": "location-unsupported-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "current-location-button"
+              }
+            ],
+            "waitFor": "location-unsupported-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "locate-out-of-range",
+      "url": "/map?state=locate-out-of-range",
+      "scenario": "map.locate-out-of-range",
+      "overlays": [
+        {
+          "id": "location-out-of-range-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "current-location-button"
+              }
+            ],
+            "waitFor": "location-out-of-range-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "all-unplaced",
+      "url": "/map?state=all-unplaced",
+      "scenario": "map.all-unplaced",
+      "overlays": [
+        {
+          "id": "unplaced-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "unplaced-line"
+              }
+            ],
+            "waitFor": "unplaced-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "loading",
+      "url": "/map?state=loading",
+      "scenario": "map.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "empty",
+      "url": "/map?state=empty",
+      "scenario": "map.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "error",
+      "url": "/map?state=error",
+      "scenario": "map.error",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "revisit-notification",
+      "state": "default",
+      "url": "/revisit-notification?state=default",
+      "scenario": "revisit-notification.default",
+      "overlays": [
+        {
+          "id": "notification-actions",
+          "kind": "popover",
+          "open": {
+            "steps": [
+              {
+                "click": "notification-expand"
+              }
+            ],
+            "waitFor": "notification-actions"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "revisit-notification",
+      "state": "rated",
+      "url": "/revisit-notification?state=rated",
+      "scenario": "revisit-notification.rated",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "nearby",
+      "state": "default",
+      "url": "/nearby?state=default",
+      "scenario": "nearby.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "nearby",
+      "state": "ask-location",
+      "url": "/nearby?state=ask-location",
+      "scenario": "nearby.ask-location",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "nearby",
+      "state": "loading",
+      "url": "/nearby?state=loading",
+      "scenario": "nearby.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "nearby",
+      "state": "empty",
+      "url": "/nearby?state=empty",
+      "scenario": "nearby.empty",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "nearby",
+      "state": "no-location",
+      "url": "/nearby?state=no-location",
+      "scenario": "nearby.no-location",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "nearby",
+      "state": "no-coords",
+      "url": "/nearby?state=no-coords",
+      "scenario": "nearby.no-coords",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "nearby",
+      "state": "no-places",
+      "url": "/nearby?state=no-places",
+      "scenario": "nearby.no-places",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "default",
+      "url": "/login?state=default",
+      "scenario": "login.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "loading",
+      "url": "/login?state=loading",
+      "scenario": "login.loading",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "cancelled",
+      "url": "/login?state=cancelled",
+      "scenario": "login.cancelled",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "error",
+      "url": "/login?state=error",
+      "scenario": "login.error",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "migrate",
+      "url": "/login?state=migrate",
+      "scenario": "login.migrate",
+      "overlays": [
+        {
+          "id": "skip-migrate-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "skip-migrate"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "migrating",
+      "url": "/login?state=migrating",
+      "scenario": "login.migrating",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "migrate-error",
+      "url": "/login?state=migrate-error",
+      "scenario": "login.migrate-error",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "login",
+      "state": "migrate-done",
+      "url": "/login?state=migrate-done",
+      "scenario": "login.migrate-done",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    }
+  ]
+}

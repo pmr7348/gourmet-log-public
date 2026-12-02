@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "VA-007",
+  "phase": "audit",
+  "screen": "login",
+  "state": "default",
+  "overlay": "app-soon-login",
+  "url": "/login?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "measuredAt": "2026-11-08T05:35:20.840Z",
+  "screenshot": "design/04-build/evidence/VA-007--login--default--app-soon-login@mobile--audit.png",
+  "elements": [
+    {
+      "selector": ".confirm-dialog__title",
+      "index": 0,
+      "tag": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "text": "앱 출시 준비중이에요",
+      "disabled": false,
+      "rect": {
+        "x": 43.5,
+        "y": 332,
+        "width": 303,
+        "height": 30
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 49.5,
+            "y": 347
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 39.5,
+            "y": 347
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": ".confirm-dialog__body",
+      "index": 0,
+      "tag": "p#_r_2_-description.seed-content-dialog__description.seed-content-dialog__description--size_medium",
+      "text": "지금은 계정 없이 쓰는 중이에요. 기록은 이 브라우저에 그대로 남아요",
+      "disabled": false,
+      "rect": {
+        "x": 43.5,
+        "y": 368,
+        "width": 303,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "p#_r_2_-description.seed-content-dialog__description.seed-content-dialog__description--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 49.5,
+            "y": 390
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 39.5,
+            "y": 390
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=app-soon-close]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "text": "닫기",
+      "disabled": false,
+      "rect": {
+        "x": 43.5,
+        "y": 460,
+        "width": 303,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 49.5,
+            "y": 486
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 39.5,
+            "y": 486
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 16,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

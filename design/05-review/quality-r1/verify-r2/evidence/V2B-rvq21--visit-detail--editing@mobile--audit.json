@@ -1,0 +1,290 @@
+{
+  "tool": "measure",
+  "tag": "V2B-rvq21",
+  "phase": "audit",
+  "screen": "visit-detail",
+  "state": "editing",
+  "overlay": null,
+  "url": "/visit-detail?state=editing",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:14:01.887Z",
+  "screenshot": "design/04-build/evidence/V2B-rvq21--visit-detail--editing@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=edit-line-0]",
+      "index": 0,
+      "tag": "div.seed-box",
+      "text": "메뉴 이름 지우기 수량 단가 원",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 226,
+        "width": 356,
+        "height": 228
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "label#field:_r_5_:label.seed-field-label__root.seed-field-label__root--weight_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 340
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 340
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=edit-line-delete]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "지우기",
+      "disabled": false,
+      "rect": {
+        "x": 101.6,
+        "y": 239,
+        "width": 88,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 107.6,
+            "y": 263
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 97.6,
+            "y": 263
+          },
+          "rgb": "rgb(34, 32, 28)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "[data-testid=edit-line-delete]",
+      "index": 1,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "지우기",
+      "disabled": false,
+      "rect": {
+        "x": 101.6,
+        "y": 483,
+        "width": 88,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 107.6,
+            "y": 507
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 97.6,
+            "y": 507
+          },
+          "rgb": "rgb(34, 32, 28)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "[data-testid=edit-line-0] label",
+      "index": 0,
+      "tag": "label#field:_r_5_:label.seed-field-label__root.seed-field-label__root--weight_medium",
+      "text": "메뉴 이름",
+      "disabled": false,
+      "rect": {
+        "x": 32,
+        "y": 252,
+        "width": 69.6,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "label#field:_r_5_:label.seed-field-label__root.seed-field-label__root--weight_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 38,
+            "y": 263
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 28,
+            "y": 263
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=edit-line-0] label",
+      "index": 1,
+      "tag": "label#field:_r_7_:label.seed-field-label__root.seed-field-label__root--weight_medium",
+      "text": "수량",
+      "disabled": false,
+      "rect": {
+        "x": 32,
+        "y": 359,
+        "width": 32,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "label#field:_r_7_:label.seed-field-label__root.seed-field-label__root--weight_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 38,
+            "y": 370
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 28,
+            "y": 370
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=edit-line-0] label",
+      "index": 2,
+      "tag": "label#field:_r_9_:label.seed-field-label__root.seed-field-label__root--weight_medium",
+      "text": "단가",
+      "disabled": false,
+      "rect": {
+        "x": 140,
+        "y": 359,
+        "width": 32,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "label#field:_r_9_:label.seed-field-label__root.seed-field-label__root--weight_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 146,
+            "y": 370
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 136,
+            "y": 370
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

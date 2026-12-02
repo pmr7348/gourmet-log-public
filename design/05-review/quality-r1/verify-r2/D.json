@@ -1,0 +1,455 @@
+{
+  "group": "D",
+  "round": "quality-r1 verify-r2",
+  "reviewedAt": "2026-11-08",
+  "captureHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "currentHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "scope": "map · revisit-notification · nearby (Polish · 인터랙션/모션 제외)",
+  "reviewed": [
+    {
+      "target": "map.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 3,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--default@mobile.png",
+        "design/04-build/captures/map--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.default.pin-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--default--pin-sheet@mobile.png",
+        "design/04-build/captures/map--default--pin-sheet@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--loading@mobile.png",
+        "design/04-build/captures/map--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--empty@mobile.png",
+        "design/04-build/captures/map--empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.error",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--error@mobile.png",
+        "design/04-build/captures/map--error@mobile-min.png"
+      ]
+    },
+    {
+      "target": "revisit-notification.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/revisit-notification--default@mobile.png",
+        "design/04-build/captures/revisit-notification--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "revisit-notification.default.notification-actions",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/revisit-notification--default--notification-actions@mobile.png",
+        "design/04-build/captures/revisit-notification--default--notification-actions@mobile-min.png"
+      ]
+    },
+    {
+      "target": "revisit-notification.rated",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/revisit-notification--rated@mobile.png",
+        "design/04-build/captures/revisit-notification--rated@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--default@mobile.png",
+        "design/04-build/captures/nearby--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.ask-location",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--ask-location@mobile.png",
+        "design/04-build/captures/nearby--ask-location@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--loading@mobile.png",
+        "design/04-build/captures/nearby--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--empty@mobile.png",
+        "design/04-build/captures/nearby--empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.no-location",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--no-location@mobile.png",
+        "design/04-build/captures/nearby--no-location@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.no-places",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/nearby--no-places@mobile.png",
+        "design/04-build/captures/nearby--no-places@mobile-min.png"
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "id": "rv-q07",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/map--default@mobile.png",
+        "design/04-build/captures/map--default@mobile-min.png",
+        "design/04-build/captures/map--loading@mobile.png",
+        "design/04-build/captures/map--loading@mobile-min.png",
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-map--map--default@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-map--map--default@mobile-min--audit.json"
+      ],
+      "note": "지도 판(map-plate) 아래 끝 895.4 ≥ 칸(map-canvas) 아래 844 (390), 826.1 ≥ 800 (360), 위 0 — 측정. 캡처에서도 두 크기 모두 지도가 칸 끝까지 이어지고 빈 종이 면 없음. 640~900 구간 블록·길이 같은 문법으로 이어짐. loading 도 같음"
+    },
+    {
+      "id": "rv-q11",
+      "status": "fixed",
+      "evidence": [
+        "src/screens/map/index.tsx 48~67줄 (코드 확인)",
+        "design/03-rules/content.json screens.map.default.location-*"
+      ],
+      "note": "미지원 → 토스트 「이 브라우저에서는 내 위치를 알 수 없어요」, 권한 거부 → 확인 창 「내 위치를 알 수 없어요」, 범위 밖 → 토스트 「지금 위치가 지도 밖이에요」 세 갈래 모두 코드와 문구 키가 있음. 단 셋 다 screens.json overlays 에 없어 캡처되지 않았으므로 화면으로는 보지 못했다(V2D-004). 거부 창의 「위치 허용하기」가 같은 거부로 다시 돌아오는 문제는 V2D-003"
+    },
+    {
+      "id": "rv-q33",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/map--default--pin-sheet@mobile.png",
+        "design/04-build/captures/map--default--pin-sheet@mobile-min.png"
+      ],
+      "note": "시트가 열리면 뒤로 · 「미식 지도」 · 현재 위치 버튼이 지도와 함께 딤 아래로 어두워짐 (두 크기)"
+    },
+    {
+      "id": "rv-q34",
+      "status": "partial",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-map--map--default@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-map--map--default@mobile-min--audit.json",
+        "design/04-build/captures/map--default@mobile.png",
+        "design/04-build/captures/map--loading@mobile.png"
+      ],
+      "note": "좋아진 것: 라벨에 종이색 테두리(halo)가 생겨 「을지로」가 길 선 위에서도 읽힘 · 삼청수제비 핀이 삼청동 아래로 옮겨짐. 남은 것: 핀을 옮긴 결과 「삼청동 들기…」 말풍선이 「북촌」 라벨을 가림(V2D-001, 회귀) · 「삼청동 들기름막국수」 핀(72%, 25%)이 종로 길 위에 있어 「삼청동」 라벨(64%, 9.8%)과 여전히 멂 · 「북촌」 라벨 위로 블록 윤곽선이 지나감(map.loading 에서 보임, 눈대중) · 광화문·삼청동·명동은 여전히 흰 블록 안(눈대중)"
+    },
+    {
+      "id": "rv-q53",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/map--error@mobile.png"
+      ],
+      "note": "Polish — 이번 범위 밖 (build-log 「하지 않은 것」). 판정만 기록, 지적하지 않음"
+    },
+    {
+      "id": "rv-q54",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/map--empty@mobile.png"
+      ],
+      "note": "Polish — 이번 범위 밖. 판정만 기록, 지적하지 않음"
+    },
+    {
+      "id": "rv-q35",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/revisit-notification--rated@mobile.png",
+        "design/04-build/captures/revisit-notification--rated@mobile-min.png",
+        "design/03-rules/content.json screens.revisit-notification.rated.rated-note"
+      ],
+      "note": "완료 상자가 「좋음 평가를 남겼어요」 한 문장(「평가」 한 번)으로 바뀜 · rated 에도 「알림이 왔을 때 보이는 모습의 예시예요」가 버튼 아래에 보임 (두 크기). 제안 문장(「좋음으로 남겼어요」)과 글자는 다르지만 지적한 중복은 없어짐"
+    },
+    {
+      "id": "rv-q36",
+      "status": "partial",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-nearby-empty--nearby--empty@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-nearby-empty--nearby--empty@mobile-min--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-map-empty--map--empty@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-map-empty--map--empty@mobile-min--audit.json",
+        "design/04-build/captures/nearby--empty@mobile.png"
+      ],
+      "note": "고쳐짐: 안내 「1km 안에는 가본 식당이 없어요」 18px 굵게 > 소제목 「가장 가까운 가본 식당」 14px 흐린 색 — 위계가 바로 섬. 하단 버튼이 map.empty 와 같은 자리(390: y 776 · 높이 52 → 아래 여백 16 / 360: y 732 → 16)로 맞음 — 측정. 남음: 안내는 가운데 정렬(x 64.8, 390) 인데 소제목은 왼쪽(x 17)이라 정렬이 여전히 섞인다. 코드는 소제목에 textAlign:center 를 줬지만(src/screens/nearby/index.tsx 141줄) 글자 상자가 내용 폭(140.8)이라 실제로는 왼쪽에 붙어 나온다 — 의도와 화면이 다름"
+    },
+    {
+      "id": "rv-q37",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-nearby-default--nearby--default@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2D-nearby-default--nearby--default@mobile-min--audit.json",
+        "design/04-build/captures/nearby--default@mobile.png",
+        "design/04-build/captures/nearby--default@mobile-min.png"
+      ],
+      "note": "「방금 위치로 다시 찾기」가 안내 줄 오른쪽 끝 ghost 버튼(앞에 위치 아이콘 · 높이 48)으로 바뀜. 360 에서도 안내 줄(끝 x 165.8)과 버튼(시작 x 184.2)이 한 줄에 겹치지 않음 — 측정"
+    },
+    {
+      "id": "rv-q12",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/nearby--no-places@mobile.png",
+        "design/04-build/captures/nearby--no-places@mobile-min.png"
+      ],
+      "note": "이 묶음 범위(nearby.no-places, 출처 VD-009)만 판정: 본문이 두 크기 모두 「식당을 정하지 못한 방문이 2건 / 있어요. 식당을 정하면 여기에 보여요」로 여전히 문장 가운데서 꺾인다. rv-q12 의 다른 화면은 다른 묶음 몫"
+    },
+    {
+      "id": "rv-q55",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/nearby--empty@mobile.png"
+      ],
+      "note": "Polish — 이번 범위 밖. 판정만 기록, 지적하지 않음"
+    }
+  ],
+  "issues": [
+    {
+      "id": "V2D-001",
+      "target": "map.default · map.default.pin-sheet",
+      "size": "both",
+      "area": "visual",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:A",
+        "usability:정확성",
+        "prd"
+      ],
+      "symptom": "rv-q34 로 「삼청동 들기름막국수」 핀을 (72%, 25%) 로 옮긴 뒤 그 상호 말풍선 「삼청동 들기…」가 동네 라벨 「북촌」을 가린다 — 라벨 면적 384 중 174(45%, 390) · 266(69%, 360) 이 말풍선에 덮여 「촌」 한 글자만 말풍선 오른쪽에 삐져나와 「삼청동 들기… 촌」처럼 읽힌다. 같은 말풍선이 바로 위 「삼청수제비」 핀 원(지름 28)과도 겹친다 59(390) · 171(360). design-rules 13-9 「라벨끼리 · 핀과 겹치지 않는다」 위반. 1라운드(VD-003)에는 없던 겹침 — 회귀. 측정: design/05-review/quality-r1/verify-r2/evidence/V2D-map--map--default@mobile--audit.json · design/05-review/quality-r1/verify-r2/evidence/V2D-map--map--default@mobile-min--audit.json (pin-name-bubble · data-map-label · map-pin 상자 교차 계산)",
+      "suggestion": "핀 좌표를 북촌 라벨과 말풍선 높이(24+4)만큼 떨어진 자리로 옮기거나(예: 들기름막국수 핀을 삼청동 블록 안 · 북촌 라벨 위쪽 블록으로), 말풍선이 라벨과 겹치면 말풍선을 핀 아래/옆으로 뒤집는 규칙을 더한다. 겹침 검사(말풍선 ↔ 라벨 ↔ 핀 상자)를 390 · 360 둘 다에서 measure 로 확인",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V2D-003",
+      "target": "map.default (현재 위치 거부 창)",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "tags": [
+        "usability:오류회복성",
+        "usability:행동유도성"
+      ],
+      "symptom": "rv-q11 로 생긴 거부 안내 창의 오른쪽 버튼 「위치 허용하기」가 locate() 를 다시 부른다(src/screens/map/index.tsx 193~196줄 — 코드 확인). 브라우저에서 위치를 거부해 둔 상태면 getCurrentPosition 이 곧바로 다시 PERMISSION_DENIED 로 끝나 같은 창이 다시 뜬다. 본문은 「브라우저 설정에서 … 바꾸면」이라고 하는데 버튼 이름은 이 자리에서 허용할 수 있는 것처럼 읽혀, 눌러도 같은 창으로 돌아오는 고리가 된다 (화면 캡처 없음 — 동작 추론)",
+      "suggestion": "거부가 굳은 경우(permissions.query 가 denied)에는 버튼을 「확인」 하나로 두거나 「설정 방법 보기」로 바꾸고, 허용 버튼은 아직 묻지 않은(prompt) 경우에만 둔다. nearby 의 거부 처리와 같은 방식으로 맞춘다",
+      "owner": "prototype-builder · ux-writer",
+      "designFileChange": true,
+      "designFiles": [
+        "design/03-rules/content.json (버튼 문구를 바꾸면)"
+      ]
+    },
+    {
+      "id": "V2D-004",
+      "target": "map.default (location-denied-dialog · location-unsupported-toast · location-out-of-range-toast)",
+      "size": "both",
+      "area": "contract",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:E",
+        "llm-inferred"
+      ],
+      "symptom": "rv-q11 로 새로 생긴 겹침 화면 셋(거부 확인 창 · 미지원 토스트 · 범위 밖 토스트)이 screens.json 의 map.default overlays · routes.json 에 없다(routes.json map.default overlays 는 pin-sheet 하나). 그래서 캡처 · measure · 검수에서 빠졌고, 이번 검증도 코드만 읽고 판정했다",
+      "suggestion": "structure-builder 가 map.default overlays 에 세 겹침 화면을 더하고(여는 조작은 geolocation 목업), prototype-builder 가 routes.json · 캡처에 반영해 다음 라운드에 화면으로 확인한다",
+      "owner": "structure-builder · prototype-builder",
+      "designFileChange": true,
+      "designFiles": [
+        "design/02-structure/screens.json (map.default overlays)"
+      ]
+    },
+    {
+      "id": "V2D-002",
+      "target": "nearby.default ↔ map.default",
+      "size": "both",
+      "area": "data",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:I",
+        "usability:정확성"
+      ],
+      "symptom": "근처 목록은 「삼청동 근처」 기준 을지면옥 210m · 삼청동 들기름막국수 720m · 북촌손만두 880m 인데, 지도에서는 을지면옥이 청계천 건너 을지로(핀 72%, 46.5%)에 있고 들기름막국수(72%, 25%) · 북촌손만두(84%, 25%)가 삼청동 쪽에 훨씬 가깝다. 거리 목업(src/mocks/data/db.ts distance)은 고정값이고 이번에 핀 좌표만 상호의 동네로 옮겨(rv-q34) 두 화면의 가까운 순서가 서로 맞지 않는다 (좌표 비교는 목업 값 기준, 실제 m 환산은 하지 않음)",
+      "suggestion": "근처 거리 목업을 지도 핀 좌표와 「삼청동 근처」 기준점에서 계산하도록 맞춘다(rv-q09 에서 쓴 화면 % → m 환산과 같은 방법)",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    }
+  ]
+}

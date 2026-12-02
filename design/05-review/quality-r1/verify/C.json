@@ -1,0 +1,741 @@
+{
+  "group": "C",
+  "reviewed": [
+    {
+      "target": "search.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "search--default@mobile.png",
+        "search--default@mobile-min.png"
+      ],
+      "evidence": "최근 검색어 칩 안에 글자 쪽 알약이 하나 더 그려짐(VC-003) · 검색 칸 안내 글자 연함(Q-107 later) · 뒤로 가기와 검색 칸 세로 어긋남 남음(Q-106 later)"
+    },
+    {
+      "target": "search.results",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "search--results@mobile.png",
+        "search--results@mobile-min.png"
+      ],
+      "evidence": "「식당」·「방문」 구역 머리, 식당 줄 끝 › , 「식당 1곳 · 방문 3건」, 사진 없음 칸은 종이 면+그릇. 식당 줄 아래 구분선만 화면 끝까지 닿음(VC-012)"
+    },
+    {
+      "target": "search.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "search--loading@mobile.png",
+        "search--loading@mobile-min.png"
+      ],
+      "evidence": "뼈대에 필터 탭·결과 수·구역 머리·월 머리·날짜 열이 여전히 없고 썸네일이 왼쪽 여백에 바로 붙음 (Q-028 C-024 안 고쳐짐)"
+    },
+    {
+      "target": "search.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "search--empty@mobile.png",
+        "search--empty@mobile-min.png"
+      ],
+      "evidence": "검색어를 되짚는 제목 · 안내 · 수첩+돋보기 새 그림 · 하단 바의 「검색어 지우기」 · 입력 칸 ×"
+    },
+    {
+      "target": "place-detail.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "place-detail--default@mobile.png",
+        "place-detail--default@mobile-min.png"
+      ],
+      "evidence": "메타 줄에 분류 · 「지도에서 보기」 · 메뉴는 작은 배지(24 높이) · 하단 「한 장으로 공유하기」. 「지도에서 보기」와 메뉴 구역 머리 사이가 넓게 빔(VC-013)"
+    },
+    {
+      "target": "place-detail.default.share-card",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "place-detail--default--share-card@mobile.png",
+        "place-detail--default--share-card@mobile-min.png"
+      ],
+      "evidence": "「공유하기」 주 버튼 + 「이미지로 저장」 보조 · 「평가 좋음」 · 「금액은 넣지 않았어요」. 로고 알약 오른쪽 여백 넓음(Q-109 later) · 사진 없는 식당의 「사진 고르기」 누름 처리 없음(Q-003 일부)"
+    },
+    {
+      "target": "place-detail.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "place-detail--loading@mobile.png",
+        "place-detail--loading@mobile-min.png"
+      ],
+      "evidence": "사진 뼈대 356×267(4:3), 이름 뼈대 y351 ↔ 실제 이름 y359(차이 8, 전엔 45) · 로딩 문장 빠짐. 하단 공유 바 · 메뉴 배지 · 방문 행 모양 뼈대 없음 — 측정: design/05-review/quality-r1/verify/evidence/VC-pdl--place-detail--loading@mobile--audit.json · VC-pd--place-detail--default@mobile--audit.json"
+    },
+    {
+      "target": "place-detail.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "place-detail--empty@mobile.png",
+        "place-detail--empty@mobile-min.png"
+      ],
+      "evidence": "빈 접시 + 찢긴 영수증 새 그림 · 「이 식당 기록을 찾을 수 없어요 / 지운 기록일 수 있어요. 기록함에서 다시 골라 주세요」 · 하단 바 「기록함으로」"
+    },
+    {
+      "target": "place-detail.share-fallback",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "place-detail--share-fallback@mobile.png",
+        "place-detail--share-fallback@mobile-min.png"
+      ],
+      "evidence": "제목 「이미지로 저장」 · 이유 안내 · 금액 곁글 · 하단 「이미지로 저장」. 390 에서 안내가 「이미지로 / 저장한 뒤」로 갈림(VC-007)"
+    },
+    {
+      "target": "settings.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "settings--default@mobile.png",
+        "settings--default@mobile-min.png"
+      ],
+      "evidence": "정보 구역(처리방침 › · 약관 › · 문의 외부 링크 · 버전 값) · 서비스 소개 줄 › · 구역 머리↔첫 줄 12. 저장 안내 상자가 「브라우저 / 데이터」로 갈림(VC-006) · 버전 「0.0.0」(VC-008) · 내보내기 설명 형식 없음(Q-110 later)"
+    },
+    {
+      "target": "settings.default.export-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "settings--default--export-toast@mobile.png",
+        "settings--default--export-toast@mobile-min.png"
+      ],
+      "evidence": "띠 x16 폭 358(본문 17~373 과 맞음) · 아이콘 없음(13-4) · 파일 이름 가운데 「gourmet- / log-export.json」으로 꺾임(VC-005)"
+    },
+    {
+      "target": "settings.default.delete-all-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 3,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "settings--default--delete-all-confirm@mobile.png",
+        "settings--default--delete-all-confirm@mobile-min.png"
+      ],
+      "evidence": "버튼이 가로 두 칸이 아니라 세로로 쌓임(VC-001) · 내보내기 상자가 창 양끝까지 닿음(VC-002) · 「계속 지우기」 · 버튼 사이 8 · 취소 윤곽 보임"
+    },
+    {
+      "target": "settings.default.delete-all-final",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 3,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "settings--default--delete-all-final@mobile.png",
+        "settings--default--delete-all-final@mobile-min.png"
+      ],
+      "evidence": "설명 390 한 줄 · 360 「지우면 기록함이 비고, / 되돌릴 수 없어요」 고르게. VC-001 · VC-002 같음"
+    },
+    {
+      "target": "settings.default.app-soon-notification",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 3
+      },
+      "files": [
+        "settings--default--app-soon-notification@mobile.png",
+        "settings--default--app-soon-notification@mobile-min.png"
+      ],
+      "evidence": "두 문장이 마침표 없이 이어지고 「쓸 / 수 있어요」로 갈림(VC-004)"
+    },
+    {
+      "target": "settings.default.delete-all-done-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "settings--default--delete-all-done-toast@mobile.png",
+        "settings--default--delete-all-done-toast@mobile-min.png"
+      ],
+      "evidence": "새 겹침 화면 — home.empty 에 「기록을 모두 지웠어요」, 되돌리기 없음. 토스트 아래끝과 하단 바 안내 줄 사이 6(VC-009)"
+    },
+    {
+      "target": "policy-document.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "policy-document--default@mobile.png",
+        "policy-document--default@mobile-min.png"
+      ],
+      "evidence": "13-10 틀대로: 상단 뒤로+제목 · 문서 제목 → 시행일 muted → 구분선 → 조항 제목 + 본문 · 목록 · 조항 사이 넓은 간격 · 본문 하십시오체 마침표. 화면 높이 약 3,270(4화면 남짓)인데 목차 없음(VC-011) · [회사명] [시행일] 등 자리 표시 그대로(VC-010)"
+    },
+    {
+      "target": "policy-document.terms",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "policy-document--terms@mobile.png",
+        "policy-document--terms@mobile-min.png"
+      ],
+      "evidence": "처리방침과 같은 틀 · 같은 리듬. [회사명] [시행일] [공지 기간] 자리 표시 그대로(VC-010) · 목차 없음(VC-011)"
+    }
+  ],
+  "verify": [
+    {
+      "rootId": "Q-027",
+      "status": "fixed",
+      "evidence": "search--results@mobile.png · @mobile-min.png — 사진 없는 방문 칸이 점선 없는 종이 면 + 그릇 아이콘",
+      "note": "이 묶음 범위(C-023)만 판정"
+    },
+    {
+      "rootId": "Q-038",
+      "status": "fixed",
+      "evidence": "search--results · search--loading · search--empty (@mobile · @mobile-min) — 글자가 있으면 입력 칸 오른쪽에 ×(clear-query)",
+      "note": "C-019"
+    },
+    {
+      "rootId": "Q-039",
+      "status": "fixed",
+      "evidence": "search--empty@mobile.png — 「‘없는글자’로 찾은 기록이 없어요 / 상호명이나 메뉴 이름으로 찾아보세요」",
+      "note": "C-026. 식당 찾기 쪽(B-011)은 다른 묶음"
+    },
+    {
+      "rootId": "Q-070",
+      "status": "fixed",
+      "evidence": "search--default@mobile.png — 칩마다 ×(recent-delete 48×48), 머리 오른쪽 「모두 지우기」(recent-clear-all 높이 48) — 측정: design/05-review/quality-r1/verify/evidence/VC-chip--search--default@mobile--audit.json",
+      "note": "동작은 되나 칩 모양이 이중 알약으로 그려짐 → VC-003"
+    },
+    {
+      "rootId": "Q-071",
+      "status": "fixed",
+      "evidence": "search--default@mobile.png — 「최근 기록」 머리",
+      "note": ""
+    },
+    {
+      "rootId": "Q-072",
+      "status": "fixed",
+      "evidence": "search--default@mobile.png — 둘째 줄이 메뉴로 고정, 메뉴 없으면 「메뉴 기록 없음」",
+      "note": ""
+    },
+    {
+      "rootId": "Q-073",
+      "status": "fixed",
+      "evidence": "search--results@mobile.png — 「식당 1곳 · 방문 3건」",
+      "note": ""
+    },
+    {
+      "rootId": "Q-106",
+      "status": "later",
+      "evidence": "search--default@mobile.png — 뒤로 가기와 검색 칸 가운데 높이 차이 그대로(눈대중)",
+      "note": "다음 라운드"
+    },
+    {
+      "rootId": "Q-107",
+      "status": "later",
+      "evidence": "search--default@mobile.png — 안내 글자 여전히 연함(눈대중)",
+      "note": "다음 라운드"
+    },
+    {
+      "rootId": "Q-108",
+      "status": "later",
+      "evidence": "search--results@mobile.png — 맞은 글자 강조 없음",
+      "note": "다음 라운드"
+    },
+    {
+      "rootId": "Q-003",
+      "status": "partial",
+      "evidence": "place-detail--default--share-card@mobile.png — 「공유하기」 + 「이미지로 저장」 보조 · src/screens/place-detail/index.tsx send(): 카드 PNG 를 navigator.share({files}) 로 보내고 못 받으면 대체 화면, 보낸 뒤 시트 닫음 · saveImage(): 내려받기 + 저장 토스트",
+      "note": "남은 것: 사진 없는 식당에서만 보이는 「사진 고르기」(share-photo-pick)에 여전히 onClick 이 없다 — 제안대로 붙이거나 빼야 한다. 시트 닫기는 손잡이만(바깥 누르기 닫힘은 이번 범위 밖)"
+    },
+    {
+      "rootId": "Q-026",
+      "status": "fixed",
+      "evidence": "place-detail--empty@mobile.png · @mobile-min.png — 전용 그림(빈 접시 + 찢긴 영수증)으로 search.empty(수첩+돋보기)와 구분",
+      "note": "이 묶음 범위(C-035)만 판정"
+    },
+    {
+      "rootId": "Q-028",
+      "status": "partial",
+      "evidence": "place-detail--loading@mobile.png(사진 4:3 · 이름 차이 45→8 · 로딩 문장 없음 — VC-pdl · VC-pd 측정) / search--loading@mobile.png(날짜 열 · 월 머리 · 필터 탭 뼈대 없음)",
+      "note": "C-033 일부 고침(하단 공유 바 · 메뉴 · 방문 행 뼈대 없음), C-024 안 고쳐짐"
+    },
+    {
+      "rootId": "Q-031",
+      "status": "fixed",
+      "evidence": "place-detail--default@mobile.png 「한 장으로 공유하기」 · share-card 「공유하기」 · place-detail--empty 「이 식당 기록을 찾을 수 없어요」 · settings--default 「기록 모두 지우기」 ↔ 확인 창 「기록을 모두 지울까요?」",
+      "note": "C-027 · C-034 · C-042"
+    },
+    {
+      "rootId": "Q-036",
+      "status": "fixed",
+      "evidence": "place-detail--default@mobile.png — 메뉴가 Badge(24 높이, 테두리 없음) — 측정: design/05-review/quality-r1/verify/evidence/VC-pd--place-detail--default@mobile--audit.json · search--results 식당 줄 › · settings--default 서비스 소개 줄 ›",
+      "note": "C-022 · C-029 · C-038"
+    },
+    {
+      "rootId": "Q-040",
+      "status": "fixed",
+      "evidence": "search--empty@mobile.png · place-detail--empty@mobile.png — 단독 주 행동이 하단 바(y 776 부근, 눈대중) · design-rules 13-12 표 「단독 주 행동 자리」에 settings 예외 명시",
+      "note": "C-025 · C-041"
+    },
+    {
+      "rootId": "Q-048",
+      "status": "fixed",
+      "evidence": "place-detail--share-fallback@mobile.png — 제목 「이미지로 저장」 · 「이 브라우저에서는 바로 보낼 수 없어요. 이미지로 저장한 뒤 보내 주세요」 · 「금액은 넣지 않았어요」",
+      "note": ""
+    },
+    {
+      "rootId": "Q-074",
+      "status": "fixed",
+      "evidence": "place-detail--default@mobile.png — 「한식 · 냉면 · 3번 방문 · 마지막 방문 8월 19일」 + 「지도에서 보기」",
+      "note": ""
+    },
+    {
+      "rootId": "Q-075",
+      "status": "fixed",
+      "evidence": "place-detail--default--share-card@mobile.png · place-detail--share-fallback@mobile.png — 「평가 좋음」",
+      "note": ""
+    },
+    {
+      "rootId": "Q-109",
+      "status": "later",
+      "evidence": "place-detail--default--share-card@mobile.png — 로고 알약 오른쪽 빈 면 그대로(눈대중)",
+      "note": "다음 라운드"
+    },
+    {
+      "rootId": "Q-007",
+      "status": "partial",
+      "evidence": "settings--default--delete-all-confirm@mobile.png · delete-all-final@mobile.png — 버튼 사이 8(취소 y485~537, 계속 지우기 y545), 취소는 neutralOutline 윤곽 보임 — 측정: design/05-review/quality-r1/verify/evidence/VC-dialog--settings--default--delete-all-confirm@mobile--audit.json",
+      "note": "틈·윤곽은 고쳤으나 design-rules 13-1 「가로 두 칸 · 왼쪽 안전」과 달리 세로로 쌓인다(폭 303 둘이 위아래). ConfirmDialog 코드는 가로를 의도 — 렌더가 따르지 않음 → VC-001. 이 묶음 범위(C-046)만 판정"
+    },
+    {
+      "rootId": "Q-012",
+      "status": "fixed",
+      "evidence": "settings--default@mobile.png — 정보 구역 4줄 · policy-document--default/terms 캡처로 문서 화면 열림",
+      "note": "로그인 시트 링크(A-012)는 다른 묶음. 본문은 자리 표시([회사명] · [시행일] 등)가 남은 초안 → VC-010"
+    },
+    {
+      "rootId": "Q-020",
+      "status": "fixed",
+      "evidence": "settings--default--delete-all-done-toast@mobile.png · @mobile-min.png — 전체 지우기 뒤 home.empty 에 「기록을 모두 지웠어요」(되돌리기 없음)",
+      "note": "흐름 루트 — 이 묶음 화면(전체 지우기)만 확인"
+    },
+    {
+      "rootId": "Q-023",
+      "status": "fixed",
+      "evidence": "settings--default--app-soon-notification@mobile.png — 안 되는 일 + 지금 되는 일 두 문장, 출시 소식 받기 없음(결정대로)",
+      "note": "C-051. 두 문장 사이 마침표가 빠진 새 문제 → VC-004"
+    },
+    {
+      "rootId": "Q-029",
+      "status": "regressed",
+      "evidence": "settings--default--delete-all-final@mobile.png(한 줄 · 고침) / settings--default--app-soon-notification@mobile.png · @mobile-min.png(「쓸 / 수 있어요」)",
+      "note": "C-049 고침. C-050 은 전엔 390 에서 한 줄이었는데 문장이 늘며 두 크기 모두 구 가운데서 꺾임 → VC-004"
+    },
+    {
+      "rootId": "Q-035",
+      "status": "fixed",
+      "evidence": "settings--default--delete-all-confirm@mobile.png — 「계속 지우기」",
+      "note": "C-047"
+    },
+    {
+      "rootId": "Q-041",
+      "status": "fixed",
+      "evidence": "settings--default--delete-all-confirm · delete-all-final (@mobile · @mobile-min) — 설명 아래 「먼저 기록 내보내기」",
+      "note": "상자 배치 문제 → VC-002"
+    },
+    {
+      "rootId": "Q-076",
+      "status": "fixed",
+      "evidence": "서비스 머리 끝 623 → 첫 줄 635(12), 정보 머리 끝 953 → 첫 줄 965(12) — 측정: design/05-review/quality-r1/verify/evidence/VC-set--settings--default@mobile--audit.json",
+      "note": "권한 구역은 눈대중으로 같음"
+    },
+    {
+      "rootId": "Q-077",
+      "status": "fixed",
+      "evidence": "내보내기 띠 x16 · 폭 358 — 측정: design/05-review/quality-r1/verify/evidence/VC-etoast--settings--default--export-toast@mobile--audit.json · 13-4 대로 아이콘 없음",
+      "note": ""
+    },
+    {
+      "rootId": "Q-078",
+      "status": "fixed",
+      "evidence": "settings--default--export-toast@mobile.png — 「내려받기 폴더에 저장했어요 (gourmet-log-export.json)」",
+      "note": "줄바꿈 문제 → VC-005"
+    },
+    {
+      "rootId": "Q-090",
+      "status": "fixed",
+      "evidence": "settings--default--delete-all-confirm@mobile.png 에 토스트 없음 · src/ui/ConfirmDialog.tsx 가 열릴 때 dismissResultToast()",
+      "note": "흐름 루트 — 이 묶음 화면만 확인"
+    },
+    {
+      "rootId": "Q-110",
+      "status": "later",
+      "evidence": "settings--default@mobile.png — 「방문과 메뉴를 파일로 받아요」 그대로",
+      "note": "다음 라운드"
+    }
+  ],
+  "issues": [
+    {
+      "id": "VC-003",
+      "target": "search.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:H",
+        "usability:예측가능성",
+        "llm-inferred"
+      ],
+      "finding": "최근 검색어 칩(chip-pill 높이 50)이 바깥 알약 안에 글자 쪽 알약이 하나 더 그려져(테두리·그림자 둘) 칩 하나가 두 개의 버튼처럼 보인다. 지우기 ×(48×48)는 바깥 알약 오른쪽 칸 — 측정: design/05-review/quality-r1/verify/evidence/VC-chip--search--default@mobile--audit.json",
+      "suggestion": "글자 쪽 안쪽 테두리를 없애 한 알약 안에 글자 + × 가 들어가게 한다(SEED Chip + ChipSuffixIcon 한 겹). 눌림 영역 48 은 투명 패딩으로 유지",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-012",
+      "target": "search.results",
+      "size": "both",
+      "area": "visual",
+      "severity": "Polish",
+      "tags": [
+        "ui-detail:D",
+        "llm-inferred"
+      ],
+      "finding": "식당 결과 줄 아래 구분선만 화면 왼쪽 끝~오른쪽 끝까지 닿고, 월 머리 선 등 다른 선은 본문 여백 안에 있다(눈대중)",
+      "suggestion": "구분선을 본문 폭(좌우 global-gutter)에 맞추거나 구역 사이 간격으로 대신한다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-007",
+      "target": "place-detail.share-fallback",
+      "size": "390",
+      "area": "responsive",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙10"
+      ],
+      "finding": "390 에서 안내 상자 글이 「…보낼 수 없어요. 이미지로 / 저장한 뒤 보내 주세요」로 꺾여 「이미지로 저장」 구가 갈린다(360 은 문장 경계에서 꺾여 자연스럽다)",
+      "suggestion": "design-rules 13-7 대로 상자 글에 balance 가 실제로 먹는지 확인하고, 안 되면 두 문장을 줄마다 하나씩 두도록 줄바꿈 지점을 문장 경계로 고정한다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-013",
+      "target": "place-detail.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Polish",
+      "tags": [
+        "law:근접의 법칙",
+        "llm-inferred"
+      ],
+      "finding": "「지도에서 보기」(눌림 상자 y421~469) 아래 메뉴 구역 머리까지 상자 빈 패딩 + 구역 간격이 더해져, 글자 기준으로는 다른 구역 사이보다 눈에 띄게 넓게 빈다 — 측정: design/05-review/quality-r1/verify/evidence/VC-pd--place-detail--default@mobile--audit.json (머리 위치는 눈대중)",
+      "suggestion": "링크의 눌림 영역은 유지하되 아래 구역 간격을 그 패딩만큼 줄여 글자 사이 간격을 다른 구역과 같게 맞춘다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-001",
+      "target": "settings.default.delete-all-confirm · settings.default.delete-all-final",
+      "size": "both",
+      "area": "visual",
+      "severity": "Major",
+      "tags": [
+        "usability:일반화 가능성",
+        "law:제이콥의 법칙",
+        "ui-detail:D"
+      ],
+      "finding": "확인 창 두 버튼이 design-rules 13-1(가로 두 칸 같은 너비 · 왼쪽 안전 · 오른쪽 묻는 행동 · 세로로 쌓지 않음)과 달리 위아래로 쌓인다 — 「취소」 폭 303 y485, 「계속 지우기」 폭 303 y545. ConfirmDialog 코드는 가로를 의도하지만 SEED ContentDialog.Footer 의 세로 배치가 이긴다 — 측정: design/05-review/quality-r1/verify/evidence/VC-dialog--settings--default--delete-all-confirm@mobile--audit.json. 같은 부품을 쓰는 다른 확인 창(방문 지우기 · 나가기 · 예시 끝내기)도 같을 가능성이 크다",
+      "suggestion": "confirm-dialog__footer 에 가로 배치(HStack gap x2)를 확실히 걸고 버튼을 같은 너비로 둔다. 다른 묶음 확인 창 캡처도 함께 다시 본다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-002",
+      "target": "settings.default.delete-all-confirm · settings.default.delete-all-final",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D",
+        "ui-detail:C",
+        "law:공통 영역의 법칙"
+      ],
+      "finding": "「먼저 기록 내보내기」 상자가 창 안쪽 여백을 무시하고 창 양끝까지 닿는다 — 상자 x19.5 폭 351 = 창 x19.5 폭 351, 제목·버튼은 x43.5 폭 303. 한 줄 링크인데 상자 높이 76 이라 위아래가 빈다 — 측정: design/05-review/quality-r1/verify/evidence/VC-dialog--settings--default--delete-all-confirm@mobile--audit.json",
+      "suggestion": "상자를 창 안쪽 여백(x5) 안에 두어 제목·버튼과 왼쪽 선을 맞추고, 높이는 링크 눌림 영역(48) + 위아래 x2 정도로 줄인다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-004",
+      "target": "settings.default.app-soon-notification",
+      "size": "both",
+      "area": "writing",
+      "severity": "Major",
+      "tags": [
+        "writing:원칙7",
+        "writing:원칙10",
+        "ui-detail:G"
+      ],
+      "finding": "설명이 「알림 기능은 앱 출시 후에 쓸 수 있어요 알림이 없어도 방문 기록은 그대로 쓸 수 있어요」로 두 문장 사이 마침표 없이 붙어 한 문장처럼 읽힌다(프로젝트 규칙 「문장이 둘: 사이엔 마침표」 · 준비중 안내 창 사례 위반). 두 크기 모두 「쓸 / 수 있어요」로 구 가운데서 꺾인다. 코드(src/ui/AppSoonDialog.tsx)가 body 와 hint 를 빈칸 하나로 이어 붙인다. scan-all 안내도 같은 길을 탄다",
+      "suggestion": "두 문장을 마침표로 잇는 한 키(예: common.app-soon.body-notification)를 ux-writer 가 만들고 코드는 그 키만 쓴다. 또는 두 문장을 줄마다 하나씩 둔다",
+      "owner": "ux-writer · prototype-builder",
+      "designFiles": true
+    },
+    {
+      "id": "VC-005",
+      "target": "settings.default.export-toast",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙10"
+      ],
+      "finding": "내보내기 토스트(높이 58, 두 줄)가 파일 이름 가운데 하이픈에서 「(gourmet- / log-export.json)」으로 꺾인다 — 측정: design/05-review/quality-r1/verify/evidence/VC-etoast--settings--default--export-toast@mobile--audit.json",
+      "suggestion": "파일 이름 덩어리에 줄바꿈 금지를 걸어 둘째 줄로 통째로 내리거나, 「내려받기 폴더에 저장했어요」 한 줄 + 파일 이름 둘째 줄로 나눈다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-006",
+      "target": "settings.default",
+      "size": "both",
+      "area": "responsive",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "finding": "저장 안내 상자(local-storage-note) 글이 「…저장돼요. 브라우저 / 데이터를 지우면 함께 사라져요」로 「브라우저 데이터」를 갈라 꺾인다. 글 폭 274.8 로 상자 안쪽 폭을 다 쓰지 않는다 — 측정: design/05-review/quality-r1/verify/evidence/VC-soon--settings--default--app-soon-notification@mobile--audit.json(같은 상자 description 줄)",
+      "suggestion": "design-rules 13-7 대로 두 문장을 줄마다 하나씩 두거나 문장 경계에서 꺾이게 한다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-008",
+      "target": "settings.default",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "llm-inferred"
+      ],
+      "finding": "앱 버전 줄 값이 「0.0.0」 — 출시 화면에서 자리 표시 값으로 보인다 — 측정: design/05-review/quality-r1/verify/evidence/VC-set--settings--default@mobile--audit.json(version-value)",
+      "suggestion": "package.json 버전을 출시 번호로 올리거나 빌드 때 실제 버전을 넣는다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-009",
+      "target": "settings.default.delete-all-done-toast",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "law:근접의 법칙"
+      ],
+      "finding": "도착한 home.empty 에서 토스트 아래끝(y744)과 하단 바 안내 줄(pick-hint y750) 사이가 6 이라 토스트가 바에 붙어 보인다. 13-4 는 바 윗면 + x3(12) — 측정: design/05-review/quality-r1/verify/evidence/VC-toast--settings--default--delete-all-done-toast@mobile--audit.json",
+      "suggestion": "토스트가 피하는 바 높이에 안내 줄까지 넣어 바 윗면 기준을 안내 줄 위로 잡는다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VC-010",
+      "target": "policy-document.default · policy-document.terms",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "prd",
+        "usability:정확성",
+        "pyramid-2"
+      ],
+      "finding": "문서 본문에 자리 표시가 그대로 보인다 — 「시행일 [시행일]」 · 「[회사명](이하 ‘회사’)」 · 「[수집하는 이용 기록 항목]」 · 「[안전성 확보 조치 내용: …]」 · 「[책임자 이름과 직책]」 · 「[문의 이메일 주소]」 · 「[이전 방침 열람 방법]」 · 약관 「[공지 기간]」. 결정(Q-012 초안까지 작성)대로라 이번 등급은 Minor 로 두나, 출시 전에 반드시 채워야 하는 항목이다(법률 내용은 판정하지 않음)",
+      "suggestion": "법률 검토 때 실제 값으로 채우고, 채우기 전에는 공개 배포에서 문서 줄을 막거나 출시 체크리스트에 올린다",
+      "owner": "ux-writer",
+      "designFiles": true
+    },
+    {
+      "id": "VC-011",
+      "target": "policy-document.default · policy-document.terms",
+      "size": "both",
+      "area": "ux",
+      "severity": "Polish",
+      "tags": [
+        "law:점진적 공개",
+        "usability:단축성",
+        "llm-inferred"
+      ],
+      "finding": "처리방침은 조항 12개 · 4화면 남짓을 한 줄로 이어 스크롤해야 하고, 원하는 조항(예: 위치 정보 · 보유 기간)으로 바로 갈 목차나 맨 위로 가기가 없다(높이는 캡처 크기 기준 눈대중)",
+      "suggestion": "문서 제목 아래 조항 목차(앵커 링크)를 두거나 조항 제목에 번호를 붙여 훑어보기 쉽게 한다",
+      "owner": "rules-builder · prototype-builder",
+      "designFiles": true
+    }
+  ]
+}

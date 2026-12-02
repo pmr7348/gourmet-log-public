@@ -1,0 +1,11 @@
+{
+  "projectId": "gourmet-log-c9dc7f",
+  "devPort": 5279,
+  "viewports": {
+    "mobile": { "width": 390, "height": 844 },
+    "mobile-min": { "width": 360, "height": 800 },
+    "desktop": { "width": 1440, "height": 900 }
+  },
+  "capture": { "settleMs": 3500 },
+  "referenceSource": "uibowl"
+}

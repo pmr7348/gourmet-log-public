@@ -1,0 +1,301 @@
+{
+  "group": "F",
+  "area": "flow",
+  "reviewedAt": "2026-11-07",
+  "basis": "design/04-build/flow-strips (390 기준, 360 은 다른 곳만 대조) · flows.md · screens.json · content.json · src/ 읽기",
+  "reviewed": ["demo", "F1", "F1-a", "F1-b", "F10", "F10-a", "F11", "F12-a", "F13", "F2", "F2-a", "F2-b", "F2-c", "F2-c2", "F3", "F3-a", "F3-b", "F4", "F4-a", "F5", "F5-a", "F5-auto", "F5-b", "F5-c", "F5-d", "F6", "F6-a", "F6-b", "F6-c", "F7", "F7-a", "F7-b", "F8", "F8-a", "F8-b", "F8-c", "F9", "F9-login", "F9-migrate"],
+  "scenarioResults": {
+    "demo": "이슈 있음 (F-025)",
+    "F1": "이슈 있음 (F-018 · F-019 · F-022 · F-023 · F-031)",
+    "F1-a": "이슈 없음 — after-back about:blank 은 계약(건너뛰기 = 이력 대체)대로",
+    "F1-b": "이슈 있음 (F-024)",
+    "F10": "이슈 없음",
+    "F10-a": "이슈 있음 (F-027)",
+    "F11": "이슈 없음 — 다시 보기 건너뛰기 → 설정, 뒤로 가기 → 설정 (계약대로)",
+    "F12-a": "이슈 있음 (F-032)",
+    "F13": "이슈 있음 (F-016)",
+    "F2": "이슈 있음 (F-009 · F-010 · F-016)",
+    "F2-a": "이슈 있음 (F-006 · F-010)",
+    "F2-b": "이슈 있음 (F-006 · F-007 · F-008 · F-017)",
+    "F2-c": "이슈 있음 (F-031 대조 대상)",
+    "F2-c2": "이슈 있음 (F-019 · F-032)",
+    "F3": "이슈 있음 (F-002 · F-023)",
+    "F3-a": "이슈 있음 (F-023)",
+    "F3-b": "이슈 있음 (F-004)",
+    "F4": "이슈 있음 (F-013 · F-034)",
+    "F4-a": "이슈 없음",
+    "F5": "이슈 있음 (F-011 · F-012 · F-020 · F-025)",
+    "F5-a": "이슈 있음 (F-022 문구만)",
+    "F5-auto": "이슈 있음 (F-001 · F-010 · F-015)",
+    "F5-b": "이슈 있음 (F-011)",
+    "F5-c": "이슈 있음 (F-001 · F-005 · F-008 · F-010 · F-015)",
+    "F5-d": "이슈 있음 (F-001 · F-005)",
+    "F6": "이슈 없음",
+    "F6-a": "이슈 없음",
+    "F6-b": "이슈 있음 (F-005 · F-026) — 「확인 필요 2건 보기」→ 보기 머리 「1건」 차이는 주소 이동 때 시나리오가 기본으로 바뀐 캡처 데이터 탓으로 보고 이슈로 올리지 않음",
+    "F6-c": "이슈 없음",
+    "F7": "이슈 있음 (F-003 · F-030)",
+    "F7-a": "이슈 있음 (F-003)",
+    "F7-b": "이슈 없음",
+    "F8": "이슈 있음 (F-028)",
+    "F8-a": "이슈 있음 (F-028)",
+    "F8-b": "이슈 있음 (F-029)",
+    "F8-c": "이슈 있음 (F-011) — save-blocked 갈래는 캡처가 ?state=editing 으로 열려 타지 않음(미확인)",
+    "F9": "이슈 있음 (F-020 · F-021 · F-025 · F-033)",
+    "F9-login": "이슈 있음 (F-014)",
+    "F9-migrate": "이슈 없음"
+  },
+  "issues": [
+    {
+      "id": "F-001", "target": "F5-auto#1→#2 · F5-c#1→#2 · F5-d#1→#2", "size": "both", "area": "flow", "severity": "Critical",
+      "tags": ["pyramid-2", "usability:정확성", "law:작업 기억", "prd"],
+      "finding": "이미 있는 방문의 식당을 정하거나 바꾸려고 등록 확인(/register-confirm/{id})을 열면, 그 방문의 사진·일시·위치가 아니라 다른 사진이 보인다. F5-auto 는 7월 21일 13:00 물막국수 사진을 바꾸러 갔는데 8월 20일 12:40 수제비 사진과 「서울 종로구 삼청동 근처」가 뜬다. F5-c · F5-d 는 「장소를 못 찾음」(8월 8일 20:40, 위치 없음) 방문인데 8월 20일 12:40 과 삼청동 위치, 거리순 후보 3개가 뜬다. 코드: register-confirm 이 id 를 받아도 /api/candidates(방금 고른 사진, 없으면 고정 예시 UPLOAD)만 읽는다. 사용자는 틀린 일시·위치를 근거로 식당을 고르게 된다",
+      "suggestion": "id 가 있으면 그 방문의 사진·일시·위치로 등록 확인을 채운다(/api/visits/{id} 또는 /api/candidates?visit={id}). 위치가 없는 방문이면 거리 후보를 보이지 않고 find-place 로 연다 (F-005 와 함께)",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-002", "target": "F3#2→#6", "size": "both", "area": "flow", "severity": "Critical",
+      "tags": ["pyramid-2", "usability:정확성", "usability:오류회복성", "law:손실 회피", "prd"],
+      "finding": "기록함 「올리기 → 영수증」은 어느 방문에 붙일지 묻지 않는다. 결과 화면의 「이 방문에 붙이기」를 누르면 가장 최근 방문(을지면옥 8/19)에 붙고, 원래 메뉴(평양냉면 2 · 편육 1)를 확인 없이 영수증 메뉴(물냉면 · 편육 · 만두)로 덮어쓴다. 코드: /api/receipt/attach 가 visitId 가 없으면 db.visits[0] 을 쓰고 lines 를 통째로 바꾼다. 결과 화면 어디에도 「이 방문」이 어느 방문인지 나오지 않는다. 다른 방문의 기록이 사라지고 되돌릴 길이 없다",
+      "suggestion": "홈에서 연 영수증은 결과 화면에서 붙일 방문을 고르게 한다 (영수증 날짜와 가까운 방문을 기본 후보로 · 새 방문 만들기 포함). 결과 화면에 붙일 방문의 식당·날짜를 한 줄로 보인다. 메뉴가 이미 있는 방문이면 바꿔 쓸지 확인한다 (F-004)",
+      "owner": "structure-builder", "designFiles": ["flows.md", "screens.json", "content.json"]
+    },
+    {
+      "id": "F-003", "target": "F7#4→#5 · F7-a#1→#2", "size": "both", "area": "flow", "severity": "Critical",
+      "tags": ["pyramid-1", "usability:연결성", "prd"],
+      "finding": "「보여주기」로 만든 한 장 카드가 실제로 전달되지 않는다. 공유 창이 있으면 navigator.share({ title }) 로 식당 이름 글자만 보낸다(카드 이미지·링크 없음). 공유 창이 없으면 share-fallback 으로 가는데 「이미지로 저장」(save-image)에 누름 처리가 없어 눌러도 아무 일이 없다 (F7-a#2 화면이 #1 과 같다). 사진 없는 식당의 「사진 고르기」(share-photo-pick)도 누름 처리가 없다. F7 과업(카드를 보낸다)을 어느 갈래로도 끝낼 수 없다",
+      "suggestion": "카드를 이미지(File)로 만들어 navigator.share({ files }) 로 보내고, files 를 못 받으면 이미지 내려받기로 대신한다. save-image 는 같은 이미지를 내려받고 「이미지를 저장했어요」 토스트로 알린다. share-photo-pick 에 사진 고르기를 붙이거나 그 전까지는 버튼을 뺀다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-004", "target": "F3-b#1→#5", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["usability:사전방지성", "law:손실 회피", "writing:원칙8", "pyramid-2"],
+      "finding": "방문 상세의 「영수증 추가」로 붙이면 기존 메뉴(평양냉면 2 · 편육 1, 합계 54,000원)가 확인 없이 영수증 메뉴(물냉면 1 · 편육 1 · 만두 1)로 바뀐다. 「추가」라는 이름은 더한다는 뜻으로 읽히는데 실제로는 바꿔 쓴다",
+      "suggestion": "메뉴가 이미 있으면 붙이기 전에 「지금 메뉴를 영수증 내용으로 바꿀까요」 확인을 띄우거나(바꾸기 · 더하기 선택), 붙인 뒤 되돌리기 토스트를 준다. 버튼 이름도 실제 동작에 맞춘다(메뉴가 있을 때 「영수증으로 바꾸기」 등)",
+      "owner": "structure-builder", "designFiles": ["flows.md", "content.json"]
+    },
+    {
+      "id": "F-005", "target": "F5-c#2→#3 · F5-d#2→#3 · F6-b(1건 갈래)", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["prd", "usability:단축성", "usability:정확성"],
+      "finding": "계약 불일치이면서 UX 문제다. flows.md F5-c 단계 2→3, F5-d(1건) 단계 1→2, F6-b 단계 3→4-a 는 「식당 정하기」를 누르면 바로 find-place(상호명 찾기)로 간다고 적었다. 실제로는 거리순 후보 목록(default)이 먼저 열리고 「다른 식당 찾기」를 한 번 더 눌러야 한다. 위치를 몰라 「장소를 못 찾음」이 된 방문에 거리(42m · 88m · 880m)와 「가장 가까워요」를 붙인 후보를 보이므로 단계가 하나 늘 뿐 아니라 근거 없는 후보를 권한다. F6-b 1건 갈래 처리는 코드에 있다(nearby goNeeds: needsCheck 1건이면 /register-confirm/{id}) — 다만 같은 이유로 후보 목록으로 간다",
+      "suggestion": "id 가 있고 위치가 없는 방문(unmatched)은 register-confirm 을 find-place 로 바로 연다(주소에 mode 를 싣거나 init.mode). 위치가 있는 auto-decided 의 「다른 곳인가요?」(F5)는 지금처럼 후보 목록이 맞다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-006", "target": "F2-a#1→#2 · F2-b#1 · F5-d#3", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["pyramid-2", "usability:정확성", "usability:일반화 가능성"],
+      "finding": "앞 화면이 「이 사진은 위치를 알 수 없어요」라고 말한 직후의 식당 찾기 목록이 첫 줄에 「가장 가까워요」 태그를 달고, 맨 위에 「사진 찍은 곳 근처 식당 보기」 줄을 보인다. 위치를 모른다고 해 놓고 가깝다고 권하는 모순이다. 코드: FindPlace 가 query 가 비면 첫 줄을 nearest 로 표시하고, 사진 위치 유무를 보지 않는다(photoData 를 받고도 쓰지 않음)",
+      "suggestion": "사진 위치가 없으면 「가장 가까워요」 태그와 「사진 찍은 곳 근처 식당 보기」 줄을 빼고, 목록 머리를 「자주 간 곳」 등 실제 정렬 기준으로 바꾼다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-007", "target": "F2-b#2→#4", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["pyramid-2", "writing:원칙8", "law:손실 회피", "prd"],
+      "finding": "find-place-empty 아래 안내 「고르지 않고 나가도 방문은 그대로 남아요」가 새 사진으로 들어온 흐름(F2 · F2-a · F2-c)에서는 사실이 아니다. 새 사진은 후보를 누를 때 처음 방문이 만들어지므로(POST /api/visits), 고르지 않고 뒤로 나가면 아무것도 남지 않고 고른 사진도 사라진다. flows.md F2-b 단계 3-4 는 나간 뒤 visit-detail.unmatched 로 간다고 적었으나 실제로는 이전 화면(기록함)으로 돌아간다. 안내를 믿고 나간 사용자는 기록을 잃는다",
+      "suggestion": "계약대로 고르지 않고 나가면 식당 빈 방문(unmatched)을 만들고 그 방문 상세로 보낸다. 또는 계약을 「남지 않는다」로 고치고 안내를 「고르지 않고 나가면 이 사진은 기록되지 않아요」로 바꾼다 — 어느 쪽인지 structure-builder 가 정하고 문구는 ux-writer",
+      "owner": "structure-builder", "designFiles": ["flows.md", "content.json"]
+    },
+    {
+      "id": "F-008", "target": "F5-c#1 · F2-b#2", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["usability:사용자 주도권", "usability:오류회복성", "law:자이가르닉 효과", "pyramid-3"],
+      "finding": "식당이 빈 방문(unmatched) 상세에는 더 보기(⋯)가 없어 그 방문을 지우거나 날짜·메뉴를 고칠 수 없다 (screens.json 에도 overlays 없음). 그런데 찾는 식당이 목록에 없으면(F2-b · EX-11) 새 식당을 만들 수도 없어, 그 방문은 영원히 「확인 필요」로 남고 기록함 맨 위 「확인 필요 n건」 묶음도 사라지지 않는다. 가이드의 자이가르닉 효과 주의(미완료 표시는 언제든 무시할 수 있어야 한다)에 어긋난다",
+      "suggestion": "unmatched 에도 더 보기(고치기 · 지우기)를 둔다. 식당을 못 찾을 때 「식당 없이 두기」(확인 필요에서 빼기) 같은 끝맺음 길을 준다",
+      "owner": "structure-builder", "designFiles": ["screens.json", "flows.md", "content.json"]
+    },
+    {
+      "id": "F-009", "target": "F2#3→#4", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["usability:오류회복성", "law:피츠의 법칙", "pyramid-2"],
+      "finding": "등록 확인은 한 줄을 누르는 순간 확정된다(「한 곳을 누르면 바로 정해져요」). 그런데 그 뒤 식당을 바꿀 길이 없다 — 「다른 곳인가요?」는 auto-decided 에만 있고, 더 보기 시트는 고치기 · 지우기뿐이며 고치기 화면에 식당 칸이 없다. 42m · 88m 처럼 붙은 줄을 잘못 누르면 지우고 사진부터 다시 올려야 한다",
+      "suggestion": "더 보기 시트에 「식당 바꾸기」(→ register-confirm/{id})를 더하거나, 방문 상세 식당 이름 옆에 바꾸기 링크를 상시 둔다. 저장 직후 토스트에 「되돌리기」를 함께 둔다 (F-010)",
+      "owner": "structure-builder", "designFiles": ["screens.json", "flows.md", "content.json"]
+    },
+    {
+      "id": "F-010", "target": "F2#3→#4 · F2-a#2→#3 · F5-c#3→#4 · F5-auto#2→#3", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["usability:변화제시성", "usability:반응성", "law:피크엔드 법칙", "pyramid-3"],
+      "finding": "새 방문을 저장하거나 식당을 정한·바꾼 직후 방문 상세가 아무 알림 없이 열린다. 화면은 예전 방문을 열었을 때와 똑같아 저장됐는지, 무엇이 바뀌었는지 알 수 없다 (F5-auto 는 고성막국수 → 삼청수제비로 바뀌었는데 표시가 없다). 앱 전체에서 토스트는 설정의 내보내기 하나뿐이다",
+      "suggestion": "저장·변경 직후 방문 상세 하단에 토스트(「삼청수제비 방문으로 남겼어요」 · 「식당을 바꿨어요」 + 되돌리기)를 띄운다. screens.json 에 해당 overlay(toast)를 더한다",
+      "owner": "structure-builder", "designFiles": ["screens.json", "content.json"]
+    },
+    {
+      "id": "F-011", "target": "F5#5→#6 · F5-b#4→#5 · F8-c#2→#3", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["pyramid-2", "usability:정확성", "law:포스텔의 법칙"],
+      "finding": "고치기에서 합계만 바꾸면 메뉴 줄과 맞지 않는 값이 그대로 저장된다. 메뉴 평양냉면 2×15,000 + 편육 24,000(=54,000원)인데 저장 뒤 합계가 15,000원 · 12,000원 · 13,000원으로 보인다. 저장 전 경고도, editing-invalid 갈래도 없다",
+      "suggestion": "메뉴 줄이 있으면 합계를 줄 합으로 자동 계산하고 직접 입력은 잠그거나, 다를 때 「메뉴 합과 달라요」 안내와 함께 어느 값을 쓸지 고르게 한다. 규칙을 screens.json editing-invalid 조건에 적는다",
+      "owner": "structure-builder", "designFiles": ["screens.json", "content.json"]
+    },
+    {
+      "id": "F-012", "target": "F5#4→#5 (editing)", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["usability:오류회복성", "law:손실 회피", "prd"],
+      "finding": "고치기 화면은 같은 주소 안의 화면 상태라 브라우저 뒤로 가기·밀어서 뒤로 가기를 하면 미저장 이탈 확인(leave-confirm) 없이 방문 상세 앞 화면으로 빠져나가고 고친 값이 사라진다. 확인 창은 화면 위 < · 취소 버튼에만 걸려 있다. flows.md F13 표는 「저장 않고 나가는 길은 뒤로 가기(미저장 이탈 확인)가 맡는다」고 적었다",
+      "suggestion": "고치기에 들어갈 때 이력 한 칸을 쌓고(pushState), popstate 에서 dirty 면 leave-confirm 을 띄운다. 새로고침·탭 닫기는 beforeunload 로 막는다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-013", "target": "F4#5→#7", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["usability:기억성", "usability:단축성", "law:작업 기억", "pyramid-3"],
+      "finding": "검색 결과 → 방문 상세 → 식당 상세에서 뒤로 두 번 돌아오면 검색어 「을지」와 결과 목록이 사라지고 빈 검색 화면이 열린다. 여러 결과를 차례로 열어 보려면 매번 다시 입력해야 한다. 입력한 「을지」는 최근 검색어에도 남지 않는다",
+      "suggestion": "검색어와 필터를 주소(?q= · &filter=)에 replace 로 실어 뒤로 오면 그대로 복원한다. 결과를 연 검색어는 최근 검색어 맨 앞에 더한다 (F-034)",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-014", "target": "F9-login#2→#3", "size": "both", "area": "flow", "severity": "Major",
+      "tags": ["prd", "usability:일반화 가능성", "usability:예측가능성"],
+      "finding": "「준비중」 처리 방식이 흐름마다 다르다. 설정의 알림 · 사진첩 전체 자동 정리는 어두운 글자 + 「준비중」 배지인데, 로그인 시트의 「카카오로 계속하기」는 노란 채움 버튼으로 시트에서 가장 강하다. flows.md 「비활성 요소의 상태」는 소셜 버튼을 어두운 보조 색으로, login.default 주 행동을 none 으로 정했다. 시트 머리에 「앱 출시 후 로그인할 수 있어요」를 읽은 뒤 가장 강한 버튼을 누르면 같은 말을 팝업으로 한 번 더 듣는다 (설정 → 시트 → 팝업 3겹)",
+      "suggestion": "계약대로 소셜 버튼 셋을 어두운 보조 색으로 낮춘다(카카오 브랜드 색은 앱 출시 후 single 로 되돌릴 때). 시트 자체를 열지 않고 계정 줄에서 바로 app-soon-dialog 를 띄우는 안도 structure-builder 가 검토",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-015", "target": "F5-c#2→#4 · F5-auto#2→#3", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:예측가능성", "llm-inferred"],
+      "finding": "방문 상세 → 식당 정하기/바꾸기(push) → 후보 선택(replace) 순서라, 이력에 같은 방문 상세가 두 칸 남는다. 식당을 정한 뒤 뒤로 가기를 누르면 같은 방문 상세가 한 번 더 나와 두 번 눌러야 앞 화면에 닿는다",
+      "suggestion": "id 가 있는 선택은 history.back() 으로 원래 방문 상세에 돌아가 다시 불러오거나, 등록 확인을 열 때 replace 로 연다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-016", "target": "F13#4→#5 · F2#4→#5", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["prd", "usability:예측가능성"],
+      "finding": "flows.md F13(pc-40)은 「기록함으로」가 방문 상세와 그 앞 지도·검색·식당 상세 단계를 기록함 하나로 정리한다고 적었다. 실제로는 방문 상세만 기록함으로 바뀌어(replace) 기록함에서 뒤로 가면 지도로 돌아간다(F13#5). F2 처럼 기록함에서 시작한 흐름은 [기록함, 기록함] 이 쌓여 뒤로 가기가 같은 기록함을 한 번 더 보인다",
+      "suggestion": "브라우저는 앞 이력을 지울 수 없으므로, 앱 안 이력 깊이를 세어 history.go(-n) 으로 첫 기록함까지 돌아가거나, 계약 문구를 「방문 상세만 대체한다」로 고친다",
+      "owner": "prototype-builder", "designFiles": ["flows.md"]
+    },
+    {
+      "id": "F-017", "target": "F2-b#1→#4 (after-back)", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:예측가능성", "law:제이콥의 법칙"],
+      "finding": "F1-a · F2-b 의 about:blank 은 시작 주소를 직접 연 탓이다. F1-a 는 실제 진입에서도 건너뛰기가 이력을 대체하므로 앞 사이트(또는 빈 이력)로 나가는 것이 계약대로다. F2-b 는 실제 진입(기록함 → 사진 → 등록 확인 → 「다른 식당 찾기」)에서 식당 찾기가 같은 주소 안 화면 상태라 이력이 없다. 화면 위 < 는 후보 목록으로 돌아가지만, 브라우저·제스처 뒤로 가기는 등록 확인 전체를 빠져나가 기록함으로 간다(입력한 사진도 버려짐 — F-007). 같은 「뒤로」가 둘로 갈린다",
+      "suggestion": "식당 찾기를 열 때 이력 한 칸을 쌓아(?mode=find-place) 브라우저 뒤로 가기도 후보 목록으로 돌아오게 한다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-018", "target": "F1#3→#4", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:예측가능성", "llm-inferred"],
+      "finding": "소개 장(1·2·3)이 이력에 없고 화면 상태로만 바뀐다. 3장에서 사진을 골라 사진첩 정리로 간 뒤 < 로 돌아오면 1장부터 다시 시작한다. 2·3장에서 브라우저 뒤로 가기를 하면 앱을 벗어난다",
+      "suggestion": "장 번호를 주소에 replace 로 싣고(?page=3) 돌아올 때 그 장을 연다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-019", "target": "F1#5→#6 · F2-c2#3→#4", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:변화제시성", "law:피크엔드 법칙", "pyramid-3"],
+      "finding": "사진첩 정리 완료 화면은 「사진 3장에서 방문 1건을 찾았어요 · 식당 1곳」 숫자만 보이고 어떤 방문인지 보여 주지 않는다. 「기록함으로 가기」 뒤 기록함에도 새로 생긴 방문 표시가 없어(F1#6 의 11월 3일 고성막국수) 무엇이 늘었는지 찾아야 한다",
+      "suggestion": "완료 화면에 찾은 방문 카드(최대 3개 + 더 보기)를 보이거나, 기록함 도착 시 새 방문에 「새로 남김」 표시와 「n건을 남겼어요」 토스트를 준다",
+      "owner": "structure-builder", "designFiles": ["screens.json", "content.json"]
+    },
+    {
+      "id": "F-020", "target": "F5#8→#9 · F9#5→#6 · F5#5→#6", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:반응성", "usability:변화제시성"],
+      "finding": "방문 지우기 뒤 기록함, 기록 전체 지우기 뒤 빈 기록함, 고치기 저장 뒤 방문 상세가 결과 알림 없이 열린다. 지운 방문이 정말 사라졌는지 목록을 훑어야 알 수 있다 (전체 11 → 10건만 바뀜)",
+      "suggestion": "「방문을 지웠어요」 · 「기록을 모두 지웠어요」 · 「고친 내용을 저장했어요」 토스트를 도착 화면 하단에 띄운다",
+      "owner": "prototype-builder", "designFiles": ["screens.json", "content.json"]
+    },
+    {
+      "id": "F-021", "target": "F9#3→#5", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:일반화 가능성", "llm-inferred"],
+      "finding": "「기록을 내보냈어요」 토스트가 이어서 연 「기록을 모두 지울까요」 · 「정말 모두 지울까요」 확인 창 두 장 위에서 딤에 덮이지 않고 그대로 보인다. 지우기를 망설이는 순간에 앞 작업 알림이 겹친다",
+      "suggestion": "확인 창이 열리면 떠 있는 토스트를 닫거나, 토스트 층을 딤 아래로 둔다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-022", "target": "F1#4 · F1#5 · F5-a#1 · F2-a#1 · F5-c#1→#3", "size": "both", "area": "writing", "severity": "Minor",
+      "tags": ["writing:원칙6", "usability:일반화 가능성"],
+      "finding": "같은 목적지·같은 행동을 흐름마다 다른 말로 부른다. 기록함으로 가는 버튼: 방문 상세 「기록함으로」 · 정리 완료·없는 방문·권한 없음 「기록함으로 가기」 · 정리 중 「기록함으로 나가기」. 식당 찾기 진입: 「식당 정하기」(기록함 묶음 · unmatched) · 「식당 직접 찾기」(위치 없음) · 「다른 식당 찾기」(후보 목록) · 「다른 곳인가요?」(자동으로 정함) · 화면 제목 「식당 찾기」 · 「어느 식당인가요」",
+      "suggestion": "기록함 이동은 「기록함으로」 하나로(정리 중 이탈만 「나가기」 의미가 필요하면 아래 안내로 보완), 식당 찾기 진입은 「식당 찾기」 계열로 묶어 용어표를 content.json 에 정리한다",
+      "owner": "ux-writer", "designFiles": ["content.json"]
+    },
+    {
+      "id": "F-023", "target": "F3#3 ↔ F3-a#1 · F1#3→#4", "size": "both", "area": "writing", "severity": "Minor",
+      "tags": ["writing:원칙6", "writing:원칙8"],
+      "finding": "영수증 흐름에서 default 는 「영수증 사진 고르기」(파일 고르기)인데 error 는 「다시 찍기」 · 「다시 찍어 주세요」 — 웹은 찍지 않고 고른다. 첫 실행 흐름에서는 소개 3장이 「고른 사진만 읽어요. 사진첩 전체를 보지는 않아요」라고 한 직후 다음 화면 제목이 「사진첩 정리」라 방금 한 약속과 엇갈려 읽힌다",
+      "suggestion": "error 버튼을 「다른 사진 고르기」로, 정리 화면 제목을 「고른 사진 정리」 등으로 맞춘다",
+      "owner": "ux-writer", "designFiles": ["content.json"]
+    },
+    {
+      "id": "F-024", "target": "F1-b#1→#2", "size": "both", "area": "writing", "severity": "Minor",
+      "tags": ["writing:원칙8", "prd"],
+      "finding": "권한 없음 안내가 「기록함에서 사진이나 영수증을 올려 주세요」라고 하지만, 도착하는 home.empty 에는 「사진 고르기」 하나만 있고 영수증 길이 없다 (앱 기준 상태)",
+      "suggestion": "안내를 「기록함에서 사진을 골라 주세요」로 줄이거나, home.empty 에 영수증 길을 더할지 structure-builder 와 정한다",
+      "owner": "ux-writer", "designFiles": ["content.json"]
+    },
+    {
+      "id": "F-025", "target": "F5#8 · F9#4→#5 · demo#2", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:일반화 가능성", "law:제이콥의 법칙"],
+      "finding": "확인 창 버튼 배치가 흐름마다 다르다. 방문 지우기 · 기록 전체 지우기는 「취소」 위 · 실행 아래로 세로로 쌓고, 예시 끝내기는 「계속 둘러보기」 왼쪽 · 「끝내기」 오른쪽 가로 배치다. 손이 익힌 자리에 다른 버튼이 온다",
+      "suggestion": "두 선택지 확인 창의 배치를 design-rules 에 하나로 정한다(가로 · 오른쪽이 실행 등)",
+      "owner": "rules-builder", "designFiles": ["design-rules.md"]
+    },
+    {
+      "id": "F-026", "target": "F6-b#1→#2", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["prd", "usability:예측가능성"],
+      "finding": "계약 안에서 F6 단계 1(식당이 정해진 방문이 1건 이상일 때만 「근처에서 가본 곳」 진입을 낸다 — 코드도 hasPlaces 로 숨김)과 F6-b 단계 2(기록은 있으나 모두 식당 빈 방문이면 근처를 연다)가 부딪친다. 그래서 nearby.no-places 와 open-needs-check(1건 · 2건 갈래)는 실제 사용에서 닿지 않고 ?state= 로만 열린다",
+      "suggestion": "진입을 「기록 1건 이상」으로 넓혀 no-places 를 살리거나, F6-b 를 앱 기준·주소 전용 상태로 표시한다",
+      "owner": "structure-builder", "designFiles": ["flows.md"]
+    },
+    {
+      "id": "F-027", "target": "F10-a#1→#3", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["prd", "usability:학습성"],
+      "finding": "「사진첩 전체 자동 정리 · 준비중」 줄이 있는 scan.default 는 웹에서 들어갈 길이 없다. 소개 3장 · 빈 기록함 · 올리기 시트 모두 사진을 고른 뒤 바로 scan.loading 으로 간다. 앱 출시 예고(준비중 안내)가 사용자에게 한 번도 보이지 않는다",
+      "suggestion": "준비중 줄을 실제로 지나는 화면(빈 기록함 · 올리기 시트)에 두거나, F10-a 를 주소 전용으로 표시한다",
+      "owner": "structure-builder", "designFiles": ["flows.md"]
+    },
+    {
+      "id": "F-028", "target": "F8#1 ↔ F8-a#2", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["pyramid-2", "usability:정확성"],
+      "finding": "재방문 알림은 삼청동 들기름막국수를 「3 번째」라고 하는데, 알림을 눌러 연 방문 상세는 「처음」, 근처 목록은 「1번 방문」이다. 같은 식당 방문 횟수가 화면마다 다르다 (앱 기준 목업 데이터)",
+      "suggestion": "알림 횟수를 방문 데이터에서 계산하거나 예시 데이터를 맞춘다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-029", "target": "F8-b#1→#3", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["pyramid-3", "usability:행동유도성", "law:피츠의 법칙"],
+      "finding": "메뉴 표가 있는 방문에서는 「한 줄 평가」 칩이 첫 화면 아래, 하단 고정 「기록함으로」 밑에 있어 F8-b 캡처 세 장(기본 · 평가 · 해제)이 모두 같아 보인다. 평가를 남기려면 스크롤해야 하고 누른 결과도 처음 화면에서 보이지 않는다",
+      "suggestion": "평가 칩을 식당 이름 아래(메뉴 표 위)로 올리거나, 평가가 있으면 이름 곁에 결과를 요약해 보인다",
+      "owner": "rules-builder", "designFiles": []
+    },
+    {
+      "id": "F-030", "target": "F7#4→#5", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:단축성", "usability:반응성"],
+      "finding": "공유 창이 없는 환경은 「보여주기 → 보내기 → (대체 화면) → 이미지로 저장」 세 번을 눌러야 하고, 공유 창이 있는 환경은 보낸 뒤에도 카드 시트가 그대로 열려 있어 보냈는지 알기 어렵다",
+      "suggestion": "공유 가능 여부를 시트를 열 때 확인해 시트 안에서 바로 「이미지로 저장」을 주 버튼으로 바꾼다. 공유가 끝나면 시트를 닫고 토스트로 알린다",
+      "owner": "prototype-builder", "designFiles": []
+    },
+    {
+      "id": "F-031", "target": "F1#3→#4 ↔ F2-c#1→#2", "size": "both", "area": "flow", "severity": "Minor",
+      "tags": ["usability:예측가능성", "prd"],
+      "finding": "같은 이름 「사진 고르기」가 한 장을 골랐을 때 소개 3장에서는 사진첩 정리(scan)로, 빈 기록함에서는 등록 확인(식당 직접 고르기)으로 간다. 소개 3장 안내 「한 장도, 여러 장도 고를 수 있어요」를 읽고 한 장만 고르면 식당을 확인할 기회 없이 자동으로 정해진다",
+      "suggestion": "소개 3장도 F2-c 장수 규칙(한 장 → register-confirm)을 따르게 flows.md F1 단계 3 을 맞춘다",
+      "owner": "structure-builder", "designFiles": ["flows.md"]
+    },
+    {
+      "id": "F-032", "target": "F12-a#1 · F2-c2#3 · F2#4 (첫 저장)", "size": "both", "area": "graphic", "severity": "Polish",
+      "tags": ["law:피크엔드 법칙", "pyramid-5"],
+      "finding": "첫 기록이 생기는 성취 순간(첫 방문 저장 · 첫 스캔 완료)이 회색 안내 한 줄(「기록은 이 브라우저에만 저장돼요」)로만 표시된다. 경고성 안내가 첫 성취의 마지막 인상이 된다. graphic-add 제안",
+      "suggestion": "graphic-add: 첫 저장 직후 방문 상세 사진 위에 「첫 기록」 도장(SealStamp 「1번째」 변형)을 찍는 짧은 모션 + 「첫 기록을 남겼어요」 한 줄을 저장 안내보다 먼저 보인다. 스캔 첫 완료 화면은 펼친 책 그림에 도장이 찍히는 변형을 쓴다",
+      "owner": "graphic", "designFiles": ["content.json"]
+    },
+    {
+      "id": "F-033", "target": "F9#4", "size": "both", "area": "flow", "severity": "Polish",
+      "tags": ["law:손실 회피", "usability:오류회복성"],
+      "finding": "「기록을 모두 지울까요」 첫째 확인은 지워지는 양(방문 11건 · 사진 7장)과 되돌릴 수 없음을 알리지만, 바로 위에 있는 백업 수단(기록 내보내기)으로 이어 주지 않는다",
+      "suggestion": "첫째 확인 창에 「먼저 내보내기」 보조 링크를 둔다",
+      "owner": "ux-writer", "designFiles": ["content.json", "flows.md"]
+    },
+    {
+      "id": "F-034", "target": "F4#3", "size": "both", "area": "flow", "severity": "Polish",
+      "tags": ["usability:기억성"],
+      "finding": "「을지」로 찾아 결과를 열어도 최근 검색어(냉면 · 막국수 · 수제비)가 바뀌지 않는다",
+      "suggestion": "결과를 연 검색어를 최근 검색어 앞에 더한다 (F-013 과 함께)",
+      "owner": "prototype-builder", "designFiles": []
+    }
+  ],
+  "contractMismatches": [
+    "F5-c 단계 2→3 · F5-d(1건) 단계 1→2 · F6-b 단계 3→4-a: 계약은 find-place 로 바로, 실제는 후보 목록(default) → 「다른 식당 찾기」 한 단계 더 (F-005)",
+    "F2-b 단계 3-4: 계약은 고르지 않고 나가면 visit-detail.unmatched, 실제(새 사진)는 아무 방문도 만들지 않고 이전 화면으로 (F-007)",
+    "F13 pc-40: 계약은 앞 단계 이력까지 기록함 하나로 정리, 실제는 방문 상세만 대체 — 기록함에서 뒤로 가면 지도로 (F-016)",
+    "F13 표 editing 행: 계약은 뒤로 가기 = 미저장 이탈 확인, 실제 브라우저 뒤로 가기는 확인 없이 이탈 (F-012)",
+    "「비활성 요소의 상태」 login · default: 계약은 소셜 버튼 어두운 보조 색, 실제 카카오 노란 채움 (F-014)",
+    "flows.md 안의 모순: F6 단계 1(진입 숨김) ↔ F6-b 단계 2(진입해 no-places) (F-026)"
+  ],
+  "graphicAdd": ["F-032"],
+  "notVerified": [
+    "F8-c save-blocked 갈래 — 캡처가 ?state=editing 으로 열려 막힌 저장 안내를 타지 않음",
+    "F7 공유 창이 있는 환경 — 캡처 환경에 navigator.share 가 없어 코드로만 확인"
+  ]
+}

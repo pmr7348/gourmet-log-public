@@ -1,0 +1,9 @@
+design/*
+!design/03-rules
+design/03-rules/*
+!design/03-rules/content.json
+PRD.md
+CLAUDE.md
+dist
+video
+x

@@ -1,0 +1,105 @@
+{
+ "direct": {
+  "/nearby?state=default": [
+   1,
+   257,
+   1574,
+   1790,
+   1807,
+   1824,
+   1840,
+   1857,
+   1874,
+   1890,
+   1907,
+   1924,
+   1957,
+   1974,
+   1990,
+   2040,
+   2057,
+   2090
+  ],
+  "/place-detail?state=default": [
+   1,
+   262,
+   1496,
+   1679,
+   1696,
+   1729,
+   1746,
+   1762,
+   1779,
+   1796,
+   1812,
+   1829,
+   1912,
+   2012
+  ]
+ },
+ "settingsBack": [
+  1,
+  19,
+  136,
+  152,
+  169,
+  186,
+  202,
+  219,
+  236,
+  252,
+  269,
+  286,
+  302,
+  319,
+  336,
+  402
+ ],
+ "linkHit": {
+  "terms": {
+   "x": 72.578125,
+   "y": 792,
+   "width": 52,
+   "height": 18,
+   "top": 792,
+   "right": 124.578125,
+   "bottom": 810,
+   "left": 72.578125
+  },
+  "privacy": {
+   "x": 16,
+   "y": 810,
+   "width": 108.578125,
+   "height": 18,
+   "top": 810,
+   "right": 124.578125,
+   "bottom": 828,
+   "left": 16
+  },
+  "termsHit": [
+   "privacy-link",
+   "privacy-link",
+   "privacy-link"
+  ],
+  "privacyHit": [
+   "privacy-link",
+   "privacy-link",
+   "privacy-link"
+  ],
+  "note": "계속하면 이용약관과 개인정보 처리방침에 동의한 것으로 봅니다"
+ },
+ "loginTermsBack": {
+  "url": "/login",
+  "sheet": true,
+  "scrollY": 0,
+  "rootScroll": 0,
+  "clip": true,
+  "mid": "/policy-document",
+  "afterClose": {
+   "url": "/settings",
+   "scrollY": 0,
+   "clip": false,
+   "docH": 1203
+  }
+ }
+}

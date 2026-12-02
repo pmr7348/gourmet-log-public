@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "V2D-map-empty",
+  "phase": "audit",
+  "screen": "map",
+  "state": "empty",
+  "overlay": null,
+  "url": "/map?state=empty",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:13:00.272Z",
+  "screenshot": "design/04-build/evidence/V2D-map-empty--map--empty@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=go-home]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "text": "첫 기록 올리기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 776,
+        "width": 356,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.bottom-bar"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 802
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 802
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 16,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

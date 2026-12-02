@@ -1,0 +1,24 @@
+{
+  "stack": "vite",
+  "brandFile": "src/styles/brand.css",
+  "projectVars": {
+    "--op-ink": "src/styles/brand.css",
+    "--op-ink-muted": "src/styles/brand.css",
+    "--op-ink-subtle": "src/styles/brand.css",
+    "--op-paper": "src/styles/brand.css",
+    "--op-paper-weak": "src/styles/brand.css",
+    "--op-paper-weak-pressed": "src/styles/brand.css",
+    "--op-paper-strong": "src/styles/brand.css",
+    "--op-kakao-yellow": "src/styles/brand.css",
+    "--op-kakao-yellow-pressed": "src/styles/brand.css",
+    "--op-kakao-label": "src/styles/brand.css",
+    "--op-kakao-symbol": "src/styles/brand.css",
+    "--op-brand": "src/styles/brand.css",
+    "--op-brand-pressed": "src/styles/brand.css",
+    "--op-brand-weak": "src/styles/brand.css",
+    "--op-brand-weak-pressed": "src/styles/brand.css",
+    "--op-line": "src/styles/brand.css",
+    "--op-danger": "src/styles/brand.css",
+    "--op-danger-pressed": "src/styles/brand.css"
+  }
+}

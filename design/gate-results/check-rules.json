@@ -1,0 +1,13 @@
+{
+  "script": "check-rules",
+  "gate": "G3",
+  "verdict": "PASS",
+  "exitCode": 0,
+  "passed": 15,
+  "total": 15,
+  "failed": [],
+  "waiting": [],
+  "held": [],
+  "unverified": 269,
+  "at": "2026-12-02T17:20:21+09:00"
+}

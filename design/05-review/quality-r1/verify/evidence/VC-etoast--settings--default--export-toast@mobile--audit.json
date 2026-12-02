@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "VC-etoast",
+  "phase": "audit",
+  "screen": "settings",
+  "state": "default",
+  "overlay": "export-toast",
+  "url": "/settings?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "measuredAt": "2026-11-08T05:36:37.315Z",
+  "screenshot": "design/04-build/evidence/VC-etoast--settings--default--export-toast@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=export-toast]",
+      "index": 0,
+      "tag": "div.seed-snackbar__root.seed-snackbar__root--variant_default",
+      "text": "내려받기 폴더에 저장했어요 (gourmet-log-export.json)",
+      "disabled": false,
+      "rect": {
+        "x": 16,
+        "y": 722,
+        "width": 358,
+        "height": 58
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-snackbar__message.seed-snackbar__message--variant_default",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "body"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 22,
+            "y": 751
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 12,
+            "y": 751
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

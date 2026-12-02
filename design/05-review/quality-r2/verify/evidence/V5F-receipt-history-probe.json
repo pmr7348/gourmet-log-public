@@ -1,0 +1,1326 @@
+{
+ "A-camera-use-result-back-back@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "{\"click\":\"use-photo\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "B-camera-back@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "back-from-camera",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "B2-camera-close@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "close",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back-after-close",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "C-review-back@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "back-from-review",
+    "url": "/receipt?step=camera",
+    "len": 5,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/receipt",
+    "len": 5,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "D-loading-leave@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "{\"click\":\"use-photo\",\"wait\":150}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "leave",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back-after-leave",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "E-error-retake-back@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"goto\":\"/receipt?state=error\"}",
+    "url": "/receipt?state=error",
+    "len": 3,
+    "vis": [
+     "retake-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"retake-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "back-from-camera",
+    "url": "/receipt?state=error",
+    "len": 4,
+    "vis": [
+     "retake-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "F-visit-camera-result-back@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/visit-detail/v1?state=default\"}",
+    "url": "/visit-detail/v1?state=default",
+    "len": 2,
+    "vis": [
+     "receipt-add"
+    ]
+   },
+   {
+    "step": "{\"click\":\"receipt-add\"}",
+    "url": "/receipt/v1",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt/v1?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt/v1?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "{\"click\":\"use-photo\"}",
+    "url": "/receipt/v1?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt/v1?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt/v1",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/visit-detail/v1?state=default",
+    "len": 4,
+    "vis": [
+     "receipt-add"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "G-pick-result-back@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"pick-receipt\",\"upload\":1}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "H-camera-pick-instead-back@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-pick-instead\",\"upload\":1}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "I-login-esc@390": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"settings-button\"}",
+    "url": "/settings",
+    "len": 3,
+    "vis": [
+     "account-row"
+    ]
+   },
+   {
+    "step": "{\"click\":\"account-row\"}",
+    "url": "/login",
+    "len": 4,
+    "vis": [
+     "login-kakao",
+     "account-row"
+    ]
+   },
+   {
+    "step": "esc",
+    "url": "/settings",
+    "len": 4,
+    "vis": [
+     "account-row"
+    ]
+   },
+   {
+    "step": "back-after-esc",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "J-login-direct@390": {
+  "log": [
+   {
+    "step": "direct",
+    "url": "/login",
+    "len": 2,
+    "vis": [
+     "login-kakao",
+     "account-row"
+    ]
+   },
+   {
+    "step": "esc",
+    "url": "/settings",
+    "len": 2,
+    "vis": [
+     "account-row"
+    ]
+   },
+   {
+    "step": "back",
+    "url": "about:blank",
+    "len": 2,
+    "vis": []
+   }
+  ],
+  "errs": []
+ },
+ "A-camera-use-result-back-back@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "{\"click\":\"use-photo\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "B-camera-back@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "back-from-camera",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "B2-camera-close@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "close",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back-after-close",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "C-review-back@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "back-from-review",
+    "url": "/receipt?step=camera",
+    "len": 5,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/receipt",
+    "len": 5,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "D-loading-leave@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "{\"click\":\"use-photo\",\"wait\":150}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "leave",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back-after-leave",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "E-error-retake-back@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"goto\":\"/receipt?state=error\"}",
+    "url": "/receipt?state=error",
+    "len": 3,
+    "vis": [
+     "retake-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"retake-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "back-from-camera",
+    "url": "/receipt?state=error",
+    "len": 4,
+    "vis": [
+     "retake-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "F-visit-camera-result-back@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/visit-detail/v1?state=default\"}",
+    "url": "/visit-detail/v1?state=default",
+    "len": 2,
+    "vis": [
+     "receipt-add"
+    ]
+   },
+   {
+    "step": "{\"click\":\"receipt-add\"}",
+    "url": "/receipt/v1",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt/v1?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-shutter\"}",
+    "url": "/receipt/v1?step=review",
+    "len": 5,
+    "vis": [
+     "use-photo"
+    ]
+   },
+   {
+    "step": "{\"click\":\"use-photo\"}",
+    "url": "/receipt/v1?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt/v1?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt/v1",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/visit-detail/v1?state=default",
+    "len": 4,
+    "vis": [
+     "receipt-add"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "G-pick-result-back@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"pick-receipt\",\"upload\":1}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "back2",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "H-camera-pick-instead-back@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-button\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"upload-receipt\"}",
+    "url": "/receipt",
+    "len": 3,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   },
+   {
+    "step": "{\"click\":\"take-receipt\"}",
+    "url": "/receipt?step=camera",
+    "len": 4,
+    "vis": [
+     "camera-shutter"
+    ]
+   },
+   {
+    "step": "{\"click\":\"camera-pick-instead\",\"upload\":1}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "loading-leave"
+    ]
+   },
+   {
+    "step": "{\"waitFor\":\"attach-receipt\"}",
+    "url": "/receipt?step=read",
+    "len": 4,
+    "vis": [
+     "attach-receipt"
+    ]
+   },
+   {
+    "step": "back1",
+    "url": "/receipt",
+    "len": 4,
+    "vis": [
+     "take-receipt",
+     "pick-receipt"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "I-login-esc@360": {
+  "log": [
+   {
+    "step": "{\"goto\":\"/home?state=default\"}",
+    "url": "/home?state=default",
+    "len": 2,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   },
+   {
+    "step": "{\"click\":\"settings-button\"}",
+    "url": "/settings",
+    "len": 3,
+    "vis": [
+     "account-row"
+    ]
+   },
+   {
+    "step": "{\"click\":\"account-row\"}",
+    "url": "/login",
+    "len": 4,
+    "vis": [
+     "login-kakao",
+     "account-row"
+    ]
+   },
+   {
+    "step": "esc",
+    "url": "/settings",
+    "len": 4,
+    "vis": [
+     "account-row"
+    ]
+   },
+   {
+    "step": "back-after-esc",
+    "url": "/home?state=default",
+    "len": 4,
+    "vis": [
+     "upload-button",
+     "settings-button"
+    ]
+   }
+  ],
+  "errs": []
+ },
+ "J-login-direct@360": {
+  "log": [
+   {
+    "step": "direct",
+    "url": "/login",
+    "len": 2,
+    "vis": [
+     "login-kakao",
+     "account-row"
+    ]
+   },
+   {
+    "step": "esc",
+    "url": "/settings",
+    "len": 2,
+    "vis": [
+     "account-row"
+    ]
+   },
+   {
+    "step": "back",
+    "url": "about:blank",
+    "len": 2,
+    "vis": []
+   }
+  ],
+  "errs": []
+ }
+}

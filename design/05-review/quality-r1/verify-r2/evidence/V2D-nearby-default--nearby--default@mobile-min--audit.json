@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "V2D-nearby-default",
+  "phase": "audit",
+  "screen": "nearby",
+  "state": "default",
+  "overlay": null,
+  "url": "/nearby?state=default",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:13:23.610Z",
+  "screenshot": "design/04-build/evidence/V2D-nearby-default--nearby--default@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=sort-note]",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t4Regular",
+      "text": "삼청동 근처 · 가까운 순",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 78.5,
+        "width": 148.8,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 88
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 88
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=refresh-location]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "방금 위치로 다시 찾기",
+      "disabled": false,
+      "rect": {
+        "x": 184.2,
+        "y": 64,
+        "width": 158.8,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 190.2,
+            "y": 88
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 180.2,
+            "y": 88
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=refresh-location] svg",
+      "index": 0,
+      "tag": "svg",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 184.2,
+        "y": 81,
+        "width": 14,
+        "height": 14
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "svg",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 187.7,
+            "y": 88
+          },
+          "rgb": "rgb(171, 170, 165)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 180.2,
+            "y": 88
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 2.29
+      }
+    }
+  ]
+}

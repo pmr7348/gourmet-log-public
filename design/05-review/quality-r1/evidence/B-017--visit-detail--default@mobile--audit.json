@@ -1,0 +1,245 @@
+{
+  "tool": "measure",
+  "tag": "B-017",
+  "phase": "audit",
+  "screen": "visit-detail",
+  "state": "default",
+  "overlay": null,
+  "url": "/visit-detail?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7c899581ecab1509cbce83d51ece13a39ec36547226aa27b80a2ceae2259b321",
+  "measuredAt": "2026-11-07T01:25:09.642Z",
+  "screenshot": "design/04-build/evidence/B-017--visit-detail--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "text=평양냉면",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t4Regular",
+      "text": "평양냉면",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 608.5,
+        "width": 56,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 618
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 618
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "text=평양냉면",
+      "index": 1,
+      "tag": "span.seed-text.seed-text--textStyle_t5Bold",
+      "text": "평양냉면",
+      "disabled": false,
+      "rect": {
+        "x": 121,
+        "y": 1044,
+        "width": 192,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 127,
+            "y": 1055
+          },
+          "rgb": null
+        },
+        "backdrop": {
+          "at": {
+            "x": 117,
+            "y": 1055
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    },
+    {
+      "selector": "text=평양냉면",
+      "index": 2,
+      "tag": "span.seed-text.seed-text--textStyle_t5Bold",
+      "text": "평양냉면",
+      "disabled": false,
+      "rect": {
+        "x": 121,
+        "y": 1154,
+        "width": 252,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 127,
+            "y": 1165
+          },
+          "rgb": null
+        },
+        "backdrop": {
+          "at": {
+            "x": 117,
+            "y": 1165
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    },
+    {
+      "selector": "text=15,000원",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t4Bold",
+      "text": "15,000원",
+      "disabled": false,
+      "rect": {
+        "x": 314.8,
+        "y": 609.5,
+        "width": 58.3,
+        "height": 18
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 320.8,
+            "y": 618.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 310.8,
+            "y": 618.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "text=15,000원",
+      "index": 1,
+      "tag": "span.seed-text.seed-text--textStyle_t3Regular",
+      "text": "15,000원",
+      "disabled": false,
+      "rect": {
+        "x": 121,
+        "y": 1070,
+        "width": 192,
+        "height": 18
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 127,
+            "y": 1079
+          },
+          "rgb": null
+        },
+        "backdrop": {
+          "at": {
+            "x": 117,
+            "y": 1079
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ]
+}

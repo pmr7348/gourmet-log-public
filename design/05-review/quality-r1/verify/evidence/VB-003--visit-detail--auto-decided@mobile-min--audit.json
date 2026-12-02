@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "VB-003",
+  "phase": "audit",
+  "screen": "visit-detail",
+  "state": "auto-decided",
+  "overlay": null,
+  "url": "/visit-detail?state=auto-decided",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "measuredAt": "2026-11-08T05:35:29.014Z",
+  "screenshot": "design/04-build/evidence/VB-003--visit-detail--auto-decided@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=change-button]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "text": "다른 식당으로 바꾸기",
+      "disabled": false,
+      "rect": {
+        "x": 184,
+        "y": 549.8,
+        "width": 145,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 190,
+            "y": 573.8
+          },
+          "rgb": "rgb(146, 143, 139)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 180,
+            "y": 573.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 2.85
+      }
+    },
+    {
+      "selector": "[data-testid=confirm-auto]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "text": "맞아요",
+      "disabled": false,
+      "rect": {
+        "x": 31,
+        "y": 549.8,
+        "width": 145,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 37,
+            "y": 573.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 27,
+            "y": 573.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

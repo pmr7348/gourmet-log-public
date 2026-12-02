@@ -1,0 +1,74 @@
+{
+  "register-confirm--default": {
+    "design/04-build/captures/register-confirm--default@mobile.png": [["B-003", 30, 930, 660, 1030], ["B-003", 610, 612, 735, 652], ["B-004", 4, 1050, 776, 1505], ["B-005", 560, 1112, 752, 1462]],
+    "design/04-build/captures/register-confirm--default@mobile-min.png": [["B-003", 30, 890, 660, 990], ["B-003", 550, 572, 675, 612], ["B-004", 4, 1010, 716, 1508], ["B-005", 500, 1072, 692, 1452], ["B-006", 160, 1352, 450, 1452]]
+  },
+  "register-confirm--loading": {
+    "design/04-build/captures/register-confirm--loading@mobile.png": [["B-007", 55, 170, 725, 625], ["B-007", 30, 840, 560, 1225]],
+    "design/04-build/captures/register-confirm--loading@mobile-min.png": [["B-007", 55, 170, 665, 585], ["B-007", 30, 800, 560, 1185]]
+  },
+  "register-confirm--empty": {
+    "design/04-build/captures/register-confirm--empty@mobile.png": [["B-001", 30, 1282, 750, 1580], ["B-001", 35, 732, 745, 815], ["B-002", 140, 1296, 640, 1376]],
+    "design/04-build/captures/register-confirm--empty@mobile-min.png": [["B-001", 30, 1242, 690, 1535], ["B-001", 35, 692, 685, 775], ["B-002", 110, 1256, 610, 1332]]
+  },
+  "register-confirm--find-place": {
+    "design/04-build/captures/register-confirm--find-place@mobile.png": [["B-008", 30, 285, 450, 340], ["B-008", 30, 385, 200, 427]],
+    "design/04-build/captures/register-confirm--find-place@mobile-min.png": [["B-008", 30, 285, 450, 340], ["B-008", 30, 385, 200, 427]]
+  },
+  "register-confirm--find-place-empty": {
+    "design/04-build/captures/register-confirm--find-place-empty@mobile.png": [["B-009", 35, 145, 745, 247], ["B-009", 35, 1472, 745, 1575], ["B-010", 220, 685, 560, 950], ["B-011", 105, 1010, 675, 1060]],
+    "design/04-build/captures/register-confirm--find-place-empty@mobile-min.png": [["B-009", 35, 145, 685, 247], ["B-009", 35, 1385, 685, 1488], ["B-010", 190, 640, 530, 905], ["B-011", 75, 965, 645, 1015]]
+  },
+  "visit-detail--default": {
+    "design/04-build/captures/visit-detail--default@mobile.png": [["B-012", 680, 42, 745, 102], ["B-044", 34, 144, 746, 678], ["B-015", 30, 714, 118, 760], ["B-018", 30, 880, 750, 972], ["B-016", 30, 1000, 112, 1052], ["B-016", 30, 1118, 92, 1152], ["B-017", 30, 1210, 750, 1400], ["B-014", 2, 1472, 778, 1560]],
+    "design/04-build/captures/visit-detail--default@mobile-min.png": [["B-012", 620, 42, 685, 102], ["B-044", 34, 144, 686, 634], ["B-015", 30, 672, 118, 716], ["B-018", 30, 840, 690, 930], ["B-016", 30, 955, 112, 1005], ["B-016", 30, 1075, 92, 1110], ["B-017", 30, 1165, 690, 1350], ["B-014", 2, 1418, 718, 1480]]
+  },
+  "visit-detail--default--more-sheet": {
+    "design/04-build/captures/visit-detail--default--more-sheet@mobile.png": [["B-012", 5, 1445, 775, 1684], ["B-019", 28, 1578, 82, 1632]],
+    "design/04-build/captures/visit-detail--default--more-sheet@mobile-min.png": [["B-012", 5, 1356, 715, 1596], ["B-019", 28, 1492, 82, 1546]]
+  },
+  "visit-detail--default--delete-confirm": {
+    "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png": [["B-022", 85, 650, 520, 770], ["B-020", 84, 826, 698, 1044], ["B-021", 88, 924, 694, 942]],
+    "design/04-build/captures/visit-detail--default--delete-confirm@mobile-min.png": [["B-022", 80, 605, 520, 725], ["B-020", 80, 782, 640, 1000], ["B-021", 84, 880, 636, 900], ["B-023", 30, 1424, 690, 1452]]
+  },
+  "visit-detail--auto-decided": {
+    "design/04-build/captures/visit-detail--auto-decided@mobile.png": [["B-024", 34, 912, 746, 1012], ["B-024", 200, 1060, 420, 1110], ["B-025", 30, 1034, 432, 1134], ["B-014", 2, 1466, 778, 1530]],
+    "design/04-build/captures/visit-detail--auto-decided@mobile-min.png": [["B-024", 34, 868, 686, 968], ["B-024", 200, 1015, 420, 1065], ["B-025", 30, 990, 432, 1090], ["B-014", 2, 1422, 718, 1452]]
+  },
+  "visit-detail--unmatched": {
+    "design/04-build/captures/visit-detail--unmatched@mobile.png": [["B-013", 680, 40, 760, 102], ["B-026", 30, 714, 310, 830], ["B-026", 34, 964, 746, 1064], ["B-027", 30, 888, 560, 936], ["B-028", 30, 1160, 250, 1272]],
+    "design/04-build/captures/visit-detail--unmatched@mobile-min.png": [["B-013", 620, 40, 700, 102], ["B-026", 30, 672, 310, 786], ["B-026", 34, 920, 686, 1020], ["B-027", 30, 846, 560, 892], ["B-028", 30, 1115, 250, 1226]]
+  },
+  "visit-detail--unmatched-first-saved": {
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png": [["B-013", 680, 40, 760, 102], ["B-029", 34, 964, 746, 1232]],
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png": [["B-013", 620, 40, 700, 102], ["B-029", 34, 920, 686, 1188], ["B-030", 55, 948, 375, 1030]]
+  },
+  "visit-detail--first-saved": {
+    "design/04-build/captures/visit-detail--first-saved@mobile.png": [["B-032", 30, 714, 118, 760], ["B-031", 34, 912, 746, 1048], ["B-014", 2, 1496, 778, 1530]],
+    "design/04-build/captures/visit-detail--first-saved@mobile-min.png": [["B-032", 30, 672, 118, 716], ["B-031", 34, 868, 686, 1004], ["B-030", 55, 895, 375, 985]]
+  },
+  "visit-detail--save-blocked": {
+    "design/04-build/captures/visit-detail--save-blocked@mobile.png": [["B-033", 34, 710, 746, 792], ["B-014", 2, 1460, 778, 1530]],
+    "design/04-build/captures/visit-detail--save-blocked@mobile-min.png": [["B-033", 34, 665, 686, 748], ["B-014", 2, 1414, 718, 1452]]
+  },
+  "visit-detail--loading": {
+    "design/04-build/captures/visit-detail--loading@mobile.png": [["B-034", 30, 140, 750, 600]],
+    "design/04-build/captures/visit-detail--loading@mobile-min.png": [["B-034", 30, 140, 690, 600]]
+  },
+  "visit-detail--empty": {
+    "design/04-build/captures/visit-detail--empty@mobile.png": [["B-036", 220, 620, 590, 880], ["B-035", 180, 940, 600, 1045], ["B-035", 34, 1472, 746, 1576]],
+    "design/04-build/captures/visit-detail--empty@mobile-min.png": [["B-036", 190, 575, 560, 835], ["B-035", 150, 895, 570, 1000], ["B-035", 34, 1385, 686, 1488]]
+  },
+  "visit-detail--editing": {
+    "design/04-build/captures/visit-detail--editing@mobile.png": [["B-040", 34, 212, 746, 316], ["B-038", 34, 440, 746, 545], ["B-037", 34, 680, 746, 1428], ["B-038", 276, 955, 720, 1058], ["B-039", 2, 1432, 778, 1686]],
+    "design/04-build/captures/visit-detail--editing@mobile-min.png": [["B-040", 34, 212, 686, 316], ["B-038", 34, 440, 686, 545], ["B-037", 34, 680, 686, 1340], ["B-038", 276, 955, 660, 1058], ["B-039", 2, 1344, 718, 1598]]
+  },
+  "visit-detail--editing--leave-confirm": {
+    "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png": [["B-041", 85, 650, 640, 770], ["B-020", 84, 826, 698, 1044]],
+    "design/04-build/captures/visit-detail--editing--leave-confirm@mobile-min.png": [["B-041", 80, 610, 640, 725], ["B-020", 80, 782, 640, 1000]]
+  },
+  "visit-detail--editing-invalid": {
+    "design/04-build/captures/visit-detail--editing-invalid@mobile.png": [["B-043", 34, 560, 290, 600], ["B-042", 60, 1130, 440, 1180], ["B-042", 60, 1318, 720, 1422]],
+    "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png": [["B-043", 34, 560, 290, 600], ["B-042", 60, 1130, 440, 1180], ["B-042", 60, 1316, 660, 1346]]
+  }
+}

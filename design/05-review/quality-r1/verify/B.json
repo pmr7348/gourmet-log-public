@@ -1,0 +1,1054 @@
+{
+  "group": "B",
+  "screen": "visit-detail",
+  "reviewedAt": "2026-11-08",
+  "codeHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "captureCount": 50,
+  "reviewed": [
+    {
+      "target": "visit-detail.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default@mobile.png",
+        "design/04-build/captures/visit-detail--default@mobile-min.png"
+      ],
+      "note": "390 하단 바 위 편육 줄이 그라데이션으로 흐려지며 잘림(의도된 처리). 이름 굵게·값 보통, 표 머리 「이름」, 배지 「3번째 방문」"
+    },
+    {
+      "target": "visit-detail.default.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--default--more-sheet@mobile-min.png"
+      ],
+      "issues": [
+        "VB-001"
+      ]
+    },
+    {
+      "target": "visit-detail.default.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--default--delete-confirm@mobile-min.png"
+      ],
+      "issues": [
+        "VB-009",
+        "VB-010"
+      ]
+    },
+    {
+      "target": "visit-detail.default.delete-done-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--delete-done-toast@mobile.png",
+        "design/04-build/captures/visit-detail--default--delete-done-toast@mobile-min.png"
+      ],
+      "note": "기록함으로 돌아가 토스트 「방문을 지웠어요 · 되돌리기」. 토스트가 목록 행 위를 덮지만 하단 바는 가리지 않음"
+    },
+    {
+      "target": "visit-detail.default.place-changed-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+        "design/04-build/captures/visit-detail--default--place-changed-toast@mobile-min.png"
+      ],
+      "issues": [
+        "VB-011"
+      ]
+    },
+    {
+      "target": "visit-detail.auto-decided",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+        "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+      ],
+      "issues": [
+        "VB-003"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched@mobile-min.png"
+      ],
+      "issues": [
+        "VB-005"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile-min.png"
+      ],
+      "issues": [
+        "VB-001"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile-min.png"
+      ],
+      "issues": [
+        "VB-009"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched.keep-without-place-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 3,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 3,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png"
+      ],
+      "issues": [
+        "VB-002",
+        "VB-006"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched-first-saved",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png"
+      ],
+      "issues": [
+        "VB-004",
+        "VB-005"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched-first-saved.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile-min.png"
+      ],
+      "issues": [
+        "VB-001",
+        "VB-004"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched-first-saved.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile-min.png"
+      ],
+      "issues": [
+        "VB-009",
+        "VB-010"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched-kept",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile-min.png"
+      ],
+      "issues": [
+        "VB-012"
+      ],
+      "note": "새 상태. 제목 「식당 미정」 · 배지 없음 · 곁글 「식당은 나중에 정해도 돼요」 · 보조 「식당 정하기」(외곽선) · 주 행동 「기록함으로」 — 계약(primaryAction go-home-done)과 일치"
+    },
+    {
+      "target": "visit-detail.unmatched-kept.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile-min.png"
+      ],
+      "issues": [
+        "VB-001"
+      ]
+    },
+    {
+      "target": "visit-detail.unmatched-kept.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile-min.png"
+      ],
+      "issues": [
+        "VB-009"
+      ]
+    },
+    {
+      "target": "visit-detail.first-saved",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--first-saved@mobile.png",
+        "design/04-build/captures/visit-detail--first-saved@mobile-min.png"
+      ],
+      "issues": [
+        "VB-004",
+        "VB-007"
+      ]
+    },
+    {
+      "target": "visit-detail.save-blocked",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+        "design/04-build/captures/visit-detail--save-blocked@mobile-min.png"
+      ],
+      "issues": [
+        "VB-008"
+      ],
+      "note": "경고 아이콘 + 원인 제목(위험 글자색) + 할 일 본문 + 「기록 내보내기」 링크. 자리는 평가 아래로 다른 안내와 같게 옮겨짐"
+    },
+    {
+      "target": "visit-detail.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--loading@mobile.png",
+        "design/04-build/captures/visit-detail--loading@mobile-min.png"
+      ],
+      "note": "사진 뼈대 비율·배지·제목·일시 뼈대는 실제와 맞음. 평가 줄·표 머리·하단 바 자리가 없어 다 불러오면 아래가 밀림(Q-028 partial)"
+    },
+    {
+      "target": "visit-detail.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--empty@mobile.png",
+        "design/04-build/captures/visit-detail--empty@mobile-min.png"
+      ],
+      "note": "새 그림 visit-detail-empty-blank-page.svg — 사진이 떼어져 테이프만 남은 빈 쪽. 젓가락 삐져나옴 없음 · 그림자 안에 듦. 제목 「이 방문을 찾을 수 없어요」 · 버튼 「기록함으로」"
+    },
+    {
+      "target": "visit-detail.editing",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing@mobile.png",
+        "design/04-build/captures/visit-detail--editing@mobile-min.png"
+      ],
+      "issues": [
+        "VB-013",
+        "VB-015"
+      ],
+      "note": "날짜·시각 칸 아이콘, 금액 쉼표·「원」, 줄 지우기·메뉴 더하기, 하단 「저장」 하나. 합계 칸은 첫 화면 아래(자동 계산 안내 y 868 — VB-013 측정)"
+    },
+    {
+      "target": "visit-detail.editing.leave-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing--leave-confirm@mobile-min.png"
+      ],
+      "issues": [
+        "VB-009",
+        "VB-017"
+      ],
+      "note": "위 「계속 고치기」(외곽선) · 아래 「버리고 나가기」(먹색 면) — 지우기 확인과 같은 '아래 = 묻는 행동' 순서, 버튼 틈 있음"
+    },
+    {
+      "target": "visit-detail.editing.edit-saved-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile.png",
+        "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile-min.png"
+      ]
+    },
+    {
+      "target": "visit-detail.editing-no-menu",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing-no-menu@mobile.png",
+        "design/04-build/captures/visit-detail--editing-no-menu@mobile-min.png"
+      ],
+      "issues": [
+        "VB-013"
+      ],
+      "note": "새 상태. 메뉴 0줄에도 섹션 · 안내 「메뉴가 없어요. 메뉴를 더하거나 합계만 적어도 돼요」 · 「메뉴 더하기」 · 직접 입력 합계 칸"
+    },
+    {
+      "target": "visit-detail.editing-invalid",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+        "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png"
+      ],
+      "issues": [
+        "VB-013",
+        "VB-015"
+      ],
+      "note": "맨 위 요약 「고칠 곳이 2군데 있어요」, 두 오류 모두 두 크기 첫 화면 안. 오류 글자 rgb(202, 29, 19) 5.59:1 — 측정: design/05-review/quality-r1/verify/evidence/VB-014--visit-detail--editing-invalid@mobile--audit.json"
+    }
+  ],
+  "verify": [
+    {
+      "rootId": "Q-004",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--default--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--default--more-sheet@mobile-min.png",
+        "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png"
+      ],
+      "note": "더 보기 시트에 「식당 바꾸기」(핀 아이콘)가 생겼고, 바꾼 뒤 「식당을 바꿨어요 · 되돌리기」 토스트가 뜬다. F2#3→#4 흐름 쪽은 흐름 묶음 몫."
+    },
+    {
+      "rootId": "Q-005",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile.png"
+      ],
+      "note": "unmatched·unmatched-first-saved 에 더 보기(고치기·지우기)와 지우기 확인, 하단 「식당 없이 두기」, 새 상태 unmatched-kept(배지 없음·「식당 미정」·「식당은 나중에 정해도 돼요」)가 있다. 단 식당 없이 두기 토스트가 주 행동을 덮는 새 문제 VB-002."
+    },
+    {
+      "rootId": "Q-006",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+        "design/04-build/captures/visit-detail--save-blocked@mobile-min.png",
+        "design/05-review/quality-r1/verify/evidence/VB-008--visit-detail--save-blocked@mobile--audit.json"
+      ],
+      "note": "visit-detail.save-blocked: 경고 아이콘 + 원인 제목(rgb(202, 29, 19), 5.04:1) + 할 일 본문 + 「기록 내보내기」 링크, 자리는 평가 아래로 옮겨짐. 링크 정렬은 VB-008. home.error 쪽은 A 묶음 몫."
+    },
+    {
+      "rootId": "Q-007",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing--leave-confirm@mobile-min.png"
+      ],
+      "note": "방문 상세 두 확인 창 모두 위 = 취소/계속(외곽선) · 아래 = 묻는 행동(지우기 빨강 면 / 버리고 나가기 먹색 면)으로 같은 순서, 두 버튼 사이 틈이 보이고 취소 외곽선이 보인다. settings · demo 확인 창은 다른 묶음 몫."
+    },
+    {
+      "rootId": "Q-008",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify/evidence/VB-014--visit-detail--editing-invalid@mobile--audit.json",
+        "design/05-review/quality-r1/verify/evidence/VB-014--visit-detail--default--more-sheet@mobile--audit.json"
+      ],
+      "note": "오류 글자 · 요약 · 시트 「지우기」 글자와 휴지통 아이콘 모두 rgb(202, 29, 19), 바탕 대비 5.59:1."
+    },
+    {
+      "rootId": "Q-009",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--editing@mobile.png",
+        "design/04-build/captures/visit-detail--editing-no-menu@mobile.png"
+      ],
+      "note": "카드마다 「지우기」, 목록 아래 「메뉴 더하기」, 메뉴 0줄 상태(editing-no-menu)에도 섹션과 안내가 남는다. 지우기 자리는 VB-015."
+    },
+    {
+      "rootId": "Q-010",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--editing@mobile.png",
+        "design/04-build/captures/visit-detail--editing-no-menu@mobile.png",
+        "design/05-review/quality-r1/verify/evidence/VB-013--visit-detail--editing@mobile-min--audit.json"
+      ],
+      "note": "금액 칸 「15,000 원」 쉼표·원 표시. 메뉴가 있으면 합계는 줄 합으로 잠기고 「메뉴 합으로 자동 계산돼요」 안내(첫 화면 아래 y 868 측정 · 코드 Editor.tsx locked). 저장 뒤 흐름(F5·F8-c) 확인은 흐름 묶음 몫."
+    },
+    {
+      "rootId": "Q-026",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--empty@mobile.png",
+        "design/04-build/captures/visit-detail--empty@mobile-min.png",
+        "public/assets/2d-graphic/illustrations/visit-detail-empty-blank-page.svg"
+      ],
+      "note": "visit-detail.empty 만 확인: 새 그림 — 펼친 기록장 오른쪽에 사진이 떼어지고 테이프 두 조각만 남은 빈 자리. '찾을 수 없음(지워짐)' 뜻이 읽히고 젓가락 삐져나옴이 없다. 크기·자리는 기존 빈 화면 그림과 같은 가운데 배치. 다른 화면은 다른 묶음 몫."
+    },
+    {
+      "rootId": "Q-028",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/captures/visit-detail--loading@mobile.png",
+        "design/04-build/captures/visit-detail--loading@mobile-min.png",
+        "design/04-build/captures/visit-detail--default@mobile.png"
+      ],
+      "note": "visit-detail.loading: 사진 뼈대 비율 · 배지 · 제목 · 일시 뼈대와 「불러오고 있어요」 글 줄 제거는 됨. 그러나 실제 화면의 「한 줄 평가」 줄 + 칩 세 개 자리, 메뉴 머리(「메뉴」·영수증 추가) · 표 머리 자리, 하단 「기록함으로」 바 자리가 없고 뼈대 세 줄이 칩 자리에 와서 다 불러오면 그 아래가 크게 밀린다(눈대중)."
+    },
+    {
+      "rootId": "Q-029",
+      "status": "regressed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--first-saved@mobile.png",
+        "design/04-build/captures/visit-detail--first-saved@mobile-min.png",
+        "design/05-review/quality-r1/verify/evidence/VB-004--visit-detail--first-saved@mobile--audit.json"
+      ],
+      "note": "visit-detail.first-saved(B-030): 지난번엔 360 에서만 꺾였는데 도장 그림이 들어오며 390 에서도 「기록은 이 브라우저에만 / 저장돼요 기록 내보내기」로 꺾인다(설명 폭 149.8 / 상자 356). VB-004. 다른 화면은 다른 묶음 몫."
+    },
+    {
+      "rootId": "Q-030",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--default@mobile.png",
+        "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched@mobile.png"
+      ],
+      "note": "표 머리 첫 칸 「이름」(B-016), 자동 안내 「사진 찍은 곳에서 가장 가까운 식당으로 정했어요」 + 「맞아요」/「다른 식당으로 바꾸기」(B-024), unmatched 안내 상자 대신 곁글 「식당을 정하면 그 식당의 지난 방문과 이어져요」(B-026). 다른 화면은 다른 묶음 몫."
+    },
+    {
+      "rootId": "Q-031",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--empty@mobile.png",
+        "design/03-rules/content.json"
+      ],
+      "note": "「이 방문을 찾을 수 없어요」 · 버튼 「기록함으로」(B-035). photo-unreadable 은 content.json 「사진을 불러올 수 없어요」로 바뀜(캡처에 보이지 않는 상황, B-044). 다른 화면은 다른 묶음 몫."
+    },
+    {
+      "rootId": "Q-034",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png"
+      ],
+      "note": "지우기 확인 「을지면옥 방문을 지울까요?」 + 「사진과 메뉴, 평가가 함께 지워져요」, 나가기 확인 「고친 내용을 버리고 나갈까요?」 + 「저장하지 않은 내용은 사라져요」 — 두 창 모두 제목 + 본문 두 단 · 물음표. demo 확인 창은 A 묶음 몫."
+    },
+    {
+      "rootId": "Q-036",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--editing@mobile.png"
+      ],
+      "note": "visit-detail.editing: 날짜 칸 달력 아이콘 · 시각 칸 시계 아이콘(B-040). 다른 화면은 다른 묶음 몫."
+    },
+    {
+      "rootId": "Q-037",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/captures/visit-detail--default@mobile.png",
+        "design/04-build/captures/visit-detail--default@mobile-min.png",
+        "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing@mobile-min.png"
+      ],
+      "note": "하단 바 위 그라데이션으로 잘린 줄이 흐려지고(B-014), 360 사진 비율을 낮춰 합계 쪽이 더 보이며, 360 고치기 바는 「저장」 하나(B-039). 그러나 확인 창이 뜨면 바는 숨고 본문 잘림은 남는 문제(B-023)가 이번엔 390 에 보인다 — VB-010."
+    },
+    {
+      "rootId": "Q-043",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/captures/visit-detail--first-saved@mobile.png",
+        "public/assets/2d-graphic/icons/visit-detail-first-saved-first-record-stamp.svg"
+      ],
+      "note": "안내 상자 왼쪽에 48px 인주 도장 「1」(새 그림, 기존 도장과 같은 인주색·점선 테두리, 움직임 줄이기 대응)이 들어감 — 뜻·크기·품질은 맞다. 그러나 content.json 에 더한 제목 「첫 방문을 남겼어요」가 화면에 없어 도장 옆 글은 여전히 저장 위치 안내뿐이다 — VB-007."
+    },
+    {
+      "rootId": "Q-044",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--first-saved@mobile.png"
+      ],
+      "note": "first-saved 배지가 「첫 방문」. 알림↔상세 횟수(F8) 쪽은 다른 묶음 몫."
+    },
+    {
+      "rootId": "Q-060",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--default@mobile.png",
+        "design/04-build/captures/visit-detail--save-blocked@mobile.png"
+      ],
+      "note": "배지 「3번째 방문」."
+    },
+    {
+      "rootId": "Q-061",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--default@mobile.png",
+        "design/04-build/captures/visit-detail--default@mobile-min.png"
+      ],
+      "note": "메뉴 이름 굵게 · 수량·단가 보통 굵기로 바뀜(눈으로 확인, 수치 미측정)."
+    },
+    {
+      "rootId": "Q-062",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+        "design/05-review/quality-r1/verify/evidence/VB-003--visit-detail--auto-decided@mobile-min--audit.json"
+      ],
+      "note": "두 버튼이 안내 상자 안으로 들어가 같은 외곽선 모양 · 같은 폭(145)으로 나란히 선다. 360 글자 꽉 참은 VB-003."
+    },
+    {
+      "rootId": "Q-063",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched@mobile.png"
+      ],
+      "note": "「사진에 찍은 시각이 없어 올린 시각으로 적었어요」 + 「고치기」 링크. 360 줄바꿈 모양은 VB-005."
+    },
+    {
+      "rootId": "Q-064",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile.png"
+      ],
+      "note": "메뉴 칸에 「식당을 정하면 영수증을 더할 수 있어요」."
+    },
+    {
+      "rootId": "Q-065",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png"
+      ],
+      "note": "식당 미정 안내가 상자에서 빠져 곁글이 되고, 회색 상자는 첫 저장 안내 하나만 남는다."
+    },
+    {
+      "rootId": "Q-066",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+        "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png"
+      ],
+      "note": "맨 위 요약 「고칠 곳이 2군데 있어요」, 두 오류 칸 모두 두 크기 첫 화면 안, 수량 오류 문구가 「수량은…」으로 어느 칸인지 말한다. 첫 오류로 이동은 코드(scrollIntoView · focus)로 확인 — 인터랙션은 다음 라운드 범위."
+    }
+  ],
+  "issues": [
+    {
+      "id": "VB-001",
+      "target": "visit-detail.default.more-sheet · unmatched.more-sheet · unmatched-first-saved.more-sheet · unmatched-kept.more-sheet",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "ui-detail:A",
+        "law:근접의 법칙"
+      ],
+      "finding": "새로 더한 시트 제목 「이 방문」이 시트 윗변에 붙어 손잡이와 같은 줄에 선다 — 시트 윗변 y 638 · 제목 y 638(위 여백 0) · 손잡이 y 644. 제목 글자 13px 보조 먹색이라 손잡이 옆에 떠 있는 조각처럼 보이고 아래 항목(18px 굵게)과 사이도 넓다 — 측정: design/05-review/quality-r1/verify/evidence/VB-001--visit-detail--default--more-sheet@mobile--audit.json. 시트 넷 · 두 크기 모두 같다.",
+      "suggestion": "제목을 손잡이 아래로 내리고(BottomSheet 머리 영역 사용 또는 위 여백 x4 이상) 제목과 첫 항목 사이를 x2~x3 으로 맞춘다. 필요 없으면 제목을 빼고 손잡이만 둔다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-002",
+      "target": "visit-detail.unmatched.keep-without-place-toast",
+      "size": "both",
+      "area": "ux",
+      "severity": "Major",
+      "tags": [
+        "law:피츠의 법칙",
+        "ui-detail:F",
+        "pyramid-3"
+      ],
+      "finding": "「식당 없이 두기」를 누르면 뜨는 토스트가 주 행동 「식당 정하기」 버튼 위쪽을 덮는다. 390: 토스트 y 676~744 · 버튼 y 720~772 (24px 겹침). 360: 토스트 y 632~700 · 버튼 y 676~728 (24px 겹침) — 측정: design/05-review/quality-r1/verify/evidence/VB-002--visit-detail--unmatched--keep-without-place-toast@mobile--audit.json · VB-002--visit-detail--unmatched--keep-without-place-toast@mobile-min--audit.json. 버튼 글자가 토스트 아래로 반쯤 잘려 보이고 토스트가 떠 있는 동안 주 행동 윗부분을 누를 수 없다. 하단 바가 2단(주 행동 + 보조 둘)으로 높아졌는데 토스트 자리는 1단 바 기준이다.",
+      "suggestion": "토스트 아래끝을 하단 바 위끝 위로 띄운다(바 높이를 재서 위치를 정하는 공통 처리). 다른 2단 하단 바 화면도 같은 처리로 맞춘다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-003",
+      "target": "visit-detail.auto-decided",
+      "size": "360",
+      "area": "responsive",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "llm-inferred"
+      ],
+      "finding": "360 에서 안내 상자 버튼 「다른 식당으로 바꾸기」가 폭 145 버튼에 꽉 차 좌우 안쪽 여백이 거의 없다(버튼 왼끝 x 184, 6px 안쪽 x 190 픽셀이 이미 글자색 — 측정: design/05-review/quality-r1/verify/evidence/VB-003--visit-detail--auto-decided@mobile-min--audit.json). 안내 문장도 「…가장 가까운 식당으로 / 정했어요」로 끝 낱말만 다음 줄에 남는다(눈대중).",
+      "suggestion": "360 에서는 두 버튼을 세로로 쌓거나 라벨을 줄인다(예: 「다른 식당으로」). 안내 문장 balance 를 확인한다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-004",
+      "target": "visit-detail.first-saved · unmatched-first-saved",
+      "size": "both",
+      "area": "responsive",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "law:근접의 법칙"
+      ],
+      "finding": "첫 저장 안내 상자 글이 상자 폭 356 중 149.8 만 쓰고 「기록은 이 브라우저에만 / 저장돼요 기록 내보내기」로 꺾인다. 두 줄 사이도 링크 높이(48) 때문에 크게 벌어져 한 문장이 끊겨 보이고 상자 오른쪽 절반이 빈다 — 측정: design/05-review/quality-r1/verify/evidence/VB-004--visit-detail--first-saved@mobile--audit.json. 지난 라운드에는 390 이 한 줄이었다(B-030) — 도장 그림을 넣으며 390 에서도 꺾이게 됐다.",
+      "suggestion": "설명 글이 남은 폭을 다 쓰게 하고, 링크는 설명 아래 줄에 따로 둔다. 또는 문장을 「기록은 이 브라우저에만 남아요」로 줄인다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-005",
+      "target": "visit-detail.unmatched · unmatched-first-saved",
+      "size": "360",
+      "area": "responsive",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "law:근접의 법칙"
+      ],
+      "finding": "360 에서 시각 안내가 「사진에 찍은 시각이 없어 올린 / 시각으로 적었어요 고치기」로 구 가운데서 꺾이고, 두 줄 사이가 다른 줄 간격의 두 배쯤 벌어져 두 문장처럼 보인다(눈대중). 390 에서는 바로 위 곁글 「식당을 정하면…」과 사이가 크게 벌고 360 에서는 붙어, 위아래 간격이 크기마다 다르다.",
+      "suggestion": "링크를 글 끝 인라인 대신 줄 높이에 맞춘 텍스트 링크로 두거나 다음 줄로 내린다. 곁글 두 줄 사이 간격을 크기와 상관없이 같게 둔다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-006",
+      "target": "visit-detail.unmatched.keep-without-place-toast",
+      "size": "both",
+      "area": "flow",
+      "severity": "Minor",
+      "tags": [
+        "usability:변화제시성",
+        "llm-inferred"
+      ],
+      "finding": "토스트는 「확인 필요에서 뺐어요」라는데 뒤 화면은 그대로 배지 「확인 필요」 · 제목 「장소를 못 찾음」 · 「식당 없이 두기」 버튼(눌림 면)이다. 코드는 patch 뒤 reload 를 기다리지 않고 토스트를 먼저 띄운다 — 캡처 시점 탓일 수 있으나 실제로도 잠깐은 말과 화면이 어긋난다.",
+      "suggestion": "reload 를 기다린 뒤 토스트를 띄우거나 unmatched-kept 모양을 먼저 그린다. 캡처에서도 바뀐 모습이 찍히는지 확인한다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-007",
+      "target": "visit-detail.first-saved",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "prd",
+        "pyramid-5"
+      ],
+      "finding": "content.json 에 Q-043 으로 더한 제목 「첫 방문을 남겼어요」(first-saved.first-save-title)가 화면에 없다. 도장 그림 옆에는 「기록은 이 브라우저에만 저장돼요」 안내만 있어 첫 기록의 성취를 말하는 줄 없이 저장 위치 안내로 끝난다(코드에 키 사용처 없음).",
+      "suggestion": "도장 옆 첫 줄에 제목 「첫 방문을 남겼어요」, 아래에 저장 안내 · 내보내기 링크를 둔다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-009",
+      "target": "visit-detail.default.delete-confirm · unmatched.delete-confirm · unmatched-first-saved.delete-confirm · unmatched-kept.delete-confirm",
+      "size": "both",
+      "area": "visual",
+      "severity": "Polish",
+      "tags": [
+        "ui-detail:B",
+        "llm-inferred"
+      ],
+      "finding": "확인 창에서 제목↔본문은 거의 붙어 있고 본문↔「취소」 사이는 50px 안팎으로 크게 비어(눈대중) 본문이 제목 쪽에만 매달려 보인다.",
+      "suggestion": "본문↔버튼 간격을 줄이거나 제목↔본문을 x2 로 띄워 리듬을 맞춘다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-010",
+      "target": "visit-detail.default.delete-confirm · unmatched-first-saved.delete-confirm",
+      "size": "390",
+      "area": "visual",
+      "severity": "Polish",
+      "tags": [
+        "ui-detail:C",
+        "llm-inferred"
+      ],
+      "finding": "확인 창이 뜨면 하단 바는 숨는데 그 자리 위 본문은 바 높이에서 잘린 채 남는다 — 390 지우기 확인에서 「편육 1 24,000원」 줄이 아래가 잘린 채 보이고 그 아래는 빈 회색 면이다(눈대중, 지난 B-023 은 360 에서 보였고 이번엔 390 에서 보임). unmatched-first-saved 는 흐림 처리가 남은 「메뉴 기록 없음」 조각이 보인다.",
+      "suggestion": "바를 숨길 때 본문 아래 잘림·흐림도 함께 풀거나, 확인 창 동안 바를 숨기지 않고 딤 아래 그대로 둔다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-011",
+      "target": "visit-detail.default.place-changed-toast",
+      "size": "both",
+      "area": "ux",
+      "severity": "Polish",
+      "tags": [
+        "usability:정확성",
+        "llm-inferred"
+      ],
+      "finding": "식당을 바꾼 결과가 「삼청동 카페 온」(카페)인데 사진·메뉴는 평양냉면·편육 그대로다. 예시 데이터라 어색한 조합이 보인다.",
+      "suggestion": "캡처 시나리오의 바꾼 식당을 같은 갈래(냉면집)로 맞춘다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-012",
+      "target": "visit-detail.unmatched-kept",
+      "size": "both",
+      "area": "ux",
+      "severity": "Polish",
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "식당 없이 둔 방문(8월 3일 20:10)이 unmatched 방문(8월 8일)과 같은 수제비 사진을 쓴다. 서로 다른 방문이 같은 사진이라 예시가 복사본처럼 보인다.",
+      "suggestion": "keptVisit 예시 사진을 다른 음식 사진으로 바꾼다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-008",
+      "target": "visit-detail.save-blocked",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D",
+        "law:근접의 법칙"
+      ],
+      "finding": "저장 막힘 안내의 「기록 내보내기」 링크가 제목·본문 글 시작선(x 61)보다 12px 왼쪽(x 49)에서 시작해 아이콘 열과도 글 열과도 맞지 않는다. 링크 글자 12px 로 본문 13px 보다 작다 — 측정: design/05-review/quality-r1/verify/evidence/VB-008--visit-detail--save-blocked@mobile--audit.json.",
+      "suggestion": "링크를 본문과 같은 시작선(x 61)에 두고 글자 크기를 본문과 맞춘다(InlineBanner 안 링크 자리 조정).",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-013",
+      "target": "visit-detail.editing · editing-no-menu · editing-invalid · editing.leave-confirm",
+      "size": "360",
+      "area": "responsive",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "finding": "360 에서 날짜 칸 값이 「8월 19일 수요?」처럼 요일 끝 글자가 달력 아이콘에 잘린다. 값 영역 폭 124 · 칸 폭 170 — 측정: design/05-review/quality-r1/verify/evidence/VB-013--visit-detail--editing@mobile-min--audit.json. 시각 칸(폭 144)은 「12:20」만 들어 오른쪽이 비어 있어 두 칸 폭 배분이 값 길이와 맞지 않는다. 390 은 잘리지 않는다.",
+      "suggestion": "360 에서 날짜:시각 칸 비율을 넓히거나(예: 2:1), 요일을 「(수)」로 줄이거나, 아이콘 자리만큼 값 영역을 넓힌다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-015",
+      "target": "visit-detail.editing · editing-invalid",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:H",
+        "ui-detail:D",
+        "law:근접의 법칙"
+      ],
+      "finding": "줄 지우기 버튼이 카드 오른쪽 위가 아니라 라벨 「메뉴 이름」 바로 옆(x 101.6, 폭 88)에 붙어 있어 라벨의 일부처럼 읽힌다 — 측정: design/05-review/quality-r1/verify/evidence/VB-013--visit-detail--editing@mobile-min--audit.json. 굵은 먹색 「지우기」가 회색 라벨보다 진해 카드 안에서 가장 먼저 눈에 띈다(제안 원문은 카드 오른쪽 위).",
+      "suggestion": "지우기를 카드 오른쪽 위 끝으로 옮기고(라벨 줄과 space-between), 글자는 보조 굵기·보조 먹색으로 낮춘다.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VB-017",
+      "target": "visit-detail.editing.leave-confirm",
+      "size": "both",
+      "area": "visual",
+      "severity": "Polish",
+      "tags": [
+        "usability:일반화 가능성",
+        "llm-inferred"
+      ],
+      "finding": "나가기 확인 창 뒤에는 하단 「저장」 바가 딤 아래 그대로 보이고, 지우기 확인 창 뒤에서는 하단 바가 숨는다. 같은 화면 두 확인 창의 뒤 모습이 다르다.",
+      "suggestion": "확인 창이 뜰 때 하단 바 처리(숨김/딤 아래 유지)를 하나로 맞춘다 — VB-010 과 함께.",
+      "owner": "prototype-builder",
+      "designFiles": false
+    }
+  ],
+  "outOfScope": [
+    {
+      "rootId": "Q-015",
+      "reason": "revisit-notification.rated 대상 — 제안 문구에 visit-detail 이 나올 뿐 이 묶음 화면이 아님"
+    },
+    {
+      "rootId": "Q-019",
+      "reason": "F2-b 흐름(등록 확인에서 나갈 때 식당 미정 방문을 남기는지) — 흐름 묶음 몫. 결과 화면 visit-detail.unmatched 자체는 이 묶음에서 확인함"
+    },
+    {
+      "rootId": "Q-033",
+      "reason": "register-confirm.empty 등 대상 — visit-detail.empty 는 비교 예시로만 언급"
+    },
+    {
+      "rootId": "Q-056",
+      "reason": "scan.done-first-saved 대상 — visit-detail.first-saved 는 비교 예시로만 언급"
+    },
+    {
+      "rootId": "Q-069",
+      "reason": "receipt.result 대상 — visit-detail 바 구성은 비교 예시로만 언급"
+    }
+  ],
+  "summary": {
+    "captures": 50,
+    "targets": 25,
+    "verify": {
+      "fixed": 20,
+      "partial": 3,
+      "regressed": 1
+    },
+    "newIssues": {
+      "Minor": 9,
+      "Major": 1,
+      "Polish": 5
+    }
+  }
+}

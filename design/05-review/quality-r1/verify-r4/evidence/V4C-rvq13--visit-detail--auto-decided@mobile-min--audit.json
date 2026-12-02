@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "V4C-rvq13",
+  "phase": "audit",
+  "screen": "visit-detail",
+  "state": "auto-decided",
+  "overlay": null,
+  "url": "/visit-detail?state=auto-decided",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+  "measuredAt": "2026-11-08T11:49:57.383Z",
+  "screenshot": "design/04-build/evidence/V4C-rvq13--visit-detail--auto-decided@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": ".seed-callout__root:has([data-testid=confirm-auto])",
+      "index": 0,
+      "tag": "div.seed-callout__root.seed-callout__root--tone_neutral",
+      "text": "사진 찍은 곳에서 가장 가까운 식당으로 정했어요 맞아요 다른 식당으로 바",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 431.8,
+        "width": 326,
+        "height": 126
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.copy-sentence",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 494.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 494.8
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": ".seed-callout__root:has([data-testid=confirm-auto]) .seed-callout__description",
+      "index": 0,
+      "tag": "span.seed-callout__description.seed-callout__description--tone_neutral",
+      "text": "사진 찍은 곳에서 가장 가까운 식당으로 정했어요",
+      "disabled": false,
+      "rect": {
+        "x": 31,
+        "y": 445.8,
+        "width": 298,
+        "height": 38
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.copy-sentence",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 37,
+            "y": 464.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 27,
+            "y": 464.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=confirm-auto]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "text": "맞아요",
+      "disabled": false,
+      "rect": {
+        "x": 31,
+        "y": 495.8,
+        "width": 145,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 37,
+            "y": 519.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 27,
+            "y": 519.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=change-button]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "text": "다른 식당으로 바꾸기",
+      "disabled": false,
+      "rect": {
+        "x": 184,
+        "y": 495.8,
+        "width": 145,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 190,
+            "y": 519.8
+          },
+          "rgb": "rgb(146, 143, 139)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 180,
+            "y": 519.8
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 2.85
+      }
+    }
+  ]
+}

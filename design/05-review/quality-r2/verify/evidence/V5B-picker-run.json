@@ -1,0 +1,844 @@
+{
+ "mobile": {
+  "start": {
+   "date": "8월 19일 수요일",
+   "time": "12:20"
+  },
+  "dateSheetBox": {
+   "x": 0,
+   "y": 306,
+   "w": 390,
+   "h": 538,
+   "vw": 390,
+   "vh": 844,
+   "fits": true
+  },
+  "dateSheetTitle": "방문 날짜",
+  "monthLabel": "2026년 8월",
+  "draftShown": "10",
+  "closeGone": true,
+  "afterClose": "8월 19일 수요일",
+  "reopenSelected": "19",
+  "escGone": true,
+  "afterEsc": "8월 19일 수요일",
+  "backdropGone": true,
+  "afterBackdrop": "8월 19일 수요일",
+  "confirmGone": true,
+  "afterConfirm": "8월 10일 월요일",
+  "navLabels": [
+   "닫기",
+   "이전 달",
+   "다음 달",
+   "2026년 8월 1일 토요일",
+   "2026년 8월 2일 일요일",
+   "2026년 8월 3일 월요일",
+   "2026년 8월 4일 화요일",
+   "2026년 8월 5일 수요일",
+   "2026년 8월 6일 목요일",
+   "2026년 8월 7일 금요일",
+   "2026년 8월 8일 토요일",
+   "2026년 8월 9일 일요일",
+   "2026년 8월 10일 월요일",
+   "2026년 8월 11일 화요일",
+   "2026년 8월 12일 수요일",
+   "2026년 8월 13일 목요일",
+   "2026년 8월 14일 금요일",
+   "2026년 8월 15일 토요일",
+   "2026년 8월 16일 일요일",
+   "2026년 8월 17일 월요일",
+   "2026년 8월 18일 화요일",
+   "2026년 8월 19일 수요일",
+   "2026년 8월 20일 목요일",
+   "2026년 8월 21일 금요일",
+   "2026년 8월 22일 토요일",
+   "2026년 8월 23일 일요일",
+   "2026년 8월 24일 월요일",
+   "2026년 8월 25일 화요일",
+   "2026년 8월 26일 수요일",
+   "2026년 8월 27일 목요일",
+   "2026년 8월 28일 금요일",
+   "2026년 8월 29일 토요일",
+   "2026년 8월 30일 일요일",
+   "2026년 8월 31일 월요일"
+  ],
+  "todayMonth": "2026년 11월",
+  "nextDisabled": {
+   "disabled": false,
+   "aria": null,
+   "data": null
+  },
+  "cellsHtml": "<div role=\"gridcell\" data-focused=\"\" class=\"seed-date-picker__dateCell seed-date-picker__dateCell--visibleRange_month\"><button type=\"button\" tabindex=\"0\" aria-label=\"2026년 11월 1일 일요일\" data-date-picker-date=\"2026-11-01\" data-focused=\"\" class=\"seed-date-picker__dateButton seed-date-picker__dateButton--visibleRange_month\"><span class=\"seed-date-picker__dateContent seed-date-picker__dateContent--visibleRange_month\"><span data-date-picker-day=\"\">1</span></span></button></div>",
+  "cells": [
+   {
+    "d": "1",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "2",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "3",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "4",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "5",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "6",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "7",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "8",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "9",
+    "attrs": [
+     "data-today",
+     "data-today"
+    ],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "10",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "11",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "12",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "13",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "14",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "15",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "16",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "17",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "18",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "19",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "20",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "21",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "22",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "23",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "24",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "25",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "26",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "27",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "28",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "29",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "30",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "futureSelected": null,
+  "todayConfirmed": "11월 9일 월요일",
+  "timeSheetBox": {
+   "w": 390,
+   "h": 374,
+   "y": 470,
+   "fits": true
+  },
+  "cols": [
+   "오전/오후=오후",
+   "시=12",
+   "분=20"
+  ],
+  "colsAfterKey": [
+   "오후",
+   "12",
+   "21"
+  ],
+  "timeAfterClose": "12:20",
+  "futureTarget": "4h",
+  "futureCols": [
+   "오전",
+   "4",
+   "20"
+  ],
+  "futureConfirmBtnEnabled": true,
+  "futureTime": "04:20",
+  "now": "Mon Nov 09 2026 01:26:18 GMT+0900 (한국 표준시)",
+  "afterSaveUrl": "http://localhost:5279/visit-detail?state=editing",
+  "errorSummary": false,
+  "stillEditing": true,
+  "readerText": "방문 \n고치기\n날짜\n11월 9일 월요일\n오늘보다 늦은 날짜는 넣을 수 없어요\n시각\n04:20\n메뉴\n메뉴 이름\n지우기\n수량\n단가\n원\n메뉴 이름\n지우기\n수량\n단가\n원\n메뉴 더하기\n합계\n54,000원\n메뉴 합으로 자동 계산돼요\n저장",
+  "toast": null,
+  "errs": [],
+  "editing-no-menu.date": {
+   "title": "screens.visit-detail.editing-no-menu.date-sheet-title",
+   "confirm": "screens.visit-detail.editing-no-menu.date-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-no-menu.sheet-close",
+   "sheet": {
+    "x": -45,
+    "w": 480
+   },
+   "closeX": 391,
+   "closeVisible": false,
+   "vw": 390
+  },
+  "editing-no-menu.time": {
+   "title": "screens.visit-detail.editing-no-menu.time-sheet-title",
+   "confirm": "screens.visit-detail.editing-no-menu.time-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-no-menu.sheet-close",
+   "sheet": {
+    "x": -45,
+    "w": 480
+   },
+   "closeX": 391,
+   "closeVisible": false,
+   "vw": 390
+  },
+  "editing-invalid.date": {
+   "title": "screens.visit-detail.editing-invalid.date-sheet-title",
+   "confirm": "screens.visit-detail.editing-invalid.date-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-invalid.sheet-close",
+   "sheet": {
+    "x": -45,
+    "w": 480
+   },
+   "closeX": 391,
+   "closeVisible": false,
+   "vw": 390
+  },
+  "editing-invalid.time": {
+   "title": "screens.visit-detail.editing-invalid.time-sheet-title",
+   "confirm": "screens.visit-detail.editing-invalid.time-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-invalid.sheet-close",
+   "sheet": {
+    "x": -45,
+    "w": 480
+   },
+   "closeX": 391,
+   "closeVisible": false,
+   "vw": 390
+  }
+ },
+ "mobile-min": {
+  "start": {
+   "date": "8월 19일 수요일",
+   "time": "12:20"
+  },
+  "dateSheetBox": {
+   "x": 0,
+   "y": 262,
+   "w": 360,
+   "h": 538,
+   "vw": 360,
+   "vh": 800,
+   "fits": true
+  },
+  "dateSheetTitle": "방문 날짜",
+  "monthLabel": "2026년 8월",
+  "draftShown": "10",
+  "closeGone": true,
+  "afterClose": "8월 19일 수요일",
+  "reopenSelected": "19",
+  "escGone": true,
+  "afterEsc": "8월 19일 수요일",
+  "backdropGone": true,
+  "afterBackdrop": "8월 19일 수요일",
+  "confirmGone": true,
+  "afterConfirm": "8월 10일 월요일",
+  "navLabels": [
+   "닫기",
+   "이전 달",
+   "다음 달",
+   "2026년 8월 1일 토요일",
+   "2026년 8월 2일 일요일",
+   "2026년 8월 3일 월요일",
+   "2026년 8월 4일 화요일",
+   "2026년 8월 5일 수요일",
+   "2026년 8월 6일 목요일",
+   "2026년 8월 7일 금요일",
+   "2026년 8월 8일 토요일",
+   "2026년 8월 9일 일요일",
+   "2026년 8월 10일 월요일",
+   "2026년 8월 11일 화요일",
+   "2026년 8월 12일 수요일",
+   "2026년 8월 13일 목요일",
+   "2026년 8월 14일 금요일",
+   "2026년 8월 15일 토요일",
+   "2026년 8월 16일 일요일",
+   "2026년 8월 17일 월요일",
+   "2026년 8월 18일 화요일",
+   "2026년 8월 19일 수요일",
+   "2026년 8월 20일 목요일",
+   "2026년 8월 21일 금요일",
+   "2026년 8월 22일 토요일",
+   "2026년 8월 23일 일요일",
+   "2026년 8월 24일 월요일",
+   "2026년 8월 25일 화요일",
+   "2026년 8월 26일 수요일",
+   "2026년 8월 27일 목요일",
+   "2026년 8월 28일 금요일",
+   "2026년 8월 29일 토요일",
+   "2026년 8월 30일 일요일",
+   "2026년 8월 31일 월요일"
+  ],
+  "todayMonth": "2026년 11월",
+  "nextDisabled": {
+   "disabled": false,
+   "aria": null,
+   "data": null
+  },
+  "cellsHtml": "<div role=\"gridcell\" data-focused=\"\" class=\"seed-date-picker__dateCell seed-date-picker__dateCell--visibleRange_month\"><button type=\"button\" tabindex=\"0\" aria-label=\"2026년 11월 1일 일요일\" data-date-picker-date=\"2026-11-01\" data-focused=\"\" class=\"seed-date-picker__dateButton seed-date-picker__dateButton--visibleRange_month\"><span class=\"seed-date-picker__dateContent seed-date-picker__dateContent--visibleRange_month\"><span data-date-picker-day=\"\">1</span></span></button></div>",
+  "cells": [
+   {
+    "d": "1",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "2",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "3",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "4",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "5",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "6",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "7",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "8",
+    "attrs": [],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "9",
+    "attrs": [
+     "data-today",
+     "data-today"
+    ],
+    "color": "rgb(107, 101, 91)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "10",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "11",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "12",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "13",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "14",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "15",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "16",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "17",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "18",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "19",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "20",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "21",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "22",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "23",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "24",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "25",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "26",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "27",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "28",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "29",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "d": "30",
+    "attrs": [
+     "aria-disabled",
+     "data-unavailable",
+     "data-unavailable"
+    ],
+    "color": "rgb(140, 133, 122)",
+    "bg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "futureSelected": null,
+  "todayConfirmed": "11월 9일 월요일",
+  "timeSheetBox": {
+   "w": 360,
+   "h": 374,
+   "y": 426,
+   "fits": true
+  },
+  "cols": [
+   "오전/오후=오후",
+   "시=12",
+   "분=20"
+  ],
+  "colsAfterKey": [
+   "오후",
+   "12",
+   "21"
+  ],
+  "timeAfterClose": "12:20",
+  "futureTarget": "4h",
+  "futureCols": [
+   "오전",
+   "4",
+   "20"
+  ],
+  "futureConfirmBtnEnabled": true,
+  "futureTime": "04:20",
+  "now": "Mon Nov 09 2026 01:26:46 GMT+0900 (한국 표준시)",
+  "afterSaveUrl": "http://localhost:5279/visit-detail?state=editing",
+  "errorSummary": false,
+  "stillEditing": true,
+  "readerText": "방문 \n고치기\n날짜\n11월 9일 월요일\n오늘보다 늦은 날짜는 넣을 수 없어요\n시각\n04:20\n메뉴\n메뉴 이름\n지우기\n수량\n단가\n원\n메뉴 이름\n지우기\n수량\n단가\n원\n메뉴 더하기\n합계\n54,000원\n메뉴 합으로 자동 계산돼요\n저장",
+  "toast": null,
+  "errs": [],
+  "editing-no-menu.date": {
+   "title": "screens.visit-detail.editing-no-menu.date-sheet-title",
+   "confirm": "screens.visit-detail.editing-no-menu.date-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-no-menu.sheet-close",
+   "sheet": {
+    "x": -60,
+    "w": 480
+   },
+   "closeX": 376,
+   "closeVisible": false,
+   "vw": 360
+  },
+  "editing-no-menu.time": {
+   "title": "screens.visit-detail.editing-no-menu.time-sheet-title",
+   "confirm": "screens.visit-detail.editing-no-menu.time-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-no-menu.sheet-close",
+   "sheet": {
+    "x": -60,
+    "w": 480
+   },
+   "closeX": 376,
+   "closeVisible": false,
+   "vw": 360
+  },
+  "editing-invalid.date": {
+   "title": "screens.visit-detail.editing-invalid.date-sheet-title",
+   "confirm": "screens.visit-detail.editing-invalid.date-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-invalid.sheet-close",
+   "sheet": {
+    "x": -60,
+    "w": 480
+   },
+   "closeX": 376,
+   "closeVisible": false,
+   "vw": 360
+  },
+  "editing-invalid.time": {
+   "title": "screens.visit-detail.editing-invalid.time-sheet-title",
+   "confirm": "screens.visit-detail.editing-invalid.time-sheet-confirm",
+   "closeLabel": "screens.visit-detail.editing-invalid.sheet-close",
+   "sheet": {
+    "x": -60,
+    "w": 480
+   },
+   "closeX": 376,
+   "closeVisible": false,
+   "vw": 360
+  }
+ }
+}

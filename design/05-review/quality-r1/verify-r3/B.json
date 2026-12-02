@@ -1,0 +1,766 @@
+{
+  "group": "B",
+  "screen": "visit-detail",
+  "round": "quality-r1 최종 검수 3라운드(마지막) 검증",
+  "reviewedAt": "2026-11-08",
+  "captureHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "currentHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "captureCount": 52,
+  "extraOpened": {
+    "scrollShots": 8,
+    "exportShots": 2,
+    "flowStrips": 3
+  },
+  "outOfScope": [
+    "rv-q48 · rv-q49 · rv-q56 (Polish — 이번 범위 아님, 판정하지 않음)"
+  ],
+  "crossGroupNotes": [
+    "visit-detail.default.delete-done-toast 360 뒤 기록함 확인 필요 상자 「식당을 아직 / 정하지 못한 방문이에요」 — 기록함(묶음 A) 몫이라 여기서는 지적하지 않음"
+  ],
+  "reviewed": [
+    {
+      "target": "visit-detail.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default@mobile.png",
+        "design/04-build/captures/visit-detail--default@mobile-min.png"
+      ],
+      "note": "사진 위 원형 뒤로 · 더 보기. 스크롤해 사진을 지나면 종이 바탕 + 구분선 + 「을지면옥」 제목(V3B-scroll). 바뀐 상단 아이콘 · 제목 시작선이 편집 화면과 4px 어긋남(V3B-002)"
+    },
+    {
+      "target": "visit-detail.default.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--default--more-sheet@mobile-min.png"
+      ],
+      "note": "딤이 상단 원형 버튼까지 덮음 · 시트 제목 손잡이 아래"
+    },
+    {
+      "target": "visit-detail.default.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--default--delete-confirm@mobile-min.png"
+      ],
+      "note": "설명 아래 끝 ↔ 취소 윗면 16 (측정 V3B-rvq15)"
+    },
+    {
+      "target": "visit-detail.default.delete-done-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--delete-done-toast@mobile.png",
+        "design/04-build/captures/visit-detail--default--delete-done-toast@mobile-min.png"
+      ],
+      "note": "기록함 도착 · 토스트가 하단 바 위. (기록함 확인 필요 상자 360 줄바꿈은 묶음 A 몫)"
+    },
+    {
+      "target": "visit-detail.default.place-changed-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+        "design/04-build/captures/visit-detail--default--place-changed-toast@mobile-min.png"
+      ],
+      "note": "바꾼 식당이 하동관으로 바뀜 — rv-q48 Polish 는 범위 밖"
+    },
+    {
+      "target": "visit-detail.auto-decided",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+        "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+      ],
+      "note": "「정했어요」 홀로 줄은 고쳐짐. 360 버튼 「다른 식당으로 바꾸기」 글자가 폭 145 버튼을 거의 다 채움(rv-q12). 안내 글 아래 빈 줄 하나(V3B-001)"
+    },
+    {
+      "target": "visit-detail.unmatched",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched@mobile-min.png"
+      ],
+      "note": "360 「올린 / 시각」 그대로(rv-q12). 두 줄 하단 바 — 화면이 스크롤하지 않음(V3B-003 판정)"
+    },
+    {
+      "target": "visit-detail.unmatched.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.unmatched.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.unmatched.keep-without-place-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png"
+      ],
+      "note": "토스트 뒤 화면이 「식당 미정」 · 확인 필요 배지 없음 · 윤곽 「식당 정하기」(rv-q19 fixed). 360 시각 안내 줄바꿈은 rv-q12"
+    },
+    {
+      "target": "visit-detail.unmatched-first-saved",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png"
+      ],
+      "note": "「첫 방문을 남겼어요」 제목 생김(rv-q67). 본문 ↔ 링크 사이 빈 줄(V3B-001). 360 시각 안내 rv-q12"
+    },
+    {
+      "target": "visit-detail.unmatched-first-saved.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.unmatched-first-saved.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.unmatched-kept",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile-min.png"
+      ],
+      "note": "「영수증 추가」가 메뉴 머리 오른쪽(rv-q66 fixed). 같은 수제비 사진은 rv-q49 Polish(범위 밖)"
+    },
+    {
+      "target": "visit-detail.unmatched-kept.more-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.unmatched-kept.delete-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.save-blocked",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+        "design/04-build/captures/visit-detail--save-blocked@mobile-min.png"
+      ],
+      "note": "제목(경고색 + 아이콘) → 본문 → 도움 줄(muted) → 「지금 내보내기」 네 줄 · 시작선 x61 모두 같음(측정 V3B-blocked). 누르면 화면 그대로 · 「기록을 내보냈어요」 토스트(V3B-export). 더 보기 없음(13-14 ④)"
+    },
+    {
+      "target": "visit-detail.first-saved",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--first-saved@mobile.png",
+        "design/04-build/captures/visit-detail--first-saved@mobile-min.png"
+      ],
+      "note": "본문 폭 268 전폭 · 링크 x = 글 x = 91. 본문 ↔ 링크 23(규칙 x1, V3B-001). 긴 이름이지만 페이지가 짧아 바 제목이 나타나지 않음(스크롤 끝 155 < 235)"
+    },
+    {
+      "target": "visit-detail.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--loading@mobile.png",
+        "design/04-build/captures/visit-detail--loading@mobile-min.png"
+      ],
+      "note": "사진 뼈대 위 뒤로 원 · 배지 · 이름 · 일시 · 평가 줄 · 칩 셋 · 메뉴 머리 · 행 · 하단 바 자리(rv-q14 fixed)"
+    },
+    {
+      "target": "visit-detail.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--empty@mobile.png",
+        "design/04-build/captures/visit-detail--empty@mobile-min.png"
+      ],
+      "note": "뒤로만 · 제목 없음(13-14 ③). 두 문장 문장마다 한 줄"
+    },
+    {
+      "target": "visit-detail.editing",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing@mobile.png",
+        "design/04-build/captures/visit-detail--editing@mobile-min.png"
+      ],
+      "note": "지우기가 카드 오른쪽 끝(오른쪽 끝 358 ↔ 입력 360, rv-q21 fixed). 뒤로 아이콘이 본문 왼쪽 선보다 16 안쪽(V3B-002)"
+    },
+    {
+      "target": "visit-detail.editing.leave-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing--leave-confirm@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.editing.edit-saved-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile.png",
+        "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "visit-detail.editing-no-menu",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing-no-menu@mobile.png",
+        "design/04-build/captures/visit-detail--editing-no-menu@mobile-min.png"
+      ],
+      "note": "「메뉴가 없어요.」 / 「메뉴를 더하거나 합계만 적어도 돼요」 문장마다 한 줄(rv-q64 fixed). 상단 V3B-002"
+    },
+    {
+      "target": "visit-detail.editing-no-menu.total-mismatch-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile-min.png"
+      ],
+      "note": "값을 채운 줄로 열림 · 「메뉴 합은 10,000원」(rv-q68 fixed). 360 쉼표 뒤에서 꺾임"
+    },
+    {
+      "target": "visit-detail.editing-invalid",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+        "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png"
+      ],
+      "note": "rv-q56 은 Polish(범위 밖). 상단 V3B-002"
+    }
+  ],
+  "verify": [
+    {
+      "id": "rv-q12",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/evidence/V3B-rvq12--visit-detail--unmatched@mobile-min--audit.json",
+        "design/04-build/evidence/V3B-rvq12--visit-detail--auto-decided@mobile-min--audit.json",
+        "design/04-build/captures/visit-detail--unmatched@mobile-min.png",
+        "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+      ],
+      "note": "visit-detail 부분만. 고쳐짐: auto-decided 360 「정했어요」 홀로 줄 → 「사진 찍은 곳에서 가장 / 가까운 식당으로 정했어요」. 남음: ① unmatched · unmatched-first-saved · keep-without-place-toast 360 시각 안내가 여전히 「…없어 올린 / 시각으로 적었어요 고치기」 — 「올린 시각」 구 가운데서 꺾인다(측정: 글 칸 폭 326 · 높이 36 = 두 줄). 뒤에 붙은 글 속 링크 「고치기」 때문에 balance 가 끝 낱말 묶음과 함께 동작하지 않는 것으로 보인다. ② auto-decided 360 「다른 식당으로 바꾸기」 버튼 폭 145 에 라벨이 거의 꽉 차 좌우 여백이 눈대중 5 안팎(측정은 버튼 폭만, 라벨 폭은 미측정)"
+    },
+    {
+      "id": "rv-q13",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/evidence/V3B-rvq13--visit-detail--first-saved@mobile--audit.json",
+        "design/04-build/evidence/V3B-blocked--visit-detail--save-blocked@mobile--audit.json",
+        "design/04-build/evidence/V3B-001--visit-detail--auto-decided@mobile--audit.json"
+      ],
+      "note": "고쳐짐: 글 칸이 남은 폭 전부(first-saved 제목 · 본문 폭 268), 링크 x = 글 x(first-saved 91 = 91 · save-blocked 61 = 61), 시각 안내 줄 간격 두 배 사라짐(360 두 줄 높이 36). 남음: 설명 ↔ 링크 틈이 규칙 12-4 의 x1(4) 이 아니라 23 — 본문 문장 아랫면 551 · 링크 윗면 574. 원인은 V3B-001(Callout 설명 안 빈 줄)"
+    },
+    {
+      "id": "rv-q14",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--loading@mobile.png",
+        "design/04-build/captures/visit-detail--loading@mobile-min.png"
+      ],
+      "note": "visit-detail 부분. 사진 칸 · 배지 · 이름 · 일시 · 평가 줄 · 칩 셋 · 메뉴 머리(오른쪽 영수증 추가 자리) · 행 셋 · 하단 바 자리가 실제 화면과 같은 자리"
+    },
+    {
+      "id": "rv-q19",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png"
+      ],
+      "note": "토스트 「확인 필요에서 뺐어요」 뒤 화면이 「식당 미정」 · 배지 없음 · 윤곽 「식당 정하기」 · 하단 바 「기록함으로」 하나 — unmatched-kept 모양"
+    },
+    {
+      "id": "rv-q21",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/evidence/V3B-rvq21--visit-detail--editing@mobile--audit.json"
+      ],
+      "note": "지우기 버튼 x270 · 폭 88 → 오른쪽 끝 358, 이름 입력 오른쪽 끝 360. 글자 14px 보통 굵기로 라벨과 떨어져 카드 오른쪽 위에 섬"
+    },
+    {
+      "id": "rv-q64",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--editing-no-menu@mobile-min.png"
+      ],
+      "note": "360 「메뉴가 없어요.」 / 「메뉴를 더하거나 합계만 적어도 돼요」 문장마다 한 줄 (390 도 같음)"
+    },
+    {
+      "id": "rv-q66",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-kept@mobile-min.png"
+      ],
+      "note": "「영수증 추가」가 다른 상태와 같이 「메뉴」 머리 오른쪽 neutralWeak medium. 윤곽 「식당 정하기」 아래 전폭 면 버튼 없어짐"
+    },
+    {
+      "id": "rv-q67",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png"
+      ],
+      "note": "도장 옆 「첫 방문을 남겼어요」 제목 + 본문 — first-saved 와 같은 짜임"
+    },
+    {
+      "id": "rv-q68",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile.png",
+        "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile-min.png"
+      ],
+      "note": "창 뒤 카드가 값이 든 줄이고 설명이 「원래 합계는 18,000원, 메뉴 합은 10,000원이에요」 — 빈 줄에서 0원 비교 창이 뜨던 문제 없어짐(검증 순서 자체는 flows F5-f2 로 확인했다는 build-log 를 따름, 직접 확인은 캡처만)"
+    },
+    {
+      "id": "rv-q79",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/flow-strips-r2/F2/04-visit-detail--default-toast.png",
+        "design/04-build/flow-strips-r2/F2-c/03-visit-detail--first-toast.png"
+      ],
+      "note": "visit-detail 부분. 새 기록 흐름은 「삼청동 카페 온 · 첫 방문」, 빈 기록함 출발은 「삼청수제비 · 첫 방문」 + 첫 기록 상자 — 숫자 모순 없음"
+    },
+    {
+      "id": "rv-q15 (visit-detail 창)",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/evidence/V3B-rvq15--visit-detail--default--delete-confirm@mobile-min--audit.json"
+      ],
+      "note": "설명 아랫면 390.5 ↔ 취소 윗면 406.5 = 16. 방문 상세의 다른 창 넷(지우기 셋 · 나가기 · 세 선택지)도 캡처에서 같은 틈"
+    },
+    {
+      "id": "3R-13-14 상단 고정 (visit-detail)",
+      "status": "partial",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll.json",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--02-before-past@mobile.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03-just-past@mobile.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03-just-past@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--05-end@mobile.png",
+        "design/04-build/evidence/V3B-gnb--visit-detail--default@mobile--audit.json",
+        "design/04-build/evidence/V3B-gnb--visit-detail--editing@mobile--audit.json"
+      ],
+      "note": "동작은 규칙대로: 높이 390 = 56 · 360 = 48, 사진 아랫면이 바 아랫면을 지나는 순간(390 scrollTop 235 · 360 176) 바탕 투명 → 종이 rgb(255,253,248) · 원형 바탕 종이 → 투명 · 제목 「을지면옥」(높이 22 한 줄) 이 한꺼번에 바뀜, 지나기 전(211 · 152)은 원형만. 끝까지 내려도 바 윗면 0. 남음: 아이콘 · 제목 시작선이 규칙과 다름(V3B-002)"
+    },
+    {
+      "id": "3R-13-5 저장 불가 네 줄 · 지금 내보내기",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/evidence/V3B-blocked--visit-detail--save-blocked@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-export--save-blocked--after-click@mobile.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-export--save-blocked--after-click@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll.json"
+      ],
+      "note": "제목(14px 경고색 rgb(202,29,19) · 아이콘) → 본문(13px 먹, 문장마다 줄) → 도움 줄(13px muted) → 링크(굵은 밑줄) 네 줄 모두 x61. 「지금 내보내기」를 누르면 주소 그대로(설정으로 가지 않음) · 「기록을 내보냈어요」 토스트가 하단 바 위에 섬(390 · 360). 캡처 주소(fixture)는 서버가 파일 없이 이름만 돌려줘 실제 파일 내려받기는 일어나지 않는다 — 실제 모드 경로(exportRecords → downloadBlob)는 코드로만 확인"
+    }
+  ],
+  "issues": [
+    {
+      "id": "V3B-001",
+      "target": "visit-detail.auto-decided · visit-detail.first-saved · visit-detail.unmatched-first-saved (+ 겹침 화면 뒤)",
+      "sizes": "both",
+      "area": "안내 상자(Callout) 설명 아래",
+      "severity": "Minor",
+      "regression": true,
+      "tags": [
+        "ui-detail:B",
+        "law:근접의 법칙"
+      ],
+      "symptom": "Callout.Description 안에 Sentences(문장 줄)를 넣은 상자마다 설명 아래 빈 줄 한 줄(19)이 생긴다. auto-decided 390: 한 문장(높이 19)인데 설명 칸 높이 38 → 「맞아요」 윗면까지 31(의도 x3 = 12). 360 은 두 줄인데 높이 57. first-saved: 본문 문장 아랫면 551 ↔ 「기록 내보내기」 윗면 574 = 23(규칙 12-4 x1 = 4). 같은 짜임의 저장 불가 상자(Text 사용)는 빈 줄 없음(도움 줄 ↔ 링크 8). R1 공통 처리(Sentences 도입)로 생긴 회귀로 보인다. 측정: design/04-build/evidence/V3B-001--visit-detail--auto-decided@mobile--audit.json · V3B-rvq12--visit-detail--auto-decided@mobile-min--audit.json · V3B-rvq13--visit-detail--first-saved@mobile--audit.json",
+      "suggestion": "Callout.Description(inline span) 안 블록 문장 줄이 만드는 익명 빈 줄을 없앤다 — 설명 요소 자체를 block 으로 두거나 Sentences 를 설명 바깥 블록으로 감싼다. 고친 뒤 auto-decided 설명 ↔ 버튼 12 · 첫 기록 상자 본문 ↔ 링크 4 를 measure 로 확인. scan.done-first-saved 등 같은 Callout 을 쓰는 다른 화면도 같이 확인",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V3B-002",
+      "target": "visit-detail 읽기 상태(사진 지난 뒤) · editing · editing-no-menu · editing-invalid",
+      "sizes": "both",
+      "area": "상단 영역 뒤로 아이콘 · 제목 시작선",
+      "severity": "Minor",
+      "regression": false,
+      "tags": [
+        "ui-detail:D",
+        "usability:일관성"
+      ],
+      "symptom": "13-14 ③ 은 「뒤로 아이콘 왼쪽 끝 = 본문 왼쪽 선」, ④ 는 「원의 바깥 끝 = 본문 왼쪽 선」인데 본문 왼쪽 선 17 과 다르다: 편집 화면 뒤로 아이콘 x33(16 안쪽), 사진 상세 원 x21 · 아이콘 x29, 더 보기 아이콘 오른쪽 끝 361(본문 오른쪽 선 373). 제목 시작도 사진 상세(사진 지난 뒤) x73 · 편집 x77 로 달라, 상세 → 고치기로 넘어가면 아이콘 · 제목이 4 씩 옆으로 움직인다. 측정: design/04-build/evidence/V3B-gnb--visit-detail--editing@mobile--audit.json · V3B-gnb--visit-detail--default@mobile--audit.json · design/05-review/quality-r1/verify-r3/evidence/V3B-scroll.json",
+      "suggestion": "첫 버튼 음수 여백(`top-btn--first` · `--last`)이 실제로 걸리는지 확인한다(지금 값으로는 plain 은 아이콘 x17, photo-detail 은 원 x17 이 되어야 함). 고친 뒤 두 변형의 아이콘 x · 제목 x 를 390 · 360 에서 measure 로 맞춘다. ScreenTopBar 공통이라 다른 묶음 화면도 함께 바뀐다",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V3B-003",
+      "target": "visit-detail.unmatched · visit-detail.unmatched-first-saved",
+      "sizes": "both",
+      "area": "상단 + 두 줄 하단 바 (고정 영역 합)",
+      "severity": "Minor",
+      "regression": false,
+      "tags": [
+        "ui-detail:M",
+        "llm-inferred"
+      ],
+      "symptom": "고정 영역 합 390: 상단 56 + 하단 바 137 = 193(22.9%) · 360: 48 + 137 = 185(23.1%) — 13-14 ⑤ⓖ 의 17% 를 넘는다(측정 design/04-build/evidence/V3B-003--visit-detail--unmatched@mobile--audit.json · @mobile-min). 다만 실제로 답답하지는 않다고 판정: 두 상태 모두 화면이 스크롤하지 않고(스크롤 끝 0 · V3B-scroll.json) 상단은 사진 위 투명 바라 본문을 가리지 않으며, 「메뉴 기록 없음」 아래에 빈 자리가 남는다. 남는 것은 규칙 검사(ⓖ)와 화면이 어긋난 상태 하나다",
+      "suggestion": "코드는 그대로 두고, design-rules 13-14 ⑤ⓖ 에 「두 줄 하단 바(12-5 · 13-12) 화면은 25% 까지 — 본문이 스크롤 없이 들어가는 상태에 한함」 같은 예외 문장을 더한다(검색 계열 25% 와 같은 방식). 이후 메뉴가 많은 unmatched 방문이 생겨 스크롤하게 되면 그때 다시 본다",
+      "owner": "rules-builder",
+      "designFileChange": true,
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ]
+    }
+  ],
+  "judgements": [
+    {
+      "topic": "제목과 본문 이름이 같이 보이는 구간 (13-14 ④)",
+      "verdict": "거슬리지 않음 — 지적 없음",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03-just-past@mobile.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03b-mid-overlap@mobile.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03-just-past@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--04-name-under-bar@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll.json"
+      ],
+      "note": "같이 보이는 구간은 스크롤 75(390: 235~310 · 360: 176~251, unmatched-kept 은 47). 바 제목은 16px 한 줄, 본문 이름은 20px 로 크기 · 자리가 달라 「어디인지 / 읽는 제목」 역할 차이가 보이고, 한 번 밀면 본문 이름이 바 뒤로 들어간다. 원형 버튼 → 종이 바 전환도 한 번에 일어나 중간 모양이 없다. 다만 사용자 확인 대기(visual-spec pending) 항목이므로 결정은 사용자 몫으로 남긴다"
+    },
+    {
+      "topic": "두 줄 하단 바 화면의 고정 영역 23%",
+      "verdict": "답답하지 않음 — 규칙 문장만 맞추면 됨 (V3B-003)",
+      "evidence": [
+        "design/04-build/captures/visit-detail--unmatched@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll.json"
+      ],
+      "note": "unmatched · unmatched-first-saved 모두 스크롤 끝 0. 본문이 다 보인 채 바가 선다"
+    },
+    {
+      "topic": "끝 낱말 보존 제목",
+      "verdict": "visit-detail 에서는 확인 불가",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--05-end@mobile.png"
+      ],
+      "note": "긴 이름(북촌손만두 삼청동 본점 별관)이 있는 first-saved 는 스크롤 끝(390: 155 · 360: 132)이 사진을 지나는 지점(235 · 176)보다 짧아 바 제목이 나타나지 않는다 — 결함 아님. 끝 낱말 보존은 place-detail(묶음 C)에서 확인"
+    }
+  ],
+  "summary": {
+    "verify": {
+      "fixed": 10,
+      "partial": 3,
+      "not-fixed": 0,
+      "regressed": 0
+    },
+    "issues": {
+      "Critical": 0,
+      "Major": 0,
+      "Minor": 3,
+      "regression": 1
+    },
+    "below4": 0
+  }
+}

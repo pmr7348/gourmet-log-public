@@ -1,0 +1,2021 @@
+{
+ "group": "C",
+ "screens": [
+  "receipt",
+  "search",
+  "place-detail",
+  "settings"
+ ],
+ "issues": [
+  {
+   "id": "C-001",
+   "targets": [
+    "receipt.default"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙6",
+    "usability:예측가능성"
+   ],
+   "finding": "안내 제목은 「영수증이 한 장 가득 보이게 찍어 주세요」, 주 행동은 「영수증 사진 고르기」, 오류 화면 주 행동은 「다시 찍기」. 웹에서는 카메라가 아니라 파일·사진을 고르는 동작인데 「찍기」와 「고르기」가 한 흐름 안에서 섞여 있다",
+   "suggestion": "동작 이름을 「고르기」로 맞춘다. 제목은 「영수증이 한 장 가득 나온 사진을 골라 주세요」로, 오류 주 행동은 「다른 사진 고르기」로 바꾼다. 「찍기」는 촬영 요령(밝은 곳·평평하게)에만 쓴다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      755,
+      640,
+      805
+     ],
+     [
+      34,
+      1552,
+      746,
+      1656
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      712,
+      640,
+      762
+     ],
+     [
+      34,
+      1464,
+      686,
+      1568
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-002",
+   "targets": [
+    "receipt.default"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:행동유도성",
+    "ui-detail:H"
+   ],
+   "finding": "위쪽 큰 점선 상자(pick-area)는 점선 테두리 때문에 「눌러서 올리는 자리」처럼 보이는데, 코드상 누를 수 없는 그림 상자다(onClick 없음). 사용자가 상자를 눌러도 아무 일이 일어나지 않는다",
+   "suggestion": "상자 전체를 pick-receipt 와 같은 동작으로 눌리게 만든다(눌림 피드백 포함). 그림 자리로만 둘 거라면 점선을 없애고 일반 면으로 바꾼다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      160,
+      746,
+      694
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      160,
+      686,
+      650
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-003",
+   "targets": [
+    "receipt.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:G"
+   ],
+   "finding": "외부 전송 고지 상자가 「…외부 서비스로 / 보내요」로 끊겨 둘째 줄에 「보내요」 한 낱말만 남는다 (390 · 360 모두)",
+   "suggestion": "고지 문장에 text-wrap: pretty(또는 balance)를 걸어 두 줄 길이를 고르게 하거나, 문구를 한 줄에 들게 줄인다(예: 「영수증 사진은 글자를 읽으려고 외부로 보내요」)",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1392,
+      746,
+      1528
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      1304,
+      686,
+      1440
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-004",
+   "targets": [
+    "receipt.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:M",
+    "llm-inferred"
+   ],
+   "finding": "안내 두 줄 아래부터 하단 고지 상자까지 큰 빈 면이 남는다(눈대중 약 250px). 위쪽 일러스트 상자와 아래 버튼 묶음이 따로 떠 있는 느낌",
+   "suggestion": "빈 자리에 촬영 요령 2~3개(밝은 곳 · 평평하게 · 영수증 전체가 보이게)를 작은 아이콘 목록으로 두거나, 일러스트 상자를 키워 화면 무게 중심을 내린다",
+   "owner": "rules-builder",
+   "designFiles": [
+    "visual-spec.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      870,
+      746,
+      1360
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      825,
+      686,
+      1270
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-005",
+   "targets": [
+    "receipt.loading"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:반응성",
+    "usability:사용자 주도권"
+   ],
+   "finding": "읽는 동안 고른 영수증 사진이 보이지 않고 default 와 같은 일러스트만 나온다. 어떤 사진을 읽는 중인지 확인할 수 없고, 잘못 골랐을 때 「그만두기」 같은 길이 뒤로 가기밖에 없다",
+   "suggestion": "고른 영수증 사진을 작게 보여 주고 그 위에 읽는 중 표시(스캔 줄 · 스피너)를 얹는다. 아래에 보조 버튼 「그만두기」(ghost)를 둔다",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      250,
+      600,
+      560,
+      1110
+     ]
+    ],
+    "mobile-min": [
+     [
+      220,
+      560,
+      530,
+      1065
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-006",
+   "targets": [
+    "receipt.result"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Major",
+   "tags": [
+    "usability:정확성",
+    "usability:오류감지성",
+    "pyramid-2"
+   ],
+   "finding": "결과 표 위 썸네일이 사용자가 고른 영수증 사진이 아니라 고정 일러스트(receipt-a.svg)다(코드: PhotoSlot src={art}). 「읽은 값이 흐릿해요」라고 알리면서도 원본과 비교할 방법이 없어 24,000원이 맞는지 판단할 수 없다",
+   "suggestion": "고른 사진을 썸네일로 보여 주고, 누르면 크게 볼 수 있게 한다. 흐릿한 줄을 누르면 원본의 해당 부분을 확대해 보여 주면 더 좋다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      66,
+      160,
+      210,
+      295
+     ]
+    ],
+    "mobile-min": [
+     [
+      66,
+      160,
+      210,
+      295
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-007",
+   "targets": [
+    "receipt.result"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:오류회복성",
+    "usability:사용자 주도권"
+   ],
+   "finding": "흐릿하게 읽힌 줄(편육)은 ×로 지우는 것만 가능하다. 메뉴명은 맞고 값만 틀렸을 수 있는데 고칠 길이 없고, 안내도 「흐린 줄은 지울 수 있어요」뿐이다",
+   "suggestion": "흐릿한 줄을 누르면 수량·단가를 고치는 입력으로 바뀌게 한다(ReceiptTable edit 모드 재사용). 안내 문구도 「흐린 줄은 고치거나 지울 수 있어요」로",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "content.json",
+    "screens.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      560,
+      746,
+      680
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      560,
+      686,
+      680
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-008",
+   "targets": [
+    "receipt.result"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:D",
+    "ui-detail:K"
+   ],
+   "finding": "합계 금액이 단가 열과 오른쪽 끝이 맞지 않는다. 단가 열 오른쪽 끝 325.1 · 합계 오른쪽 끝 373 — 48 차이(× 자리 폭만큼 밀림). 표를 위에서 아래로 훑을 때 합계가 열 밖으로 튀어나와 보인다 — 측정: design/05-review/quality-r1/evidence/qc-receipt-total--receipt--result@mobile--audit.json",
+   "suggestion": "합계 줄에도 × 자리 폭만큼 오른쪽을 비워 단가 열과 오른쪽 끝을 맞추거나, 합계를 표 밖의 별도 요약 줄로 분리한다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      520,
+      470,
+      655,
+      770
+     ],
+     [
+      560,
+      850,
+      746,
+      905
+     ]
+    ],
+    "mobile-min": [
+     [
+      460,
+      470,
+      595,
+      770
+     ],
+     [
+      500,
+      850,
+      686,
+      905
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-009",
+   "targets": [
+    "receipt.result"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Polish",
+   "tags": [
+    "writing:원칙5",
+    "writing:원칙8"
+   ],
+   "finding": "상단 안내 제목 「읽은 값이 흐릿해요」와 줄 배지 「읽은 값이 흐릿해요」가 같은 문장이다. 상단은 몇 줄이 문제인지 말하지 않는다",
+   "suggestion": "상단은 「1줄이 흐릿하게 읽혔어요」처럼 개수를 알리고, 배지는 「흐릿함」 정도로 줄인다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      245,
+      180,
+      555,
+      265
+     ],
+     [
+      34,
+      615,
+      252,
+      660
+     ]
+    ],
+    "mobile-min": [
+     [
+      245,
+      180,
+      555,
+      265
+     ],
+     [
+      34,
+      615,
+      252,
+      660
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-010",
+   "targets": [
+    "receipt.result"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:오류회복성",
+    "usability:대체성"
+   ],
+   "finding": "결과가 통째로 틀렸을 때(다른 영수증을 골랐을 때) 다시 고르는 길이 화면에 없다. 하단에는 「이 방문에 붙이기」 하나뿐이고 뒤로 가기만 남는다",
+   "suggestion": "하단 바 주 행동 아래에 보조 버튼 「다른 사진 고르기」(ghost medium)를 둔다 (visit-detail unmatched 바와 같은 2단 구성)",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1552,
+      746,
+      1656
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      1464,
+      686,
+      1568
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-011",
+   "targets": [
+    "receipt.error"
+   ],
+   "size": "both",
+   "area": "graphic",
+   "severity": "Minor",
+   "tags": [
+    "usability:오류감지성",
+    "ui-detail:M"
+   ],
+   "finding": "default · loading · error 세 상태가 모두 같은 일러스트(receipt-a.svg — 영수증 + 돋보기)를 쓴다. 오류 화면이 그림만 보면 정상 화면과 구분되지 않는다. [graphic-add]",
+   "suggestion": "graphic-add: 오류용 2D 일러스트 — 같은 선 굵기·먹색 선 + 인주색 포인트 스타일로, 글자 줄이 번지고 구겨진 영수증 옆에 작은 물음표(또는 흐린 돋보기). loading 은 같은 영수증 위로 인주색 스캔 줄이 위아래로 지나가는 2D 모션(Lottie/CSS)으로 바꾸면 세 상태가 구분된다",
+   "owner": "graphic",
+   "designFiles": [
+    "visual-spec.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      255,
+      210,
+      560,
+      500
+     ]
+    ],
+    "mobile-min": [
+     [
+      225,
+      210,
+      530,
+      500
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-012",
+   "targets": [
+    "receipt.error"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:A",
+    "writing:원칙9"
+   ],
+   "finding": "오류 내용이 제목 없이 회색 안내 상자 한 개로만 나온다. default 는 굵은 제목 + 보조 문장인데 오류는 위계가 한 단계 낮아, 무엇이 실패했는지가 가장 약하게 보인다",
+   "suggestion": "default 와 같은 구성으로 제목(t5Bold) 「영수증을 읽지 못했어요」 + 보조 문장 「조금 더 밝은 곳에서 평평하게 놓고 찍은 사진으로 골라 주세요」로 나눈다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      576,
+      746,
+      712
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      576,
+      686,
+      712
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-013",
+   "targets": [
+    "receipt.error"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙8",
+    "usability:예측가능성"
+   ],
+   "finding": "보조 버튼 「건너뛰기」가 무엇을 건너뛰고 어디로 가는지 알 수 없다 (코드상 영수증 없이 방문 상세 또는 기록함으로 이동)",
+   "suggestion": "「영수증 없이 저장하기」처럼 결과를 말하는 이름으로 바꾼다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      300,
+      1588,
+      480,
+      1648
+     ]
+    ],
+    "mobile-min": [
+     [
+      270,
+      1500,
+      450,
+      1560
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-014",
+   "targets": [
+    "search.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:D"
+   ],
+   "finding": "뒤로 가기 버튼 가운데 y 44, 검색 입력 가운데 y 40 — 4 어긋나 머리 줄이 살짝 기울어 보인다. 뒤로 가기와 입력 칸 사이도 넓게 비어 있다 — 측정: design/05-review/quality-r1/evidence/qc-search-empty--search--empty@mobile--audit.json",
+   "suggestion": "머리 줄 HStack 의 위 여백을 뒤로 가기 쪽과 같게 맞춰 두 요소 가운데를 맞추고, 뒤로 가기 오른쪽 여백을 줄여 입력 칸을 넓힌다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      28,
+      746,
+      132
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      28,
+      686,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-015",
+   "targets": [
+    "search.default"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:사용자 주도권",
+    "law:제이콥의 법칙"
+   ],
+   "finding": "최근 검색어 칩을 하나씩 지우거나 전체를 지우는 방법이 없다. 검색어는 사적인 기록인데 남기만 한다",
+   "suggestion": "칩마다 × 를 붙이고 「최근 검색어」 머리 오른쪽에 「모두 지우기」(ghost small)를 둔다. 용어는 「지우기」로 통일",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "content.json",
+    "screens.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      170,
+      460,
+      336
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      170,
+      460,
+      336
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-016",
+   "targets": [
+    "search.default"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:이해가능성",
+    "law:청킹"
+   ],
+   "finding": "최근 검색어 아래 방문 목록에 구역 머리가 없다. 「2026년 8월」 월 머리만 있어서 이 목록이 최근 기록인지 검색 결과인지 알 수 없다",
+   "suggestion": "「최근 검색어」와 같은 모양의 머리 「최근 기록」을 둔다 (rv-19 에서 「최근 방문」은 검색어 머리로 쓰지 않기로 했으니 그것과 겹치지 않는 이름으로)",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      380,
+      746,
+      800
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      380,
+      686,
+      800
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-017",
+   "targets": [
+    "search.default"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙6",
+    "usability:일반화 가능성"
+   ],
+   "finding": "방문 행의 둘째 줄이 행마다 다른 종류다 — 을지면옥은 메뉴(평양냉면 · 편육), 부촌육회는 금액(18,000원), 셋째 행은 「메뉴 기록 없음」. 같은 자리의 정보 종류가 바뀌어 훑어보기 어렵다",
+   "suggestion": "둘째 줄은 메뉴로 고정하고, 메뉴가 없을 때만 「메뉴 기록 없음」(또는 금액을 「· 18,000원」으로 덧붙임)으로 규칙을 정한다",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "design-rules.md"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      240,
+      495,
+      440,
+      790
+     ]
+    ],
+    "mobile-min": [
+     [
+      240,
+      495,
+      440,
+      790
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-018",
+   "targets": [
+    "search.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Polish",
+   "tags": [
+    "usability:이해가능성",
+    "llm-inferred"
+   ],
+   "finding": "검색 칸 안내 글자 「상호명이나 메뉴로 찾기」가 매우 연해 종이 바탕에서 잘 안 읽힌다(눈대중 — 안내 글자 색은 measure 로 잴 수 없음)",
+   "suggestion": "안내 글자 색을 fg.placeholder 기준 대비 4.5:1 근처로 올린다",
+   "owner": "rules-builder",
+   "designFiles": [
+    "design-rules.md"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      255,
+      55,
+      615,
+      105
+     ]
+    ],
+    "mobile-min": [
+     [
+      255,
+      55,
+      615,
+      105
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-019",
+   "targets": [
+    "search.results",
+    "search.loading",
+    "search.empty"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:단축성",
+    "law:제이콥의 법칙"
+   ],
+   "finding": "검색어가 들어간 상태에서 입력 칸에 지우기(×) 버튼이 없다. 다른 말로 찾으려면 글자를 하나씩 지워야 한다 (empty 에서만 큰 「검색어 지우기」 버튼이 있음)",
+   "suggestion": "TextField 에 글자가 있을 때 오른쪽 끝에 지우기 아이콘(SuffixIcon/ClearButton)을 둔다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      170,
+      28,
+      746,
+      132
+     ]
+    ],
+    "mobile-min": [
+     [
+      170,
+      28,
+      686,
+      132
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-020",
+   "targets": [
+    "search.results"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Polish",
+   "tags": [
+    "usability:이해가능성"
+   ],
+   "finding": "결과에서 검색어와 맞은 부분이 강조되지 않는다(「평양냉면」 안의 「냉면」). 식당 이름이 같은 행이 여러 개라 왜 걸렸는지 한눈에 안 보인다",
+   "suggestion": "맞은 글자를 굵게 또는 먹색으로 강조한다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      240,
+      575,
+      440,
+      620
+     ],
+     [
+      240,
+      795,
+      360,
+      840
+     ],
+     [
+      240,
+      1015,
+      360,
+      1060
+     ]
+    ],
+    "mobile-min": [
+     [
+      240,
+      575,
+      440,
+      620
+     ],
+     [
+      240,
+      795,
+      360,
+      840
+     ],
+     [
+      240,
+      1015,
+      360,
+      1060
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-021",
+   "targets": [
+    "search.results"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙8",
+    "writing:원칙6"
+   ],
+   "finding": "「4건」이 식당 1곳 + 방문 3번을 합친 수다. 화면에는 식당 줄 1개와 방문 행 3개가 보여 사용자가 무엇을 센 것인지 알기 어렵다",
+   "suggestion": "「식당 1 · 방문 3」처럼 나눠 보이거나, 탭(전체/식당/메뉴)에 따라 세는 대상을 이름으로 붙인다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      690,
+      192,
+      752,
+      245
+     ]
+    ],
+    "mobile-min": [
+     [
+      630,
+      192,
+      692,
+      245
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-022",
+   "targets": [
+    "search.results"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:행동유도성",
+    "law:유사의 법칙"
+   ],
+   "finding": "식당 결과 줄(을지면옥 · 한식 · 냉면 · 3번 방문)에 구역 머리·썸네일·화살표가 없어 방문 행과 모양이 전혀 다르고, 눌러서 식당 상세로 간다는 신호가 없다",
+   "suggestion": "식당 결과 위에 「식당」, 방문 목록 위에 「방문」 구역 머리를 둔다. 식당 줄 끝에 chevron 을 달거나 대표 사진 썸네일을 넣어 눌리는 줄임을 보인다",
+   "owner": "rules-builder",
+   "designFiles": [
+    "visual-spec.json",
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      0,
+      300,
+      780,
+      432
+     ]
+    ],
+    "mobile-min": [
+     [
+      0,
+      300,
+      720,
+      432
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-023",
+   "targets": [
+    "search.results"
+   ],
+   "size": "both",
+   "area": "graphic",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:H",
+    "law:유사의 법칙"
+   ],
+   "finding": "사진이 없는 방문 썸네일이 점선 테두리 + 그릇 아이콘이다. 점선은 앱 안에서 「여기에 올리기」 자리(영수증 default 점선 상자)와 같은 모양이라 빈 업로드 칸처럼 읽힌다",
+   "suggestion": "사진 없음 썸네일은 점선 없는 종이 톤 면 + 그릇 아이콘으로 바꾼다. graphic-add: 음식 종류별 작은 2D 아이콘(면 · 국 · 고기 등) 세트를 같은 선 스타일로 만들어 넣으면 목록이 덜 비어 보인다",
+   "owner": "graphic",
+   "designFiles": [
+    "visual-spec.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      118,
+      738,
+      222,
+      842
+     ],
+     [
+      118,
+      958,
+      222,
+      1062
+     ]
+    ],
+    "mobile-min": [
+     [
+      118,
+      738,
+      222,
+      842
+     ],
+     [
+      118,
+      958,
+      222,
+      1062
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-024",
+   "targets": [
+    "search.loading"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:E",
+    "law:멘탈 모델"
+   ],
+   "finding": "Skeleton 이 실제 결과 모양과 다르다 — 날짜 열·월 머리·필터 탭이 없고 썸네일이 왼쪽 여백에 바로 붙는다(실제 결과는 날짜 열 뒤). 결과가 뜰 때 모든 요소가 옆·아래로 튀어 보인다 (눈대중)",
+   "suggestion": "SkeletonRows 를 dateColumn 켠 모양으로 쓰고, 위에 필터 탭 자리 Skeleton 한 줄을 둔다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      245,
+      610,
+      860
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      245,
+      610,
+      860
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-025",
+   "targets": [
+    "search.empty",
+    "place-detail.empty"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "usability:일반화 가능성",
+    "ui-detail:F"
+   ],
+   "finding": "빈 화면의 단독 주 행동(「검색어 지우기」 · 「기록함으로 가기」)이 y 736~788 로 화면 아래와 56 떨어져 있고 위 구분선이 없다. 같은 단독 주 행동인 영수증 「영수증 사진 고르기」는 하단 바 안 y 776~828 (아래 16)이다 — 화면마다 주 버튼 높이가 40 달라 엄지 위치가 바뀐다. (rv-24 에서 중간 배치는 고쳤으나 하단 바 모양과는 아직 다름) — 측정: design/05-review/quality-r1/evidence/qc-search-empty--search--empty@mobile--audit.json · design/05-review/quality-r1/evidence/qc-place-empty--place-detail--empty@mobile--audit.json · design/05-review/quality-r1/evidence/qc-receipt-pick--receipt--default@mobile--audit.json",
+   "suggestion": "EmptyState 의 action 을 Frame bottom 의 .bottom-bar 로 옮겨 모든 단독 주 행동이 같은 자리·같은 바 모양에 서게 한다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1472,
+      746,
+      1576
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      1384,
+      686,
+      1488
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-026",
+   "targets": [
+    "search.empty"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙1",
+    "writing:원칙8"
+   ],
+   "finding": "「찾는 기록이 없어요 / 다른 글자로 찾아보세요」 — 무엇으로 찾았는지 되짚지 않고, 「글자」가 어떤 말을 넣으라는 건지 모호하다",
+   "suggestion": "「'{검색어}'로 찾은 기록이 없어요 / 상호명이나 메뉴 이름으로 찾아보세요」",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      230,
+      945,
+      555,
+      1052
+     ]
+    ],
+    "mobile-min": [
+     [
+      200,
+      900,
+      525,
+      1008
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-027",
+   "targets": [
+    "place-detail.default"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙6",
+    "writing:원칙3"
+   ],
+   "finding": "공유 흐름의 버튼 이름이 셋이다 — 화면 주 행동 「보여주기」, 시트 「보내기」, 대체 화면 「이미지로 저장」. 「보여주기」는 무엇을 어디에 보여 주는지 알 수 없다",
+   "suggestion": "주 행동을 「한 장으로 공유하기」(공유 아이콘 유지)로, 시트 버튼을 「공유하기」로 맞춘다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1552,
+      746,
+      1656
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      1464,
+      686,
+      1568
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-028",
+   "targets": [
+    "place-detail.default"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:일반화 가능성",
+    "llm-inferred"
+   ],
+   "finding": "식당 상세인데 식당 정보가 이름과 방문 수뿐이다. 검색 결과에서 보이던 「한식 · 냉면」 분류가 여기엔 없고, 위치(지도에서 보기) 연결도 없다",
+   "suggestion": "이름 아래 메타 줄에 분류를 더하고(「한식 · 냉면 · 3번 방문 · 마지막 방문 8월 19일」), 위치가 있으면 「지도에서 보기」 보조 링크를 둔다",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "screens.json",
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      720,
+      460,
+      830
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      675,
+      460,
+      785
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-029",
+   "targets": [
+    "place-detail.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:H"
+   ],
+   "finding": "「평양냉면 3번 · 편육 1번」 메뉴 칩이 채운 둥근 칩 모양이라 누를 수 있어 보이지만 눌리지 않는다(cursor default)",
+   "suggestion": "정보 표시라면 Badge/태그 모양(작고 모서리 작은 면)으로 바꾸고, 칩을 유지할 거면 눌러서 그 메뉴를 먹은 방문만 걸러 보이게 한다",
+   "owner": "rules-builder",
+   "designFiles": [
+    "visual-spec.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      992,
+      440,
+      1068
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      948,
+      440,
+      1024
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-030",
+   "targets": [
+    "place-detail.default.share-card"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:대체성",
+    "usability:사용자 주도권"
+   ],
+   "finding": "공유 시트에 「보내기」 하나뿐이다. 기기 공유 창이 되는 브라우저에서는 이미지로 저장하는 길이 없고(share-fallback 화면은 공유가 안 될 때만 나옴), 닫기 버튼 없이 손잡이만 있다",
+   "suggestion": "「보내기」 아래 보조 버튼 「이미지로 저장」(neutralWeak)을 둔다. 닫기는 시트 머리 오른쪽 CloseButton 을 더하거나 손잡이 유지 시 바깥 누르기로 닫힘을 확인한다",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      32,
+      1554,
+      748,
+      1660
+     ],
+     [
+      330,
+      418,
+      450,
+      450
+     ]
+    ],
+    "mobile-min": [
+     [
+      32,
+      1464,
+      688,
+      1570
+     ],
+     [
+      300,
+      404,
+      420,
+      436
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-031",
+   "targets": [
+    "place-detail.default.share-card",
+    "place-detail.share-fallback"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙8",
+    "writing:원칙3"
+   ],
+   "finding": "공유 카드 마지막 줄 「마지막 방문 8월 19일 · 좋음」의 「좋음」이 무엇에 대한 말인지 카드를 받는 사람은 알 수 없다(앱 안 평가 칩 이름)",
+   "suggestion": "「평가 좋음」처럼 라벨을 붙이거나, 평가를 작은 아이콘(엄지 등)과 함께 별도 줄로 둔다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      330,
+      1372,
+      408,
+      1418
+     ]
+    ],
+    "mobile-min": [
+     [
+      330,
+      1282,
+      408,
+      1328
+     ]
+    ]
+   },
+   "boxesByTarget": {
+    "place-detail.share-fallback": {
+     "mobile": [
+      [
+       340,
+       955,
+       408,
+       998
+      ]
+     ],
+     "mobile-min": [
+      [
+       340,
+       882,
+       408,
+       925
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C-032",
+   "targets": [
+    "place-detail.default.share-card"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:B",
+    "llm-inferred"
+   ],
+   "finding": "카드 왼쪽 위 「먹었지」 로고 알약의 오른쪽 안쪽 여백이 왼쪽보다 눈에 띄게 넓다(눈대중 — 글자 끝 뒤로 빈 면이 남음)",
+   "suggestion": "알약 폭을 내용 폭에 맞추고 좌우 안쪽 여백을 같게 한다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      62,
+      588,
+      248,
+      656
+     ]
+    ],
+    "mobile-min": [
+     [
+      62,
+      574,
+      248,
+      642
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-033",
+   "targets": [
+    "place-detail.loading"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:E",
+    "law:멘탈 모델"
+   ],
+   "finding": "Skeleton 이 실제 배치와 어긋난다. Skeleton 사진 높이 192 · 이름 막대 y 314 인데 실제 이름은 y 359 — 불러온 뒤 내용이 45 아래로 밀린다. 로딩 문장이 사진 위에 끼어 있는 것도 실제 화면에 없는 줄이다 — 측정: design/05-review/quality-r1/evidence/qc-place-shift--place-detail--loading@mobile--audit.json · design/05-review/quality-r1/evidence/qc-place-shift--place-detail--default@mobile--audit.json",
+   "suggestion": "사진 Skeleton 을 실제와 같은 4:3 비율로 두고, 로딩 문장은 시각적으로 숨김(sr-only) 처리하거나 Skeleton 아래로 내린다. 메뉴 칩 · 방문 행 모양 Skeleton 도 맞춘다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      140,
+      746,
+      750
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      140,
+      686,
+      750
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-034",
+   "targets": [
+    "place-detail.empty"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙6",
+    "writing:원칙8"
+   ],
+   "finding": "식당 상세의 빈 상태인데 「이 기록을 찾을 수 없어요」라고 해 무엇(식당? 방문?)이 없는지 흐리고, 왜 없는지(지웠거나 옮겨짐)도 말하지 않는다",
+   "suggestion": "「이 식당 기록을 찾을 수 없어요 / 지운 기록일 수 있어요. 기록함에서 다시 골라 주세요」",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      180,
+      938,
+      600,
+      1048
+     ]
+    ],
+    "mobile-min": [
+     [
+      150,
+      893,
+      570,
+      1003
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-035",
+   "targets": [
+    "place-detail.empty"
+   ],
+   "size": "both",
+   "area": "graphic",
+   "severity": "Polish",
+   "tags": [
+    "usability:이해가능성",
+    "ui-detail:M"
+   ],
+   "finding": "검색 결과 없음(search.empty)과 기록 없음(place-detail.empty)이 같은 일러스트(펼친 메뉴판 + 젓가락)를 쓴다. 뜻이 다른 두 상태가 그림으로 구분되지 않는다. [graphic-add]",
+   "suggestion": "graphic-add: search.empty 는 현재 그림 유지(또는 돋보기 추가), place-detail.empty 는 같은 2D 선 스타일로 「빈 접시 + 찢긴 영수증 조각」처럼 기록이 사라진 장면을 그린 전용 일러스트를 만든다",
+   "owner": "graphic",
+   "designFiles": [
+    "visual-spec.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      220,
+      618,
+      590,
+      885
+     ]
+    ],
+    "mobile-min": [
+     [
+      190,
+      573,
+      560,
+      840
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-036",
+   "targets": [
+    "place-detail.share-fallback"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙8",
+    "usability:이해가능성"
+   ],
+   "finding": "「이미지로 저장해서 보내 주세요」만 있고 왜 바로 보낼 수 없는지 말하지 않는다. 화면 제목도 없어 갑자기 다른 화면으로 넘어온 느낌이다",
+   "suggestion": "「이 브라우저에서는 바로 보낼 수 없어요. 이미지로 저장한 뒤 보내 주세요」. 머리에 「이미지로 저장」 같은 화면 제목을 둔다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1075,
+      746,
+      1175
+     ],
+     [
+      34,
+      30,
+      746,
+      110
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      1000,
+      686,
+      1100
+     ],
+     [
+      34,
+      30,
+      686,
+      110
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-037",
+   "targets": [
+    "place-detail.share-fallback"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Polish",
+   "tags": [
+    "usability:일반화 가능성"
+   ],
+   "finding": "공유 시트에는 있던 「금액은 넣지 않았어요」 안내가 대체 화면에는 없다. 같은 카드인데 안내가 달라진다",
+   "suggestion": "카드 아래 같은 곁글을 둔다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1035,
+      746,
+      1072
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      962,
+      686,
+      998
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-038",
+   "targets": [
+    "settings.default"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:행동유도성",
+    "law:제이콥의 법칙"
+   ],
+   "finding": "「서비스 소개 다시 보기」 줄은 눌리는 줄인데 오른쪽 끝이 비어 있다. 준비중 줄은 배지가 그 자리를 차지해 신호가 있지만 동작하는 줄에는 아무 표시가 없어 오히려 덜 눌려 보인다",
+   "suggestion": "동작하는 이동 줄 끝에 chevron(›)을 단다. 12-2 의 「준비중 줄은 화살표 없음」 규칙은 그대로 두고, 12-6 replay 줄에 화살표를 추가한다",
+   "owner": "rules-builder",
+   "designFiles": [
+    "design-rules.md",
+    "visual-spec.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1272,
+      746,
+      1346
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      1272,
+      686,
+      1346
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-039",
+   "targets": [
+    "settings.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:C"
+   ],
+   "finding": "구역 머리와 첫 줄 사이 간격이 구역마다 다르다 — 「권한」 머리 끝 473 → 위치 줄 481 (8), 「서비스」 머리 끝 619 → 소개 줄 631 (12). visual-spec headerToContent 는 x3(12) — 측정: design/05-review/quality-r1/evidence/qc-settings-rhythm--settings--default@mobile--audit.json",
+   "suggestion": "권한 · 계정 구역 VStack gap 을 x3 으로 맞춘다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      895,
+      746,
+      1000
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      895,
+      686,
+      1000
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-040",
+   "targets": [
+    "settings.default"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Major",
+   "tags": [
+    "pyramid-2",
+    "usability:이해가능성",
+    "llm-inferred"
+   ],
+   "finding": "출시 설정 화면에 기본 항목이 없다 — 개인정보 처리방침 · 이용약관 · 문의하기 · 버전 정보. 영수증 사진을 외부 글자 읽기 서비스로 보내고 위치를 쓰는 서비스라 처리방침 링크가 없으면 신뢰(피라미드 2단계)가 흔들린다",
+   "suggestion": "맨 아래 「정보」 구역을 더해 개인정보 처리방침 · 이용약관 · 문의하기 줄(외부 링크 표시)과 앱 버전 한 줄을 둔다",
+   "owner": "rules-builder",
+   "designFiles": [
+    "screens.json",
+    "content.json",
+    "design-rules.md"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      1590,
+      746,
+      1760
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      1590,
+      686,
+      1760
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-041",
+   "targets": [
+    "settings.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:F",
+    "usability:일반화 가능성"
+   ],
+   "finding": "design-rules 「단독 주 행동 버튼은 화면 맨 아래 하단 자리」 규칙과 달리, settings 의 단독 주 행동 「기록 내보내기」는 내용 중간(y 250)에 있다 — 측정: design/05-review/quality-r1/evidence/qc-toast--settings--default--export-toast@mobile--audit.json. 화면 판단으로는 지금 자리가 맞지만 규칙 문서에 예외가 적혀 있지 않다",
+   "suggestion": "설정은 목록형 화면이라 내보내기를 「내 데이터」 구역 안에 두는 예외를 design-rules 에 명시한다 (화면은 그대로)",
+   "owner": "rules-builder",
+   "designFiles": [
+    "design-rules.md"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      34,
+      500,
+      746,
+      604
+     ]
+    ],
+    "mobile-min": [
+     [
+      34,
+      500,
+      686,
+      604
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-042",
+   "targets": [
+    "settings.default",
+    "settings.default.delete-all-confirm"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙6"
+   ],
+   "finding": "같은 행동을 「기록 전체 지우기」(설정 버튼)와 「기록을 모두 지울까요」·「모두 지우기」(확인 창)로 부른다 — 전체/모두가 섞인다",
+   "suggestion": "「기록 모두 지우기」로 맞추거나 확인 창을 「기록을 전체 지울까요」로 맞춰 한 낱말로 고정한다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      280,
+      728,
+      500,
+      782
+     ]
+    ],
+    "mobile-min": [
+     [
+      250,
+      728,
+      470,
+      782
+     ]
+    ]
+   },
+   "boxesByTarget": {
+    "settings.default.delete-all-confirm": {
+     "mobile": [
+      [
+       88,
+       610,
+       515,
+       665
+      ]
+     ],
+     "mobile-min": [
+      [
+       84,
+       566,
+       512,
+       621
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C-043",
+   "targets": [
+    "settings.default"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Polish",
+   "tags": [
+    "writing:원칙8"
+   ],
+   "finding": "「방문과 메뉴를 파일로 받아요」 — 어떤 파일(형식)인지, 사진도 들어가는지 알 수 없다",
+   "suggestion": "「방문 · 메뉴 · 금액을 CSV 파일로 받아요 (사진은 빠져요)」처럼 형식과 범위를 적는다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      215,
+      618,
+      565,
+      658
+     ]
+    ],
+    "mobile-min": [
+     [
+      185,
+      618,
+      535,
+      658
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-044",
+   "targets": [
+    "settings.default.export-toast"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:D",
+    "usability:반응성"
+   ],
+   "finding": "알림 띠가 x 8~382(폭 374)로 화면 좌우 여백 17 보다 바깥으로 나와 다른 요소의 왼쪽 선과 맞지 않는다. 또 코드에 넣은 확인 아이콘(Snackbar.PrefixIcon check)이 캡처에 보이지 않는다 — 측정: design/05-review/quality-r1/evidence/qc-toast--settings--default--export-toast@mobile--audit.json",
+   "suggestion": "Snackbar.Region 좌우에 global-gutter 를 주어 띠 폭을 본문과 맞추고, 아이콘이 안 그려지는 원인(SEED Snackbar 아이콘 슬롯 구조)을 확인해 표시한다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      14,
+      1534,
+      766,
+      1626
+     ]
+    ],
+    "mobile-min": [
+     [
+      14,
+      1446,
+      706,
+      1538
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-045",
+   "targets": [
+    "settings.default.export-toast"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙8",
+    "usability:변화제시성"
+   ],
+   "finding": "「기록을 내보냈어요」만 나오고 파일 이름·저장 위치(다운로드 폴더)를 말하지 않아 파일을 어디서 찾는지 모른다",
+   "suggestion": "「다운로드 폴더에 저장했어요 (gourmet-log-2026-11-07.csv)」처럼 위치를 알린다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      40,
+      1555,
+      300,
+      1605
+     ]
+    ],
+    "mobile-min": [
+     [
+      40,
+      1467,
+      300,
+      1517
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-046",
+   "targets": [
+    "settings.default.delete-all-confirm",
+    "settings.default.delete-all-final"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:B",
+    "law:근접의 법칙",
+    "usability:일반화 가능성"
+   ],
+   "finding": "확인 창 두 버튼이 위아래로 붙어 있다 — 「취소」 y 437~489 · 「다음」 y 489~541, 사이 간격 0. 코드는 flex:1 로 나란히 두려 했고(demo-exit 확인 창 규칙은 나란히 x2 간격) 실제로는 세로로 쌓였다 — 측정: design/05-review/quality-r1/evidence/qc-dialog-btns--settings--default--delete-all-confirm@mobile--audit.json",
+   "suggestion": "ContentDialog.Footer 를 가로 배치(HStack gap x2)로 고정해 demo-exit 확인 창과 같은 모양으로 맞춘다. 세로 배치를 유지한다면 사이에 x2 간격을 둔다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      88,
+      872,
+      694,
+      1084
+     ]
+    ],
+    "mobile-min": [
+     [
+      84,
+      828,
+      636,
+      1040
+     ]
+    ]
+   },
+   "boxesByTarget": {
+    "settings.default.delete-all-final": {
+     "mobile": [
+      [
+       88,
+       850,
+       694,
+       1062
+      ]
+     ],
+     "mobile-min": [
+      [
+       84,
+       806,
+       636,
+       1018
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C-047",
+   "targets": [
+    "settings.default.delete-all-confirm"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙3",
+    "usability:예측가능성"
+   ],
+   "finding": "1단계 확인 창의 먹색 버튼이 「다음」이다. 지우기 절차의 다음인지 무엇의 다음인지 알 수 없다",
+   "suggestion": "「계속 지우기」처럼 행동을 담은 이름으로 바꾼다",
+   "owner": "ux-writer",
+   "designFiles": [
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      88,
+      978,
+      694,
+      1084
+     ]
+    ],
+    "mobile-min": [
+     [
+      84,
+      934,
+      636,
+      1040
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-048",
+   "targets": [
+    "settings.default.delete-all-final"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "usability:사전방지성",
+    "pyramid-2"
+   ],
+   "finding": "되돌릴 수 없는 전체 삭제 직전에 「먼저 기록 내보내기」를 권하지 않는다. 기록은 이 브라우저에만 있어 지우면 복구할 길이 전혀 없다",
+   "suggestion": "2단계 확인 창 설명 아래에 Callout.Link 「지우기 전에 기록 내보내기」를 둔다 (export-from-note 와 같은 모양)",
+   "owner": "prototype-builder",
+   "designFiles": [
+    "content.json",
+    "screens.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      88,
+      700,
+      694,
+      792
+     ]
+    ],
+    "mobile-min": [
+     [
+      84,
+      655,
+      636,
+      748
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-049",
+   "targets": [
+    "settings.default.delete-all-final"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:G"
+   ],
+   "finding": "설명 「지우고 나면 기록함이 비고 되돌릴 수 / 없어요」 — 둘째 줄에 「없어요」만 남는다 (390 · 360 모두)",
+   "suggestion": "설명에 text-wrap: pretty 를 걸거나 「지우면 기록함이 비고, 되돌릴 수 없어요」로 줄여 고르게 끊는다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [
+     [
+      88,
+      745,
+      200,
+      792
+     ]
+    ],
+    "mobile-min": [
+     [
+      84,
+      700,
+      200,
+      748
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-050",
+   "targets": [
+    "settings.default.app-soon-notification"
+   ],
+   "size": "360",
+   "area": "responsive",
+   "severity": "Polish",
+   "tags": [
+    "ui-detail:G"
+   ],
+   "finding": "360 에서만 설명이 「알림 기능은 앱 출시 후에 쓸 수 / 있어요」로 끊겨 「있어요」만 둘째 줄에 남는다 (390 은 한 줄)",
+   "suggestion": "text-wrap: pretty 적용 또는 「알림은 앱이 나오면 쓸 수 있어요」로 줄인다",
+   "owner": "prototype-builder",
+   "designFiles": [],
+   "boxes": {
+    "mobile": [],
+    "mobile-min": [
+     [
+      84,
+      705,
+      545,
+      798
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-051",
+   "targets": [
+    "settings.default.app-soon-notification"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Polish",
+   "tags": [
+    "usability:서비스 주도권",
+    "llm-inferred"
+   ],
+   "finding": "「앱 출시 준비중이에요」 안내에서 할 수 있는 것이 「닫기」뿐이다. 앱 출시를 기다리는 사람을 붙잡을 다음 행동이 없다",
+   "suggestion": "앱 출시 소식 받기(이메일·카카오 채널 등) 보조 링크를 둘지 결정한다. 12-1 「버튼 하나」 규칙과 부딪치므로 규칙을 바꿀 때만",
+   "owner": "rules-builder",
+   "designFiles": [
+    "design-rules.md",
+    "content.json"
+   ],
+   "boxes": {
+    "mobile": [
+     [
+      88,
+      880,
+      694,
+      988
+     ]
+    ],
+    "mobile-min": [
+     [
+      84,
+      858,
+      636,
+      966
+     ]
+    ]
+   }
+  }
+ ]
+}

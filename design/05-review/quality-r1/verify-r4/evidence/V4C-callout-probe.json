@@ -1,0 +1,3418 @@
+[
+ {
+  "key": "onboarding.page-3",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "permission-note",
+    "inDialog": false,
+    "box": [
+     17,
+     433,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 447,
+      "bottom": 485,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "고른 사진만 읽어요. / 사진첩 전체를 보지는 않아요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 447,
+      "bottom": 485,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "고른 사진만 읽어요. / 사진첩 전체를 보지는 않아요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "onboarding.page-3",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "permission-note",
+    "inDialog": false,
+    "box": [
+     17,
+     437.5,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 451.5,
+      "bottom": 489.5,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "고른 사진만 읽어요. / 사진첩 전체를 보지는 않아요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 451.5,
+      "bottom": 489.5,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "고른 사진만 읽어요. / 사진첩 전체를 보지는 않아요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "onboarding.permission-denied",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "denied-note",
+    "inDialog": false,
+    "box": [
+     17,
+     422.5,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 436.5,
+      "bottom": 474.5,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "사진 접근을 허용하지 않아도 괜찮아요. / 기록함에서 사진을 골라 주세요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 436.5,
+      "bottom": 474.5,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "사진 접근을 허용하지 않아도 괜찮아요. / 기록함에서 사진을 골라 주세요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "onboarding.permission-denied",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "denied-note",
+    "inDialog": false,
+    "box": [
+     17,
+     400.5,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 414.5,
+      "bottom": 452.5,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "사진 접근을 허용하지 않아도 괜찮아요. / 기록함에서 사진을 골라 주세요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 414.5,
+      "bottom": 452.5,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "사진 접근을 허용하지 않아도 괜찮아요. / 기록함에서 사진을 골라 주세요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "scan.done-first-saved",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     547.5,
+     356,
+     70
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 561.5,
+      "bottom": 603.5,
+      "x": 31,
+      "w": 328,
+      "h": 42,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 561.5,
+      "bottom": 580.5,
+      "x": 31,
+      "w": 328,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 584.5,
+      "bottom": 603.5,
+      "x": 31,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "scan.done-first-saved",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     540.5,
+     326,
+     70
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 554.5,
+      "bottom": 596.5,
+      "x": 31,
+      "w": 298,
+      "h": 42,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 554.5,
+      "bottom": 573.5,
+      "x": 31,
+      "w": 298,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 577.5,
+      "bottom": 596.5,
+      "x": 31,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.default",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     126,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 140,
+      "bottom": 178,
+      "x": 31,
+      "w": 241.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 140,
+      "bottom": 159,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 159,
+      "bottom": 178,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 149.5,
+      "bottom": 168.5,
+      "x": 284.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.default.upload-sheet",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     126,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 140,
+      "bottom": 178,
+      "x": 31,
+      "w": 241.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 140,
+      "bottom": 159,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 159,
+      "bottom": 178,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 149.5,
+      "bottom": 168.5,
+      "x": 284.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.default",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     118,
+     326,
+     85
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 132,
+      "bottom": 189,
+      "x": 31,
+      "w": 211.1,
+      "h": 57,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 132,
+      "bottom": 151,
+      "x": 31,
+      "w": 211.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 151,
+      "bottom": 189,
+      "x": 31,
+      "w": 211.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 151,
+      "bottom": 170,
+      "x": 254.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.default.upload-sheet",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     118,
+     326,
+     85
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 132,
+      "bottom": 189,
+      "x": 31,
+      "w": 211.1,
+      "h": 57,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 132,
+      "bottom": 151,
+      "x": 31,
+      "w": 211.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 151,
+      "bottom": 189,
+      "x": 31,
+      "w": 211.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 151,
+      "bottom": 170,
+      "x": 254.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.needs-check",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     126,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 140,
+      "bottom": 178,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문 / 방문을 눌러 식당을 정해 주세요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 140,
+      "bottom": 159,
+      "x": 31,
+      "w": 328,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 159,
+      "bottom": 178,
+      "x": 31,
+      "w": 328,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "방문을 눌러 식당을 정해 주세요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.needs-check",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     118,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 132,
+      "bottom": 170,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문 / 방문을 눌러 식당을 정해 주세요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 132,
+      "bottom": 151,
+      "x": 31,
+      "w": 298,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 151,
+      "bottom": 170,
+      "x": 31,
+      "w": 298,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "방문을 눌러 식당을 정해 주세요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.demo-edited",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     174,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 188,
+      "bottom": 226,
+      "x": 31,
+      "w": 241.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 188,
+      "bottom": 207,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 207,
+      "bottom": 226,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 197.5,
+      "bottom": 216.5,
+      "x": 284.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.demo-edited.demo-exit-confirm",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     174,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 188,
+      "bottom": 226,
+      "x": 31,
+      "w": 241.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 188,
+      "bottom": 207,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 207,
+      "bottom": 226,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 197.5,
+      "bottom": 216.5,
+      "x": 284.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.demo-edited",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     166,
+     326,
+     85
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 180,
+      "bottom": 237,
+      "x": 31,
+      "w": 211.1,
+      "h": 57,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 180,
+      "bottom": 199,
+      "x": 31,
+      "w": 211.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 199,
+      "bottom": 237,
+      "x": 31,
+      "w": 211.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 199,
+      "bottom": 218,
+      "x": 254.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.demo-edited.demo-exit-confirm",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     166,
+     326,
+     85
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 180,
+      "bottom": 237,
+      "x": 31,
+      "w": 211.1,
+      "h": 57,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 180,
+      "bottom": 199,
+      "x": 31,
+      "w": 211.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 199,
+      "bottom": 237,
+      "x": 31,
+      "w": 211.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 199,
+      "bottom": 218,
+      "x": 254.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.error",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "banner",
+    "testid": "blocked-banner",
+    "inDialog": false,
+    "box": [
+     17,
+     126,
+     356,
+     167
+    ],
+    "parts": [
+     {
+      "cls": "seed-inline-banner__content",
+      "y": 136,
+      "bottom": 283,
+      "x": 33,
+      "w": 324,
+      "h": 147,
+      "lh": 0,
+      "lines": 7,
+      "after": "none",
+      "display": "block",
+      "text": "기록을 저장하지 못하고 있어요 / 창을 닫거나 새로고침하면 지금까지 남긴 기록이 사라져요. / 먼저 내보내 두세요 / 시크릿 모드이거나 사이트 데이터 저장을 막아"
+     },
+     {
+      "cls": "seed-inline-banner__link",
+      "y": 265,
+      "bottom": 283,
+      "x": 61,
+      "w": 82.6,
+      "h": 18,
+      "lh": 18,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "지금 내보내기"
+     }
+    ]
+   },
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     305,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 319,
+      "bottom": 357,
+      "x": 31,
+      "w": 241.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 319,
+      "bottom": 338,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 338,
+      "bottom": 357,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 328.5,
+      "bottom": 347.5,
+      "x": 284.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "home.error",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "banner",
+    "testid": "blocked-banner",
+    "inDialog": false,
+    "box": [
+     17,
+     118,
+     326,
+     167
+    ],
+    "parts": [
+     {
+      "cls": "seed-inline-banner__content",
+      "y": 128,
+      "bottom": 275,
+      "x": 33,
+      "w": 294,
+      "h": 147,
+      "lh": 0,
+      "lines": 7,
+      "after": "none",
+      "display": "block",
+      "text": "기록을 저장하지 못하고 있어요 / 창을 닫거나 새로고침하면 지금까지 남긴 기록이 사라져요. / 먼저 내보내 두세요 / 시크릿 모드이거나 사이트 데이터 저장을 막아"
+     },
+     {
+      "cls": "seed-inline-banner__link",
+      "y": 257,
+      "bottom": 275,
+      "x": 61,
+      "w": 82.6,
+      "h": 18,
+      "lh": 18,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "지금 내보내기"
+     }
+    ]
+   },
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     297,
+     326,
+     85
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 311,
+      "bottom": 368,
+      "x": 31,
+      "w": 211.1,
+      "h": 57,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 311,
+      "bottom": 330,
+      "x": 31,
+      "w": 211.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 330,
+      "bottom": 368,
+      "x": 31,
+      "w": 211.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 330,
+      "bottom": 349,
+      "x": 254.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.default.delete-done-toast",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     126,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 140,
+      "bottom": 178,
+      "x": 31,
+      "w": 241.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 140,
+      "bottom": 159,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 159,
+      "bottom": 178,
+      "x": 31,
+      "w": 241.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 149.5,
+      "bottom": 168.5,
+      "x": 284.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.default.delete-done-toast",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "needs-check-bundle",
+    "inDialog": false,
+    "box": [
+     17,
+     118,
+     326,
+     85
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 132,
+      "bottom": 189,
+      "x": 31,
+      "w": 211.1,
+      "h": 57,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건 / 식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 132,
+      "bottom": 151,
+      "x": 31,
+      "w": 211.1,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "확인 필요 1건"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 151,
+      "bottom": 189,
+      "x": 31,
+      "w": 211.1,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "식당을 아직 정하지 못한 방문이에요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 151,
+      "bottom": 170,
+      "x": 254.1,
+      "w": 74.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "식당 정하기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.auto-decided",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "",
+    "inDialog": false,
+    "box": [
+     17,
+     499,
+     356,
+     107
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 513,
+      "bottom": 592,
+      "x": 31,
+      "w": 328,
+      "h": 79,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "사진 찍은 곳에서 가장 가까운 식당으로 정했어요 / 맞아요 / 다른 식당으로 바꾸기"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 513,
+      "bottom": 532,
+      "x": 31,
+      "w": 328,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "사진 찍은 곳에서 가장 가까운 식당으로 정했어요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.auto-decided",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "",
+    "inDialog": false,
+    "box": [
+     17,
+     431.8,
+     326,
+     126
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 445.8,
+      "bottom": 543.8,
+      "x": 31,
+      "w": 298,
+      "h": 98,
+      "lh": 19,
+      "lines": 4,
+      "after": "none",
+      "display": "block",
+      "text": "사진 찍은 곳에서 가장 가까운 식당으로 정했어요 / 맞아요 / 다른 식당으로 바꾸기"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 445.8,
+      "bottom": 483.8,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "사진 찍은 곳에서 가장 가까운 식당으로 정했어요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.unmatched-first-saved",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     460,
+     356,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 474,
+      "bottom": 535,
+      "x": 91,
+      "w": 268,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 474,
+      "bottom": 493,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 493,
+      "bottom": 512,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 516,
+      "bottom": 535,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.unmatched-first-saved.more-sheet",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     460,
+     356,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 474,
+      "bottom": 535,
+      "x": 91,
+      "w": 268,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 474,
+      "bottom": 493,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 493,
+      "bottom": 512,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 516,
+      "bottom": 535,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.unmatched-first-saved.delete-confirm",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     460,
+     356,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 474,
+      "bottom": 535,
+      "x": 91,
+      "w": 268,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 474,
+      "bottom": 493,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 493,
+      "bottom": 512,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 516,
+      "bottom": 535,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.unmatched-first-saved",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     410.8,
+     326,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 424.8,
+      "bottom": 485.8,
+      "x": 91,
+      "w": 238,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 424.8,
+      "bottom": 443.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 443.8,
+      "bottom": 462.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 466.8,
+      "bottom": 485.8,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.unmatched-first-saved.more-sheet",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     410.8,
+     326,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 424.8,
+      "bottom": 485.8,
+      "x": 91,
+      "w": 238,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 424.8,
+      "bottom": 443.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 443.8,
+      "bottom": 462.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 466.8,
+      "bottom": 485.8,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.unmatched-first-saved.delete-confirm",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     410.8,
+     326,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 424.8,
+      "bottom": 485.8,
+      "x": 91,
+      "w": 238,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 424.8,
+      "bottom": 443.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 443.8,
+      "bottom": 462.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 466.8,
+      "bottom": 485.8,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.save-blocked",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "banner",
+    "testid": "blocked-banner",
+    "inDialog": false,
+    "box": [
+     17,
+     499,
+     356,
+     167
+    ],
+    "parts": [
+     {
+      "cls": "seed-inline-banner__content",
+      "y": 509,
+      "bottom": 656,
+      "x": 33,
+      "w": 324,
+      "h": 147,
+      "lh": 0,
+      "lines": 7,
+      "after": "none",
+      "display": "block",
+      "text": "기록을 저장하지 못하고 있어요 / 창을 닫거나 새로고침하면 지금까지 남긴 기록이 사라져요. / 먼저 내보내 두세요 / 시크릿 모드이거나 사이트 데이터 저장을 막아"
+     },
+     {
+      "cls": "seed-inline-banner__link",
+      "y": 638,
+      "bottom": 656,
+      "x": 61,
+      "w": 82.6,
+      "h": 18,
+      "lh": 18,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "지금 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.save-blocked",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "banner",
+    "testid": "blocked-banner",
+    "inDialog": false,
+    "box": [
+     17,
+     431.8,
+     326,
+     167
+    ],
+    "parts": [
+     {
+      "cls": "seed-inline-banner__content",
+      "y": 441.8,
+      "bottom": 588.8,
+      "x": 33,
+      "w": 294,
+      "h": 147,
+      "lh": 0,
+      "lines": 7,
+      "after": "none",
+      "display": "block",
+      "text": "기록을 저장하지 못하고 있어요 / 창을 닫거나 새로고침하면 지금까지 남긴 기록이 사라져요. / 먼저 내보내 두세요 / 시크릿 모드이거나 사이트 데이터 저장을 막아"
+     },
+     {
+      "cls": "seed-inline-banner__link",
+      "y": 570.8,
+      "bottom": 588.8,
+      "x": 61,
+      "w": 82.6,
+      "h": 18,
+      "lh": 18,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "지금 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.first-saved",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     499,
+     356,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 513,
+      "bottom": 574,
+      "x": 91,
+      "w": 268,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 513,
+      "bottom": 532,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 532,
+      "bottom": 551,
+      "x": 91,
+      "w": 268,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 555,
+      "bottom": 574,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "visit-detail.first-saved",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "first-save-note",
+    "inDialog": false,
+    "box": [
+     17,
+     431.8,
+     326,
+     89
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 445.8,
+      "bottom": 506.8,
+      "x": 91,
+      "w": 238,
+      "h": 61,
+      "lh": 19,
+      "lines": 3,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요 / 기록은 이 브라우저에만 저장돼요 / 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 445.8,
+      "bottom": 464.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "첫 방문을 남겼어요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 464.8,
+      "bottom": 483.8,
+      "x": 91,
+      "w": 238,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 487.8,
+      "bottom": 506.8,
+      "x": 91,
+      "w": 88.9,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "receipt.default",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "receipt-ocr-notice",
+    "inDialog": false,
+    "box": [
+     17,
+     698,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 712,
+      "bottom": 750,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "영수증 사진은 글자를 읽으려고 외부 서비스로 보내요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 712,
+      "bottom": 750,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "영수증 사진은 글자를 읽으려고 외부 서비스로 보내요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "receipt.default",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "receipt-ocr-notice",
+    "inDialog": false,
+    "box": [
+     17,
+     654,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 668,
+      "bottom": 706,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "영수증 사진은 글자를 읽으려고 외부 서비스로 보내요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 668,
+      "bottom": 706,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "영수증 사진은 글자를 읽으려고 외부 서비스로 보내요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "place-detail.share-fallback",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "fallback-note",
+    "inDialog": false,
+    "box": [
+     17,
+     567,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 581,
+      "bottom": 619,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "이 브라우저에서는 바로 보낼 수 없어요. / 이미지로 저장한 뒤 보내 주세요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 581,
+      "bottom": 619,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "이 브라우저에서는 바로 보낼 수 없어요. / 이미지로 저장한 뒤 보내 주세요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "place-detail.share-fallback",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "fallback-note",
+    "inDialog": false,
+    "box": [
+     17,
+     521.5,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 535.5,
+      "bottom": 573.5,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "이 브라우저에서는 바로 보낼 수 없어요. / 이미지로 저장한 뒤 보내 주세요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 535.5,
+      "bottom": 573.5,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "이 브라우저에서는 바로 보낼 수 없어요. / 이미지로 저장한 뒤 보내 주세요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.export-toast",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.delete-all-confirm",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   },
+   {
+    "kind": "callout",
+    "testid": "export-before-delete-note",
+    "inDialog": true,
+    "box": [
+     39.5,
+     405.5,
+     311,
+     64
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 413.5,
+      "bottom": 461.5,
+      "x": 55.5,
+      "w": 279,
+      "h": 48,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 428,
+      "bottom": 447,
+      "x": 55.5,
+      "w": 121.8,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.delete-all-final",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   },
+   {
+    "kind": "callout",
+    "testid": "export-before-delete-note",
+    "inDialog": true,
+    "box": [
+     39.5,
+     386.5,
+     311,
+     64
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 394.5,
+      "bottom": 442.5,
+      "x": 55.5,
+      "w": 279,
+      "h": 48,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 409,
+      "bottom": 428,
+      "x": 55.5,
+      "w": 121.8,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.app-soon-notification",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     150,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.export-toast",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     150,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.delete-all-confirm",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     150,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   },
+   {
+    "kind": "callout",
+    "testid": "export-before-delete-note",
+    "inDialog": true,
+    "box": [
+     38,
+     383.5,
+     284,
+     64
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 391.5,
+      "bottom": 439.5,
+      "x": 54,
+      "w": 252,
+      "h": 48,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 406,
+      "bottom": 425,
+      "x": 54,
+      "w": 121.8,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.delete-all-final",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     150,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   },
+   {
+    "kind": "callout",
+    "testid": "export-before-delete-note",
+    "inDialog": true,
+    "box": [
+     38,
+     364.5,
+     284,
+     64
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 372.5,
+      "bottom": 420.5,
+      "x": 54,
+      "w": 252,
+      "h": 48,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     },
+     {
+      "cls": "seed-callout__link",
+      "y": 387,
+      "bottom": 406,
+      "x": 54,
+      "w": 121.8,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "\"\"",
+      "display": "block",
+      "text": "먼저 기록 내보내기"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "settings.default.app-soon-notification",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     150,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 164,
+      "bottom": 202,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "revisit-notification.rated",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "rated-note",
+    "inDialog": false,
+    "box": [
+     17,
+     567.6,
+     356,
+     60
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 588.1,
+      "bottom": 607.1,
+      "x": 75,
+      "w": 284,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "좋음 평가를 남겼어요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 588.1,
+      "bottom": 607.1,
+      "x": 75,
+      "w": 284,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "좋음 평가를 남겼어요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "revisit-notification.rated",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "rated-note",
+    "inDialog": false,
+    "box": [
+     17,
+     537.6,
+     326,
+     60
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 558.1,
+      "bottom": 577.1,
+      "x": 75,
+      "w": 254,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "좋음 평가를 남겼어요"
+     },
+     {
+      "cls": "seed-callout__title",
+      "y": 558.1,
+      "bottom": 577.1,
+      "x": 75,
+      "w": 254,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "좋음 평가를 남겼어요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "nearby.no-location",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "no-location-note",
+    "inDialog": false,
+    "box": [
+     17,
+     56,
+     356,
+     50
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 71.5,
+      "bottom": 90.5,
+      "x": 31,
+      "w": 328,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "위치를 알 수 없어 자주 간 곳부터 보여 드려요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 71.5,
+      "bottom": 90.5,
+      "x": 31,
+      "w": 328,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "위치를 알 수 없어 자주 간 곳부터 보여 드려요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "nearby.no-location",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "no-location-note",
+    "inDialog": false,
+    "box": [
+     17,
+     48,
+     326,
+     50
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 63.5,
+      "bottom": 82.5,
+      "x": 31,
+      "w": 298,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "위치를 알 수 없어 자주 간 곳부터 보여 드려요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 63.5,
+      "bottom": 82.5,
+      "x": 31,
+      "w": 298,
+      "h": 19,
+      "lh": 19,
+      "lines": 1,
+      "after": "none",
+      "display": "block",
+      "text": "위치를 알 수 없어 자주 간 곳부터 보여 드려요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.default",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.default.app-soon-login",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.default",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.default.app-soon-login",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.migrate",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.migrate",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.loading",
+  "vp": "mobile",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     356,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 328,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "login.loading",
+  "vp": "mobile-min",
+  "items": [
+   {
+    "kind": "callout",
+    "testid": "local-storage-note",
+    "inDialog": false,
+    "box": [
+     17,
+     158,
+     326,
+     66
+    ],
+    "parts": [
+     {
+      "cls": "seed-callout__content",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     },
+     {
+      "cls": "seed-callout__description",
+      "y": 172,
+      "bottom": 210,
+      "x": 31,
+      "w": 298,
+      "h": 38,
+      "lh": 19,
+      "lines": 2,
+      "after": "none",
+      "display": "block",
+      "text": "기록은 이 브라우저에만 저장돼요. / 브라우저 데이터를 지우면 함께 사라져요"
+     }
+    ]
+   }
+  ]
+ }
+]

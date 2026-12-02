@@ -1,0 +1,12 @@
+# motion--sheet-upload-open@reduced
+
+- 검수: quality-r2 M1 (화면 전환 · 시트 · 확인 창 · 토스트) · 2026-11-08
+- 원본: design/04-build/motion-r2/sheet-upload-open@reduced/ (frames-strip.png · clip.webm 복사본)
+- 표시: frames-strip--marked.png — 빨간 박스 = 지적 프레임, 라벨 = 지적 id (표시 스크립트 tools/mark-M1.py)
+
+## M1-013 · Polish · 체계
+- 대상: sheet-upload-open@reduced, toast-show@reduced, reduced-compare · 크기 390
+- 근거: usability:개인화 · llm-inferred
+- 현상: reduced-motion 은 실제로 걸린다 — 올리기 시트는 165ms 한 칸에 완성(0.01ms), 토스트도 0.01ms, 스캔선 정지(reduced-compare 3장 확인). 다만 전역 규칙이 페이드까지 모두 0 으로 만들어 시트 · 어둠 · 토스트가 한 프레임에 툭 나타난다. 움직임 줄이기는 이동 · 확대를 줄이는 설정이라 짧은 페이드는 남겨도 된다. 또 reduced 에서도 뼈대 깜빡임(M1-008)은 그대로다.
+- 제안: [체계] reduced 에서 이동 · 크기 변화는 끄고, 투명도 변화는 100~150ms 로 남긴다(시트 · 어둠 · 토스트 · 화면 전환 대체). 반복 움직임(뼈대 빛 띠 · 스캔선)은 지금처럼 정지.
+- 담당: rules-builder · 설계 파일: design-rules.md (reduced 대체 규칙)

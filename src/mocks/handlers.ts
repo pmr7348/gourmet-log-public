@@ -1,0 +1,566 @@
+import { HttpResponse, delay, http } from "msw";
+import type { RequestHandler } from "msw";
+import { cleanReasons } from "../lib/reasons.ts";
+import type { MenuLine, Rating, ReasonId, TimeSource } from "../lib/types.ts";
+import { peekPending, takePending } from "../lib/upload.ts";
+import { useRealPlaces } from "../lib/places.ts";
+import type { KakaoPlace } from "../lib/places.ts";
+import { dropCandidate } from "../lib/receiptCandidate.ts";
+import type { KakaoRef } from "../lib/types.ts";
+import { NOTIFICATION, UPLOAD, db, endDemo, extraUnmatched, findPlace, knownPlaces, newVisitId, placeRecs, placeView, realRecordCount, saveKakaoPlace, setSource, sortedViews, sourceOf, toDetail, toView, touch, visitRecs } from "./data/db.ts";
+import { meters as geoMeters } from "../lib/kakaoMap.ts";
+import type { VisitView } from "../lib/types.ts";
+import { realCandidates, realPlaces } from "./realPlaces.ts";
+import { acc, deleteAllRecords, noteNewPreRecord } from "./data/vault.ts";
+import { AuthError } from "../lib/auth/index.ts";
+import { accountHandlers, exportBody, failSwitch } from "./accountHandlers.ts";
+import type { ScanItem, VisitRec } from "./data/db.ts";
+
+// ── 응답 만드는 함수 (시나리오도 같이 쓴다) ─────────────────────────
+// 예시 데이터(캡처 · 검수 모드)에서 방문의 식당을 바꾸면 사진 · 메뉴도 새 식당의 예시로 맞춘다 — 국수집으로 바꿨는데 평양냉면 사진 · 메뉴가 남지 않게 (rv-r2-40).
+// 실제 기록 · 예시 체험(demo)에서는 하지 않는다(사진 · 메뉴는 방문의 것). 원래 식당으로 되돌리면 처음 사진 · 메뉴로 돌아온다
+const sampleStash = new Map<string, { placeId: string | null; photo?: string; lines: MenuLine[]; total: number | null }>();
+function matchSample(rec: VisitRec, to: string | null) {
+  if (db.mode !== "fixture" || !to || to === rec.placeId) return;
+  const kept = sampleStash.get(rec.id);
+  if (kept && kept.placeId === to) {
+    rec.photo = kept.photo;
+    rec.lines = kept.lines;
+    rec.total = kept.total;
+    sampleStash.delete(rec.id);
+    return;
+  }
+  const own = visitRecs.filter((v) => v.placeId === to && v.id !== rec.id);
+  const src = own.find((v) => v.photo && v.lines.length) ?? own.find((v) => v.photo) ?? own.find((v) => v.lines.length);
+  if (!src) return;
+  if (!kept) sampleStash.set(rec.id, { placeId: rec.placeId, photo: rec.photo, lines: rec.lines, total: rec.total });
+  rec.photo = src.photo ?? own.find((v) => v.photo)?.photo;
+  rec.lines = src.lines.map((l) => ({ ...l }));
+  rec.total = src.total;
+}
+
+export const visitsBody = (all: VisitRec[] = db.visits, view?: string | null) => {
+  const views = sortedViews(all);
+  const needs = views.filter((v) => !v.placeId && !v.kept);
+  return {
+    visits: view === "needs-check" ? needs : views,
+    total: views.length,
+    needsCheck: needs.length,
+    hasPlaces: views.some((v) => v.placeId),
+  };
+};
+
+export const visitBody = (rec: VisitRec | undefined, all: VisitRec[] = db.visits) => {
+  if (!rec) return new HttpResponse(null, { status: 404 });
+  const detail = toDetail(rec, all);
+  const history = sortedViews(all).filter((v) => v.placeId && v.placeId === rec.placeId && v.id !== rec.id);
+  // signedIn: 로그인 중에만 방문 지우기 창에 「다른 기기에서도 사라져요」 한 줄이 선다
+  return HttpResponse.json({ visit: detail, history, signedIn: db.slot !== "pre" });
+};
+
+/** 방금 고른 사진 (캡처용 ?state= 주소는 고른 적이 없으니 고정 예시 사진) */
+const uploaded = () => {
+  const p = peekPending()[0];
+  return p ? { photo: p.photo, takenAt: p.takenAt, gps: p.gps, takenAtKnown: p.takenAtKnown } : { photo: UPLOAD.photo as string | undefined, takenAt: UPLOAD.takenAt, gps: undefined, takenAtKnown: undefined };
+};
+
+/** 카카오 장소를 골랐으면 식당 기록으로 담는다(같은 장소 번호는 같은 id 라 하나로 묶인다) */
+const keepKakao = (placeId: string | null | undefined, k: (KakaoRef & { name: string; category: string }) | undefined) => {
+  if (!placeId || !k) return;
+  saveKakaoPlace({ id: placeId, name: k.name, category: k.category, externalId: k.externalId, ...(k.address ? { address: k.address } : {}), lat: k.lat, lng: k.lng });
+};
+
+// ── 방문마다 찍힌 곳 (목업) — 지도 칸(390×900) % 좌표로 두고, 후보 · 식당 찾기 거리는 그 방문의 위치 기준으로 계산한다 (rv-q09)
+type Pt = { x: number; y: number };
+const AREAS: { name: string; x: number; y: number }[] = [
+  { name: "서울 종로구 삼청동 근처", x: 62, y: 14 },
+  { name: "서울 종로구 북촌 근처", x: 84, y: 22 },
+  { name: "서울 종로구 광화문 근처", x: 24, y: 14 },
+  { name: "서울 중구 을지로 근처", x: 72, y: 48 },
+  { name: "서울 중구 명동 근처", x: 42, y: 62 },
+];
+const UPLOAD_PT: Pt = { x: 58, y: 17 };
+/** 근처 후보가 0곳인 사진 위치 — 어떤 식당과도 50m 이상 떨어진 지도 모서리 밖 점 */
+const FAR_PT: Pt = { x: -20, y: 105 };
+/** 지도 칸 % 좌표 사이 거리(m) — 가로 1% ≈ 16m · 세로 1% ≈ 36m */
+const meters = (a: Pt, b: Pt) => Math.round(Math.hypot((a.x - b.x) * 16, (a.y - b.y) * 36));
+// 근처 목록의 거리 = 기준점(삼청동 안 내 위치 목업)에서 핀 좌표까지 — 지도 핀 좌표 표와 같은 좌표에서 계산한다 (rv-q74)
+for (const p of placeRecs) p.distance = meters(UPLOAD_PT, p);
+const ptOf = (rec: VisitRec): Pt | null => {
+  if (rec.noLocation) return null;
+  const p = findPlace(rec.placeId);
+  return rec.loc ?? (p ? { x: p.x + 1.5, y: p.y + 1 } : UPLOAD_PT);
+};
+const areaOf = (pt: Pt) => AREAS.map((a) => ({ a, d: meters(pt, a) })).sort((m, n) => m.d - n.d)[0].a.name;
+
+/** 실제 위경도가 있는 식당인가 — 없으면 지도에 핀이 없다 */
+export const hasCoords = (p: { lat?: number; lng?: number }) => typeof p.lat === "number" && typeof p.lng === "number";
+
+/** 등록 확인에 보일 사진 · 일시 · 위치 · 후보. visitId 가 있으면 그 방문의 값(위치 포함)으로 채운다 (Q-001) — 없으면 방금 고른 사진 */
+export const candidatesBody = (empty: boolean | "no-candidates" = false, visitId?: string | null, scope?: string | null) => {
+  const rec = visitId ? db.visits.find((v) => v.id === visitId) : undefined;
+  if (rec) {
+    const pt = empty === true ? null : ptOf(rec);
+    // 지도 시트에서 연 식당 단위 길(scope=place)은 좌표 없는 식당을 후보로 내지 않는다 — 골라도 지도에 핀이 생기지 않으므로 (pc-116)
+    const near = pt ? placeRecs.filter((p) => p.id !== rec.placeId && (scope !== "place" || hasCoords(p))).map((p) => ({ p, d: meters(pt, p) })).sort((a, b) => a.d - b.d).slice(0, 3) : [];
+    return {
+      photo: rec.photo,
+      takenAt: rec.at,
+      ...(sourceOf(rec) === "unknown" ? { timeUncertain: true } : {}),
+      timeSource: sourceOf(rec),
+      location: pt ? areaOf(pt) : null,
+      candidates: near.map(({ p, d }) => ({ ...placeView(p, db.visits, true), distance: d })),
+      // 이미 식당이 있는 방문이면 지금 식당 (식당 바꾸기 길의 「지금 식당」 줄)
+      currentPlace: rec.placeId ? { id: rec.placeId, name: findPlace(rec.placeId)?.name ?? "" } : null,
+    };
+  }
+  const cand = ["p-sujebi", "p-cafe", "p-bukchon"].map((id) => placeView(findPlace(id)!, db.visits, true));
+  const up = uploaded();
+  const noLoc = empty === true;
+  return {
+    photo: up.photo,
+    takenAt: up.takenAt,
+    // 근처 후보 0곳 사진은 삼청동 가게들과 실제로 멀리 떨어진 동네에서 찍은 것으로 둔다 — 3km 거리와 「삼청동 근처」가 어긋나지 않게 (rv-r2-50)
+    location: noLoc ? null : empty === "no-candidates" ? "서울 마포구 연남동 근처" : UPLOAD.location,
+    candidates: noLoc || empty === "no-candidates" ? [] : cand,
+  };
+};
+
+/** 식당 찾기 목록 — 위치를 아는 방문(또는 새 사진)이면 그 위치에서 가까운 순 · 거리 포함, 모르면 방문 수 많은 순(거리 없음) */
+export const placesBody = (q: string, visitId?: string | null, far = false, scope?: string | null) => {
+  const key = q.trim();
+  const rec = visitId ? db.visits.find((v) => v.id === visitId) : undefined;
+  // 지도 시트에서 연 식당 단위 길(scope=place)은 좌표 없는 식당을 고르기 줄로 내지 않는다 — 입력 전 목록 · 검색 결과 모두 (pc-116)
+  const matched = placeRecs.filter((p) => (key ? p.name.includes(key) || p.category.includes(key) : true) && (scope !== "place" || hasCoords(p)));
+  if (rec) {
+    const pt = ptOf(rec);
+    if (!pt) return { places: matched.map((p) => placeView(p, db.visits)).sort((a, b) => b.visits - a.visits || a.name.localeCompare(b.name, "ko")) };
+    return { places: matched.map((p) => ({ ...placeView(p, db.visits, true), distance: meters(pt, p) })).sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0)) };
+  }
+  // far: 사진 위치 주변 50m 안에 후보가 없던 경우 — 어느 식당도 반경 안이 아니도록 지도 모서리 밖 기준점에서 잰다 (rv-r2-33)
+  if (far) return { places: matched.map((p) => ({ ...placeView(p, db.visits, true), distance: meters(FAR_PT, p) })).sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0)) };
+  const list = matched.sort((a, b) => a.distance - b.distance).map((p) => placeView(p, db.visits, true));
+  return { places: list };
+};
+
+export const placeBody = (id: string) => {
+  const rec = findPlace(id);
+  if (!rec) return new HttpResponse(null, { status: 404 });
+  const visits = sortedViews().filter((v) => v.placeId === id);
+  if (!visits.length) return new HttpResponse(null, { status: 404 });
+  const counts = new Map<string, number>();
+  for (const v of visits) for (const m of v.menus) counts.set(m, (counts.get(m) ?? 0) + 1);
+  const menus = [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+  return HttpResponse.json({ place: placeView(rec), visits, menus });
+};
+
+/** 방문이 있는 식당마다 — 실제 좌표가 있으면 핀, 없으면 「지도에 없는 식당」 줄 (가짜 위치에 핀을 꽂지 않는다 · 19-6) */
+export const pinsBody = () => {
+  const byPlace = new Map<string, VisitView[]>();
+  for (const v of sortedViews()) if (v.placeId) byPlace.set(v.placeId, [...(byPlace.get(v.placeId) ?? []), v]);
+  const pins: { id: string; name: string; lat: number; lng: number; visits: number; last: VisitView }[] = [];
+  const unplaced: { id: string; name: string; visits: number }[] = [];
+  for (const [id, vs] of byPlace) {
+    const rec = findPlace(id);
+    if (!rec) continue;
+    if (typeof rec.lat === "number" && typeof rec.lng === "number") pins.push({ id, name: rec.name, lat: rec.lat, lng: rec.lng, visits: vs.length, last: vs[0] });
+    else unplaced.push({ id, name: rec.name, visits: vs.length });
+  }
+  const order = (a: { visits: number; name: string }, b: { visits: number; name: string }) => b.visits - a.visits || a.name.localeCompare(b.name, "ko");
+  return { pins: pins.sort(order), unplaced: unplaced.sort(order) };
+};
+
+/** 지도 「식당 바꾸기」 길 — 그 식당의 방문 중 사진 위치가 있는 가장 최근 방문이 후보의 기준이다. 없으면 가장 최근 방문(위치가 없으므로 식당 찾기가 바로 열린다) (F7-f) */
+export const movePlanBody = (placeId: string) => {
+  const mine = sortedViews().filter((v) => v.placeId === placeId);
+  if (mine.length === 0) return new HttpResponse(null, { status: 404 });
+  const withPhotoPlace = mine.find((v) => !db.visits.find((r) => r.id === v.id)?.noLocation);
+  return HttpResponse.json({ visitId: (withPhotoPlace ?? mine[0]).id, count: mine.length });
+};
+
+/** 1km 밖 방문 식당 중 가장 가까운 곳 (1km 안 식당이 없다는 말과 어긋나지 않게) */
+const farthestNearest = <T extends { distance?: number }>(visited: T[]): T | undefined =>
+  [...visited].filter((p) => (p.distance ?? 0) > 1000).sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0))[0];
+
+/** 근처 목록의 기준 위치 — 화면이 기기에서 받은 위치(?lat · lng). 없으면 삼청동 예시 위치 */
+export const DEFAULT_HERE = { lat: 37.5855, lng: 126.9816 };
+
+/**
+ * 근처에서 가본 곳 — 실제 현재 위치에서 식당 위도 · 경도까지 직선 거리(m)로 가까운 순 (19-10). 이 계산은 기기 안에서만 한다(카카오를 부르지 않는다).
+ * 좌표 없는 식당은 거리순에서 빼고 개수만 알린다(unplacedCount). 가본 식당이 모두 좌표가 없으면 noCoords — 자주 간 곳 순(거리 없음).
+ * stripCoords: 시나리오(nearby.no-coords)가 식당 좌표를 모두 없는 것으로 보고 응답을 만든다
+ */
+export const nearbyBody = (mode: "located" | "no-location" | "empty" | "no-places", here: { lat: number; lng: number } = DEFAULT_HERE, stripCoords = false) => {
+  const needsCheck = sortedViews().filter((v) => !v.placeId).length;
+  const visited = knownPlaces()
+    .map((p) => ({ p: stripCoords ? { ...p, lat: undefined, lng: undefined } : p, v: placeView(p, db.visits) }))
+    .filter((x) => x.v.visits > 0);
+  const placed = visited.filter((x) => hasCoords(x.p)).map((x) => ({ ...x.v, distance: Math.round(geoMeters(here, x.p as { lat: number; lng: number })) }));
+  const unplacedCount = visited.length - placed.length;
+  if (mode === "no-places") return { located: true, places: [], nearest: null, needsCheck, unplacedCount: 0 };
+  if (mode === "no-location") return { located: false, places: visited.map((x) => x.v).sort((a, b) => b.visits - a.visits), nearest: null, needsCheck, unplacedCount: 0 };
+  // 가본 식당은 있는데 모두 좌표가 없다 — 거리순을 만들 수 없다
+  if (visited.length > 0 && placed.length === 0) return { located: true, noCoords: true, places: visited.map((x) => x.v).sort((a, b) => b.visits - a.visits), nearest: null, needsCheck, unplacedCount };
+  const within = placed.filter((p) => (p.distance ?? 0) <= 1000).sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0));
+  if (mode === "empty" || within.length === 0) return { located: true, places: [], nearest: farthestNearest(placed) ?? null, needsCheck, unplacedCount };
+  return { located: true, places: within, nearest: null, needsCheck, unplacedCount };
+};
+
+/** 브라우저 위치 허용 상태 — 개발 캡처 주소는 고정 「쓸 때 물어요」, 그 밖에는 브라우저가 알려 주는 값 */
+export type LocationState = "allowed" | "ask" | "blocked";
+export async function browserLocation(): Promise<LocationState> {
+  if (db.mode === "fixture") return db.locationAllowed ? "allowed" : "ask";
+  try {
+    const r = await navigator.permissions.query({ name: "geolocation" });
+    return r.state === "granted" ? "allowed" : r.state === "denied" ? "blocked" : "ask";
+  } catch {
+    return db.locationAllowed ? "allowed" : "ask";
+  }
+}
+
+export const settingsBody = async () => ({
+  locationState: await browserLocation(),
+  visits: db.visits.length,
+  photos: db.visits.filter((v) => v.photo).length,
+});
+
+/** 위치 사용 허용 — 브라우저 위치 물음을 띄운다 (캡처 주소는 묻지 않고 허용으로 본다) */
+async function askLocation(): Promise<boolean> {
+  if (db.mode === "fixture" || !("geolocation" in navigator)) return true;
+  return new Promise((resolve) => {
+    navigator.geolocation.getCurrentPosition(
+      () => resolve(true),
+      () => resolve(false),
+      { timeout: 10000, maximumAge: 600000 },
+    );
+  });
+}
+
+/** 사진첩 정리 결과를 기록으로 만든다 — 찍은 때가 3시간 안이면 한 방문으로 묶고, 식당은 자동으로 정한다 (목업 인식) */
+function createFromScan(items: ScanItem[]) {
+  const sorted = [...items].sort((a, b) => (a.takenAt < b.takenAt ? -1 : 1));
+  const groups: ScanItem[][] = [];
+  for (const it of sorted) {
+    const last = groups[groups.length - 1];
+    const prev = last?.[last.length - 1];
+    if (last && prev && new Date(it.takenAt).getTime() - new Date(prev.takenAt).getTime() < 3 * 3600 * 1000) last.push(it);
+    else groups.push([it]);
+  }
+  const pool = placeRecs.filter((p) => p.id !== "p-cafe");
+  // 첫 기록 안내는 로그인 전 첫 기록에만 (flows 세는 규칙 예외 ③)
+  const wasEmpty = db.mode === "real" && db.slot === "pre" && db.visits.length === 0;
+  const used = new Set<string>();
+  const ids: string[] = [];
+  groups.forEach((g, i) => {
+    const seed = Number(g[0].takenAt.replace(/\D/g, "").slice(-6)) + i;
+    const place = pool[seed % pool.length];
+    used.add(place.id);
+    const id = newVisitId();
+    ids.push(id);
+    db.visits.unshift({ id, placeId: place.id, at: g[0].takenAt, photo: g.find((x) => x.photo)?.photo, lines: [], total: null, auto: true, timeSource: "photo" });
+  });
+  touch();
+  // 이번 정리로 만든 방문 id 와 그 가운데 식당 빈 방문 수 — 결과 화면의 썸네일 띠 · 확인 필요 줄이 이것으로 그려진다 (rv-q03)
+  return { photos: items.length, visits: groups.length, places: used.size, firstSaved: wasEmpty, ids: ids.reverse(), needsCheck: 0 };
+}
+
+/** 읽은 영수증의 날짜 (고정 예시 — 실제 흐름은 고른 파일의 수정 시각을 넘겨 받는다) */
+export const RECEIPT_AT = "2026-08-19T12:50";
+
+/** 읽기 응답 한 줄 — 서버 함수 receipt-ocr 의 모양과 같다 (unitPrice = 한 개 값 · price = 줄 값 · low = 흐린 줄) */
+export type ReadRow = { name: string; qty: number; unitPrice: number; price: number; low?: boolean };
+export const readRow = (name: string, qty: number, unitPrice: number, low?: boolean, price = qty * unitPrice): ReadRow => ({ name, qty, unitPrice, price, ...(low ? { low: true } : {}) });
+
+/** 읽은 영수증 속 식당(고정 예시) — 가짜 카카오 검색이 같은 이름 · 주소의 식당을 한 곳 준다 (F-8). 실제 CLOVA · 카카오는 부르지 않는다 */
+export const RECEIPT_STORE = { name: "해뜨는식당 삼청점", address: "서울 종로구 삼청로 123" };
+
+export const receiptBody = (at: string = RECEIPT_AT, rows: ReadRow[] = [readRow("물냉면", 1, 13000), readRow("편육", 1, 24000, true), readRow("만두", 1, 9000)], total: number | null = 46000, store: { name: string; address: string } | null = RECEIPT_STORE) => ({
+  // 서버 함수 receipt-ocr 의 모양과 같다 — date 는 읽은 영수증 날짜 · at 은 날짜 + 결제 시각을 모두 읽었을 때만 (규칙 20-14)
+  date: at.slice(0, 10),
+  at,
+  rows,
+  total,
+  store,
+});
+
+/** 가짜 카카오 이름 검색 — 영수증 속 식당 후보 시험용. 같은 이름의 다른 지점을 섞어 두어 주소 판정이 가려내게 한다 (실제 카카오 없음) */
+export const FAKE_KAKAO: KakaoPlace[] = [
+  { externalId: "91001", name: "해뜨는식당 삼청점", category: "한식 · 국수", address: "서울 종로구 삼청로 123", lat: 37.5858, lng: 126.9821 },
+  { externalId: "91002", name: "해뜨는식당 북촌점", category: "한식 · 국수", address: "서울 종로구 북촌로 45", lat: 37.5822, lng: 126.9836 },
+  { externalId: "91003", name: "해뜨는식당 강남점", category: "한식 · 국수", address: "서울 강남구 테헤란로 152", lat: 37.5005, lng: 127.0366 },
+  { externalId: "91011", name: "달리는카페", category: "카페", address: "서울 중구 을지로 30", lat: 37.5663, lng: 126.9812 },
+  { externalId: "91012", name: "달리는카페", category: "카페", address: "서울 중구 을지로 130", lat: 37.5661, lng: 126.9915 },
+];
+/** 이름에 질문 글자가 든 곳(공백 무시) — 가짜 검색 */
+export const fakeKakaoSearch = (q: string, table: KakaoPlace[] = FAKE_KAKAO) => {
+  const key = q.replace(/\s+/g, "");
+  return table.filter((p) => key !== "" && (p.name.replace(/\s+/g, "").includes(key) || key.includes(p.name.replace(/\s+/g, ""))));
+};
+
+export const notificationBody = (rated = false) => {
+  const place = placeView(findPlace(NOTIFICATION.placeId)!);
+  return { place, nth: NOTIFICATION.nth, photo: NOTIFICATION.photo, lockAt: NOTIFICATION.lockAt, visitId: "v6", rated: rated || Boolean(db.notifiedRating), rating: db.notifiedRating ?? (rated ? ("good" as Rating) : null) };
+};
+
+// ── 기본 핸들러 (실제 흐름 · 상태는 db 에 쌓인다) ───────────────────
+export const handlers: RequestHandler[] = [
+  ...accountHandlers,
+  http.get("/api/ui/:screen", async ({ params }) => {
+    if (params.screen === "onboarding") return HttpResponse.json({ page: 0 });
+    if (params.screen === "nearby") return HttpResponse.json({ mode: db.locationAllowed || (await browserLocation()) === "allowed" ? "located" : "ask" });
+    // 저장소를 못 쓰면 「새로고침하면 사라져요」 안내를 보인다 (EX-13)
+    if (params.screen === "home" || params.screen === "visit-detail") return HttpResponse.json(db.blocked ? { blocked: true } : {});
+    return HttpResponse.json({});
+  }),
+
+  // 지도 현재 위치 조회 (개발 ?state= 주소에서만 호출 — 상태가 조건을 고정한다. 정해 주지 않으면 실제 브라우저 위치)
+  http.get("/api/location/probe", () => HttpResponse.json({ result: "real" })),
+
+  // 예시 모드 — 띠를 세울지, 만든·고친 것이 있는지
+  http.get("/api/demo/status", () => HttpResponse.json({ demo: db.mode === "demo", edited: db.demoEdited })),
+  // 예시 끝내기: 예시 기록을 지우고 실제 기록으로 돌아가 첫 방문 규칙(기록이 있으면 기록함, 없으면 소개)을 따른다
+  http.post("/api/demo/exit", () => {
+    endDemo();
+    return HttpResponse.json({ next: realRecordCount() > 0 ? "/home" : "/onboarding" });
+  }),
+
+  http.get("/api/visits", ({ request }) => HttpResponse.json(visitsBody(db.visits, new URL(request.url).searchParams.get("view")))),
+  http.post("/api/visits/restore", async ({ request }) => {
+    // 지운 방문 되돌리기 (flows 결과 토스트)
+    const body = (await request.json()) as { rec: VisitRec };
+    if (!db.visits.some((v) => v.id === body.rec.id)) db.visits.push(body.rec);
+    // 지운 표시를 걷는다 (서버에 올리기 전이면 지웠던 일이 없던 것이 된다)
+    db.tombs = db.tombs.filter((t) => t.id !== body.rec.id);
+    touch();
+    return HttpResponse.json({ ok: true });
+  }),
+  http.post("/api/visits", async ({ request }) => {
+    const body = (await request.json()) as { placeId: string | null; kakao?: KakaoRef & { name: string; category: string }; at?: string };
+    const id = newVisitId();
+    // at 가 있으면 사진 없이 그 시각으로 만든 방문(영수증 「메뉴 직접 적기」의 새 방문 — 일시는 지금 시각 · pc-124)
+    const up = body.at ? { photo: undefined as string | undefined, takenAt: body.at, gps: undefined, takenAtKnown: true as boolean | undefined } : uploaded();
+    if (!body.at) takePending();
+    keepKakao(body.placeId, body.kakao);
+    // 이 브라우저의 첫 기록이면 방문 상세가 저장 위치 안내를 한 번 보인다 — 로그인 전 첫 기록에만 (예시 모드 · 캡처 주소 · 로그인 중은 제외)
+    const firstSave = db.mode === "real" && db.slot === "pre" && db.visits.length === 0;
+    // 실제 기록 모드: 사진 속 위치가 있으면 기기 안에만 담고(식당 바꾸기 후보에 쓴다), 없으면 위치 없는 방문으로 둔다
+    const where = db.mode === "real" ? (up.gps ? { gps: up.gps } : { noLocation: true }) : {};
+    // 찍은 시각을 읽지 못한 사진(파일 날짜)은 방문에 「시각 모름」을 남긴다 — 일시는 날짜만 보인다 (pl-06)
+    // 시각 출처(F-8): at 를 받은 새 방문(지금 시각으로 사용자가 보고 저장하는 길 · pc-124)은 manual · 사진은 시각을 읽었으면 photo, 못 읽었으면 unknown
+    const rec: VisitRec = { id, placeId: body.placeId, at: up.takenAt, photo: up.photo, lines: [], total: null, ...where };
+    setSource(rec, body.at ? "manual" : up.takenAtKnown === false ? "unknown" : "photo");
+    db.visits.unshift(rec);
+    if (db.slot === "pre") noteNewPreRecord();
+    touch();
+    return HttpResponse.json({ id, firstSave });
+  }),
+  http.get("/api/visits/:id", ({ params }) => {
+    const id = params.id === "default" ? "v1" : String(params.id);
+    return visitBody(db.visits.find((v) => v.id === id));
+  }),
+  http.patch("/api/visits/:id", async ({ params, request }) => {
+    const rec = db.visits.find((v) => v.id === params.id);
+    if (!rec) return new HttpResponse(null, { status: 404 });
+    const body = (await request.json()) as Partial<{ kakao: KakaoRef & { name: string; category: string }; rating: Rating | null; rating_reasons: ReasonId[]; placeId: string | null; confirmAuto: boolean; auto: boolean; kept: boolean; at: string; total: number | null; lines: MenuLine[]; timeUncertain: boolean; timeSource: TimeSource }>;
+    // 평가 · 이유는 한 번에 저장한다 — 저장값은 항상 지금 켜진 평가의 이유만이고, 평가가 없으면 빈 배열이다 (quality-r3 · design-rules 16-5)
+    if ("rating" in body || "rating_reasons" in body) {
+      const prev = rec.rating;
+      if ("rating" in body) rec.rating = body.rating ?? undefined;
+      const given = "rating_reasons" in body ? body.rating_reasons : prev === rec.rating ? rec.ratingReasons : [];
+      rec.ratingReasons = cleanReasons(rec.rating, given);
+    }
+    if ("placeId" in body) {
+      keepKakao(body.placeId, body.kakao);
+      matchSample(rec, body.placeId ?? null);
+      rec.placeId = body.placeId ?? null;
+      rec.auto = body.auto ?? false;
+      if (body.placeId) rec.kept = false;
+    }
+    if (body.confirmAuto) rec.auto = false;
+    if ("kept" in body) rec.kept = body.kept ? true : undefined;
+    if (body.at) rec.at = body.at;
+    if ("timeUncertain" in body) rec.timeUncertain = body.timeUncertain ? true : undefined;
+    if (body.timeSource) setSource(rec, body.timeSource);
+    if (body.lines) rec.lines = body.lines;
+    if ("total" in body) rec.total = body.total ?? null;
+    touch();
+    return HttpResponse.json({ ok: true });
+  }),
+  http.delete("/api/visits/:id", ({ params }) => {
+    const rec = db.visits.find((v) => v.id === params.id);
+    db.visits = db.visits.filter((v) => v.id !== params.id);
+    // 방문이 지워지면 그 방문의 영수증 후보도 버린다 (F-8 · pc-133)
+    dropCandidate(String(params.id));
+    // 로그인 중에는 지운 표시를 남겨 다른 기기에 따라가게 한다 (결정 11)
+    if (rec && db.slot !== "pre") db.tombs.push({ id: rec.id, deletedAt: new Date().toISOString() });
+    touch();
+    return HttpResponse.json({ ok: true, rec });
+  }),
+
+  http.get("/api/candidates", async ({ request }) => {
+    const q = new URL(request.url).searchParams;
+    // 실제 기록 모드만 진짜 장소 검색 — 캡처 · 데모 · 픽스처는 가짜 그대로 (지금 위치로 찾기도 가짜 후보)
+    if (useRealPlaces()) return HttpResponse.json(await realCandidates(q));
+    if (q.get("src") === "current") {
+      await delay(600);
+      return HttpResponse.json({ ...candidatesBody(false), location: null, basis: "current" });
+    }
+    return HttpResponse.json(candidatesBody(false, q.get("visitId"), q.get("scope")));
+  }),
+  http.get("/api/places", async ({ request }) => {
+    const q = new URL(request.url).searchParams;
+    if (useRealPlaces()) return HttpResponse.json(await realPlaces(q));
+    return HttpResponse.json(placesBody(q.get("q") ?? "", q.get("visitId"), q.get("far") === "1", q.get("scope")));
+  }),
+  http.get("/api/places/:id", ({ params }) => placeBody(params.id === "default" ? "p-eulji" : String(params.id))),
+  http.get("/api/search", async ({ request }) => {
+    const q = (new URL(request.url).searchParams.get("q") ?? "").trim();
+    // 빈 검색어(처음 열기 — 최근 검색어 · 최근 기록)는 기다리지 않는다: 최근 검색어는 이 브라우저의 값이라 즉시 그려야 한다 (rv-r2-21). 글자를 넣은 검색은 응답이 걸리는 모양을 유지한다
+    if (q !== "") await delay(120);
+    const views = sortedViews();
+    const visits = views.filter((v) => (v.placeName ?? "").includes(q) || v.menus.some((m) => m.includes(q)));
+    const placeIds = [...new Set(visits.map((v) => v.placeId).filter((x): x is string => Boolean(x)))];
+    const places = placeIds.map((id) => placeView(findPlace(id)!));
+    // 실제 기록 모드에서는 처음 최근 검색어가 비어 있다 (이 브라우저에서 찾은 말만 쌓인다)
+    return HttpResponse.json({ visits, places, recent: views.slice(0, 3), recentWords: db.mode === "real" ? [] : ["냉면", "막국수", "수제비"], persist: db.mode === "real" });
+  }),
+
+  http.get("/api/scan/status", () => {
+    if (!db.scan.started) return HttpResponse.json({ phase: "idle" });
+    db.scan.percent = Math.min(100, db.scan.percent + 26);
+    if (db.scan.percent >= 100) {
+      if (!db.scan.created) {
+        db.scan.created = true;
+        if (db.scan.items.length) Object.assign(db.scan, createFromScan(db.scan.items));
+        else {
+          const all = sortedViews();
+          Object.assign(db.scan, { photos: 42, visits: all.length, places: new Set(all.map((v) => v.placeId).filter(Boolean)).size, ids: all.map((v) => v.id), needsCheck: all.filter((v) => !v.placeId && !v.kept).length });
+        }
+      }
+      const { photos, visits, places, firstSaved, ids, needsCheck } = db.scan;
+      return HttpResponse.json({ phase: "done", photos, visits, places, ids, needsCheck, ...(firstSaved ? { firstSaved: true } : {}) });
+    }
+    const total = Math.max(1, db.scan.items.length || 42);
+    return HttpResponse.json({ phase: "running", percent: db.scan.percent, found: Math.round((db.scan.percent / 100) * Math.max(1, db.scan.items.length || 11)), done: Math.round((db.scan.percent / 100) * total), total });
+  }),
+  http.post("/api/scan/start", async ({ request }) => {
+    const body = (await request.json().catch(() => ({}))) as { items?: ScanItem[] };
+    db.scan = { started: true, percent: 0, items: body.items ?? [], created: false, photos: 0, visits: 0, places: 0, firstSaved: false, ids: [], needsCheck: 0 };
+    return HttpResponse.json({ ok: true });
+  }),
+
+  http.get("/api/settings", async () => HttpResponse.json(await settingsBody())),
+  // 내보내기: 기록을 파일로 받는다 (캡처 주소는 파일 없이 알림만)
+  // 내보내기는 지금 보이는 묶음 하나만 — scope=deleted 면 지워진 계정의 이 기기 기록만 (flows 세는 규칙)
+  http.post("/api/export", async ({ request }) => {
+    const body = (await request.json().catch(() => ({}))) as { scope?: "deleted" };
+    return HttpResponse.json({
+      ok: true,
+      file: db.mode === "fixture" ? null : { name: body.scope === "deleted" ? "gourmet-log-deleted-account.json" : "gourmet-log-export.json", content: JSON.stringify(exportBody(body.scope === "deleted" ? "deleted" : "visible"), null, 2) },
+    });
+  }),
+  // 기록 전체 삭제 — 지금 보이는 묶음 하나만. 로그인 중이면 서버 기록도(서버에 닿지 못하면 멈춘다)
+  http.delete("/api/records", async () => {
+    if (failSwitch("delete-all")) return new HttpResponse(null, { status: 503 });
+    if (db.slot !== "pre" && acc.session?.status === "expired") return new HttpResponse(JSON.stringify({ reason: "expired" }), { status: 401 });
+    try {
+      await deleteAllRecords();
+    } catch (e) {
+      return new HttpResponse(null, { status: e instanceof AuthError && e.kind === "unauthorized" ? 401 : 503 });
+    }
+    return HttpResponse.json({ ok: true });
+  }),
+
+  http.get("/api/map/pins", () => HttpResponse.json(pinsBody())),
+  // 지도 처음 범위의 현재 위치 — 기본은 브라우저가 알려 주는 값을 화면이 직접 읽는다(source=browser). 시나리오가 권한 · 위치를 고정한다 (19-9 all-unplaced)
+  http.get("/api/map/here", () => HttpResponse.json({ source: "browser" })),
+  http.get("/api/places/:id/move-plan", ({ params }) => movePlanBody(String(params.id))),
+  // 식당 단위로 옮기기 — 그 식당의 방문 모두를 한 번에 새 식당으로 (F7-f · pc-109). 되돌리기는 같은 방문들을 원래 식당으로
+  http.post("/api/places/:id/move", async ({ params, request }) => {
+    const body = (await request.json()) as { to: string; kakao?: KakaoRef & { name: string; category: string } };
+    const from = String(params.id);
+    keepKakao(body.to, body.kakao);
+    const moved = db.visits.filter((v) => v.placeId === from).map((v) => v.id);
+    if (body.to !== from)
+      for (const v of db.visits) {
+        if (v.placeId !== from) continue;
+        v.placeId = body.to;
+        v.auto = false;
+        v.kept = undefined;
+      }
+    touch();
+    return HttpResponse.json({ moved, count: moved.length });
+  }),
+  http.post("/api/places/move-back", async ({ request }) => {
+    const body = (await request.json()) as { ids: string[]; placeId: string };
+    for (const v of db.visits) if (body.ids.includes(v.id)) v.placeId = body.placeId;
+    touch();
+    return HttpResponse.json({ ok: true });
+  }),
+  http.get("/api/nearby", ({ request }) => {
+    const q = new URL(request.url).searchParams;
+    const lat = Number(q.get("lat"));
+    const lng = Number(q.get("lng"));
+    const here = q.has("lat") && q.has("lng") && Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : DEFAULT_HERE;
+    return HttpResponse.json(nearbyBody(q.get("located") === "0" ? "no-location" : "located", here));
+  }),
+  http.post("/api/location/allow", async () => {
+    const ok = await askLocation();
+    db.locationAllowed = ok;
+    return HttpResponse.json({ ok });
+  }),
+
+  // 영수증 속 식당 이름 검색(F-8) — 실제 기록 모드는 서버 함수 place-search 를 쓰고 이 가짜는 캡처 · 데모 · 픽스처만 쓴다. 호출 수를 세어 시험이 「검색 없음」을 확인한다
+  http.get("/api/receipt/place-search", ({ request }) => {
+    const w = window as unknown as { __receiptSearchCalls?: string[] };
+    (w.__receiptSearchCalls ??= []).push("search");
+    return HttpResponse.json({ places: fakeKakaoSearch(new URL(request.url).searchParams.get("q") ?? "") });
+  }),
+  http.get("/api/receipt/read", async ({ request }) => {
+    await delay(1100);
+    return HttpResponse.json(receiptBody(new URL(request.url).searchParams.get("at") ?? RECEIPT_AT));
+  }),
+  // 영수증 붙이기 (Q-002) — visitId 가 없거나 mode=new 면 새 방문, replace 는 메뉴를 바꾸고, add 는 메뉴를 더한다. 이전 값을 돌려줘 되돌릴 수 있게 한다
+  http.post("/api/receipt/attach", async ({ request }) => {
+    const body = (await request.json()) as { visitId?: string | null; mode: "replace" | "add" | "new"; rows: MenuLine[]; total: number | null; at?: string; timeSource?: TimeSource };
+    const sumOf = (rows: MenuLine[]) => rows.reduce((n, r) => n + r.qty * r.price, 0);
+    let rec = body.mode === "new" || !body.visitId ? undefined : db.visits.find((v) => v.id === body.visitId);
+    if (!rec) {
+      // 붙일 방문을 모르면 영수증으로 새 방문을 만든다 (식당은 나중에 정한다) — 다른 방문을 덮어쓰지 않는다
+      // 영수증 사진에는 찍은 곳이 없다 — 식당 정하기가 거리순 후보를 거치지 않고 바로 식당 찾기(영수증 속 식당 후보 칸이 서는 곳)로 열린다 (Q-017 · F3-j)
+      rec = { id: newVisitId(), placeId: null, at: body.at ?? UPLOAD.takenAt, lines: body.rows, total: body.total ?? sumOf(body.rows), noLocation: true };
+      // 시각 출처(F-8 · pc-130): 영수증 결제 시각 receipt · 날짜만 읽음 unknown(정오는 정렬에만 쓴다) · 못 읽음 = 영수증 사진 파일의 시각 규칙(photo · unknown)
+      setSource(rec, body.timeSource ?? "photo");
+      db.visits.unshift(rec);
+      touch();
+      return HttpResponse.json({ visitId: rec.id, created: true, previous: null });
+    }
+    const previous = { lines: rec.lines, total: rec.total };
+    if (body.mode === "add") {
+      rec.lines = [...rec.lines, ...body.rows];
+      rec.total = sumOf(rec.lines);
+    } else {
+      // 합계는 화면이 정해 준 값(메뉴 줄 합 · 합계만 읽힌 영수증의 합계 · 원래 합계 유지)을 따른다 (pc-121 · pc-129)
+      rec.lines = body.rows;
+      rec.total = body.total ?? sumOf(body.rows);
+    }
+    touch();
+    return HttpResponse.json({ visitId: rec.id, created: false, previous });
+  }),
+
+  http.get("/api/notification", () => HttpResponse.json(notificationBody())),
+  http.post("/api/notification/rate", async ({ request }) => {
+    const body = (await request.json()) as { rating: Rating | null };
+    db.notifiedRating = body.rating ?? undefined;
+    const rec = db.visits.find((v) => v.id === "v6");
+    if (rec) {
+      // 알림에서 평가가 바뀌면 이유는 비운다 — 이 목업에서는 이유를 고르지 않는다(범위 밖) · 같은 평가면 그대로
+      if (rec.rating !== (body.rating ?? undefined)) rec.ratingReasons = [];
+      rec.rating = body.rating ?? undefined;
+    }
+    return HttpResponse.json({ ok: true });
+  }),
+
+];
+
+export { extraUnmatched, toView };

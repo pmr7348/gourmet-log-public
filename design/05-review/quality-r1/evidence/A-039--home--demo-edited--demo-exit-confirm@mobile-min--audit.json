@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "A-039",
+  "phase": "audit",
+  "screen": "home",
+  "state": "demo-edited",
+  "overlay": "demo-exit-confirm",
+  "url": "/home?state=demo-edited&demo=1",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7c899581ecab1509cbce83d51ece13a39ec36547226aa27b80a2ceae2259b321",
+  "measuredAt": "2026-11-07T01:27:11.960Z",
+  "screenshot": "design/04-build/evidence/A-039--home--demo-edited--demo-exit-confirm@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=demo-exit-cancel]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralWeak",
+      "text": "계속 둘러보기",
+      "disabled": false,
+      "rect": {
+        "x": 42,
+        "y": 430,
+        "width": 134,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralWeak",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 48,
+            "y": 456
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 38,
+            "y": 456
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": "[data-testid=demo-exit-dialog]",
+      "index": 0,
+      "tag": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium",
+      "text": "예시를 끝낼까요 만든 예시가 지워져요. 내 기록은 그대로예요 계속 둘러보",
+      "disabled": false,
+      "rect": {
+        "x": 18,
+        "y": 294,
+        "width": 324,
+        "height": 212
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "h2#_r_0_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 24,
+            "y": 400
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 14,
+            "y": 400
+          },
+          "rgb": "rgb(139, 138, 135)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 3.4
+      }
+    }
+  ]
+}

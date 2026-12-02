@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "qc-place-empty",
+  "phase": "audit",
+  "screen": "place-detail",
+  "state": "empty",
+  "overlay": null,
+  "url": "/place-detail?state=empty",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7c899581ecab1509cbce83d51ece13a39ec36547226aa27b80a2ceae2259b321",
+  "measuredAt": "2026-11-07T01:24:17.796Z",
+  "screenshot": "design/04-build/evidence/qc-place-empty--place-detail--empty@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=go-home]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "text": "기록함으로 가기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 736,
+        "width": 356,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 762
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 762
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 16,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "mobile": {
+  "terms": [
+   73,
+   792,
+   52,
+   18
+  ],
+  "privacy": [
+   16,
+   810,
+   109,
+   18
+  ],
+  "termsAfter": {
+   "content": "\"\"",
+   "top": "-14px",
+   "bottom": "-14px",
+   "left": "-8px",
+   "right": "-8px",
+   "inset": "-14px -8px",
+   "position": "absolute"
+  },
+  "privacyAfter": {
+   "content": "\"\"",
+   "top": "-14px",
+   "bottom": "-14px",
+   "left": "-8px",
+   "right": "-8px",
+   "inset": "-14px -8px",
+   "position": "absolute"
+  },
+  "hitAtTermsCenter": "privacy-link",
+  "afterTapTerms": "/policy-document | 개인정보 처리방침"
+ },
+ "mobile-min": {
+  "terms": [
+   73,
+   748,
+   52,
+   18
+  ],
+  "privacy": [
+   16,
+   766,
+   109,
+   18
+  ],
+  "termsAfter": {
+   "content": "\"\"",
+   "top": "-14px",
+   "bottom": "-14px",
+   "left": "-8px",
+   "right": "-8px",
+   "inset": "-14px -8px",
+   "position": "absolute"
+  },
+  "privacyAfter": {
+   "content": "\"\"",
+   "top": "-14px",
+   "bottom": "-14px",
+   "left": "-8px",
+   "right": "-8px",
+   "inset": "-14px -8px",
+   "position": "absolute"
+  },
+  "hitAtTermsCenter": "privacy-link",
+  "afterTapTerms": "/policy-document | 개인정보 처리방침"
+ }
+}

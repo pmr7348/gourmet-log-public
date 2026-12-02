@@ -1,0 +1,661 @@
+{
+ "group": "T",
+ "round": 4,
+ "reviewedAt": "2026-11-08",
+ "captureHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+ "currentHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+ "imagesOpened": 94,
+ "imagesOpenedNote": "상단 바를 쓰는 9화면 47칸 × 390 · 360 캡처 94장 전부 + 스크롤 직접 찍은 것 4장(V4T-scroll--visit-detail-default--end@mobile-min · settings-default--end@mobile · home-demo-edited--y400@mobile-min · place-detail-default--end@mobile-min)",
+ "scrollProbe": "design/05-review/quality-r1/verify-r4/evidence/V4T-scroll.json (16 화면 × 2 크기 · 맨 위 / 400 / 끝, 화면 64장 같은 폴더)",
+ "reviewed": [
+  {
+   "target": "register-confirm.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/register-confirm--default@mobile.png",
+    "design/04-build/captures/register-confirm--default@mobile-min.png"
+   ],
+   "note": "뒤로 svg x17 · 제목 x57 (390 · 360, 측정 V4T-rvq80). 정보 상자 · 후보 줄 왼쪽 선과 맞음. rv-q80 해소 → 일관성 3→5 (사용성 4 는 rv-q77 partial 그대로)"
+  },
+  {
+   "target": "register-confirm.loading",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/register-confirm--loading@mobile.png",
+    "design/04-build/captures/register-confirm--loading@mobile-min.png"
+   ],
+   "note": "뼈대 위 상단 「식당 정하기」 같은 자리. 일관성 3→5"
+  },
+  {
+   "target": "register-confirm.empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/register-confirm--empty@mobile.png",
+    "design/04-build/captures/register-confirm--empty@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "register-confirm.no-candidates",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/register-confirm--no-candidates@mobile.png",
+    "design/04-build/captures/register-confirm--no-candidates@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "register-confirm.find-place",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/register-confirm--find-place@mobile.png",
+    "design/04-build/captures/register-confirm--find-place@mobile-min.png"
+   ],
+   "note": "상단 줄 + 검색 칸 한 고정 묶음(390 h116 · 360 h108, 칸 y56/48). rv-q95 꺾임 그대로(가독성 4). 일관성 3→5"
+  },
+  {
+   "target": "register-confirm.find-place-empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/register-confirm--find-place-empty@mobile.png",
+    "design/04-build/captures/register-confirm--find-place-empty@mobile-min.png"
+   ],
+   "note": "같음. 일관성 3→5"
+  },
+  {
+   "target": "receipt.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/receipt--default@mobile.png",
+    "design/04-build/captures/receipt--default@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "receipt.loading",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/receipt--loading@mobile.png",
+    "design/04-build/captures/receipt--loading@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "receipt.result",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/receipt--result@mobile.png",
+    "design/04-build/captures/receipt--result@mobile-min.png"
+   ],
+   "note": "제목 「읽은 결과」 x57 (측정). rv-q82 고정 영역(밀도 4) 그대로. 일관성 3→5"
+  },
+  {
+   "target": "receipt.result-for-visit",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/receipt--result-for-visit@mobile.png",
+    "design/04-build/captures/receipt--result-for-visit@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "receipt.result-row-edit",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/receipt--result-row-edit@mobile.png",
+    "design/04-build/captures/receipt--result-row-edit@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "receipt.error",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/receipt--error@mobile.png",
+    "design/04-build/captures/receipt--error@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "nearby.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--default@mobile.png",
+    "design/04-build/captures/nearby--default@mobile-min.png"
+   ],
+   "note": "뒤로 svg x17 · 제목 x57 · 정렬 줄 「삼청동 근처」 x17 (측정). 「방금 위치로 다시 찾기」 오른쪽 끝 = 본문 오른쪽 선(390 373 · 360 343). 일관성 4→5"
+  },
+  {
+   "target": "nearby.ask-location",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--ask-location@mobile.png",
+    "design/04-build/captures/nearby--ask-location@mobile-min.png"
+   ],
+   "note": "일관성 4→5"
+  },
+  {
+   "target": "nearby.loading",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--loading@mobile.png",
+    "design/04-build/captures/nearby--loading@mobile-min.png"
+   ],
+   "note": "상단은 맞음. 뼈대 불일치 rv-q92 남음 → 일관성 4"
+  },
+  {
+   "target": "nearby.empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--empty@mobile.png",
+    "design/04-build/captures/nearby--empty@mobile-min.png"
+   ],
+   "note": "상단 맞음. 캡처에서 「1km 안에는 가본 식당이 없어요」 아래 을지면옥 1.1km — 한 화면 모순이 보이지 않음(rv-q81 판정은 해당 묶음 몫, 이 칸 점수에만 반영). 일관성 4→5 · 사용성 3→5"
+  },
+  {
+   "target": "nearby.no-location",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--no-location@mobile.png",
+    "design/04-build/captures/nearby--no-location@mobile-min.png"
+   ],
+   "note": "일관성 4→5"
+  },
+  {
+   "target": "nearby.no-places",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/nearby--no-places@mobile.png",
+    "design/04-build/captures/nearby--no-places@mobile-min.png"
+   ],
+   "note": "일관성 4→5"
+  },
+  {
+   "target": "search.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--default@mobile.png",
+    "design/04-build/captures/search--default@mobile-min.png"
+   ],
+   "note": "뒤로 svg x17, 검색 칸 x17~373 고정 묶음 그대로. rv-q73 칩 줄바꿈(360) 그대로 → 밀도 4. 일관성 4→5"
+  },
+  {
+   "target": "search.results",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--results@mobile.png",
+    "design/04-build/captures/search--results@mobile-min.png"
+   ],
+   "note": "검색 칸 고정 묶음 h116/108 · 칸 위치 그대로(측정 V4T-rvq80 · V4T-scroll). 일관성 4→5"
+  },
+  {
+   "target": "search.loading",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--loading@mobile.png",
+    "design/04-build/captures/search--loading@mobile-min.png"
+   ],
+   "note": "뼈대 rv-q14 search 자리 그대로 → 일관성 4 (상단 시작선은 해소)"
+  },
+  {
+   "target": "search.empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--empty@mobile.png",
+    "design/04-build/captures/search--empty@mobile-min.png"
+   ],
+   "note": "일관성 4→5"
+  },
+  {
+   "target": "place-detail.empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--empty@mobile.png",
+    "design/04-build/captures/place-detail--empty@mobile-min.png"
+   ],
+   "note": "뒤로만 · svg x17 (측정). 일관성 3→5"
+  },
+  {
+   "target": "place-detail.share-fallback",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--share-fallback@mobile.png",
+    "design/04-build/captures/place-detail--share-fallback@mobile-min.png"
+   ],
+   "note": "svg x17 · 제목 x57 · 카드 왼쪽 선 17 과 맞음. 일관성 3→5"
+  },
+  {
+   "target": "settings.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default@mobile.png",
+    "design/04-build/captures/settings--default@mobile-min.png"
+   ],
+   "note": "뒤로 svg x17 = 큰 제목 「설정」 x17 (측정). 스크롤 끝에서 바 제목 「설정」 x57 · 구분선(V4T-scroll). 3라운드 눈에 띄던 어긋남 사라짐. 일관성 3→5"
+  },
+  {
+   "target": "policy-document.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 4
+   },
+   "files": [
+    "design/04-build/captures/policy-document--default@mobile.png",
+    "design/04-build/captures/policy-document--default@mobile-min.png"
+   ],
+   "note": "상단 svg x17 · 제목 x57 해소. 바 제목 = 문서 제목 반복(rv-q87) 남음 → 일관성 4. rv-q91 · rv-q32 그대로"
+  },
+  {
+   "target": "policy-document.terms",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 4
+   },
+   "files": [
+    "design/04-build/captures/policy-document--terms@mobile.png",
+    "design/04-build/captures/policy-document--terms@mobile-min.png"
+   ],
+   "note": "제목 x57 (측정). 같은 이유로 일관성 4"
+  },
+  {
+   "target": "visit-detail.editing",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing@mobile.png",
+    "design/04-build/captures/visit-detail--editing@mobile-min.png"
+   ],
+   "note": "svg x17 · 제목 「방문 고치기」 x57. 일관성 3→5"
+  },
+  {
+   "target": "visit-detail.editing-no-menu",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu@mobile-min.png"
+   ],
+   "note": "일관성 3→5"
+  },
+  {
+   "target": "visit-detail.editing-invalid",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png"
+   ],
+   "note": "svg x17 · 제목 x57 (측정). 일관성 3→5"
+  },
+  {
+   "target": "visit-detail.empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--empty@mobile.png",
+    "design/04-build/captures/visit-detail--empty@mobile-min.png"
+   ],
+   "note": "뒤로만 svg x17 (측정). 일관성 3→5"
+  },
+  {
+   "target": "visit-detail.save-blocked",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked@mobile-min.png"
+   ],
+   "note": "사진 위 종이 원 x17~57 · 사진 지난 뒤 svg x25 · 제목 x65 (V4T-scroll) — V4T-001 → 일관성 5→4"
+  },
+  {
+   "target": "visit-detail.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--default@mobile.png",
+    "design/04-build/captures/visit-detail--default@mobile-min.png"
+   ],
+   "note": "원 x17~57 · 더 보기 원 x333~373(390) · x303~343(360) = 오른쪽 선(측정). 사진 지난 뒤 svg x25 · 제목 x65 · 더 보기 svg 오른쪽 365(390) — V4T-001. 일관성 4 유지"
+  },
+  {
+   "target": "place-detail.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--default@mobile.png",
+    "design/04-build/captures/place-detail--default@mobile-min.png"
+   ],
+   "note": "원 x17~57 (측정). 360 사진 지난 뒤 svg x25 · 제목 x65 — V4T-001. 390 은 최대 스크롤 212 < 기준점 236.5 라 바 제목이 나타나지 않음(내용 길이 탓, 규칙대로). 일관성 4 유지"
+  }
+ ],
+ "verify": [
+  {
+   "id": "rv-q80",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/V4T-rvq80--home--default@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--home--default@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--home--needs-check@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--home--needs-check@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--nearby--default@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--nearby--default@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--place-detail--default@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--place-detail--default@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--place-detail--empty@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--place-detail--empty@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--place-detail--share-fallback@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--place-detail--share-fallback@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--policy-document--terms@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--policy-document--terms@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--receipt--result@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--receipt--result@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--register-confirm--default@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--register-confirm--default@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--search--results@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--search--results@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--settings--default@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--settings--default@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--visit-detail--default@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--visit-detail--default@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--visit-detail--editing-invalid@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--visit-detail--editing-invalid@mobile-min--audit.json",
+    "design/04-build/evidence/V4T-rvq80--visit-detail--empty@mobile--audit.json",
+    "design/04-build/evidence/V4T-rvq80--visit-detail--empty@mobile-min--audit.json",
+    "design/05-review/quality-r1/verify-r4/evidence/V4T-scroll.json"
+   ],
+   "note": "ux-auditor 가 measure(--phase audit)로 14칸 × 2크기 직접 잼. 뒤로 + 제목 형 · 뒤로만 형(nearby.default · register-confirm.default · receipt.result · search.results · place-detail.empty · share-fallback · settings.default · policy-document.terms · visit-detail.editing-invalid · visit-detail.empty · home.needs-check back-to-all): 버튼 x5 · 폭 48 · 높이 48, 아이콘 svg x17 w24 (390 · 360 같음) = 본문 왼쪽 선 17 (= 틀 x1 + 여백 16). 제목 시작 x57 = 5+48+4 (뒤로 버튼 오른쪽 x1). 바 높이 390 56 · 360 48. 3라운드 svg x33 · 제목 x77 에서 해소. 사진 상세(place-detail.default · visit-detail.default): 종이 원 x17~57 = 본문 왼쪽 선, visit-detail 더 보기 원 x333~373(390) · x303~343(360) = 오른쪽 선. settings 캡처에서 화살표가 큰 제목 「설정」과 같은 선. 31칸 캡처 전부에서 상단 화살표 · 제목이 본문 선과 맞음을 눈으로도 확인. 남는 것: 사진 지난 뒤 아이콘 x25 · 제목 x65 는 13-14 ④ 「아이콘 자리 그대로」의 결과(규칙 위반 아님) → V4T-001 Minor 로 따로 올림"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V4T-001",
+   "target": [
+    "visit-detail 읽기 상태(사진 지난 뒤 ③ — default · save-blocked 등 스크롤하는 칸)",
+    "place-detail.default (360 사진 지난 뒤)"
+   ],
+   "size": "both",
+   "area": "상단 영역 · 사진 지난 뒤 뒤로 · 제목 · 더 보기 자리",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:D",
+    "usability:일반화 가능성"
+   ],
+   "observation": "사진을 지나 종이 바탕이 된 뒤에도 버튼이 원 자리 그대로라 뒤로 아이콘 x25 · 바 제목 x65 · 더 보기 아이콘 오른쪽 끝 365(390) 다. 바로 아래 본문 왼쪽 선(x17)보다 바 제목이 8 안쪽이고, 같은 종이 바탕의 다른 화면(nearby · settings 등 아이콘 x17 · 제목 x57)과도 8 갈린다. 13-14 ④ 「③ 에서 아이콘 크기 · 자리는 그대로」 대로 만든 결과라 코드 위반은 아니다(3라운드 x29 보다 줄어듦, 회귀 아님). 측정: design/05-review/quality-r1/verify-r4/evidence/V4T-scroll.json (visit-detail-default · save-blocked · place-detail-default@mobile-min 의 end) · 화면: design/05-review/quality-r1/verify-r4/evidence/V4T-scroll--visit-detail-default--end@mobile-min.png",
+   "suggestion": "③ 에서 원이 사라질 때 버튼 여백도 그 밖 화면 값(−x3)으로 바꿔 아이콘 x17 · 제목 x57 에 맞출지, 버튼이 움직이지 않는 지금 규칙을 둘지 13-14 ④ 에서 정한다(바꾸면 전환 순간 아이콘이 8 옮겨 간다)",
+   "owner": "rules-builder",
+   "designChange": true,
+   "regression": false
+  }
+ ],
+ "noRegression": [
+  "바 높이 390 56 · 360 48 · 위치 y0 (예시 띠 있으면 띠 y0 h48 + 상단 y48 한 묶음) — 스크롤 400 · 끝에서도 그대로",
+  "구분선: 맨 위 없음 · 스크롤 뒤 생김(home · settings · policy · editing · register-confirm 360)",
+  "검색 칸 고정 묶음(search · find-place): 칸 x17~373 · y56(390)/48(360) 그대로, 지우기 아이콘 오른쪽 365",
+  "오른쪽 버튼: home 지도 · 검색 · 설정 자리 3라운드와 같음(설정 버튼 x337 w48), visit-detail 더 보기 원 오른쪽 선 맞음",
+  "제목 말줄임: 잰 바 제목 모두 한 줄(h22) · 넘침 없음(가장 긴 「개인정보 처리방침」 w133.6 · 「근처에서 가본 곳」 w123.3)",
+  "사진 상세 맨 위 원 바탕 종이색 불투명 · 사진 지난 뒤 투명 그대로",
+  "페이지 오류 0 (32회 열기)"
+ ],
+ "knownNext": [
+  "place-detail.default 390: 최대 스크롤 212 < 사진 기준점 236.5 라 바 제목이 나타나지 않음 — 내용 길이 탓 · 규칙대로(지적 안 함)"
+ ]
+}

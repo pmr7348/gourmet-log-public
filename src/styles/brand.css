@@ -1,0 +1,69 @@
+/* 브랜드 색 — 정의는 이 파일 한 곳 (design-rules 4-1 · design/stack.json brandFile).
+   앱에서 hex 는 아래 --op-… 정의 값 자리에만 쓴다. 값은 custom-registry.json 의 brandTokens(A 팔레트 + 카카오)와 같다.
+   SEED 의미 토큰은 이 파일 안에서만 브랜드 변수로 다시 꽂는다 (SEED 컴포넌트가 그대로 브랜드 색으로 그려진다). */
+:root[data-seed-color-mode] {
+  --op-ink: #22201C;
+  --op-ink-muted: #6B655B;
+  --op-ink-subtle: #8C857A;
+  --op-paper: #FFFDF8;
+  --op-paper-weak: #F4F1EA;
+  --op-paper-weak-pressed: #EBE7DE;
+  --op-paper-strong: #E2DDD1;
+  /* 브랜드 메인 색 (quality-r2 · 사용자 결정 2026-11-08) — 흰 글자 5.76:1 */
+  --op-brand: #B93901;
+  --op-brand-pressed: #962D00;
+  --op-brand-weak: #FBEBE3;
+  --op-brand-weak-pressed: #F6DACD;
+  --op-line: #D8D0C3;
+  /* 위험 버튼(criticalSolid) 면 — 흰 글자 6.29:1 (rv-18 · quality-r2) */
+  --op-danger: #BE123C;
+  --op-danger-pressed: #9F0E2E;
+  /* 카카오 로그인 버튼 — 공급자 규격(4-2) · KakaoLoginButton 안에서만 쓴다 */
+  --op-kakao-yellow: #FEE500;
+  --op-kakao-yellow-pressed: #F0D800;
+  --op-kakao-label: #262200;
+  --op-kakao-symbol: #000000;
+
+  --seed-color-bg-layer-default: var(--op-paper);
+  --seed-color-bg-layer-floating: var(--op-paper);
+  --seed-color-bg-neutral-weak: var(--op-paper-weak);
+  --seed-color-bg-neutral-weak-pressed: var(--op-paper-weak-pressed);
+  --seed-color-fg-neutral: var(--op-ink);
+  --seed-color-fg-neutral-muted: var(--op-ink-muted);
+  --seed-color-fg-neutral-subtle: var(--op-ink-subtle);
+  --seed-color-stroke-neutral-muted: var(--op-line);
+  --seed-color-stroke-neutral-subtle: var(--op-line);
+  --seed-color-bg-neutral-inverted: var(--op-ink);
+  --seed-color-bg-neutral-inverted-pressed: var(--op-ink);
+  --seed-color-fg-neutral-inverted: var(--op-paper);
+  /* 진행 바 · 점 · 핀의 채움(bg-neutral-solid)도 같은 먹으로 맞춘다 */
+  --seed-color-bg-neutral-solid: var(--op-ink);
+  /* 평가 칩 · 선택된 칩의 면 */
+  --seed-color-bg-neutral-solid-muted: var(--op-ink-muted);
+  --seed-color-bg-neutral-solid-muted-pressed: var(--op-ink);
+  /* 로딩 면 — Skeleton 바탕 · ProgressCircle 트랙 / 도는 호 (rv-13) */
+  --seed-color-palette-gray-200: var(--op-paper-weak-pressed);
+  --seed-color-palette-gray-500: var(--op-ink-subtle);
+}
+
+/* 위험 버튼 면은 한 색 — SEED 가 라이트·다크 규칙을 따로 갖고 있어 두 모드 선택자를 모두 덮는다 (rv-18 · design-rules 4-1) */
+:root[data-seed-color-mode],
+:root[data-seed-color-mode][data-seed-user-color-scheme] {
+  --seed-color-bg-critical-solid: var(--op-danger);
+  --seed-color-bg-critical-solid-pressed: var(--op-danger-pressed);
+  /* 오류 · 위험 글자 / 아이콘 / 오류 입력 선은 한 토큰 (design-rules 13-2 · Q-008) */
+  --seed-color-fg-critical: var(--op-danger);
+  --seed-color-stroke-critical-solid: var(--op-danger);
+}
+
+/* SEED brand 의미 토큰 7개 재배선 — 라이트 · 다크 선택자 둘 다 (design-rules 4-1 · quality-r2) */
+:root[data-seed-color-mode],
+:root[data-seed-color-mode][data-seed-user-color-scheme] {
+  --seed-color-bg-brand-solid: var(--op-brand);
+  --seed-color-bg-brand-solid-pressed: var(--op-brand-pressed);
+  --seed-color-bg-brand-weak: var(--op-brand-weak);
+  --seed-color-bg-brand-weak-pressed: var(--op-brand-weak-pressed);
+  --seed-color-fg-brand: var(--op-brand);
+  --seed-color-fg-brand-contrast: var(--op-brand-pressed);
+  --seed-color-stroke-brand-solid: var(--op-brand);
+}

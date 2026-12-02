@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "qc-receipt-pick",
+  "phase": "audit",
+  "screen": "receipt",
+  "state": "default",
+  "overlay": null,
+  "url": "/receipt?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7c899581ecab1509cbce83d51ece13a39ec36547226aa27b80a2ceae2259b321",
+  "measuredAt": "2026-11-07T01:24:22.010Z",
+  "screenshot": "design/04-build/evidence/qc-receipt-pick--receipt--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=pick-receipt]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "text": "영수증 사진 고르기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 776,
+        "width": 356,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.bottom-bar"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 802
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 802
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 16,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

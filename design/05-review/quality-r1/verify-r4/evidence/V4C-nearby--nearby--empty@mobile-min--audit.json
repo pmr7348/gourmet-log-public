@@ -1,0 +1,335 @@
+{
+  "tool": "measure",
+  "tag": "V4C-nearby",
+  "phase": "audit",
+  "screen": "nearby",
+  "state": "empty",
+  "overlay": null,
+  "url": "/nearby?state=empty",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+  "measuredAt": "2026-11-08T11:56:00.596Z",
+  "screenshot": "design/04-build/evidence/V4C-nearby--nearby--empty@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": ".screen-top-bar__row .top-btn svg",
+      "index": 0,
+      "tag": "svg",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 12,
+        "width": 24,
+        "height": 24
+      },
+      "fontSize": "13.3333px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "svg",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "header.screen-top-bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 24
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 24
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".screen-top-bar__row h1, .screen-top-bar__row [class*=title]",
+      "index": 0,
+      "tag": "div.screen-top-bar__title",
+      "text": "근처에서 가본 곳",
+      "disabled": false,
+      "rect": {
+        "x": 57,
+        "y": 13,
+        "width": 286,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.top-title__head",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "header.screen-top-bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 63,
+            "y": 24
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 53,
+            "y": 24
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": ".screen-top-bar__row h1, .screen-top-bar__row [class*=title]",
+      "index": 1,
+      "tag": "span.seed-text.seed-text--textStyle_t5Bold",
+      "text": "근처에서 가본 곳",
+      "disabled": false,
+      "rect": {
+        "x": 57,
+        "y": 13,
+        "width": 123.3,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.top-title__head",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "header.screen-top-bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 63,
+            "y": 24
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 53,
+            "y": 24
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": ".screen-top-bar__row h1, .screen-top-bar__row [class*=title]",
+      "index": 2,
+      "tag": "span.top-title__head",
+      "text": "근처에서 가본",
+      "disabled": false,
+      "rect": {
+        "x": 57,
+        "y": 13,
+        "width": 107.3,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.top-title__head",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "header.screen-top-bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 63,
+            "y": 24
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 53,
+            "y": 24
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": ".screen-top-bar__row h1, .screen-top-bar__row [class*=title]",
+      "index": 3,
+      "tag": "span.top-title__tail",
+      "text": "곳",
+      "disabled": false,
+      "rect": {
+        "x": 164.3,
+        "y": 13,
+        "width": 16,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.top-title__tail",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "header.screen-top-bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 168.3,
+            "y": 24
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 160.3,
+            "y": 24
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid*=nearest-place]",
+      "index": 0,
+      "tag": "button.press.focusable",
+      "text": "을지면옥 지난번엔 평양냉면 3번 방문 좋음 1.1km",
+      "disabled": false,
+      "rect": {
+        "x": 1,
+        "y": 356,
+        "width": 358,
+        "height": 97
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 7,
+            "y": 404.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 363,
+            "y": 404.5
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    },
+    {
+      "selector": "[data-testid*=nearest-place]",
+      "index": 1,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "text": "가장 가까운 곳 보기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 732,
+        "width": 326,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.bottom-bar"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 758
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 758
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 16,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

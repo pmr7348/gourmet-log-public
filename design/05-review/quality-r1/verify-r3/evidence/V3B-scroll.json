@@ -1,0 +1,2820 @@
+{
+  "capturedAt": "2026-11-08T11:05:33.853Z",
+  "base": "http://localhost:5279",
+  "runs": [
+    {
+      "state": "default",
+      "viewport": "mobile",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "barH": 56,
+      "photoBottomAtTop": 291,
+      "nameTopAtTop": 339,
+      "nameBottomAtTop": 366,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 396,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--01-top@mobile.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 211,
+          "scrollTop": 211,
+          "scrollMax": 396,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -211,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 128,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--02-before-past@mobile.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 243,
+          "scrollTop": 243,
+          "scrollMax": 396,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -243,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 96,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03-just-past@mobile.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 273,
+          "scrollTop": 273,
+          "scrollMax": 396,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -273,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 66,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03b-mid-overlap@mobile.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 314,
+          "scrollTop": 314,
+          "scrollMax": 396,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -314,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 25,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--04-name-under-bar@mobile.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 396,
+          "scrollMax": 396,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -396,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": -57,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--05-end@mobile.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 235,
+        "to": 310,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 56,
+        "bottom": 81,
+        "sum": 137,
+        "pct": 16.2,
+        "visibleContent": 707
+      }
+    },
+    {
+      "state": "first-saved",
+      "viewport": "mobile",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "barH": 56,
+      "photoBottomAtTop": 291,
+      "nameTopAtTop": 339,
+      "nameBottomAtTop": 366,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 155,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--01-top@mobile.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 211,
+          "scrollTop": 155,
+          "scrollMax": 155,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -155,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 184,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--02-before-past@mobile.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 243,
+          "scrollTop": 155,
+          "scrollMax": 155,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -155,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 184,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--03-just-past@mobile.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 273,
+          "scrollTop": 155,
+          "scrollMax": 155,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -155,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 184,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--03b-mid-overlap@mobile.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 314,
+          "scrollTop": 155,
+          "scrollMax": 155,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -155,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 184,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--04-name-under-bar@mobile.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 155,
+          "scrollMax": 155,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -155,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 184,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--05-end@mobile.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 235,
+        "to": 310,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 56,
+        "bottom": 81,
+        "sum": 137,
+        "pct": 16.2,
+        "visibleContent": 707
+      }
+    },
+    {
+      "state": "unmatched",
+      "viewport": "mobile",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "barH": 56,
+      "photoBottomAtTop": 291,
+      "nameTopAtTop": 339,
+      "nameBottomAtTop": 366,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 707,
+            "w": 388,
+            "h": 137
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--01-top@mobile.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 211,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 707,
+            "w": 388,
+            "h": 137
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--02-before-past@mobile.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 243,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 707,
+            "w": 388,
+            "h": 137
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--03-just-past@mobile.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 273,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 707,
+            "w": 388,
+            "h": 137
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--03b-mid-overlap@mobile.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 314,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 707,
+            "w": 388,
+            "h": 137
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--04-name-under-bar@mobile.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 707,
+            "w": 388,
+            "h": 137
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--05-end@mobile.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 235,
+        "to": 310,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 56,
+        "bottom": 137,
+        "sum": 193,
+        "pct": 22.9,
+        "visibleContent": 651
+      }
+    },
+    {
+      "state": "unmatched-kept",
+      "viewport": "mobile",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "barH": 56,
+      "photoBottomAtTop": 291,
+      "nameTopAtTop": 311,
+      "nameBottomAtTop": 338,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 311,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--01-top@mobile.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 211,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 311,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--02-before-past@mobile.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 243,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 311,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--03-just-past@mobile.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 259,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 311,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--03b-mid-overlap@mobile.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 286,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 311,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--04-name-under-bar@mobile.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 311,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--05-end@mobile.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 235,
+        "to": 282,
+        "px": 47
+      },
+      "fixedRatio": {
+        "top": 56,
+        "bottom": 81,
+        "sum": 137,
+        "pct": 16.2,
+        "visibleContent": 707
+      }
+    },
+    {
+      "state": "save-blocked",
+      "viewport": "mobile",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "barH": 56,
+      "photoBottomAtTop": 291,
+      "nameTopAtTop": 339,
+      "nameBottomAtTop": 366,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 579,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 339,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--01-top@mobile.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 211,
+          "scrollTop": 211,
+          "scrollMax": 579,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -211,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 128,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--02-before-past@mobile.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 243,
+          "scrollTop": 243,
+          "scrollMax": 579,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -243,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 96,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--03-just-past@mobile.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 273,
+          "scrollTop": 273,
+          "scrollMax": 579,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -273,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 66,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--03b-mid-overlap@mobile.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 314,
+          "scrollTop": 314,
+          "scrollMax": 579,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -314,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": 25,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--04-name-under-bar@mobile.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 579,
+          "scrollMax": 579,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 388,
+            "h": 56
+          },
+          "photo": {
+            "x": 1,
+            "y": -579,
+            "w": 388,
+            "h": 291
+          },
+          "name": {
+            "x": 17,
+            "y": -240,
+            "w": 356,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 17,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 763,
+            "w": 388,
+            "h": 81
+          },
+          "vh": 844,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--05-end@mobile.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 235,
+        "to": 310,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 56,
+        "bottom": 81,
+        "sum": 137,
+        "pct": 16.2,
+        "visibleContent": 707
+      },
+      "export": {
+        "download": null,
+        "urlBefore": "http://localhost:5279/visit-detail?state=save-blocked",
+        "urlAfter": "http://localhost:5279/visit-detail?state=save-blocked",
+        "toastText": "기록을 내보냈어요",
+        "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-export--save-blocked--after-click@mobile.png"
+      }
+    },
+    {
+      "state": "default",
+      "viewport": "mobile-min",
+      "size": {
+        "width": 360,
+        "height": 800
+      },
+      "barH": 48,
+      "photoBottomAtTop": 223.8,
+      "nameTopAtTop": 271.8,
+      "nameBottomAtTop": 298.8,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 373,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--01-top@mobile-min.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 152,
+          "scrollTop": 152,
+          "scrollMax": 373,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -152,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 119.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--02-before-past@mobile-min.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 184,
+          "scrollTop": 184,
+          "scrollMax": 373,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -184,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 87.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03-just-past@mobile-min.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 213,
+          "scrollTop": 213,
+          "scrollMax": 373,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -213,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 58.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--03b-mid-overlap@mobile-min.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 255,
+          "scrollTop": 255,
+          "scrollMax": 373,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -255,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 16.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--04-name-under-bar@mobile-min.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 373,
+          "scrollMax": 373,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -373,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": -101.2,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--default--05-end@mobile-min.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 176,
+        "to": 251,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 48,
+        "bottom": 81,
+        "sum": 129,
+        "pct": 16.1,
+        "visibleContent": 671
+      }
+    },
+    {
+      "state": "first-saved",
+      "viewport": "mobile-min",
+      "size": {
+        "width": 360,
+        "height": 800
+      },
+      "barH": 48,
+      "photoBottomAtTop": 223.8,
+      "nameTopAtTop": 271.8,
+      "nameBottomAtTop": 298.8,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 132,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--01-top@mobile-min.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 152,
+          "scrollTop": 132,
+          "scrollMax": 132,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -132,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 139.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--02-before-past@mobile-min.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 184,
+          "scrollTop": 132,
+          "scrollMax": 132,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -132,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 139.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--03-just-past@mobile-min.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 213,
+          "scrollTop": 132,
+          "scrollMax": 132,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -132,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 139.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--03b-mid-overlap@mobile-min.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 255,
+          "scrollTop": 132,
+          "scrollMax": 132,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -132,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 139.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--04-name-under-bar@mobile-min.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 132,
+          "scrollMax": 132,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -132,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 139.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "북촌손만두 삼청동 본점 별관",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--first-saved--05-end@mobile-min.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 176,
+        "to": 251,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 48,
+        "bottom": 81,
+        "sum": 129,
+        "pct": 16.1,
+        "visibleContent": 671
+      }
+    },
+    {
+      "state": "unmatched",
+      "viewport": "mobile-min",
+      "size": {
+        "width": 360,
+        "height": 800
+      },
+      "barH": 48,
+      "photoBottomAtTop": 223.8,
+      "nameTopAtTop": 271.8,
+      "nameBottomAtTop": 298.8,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 663,
+            "w": 358,
+            "h": 137
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--01-top@mobile-min.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 152,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 663,
+            "w": 358,
+            "h": 137
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--02-before-past@mobile-min.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 184,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 663,
+            "w": 358,
+            "h": 137
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--03-just-past@mobile-min.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 213,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 663,
+            "w": 358,
+            "h": 137
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--03b-mid-overlap@mobile-min.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 255,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 663,
+            "w": 358,
+            "h": 137
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--04-name-under-bar@mobile-min.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "장소를 못 찾음",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 663,
+            "w": 358,
+            "h": 137
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched--05-end@mobile-min.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 176,
+        "to": 251,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 48,
+        "bottom": 137,
+        "sum": 185,
+        "pct": 23.1,
+        "visibleContent": 615
+      }
+    },
+    {
+      "state": "unmatched-kept",
+      "viewport": "mobile-min",
+      "size": {
+        "width": 360,
+        "height": 800
+      },
+      "barH": 48,
+      "photoBottomAtTop": 223.8,
+      "nameTopAtTop": 243.8,
+      "nameBottomAtTop": 270.8,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 243.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--01-top@mobile-min.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 152,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 243.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--02-before-past@mobile-min.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 184,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 243.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--03-just-past@mobile-min.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 199,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 243.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--03b-mid-overlap@mobile-min.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 227,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 243.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--04-name-under-bar@mobile-min.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 0,
+          "scrollMax": 0,
+          "scroller": "HTML",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 243.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "식당 미정",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--unmatched-kept--05-end@mobile-min.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 176,
+        "to": 223,
+        "px": 47
+      },
+      "fixedRatio": {
+        "top": 48,
+        "bottom": 81,
+        "sum": 129,
+        "pct": 16.1,
+        "visibleContent": 671
+      }
+    },
+    {
+      "state": "save-blocked",
+      "viewport": "mobile-min",
+      "size": {
+        "width": 360,
+        "height": 800
+      },
+      "barH": 48,
+      "photoBottomAtTop": 223.8,
+      "nameTopAtTop": 271.8,
+      "nameBottomAtTop": 298.8,
+      "points": [
+        {
+          "label": "01-top",
+          "requested": 0,
+          "scrollTop": 0,
+          "scrollMax": 556,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 271.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--01-top@mobile-min.png"
+        },
+        {
+          "label": "02-before-past",
+          "requested": 152,
+          "scrollTop": 152,
+          "scrollMax": 556,
+          "scroller": "app-frame__body",
+          "past": "false",
+          "scrolled": "false",
+          "barBg": "rgba(0, 0, 0, 0)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -152,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 119.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": null,
+          "titleText": null,
+          "circleBg": "rgb(255, 253, 248)",
+          "circleShadow": "rgba(0, 0, 0, 0.08) 0px 1px 4px 0px",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--02-before-past@mobile-min.png"
+        },
+        {
+          "label": "03-just-past",
+          "requested": 184,
+          "scrollTop": 184,
+          "scrollMax": 556,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -184,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 87.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--03-just-past@mobile-min.png"
+        },
+        {
+          "label": "03b-mid-overlap",
+          "requested": 213,
+          "scrollTop": 213,
+          "scrollMax": 556,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -213,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 58.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--03b-mid-overlap@mobile-min.png"
+        },
+        {
+          "label": "04-name-under-bar",
+          "requested": 255,
+          "scrollTop": 255,
+          "scrollMax": 556,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -255,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": 16.8,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--04-name-under-bar@mobile-min.png"
+        },
+        {
+          "label": "05-end",
+          "requested": 99999,
+          "scrollTop": 556,
+          "scrollMax": 556,
+          "scroller": "app-frame__body",
+          "past": "true",
+          "scrolled": "true",
+          "barBg": "rgb(255, 253, 248)",
+          "bar": {
+            "x": 1,
+            "y": 0,
+            "w": 358,
+            "h": 48
+          },
+          "photo": {
+            "x": 1,
+            "y": -556,
+            "w": 358,
+            "h": 223.8
+          },
+          "name": {
+            "x": 17,
+            "y": -284.2,
+            "w": 326,
+            "h": 27
+          },
+          "nameText": "을지면옥",
+          "title": {
+            "x": 73,
+            "y": 13,
+            "w": 64,
+            "h": 22
+          },
+          "titleText": "을지면옥",
+          "circleBg": "rgba(0, 0, 0, 0)",
+          "circleShadow": "none",
+          "bottomBar": {
+            "x": 1,
+            "y": 719,
+            "w": 358,
+            "h": 81
+          },
+          "vh": 800,
+          "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-scroll--save-blocked--05-end@mobile-min.png"
+        }
+      ],
+      "overlapWindow": {
+        "from": 176,
+        "to": 251,
+        "px": 75
+      },
+      "fixedRatio": {
+        "top": 48,
+        "bottom": 81,
+        "sum": 129,
+        "pct": 16.1,
+        "visibleContent": 671
+      },
+      "export": {
+        "download": null,
+        "urlBefore": "http://localhost:5279/visit-detail?state=save-blocked",
+        "urlAfter": "http://localhost:5279/visit-detail?state=save-blocked",
+        "toastText": "기록을 내보냈어요",
+        "file": "design/05-review/quality-r1/verify-r3/evidence/V3B-export--save-blocked--after-click@mobile-min.png"
+      }
+    }
+  ]
+}

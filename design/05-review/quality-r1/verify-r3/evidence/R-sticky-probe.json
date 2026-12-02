@@ -1,0 +1,86 @@
+{
+ "register-confirm--find-place@360x560": {
+  "bar": {
+   "y": 0,
+   "h": 108,
+   "w": 358
+  },
+  "search": {
+   "y": 48,
+   "h": 60,
+   "w": 358
+  },
+  "field": {
+   "y": 48,
+   "h": 52,
+   "w": 280
+  },
+  "scrolled": "true",
+  "line": "rgb(216, 208, 195)",
+  "leave": {
+   "y": -104,
+   "h": 36,
+   "w": 326
+  },
+  "bottomBar": null,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-sticky--register-confirm--find-place@360x560.png"
+ },
+ "register-confirm--find-place@390x600": {
+  "bar": {
+   "y": 0,
+   "h": 116,
+   "w": 388
+  },
+  "search": {
+   "y": 56,
+   "h": 60,
+   "w": 388
+  },
+  "field": {
+   "y": 56,
+   "h": 52,
+   "w": 310
+  },
+  "scrolled": "true",
+  "line": "rgb(216, 208, 195)",
+  "leave": {
+   "y": -64,
+   "h": 36,
+   "w": 356
+  },
+  "bottomBar": null,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-sticky--register-confirm--find-place@390x600.png"
+ },
+ "receipt--result@360x560": {
+  "bar": {
+   "y": 0,
+   "h": 48,
+   "w": 358
+  },
+  "search": null,
+  "field": null,
+  "scrolled": "true",
+  "line": "rgb(216, 208, 195)",
+  "leave": null,
+  "bottomBar": {
+   "y": 423,
+   "h": 137,
+   "w": 358
+  },
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-sticky--receipt--result@360x560.png"
+ },
+ "register-confirm--default@390x844": {
+  "bar": {
+   "y": 0,
+   "h": 56,
+   "w": 388
+  },
+  "search": null,
+  "field": null,
+  "scrolled": "false",
+  "line": "rgba(0, 0, 0, 0)",
+  "leave": null,
+  "bottomBar": null,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-sticky--register-confirm--default@390x844.png"
+ }
+}

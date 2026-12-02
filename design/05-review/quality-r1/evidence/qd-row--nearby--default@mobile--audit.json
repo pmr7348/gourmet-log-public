@@ -1,0 +1,245 @@
+{
+  "tool": "measure",
+  "tag": "qd-row",
+  "phase": "audit",
+  "screen": "nearby",
+  "state": "default",
+  "overlay": null,
+  "url": "/nearby?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7c899581ecab1509cbce83d51ece13a39ec36547226aa27b80a2ceae2259b321",
+  "measuredAt": "2026-11-07T01:23:12.505Z",
+  "screenshot": "design/04-build/evidence/qd-row--nearby--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid^=place-] >> nth=0",
+      "index": 0,
+      "tag": "button.press.focusable",
+      "text": "삼청수제비 지난번엔 수제비 좋음 42m",
+      "disabled": false,
+      "rect": {
+        "x": 1,
+        "y": 96,
+        "width": 388,
+        "height": 91
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 7,
+            "y": 141.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 393,
+            "y": 141.5
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    },
+    {
+      "selector": "text=좋음 >> nth=0",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t3Bold",
+      "text": "좋음",
+      "disabled": false,
+      "rect": {
+        "x": 85,
+        "y": 156,
+        "width": 26,
+        "height": 18
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 91,
+            "y": 165
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 81,
+            "y": 165
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "text=42m",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t5Bold",
+      "text": "42m",
+      "disabled": false,
+      "rect": {
+        "x": 339.7,
+        "y": 130,
+        "width": 33.3,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 345.7,
+            "y": 141
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 335.7,
+            "y": 141
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "text=지난번엔 수제비",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t3Regular",
+      "text": "지난번엔 수제비",
+      "disabled": false,
+      "rect": {
+        "x": 85,
+        "y": 134,
+        "width": 242.7,
+        "height": 18
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 91,
+            "y": 143
+          },
+          "rgb": "rgb(120, 162, 218)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 81,
+            "y": 143
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 2.59
+      }
+    },
+    {
+      "selector": "text=삼청수제비",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t5Bold",
+      "text": "삼청수제비",
+      "disabled": false,
+      "rect": {
+        "x": 85,
+        "y": 108,
+        "width": 242.7,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 91,
+            "y": 119
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 81,
+            "y": 119
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

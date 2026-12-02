@@ -1,0 +1,839 @@
+{
+ "group": "C",
+ "round": "quality-r2 최종 검수 1라운드",
+ "reviewedAt": "2026-11-09",
+ "scope": "search · place-detail · settings · policy-document (겹침 포함)",
+ "captureHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+ "currentHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+ "imagesOpened": 36,
+ "imagesOpenedList": [
+  "design/04-build/captures/search--default@mobile.png",
+  "design/04-build/captures/search--default@mobile-min.png",
+  "design/04-build/captures/search--results@mobile.png",
+  "design/04-build/captures/search--results@mobile-min.png",
+  "design/04-build/captures/search--loading@mobile.png",
+  "design/04-build/captures/search--loading@mobile-min.png",
+  "design/04-build/captures/search--empty@mobile.png",
+  "design/04-build/captures/search--empty@mobile-min.png",
+  "design/04-build/captures/place-detail--default@mobile.png",
+  "design/04-build/captures/place-detail--default@mobile-min.png",
+  "design/04-build/captures/place-detail--default--share-card@mobile.png",
+  "design/04-build/captures/place-detail--default--share-card@mobile-min.png",
+  "design/04-build/captures/place-detail--loading@mobile.png",
+  "design/04-build/captures/place-detail--loading@mobile-min.png",
+  "design/04-build/captures/place-detail--empty@mobile.png",
+  "design/04-build/captures/place-detail--empty@mobile-min.png",
+  "design/04-build/captures/place-detail--share-fallback@mobile.png",
+  "design/04-build/captures/place-detail--share-fallback@mobile-min.png",
+  "design/04-build/captures/settings--default@mobile.png",
+  "design/04-build/captures/settings--default@mobile-min.png",
+  "design/04-build/captures/settings--default--export-toast@mobile.png",
+  "design/04-build/captures/settings--default--export-toast@mobile-min.png",
+  "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+  "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png",
+  "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+  "design/04-build/captures/settings--default--delete-all-final@mobile-min.png",
+  "design/04-build/captures/settings--default--app-soon-notification@mobile.png",
+  "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png",
+  "design/04-build/captures/settings--default--delete-all-done-toast@mobile.png",
+  "design/04-build/captures/settings--default--delete-all-done-toast@mobile-min.png",
+  "design/04-build/captures/settings--default--export-before-delete-toast@mobile.png",
+  "design/04-build/captures/settings--default--export-before-delete-toast@mobile-min.png",
+  "design/04-build/captures/policy-document--default@mobile.png",
+  "design/04-build/captures/policy-document--default@mobile-min.png",
+  "design/04-build/captures/policy-document--terms@mobile.png",
+  "design/04-build/captures/policy-document--terms@mobile-min.png"
+ ],
+ "imagesOpenedExtra": [
+  "design/05-review/quality-r2/verify/evidence/V5C-probe2--place-detail-wheel11@mobile.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe2--place-detail-wheel11@mobile-min.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe2--place-detail-wheel3@mobile-min.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe3--_place-detail-end@mobile-min.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe3--_visit-detail_v1-end@mobile-min.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe--settings-login-modal@mobile.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe--settings-login-modal@mobile-min.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe--settings-export-failed@mobile-min.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-toc-open@mobile.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-toc-5@mobile.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-scroll60@mobile-min.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-open.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-open-tail.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-close.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-close-tail.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--sheet-login-close.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--export-toast-over-dialog.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-search.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-search-tail.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--appear-search-results.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--appear-search-results-tail.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--search-clear.png",
+  "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-settings.png",
+  "design/04-build/flow-strips-r3/F8-export-failed/02-visit-detail--export-failed-toast.png"
+ ],
+ "probes": {
+  "files": [
+   "design/05-review/quality-r2/verify/evidence/V5C-probe.json",
+   "design/05-review/quality-r2/verify/evidence/V5C-probe2.json",
+   "design/05-review/quality-r2/verify/evidence/V5C-probe3.json",
+   "design/05-review/quality-r2/verify/evidence/V5C-probe4.json"
+  ],
+  "scripts": [
+   "design/05-review/quality-r2/verify/evidence/V5C-probe.mjs",
+   "design/05-review/quality-r2/verify/evidence/V5C-probe2.mjs",
+   "design/05-review/quality-r2/verify/evidence/V5C-probe3.mjs",
+   "design/05-review/quality-r2/verify/evidence/V5C-probe4.mjs"
+  ],
+  "note": "개발 서버(5279)를 열어 스크롤 · 클릭만 함(코드 변경 없음). 프레임 띠(V5C-strip--*)는 motion-r2b meta.json 과 C:/tmp/raw-r2b 프레임으로 만든 묶음판"
+ },
+ "measures": [
+  "design/05-review/quality-r2/verify/evidence/V5C-danger--settings--default--delete-all-confirm@mobile--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-danger--settings--default--delete-all-confirm@mobile-min--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-danger--settings--default--delete-all-final@mobile--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-danger--settings--default--delete-all-final@mobile-min--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-danger--settings--default@mobile--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-danger--settings--default@mobile-min--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-q24--search--default@mobile--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-q24--search--default@mobile-min--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-q28--search--results@mobile--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-q28--search--results@mobile-min--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-q29--place-detail--default@mobile--audit.json",
+  "design/05-review/quality-r2/verify/evidence/V5C-q29--place-detail--default@mobile-min--audit.json"
+ ],
+ "reviewed": [
+  {
+   "target": "search.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--default@mobile.png",
+    "design/04-build/captures/search--default@mobile-min.png"
+   ],
+   "note": "칩 셋 한 줄(두 크기 y 같음) · 알약 높이 36 · × 칸 32×36(눌림 ::after −8 → 48×52) (측정 V5C-q24). 검색 칸 고정(창 480 에서 스크롤 300 뒤에도 y56 · 360 y48, V5C-probe). 들어올 때 칩 · 최근 기록이 약 0.4초 비었다가 한 칸에 나타남(V5C-005)"
+  },
+  {
+   "target": "search.results",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--results@mobile.png",
+    "design/04-build/captures/search--results@mobile-min.png"
+   ],
+   "note": "식당 행 x1 · 폭 388(360: 358) — 아래 구분선이 화면 끝까지(Q2-028 not-fixed, 측정 V5C-q28). 결과가 한 칸에 나타나고 썸네일이 하나씩 붙음(V5C-005)"
+  },
+  {
+   "target": "search.loading",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--loading@mobile.png",
+    "design/04-build/captures/search--loading@mobile-min.png"
+   ],
+   "note": "뼈대에 필터 · 개수 · 월 머리 · 날짜 열이 없어 결과와 모양이 다름(V5C-005 · Q2-001 남음)"
+  },
+  {
+   "target": "search.empty",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/search--empty@mobile.png",
+    "design/04-build/captures/search--empty@mobile-min.png"
+   ],
+   "note": "제목 · 안내 한 줄씩, 「검색어 지우기」 하단 주 행동. 그림(수첩+돋보기)은 Q2-025 범위라 점수에 넣지 않음"
+  },
+  {
+   "target": "place-detail.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 3,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--default@mobile.png",
+    "design/04-build/captures/place-detail--default@mobile-min.png"
+   ],
+   "note": "「지도에서 보기」 아래 간격 해소(눌림 상자 끝 421 → 메뉴 제목 457 = 36, 메뉴 칩 끝 517 → 방문 이력 565 = 48 — 글자 기준으로는 비슷, 측정 V5C-q29). 스크롤해 상단 바가 종이로 바뀌면 뒤로 아이콘이 사라짐(V5C-001 Major). 390 은 스크롤 끝에서 바가 반쯤 바뀐 채 멈춤(V5C-002)"
+  },
+  {
+   "target": "place-detail.default.share-card",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--default--share-card@mobile.png",
+    "design/04-build/captures/place-detail--default--share-card@mobile-min.png"
+   ],
+   "note": "공유 카드 시트: 제목 · 닫기 · 카드 · 「금액은 넣지 않았어요」 · 공유하기(브랜드) · 이미지로 저장(약한 버튼). 시트가 화면 대부분을 덮고 아래 여백이 좁음(눈대중)"
+  },
+  {
+   "target": "place-detail.loading",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--loading@mobile.png",
+    "design/04-build/captures/place-detail--loading@mobile-min.png"
+   ],
+   "note": "사진 · 이름 · 메타 · 두 칸 뼈대뿐 — 하단 「한 장으로 공유하기」 바 자리가 없어 다 불러오면 바가 새로 생김(V5C-008)"
+  },
+  {
+   "target": "place-detail.empty",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--empty@mobile.png",
+    "design/04-build/captures/place-detail--empty@mobile-min.png"
+   ],
+   "note": "제목 · 두 문장 한 줄씩 · 「기록함으로」"
+  },
+  {
+   "target": "place-detail.share-fallback",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/place-detail--share-fallback@mobile.png",
+    "design/04-build/captures/place-detail--share-fallback@mobile-min.png"
+   ],
+   "note": "안내 상자 두 문장이 문장마다 한 줄 — 앞 라운드 「이미지로 / 저장」 꺾임 해소"
+  },
+  {
+   "target": "settings.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default@mobile.png",
+    "design/04-build/captures/settings--default@mobile-min.png"
+   ],
+   "note": "저장 안내 두 문장 한 줄씩(「브라우저 / 데이터」 해소). 주 행동 #B93901 흰 글자 5.76:1 · 「기록 모두 지우기」 #BE123C 종이 위 6.18:1(측정 V5C-danger). 큰 제목이 바 아래로 들어간 뒤(스크롤 20 → 40 사이) 바 제목이 나타나 빈 구간 없음(V5C-probe). 로그인 줄을 누르거나 시트를 닫으면 뒤 설정이 뼈대로 다시 그려지고 맨 위로 돌아감(V5C-004 Major)"
+  },
+  {
+   "target": "settings.default.export-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--export-toast@mobile.png",
+    "design/04-build/captures/settings--default--export-toast@mobile-min.png"
+   ],
+   "note": "그 자리에서 내려받고 「내려받기 폴더에 / 저장했어요 (gourmet-log-export.json)」 — 파일 이름이 꺾이지 않음. 실패는 「내보내지 못했어요. 다시 시도해 주세요」 토스트(설정에서 /api/export 500 강제, V5C-probe)"
+  },
+  {
+   "target": "settings.default.delete-all-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png"
+   ],
+   "note": "가로 두 칸(취소 테두리 · 계속 지우기 #BE123C, 흰 글자 6.29:1 · 창 바탕 대비 6.18:1 — 측정). 브랜드 주황(#B93901)과 색상이 확실히 다름. 「먼저 기록 내보내기」 링크 상자"
+  },
+  {
+   "target": "settings.default.delete-all-final",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-final@mobile-min.png"
+   ],
+   "note": "「모두 지우기」 #BE123C 6.29:1(측정). 설명 한 줄"
+  },
+  {
+   "target": "settings.default.app-soon-notification",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--app-soon-notification@mobile.png",
+    "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png"
+   ],
+   "note": "두 문장 한 줄씩(360 은 둘째 문장이 「방문 기록은 / 그대로」 구 경계에서 꺾임 — 자연스러움) · 「닫기」 브랜드 버튼"
+  },
+  {
+   "target": "settings.default.delete-all-done-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--delete-all-done-toast@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-done-toast@mobile-min.png"
+   ],
+   "note": "빈 기록함 위 「기록을 모두 지웠어요」 — 하단 바 위에 섬"
+  },
+  {
+   "target": "settings.default.export-before-delete-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/settings--default--export-before-delete-toast@mobile.png",
+    "design/04-build/captures/settings--default--export-before-delete-toast@mobile-min.png"
+   ],
+   "note": "확인 창을 연 채 토스트가 어둠 · 창 위 층에 밝게 섬(모션 export-toast-over-dialog 에서도 seed-enter 150ms)"
+  },
+  {
+   "target": "policy-document.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 4,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/policy-document--default@mobile.png",
+    "design/04-build/captures/policy-document--default@mobile-min.png"
+   ],
+   "note": "바 제목은 문서 제목이 바 아래로 들어간 뒤에만(스크롤 20 → 40) — 중복 해소. 목차 12줄 · 누르면 조항이 바 아래 8 에 섬 · 맨 위로 동작(V5C-probe). 390 「(카카오 / ·Apple·Google)」 줄머리 가운뎃점 남음(V5C-006). 목차 펼쳐도 꺾쇠가 그대로 · 목차 줄이 글처럼 보임(V5C-007)"
+  },
+  {
+   "target": "policy-document.terms",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/policy-document--terms@mobile.png",
+    "design/04-build/captures/policy-document--terms@mobile-min.png"
+   ],
+   "note": "처리방침과 같은 틀 · 목차 10줄. 줄머리 문장부호 없음(V5C-probe). V5C-007 같음"
+  }
+ ],
+ "verify": [
+  {
+   "id": "Q2-003",
+   "severity": "Major",
+   "status": "partial",
+   "scope": "settings → 로그인 모달",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--settings-login-modal@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--settings-login-modal@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-open.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-open-tail.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-close.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-close-tail.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--sheet-login-close.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe.json"
+   ],
+   "note": "고쳐짐: 시트가 아래에서 올라오고(drawer-slide-from-bottom 300) Esc 로 닫으면 200ms 내려감(sheet-login-close) · 시트 뒤 설정에 상단 바(뒤로) 있음 · 닫은 뒤 /settings 복귀(probe). 남음: 열 때 38~121ms 설정 본문이 뼈대로 바뀌고 스크롤이 맨 위로 돌아간 뒤 시트가 올라오고, 닫을 때(login-modal-close) 시트가 내려간 뒤 248ms 에 스크롤이 튀고 548~565ms 다시 뼈대 → 582ms 설정. 뒤 화면을 다시 불러오지 말라는 결정(6-5)과 다름 → V5C-004"
+  },
+  {
+   "id": "Q2-007",
+   "severity": "Minor",
+   "status": "regressed",
+   "scope": "place-detail · settings (visit-detail 은 같은 부품이라 함께 확인)",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe2.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe4.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3--_place-detail-end@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3--_visit-detail_v1-end@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe2--place-detail-wheel11@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe2--place-detail-wheel3@mobile-min.png"
+   ],
+   "note": "settings: 큰 제목 글자가 바 아래로 들어간 뒤 바 제목이 나타나 빈 구간 없음(fixed). place-detail 360: 바가 종이로 바뀐 뒤 뒤로 아이콘 자리 x17(결정대로)이지만 아이콘이 화면에 안 보임 — .top-circle 을 opacity 0 으로 지워 그 안의 아이콘까지 사라짐(probe4: top-circle opacity 0, svg 는 그 자식). visit-detail 도 같음(뒤로 · 더 보기 둘 다). 바 제목 「을지면옥」 x65 — 결정 57 과 8 다름(visit-detail, 두 크기). place-detail 390 은 최대 스크롤 200 에서 바 바탕 0.375 · 아이콘 x22 로 반쯤 바뀐 채 멈춤. place-detail 은 이름 줄이 바 아래로 가지 않아 바 제목이 나오지 않음 — 이중 표기 없음. → V5C-001 · V5C-002 · V5C-003"
+  },
+  {
+   "id": "Q2-015",
+   "severity": "Minor",
+   "status": "partial",
+   "scope": "policy-document · settings · place-detail 자리",
+   "evidence": [
+    "design/04-build/captures/settings--default@mobile-min.png",
+    "design/04-build/captures/settings--default--export-toast@mobile.png",
+    "design/04-build/captures/place-detail--share-fallback@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe.json"
+   ],
+   "note": "고쳐짐: settings 저장 안내 두 문장 한 줄씩 · 내보내기 토스트 파일 이름 꺾임 없음 · share-fallback 「이미지로 / 저장」 해소. 남음: policy-document.default 390 「로그인 제공자(카카오 / ·Apple·Google)」 둘째 줄이 가운뎃점으로 시작(probe lineStarts) → V5C-006. 360 · terms 는 없음"
+  },
+  {
+   "id": "Q2-016",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "policy-document 자리",
+   "evidence": [
+    "design/04-build/captures/policy-document--default@mobile.png",
+    "design/04-build/captures/policy-document--terms@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-scroll60@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe.json"
+   ],
+   "note": "처음 화면 바에는 뒤로만 있고 문서 제목은 본문에 하나. 스크롤 20 → 40 사이(390 문서 제목 아랫면 75 → 55, 바 아랫면 56)에 바 제목이 나타남 — 두 문서 · 두 크기 같음"
+  },
+  {
+   "id": "Q2-017",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "settings 의 내보내기 3자리",
+   "evidence": [
+    "design/04-build/captures/settings--default--export-toast@mobile.png",
+    "design/04-build/captures/settings--default--export-before-delete-toast@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--settings-export-failed@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--settings-export-failed@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--export-toast-over-dialog.png"
+   ],
+   "note": "「기록 내보내기」 버튼 · 확인 창 안 「먼저 기록 내보내기」 모두 그 자리에서 내려받고 같은 성공 토스트(파일 이름 포함). 확인 창은 열린 채, 토스트가 어둠 위에 밝게 섬. 실패(/api/export 500 강제)도 「내보내지 못했어요. 다시 시도해 주세요」 6초 토스트(390 y744 · 360 y700). 다른 자리 링크(첫 기록 · 스캔 · 저장 불가)는 다른 묶음"
+  },
+  {
+   "id": "Q2-024",
+   "severity": "Minor",
+   "status": "fixed",
+   "scope": "search.default",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-q24--search--default@mobile--audit.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-q24--search--default@mobile-min--audit.json",
+    "design/04-build/captures/search--default@mobile-min.png"
+   ],
+   "note": "알약 높이 36(글자 칸 48×36 · × 칸 32×36, 냉면 알약 80 · 막국수 94). 360 에서도 칩 셋이 한 줄(y180 같음) · 「최근 기록」 y242 로 밀림 없음. × 눌림은 ::after −8 로 48×52"
+  },
+  {
+   "id": "Q2-028",
+   "severity": "Polish",
+   "status": "not-fixed",
+   "scope": "search.results",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-q28--search--results@mobile--audit.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-q28--search--results@mobile-min--audit.json",
+    "design/04-build/captures/search--results@mobile.png"
+   ],
+   "note": "식당 결과 행이 x1 · 폭 388(360: 358)이고 아래 구분선이 화면 양 끝까지 그대로 닿는다. 방문 월 머리 선은 x17~373 본문 안. build-log 는 고쳤다고 적었으나 캡처 · 측정 모두 그대로"
+  },
+  {
+   "id": "Q2-029",
+   "severity": "Polish",
+   "status": "fixed",
+   "scope": "place-detail.default",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-q29--place-detail--default@mobile--audit.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-q29--place-detail--default@mobile-min--audit.json"
+   ],
+   "note": "「지도에서 보기」 눌림 상자 아랫면 421 → 「이 식당에서 먹은 메뉴」 457 = 36(아래 여백 −x3 적용), 메뉴 칩 아랫면 517 → 「방문 이력」 565 = 48. 보이는 글자 기준으로 두 구역 사이가 비슷해짐(360 같은 차이)"
+  },
+  {
+   "id": "Q2-030",
+   "severity": "Polish",
+   "status": "fixed",
+   "scope": "policy-document",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-toc-open@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-toc-5@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe.json"
+   ],
+   "note": "접힌 목차(처리방침 12 · 약관 10줄) → 누르면 조항 제목이 바 아래(y64)로 옴 · 바 제목 함께 나타남. 맨 끝 「맨 위로」 → scrollY 0. 목차 모양은 V5C-007"
+  },
+  {
+   "id": "Q2-001",
+   "severity": "Major",
+   "status": "partial",
+   "scope": "C 범위만 — search.loading · nav-home-to-search · appear-search-results · nav-home-to-settings · place-detail.loading",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-search.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-search-tail.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--appear-search-results.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--appear-search-results-tail.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-settings.png",
+    "design/04-build/captures/search--loading@mobile.png",
+    "design/04-build/captures/place-detail--loading@mobile.png"
+   ],
+   "note": "고쳐짐: 처음 열 때 흰 화면 없음(종이색) · 설정으로 들어갈 때 뼈대 번쩍임 없음. 남음: 검색으로 들어가면 344~377ms 검색 칸 아래가 비었다가 410ms 한 칸에 칩 · 최근 기록이 나타남(M1-003 그대로) · 검색 결과는 1704ms 한 칸에 바뀌고 썸네일이 1704~1821ms 하나씩 붙음 · 뼈대 모양이 결과(필터 · 월 머리 · 날짜 열)와 다름 · place-detail 뼈대에 하단 바 자리 없음 → V5C-005 · V5C-008. 로그인 모달 뒤 설정의 뼈대는 V5C-004"
+  },
+  {
+   "id": "Q2-002",
+   "severity": "Major",
+   "status": "fixed",
+   "scope": "C 범위만 — nav-home-to-search · nav-home-to-settings",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-search.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-settings.png"
+   ],
+   "note": "둘 다 vt-push-new/old 250ms — 새 화면이 오른쪽에서 들어오고 기록함이 왼쪽으로 밀림. 상단 · 하단 바 고정 여부는 다른 묶음(build-log 일부)"
+  },
+  {
+   "id": "Q2-010",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "scope": "C 범위만 — search-clear",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--search-clear.png"
+   ],
+   "note": "검색어를 지우면 75~158ms 최근 기록 썸네일 자리가 바탕 없이 비었다가 175 · 191ms 에 하나씩 붙음. build-log 도 못 했다고 적음 → V5C-005 에 묶음"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V5C-001",
+   "target": [
+    "place-detail.default",
+    "visit-detail.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Major",
+   "tags": [
+    "usability:행동유도성",
+    "usability:예측가능성",
+    "pyramid-3"
+   ],
+   "observation": "사진 상세에서 스크롤해 상단 바가 종이 바탕으로 바뀌면 뒤로 아이콘(visit-detail 은 더 보기도)이 화면에서 사라진다. 버튼은 x17 자리에 있고 눌리지만(probe3: elementFromPoint = 아이콘, 누르면 /home) 보이는 것은 빈 종이 바와 아래 선뿐이다. 원인: 원형 바탕을 지우려고 .top-circle 을 opacity 0 으로 만드는데 아이콘이 그 자식이라 함께 투명해진다(probe4). place-detail 360 · visit-detail 390 · 360 모두 끝 위치에서 같고, place-detail 390 은 반쯤(바탕 0.375) 흐려진다. 바뀐 바에서 나가는 길이 안 보인다 — 이번 Q2-007 수정이 만든 회귀",
+   "suggestion": "원형 바탕은 .top-circle 의 background-color · box-shadow 만 0 으로 바꾸고 opacity 는 건드리지 않는다(또는 원을 ::before 로 떼어 그것만 투명하게). 바뀐 바에서 아이콘 · 제목이 먹색으로 보이는지 두 화면 × 두 크기 다시 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": true,
+   "root": "Q2-007",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3--_place-detail-end@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3--_visit-detail_v1-end@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe4.json"
+   ]
+  },
+  {
+   "id": "V5C-002",
+   "target": [
+    "place-detail.default"
+   ],
+   "size": "390",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:변화제시성",
+    "llm-inferred"
+   ],
+   "observation": "390 에서 식당 상세의 최대 스크롤이 200 이라, 끝까지 내려도 상단 바가 바뀜 구간 중간(종이 바탕 0.375 · 아이콘 x22 · 원 반투명)에서 멈춘다. 사진 위에 흐린 종이 띠가 걸친 채로 남아 어느 상태도 아닌 모양이 된다(probe2 wheel11). 360 은 끝까지 바뀜(아이콘 x17)",
+   "suggestion": "본문 끝에 바 바뀜 구간(x14)을 마저 지날 만큼의 아래 여백을 두거나, 남은 스크롤이 구간보다 짧으면 바뀜 시작점을 앞당겨 끝에서 1 에 닿게 한다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-007",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe2--place-detail-wheel11@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe2.json"
+   ]
+  },
+  {
+   "id": "V5C-003",
+   "target": [
+    "visit-detail.default"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:C",
+    "usability:일반화 가능성"
+   ],
+   "observation": "사진 상세 바가 바뀐 뒤 뒤로 아이콘은 x17 로 맞춰졌지만 바 제목 「을지면옥」은 x65 다(두 크기, probe3). 사용자 결정(Q2-007 「버튼 17 · 제목 57」)과 다른 종이 바탕 화면(settings · policy-document 바 제목 x57, probe)보다 8 안쪽. place-detail 은 이름 줄이 바 아래로 가지 않아 제목이 나오지 않음 — 확인은 visit-detail 에서만 됨(다른 묶음 화면이라 그쪽 판정과 맞춰 볼 것)",
+   "suggestion": "바가 바뀐 상태(data-past=true)에서 제목 왼쪽 여백도 그 밖 화면 값으로 바꾼다(아이콘과 같은 시간표)",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-007",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe3--_visit-detail_v1-end@mobile-min.png"
+   ]
+  },
+  {
+   "id": "V5C-004",
+   "target": [
+    "settings.default",
+    "login.default"
+   ],
+   "size": "390",
+   "area": "motion",
+   "severity": "Major",
+   "tags": [
+    "law:선택적 주의",
+    "usability:예측가능성",
+    "ref:seukku"
+   ],
+   "observation": "설정 「로그인·회원가입」을 누르면 38~121ms 설정 본문이 뼈대로 바뀌고 스크롤이 맨 위로 돌아간 뒤 시트가 올라온다. 시트를 닫으면(login-modal-close) 시트가 내려간 뒤 248ms 에 화면이 튀고 548~565ms 다시 뼈대가 보였다가 582ms 설정이 그려진다. 뼈대가 200ms 안에 보여 6-7(200ms 안이면 뼈대 없음)과도 다르고, 뒤 화면을 그대로 두는 모달 라우트(6-5 · Q2-003 결정)가 아니라 다시 불러오는 화면 교체로 보인다. Esc 로 닫는 sheet-login-close 와 정지 화면(probe)은 정상",
+   "suggestion": "/login 진입 · 복귀 때 설정 화면 요소를 다시 만들지 않는다(App 의 화면 key 가 /login 에서 바뀌지 않는지, 닫힘 뒤 goBack 이 설정을 새로 불러오지 않는지 — useApi 캐시 · 스크롤 위치 보존). 열기 · 닫기 모두 프레임 띠로 다시 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-003",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-open-tail.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-close.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--login-modal-close-tail.png"
+   ]
+  },
+  {
+   "id": "V5C-005",
+   "target": [
+    "search.default",
+    "search.results",
+    "search.loading"
+   ],
+   "size": "390",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:반응성",
+    "law:선택적 주의"
+   ],
+   "observation": "검색으로 들어가면 0.4초 가까이 검색 칸 아래가 비었다가(344~377ms) 410ms 한 칸에 최근 검색어 · 최근 기록이 한꺼번에 나타난다 — 최근 검색어는 이 브라우저에 있는 값인데도 함께 기다린다. 결과는 뼈대(필터 · 개수 · 월 머리 · 날짜 열 없음)에서 1704ms 한 칸에 바뀌고, 썸네일은 바탕 없는 빈칸에서 1704 · 1787 · 1821ms 에 하나씩 붙는다. 검색어 지우기 때도 같다(Q2-010)",
+   "suggestion": "최근 검색어는 즉시 그리고, 최근 기록은 6-6 규칙(200ms 넘으면 뼈대)대로. 결과 뼈대에 필터 · 개수 · 월 머리 · 날짜 열을 넣고 본문 d3 페이드를 건다. 썸네일 자리에 종이색 바탕을 먼저 깔고 사진은 페이드",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-001 · Q2-010",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--nav-home-to-search-tail.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--appear-search-results-tail.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-strip--search-clear.png"
+   ]
+  },
+  {
+   "id": "V5C-006",
+   "target": [
+    "policy-document.default"
+   ],
+   "size": "390",
+   "area": "responsive",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:G"
+   ],
+   "observation": "1조 「계정 정보」 줄이 「…로그인 제공자(카카오 / ·Apple·Google)이 전달하는…」 로 꺾여 둘째 줄이 가운뎃점으로 시작한다(probe lineStarts — 390 만, 360 · terms 는 없음). 앞 라운드 R2C-028 그대로",
+   "suggestion": "「카카오·Apple·Google」을 nowrap 으로 묶는다(5조 목록의 같은 세 이름도 함께)",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-015",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe.json",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-top@mobile.png"
+   ]
+  },
+  {
+   "id": "V5C-007",
+   "target": [
+    "policy-document.default",
+    "policy-document.terms"
+   ],
+   "size": "both",
+   "area": "ux",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:H",
+    "usability:변화제시성",
+    "usability:행동유도성"
+   ],
+   "observation": "새 목차를 펼쳐도 「목차」 오른쪽 꺾쇠가 아래 방향 그대로라 열림 · 닫힘이 모양으로 구분되지 않는다. 펼친 목차 줄 12개는 번호 · 화살표 없이 본문과 같은 글씨(t4Regular 먹색)라 눌러 이동하는 줄인지 읽는 글인지 구분되지 않는다(V5C-probe--policy-default-toc-open)",
+   "suggestion": "열림에서 꺾쇠를 위로 돌린다(SEED Accordion 의 열림 상태 표시). 목차 줄 앞에 조항 번호(1~12)를 달거나 오른쪽에 작은 꺾쇠를 둬 이동하는 줄로 보이게 한다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-030",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-default-toc-open@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5C-probe--policy-terms-toc-open@mobile-min.png"
+   ]
+  },
+  {
+   "id": "V5C-008",
+   "target": [
+    "place-detail.loading"
+   ],
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "usability:예측가능성",
+    "llm-inferred"
+   ],
+   "observation": "식당 상세 뼈대는 사진 · 이름 · 메타 · 큰 칸 둘뿐이고 하단 「한 장으로 공유하기」 바 자리가 없다. 다 불러오면 하단 바가 새로 생기고 지도 링크 · 메뉴 칩 · 방문 이력 구조가 뼈대와 달라 화면이 바뀐다(캡처 두 크기)",
+   "suggestion": "하단 바(버튼 자리 뼈대 또는 비활성 버튼)와 「지도에서 보기」 · 칩 줄 · 월 머리 + 행 뼈대를 실제 순서대로 그린다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "root": "Q2-001",
+   "evidence": [
+    "design/04-build/captures/place-detail--loading@mobile.png",
+    "design/04-build/captures/place-detail--loading@mobile-min.png"
+   ]
+  }
+ ],
+ "summary": {
+  "verify": {
+   "fixed": 6,
+   "partial": 3,
+   "not-fixed": 2,
+   "regressed": 1
+  },
+  "issues": {
+   "Critical": 0,
+   "Major": 2,
+   "Minor": 6,
+   "Polish": 0
+  },
+  "below4": [
+   "place-detail.default (일관성 3 · 사용성 3)",
+   "settings.default (사용성 3)"
+  ]
+ },
+ "notScored": "Q2-001 · Q2-002 · Q2-010 은 여러 묶음에 걸친 뿌리라 C 범위만 판정. 로그인 시트 화면(login.default) 자체 점수는 다른 묶음 몫 — 설정 쪽 동작만 settings.default 에 반영"
+}

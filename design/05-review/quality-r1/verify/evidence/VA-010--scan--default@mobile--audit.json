@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "VA-010",
+  "phase": "audit",
+  "screen": "scan",
+  "state": "default",
+  "overlay": null,
+  "url": "/scan?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "measuredAt": "2026-11-08T05:37:25.136Z",
+  "screenshot": "design/04-build/evidence/VA-010--scan--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=step-list] > *",
+      "index": 0,
+      "tag": "div.seed-box",
+      "text": "1 고른 사진에서 음식 사진을 가려요",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 339,
+        "width": 356,
+        "height": 26
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 352
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 352
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=step-list] > *",
+      "index": 1,
+      "tag": "div.seed-box",
+      "text": "2 같은 식당, 같은 시간대의 사진은 한 방문으로 묶어요",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 381,
+        "width": 356,
+        "height": 38
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 400
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 400
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=step-list] > *",
+      "index": 2,
+      "tag": "div.seed-box",
+      "text": "3 찾은 방문을 기록함에 남겨요",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 435,
+        "width": 356,
+        "height": 26
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 448
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 448
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

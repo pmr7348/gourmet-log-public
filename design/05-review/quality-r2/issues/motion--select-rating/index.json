@@ -1,0 +1,99 @@
+{
+ "id": "select-rating",
+ "dir": "select-rating",
+ "group": "선택 · 편집",
+ "desc": "평가 칩 선택",
+ "url": "/visit-detail/v2?state=default",
+ "finalUrl": "/visit-detail/v2?state=default",
+ "viewport": "mobile",
+ "reducedMotion": false,
+ "action": "click:rating-good",
+ "windowMs": 800,
+ "rawFrames": 5,
+ "gridFrames": 27,
+ "gridStepMs": 33,
+ "stripFrames": 27,
+ "stripEveryNth": 1,
+ "motion": "있음",
+ "changedSteps": 2,
+ "firstChangeMs": 66,
+ "lastChangeMs": 99,
+ "durationMs": 66,
+ "continuesToWindowEnd": false,
+ "changedOffsetsMs": [
+  66,
+  99
+ ],
+ "pixelCounts": {
+  "-66": 0,
+  "-33": 0,
+  "0": 0,
+  "33": 0,
+  "66": 51671,
+  "99": 51866,
+  "132": 0,
+  "165": 0,
+  "198": 0,
+  "231": 0,
+  "264": 0,
+  "297": 0,
+  "330": 0,
+  "363": 0,
+  "396": 0,
+  "429": 0,
+  "462": 0,
+  "495": 0,
+  "528": 0,
+  "561": 0,
+  "594": 0,
+  "627": 0,
+  "660": 0,
+  "693": 0,
+  "726": 0,
+  "759": 0,
+  "792": 0
+ },
+ "declaredAnimations": [
+  {
+   "kind": "CSSTransition",
+   "name": "background-color",
+   "target": "button[rating-good].seed-chip__root",
+   "duration": 150,
+   "iterations": "1",
+   "easing": "cubic-bezier(0.35, 0, 0.35, 1)",
+   "delay": 0
+  },
+  {
+   "kind": "CSSAnimation",
+   "name": "slide-x",
+   "target": "div.seed-skeleton",
+   "duration": 1500,
+   "iterations": "Infinity",
+   "easing": "linear",
+   "delay": 0
+  },
+  {
+   "kind": "CSSTransition",
+   "name": "bottom",
+   "target": "div.seed-snackbar-region",
+   "duration": 200,
+   "iterations": "1",
+   "easing": "cubic-bezier(0.35, 0, 0.35, 1)",
+   "delay": 0
+  },
+  {
+   "kind": "CSSTransition",
+   "name": "bottom",
+   "target": "div.seed-snackbar-region",
+   "duration": 4.16518667759697,
+   "iterations": "1",
+   "easing": "cubic-bezier(0.35, 0, 0.35, 1)",
+   "delay": 0
+  }
+ ],
+ "pageErrors": [],
+ "files": [
+  "clip.webm",
+  "frames-strip.png"
+ ]
+}

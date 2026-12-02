@@ -1,0 +1,1992 @@
+{
+ "group": "S",
+ "round": 3,
+ "reviewedAt": "2026-11-13",
+ "captureIndex": "design/04-build/captures/index.json",
+ "captureHash": "sha256:9307add36457b6056731000f5c1461da874ece41595ab2bae808e86b3e254d7d",
+ "currentHash": "sha256:9307add36457b6056731000f5c1461da874ece41595ab2bae808e86b3e254d7d",
+ "opened": {
+  "how": "다시 매긴 칸의 공식 캡처와 대조용 기본 화면 캡처를 한 장씩 Read 로 열어 봄(칸마다 크기 구분은 S.md 4절 메모). 서버 http://localhost:5279 — Playwright 프레임 샘플 · 시계 고정(Asia/Seoul) · 실제 클릭. 스크립트(scratchpad): v7s-major.mjs · v7s-live.mjs · v7s-live2.mjs · v7s-31.mjs · v7s-50.mjs",
+  "measure": [
+   "design/04-build/evidence/rv-r2-44--login--default@mobile--audit.json",
+   "design/04-build/evidence/rv-r2-44--login--default@mobile-min--audit.json",
+   "design/04-build/evidence/rv-r2-23--visit-detail--unmatched@mobile--audit.json",
+   "design/04-build/evidence/rv-r2-23--visit-detail--unmatched@mobile-min--audit.json"
+  ],
+  "limits": "속도 요청으로 바뀐 곳 위주. 다시 매긴 칸 중 일부는 한 크기만 열었다(줄바꿈이 걸린 칸은 360, 나머지는 390 또는 360 중 하나 — S.md 참고). carried 칸은 열지 않음. 움직임 · 흐름 지적은 deferred"
+ },
+ "rescored": [
+  {
+   "target": "login.default",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "rv-r2-44 고쳐짐(12/12 누름이 자기 문서). 사용성 4: 두 링크 글자 칸 높이 18(measure) — 누름 칸이 작다(V7S-001)",
+   "files": [
+    "design/04-build/captures/login--default@mobile.png",
+    "design/04-build/captures/login--default@mobile-min.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-44-login@mobile-min.png",
+    "design/04-build/evidence/rv-r2-44--login--default@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-44--login--default@mobile-min--audit.json"
+   ]
+  },
+  {
+   "target": "login.migrate",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "360 「옮기지 않아도 / 이 브라우저 기록은 그대로예요」 — 구 단위로 꺾임(rv-r2-27 fixed)",
+   "files": [
+    "design/04-build/captures/login--migrate@mobile.png",
+    "design/04-build/captures/login--migrate@mobile-min.png"
+   ]
+  },
+  {
+   "target": "home.loading",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "뼈대에 확인 필요 상자 · 근처 줄 · 월 머리 · 날짜 열 · 레일 — 실제와 같은 배치(rv-r2-20 home fixed)",
+   "files": [
+    "design/04-build/captures/home--loading@mobile.png",
+    "design/04-build/captures/home--loading@mobile-min.png"
+   ]
+  },
+  {
+   "target": "home.default",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "가독성 4: 360 확인 필요 상자 「식당을 아직 정하지 / 못한 방문이에요」 — 묶기가 「정하지 못한」을 가름(V7S-003). 일관성 4 · 사용성 4 는 2라운드 그대로(바 전환 · 전환 시작 rv-r2-22 — 움직임 몫, 이번에 프레임으로 다시 보지 않음)",
+   "files": [
+    "design/04-build/captures/home--default@mobile.png",
+    "design/04-build/captures/home--default@mobile-min.png"
+   ]
+  },
+  {
+   "target": "search.loading",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "필터 · 개수 · 방문 구역은 맞음. 식당 구역 뼈대에 썸네일 네모가 있으나 실제 식당 줄은 썸네일 없이 이름 · 「N번 방문 ›」(search.results 와 대조) — rv-r2-20 search partial",
+   "files": [
+    "design/04-build/captures/search--loading@mobile.png",
+    "design/04-build/captures/search--loading@mobile-min.png",
+    "design/04-build/captures/search--results@mobile.png"
+   ]
+  },
+  {
+   "target": "nearby.loading",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "기준 줄 · 썸네일 · 거리 열 · › 가 실제 줄과 같음(nearby.default 대조). 첫 열기 뼈대 보이는 프레임 0(rv-r2-03)",
+   "files": [
+    "design/04-build/captures/nearby--loading@mobile.png",
+    "design/04-build/captures/nearby--loading@mobile-min.png",
+    "design/04-build/captures/nearby--default@mobile.png"
+   ]
+  },
+  {
+   "target": "place-detail.loading",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "이름 · 메타 · 지도 링크 · 칩 줄 · 이력 · 하단 공유 바 자리 — 실제와 같음. 첫 열기 뼈대 보이는 프레임 0",
+   "files": [
+    "design/04-build/captures/place-detail--loading@mobile.png",
+    "design/04-build/captures/place-detail--loading@mobile-min.png",
+    "design/04-build/captures/place-detail--default@mobile.png"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "360 「사진에 찍은 시각이 없어 / 올린 시각으로 적었어요 고치기」 — 구 단위(rv-r2-27 fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched@mobile-min.png"
+   ]
+  },
+  {
+   "target": "visit-detail.auto-decided",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "360 「사진 찍은 곳에서 / 가장 가까운 식당으로 정했어요」 (rv-r2-27 fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+    "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched.keep-without-place-toast",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "rv-r2-23 Major 고쳐짐 — 사진 · 이름 투명도 매 프레임 1. 사용성 4: 하단 바 높이가 한 번에 바뀌어 토스트가 자리를 옮김(rv-r2-23 남은 몫, not-fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-23-keep-1@mobile.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-23-undo-2@mobile.png"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-invalid",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "캡처 두 크기 수량 · 이름 오류 정상. 시계 8/19 10:00 서버: 시각 오류 문장이 두 칸 줄 아래 한 줄 · 시각 칸 붉은 테두리(rv-r2-45 fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-45-time-error@mobile-min.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-45-time-error@mobile.png"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-invalid.time-sheet",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "시계 오늘일 때 안내 「오늘은 지금 이후 시각을 고르면 저장할 수 없어요」 — 휠 동작과 맞음(rv-r2-55 fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile-min.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-55-time-sheet-clock@mobile.png"
+   ]
+  },
+  {
+   "target": "visit-detail.editing.edit-saved-toast",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "토스트가 합계 줄 아래 — 메뉴 표 두 줄 · 합계 모두 보임(rv-r2-56 fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile.png",
+    "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile-min.png"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-no-menu.total-mismatch-confirm",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "390 「원래 합계는 18,000원, 메뉴 합은 10,000원이에요」 · 바탕 10,000원(rv-r2-48 fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile-min.png"
+   ]
+  },
+  {
+   "target": "visit-detail.default.place-changed-toast",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "사용성 4: 식당은 들기름막국수인데 사진 · 메뉴가 평양냉면 그대로(rv-r2-40 not-fixed)",
+   "files": [
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile-min.png"
+   ]
+  },
+  {
+   "target": "register-confirm.find-place",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "안내 「…식당을 / 정하지 못한 방문으로 남아요」 두 크기 구 단위. 「가장 가까워요」는 48m 한 곳(rv-r2-53 fixed)",
+   "files": [
+    "design/04-build/captures/register-confirm--find-place@mobile.png",
+    "design/04-build/captures/register-confirm--find-place@mobile-min.png"
+   ]
+  },
+  {
+   "target": "register-confirm.no-candidates",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "사진 위치 「서울 마포구 연남동 근처」, 이어서 연 찾기 목록 1.7~3.5km(rv-r2-50 fixed)",
+   "files": [
+    "design/04-build/captures/register-confirm--no-candidates@mobile.png",
+    "design/04-build/captures/register-confirm--no-candidates@mobile-min.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-50-find-from-no-candidates@mobile-min.png"
+   ]
+  },
+  {
+   "target": "receipt.result.replace-confirm",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "360 「을지면옥 · 8월 19일 / 방문에 이미 메뉴가 있어요」 구 단위(rv-r2-27 fixed)",
+   "files": [
+    "design/04-build/captures/receipt--result--replace-confirm@mobile.png",
+    "design/04-build/captures/receipt--result--replace-confirm@mobile-min.png"
+   ]
+  },
+  {
+   "target": "receipt.result-for-visit.receipt-attached-toast",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "합계 줄이 토스트 위로 보임. F3-picker 의 「토스트 전 스크롤」은 흐름 몫 — 2라운드와 같음",
+   "files": [
+    "design/04-build/captures/receipt--result-for-visit--receipt-attached-toast@mobile.png",
+    "design/04-build/captures/receipt--result-for-visit--receipt-attached-toast@mobile-min.png"
+   ]
+  },
+  {
+   "target": "scan.loading",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "27/42 · 64% · 찾은 7건 일치, 막대 = 숫자. 사용성 4: 진행 시작 한 프레임 숫자가 「-1%」(V7S-002, 4회 중 3회)",
+   "files": [
+    "design/04-build/captures/scan--loading@mobile.png",
+    "design/04-build/captures/scan--loading@mobile-min.png"
+   ]
+  },
+  {
+   "target": "scan.done",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "42장 · 11건 · 7곳 · +7 썸네일 · 확인 필요 1건 — 문장 꺾임 정상",
+   "files": [
+    "design/04-build/captures/scan--done@mobile.png",
+    "design/04-build/captures/scan--done@mobile-min.png"
+   ]
+  },
+  {
+   "target": "onboarding.page-2",
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "정지 화면 2라운드와 같음(밀도 4 아래 빈 면). 사용성 4 는 쪽 넘김 빈 프레임(rv-r2-26) — 움직임 몫이라 프레임으로 다시 보지 않아 2라운드 값 유지",
+   "files": [
+    "design/04-build/captures/onboarding--page-2@mobile.png",
+    "design/04-build/captures/onboarding--page-2@mobile-min.png"
+   ]
+  }
+ ],
+ "carried": [
+  {
+   "target": "onboarding.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "onboarding 은 crossfade(쪽 넘김 움직임)만 바뀜 — 정지 캡처 배치 · 문구 같음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "onboarding.page-3",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "onboarding 은 crossfade(쪽 넘김 움직임)만 바뀜 — 정지 캡처 배치 · 문구 같음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "onboarding.permission-denied",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "onboarding 은 crossfade(쪽 넘김 움직임)만 바뀜 — 정지 캡처 배치 · 문구 같음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "login.default.app-soon-login",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "login 로딩은 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "login.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "login 로딩은 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "scan.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "scan 다른 상태는 progress · crossfade 변경과 무관(정지 화면) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "scan.default.app-soon-scan-all",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "scan 다른 상태는 progress · crossfade 변경과 무관(정지 화면) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "scan.done-first-saved",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "scan 다른 상태는 progress · crossfade 변경과 무관(정지 화면) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "scan.done-first-saved.export-note-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "scan 다른 상태는 progress · crossfade 변경과 무관(정지 화면) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "scan.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "scan 다른 상태는 progress · crossfade 변경과 무관(정지 화면) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "home.default.upload-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "home 겹침 · 오류 · 빈 상태는 States 뼈대 · PhotoSlot 변경과 무관. home.needs-check 360 은 열어 봄(변화 없음, 2건 vs 1건은 rv-r2-40) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "home.needs-check",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "home 겹침 · 오류 · 빈 상태는 States 뼈대 · PhotoSlot 변경과 무관. home.needs-check 360 은 열어 봄(변화 없음, 2건 vs 1건은 rv-r2-40) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "home.demo-edited",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "home 겹침 · 오류 · 빈 상태는 States 뼈대 · PhotoSlot 변경과 무관. home.needs-check 360 은 열어 봄(변화 없음, 2건 vs 1건은 rv-r2-40) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "home.demo-edited.demo-exit-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "home 겹침 · 오류 · 빈 상태는 States 뼈대 · PhotoSlot 변경과 무관. home.needs-check 360 은 열어 봄(변화 없음, 2건 vs 1건은 rv-r2-40) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "home.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "home 겹침 · 오류 · 빈 상태는 States 뼈대 · PhotoSlot 변경과 무관. home.needs-check 360 은 열어 봄(변화 없음, 2건 vs 1건은 rv-r2-40) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "home.error",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "home 겹침 · 오류 · 빈 상태는 States 뼈대 · PhotoSlot 변경과 무관. home.needs-check 360 은 열어 봄(변화 없음, 2건 vs 1건은 rv-r2-40) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "home.error.export-now-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "home 겹침 · 오류 · 빈 상태는 States 뼈대 · PhotoSlot 변경과 무관. home.needs-check 360 은 열어 봄(변화 없음, 2건 vs 1건은 rv-r2-40) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "register-confirm.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "register-confirm 다른 상태는 FindPlace 목록(rv-r2-53 · 54)과 무관 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "register-confirm.default.place-set-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "register-confirm 다른 상태는 FindPlace 목록(rv-r2-53 · 54)과 무관 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "register-confirm.default.left-unmatched-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "register-confirm 다른 상태는 FindPlace 목록(rv-r2-53 · 54)과 무관 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "register-confirm.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "register-confirm 다른 상태는 FindPlace 목록(rv-r2-53 · 54)과 무관 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "register-confirm.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "register-confirm 다른 상태는 FindPlace 목록(rv-r2-53 · 54)과 무관 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "register-confirm.change-no-others",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "register-confirm 다른 상태는 FindPlace 목록(rv-r2-53 · 54)과 무관 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "register-confirm.find-place-empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "register-confirm 다른 상태는 FindPlace 목록(rv-r2-53 · 54)과 무관 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.default.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.default.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.default.delete-done-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 4
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.export-note-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched-kept",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched-kept.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.unmatched-kept.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.save-blocked",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.save-blocked.export-now-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.save-blocked-export-failed",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.save-blocked-export-failed.export-failed-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.first-saved",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.first-saved.export-note-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing.leave-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing.edit-line-removed-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing.date-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing.time-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing-no-menu",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing-no-menu.date-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing-no-menu.time-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "visit-detail.editing-invalid.date-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "visit-detail 이 칸은 Reader swap · Editor 오류 · 날짜 시트 변경이 닿지 않는 칸(다른 상태 · 겹침) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.camera",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.camera-starting",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.camera-review",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.camera-unavailable",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.camera-dismissed",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.camera-unavailable-no-device",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.camera-unavailable-unsupported",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result.visit-picker",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result.thumb-zoom",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result-for-visit",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result-for-visit.replace-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result-for-visit.thumb-zoom",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result-row-edit",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.result-row-edit.thumb-zoom",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "receipt.error",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "receipt 카메라 · 결과 화면 전용 변경 없음(rv-r2-49 는 전환 오류 처리만). 공통 ResultToast 는 receipt-attached-toast 만 닿아 그 칸은 다시 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "search.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "search 빈 · 기본 · 결과는 peekRecent(첫 그리기 시점)만 바뀜 — 정지 배치 같음. search.results 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "search.results",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "search 빈 · 기본 · 결과는 peekRecent(첫 그리기 시점)만 바뀜 — 정지 배치 같음. search.results 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "search.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "search 빈 · 기본 · 결과는 peekRecent(첫 그리기 시점)만 바뀜 — 정지 배치 같음. search.results 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "place-detail.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "place-detail 다른 상태는 뼈대 변경과 무관. default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "place-detail.default.share-card",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "place-detail 다른 상태는 뼈대 변경과 무관. default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "place-detail.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "place-detail 다른 상태는 뼈대 변경과 무관. default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "place-detail.share-fallback",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "place-detail 다른 상태는 뼈대 변경과 무관. default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "settings.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "settings 전용 변경 없음 — router 스크롤 복원(rv-r2-51)은 서버에서 따로 확인(fixed). 정지 배치 · 문구 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "settings.default.export-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "settings 전용 변경 없음 — router 스크롤 복원(rv-r2-51)은 서버에서 따로 확인(fixed). 정지 배치 · 문구 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "settings.default.delete-all-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "settings 전용 변경 없음 — router 스크롤 복원(rv-r2-51)은 서버에서 따로 확인(fixed). 정지 배치 · 문구 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "settings.default.delete-all-final",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "settings 전용 변경 없음 — router 스크롤 복원(rv-r2-51)은 서버에서 따로 확인(fixed). 정지 배치 · 문구 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "settings.default.app-soon-notification",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "settings 전용 변경 없음 — router 스크롤 복원(rv-r2-51)은 서버에서 따로 확인(fixed). 정지 배치 · 문구 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "settings.default.delete-all-done-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "settings 전용 변경 없음 — router 스크롤 복원(rv-r2-51)은 서버에서 따로 확인(fixed). 정지 배치 · 문구 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "settings.default.export-before-delete-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "settings 전용 변경 없음 — router 스크롤 복원(rv-r2-51)은 서버에서 따로 확인(fixed). 정지 배치 · 문구 변경 없음 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "policy-document.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 4,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "목차 머리 눌림 · 올림 면(rv-r2-52)은 누름 상태라 정지 캡처에 안 보임 — 움직임 몫. 장문 줄바꿈은 묶기 대상 아님(build-log). policy-document.default 390 캡처는 열어 봄(배치 변화 없음) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "policy-document.terms",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "목차 머리 눌림 · 올림 면(rv-r2-52)은 누름 상태라 정지 캡처에 안 보임 — 움직임 몫. 장문 줄바꿈은 묶기 대상 아님(build-log). policy-document.default 390 캡처는 열어 봄(배치 변화 없음) · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.default.pin-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.locate-denied",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.locate-denied.location-denied",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.locate-unsupported",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.locate-unsupported.location-unsupported-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.locate-out-of-range",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.locate-out-of-range.location-out-of-range-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "map.error",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "map 전용 파일 변경 없음(수정 파일 목록에 map 없음). 공통 router · useApi 는 전환 · 스크롤 복원만, app.css 는 terms-note 링크 넓힘 · 목차 머리만 바꿈 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "revisit-notification.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "알림 화면 전용 파일 변경 없음. 공통 부품 변경은 전환 · 스크롤 · 사진 자리 바탕뿐 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "revisit-notification.default.notification-actions",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "알림 화면 전용 파일 변경 없음. 공통 부품 변경은 전환 · 스크롤 · 사진 자리 바탕뿐 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "revisit-notification.rated",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "알림 화면 전용 파일 변경 없음. 공통 부품 변경은 전환 · 스크롤 · 사진 자리 바탕뿐 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "nearby.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "reason": "nearby 다른 상태는 뼈대 변경과 무관. nearby.default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "nearby.ask-location",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "nearby 다른 상태는 뼈대 변경과 무관. nearby.default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "nearby.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "nearby 다른 상태는 뼈대 변경과 무관. nearby.default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "nearby.no-location",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "nearby 다른 상태는 뼈대 변경과 무관. nearby.default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  },
+  {
+   "target": "nearby.no-places",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "reason": "nearby 다른 상태는 뼈대 변경과 무관. nearby.default 390 은 대조로 열어 봄 · content.ts 줄바꿈 묶기는 모든 문장에 닿을 수 있으나 이 칸은 이번에 다시 매기지 않음(속도 요청 범위) — 2라운드 값 유지"
+  }
+ ],
+ "verify": [
+  {
+   "id": "rv-r2-44",
+   "severity": "Major",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-44--login--default@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-44--login--default@mobile-min--audit.json",
+    "design/05-review/quality-r2/verify3/evidence/V7S-44-login@mobile-min.png"
+   ],
+   "note": "서버에서 두 크기 × 두 링크 × 글자 왼쪽 10% · 가운데 · 오른쪽 90% 를 실제로 눌러 열린 주소 확인 — 이용약관 6/6 → /policy-document?doc=terms, 처리방침 6/6 → /policy-document. 링크 칸 이용약관 52×18 · 처리방침 108.6×18(measure). 누름 칸 크기는 V7S-001"
+  },
+  {
+   "id": "rv-r2-23",
+   "severity": "Major",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-23--visit-detail--unmatched@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-23--visit-detail--unmatched@mobile-min--audit.json",
+    "design/05-review/quality-r2/verify3/evidence/V7S-23-keep-0@mobile.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-23-keep-1@mobile.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-23-undo-1@mobile-reduce.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-23-undo-2@mobile.png"
+   ],
+   "note": "식당 없이 두기 · 되돌리기 각각 누른 뒤 약 900ms 매 프레임(약 57프레임) 조상까지 곱한 투명도: 사진 1 · 이름 1 (390 · 360 · 움직임 줄이기). view-transition 애니메이션 0. 바뀐 덩어리(안내 문장 · 식당 정하기 상자)만 0→1. 메뉴 표는 이 상태에 없음(「메뉴 기록 없음」 줄은 프레임 이미지에서 그대로 보임)"
+  },
+  {
+   "id": "rv-r2-23 (하단 바 높이 d4)",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "note": "build-log 「못 한 것」. 프레임 이미지에서 토스트가 바 높이 바뀜에 따라 자리를 옮김"
+  },
+  {
+   "id": "rv-r2-03",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "주소로 첫 열기(nearby · home · place-detail, 390): 뼈대 요소는 2~3프레임 DOM 에 있으나 보이는 프레임 0"
+  },
+  {
+   "id": "rv-r2-19",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "캡처: 사진 없는 썸네일 · 그림 자리 모두 종이색 바탕(home · search · nearby). 로딩 중 d3 나타남은 움직임 몫이라 프레임으로 보지 않음"
+  },
+  {
+   "id": "rv-r2-20",
+   "severity": "Minor",
+   "status": "partial",
+   "note": "home · nearby · place-detail 뼈대는 실제와 같음. search 뼈대 식당 구역에 썸네일 네모가 있으나 실제 식당 줄은 썸네일 없음(States.tsx SkeletonSearchResults 가 SkeletonRows 사용)"
+  },
+  {
+   "id": "rv-r2-21",
+   "severity": "Minor",
+   "status": "partial",
+   "note": "기록함 → 검색 처음: 주소 바뀐 뒤 약 216ms 뒤 최근 검색어 · 최근 기록이 함께 나타남(두 크기). 두 번째 들어가기: 최근 검색어 약 83ms · 최근 기록 약 160ms 뒤 — 첫 프레임은 아님"
+  },
+  {
+   "id": "rv-r2-22",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "note": "build-log 「못 한 것」 — 확인만"
+  },
+  {
+   "id": "rv-r2-27",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "login.migrate · visit-detail.unmatched · auto-decided · find-place · receipt replace-confirm 두 크기 구 단위 꺾임. 새 꺾임 1곳은 V7S-003(home 확인 필요 상자 360)"
+  },
+  {
+   "id": "rv-r2-28",
+   "severity": "Minor",
+   "status": "not-fixed",
+   "note": "「토스트 전에 스크롤 끝내기」 남은 몫 — build-log 「못 한 것」. 캡처 receipt-attached-toast 는 합계가 토스트 위로 보임"
+  },
+  {
+   "id": "rv-r2-31",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "프레임마다 막대 aria-valuenow = 숫자, 예시 27/42 = 64% · 7/11 일치. 시작 한 프레임 「-1%」 새 결함은 V7S-002"
+  },
+  {
+   "id": "rv-r2-39",
+   "severity": "Polish",
+   "status": "not-fixed",
+   "note": "build-log 「못 한 것」 — no-candidates 수첩 + 돋보기 그대로"
+  },
+  {
+   "id": "rv-r2-40",
+   "severity": "Polish",
+   "status": "not-fixed",
+   "note": "place-changed-toast: 들기름막국수인데 평양냉면 사진 · 메뉴. home 확인 필요 1건 vs needs-check 2건"
+  },
+  {
+   "id": "rv-r2-45",
+   "severity": "Minor",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify3/evidence/V7S-45-time-error@mobile.png",
+    "design/05-review/quality-r2/verify3/evidence/V7S-45-time-error@mobile-min.png"
+   ],
+   "note": "시계 2026-08-19 10:00 KST · 12:20 확인: 「지금보다 늦은 시각은 넣을 수 없어요」 두 칸 줄 아래 한 줄 · 시각 칸 붉은 테두리 · aria-invalid true(두 크기)"
+  },
+  {
+   "id": "rv-r2-47",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "시계 11/12: 8월에서 「다음 달」 3번 → 11월에서 비활성(두 크기)"
+  },
+  {
+   "id": "rv-r2-48",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "390 · 360 캡처 「메뉴 합은 10,000원」 · 바탕 10,000원"
+  },
+  {
+   "id": "rv-r2-50",
+   "severity": "Polish",
+   "status": "fixed",
+   "note": "0곳 사진 「서울 마포구 연남동 근처」 → 찾기 목록 1.7~3.5km 로 위치와 맞음"
+  },
+  {
+   "id": "rv-r2-51",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "설정 300 → 처리방침 → 뒤로: 돌아온 뒤 모든 프레임 300(두 크기)"
+  },
+  {
+   "id": "rv-r2-53",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "찾기 목록 「가장 가까워요」는 48m 한 곳만(50m 안)"
+  },
+  {
+   "id": "rv-r2-55",
+   "severity": "Minor",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify3/evidence/V7S-55-time-sheet-clock@mobile.png"
+   ],
+   "note": "시계 오늘: 안내 「오늘은 지금 이후 시각을 고르면 저장할 수 없어요」 — 휠이 고르게 두고 저장에서 막는 동작과 맞음"
+  },
+  {
+   "id": "rv-r2-56",
+   "severity": "Minor",
+   "status": "fixed",
+   "note": "edit-saved-toast 두 크기: 토스트가 합계 줄 아래, 메뉴 표 · 합계 모두 보임"
+  }
+ ],
+ "deferred": [
+  {
+   "id": "rv-r2-26",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-29",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-30",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-43",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-46",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-49",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-52",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-54",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-57",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  },
+  {
+   "id": "rv-r2-58",
+   "reason": "움직임(M) · 흐름(F) 몫 — 정지 화면으로 판정할 수 없어 S 에서 판정하지 않음"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V7S-001",
+   "target": "login.default",
+   "size": "both",
+   "area": "touch",
+   "severity": "Minor",
+   "tags": [
+    "law:피츠의 법칙",
+    "usability:정확성"
+   ],
+   "finding": "동의 문장의 두 링크가 이제 각자 문서를 열지만, 누름 칸이 글자 칸 높이 18 에 위아래 넓힘을 조금만 더한 크기다(이용약관 52×18 · 처리방침 108.6×18 — 측정: design/04-build/evidence/rv-r2-44--login--default@mobile--audit.json). 두 링크가 위아래 줄로 붙어 있어 손가락으로는 옆 줄 · 빈 곳을 누르기 쉽다",
+   "suggestion": "두 링크를 문장 아래 각각 누름 높이 x11 이상의 줄(또는 간격을 둔 두 텍스트 버튼)로 빼거나, 줄 높이를 키워 위아래 넓힘을 겹치지 않는 선에서 늘린다",
+   "owner": "prototype-builder"
+  },
+  {
+   "id": "V7S-002",
+   "target": "scan.loading",
+   "size": "both",
+   "area": "number",
+   "severity": "Minor",
+   "tags": [
+    "usability:정확성",
+    "ui-detail:I"
+   ],
+   "finding": "진행 시작 직후 한 프레임 숫자가 「-1%」로 그려진다(서버 4회 중 3회 · 390 · 360, 같은 프레임 막대 aria-valuenow 0). useTween 이 rAF 시각이 시작 시각보다 앞선 프레임에서 진행률을 음수로 계산(scan/index.tsx 39행 p 가 0 아래)",
+   "suggestion": "p 를 Math.max(0, …) 로 0~1 사이에 묶는다",
+   "owner": "prototype-builder"
+  },
+  {
+   "id": "V7S-003",
+   "target": "home.default",
+   "size": "mobile-min",
+   "area": "wrap",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:G",
+    "writing:원칙1"
+   ],
+   "finding": "rv-r2-27 줄바꿈 묶기로 「아직」이 뒤 낱말에 붙으면서 360 확인 필요 상자가 「식당을 아직 정하지 / 못한 방문이에요」로 꺾여 「정하지 못한」이 갈린다(전에는 「아직 / 정하지 못한」). 같은 뜻의 find-place 안내는 「식당을 / 정하지 못한 방문으로」로 묶여 두 곳이 다르다",
+   "suggestion": "「정하지 못한」(본용언 + 부정 보조 용언)도 묶음 대상에 넣어 「식당을 / 아직 정하지 못한 방문이에요」로 꺾이게",
+   "owner": "prototype-builder"
+  }
+ ]
+}

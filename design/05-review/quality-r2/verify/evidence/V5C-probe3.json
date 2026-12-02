@@ -1,0 +1,120 @@
+{
+ "/place-detail?state=default mobile": {
+  "scrollTop": 200,
+  "past": "false",
+  "icon": [
+   22,
+   16
+  ],
+  "svgColor": "rgb(34, 32, 28)",
+  "svgOpacity": "1",
+  "hit": "svg.seed-icon",
+  "hitInsideBtn": true,
+  "bg": {
+   "z": "auto",
+   "pos": "absolute",
+   "op": "0.375",
+   "pe": "none",
+   "bgc": "rgb(255, 253, 248)"
+  },
+  "row": {
+   "z": "auto",
+   "pos": "relative",
+   "op": "1",
+   "pe": "auto",
+   "bgc": "rgba(0, 0, 0, 0)"
+  },
+  "title": null,
+  "backWorks": "http://localhost:5279/home"
+ },
+ "/place-detail?state=default mobile-min": {
+  "scrollTop": 177,
+  "past": "true",
+  "icon": [
+   17,
+   12
+  ],
+  "svgColor": "rgb(34, 32, 28)",
+  "svgOpacity": "1",
+  "hit": "svg.seed-icon",
+  "hitInsideBtn": true,
+  "bg": {
+   "z": "auto",
+   "pos": "absolute",
+   "op": "1",
+   "pe": "none",
+   "bgc": "rgb(255, 253, 248)"
+  },
+  "row": {
+   "z": "auto",
+   "pos": "relative",
+   "op": "1",
+   "pe": "auto",
+   "bgc": "rgba(0, 0, 0, 0)"
+  },
+  "title": null,
+  "backWorks": "http://localhost:5279/home"
+ },
+ "/visit-detail/v1?state=default mobile": {
+  "scrollTop": 396,
+  "past": "true",
+  "icon": [
+   17,
+   16
+  ],
+  "svgColor": "rgb(34, 32, 28)",
+  "svgOpacity": "1",
+  "hit": "svg.seed-icon",
+  "hitInsideBtn": true,
+  "bg": {
+   "z": "auto",
+   "pos": "absolute",
+   "op": "1",
+   "pe": "none",
+   "bgc": "rgb(255, 253, 248)"
+  },
+  "row": {
+   "z": "auto",
+   "pos": "relative",
+   "op": "1",
+   "pe": "auto",
+   "bgc": "rgba(0, 0, 0, 0)"
+  },
+  "title": [
+   "을지면옥",
+   65
+  ],
+  "backWorks": "http://localhost:5279/home"
+ },
+ "/visit-detail/v1?state=default mobile-min": {
+  "scrollTop": 373,
+  "past": "true",
+  "icon": [
+   17,
+   12
+  ],
+  "svgColor": "rgb(34, 32, 28)",
+  "svgOpacity": "1",
+  "hit": "svg.seed-icon",
+  "hitInsideBtn": true,
+  "bg": {
+   "z": "auto",
+   "pos": "absolute",
+   "op": "1",
+   "pe": "none",
+   "bgc": "rgb(255, 253, 248)"
+  },
+  "row": {
+   "z": "auto",
+   "pos": "relative",
+   "op": "1",
+   "pe": "auto",
+   "bgc": "rgba(0, 0, 0, 0)"
+  },
+  "title": [
+   "을지면옥",
+   65
+  ],
+  "backWorks": "http://localhost:5279/home"
+ }
+}

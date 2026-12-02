@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "V2A-appsoon",
+  "phase": "audit",
+  "screen": "login",
+  "state": "default",
+  "overlay": "app-soon-login",
+  "url": "/login?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:12:14.104Z",
+  "screenshot": "design/04-build/evidence/V2A-appsoon--login--default--app-soon-login@mobile--audit.png",
+  "elements": [
+    {
+      "selector": ".confirm-dialog__title",
+      "index": 0,
+      "tag": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "text": "앱 출시 준비중이에요",
+      "disabled": false,
+      "rect": {
+        "x": 39.5,
+        "y": 346,
+        "width": 311,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 45.5,
+            "y": 357
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 35.5,
+            "y": 357
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": ".confirm-dialog__body",
+      "index": 0,
+      "tag": "p#_r_2_-description.seed-content-dialog__description.seed-content-dialog__description--size_medium",
+      "text": "지금은 계정 없이 쓰는 중이에요. 기록은 이 브라우저에 그대로 남아요",
+      "disabled": false,
+      "rect": {
+        "x": 39.5,
+        "y": 376,
+        "width": 311,
+        "height": 38
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "p#_r_2_-description.seed-content-dialog__description.seed-content-dialog__description--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 45.5,
+            "y": 395
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 35.5,
+            "y": 395
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=app-soon-close]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "text": "닫기",
+      "disabled": false,
+      "rect": {
+        "x": 39.5,
+        "y": 446,
+        "width": 311,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 45.5,
+            "y": 472
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 35.5,
+            "y": 472
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 16,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "[data-testid=app-soon-dialog]",
+      "index": 0,
+      "tag": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium",
+      "text": "앱 출시 준비중이에요 지금은 계정 없이 쓰는 중이에요. 기록은 이 브라우",
+      "disabled": false,
+      "rect": {
+        "x": 19.5,
+        "y": 322,
+        "width": 351,
+        "height": 200
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "body"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 25.5,
+            "y": 422
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 15.5,
+            "y": 422
+          },
+          "rgb": "rgb(76, 75, 73)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 8.57
+      }
+    }
+  ]
+}

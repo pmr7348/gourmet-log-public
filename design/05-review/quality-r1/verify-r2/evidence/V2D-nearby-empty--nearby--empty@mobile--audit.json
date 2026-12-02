@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "V2D-nearby-empty",
+  "phase": "audit",
+  "screen": "nearby",
+  "state": "empty",
+  "overlay": null,
+  "url": "/nearby?state=empty",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:12:55.499Z",
+  "screenshot": "design/04-build/evidence/V2D-nearby-empty--nearby--empty@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "text=1km 안에는 가본 식당이 없어요",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t6Bold",
+      "text": "1km 안에는 가본 식당이 없어요",
+      "disabled": false,
+      "rect": {
+        "x": 64.8,
+        "y": 288,
+        "width": 260.4,
+        "height": 24
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t6Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 70.8,
+            "y": 300
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 60.8,
+            "y": 300
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "text=가장 가까운 가본 식당",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t4Bold",
+      "text": "가장 가까운 가본 식당",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 338,
+        "width": 140.8,
+        "height": 18
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 347
+          },
+          "rgb": "rgb(208, 204, 198)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 347
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.57
+      }
+    },
+    {
+      "selector": "[data-testid=open-nearest-place]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "text": "가장 가까운 곳 보기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 776,
+        "width": 356,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralSolid",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.bottom-bar"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 802
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 802
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 16,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "[data-testid=nearest-place]",
+      "index": 0,
+      "tag": "button.press.focusable",
+      "text": "부촌육회 메뉴 기록 없음 1번 방문 평가 없음 2.4km",
+      "disabled": false,
+      "rect": {
+        "x": 1,
+        "y": 374,
+        "width": 388,
+        "height": 97
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 7,
+            "y": 422.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 393,
+            "y": 422.5
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ]
+}

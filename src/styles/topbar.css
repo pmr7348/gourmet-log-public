@@ -1,0 +1,180 @@
+/* ── 상단 영역(GNB) 고정 (design-rules 13-14) ─────────────────────────────
+   sticky top:0 · 쌓임 1(본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5) · 전환은 즉시(transition 없음) */
+.top-sentinel {
+  flex: none;
+  height: 1px;
+  margin-bottom: calc(1px * -1);
+  pointer-events: none;
+}
+
+.screen-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  box-sizing: border-box;
+  padding-top: var(--seed-safe-area-top, 0px);
+  background: var(--seed-color-bg-layer-default);
+}
+
+/* 아래 경계 1px — 맨 위에서는 색만 투명(자리는 늘 있어 높이가 흔들리지 않는다). 바 높이에는 더하지 않는다(높이 390 = 56 · 360 = 48) */
+.screen-top-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--seed-color-bg-transparent);
+  pointer-events: none;
+}
+
+/* 예시 띠 바로 아래에 붙는다 (문서가 스크롤하는 화면 — 하단 바 화면은 틀 안에서 스크롤해 띠 밖) */
+.demo-on .app-frame:not(.app-frame--bar) .screen-top-bar {
+  top: var(--seed-dimension-x12);
+}
+
+.screen-top-bar[data-scrolled="true"]::after {
+  background: var(--seed-color-stroke-neutral-muted);
+}
+
+.screen-top-bar__row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--seed-dimension-x14);
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter);
+  gap: var(--seed-dimension-x1);
+}
+
+@media (max-width: 389px) {
+  .screen-top-bar__row {
+    height: var(--seed-dimension-x12);
+  }
+}
+
+.screen-top-bar__title {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+
+.screen-top-bar__search {
+  padding: 0 var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x2);
+}
+
+/* 눌림 영역 x12 — 아이콘은 본문 왼쪽(오른쪽) 선에 맞춘다.
+   SEED 버튼 기본 규칙(클래스 하나 · 뒤에 읽힘)이 padding · min-width 를 되돌리므로 클래스 둘 이상 선택자로 이기고, 안쪽 여백은 SEED 박스 변수까지 0 으로 둔다 (rv-q80) */
+.screen-top-bar__row .top-btn.top-btn {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--seed-dimension-x12);
+  min-width: var(--seed-dimension-x12);
+  min-height: var(--seed-dimension-x12);
+  padding: 0;
+  --seed-box-padding-left: 0px;
+  --seed-box-padding-right: 0px;
+  --seed-box-padding-top: 0px;
+  --seed-box-padding-bottom: 0px;
+}
+
+.screen-top-bar__row .top-btn.top-btn--first {
+  margin-inline-start: calc(var(--seed-dimension-x3) * -1);
+}
+
+.screen-top-bar__row .top-btn.top-btn--last {
+  margin-inline-end: calc(var(--seed-dimension-x3) * -1);
+}
+
+.top-circle {
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x10);
+  height: var(--seed-dimension-x10);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-bg-transparent);
+}
+
+/* 사진으로 시작하는 상세 — 사진이 맨 위에서 시작하고 바가 그 위에 겹친다 */
+.screen-top-bar[data-variant="photo-detail"] {
+  background: var(--seed-color-bg-transparent);
+  margin-bottom: calc((var(--seed-dimension-x14) + var(--seed-safe-area-top, 0px)) * -1);
+}
+
+@media (max-width: 389px) {
+  .screen-top-bar[data-variant="photo-detail"] {
+    margin-bottom: calc((var(--seed-dimension-x12) + var(--seed-safe-area-top, 0px)) * -1);
+  }
+}
+
+.screen-top-bar[data-variant="photo-detail"] .screen-top-bar__row .top-btn.top-btn--first {
+  margin-inline-start: calc(var(--seed-dimension-x1) * -1);
+}
+
+.screen-top-bar[data-variant="photo-detail"] .screen-top-bar__row .top-btn.top-btn--last {
+  margin-inline-end: calc(var(--seed-dimension-x1) * -1);
+}
+
+/* 원형 바탕은 따로 둔 span(top-circle__bg)에 그려 투명도를 바탕에만 건다 — 아이콘은 늘 보인다 (rv-r2-02) */
+.screen-top-bar[data-variant="photo-detail"] .top-circle {
+  position: relative;
+  isolation: isolate;
+}
+
+.top-circle__bg {
+  display: none;
+}
+
+.screen-top-bar[data-variant="photo-detail"] .top-circle__bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-bg-layer-default);
+  box-shadow: var(--seed-shadow-s1);
+}
+
+.screen-top-bar[data-variant="photo-detail"] .top-btn:is(:active, [data-active]) .top-circle__bg {
+  background: var(--seed-color-bg-layer-default-pressed);
+}
+
+.screen-top-bar[data-variant="photo-detail"][data-past="true"] {
+  background: var(--seed-color-bg-layer-default);
+}
+
+.screen-top-bar[data-variant="photo-detail"][data-past="true"] .top-circle__bg {
+  display: none;
+}
+
+/* 아이콘이 가로 x2 옮겨 간 만큼 바 제목도 같이 (뒤로 아이콘 오른쪽 x65 → x57 · V5B-005) */
+@media (prefers-reduced-motion: no-preference) {
+  .screen-top-bar[data-variant="photo-detail"] .screen-top-bar__title {
+    margin-inline-start: calc(var(--seed-dimension-x2) * -1);
+  }
+}
+
+/* 제목 한 줄 — 끝 낱말은 자리를 먼저 차지하고 앞부분이 말줄임 */
+.top-title {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.top-title__head {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.top-title__tail {
+  flex: none;
+}
+
+/* 앵커로 스크롤할 때 상단 바에 가리지 않게 */
+.scroll-anchor,
+.app-frame [aria-invalid="true"] {
+  scroll-margin-top: calc(var(--seed-dimension-x14) + var(--seed-safe-area-top, 0px) + var(--seed-dimension-x2));
+}

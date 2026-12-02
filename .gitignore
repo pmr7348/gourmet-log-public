@@ -1,0 +1,29 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+.vercel
+
+# 용량 큰 검수 산출물 — 깃허브에 올리지 않는다 (내 컴퓨터에만 둔다)
+design/04-build/captures/**/*.png
+design/04-build/evidence/**/*.png
+design/04-build/**/*.webm
+design/04-build/**/*.mp4
+design/05-review/**/*.png
+design/05-review/**/*.jpg
+design/05-review/**/*.webm
+design/05-review/**/*.mp4
+design/05-review/**/*.gif
+design/assets-src/**/*.log
+video/**/renders/
+video/**/final/*.mp4
+x/
+
+# 수퍼베이스 CLI 임시 파일
+supabase/.temp
+
+# 비밀 키 파일은 절대 올리지 않는다
+.env
+.env.*
+!.env.example

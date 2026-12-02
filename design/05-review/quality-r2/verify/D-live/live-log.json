@@ -1,0 +1,41 @@
+{
+  "note": "묶음 D 검증용 개발 서버(http://localhost:5279) 실시간 관찰 기록 — 스크립트 live.mjs · live2.mjs · live3.mjs (같은 폴더). 390×844 · Chromium(Playwright). 시간은 rAF 표본 기준(참고 증거, measure 아님)",
+  "codeHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+  "revisitRate": {
+    "how": "펼침 → rate-good 클릭 뒤 1.5초 동안 매 프레임 기록",
+    "changes": [
+      { "t": 2, "skeleton": 0, "rated": false, "actions": true, "blank": false },
+      { "t": 33, "skeleton": 0, "rated": true, "actions": false, "blank": false }
+    ],
+    "sealImageDecode": [
+      { "t": 1, "img": false },
+      { "t": 31, "img": true, "decoded": false },
+      { "t": 232, "img": true, "decoded": true }
+    ],
+    "frames": ["rate-000.png", "rate-050.png", "rate-120.png", "rate-250.png", "rate-500.png"]
+  },
+  "notificationExpandIcons": [
+    { "t": 1, "icons": 0, "decoded": 0 },
+    { "t": 10, "icons": 3, "decoded": 0 },
+    { "t": 178, "icons": 3, "decoded": 3 }
+  ],
+  "pinSheet": {
+    "backdropElements": 0,
+    "sheetTopBefore": 620,
+    "afterMapTap_60_450": 620,
+    "afterEscape": "닫힘(요소 없음)",
+    "closeButtonInSheet": false,
+    "frames": ["pin-after-maptap.png", "pin-after-esc.png"]
+  },
+  "radar": {
+    "frames": "radar-{0000,0080,0160,0260,0400,0700,1500,3000}.png · reduced 는 radar-reduced-*.png",
+    "md5": { "radar-0700": "baaa12d6…", "radar-1500": "baaa12d6…", "radar-3000": "baaa12d6…", "radar-reduced-0000": "617fa071…", "radar-reduced-3000": "baaa12d6…" },
+    "reading": "700ms 뒤 정지(세 장 같음). reduced 에뮬레이션에서도 0~160ms 에 원이 자람 — Playwright reducedMotion 이 <img> 안 SVG 문서까지 닿는지 불확실해 판정에 쓰지 않음"
+  },
+  "firstLoadSkeleton": [
+    { "url": "/nearby?state=default", "skeletonShownAt": 2152, "contentAt": 2196, "visibleMs": 44, "dataSkeletonWaitSeen": false },
+    { "url": "/nearby?state=default", "skeletonShownAt": 2205, "contentAt": 2260, "visibleMs": 55, "dataSkeletonWaitSeen": false },
+    { "url": "/map?state=default", "skeletonShownAt": 1841, "contentAt": 1882, "visibleMs": 41, "dataSkeletonWaitSeen": false }
+  ],
+  "reducedNearbySkeleton": "animation none (::before · ::after 포함)"
+}

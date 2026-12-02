@@ -1,0 +1,230 @@
+{
+ "search-default@short390@y0": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-default--y0@short390.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 388,
+   "h": 116
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgba(0, 0, 0, 0)",
+  "scrolled": "false",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 8,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 16
+  },
+  "title": null,
+  "scrollers": []
+ },
+ "search-default@short390@y150": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-default--y150@short390.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 388,
+   "h": 116
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgb(216, 208, 195)",
+  "scrolled": "true",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 8,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 16
+  },
+  "title": null,
+  "scrollers": [
+   "HTML:27",
+   "HTML:27"
+  ]
+ },
+ "search-results@short390@y0": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-results--y0@short390.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 388,
+   "h": 116
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgba(0, 0, 0, 0)",
+  "scrolled": "false",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 8,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 16
+  },
+  "title": null,
+  "scrollers": []
+ },
+ "search-results@short390@y250": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-results--y250@short390.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 388,
+   "h": 116
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgb(216, 208, 195)",
+  "scrolled": "true",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 8,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 16
+  },
+  "title": null,
+  "scrollers": [
+   "HTML:218",
+   "HTML:218"
+  ]
+ },
+ "search-default@short360@y0": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-default--y0@short360.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 358,
+   "h": 108
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgba(0, 0, 0, 0)",
+  "scrolled": "false",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 4,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 12
+  },
+  "title": null,
+  "scrollers": []
+ },
+ "search-default@short360@y150": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-default--y150@short360.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 358,
+   "h": 108
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgb(216, 208, 195)",
+  "scrolled": "true",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 4,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 12
+  },
+  "title": null,
+  "scrollers": [
+   "HTML:103",
+   "HTML:103"
+  ]
+ },
+ "search-results@short360@y0": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-results--y0@short360.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 358,
+   "h": 108
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgba(0, 0, 0, 0)",
+  "scrolled": "false",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 4,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 12
+  },
+  "title": null,
+  "scrollers": []
+ },
+ "search-results@short360@y250": {
+  "file": "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-results--y250@short360.png",
+  "bar": {
+   "x": 1,
+   "y": 0,
+   "w": 358,
+   "h": 108
+  },
+  "bg": "rgb(255, 253, 248)",
+  "line": "rgb(216, 208, 195)",
+  "scrolled": "true",
+  "past": "false",
+  "circleBg": "rgba(0, 0, 0, 0)",
+  "circleShadow": "none",
+  "circle": {
+   "x": 25,
+   "y": 4,
+   "w": 40,
+   "h": 40
+  },
+  "backIcon": {
+   "x": 33,
+   "y": 12
+  },
+  "title": null,
+  "scrollers": [
+   "HTML:250",
+   "HTML:250"
+  ]
+ }
+}

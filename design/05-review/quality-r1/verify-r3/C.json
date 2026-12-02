@@ -1,0 +1,554 @@
+{
+  "group": "C",
+  "round": 3,
+  "reviewedAt": "2026-11-08",
+  "captureHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "currentHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "imagesOpened": 34,
+  "imagesOpenedExtra": [
+    "design/04-build/captures/login--default--app-soon-login@mobile-min.png",
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll--place-detail--y260@mobile.png",
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll--place-detail--y260@mobile-min.png",
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll--settings--y60@mobile.png",
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll--settings--y30@mobile-min.png",
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll--search-results--y250@short360.png",
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll--policy-document--y0@mobile.png",
+    "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq29--search--default@mobile--audit.png"
+  ],
+  "scrollProbe": [
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll.json",
+    "design/05-review/quality-r1/verify-r3/evidence/C-scroll-search.json"
+  ],
+  "reviewed": [
+    {
+      "target": "search.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--default@mobile.png",
+        "design/04-build/captures/search--default@mobile-min.png"
+      ],
+      "note": "검색 칸까지 상단 고정(116/108). 칩 높이 36 으로 줄었지만 × 칸이 알약 안에서 48 폭을 차지해 360 에서 셋째 칩이 둘째 줄로(rv-q73 partial). 뒤로 아이콘 시작선 V3C-001"
+    },
+    {
+      "target": "search.results",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--results@mobile.png",
+        "design/04-build/captures/search--results@mobile-min.png"
+      ],
+      "note": "짧은 화면(390x520 · 360x480)에서 스크롤해 검색 칸 고정 · 구분선 확인(evidence C-scroll--search-results--y250@short*.png). 필터 탭은 함께 올라감(규칙대로). rv-q50 Polish 범위 밖 · V3C-001"
+    },
+    {
+      "target": "search.loading",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--loading@mobile.png",
+        "design/04-build/captures/search--loading@mobile-min.png"
+      ],
+      "note": "뼈대에 날짜 열 · 월 머리 · 필터 자리가 아직 없음(rv-q14 search 자리 not-fixed) · V3C-001"
+    },
+    {
+      "target": "search.empty",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--empty@mobile.png",
+        "design/04-build/captures/search--empty@mobile-min.png"
+      ],
+      "note": "「검색어 지우기」 먹색 전폭 · 뒤로 아이콘 V3C-001"
+    },
+    {
+      "target": "place-detail.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--default@mobile.png",
+        "design/04-build/captures/place-detail--default@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/C-scroll--place-detail--y260@mobile.png",
+        "design/05-review/quality-r1/verify-r3/evidence/C-scroll--place-detail--y260@mobile-min.png"
+      ],
+      "note": "사진이 맨 위에서 시작 · 종이 원(40, 그림자 s1). 360 은 사진을 지나면 종이 바탕 + 구분선 + 제목 「을지면옥」 한 줄(높이 22). 390 은 최대 스크롤 212 < 기준 236.5 라 끝까지 ①② 모양(규칙상 맞음). 원 왼쪽 x21(본문 선 17) V3C-001 · 360 끝에서 바 제목과 본문 이름 이중 V3C-003 · rv-q51 Polish 범위 밖"
+    },
+    {
+      "target": "place-detail.default.share-card",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--default--share-card@mobile.png",
+        "design/04-build/captures/place-detail--default--share-card@mobile-min.png"
+      ],
+      "note": "로고 배지 글자 뒤 빈 곳 없어짐(rv-q72 fixed). 시트가 열리면 상단 원 버튼이 딤에 덮임"
+    },
+    {
+      "target": "place-detail.loading",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--loading@mobile.png",
+        "design/04-build/captures/place-detail--loading@mobile-min.png"
+      ],
+      "note": "사진 뼈대 위 종이 원 뒤로 버튼(①)만"
+    },
+    {
+      "target": "place-detail.empty",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--empty@mobile.png",
+        "design/04-build/captures/place-detail--empty@mobile-min.png"
+      ],
+      "note": "뒤로만 · 제목 칸 비움(규칙대로). V3C-001"
+    },
+    {
+      "target": "place-detail.share-fallback",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--share-fallback@mobile.png",
+        "design/04-build/captures/place-detail--share-fallback@mobile-min.png"
+      ],
+      "note": "안내 상자 문장마다 한 줄(rv-q65 자리 fixed) · 로고 배지 fixed · V3C-001"
+    },
+    {
+      "target": "settings.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default@mobile.png",
+        "design/04-build/captures/settings--default@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/C-scroll--settings--y60@mobile.png",
+        "design/05-review/quality-r1/verify-r3/evidence/C-scroll--settings--y30@mobile-min.png"
+      ],
+      "note": "저장 안내 상자 문장마다 한 줄(rv-q65 fixed). 계정 줄 「로그인·회원가입」 muted + 「준비중」 배지 · 화살표 없음. 큰 제목이 지나가면 바에 「설정」(y60) · 구분선(y30부터). 사이 구간 V3C-004 · 뒤로 아이콘 V3C-001"
+    },
+    {
+      "target": "settings.default.export-toast",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--export-toast@mobile.png",
+        "design/04-build/captures/settings--default--export-toast@mobile-min.png"
+      ],
+      "note": "파일 이름이 하이픈에서 꺾이지 않음(rv-q12 자리 fixed) · 뒤 화면 V3C-001"
+    },
+    {
+      "target": "settings.default.delete-all-confirm",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png"
+      ],
+      "note": "설명 「…기록이 / 이 브라우저에서 지워져요. / 지운 기록은…」 — 구 경계에서만 꺾임(rv-q65 fixed). 제목↔설명 8 · 설명↔상자 12 · 상자↔버튼 16 · 버튼 같은 y 같은 폭(측정)"
+    },
+    {
+      "target": "settings.default.delete-all-final",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-final@mobile-min.png"
+      ],
+      "note": "제목↔설명 8 · 설명↔상자 12 · 상자↔버튼 16(측정)"
+    },
+    {
+      "target": "settings.default.app-soon-notification",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--app-soon-notification@mobile.png",
+        "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png"
+      ],
+      "note": "제목 「앱 출시 준비중이에요」(알림은 앱 기능이라 공용 제목이 맞음). 360 「알림이 없어도 방문 기록은 / 그대로 쓸 수 있어요」(rv-q04 fixed). 설명↔닫기 16(rv-q15 fixed)"
+    },
+    {
+      "target": "settings.default.delete-all-done-toast",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-done-toast@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-done-toast@mobile-min.png"
+      ],
+      "note": "기록함 빈 화면 위 토스트 · 하단 바 위"
+    },
+    {
+      "target": "policy-document.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/policy-document--default@mobile.png",
+        "design/04-build/captures/policy-document--default@mobile-min.png",
+        "design/05-review/quality-r1/verify-r3/evidence/C-scroll--policy-document--y0@mobile.png"
+      ],
+      "note": "바 제목과 본문 문서 제목이 같은 글자로 위아래 겹침 V3C-002 · 390 「(카카오 / ·Apple·Google)」 V3C-006 · rv-q32(자리 표시, 알려진 다음 묶음) · rv-q52 Polish"
+    },
+    {
+      "target": "policy-document.terms",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/policy-document--terms@mobile.png",
+        "design/04-build/captures/policy-document--terms@mobile-min.png"
+      ],
+      "note": "V3C-002 같음 · rv-q32 · rv-q52"
+    }
+  ],
+  "verify": [
+    {
+      "id": "rv-q01",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-rvq15--settings--default--delete-all-confirm@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-rvq15--settings--default--delete-all-confirm@mobile-min--audit.json"
+      ],
+      "note": "회귀 확인: 390 취소 (39.5, 485.5) · 계속 지우기 (199, 485.5) 폭 151.5/151.5 · 360 138/138 같은 y 463.5. final 도 같음"
+    },
+    {
+      "id": "rv-q04",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-rvq15--settings--default--app-soon-notification@mobile-min--audit.json",
+        "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png"
+      ],
+      "note": "360 설명 높이 57(세 줄): 「알림 기능은 앱 출시 후에 쓸 수 있어요. / 알림이 없어도 방문 기록은 / 그대로 쓸 수 있어요」 — 셋째 줄 한 낱말 없음 · 구 가운데 꺾임 없음. 390 은 문장마다 한 줄(높이 38)"
+    },
+    {
+      "id": "rv-q12",
+      "status": "fixed",
+      "scope": "이 묶음 자리만(settings 저장 안내 · export-toast 파일 이름 · share-fallback 390)",
+      "evidence": [
+        "design/04-build/captures/settings--default@mobile.png",
+        "design/04-build/captures/settings--default@mobile-min.png",
+        "design/04-build/captures/settings--default--export-toast@mobile.png",
+        "design/04-build/captures/settings--default--export-toast@mobile-min.png",
+        "design/04-build/captures/place-detail--share-fallback@mobile.png"
+      ],
+      "note": "「브라우저 / 데이터」 → 문장마다 한 줄 · 파일 이름 (gourmet-log-export.json) 한 덩어리 · 「이미지로 / 저장」 → 문장마다 한 줄. 다른 화면 자리는 다른 묶음 몫"
+    },
+    {
+      "id": "rv-q14",
+      "status": "not-fixed",
+      "scope": "search.loading 자리만",
+      "evidence": [
+        "design/04-build/captures/search--loading@mobile.png",
+        "design/04-build/captures/search--loading@mobile-min.png"
+      ],
+      "note": "뼈대가 그대로 썸네일 + 두 줄 5행 — 날짜 열 · 월 머리 · 필터 탭 자리 없음. build-log 묶음 5 의 R4 는 기록함 · 방문 상세만 다룸. 다 불러오면 필터 탭 · 월 머리가 새로 생겨 화면이 튐"
+    },
+    {
+      "id": "rv-q15",
+      "status": "fixed",
+      "scope": "이 묶음 창 셋",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-rvq15--settings--default--app-soon-notification@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-rvq15--settings--default--app-soon-notification@mobile-min--audit.json",
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-rvq15--settings--default--delete-all-confirm@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-rvq15--settings--default--delete-all-final@mobile--audit.json"
+      ],
+      "note": "app-soon-notification 390: 제목 아래 376 → 설명 384 = 8 · 설명 아래 422 → 닫기 438 = 16. 360: 8 · 16(409.5 → 425.5). delete-all-confirm: 제목↔설명 8 · 설명↔상자 12 · 상자↔버튼 16 (390 · 360 같음). delete-all-final 같음. 13-3 의 x2 · x4 와 맞음"
+    },
+    {
+      "id": "rv-q32",
+      "status": "not-fixed",
+      "note": "[회사명] · [시행일] 등 자리 표시 그대로 — 알려진 다음 묶음(출시 체크리스트), 이번 범위 밖"
+    },
+    {
+      "id": "rv-q50",
+      "status": "out-of-scope",
+      "note": "Polish — 판정 안 함"
+    },
+    {
+      "id": "rv-q51",
+      "status": "out-of-scope",
+      "note": "Polish — 판정 안 함"
+    },
+    {
+      "id": "rv-q52",
+      "status": "out-of-scope",
+      "note": "Polish — 판정 안 함"
+    },
+    {
+      "id": "rv-q65",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png",
+        "design/04-build/captures/place-detail--share-fallback@mobile.png",
+        "design/04-build/captures/settings--default@mobile.png",
+        "design/04-build/captures/settings--default@mobile-min.png"
+      ],
+      "note": "세 자리 모두: 확인 창 「…기록이 / 이 브라우저에서 지워져요. / 지운 기록은 되돌릴 수 없어요」(구 경계 꺾임만) · 공유 대체 안내 문장마다 한 줄 · 설정 안내 상자 문장마다 한 줄(두 크기)"
+    },
+    {
+      "id": "rv-q72",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/place-detail--default--share-card@mobile.png",
+        "design/04-build/captures/place-detail--default--share-card@mobile-min.png",
+        "design/04-build/captures/place-detail--share-fallback@mobile.png",
+        "design/04-build/captures/place-detail--share-fallback@mobile-min.png"
+      ],
+      "note": "로고 배지 안 「먹었지」 뒤 빈 곳이 왼쪽 여백과 비슷해짐(눈대중 · 두 크기 · 시트 · 대체 화면 모두)"
+    },
+    {
+      "id": "rv-q73",
+      "status": "partial",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-topbar--search--default@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r3/evidence/V3C-topbar--search--default@mobile-min--audit.json"
+      ],
+      "note": "칩 높이 48 → 36 은 고쳐짐. 남은 것: 보이는 알약이 글자 칸(56 · 70) + × 눌림 칸 48 을 모두 감싸 글자와 × 사이가 크게 빔(칩 시작 x 17 · 129 · 255), 360 에서 「수제비」 칩이 둘째 줄(y 224)로 넘어가 「최근 기록」을 44 밀어냄. 눌림 영역만 48 이고 보이는 × 는 알약 안쪽에 붙게"
+    },
+    {
+      "id": "known-next:login-copy",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/settings--default@mobile.png",
+        "design/04-build/captures/settings--default@mobile-min.png",
+        "design/04-build/captures/login--default--app-soon-login@mobile-min.png"
+      ],
+      "note": "설정 계정 줄 「로그인·회원가입」 + 「준비중」 배지, 누르면 /login. 로그인 버튼 안내 창 제목 「로그인 준비중이에요」(common.app-soon.title-login) — 알림 창은 공용 「앱 출시 준비중이에요」로 구분됨. 로그인 창 문구 · 시트 내용 판정은 A 묶음 몫"
+    }
+  ],
+  "issues": [
+    {
+      "id": "V3C-001",
+      "target": [
+        "search.* (4)",
+        "place-detail.empty · share-fallback",
+        "settings.default (+겹침)",
+        "policy-document.*",
+        "place-detail.default · loading (원)"
+      ],
+      "size": "both",
+      "area": "상단 영역 · 뒤로 버튼 시작선",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C",
+        "usability:일반화 가능성"
+      ],
+      "observation": "13-14 ③ 「뒤로 아이콘 왼쪽 끝 = 본문 왼쪽 선」이 맞지 않는다. 뒤로 버튼이 폭 56 · x 17 로 서고(음수 여백이 먹지 않음) 아이콘 왼쪽이 x 33 — 본문 선 17 보다 16 안쪽이다(두 크기 같음). 2라운드 TopBar 는 약 x 21(눈대중, verify-r2 V2C-rvq29 png)이라 더 벌어졌다. 설정은 바로 아래 큰 제목 「설정」(x 17)과 뒤로 화살표가 어긋나 눈에 띈다. 사진 상세의 종이 원은 x 21(④ 「원의 바깥 끝 = 본문 선」과 4 차이)이고, 사진을 지난 뒤 아이콘 x 29 라 화면마다 뒤로 자리도 갈린다(29 · 33). 측정: design/05-review/quality-r1/verify-r3/evidence/V3C-topbar--search--default@mobile--audit.json (back-button x17 w56 · svg x33) · C-scroll.json (place-detail circle x21 · settings svg x33)",
+      "suggestion": "SEED ActionButton small iconOnly 의 좌우 패딩 · 최소 폭이 .top-btn 의 padding:0 · min-width 를 이기고 있다 — 선택자 우선순위를 올려 버튼 폭 48 · margin-inline-start −12 가 실제로 먹게 한다. 사진 상세 원은 바깥 끝이 17 이 되게. 공통 부품이라 모든 묶음 화면이 같이 고쳐진다",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": true
+    },
+    {
+      "id": "V3C-002",
+      "target": [
+        "policy-document.default",
+        "policy-document.terms"
+      ],
+      "size": "both",
+      "area": "상단 영역 · 제목 중복",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "llm-inferred"
+      ],
+      "observation": "맨 위에서 바 제목 「개인정보 처리방침」(t5Bold) 바로 아래 본문 문서 제목 「개인정보 처리방침」(t7Bold)이 같은 글자로 겹쳐 선다(약관도 「이용약관」 두 번). 같은 상황(본문에 큰 제목)인 설정은 13-14 ③ 「큰 제목이 지나가면 바에 제목」으로 중복을 피하는데, 문서 화면은 「그 밖 화면 · 뒤로 + 제목」 줄에 들어가 늘 둘 다 보인다. 규칙대로 만든 결과다",
+      "suggestion": "policy-document 를 13-14 ③ 「큰 제목이 본문에 있는 화면」 줄로 옮겨 맨 위에는 뒤로만, doc-title 이 지나가면 바에 제목(설정과 같은 방식). 규칙 표 한 줄 변경",
+      "owner": "rules-builder",
+      "designChange": true,
+      "regression": false
+    },
+    {
+      "id": "V3C-003",
+      "target": [
+        "place-detail.default (360)"
+      ],
+      "size": "mobile-min",
+      "area": "상단 영역 · 사진 지난 뒤 제목",
+      "severity": "Minor",
+      "tags": [
+        "llm-inferred"
+      ],
+      "observation": "360 에서 사진을 지나면 바에 「을지면옥」이 나타나는데, 이 화면은 최대 스크롤(189)이 바로 그 지점이라 끝까지 바 제목과 본문 이름 「을지면옥」(t7)이 위아래로 붙어 이중으로 보인 채 멈춘다(evidence C-scroll--place-detail--y260@mobile-min.png). 13-14 ④ 가 「검수에서 이중 표기로 지적되면 제목 시작 시점을 본문 이름 줄 아랫면으로」라고 미리 적어 둔 경우다. 390 은 최대 스크롤 212 가 기준 236.5 보다 작아 ③ 에 가지 않는다",
+      "suggestion": "④ 의 대안대로 제목 시작 시점을 본문 이름 줄 아랫면이 바 아래로 지날 때로 옮긴다",
+      "owner": "rules-builder",
+      "designChange": true,
+      "regression": false
+    },
+    {
+      "id": "V3C-004",
+      "target": [
+        "settings.default"
+      ],
+      "size": "both",
+      "area": "상단 영역 · 큰 제목 → 바 제목 전환",
+      "severity": "Minor",
+      "tags": [
+        "llm-inferred"
+      ],
+      "observation": "스크롤 약 20~59 사이에서 큰 제목 「설정」 글자는 이미 바 뒤로 가려졌는데 바에는 아직 제목이 없어, 화면 어디에도 「설정」이 없는 구간이 있다(evidence C-scroll--settings--y30@mobile-min.png — 바에 뒤로만, 아래는 이중 먹선부터). 감시 요소가 글자가 아니라 줄 높이 · 여백을 품은 바깥 div 라 아랫면이 늦게 지나는 것으로 보인다(코드 settings/index.tsx titleEl = 감싼 div)",
+      "suggestion": "titleEl 을 글자 요소(Text)로 걸거나 기준을 글자 아랫면으로 맞춘다",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": false
+    },
+    {
+      "id": "V3C-005",
+      "target": [
+        "login.default 계열의 뒤 화면(설정)"
+      ],
+      "size": "both",
+      "area": "시트 뒤 화면 · 상단 영역",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성",
+        "llm-inferred"
+      ],
+      "observation": "로그인 시트 · 안내 창 뒤에 깔린 설정 화면에는 상단 바(뒤로) 대신 빈 자리(높이 x14=56 고정, settings/index.tsx 106줄 behindSheet)가 있어 뒤로가 없고, 360 에서는 실제 바 높이 48 보다 8 커서 「설정」 큰 제목이 실제 설정 화면보다 아래에 선다(login--default--app-soon-login@mobile-min.png 와 settings--default@mobile-min.png 비교, 눈대중). 13-14 ⑤ⓕ 「시트를 열면 상단이 딤에 덮임」 확인도 이 화면에서는 할 수 없다. 화면은 A 묶음(login)이지만 원인은 설정 코드",
+      "suggestion": "behindSheet 에서도 ScreenTopBar(plain-title-on-scroll)를 그대로 그리고 딤이 덮게 한다",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": false
+    },
+    {
+      "id": "V3C-006",
+      "target": [
+        "policy-document.default (390)"
+      ],
+      "size": "mobile",
+      "area": "줄바꿈",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "「…로그인 제공자(카카오 / ·Apple·Google)가 전달하는…」 — 둘째 줄이 가운뎃점으로 시작해 묶인 이름 셋이 갈린다(evidence C-scroll--policy-document--y0@mobile.png). 360 은 한 줄에 들어가 괜찮다",
+      "suggestion": "「카카오·Apple·Google」 을 nowrap 묶음으로(Sentences 의 .nowrap 처럼) 또는 가운뎃점 앞 줄바꿈 금지",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": false
+    }
+  ],
+  "knownNext": [
+    {
+      "item": "처리방침 · 약관 자리 표시",
+      "where": "policy-document.default · terms",
+      "note": "rv-q32 · 출시 체크리스트. 지적 아님"
+    }
+  ]
+}

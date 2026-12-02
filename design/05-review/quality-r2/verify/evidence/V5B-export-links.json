@@ -1,0 +1,22 @@
+{
+ "first-saved": {
+  "download": null,
+  "sameUrl": true,
+  "toast": "export-toast: 내려받기 폴더에 저장했어요 (gourmet-⁠log-⁠export.json)"
+ },
+ "unmatched-first-saved": {
+  "download": null,
+  "sameUrl": true,
+  "toast": "export-toast: 내려받기 폴더에 저장했어요 (gourmet-⁠log-⁠export.json)"
+ },
+ "save-blocked": {
+  "download": null,
+  "sameUrl": true,
+  "toast": "export-toast: 내려받기 폴더에 저장했어요 (gourmet-⁠log-⁠export.json)"
+ },
+ "save-blocked-export-failed": {
+  "download": null,
+  "sameUrl": true,
+  "toast": "export-failed-toast: 내보내지 못했어요. 다시 시도해 주세요"
+ }
+}

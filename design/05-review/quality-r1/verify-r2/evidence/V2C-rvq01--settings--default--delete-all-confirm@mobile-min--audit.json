@@ -1,0 +1,290 @@
+{
+  "tool": "measure",
+  "tag": "V2C-rvq01",
+  "phase": "audit",
+  "screen": "settings",
+  "state": "default",
+  "overlay": "delete-all-confirm",
+  "url": "/settings?state=default",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:12:45.365Z",
+  "screenshot": "design/04-build/evidence/V2C-rvq01--settings--default--delete-all-confirm@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=delete-all-dialog]",
+      "index": 0,
+      "tag": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium",
+      "text": "기록을 모두 지울까요? 방문 13건과 사진 7장의 기록이 이 브라우저에서",
+      "disabled": false,
+      "rect": {
+        "x": 18,
+        "y": 252.5,
+        "width": 324,
+        "height": 295
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 24,
+            "y": 400
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 14,
+            "y": 400
+          },
+          "rgb": "rgb(139, 138, 135)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.4
+      }
+    },
+    {
+      "selector": "[data-testid=delete-all-cancel]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "text": "취소",
+      "disabled": false,
+      "rect": {
+        "x": 38,
+        "y": 471.5,
+        "width": 138,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_neutralOutline",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 44,
+            "y": 497.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 34,
+            "y": 497.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=delete-all-next]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_criticalSolid",
+      "text": "계속 지우기",
+      "disabled": false,
+      "rect": {
+        "x": 184,
+        "y": 471.5,
+        "width": 138,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_criticalSolid",
+      "backgroundColor": "rgb(202, 29, 19)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(202, 29, 19)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 190,
+            "y": 497.5
+          },
+          "rgb": "rgb(202, 29, 19)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 180,
+            "y": 497.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 5.59,
+        "pixelSurfaceOnBackdrop": 5.59
+      }
+    },
+    {
+      "selector": "[data-testid=export-before-delete-note]",
+      "index": 0,
+      "tag": "div.seed-callout__root.seed-callout__root--tone_neutral",
+      "text": "먼저 기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 38,
+        "y": 391.5,
+        "width": 284,
+        "height": 64
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-callout__link.seed-callout__link--tone_neutral",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 44,
+            "y": 423.5
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 34,
+            "y": 423.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": "[data-testid=export-before-delete]",
+      "index": 0,
+      "tag": "button.seed-callout__link.seed-callout__link--tone_neutral",
+      "text": "먼저 기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 54,
+        "y": 414,
+        "width": 121.8,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-callout__link.seed-callout__link--tone_neutral",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 60,
+            "y": 423.5
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 50,
+            "y": 423.5
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 14.42
+      }
+    },
+    {
+      "selector": "[data-testid=delete-all-dialog] h2",
+      "index": 0,
+      "tag": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "text": "기록을 모두 지울까요?",
+      "disabled": false,
+      "rect": {
+        "x": 38,
+        "y": 276.5,
+        "width": 284,
+        "height": 22
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "h2#_r_2_-title.seed-content-dialog__title.seed-content-dialog__title--size_medium",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 44,
+            "y": 287.5
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 34,
+            "y": 287.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

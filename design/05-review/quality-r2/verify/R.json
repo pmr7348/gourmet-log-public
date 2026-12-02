@@ -1,0 +1,771 @@
+{
+ "group": "R",
+ "round": 1,
+ "title": "quality-r2 최종 검수 1라운드 · register-confirm · receipt (영수증 찍기 신규 상태 전부)",
+ "reviewedAt": "2026-11-09",
+ "captureHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+ "currentHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+ "imagesOpened": 65,
+ "imagesNote": "design/04-build/captures 의 묶음 R 58장 전부(390 @mobile · 360 @mobile-min, 겹침 포함) + 흐름 연속 캡처 4장(flow-strips-r3: F3-zoom/02 · F5-e/03 · F2-a2/02 · F3-a/02) + 서버 직접 확인 스크린샷 3장(verify/evidence: R-thumb-zoom--receipt--result@mobile · R-find-place-direct--empty@mobile · R-find-place-direct--no-candidates@mobile-min)",
+ "outOfScope": "모션(움직임 시간 · 이징 · 전환 방향 · 움직임 줄이기 모습)은 모션 묶음. 캡처의 포커스 고리(주소로 바로 열 때 프로그램 포커스) · 390 토스트 「보통」 칩 옅은 면은 캡처 흔적이라 판정 안 함",
+ "reviewed": [
+  {
+   "target": "register-confirm.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--default@mobile.png",
+    "register-confirm--default@mobile-min.png",
+    "flow-strips-r3/F5-e/03-register-confirm--default.png"
+   ],
+   "notes": "새 방문 길 캡처. 바꾸기 길은 서버(R-probe.json changePath)와 flow-strips-r3/F5-e/03 로 확인 — 지금 식당 제외 · 「가장 가까워요」는 남은 후보 중 가장 가까운 곳(Q2-019 fixed)"
+  },
+  {
+   "target": "register-confirm.default.place-set-toast",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--default--place-set-toast@mobile.png",
+    "register-confirm--default--place-set-toast@mobile-min.png"
+   ],
+   "notes": "V5R-002 되돌리기 글자 2.83:1"
+  },
+  {
+   "target": "register-confirm.default.left-unmatched-toast",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--default--left-unmatched-toast@mobile.png",
+    "register-confirm--default--left-unmatched-toast@mobile-min.png"
+   ],
+   "notes": "V5R-002"
+  },
+  {
+   "target": "register-confirm.loading",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--loading@mobile.png",
+    "register-confirm--loading@mobile-min.png"
+   ]
+  },
+  {
+   "target": "register-confirm.empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--empty@mobile.png",
+    "register-confirm--empty@mobile-min.png"
+   ],
+   "notes": "Q2-025(같은 수첩+돋보기 그림) · V5R-007(식당 찾기로 넘어가면 시나리오가 풀려 거리 · 「가장 가까워요」가 다시 붙음)"
+  },
+  {
+   "target": "register-confirm.no-candidates",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--no-candidates@mobile.png",
+    "register-confirm--no-candidates@mobile-min.png",
+    "flow-strips-r3/F2-a2/02-register-confirm--find-place.png",
+    "quality-r2/verify/evidence/R-find-place-direct--no-candidates@mobile-min.png",
+    "quality-r2/verify/evidence/R-find-place-direct--empty@mobile.png"
+   ],
+   "notes": "Q2-025 · V5R-007"
+  },
+  {
+   "target": "register-confirm.change-no-others",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 4
+   },
+   "files": [
+    "register-confirm--change-no-others@mobile.png",
+    "register-confirm--change-no-others@mobile-min.png"
+   ],
+   "notes": "V5R-005 — 누를 줄이 없는데 「한 곳을 누르면 바로 정해져요」. 지금 식당 줄 · 안내 한 줄 · 하단 brandSolid 「다른 식당 찾기」(356×52 / 326×52)는 13-16 ⑥ 대로"
+  },
+  {
+   "target": "register-confirm.find-place",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--find-place@mobile.png",
+    "register-confirm--find-place@mobile-min.png"
+   ],
+   "notes": "Q2-015(V3R-002 나가기 안내 꺾임) 그대로"
+  },
+  {
+   "target": "register-confirm.find-place-empty",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "register-confirm--find-place-empty@mobile.png",
+    "register-confirm--find-place-empty@mobile-min.png"
+   ],
+   "notes": "Q2-015 그대로"
+  },
+  {
+   "target": "receipt.default",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--default@mobile.png",
+    "receipt--default@mobile-min.png"
+   ],
+   "notes": "두 버튼 같은 폭 174×52(390) · 159×52(360), 왼쪽 neutralOutline · 오른쪽 brandSolid(흰 글자 5.76:1). V5R-006 고정 영역 25.5% / 25.9%"
+  },
+  {
+   "target": "receipt.camera",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--camera@mobile.png",
+    "receipt--camera@mobile-min.png"
+   ],
+   "notes": "닫기 버튼 48×48 · 아이콘 x 17(본문 왼쪽 선) · 영상 칸 356×621 / 326×585 · 셔터 64 · 안내 한 줄. 포커스 고리는 캡처 흔적(주소로 바로 열어 프로그램 포커스가 보임) — 판정 안 함"
+  },
+  {
+   "target": "receipt.camera-starting",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--camera-starting@mobile.png",
+    "receipt--camera-starting@mobile-min.png"
+   ],
+   "notes": "셔터 흐린 색 · 안내 「카메라를 확인하고 있어요」"
+  },
+  {
+   "target": "receipt.camera-review",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--camera-review@mobile.png",
+    "receipt--camera-review@mobile-min.png"
+   ],
+   "notes": "사진 칸 먹 면 · 다시 찍기 / 이 사진 쓰기 같은 폭 · 고지 · 초점 use-photo(서버). V5R-006"
+  },
+  {
+   "target": "receipt.camera-unavailable",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--camera-unavailable@mobile.png",
+    "receipt--camera-unavailable@mobile-min.png"
+   ],
+   "notes": "V5R-004 · V5R-006"
+  },
+  {
+   "target": "receipt.camera-dismissed",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--camera-dismissed@mobile.png",
+    "receipt--camera-dismissed@mobile-min.png"
+   ],
+   "notes": "안내 문장 경계에서 꺾임 정상 · V5R-006"
+  },
+  {
+   "target": "receipt.camera-unavailable-no-device",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--camera-unavailable-no-device@mobile.png",
+    "receipt--camera-unavailable-no-device@mobile-min.png"
+   ],
+   "notes": "single 「사진에서 고르기」 brandSolid 전폭 356×52. V5R-004 · V5R-006"
+  },
+  {
+   "target": "receipt.camera-unavailable-unsupported",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--camera-unavailable-unsupported@mobile.png",
+    "receipt--camera-unavailable-unsupported@mobile-min.png"
+   ],
+   "notes": "V5R-006"
+  },
+  {
+   "target": "receipt.loading",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--loading@mobile.png",
+    "receipt--loading@mobile-min.png"
+   ],
+   "notes": "사진 위 스캔선(종이색 테두리)이 사진 아래쪽에서 보인다 — Q2-014 정지 캡처 몫"
+  },
+  {
+   "target": "receipt.result",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result@mobile.png",
+    "receipt--result@mobile-min.png"
+   ],
+   "notes": "Q2-018: 상단 56 + 하단 137 = 22.9%(390) · 48 + 137 = 23.1%(360), 13-14 ⑥ 25% 안"
+  },
+  {
+   "target": "receipt.result.visit-picker",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result--visit-picker@mobile.png",
+    "receipt--result--visit-picker@mobile-min.png"
+   ]
+  },
+  {
+   "target": "receipt.result.replace-confirm",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result--replace-confirm@mobile.png",
+    "receipt--result--replace-confirm@mobile-min.png"
+   ],
+   "notes": "Q2-015(360 「8월 19일 / 방문에」) 그대로"
+  },
+  {
+   "target": "receipt.result.thumb-zoom",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 3,
+    "readability": 3,
+    "density": 3,
+    "consistency": 3,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result--thumb-zoom@mobile.png",
+    "receipt--result--thumb-zoom@mobile-min.png",
+    "quality-r2/verify/evidence/R-thumb-zoom--receipt--result@mobile.png",
+    "flow-strips-r3/F3-zoom/02-receipt--thumb-zoom-dialog.png"
+   ],
+   "notes": "V5R-001 회귀"
+  },
+  {
+   "target": "receipt.result-for-visit",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result-for-visit@mobile.png",
+    "receipt--result-for-visit@mobile-min.png"
+   ]
+  },
+  {
+   "target": "receipt.result-for-visit.replace-confirm",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result-for-visit--replace-confirm@mobile.png",
+    "receipt--result-for-visit--replace-confirm@mobile-min.png"
+   ],
+   "notes": "Q2-015 그대로"
+  },
+  {
+   "target": "receipt.result-for-visit.receipt-attached-toast",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result-for-visit--receipt-attached-toast@mobile.png",
+    "receipt--result-for-visit--receipt-attached-toast@mobile-min.png"
+   ],
+   "notes": "V5R-002 · Q2-004 ④(붙인 표를 토스트가 덮음) 그대로. 390 「보통」 칩 옅은 면은 캡처 흔적"
+  },
+  {
+   "target": "receipt.result-for-visit.thumb-zoom",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 3,
+    "readability": 3,
+    "density": 3,
+    "consistency": 3,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result-for-visit--thumb-zoom@mobile.png",
+    "receipt--result-for-visit--thumb-zoom@mobile-min.png"
+   ],
+   "notes": "V5R-001"
+  },
+  {
+   "target": "receipt.result-row-edit",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result-row-edit@mobile.png",
+    "receipt--result-row-edit@mobile-min.png"
+   ],
+   "notes": "Q2-033 문구 fixed · V5R-004(따옴표 안 버튼 이름이 둘로 갈림)"
+  },
+  {
+   "target": "receipt.result-row-edit.thumb-zoom",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 3,
+    "readability": 3,
+    "density": 3,
+    "consistency": 3,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "receipt--result-row-edit--thumb-zoom@mobile.png",
+    "receipt--result-row-edit--thumb-zoom@mobile-min.png"
+   ],
+   "notes": "V5R-001"
+  },
+  {
+   "target": "receipt.error",
+   "sizes": "both",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 3,
+    "writing": 4
+   },
+   "files": [
+    "receipt--error@mobile.png",
+    "receipt--error@mobile-min.png",
+    "flow-strips-r3/F3-a/02-receipt--after-retake.png"
+   ],
+   "notes": "V5R-003(「사진에서 고르기」 없음) · Q2-025(오류 그림) 그대로"
+  }
+ ],
+ "verify": [
+  {
+   "id": "F-REC",
+   "status": "partial",
+   "evidence": [
+    "receipt 계열 캡처 40장",
+    "design/05-review/quality-r2/verify/evidence/R-probe.json (cameraHistory · error · dismissed · unavailable · noDeviceReal · visitEntry · loadingLeave)",
+    "design/04-build/evidence/V5R-FREC--receipt--default@mobile(-min)--audit.json",
+    "design/04-build/evidence/V5R-FREC--receipt--camera@mobile(-min)--audit.json",
+    "src/screens/receipt/index.tsx 341~362"
+   ],
+   "note": "갈래 거의 다 계약대로다. default 두 버튼 같은 폭(174×52 / 159×52) · 오른쪽 brandSolid · 위 고지. camera(먹 바탕 · 브래킷 4 · 안내 · 셔터 64 · 닫기 아이콘 x 17 · 초점 닫기) · camera-starting(셔터 흐림 · 「카메라를 확인하고 있어요」) · camera-review(다시 찍기/이 사진 쓰기 · 고지 · 초점 use-photo) · camera-dismissed(다시 시도 → step=camera) · camera-unavailable(설정 안내 · 휴대폰으로 찍기) · no-device(사진에서 고르기 하나) · unsupported(두 버튼) · 안내는 role=status 부모 안. 이력(가짜 장치): default → camera → review, 뒤로 = camera → default, 닫기 = default, 상단 뒤로(review) = camera, 이 사진 쓰기 → step=read(되감아 기록 길이 4 유지), 결과 뒤로 = default → 홈. 그만두기 = default. 장치 없는 브라우저에서 찍기 → no-device, 뒤로 = default. 방문 상세 「영수증 추가」 → /receipt/v1 두 버튼 · 결과 붙일 방문 「을지면옥 · 8월 19일」 · 뒤로 /receipt/v1 → 방문 상세. 이력이 ?step=read 한 칸인 것은 build-log 대로이고 뒤로 결과는 계약과 같다. 남은 것: error 에 계약(13-16 ①)의 보조 「사진에서 고르기」가 없고 「영수증 없이 기록함으로」만 있다 → V5R-003. (error 를 주소로 바로 열고 다시 찍기 → 뒤로 가면 error 로 돌아오는 것은 주소 직접 진입이라 그렇다 — 실제 읽기 길은 default 로 되감는 코드라 판정하지 않음)",
+   "severity": "Major"
+  },
+  {
+   "id": "Q2-018",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/V5R-Q2-018--receipt--result@mobile(-min)--audit.json",
+    "design-rules 13-14 ⑥"
+   ],
+   "note": "규칙에 두 줄 바 25% 예외가 생겼고 receipt.result 는 56+137 = 193/844(22.9%) · 48+137 = 185/800(23.1%)로 그 안이다. 같은 예외를 쓰는 고지 + 버튼 바 상태는 25% 를 조금 넘는다 → 새 이슈 V5R-006",
+   "severity": "Minor"
+  },
+  {
+   "id": "Q2-019",
+   "status": "fixed",
+   "evidence": [
+    "flow-strips-r3/F5-e/03-register-confirm--default.png",
+    "R-probe.json changePath"
+   ],
+   "note": "바꾸기 길(/register-confirm/v1): 지금 식당 줄 「을지면옥 · 지금 식당」 아래 후보는 하동관 269m(가장 가까워요) · 들기름막국수 664m · 북촌손만두 675m 로 을지면옥이 없다. 그 길의 「다른 식당 찾기」 목록에서도 을지면옥이 빠진다. 남은 후보 0곳은 change-no-others 로 간다",
+   "severity": "Minor"
+  },
+  {
+   "id": "Q2-020",
+   "status": "partial",
+   "evidence": [
+    "R-probe.json findPlace",
+    "design/05-review/quality-r2/verify/evidence/R-find-place-direct--empty@mobile(-min).png · --no-candidates@mobile(-min).png",
+    "flow-strips-r3/F2-a2/02-register-confirm--find-place.png",
+    "src/screens/register-confirm/index.tsx 274~322"
+   ],
+   "note": "규칙은 코드에 들어갔다 — 시나리오가 살아 있는 주소(?state=empty&mode=find-place)로 열면 위치 없음은 거리 없이 「자주 간 곳」 순, 위치 있음 + 후보 0곳은 거리는 남고 「가장 가까워요」만 빠진다(pc-62 대로). 그러나 앱 안에서 empty · no-candidates 의 「식당 찾기」를 누르면 주소가 ?mode=find-place 로 바뀌며 시나리오가 풀려 /api/candidates 가 후보 3곳 · 위치 있음으로 다시 와서 48m · 「가장 가까워요」가 그대로 붙는다(F2-a2 흐름 띠도 같다). 계약이 요구한 「캡처 데이터」 몫이 남았다 → V5R-007",
+   "severity": "Minor"
+  },
+  {
+   "id": "Q2-033",
+   "status": "fixed",
+   "evidence": [
+    "receipt--result-row-edit@mobile(-min).png",
+    "content.json screens.receipt.result-row-edit.row-edit-hint"
+   ],
+   "note": "고치기 중 안내가 「다 고쳤으면 ‘이 방문에 붙이기’를 눌러 주세요」로 바뀌어 결과 안내와 다르고, 끝내는 법(주 버튼 이름 그대로)을 알려 준다. 줄이 따옴표 안 버튼 이름 가운데서 꺾이는 것은 V5R-004",
+   "severity": "Polish"
+  },
+  {
+   "id": "Q2-015",
+   "status": "not-fixed",
+   "scope": "이 묶음 자리만(register-confirm.find-place · receipt replace-confirm)",
+   "evidence": [
+    "register-confirm--find-place@mobile(-min).png",
+    "receipt--result--replace-confirm@mobile-min.png"
+   ],
+   "note": "build-log 대로 손대지 않았다. 「…나가면 식당을 / 정하지 못한 방문으로 남아요」 · 360 「을지면옥 · 8월 19일 / 방문에 …」 그대로",
+   "severity": "Minor"
+  },
+  {
+   "id": "Q2-025",
+   "status": "not-fixed",
+   "scope": "이 묶음 자리만(register-confirm.empty · receipt.error)",
+   "evidence": [
+    "register-confirm--empty · no-candidates · find-place-empty 캡처",
+    "receipt--error 캡처"
+   ],
+   "note": "empty · no-candidates · find-place-empty 가 같은 수첩 + 돋보기 그림이다. 영수증 오류 그림도 그대로(그래픽 담당 몫으로 남김 — build-log)",
+   "severity": "Polish"
+  },
+  {
+   "id": "Q2-004",
+   "status": "not-fixed",
+   "scope": "이 묶음 자리만(receipt-attached-toast 가 붙인 표를 덮음 — 13-4 ④). 순서 · 자리 움직임은 모션 묶음",
+   "evidence": [
+    "receipt--result-for-visit--receipt-attached-toast@mobile(-min).png"
+   ],
+   "note": "토스트가 방문 상세 메뉴 표 바로 아래(390 y 683~751)에 서서 방금 붙인 편육 · 만두 줄을 덮는다. 바뀐 곳을 토스트 윗선 위로 스크롤하지 않는다(build-log 「확인하지 않았다」)",
+   "severity": "Major"
+  },
+  {
+   "id": "Q2-009",
+   "status": "regressed",
+   "scope": "이 묶음에서 본 부작용만 — 로딩 → 결과 움직임 자체는 모션 묶음이 판정",
+   "evidence": [
+    "R-probe.json thumbZoom",
+    "design/04-build/evidence/V5R-001--receipt--result--thumb-zoom@mobile(-min)--audit.json"
+   ],
+   "note": "Q2-009 로 넣은 썸네일 thumb-fly(animation mo-fly, 끝난 뒤에도 transform matrix(1,0,0,1,0,0) 유지)가 크게 보기 창의 조상이 되어 창이 썸네일 안에 갇힌다 → V5R-001 (r1 rv-q28 에서 고친 창이 다시 망가짐)",
+   "severity": "Minor"
+  },
+  {
+   "id": "Q2-014",
+   "status": "fixed",
+   "scope": "정지 캡처로 볼 수 있는 몫만 — 왕복 · 움직임 줄이기 모습은 모션 묶음",
+   "evidence": [
+    "receipt--loading@mobile(-min).png"
+   ],
+   "note": "실제 영수증 사진 위 스캔선이 종이색 테두리를 둘러 사진 아래쪽에서 또렷이 보인다",
+   "severity": "Minor"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V5R-001",
+   "target": "receipt.result · result-for-visit · result-row-edit 의 thumb-zoom (6장)",
+   "size": "both",
+   "area": "영수증 사진 크게 보기 창 전체",
+   "severity": "Major",
+   "regression": true,
+   "tags": [
+    "ui-detail:A",
+    "usability:행동유도성",
+    "law:피츠의 법칙"
+   ],
+   "observation": "썸네일을 눌러 연 크게 보기 창이 화면 가운데 큰 창이 아니라 썸네일 칸 안에 갇혀 86×72 크기로 그려진다(390 · 360 모두 x 21.8 · y 68/60). 제목 「영수증 사진」이 「영수 / 증 / 사진」으로 꺾여 썸네일 밖으로 넘치고, 사진은 손톱만 하며, 「사진 닫기」 버튼(46×52)이 표 첫 줄 「물냉면」 위에 겹친다. 딤도 썸네일 칸만 덮는다. 1.5초 기다린 뒤에도 같다(서버 확인). 흐름 띠 F3-zoom/02 에서는 창 크기는 맞지만 표의 줄 · 글자가 창과 딤 위로 비친다. 원인: 창이 Q2-009 의 .thumb-fly 안에 그려지고, 그 요소에 animation mo-fly 가 끝난 뒤에도 transform matrix(1,0,0,1,0,0) 가 남아 position:fixed 기준이 썸네일이 된다(R-probe.json thumbZoom.chain). r1 rv-q28 로 고친 창의 회귀다. 측정: design/04-build/evidence/V5R-001--receipt--result--thumb-zoom@mobile--audit.json · @mobile-min--audit.json",
+   "suggestion": "창(ContentDialog)을 썸네일 버튼 · .thumb-fly 밖(포털 또는 화면 루트)에 두거나, mo-fly 에 fill-mode 를 두지 않고 끝나면 transform 을 none 으로 되돌린다. 표 들어옴(result-in)도 창 위로 쌓이지 않는지 같이 본다. 고친 뒤 measure 로 창 폭 · 사진 높이 · 딤이 상단까지 덮는지를 390 · 360 에서 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "confidence": "캡처 6장 · 서버 1.5초 대기 뒤 같은 결과 · 조상 transform 확인"
+  },
+  {
+   "id": "V5R-002",
+   "target": "결과 토스트 전부(이 묶음: register-confirm.default 의 place-set-toast · left-unmatched-toast, receipt.result-for-visit.receipt-attached-toast)",
+   "size": "both",
+   "area": "토스트 오른쪽 「되돌리기」",
+   "severity": "Major",
+   "regression": true,
+   "tags": [
+    "ui-detail:F",
+    "usability:행동유도성"
+   ],
+   "observation": "되돌리기 글자가 브랜드 색 rgb(185,57,1)(#B93901)로 먹 면 rgb(34,32,28) 위에 서서 대비가 2.83:1 이다(14px · 측정). 13-4 는 되돌리기 글자를 --seed-color-fg-neutral-inverted(종이)로 정했다. 브랜드 색 재배선(SEED fg-brand → #B93901) 때 SnackbarActionButton 이 따라 바뀐 것으로 보인다. 토스트 문장(16:1)보다 훨씬 흐려 되돌리기가 잘 안 보인다. 측정: design/04-build/evidence/V5R-toast--receipt--result-for-visit--receipt-attached-toast@mobile--audit.json · @mobile-min--audit.json",
+   "suggestion": "result-toast-undo 글자를 13-4 대로 fg-neutral-inverted 로 덮어쓴다(클래스 둘 이상 선택자). 브랜드 색을 꼭 쓰려면 먹 위 4.5:1 이 넘는 밝은 파생 색을 규칙에 따로 정한다. 다른 묶음의 토스트도 같은 부품이라 함께 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "confidence": "측정값이 규칙 색과 다르고 대비 기준 아래"
+  },
+  {
+   "id": "V5R-003",
+   "target": "receipt.error",
+   "size": "both",
+   "area": "하단 행동 묶음",
+   "severity": "Major",
+   "regression": false,
+   "tags": [
+    "prd",
+    "usability:대체성",
+    "usability:오류회복성",
+    "writing:원칙9"
+   ],
+   "observation": "계약(screens.json receipt purpose · F3-d)과 13-16 ① 은 error 에 「다시 찍기」(brandSolid 전폭) 아래 보조 「사진에서 고르기」(neutralOutline medium · 이미지 아이콘)를 두라고 했고 seed-map 에도 pick-receipt 가 있다. 화면에는 「다시 찍기」와 ghost 「영수증 없이 기록함으로」만 있다(서버 버튼 목록: back-button · retake-receipt · skip). 본문은 「…다시 찍거나 사진에서 골라 주세요」라 말한 길이 화면에 없다. 사진을 고르려면 다시 찍기 → 촬영 화면 → 「사진에서 고르기」로 돌아가야 하고, 카메라를 못 쓰는 기기에서는 카메라 불가 화면을 한 번 더 거친다. 코드 src/screens/receipt/index.tsx 341~362",
+   "suggestion": "error 의 action 아래에 pick-receipt(neutralOutline medium, 이미지 아이콘, 간격 x2)를 넣는다. 「영수증 없이 기록함으로」를 그 아래 ghost 로 둘지는 rules-builder 가 13-16 ① 에 한 줄 적는다(행동이 셋이 되면 위계가 무거워진다)",
+   "owner": "prototype-builder · rules-builder",
+   "designChange": false,
+   "confidence": "계약 · 규칙 · seed-map 셋이 같은 요소를 정했는데 코드에 없음"
+  },
+  {
+   "id": "V5R-004",
+   "target": "receipt.camera-unavailable · camera-unavailable-no-device · result-row-edit",
+   "size": "both",
+   "area": "안내 문장 줄바꿈",
+   "severity": "Minor",
+   "regression": false,
+   "tags": [
+    "ui-detail:G",
+    "usability:이해가능성"
+   ],
+   "observation": "두 문장 안내가 문장 경계가 아니라 구 가운데서 꺾인다. camera-unavailable 「카메라가 막혀 있어요. 브라우저 설정에서 / 허용으로 바꾸면 여기서 바로 찍을 수 있어요」, no-device 「카메라를 찾지 못했어요. 휴대폰으로 / 열면 바로 찍을 수 있어요」 — 둘째 문장이 첫 줄 끝에서 시작해 「휴대폰으로 열면」 · 「설정에서 허용으로」가 갈린다(높이 38 · 폭 320, 390 · 360 같음). result-row-edit 안내 「다 고쳤으면 ‘이 방문에 / 붙이기’를 눌러 주세요」는 따옴표 안 버튼 이름이 둘로 갈린다(폭 248 / 218 · 높이 36). 같은 짜임의 camera-dismissed · unsupported 는 문장 경계에서 꺾여 괜찮다. Q2-015 와 같은 뿌리. 측정: design/04-build/evidence/V5R-break--receipt--camera-unavailable@mobile(-min)--audit.json · V5R-break--receipt--camera-unavailable-no-device@mobile(-min)--audit.json · V5R-break--receipt--result-row-edit@mobile(-min)--audit.json",
+   "suggestion": "문장마다 묶어 첫 문장 뒤에서 꺾이게 하고, 따옴표 안 버튼 이름은 nowrap 으로 묶는다. Q2-015 공통 처리와 같이 고친다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "confidence": "캡처 6장에서 보이고 높이로 두 줄 확인"
+  },
+  {
+   "id": "V5R-005",
+   "target": "register-confirm.change-no-others",
+   "size": "both",
+   "area": "질문 아래 안내",
+   "severity": "Minor",
+   "regression": false,
+   "tags": [
+    "writing:원칙9",
+    "usability:예측가능성"
+   ],
+   "observation": "누를 후보 줄이 하나도 없는 상태인데 질문 「어느 식당으로 바꿀까요」 아래 안내가 「한 곳을 누르면 바로 정해져요」 그대로다. 바로 아래 지금 식당 줄은 눌리지 않는 읽기 줄이라, 안내를 따라 누를 곳이 없다. 그 아래 「근처에 다른 식당이 없어요. 이름으로 찾아보세요」와 앞뒤가 맞지 않는다. V3R-004 때 바꾸기 길 안내 문구 확인을 ux-writer 에 넘겼던 자리",
+   "suggestion": "change-no-others 에서는 「한 곳을 누르면…」 안내를 숨기거나 이 상태용 문구로 바꾼다. 질문도 할 일에 맞출지 ux-writer 가 정한다",
+   "owner": "ux-writer · prototype-builder",
+   "designChange": false,
+   "confidence": "캡처 2장에서 바로 보임"
+  },
+  {
+   "id": "V5R-006",
+   "target": "receipt.default · camera-review · camera-unavailable · camera-dismissed · camera-unavailable-no-device · camera-unavailable-unsupported",
+   "size": "both",
+   "area": "상단 + 고지 · 버튼 하단 바",
+   "severity": "Minor",
+   "regression": false,
+   "tags": [
+    "ui-detail:M",
+    "law:피츠의 법칙"
+   ],
+   "observation": "고지 + 버튼 두 줄 바 높이가 159 라 상단과 합하면 390 은 56 + 159 = 215/844(25.5%), 360 은 48 + 159 = 207/800(25.9%)로 13-14 ⑥ 이 이 바들에 준 25% 상한을 조금 넘는다(결과 3상태의 버튼 두 줄 바는 22.9% / 23.1% 로 안). 지금 화면에서는 본문이 스크롤 없이 들어가 보이는 문제는 없다. 측정: design/04-build/evidence/V5R-FREC--receipt--default@mobile(-min)--audit.json · V5R-006--receipt--camera-review / camera-dismissed / camera-unavailable-no-device @mobile(-min)--audit.json",
+   "suggestion": "고지 상자 위아래 여백이나 고지 ↔ 버튼 간격을 줄여 바를 155(390) / 152(360) 이하로 맞추거나, 규칙이 고지 바 상한을 따로 적는다",
+   "owner": "prototype-builder · rules-builder",
+   "designChange": false,
+   "confidence": "측정값이 규칙 수치를 0.5~0.9%p 넘음"
+  },
+  {
+   "id": "V5R-007",
+   "target": "register-confirm.empty · no-candidates → 「식당 찾기」(F2-a2)",
+   "size": "both",
+   "area": "식당 찾기 목록 거리 · 「가장 가까워요」",
+   "severity": "Minor",
+   "regression": false,
+   "tags": [
+    "usability:예측가능성",
+    "prd"
+   ],
+   "observation": "앱 안에서 empty · no-candidates 의 「식당 찾기」를 누르면 주소가 ?mode=find-place 로 바뀌며 개발 시나리오가 풀려 /api/candidates 가 후보 3곳 · 위치 있음으로 다시 온다. 그래서 목록에 48m · 「가장 가까워요」가 그대로 붙는다(서버 · flow-strips-r3/F2-a2/02 같음). 코드 규칙은 맞다 — 시나리오를 주소에 남기면 위치 없음은 「자주 간 곳」 순, 후보 0곳은 거리만 남는다. 또 no-candidates(「근처에서 식당을 찾지 못했어요」) 뒤 목록 첫 줄이 48m 이라 예시 데이터가 스스로 어긋난다",
+   "suggestion": "시나리오를 같은 등록 길 안에서 유지(mode 전환 때 state 를 남기거나 세션에 보관)하고, no-candidates 시나리오의 /api/places 거리는 후보 반경(50m)보다 멀게 둔다. 흐름 띠 F2-a2 를 다시 돌려 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "confidence": "서버 요청 기록으로 원인 확인 · 실서비스 데이터에서는 생기지 않을 수 있어 Minor"
+  }
+ ],
+ "summary": {
+  "verify": {
+   "fixed": 4,
+   "partial": 2,
+   "not-fixed": 3,
+   "regressed": 1
+  },
+  "issues": {
+   "Critical": 0,
+   "Major": 3,
+   "Minor": 4
+  },
+  "below4": [
+   "register-confirm.default.place-set-toast",
+   "register-confirm.default.left-unmatched-toast",
+   "receipt.result.thumb-zoom",
+   "receipt.result-for-visit.receipt-attached-toast",
+   "receipt.result-for-visit.thumb-zoom",
+   "receipt.result-row-edit.thumb-zoom",
+   "receipt.error"
+  ]
+ },
+ "evidenceFiles": [
+  "design/05-review/quality-r2/verify/evidence/R-probe.json",
+  "design/05-review/quality-r2/verify/evidence/R-*.png",
+  "design/04-build/evidence/V5R-*--audit.json · .png"
+ ]
+}

@@ -1,0 +1,691 @@
+{
+  "group": "R",
+  "reviewedAt": "2026-11-08",
+  "captureHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "reviewed": [
+    {
+      "target": "register-confirm.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--default@mobile.png",
+        "register-confirm--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.default.place-set-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--default--place-set-toast@mobile.png",
+        "register-confirm--default--place-set-toast@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.default.left-unmatched-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 3,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 3,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--default--left-unmatched-toast@mobile.png",
+        "register-confirm--default--left-unmatched-toast@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--loading@mobile.png",
+        "register-confirm--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--empty@mobile.png",
+        "register-confirm--empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.no-candidates",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--no-candidates@mobile.png",
+        "register-confirm--no-candidates@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.find-place",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--find-place@mobile.png",
+        "register-confirm--find-place@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.find-place-empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "register-confirm--find-place-empty@mobile.png",
+        "register-confirm--find-place-empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--default@mobile.png",
+        "receipt--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "receipt--loading@mobile.png",
+        "receipt--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "receipt--result@mobile.png",
+        "receipt--result@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result.visit-picker",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "receipt--result--visit-picker@mobile.png",
+        "receipt--result--visit-picker@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result.replace-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 4,
+        "usability": 3,
+        "writing": 3
+      },
+      "files": [
+        "receipt--result--replace-confirm@mobile.png",
+        "receipt--result--replace-confirm@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result-for-visit",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "receipt--result-for-visit@mobile.png",
+        "receipt--result-for-visit@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result-for-visit.replace-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 4,
+        "usability": 3,
+        "writing": 3
+      },
+      "files": [
+        "receipt--result-for-visit--replace-confirm@mobile.png",
+        "receipt--result-for-visit--replace-confirm@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result-for-visit.receipt-attached-toast",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result-for-visit--receipt-attached-toast@mobile.png",
+        "receipt--result-for-visit--receipt-attached-toast@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result-row-edit",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "receipt--result-row-edit@mobile.png",
+        "receipt--result-row-edit@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.error",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "receipt--error@mobile.png",
+        "receipt--error@mobile-min.png"
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "rootId": "Q-001",
+      "status": "partial",
+      "evidence": "src/screens/register-confirm/index.tsx 37줄(/api/candidates?visitId=) · src/mocks/handlers.ts 34~45줄",
+      "note": "방문 id 로 열면 그 방문의 사진·촬영 일시를 쓴다(고쳐짐). 위치와 후보는 여전히 고정 예시(UPLOAD.location 「서울 종로구 삼청동 근처」 · 수제비/카페/만두 3곳)라 7월 21일 물막국수 방문을 바꾸러 가도 삼청동 후보가 뜬다. 흐름 캡처는 이 묶음에 없어 코드로 판정"
+    },
+    {
+      "rootId": "Q-017",
+      "status": "fixed",
+      "evidence": "src/screens/register-confirm/index.tsx 40줄",
+      "note": "방문 id 가 있고 위치가 없으면 바로 FindPlace 로 연다"
+    },
+    {
+      "rootId": "Q-018",
+      "status": "fixed",
+      "evidence": "register-confirm--find-place@mobile.png · @mobile-min.png · index.tsx 232~271줄",
+      "note": "위치를 알 때만 거리 · 「가장 가까워요」를 보인다. 거리 열이 기본 목록과 같게 보인다. 근처 보기 줄은 검색어가 있을 때만, 이름도 「검색어 지우고 사진 찍은 곳 근처 보기」"
+    },
+    {
+      "rootId": "Q-025",
+      "status": "fixed",
+      "evidence": "register-confirm--empty@mobile.png · register-confirm--no-candidates@mobile.png",
+      "note": "위치 없음 「위치 정보가 없는 사진이에요」 / 후보 0곳 「근처에서 식당을 찾지 못했어요」로 나뉘고, 후보 0곳에서는 위치 칸이 함께 보여 서로 맞는다"
+    },
+    {
+      "rootId": "Q-026",
+      "status": "fixed",
+      "evidence": "register-confirm--find-place-empty@mobile.png · receipt--error@mobile.png · receipt--loading@mobile.png",
+      "note": "식당 찾기 결과 없음은 수첩+돋보기 새 그림, 영수증 오류는 구겨진 영수증+물음표, 읽는 중은 스캔 줄 그림으로 세 상태가 구분된다. 다만 수첩+돋보기 그림이 위치 없음·후보 0곳에도 같이 쓰인다(VR-010)"
+    },
+    {
+      "rootId": "Q-028",
+      "status": "partial",
+      "evidence": "register-confirm--loading@mobile.png · @mobile-min.png · index.tsx 120~134줄",
+      "note": "후보 행 뼈대는 거리 열 · 상호 2줄 · 오른쪽 열로 맞췄다. 그러나 올린 사진 자리는 그릇 아이콘이고 촬영 일시 원장 칸 · 질문 제목 · 위 구분선이 없다(사진·일시가 후보와 같은 요청에서 와서 로딩 중엔 비어 있음). 다 불러오면 사진·원장 칸·제목이 한꺼번에 생겨 화면이 여전히 크게 바뀐다"
+    },
+    {
+      "rootId": "Q-030",
+      "status": "fixed",
+      "evidence": "register-confirm--default@mobile.png",
+      "note": "앱바가 「식당 정하기」로 바뀌어 물음이 한 번만 나오고, 인화 캡션 날짜가 빠져 날짜도 원장 칸 한 곳뿐이다"
+    },
+    {
+      "rootId": "Q-033",
+      "status": "fixed",
+      "evidence": "register-confirm--empty@mobile.png · receipt--error@mobile.png",
+      "note": "두 화면 모두 굵은 제목 + 본문 두 단"
+    },
+    {
+      "rootId": "Q-036",
+      "status": "fixed",
+      "evidence": "register-confirm--default@mobile.png · index.tsx 72~75 · 173~174줄",
+      "note": "후보 행 끝에 › 가 생겼고, 요청 중(pending)에는 다른 행 누름을 막고 busy 표시를 한다"
+    },
+    {
+      "rootId": "Q-038",
+      "status": "fixed",
+      "evidence": "register-confirm--find-place-empty@mobile.png",
+      "note": "검색칸 오른쪽에 지우기(×)가 있다. 아래 「검색어 지우기」는 회색(neutralWeak)으로 약해졌다"
+    },
+    {
+      "rootId": "Q-039",
+      "status": "fixed",
+      "evidence": "register-confirm--find-place-empty@mobile.png",
+      "note": "제목 「‘없는글자’로 찾은 식당이 없어요」 + 본문 「상호 일부만 넣어 보세요 (예: 손만두)」"
+    },
+    {
+      "rootId": "Q-103",
+      "status": "not-fixed",
+      "evidence": "register-confirm--default@mobile.png · register-confirm--find-place@mobile.png",
+      "note": "later — 확인만. 오른쪽 열에 굵은 「n번 방문」과 흐린 「지난 방문 없음」이 여전히 섞인다"
+    },
+    {
+      "rootId": "Q-104",
+      "status": "not-fixed",
+      "evidence": "register-confirm--default@mobile.png · @mobile-min.png",
+      "note": "later — 확인만. 「북촌손만두 삼청동 본점 별관」이 이제 360 뿐 아니라 390 에서도 두 줄(오른쪽 › 열이 늘어 이름 칸이 좁아짐)"
+    },
+    {
+      "rootId": "Q-002",
+      "status": "fixed",
+      "evidence": "receipt--result@mobile.png · receipt--result--visit-picker@mobile.png · receipt--result--replace-confirm@mobile.png · receipt--result-for-visit@mobile.png · src/screens/receipt/index.tsx 107~128줄 · src/mocks/handlers.ts /api/receipt/attach",
+      "note": "홈에서 연 영수증은 붙일 방문 고르기 시트(가까운 날짜 맨 위 · 새 방문 만들기)가 뜨고, 결과 위에 붙일 방문의 식당·날짜 한 줄이 보이며, 메뉴가 있는 방문은 더하기/바꾸기/취소 확인을 거친다. visitId 없이 db.visits[0] 에 덮어쓰는 길이 없어졌다. 다만 확인 창 문구에 새 Major 가 있다(VR-002)"
+    },
+    {
+      "rootId": "Q-011",
+      "status": "partial",
+      "evidence": "receipt--result@mobile.png · receipt--loading@mobile.png · src/screens/receipt/index.tsx 158 · 288줄",
+      "note": "코드는 고른 사진이 있으면 결과 썸네일과 읽는 중 화면에 그 사진(+스캔 줄)을 쓴다. 캡처 시나리오는 사진 없이 상태를 열어 둘 다 그림(receipt-a · 스캔 줄 그림)으로 찍혀 화면으로는 확인하지 못했다. 썸네일을 눌러 크게 보기와 읽는 중 「그만두기」는 없다"
+    },
+    {
+      "rootId": "Q-026",
+      "status": "fixed",
+      "evidence": "receipt--error@mobile.png · receipt--loading@mobile.png · receipt--default@mobile.png",
+      "note": "default 영수증+돋보기 · loading 스캔 줄 · error 구겨진 영수증+물음표로 세 상태가 그림만으로 구분된다 (register-confirm 쪽 판정은 앞 항목)"
+    },
+    {
+      "rootId": "Q-027",
+      "status": "fixed",
+      "evidence": "receipt--default@mobile.png · index.tsx 341~344줄",
+      "note": "점선을 없애고 일반 면(bg.neutralWeak)으로 바꿨다. 누르는 것은 아래 「영수증 사진 고르기」 하나"
+    },
+    {
+      "rootId": "Q-029",
+      "status": "not-fixed",
+      "evidence": "receipt--default@mobile.png · receipt--default@mobile-min.png",
+      "note": "외부 전송 고지가 390·360 모두 「…외부 서비스로 / 보내요」로 둘째 줄에 「보내요」 한 낱말만 남는다. 코드에 balance 클래스가 붙었지만 Callout.Description 에서 효과가 보이지 않는다 (이 묶음 대상 부분만 판정)"
+    },
+    {
+      "rootId": "Q-030",
+      "status": "fixed",
+      "evidence": "receipt--result@mobile.png",
+      "note": "상단 「1줄이 흐릿하게 읽혔어요」 + 줄 배지 「흐림」으로 나뉘었다 (C-009). register-confirm 쪽 B-003 도 고쳐짐"
+    },
+    {
+      "rootId": "Q-032",
+      "status": "fixed",
+      "evidence": "receipt--default@mobile.png · receipt--error@mobile.png",
+      "note": "「…나온 사진을 골라 주세요」 · 오류 주 행동 「다른 사진 고르기」. 「찍은」은 촬영 요령 문장에만 남았다"
+    },
+    {
+      "rootId": "Q-033",
+      "status": "fixed",
+      "evidence": "receipt--error@mobile.png",
+      "note": "제목 「영수증을 읽지 못했어요」 + 보조 문장 두 단"
+    },
+    {
+      "rootId": "Q-035",
+      "status": "partial",
+      "evidence": "receipt--error@mobile.png",
+      "note": "「건너뛰기」가 「영수증 없이 계속하기」로 바뀌어 무엇을 건너뛰는지는 말한다. 누른 뒤 어디로 가는지(방문 상세 · 기록함)는 여전히 말하지 않는다"
+    },
+    {
+      "rootId": "Q-067",
+      "status": "fixed",
+      "evidence": "receipt--result-row-edit@mobile.png · @mobile-min.png",
+      "note": "흐린 줄을 누르면 수량·단가 입력칸으로 바뀌고, 안내도 「…고치거나 지울 수 있어요」"
+    },
+    {
+      "rootId": "Q-068",
+      "status": "fixed",
+      "evidence": "design/05-review/quality-r1/verify/evidence/vr-receipt-total--receipt--result@mobile--audit.json",
+      "note": "390: 합계 46,000원 x 258.4 + 폭 66.6 = 오른쪽 끝 325.0 · 단가 24,000원 x 269.4 + 폭 55.6 = 325.0 — 맞음 (이전 48 차이)"
+    },
+    {
+      "rootId": "Q-069",
+      "status": "partial",
+      "evidence": "receipt--result@mobile.png · design/05-review/quality-r1/verify/evidence/vr-receipt-total--receipt--result@mobile--audit.json",
+      "note": "「다른 사진 고르기」가 생겼지만 썸네일 옆 안내 묶음 안 ghost 버튼(배경 투명 · 바탕 대비 1:1 · 좌우 여백 0)이라 소제목처럼 보이고, 제안한 하단 바 2단 자리가 아니다 (VR-003)"
+    },
+    {
+      "rootId": "Q-105",
+      "status": "not-fixed",
+      "evidence": "receipt--default@mobile.png",
+      "note": "later — 확인만. 안내 두 줄 아래부터 고지 상자까지 큰 빈 면이 그대로"
+    }
+  ],
+  "issues": [
+    {
+      "id": "VR-001",
+      "target": "register-confirm.default.left-unmatched-toast",
+      "size": "both",
+      "area": "ux",
+      "severity": "Major",
+      "tags": [
+        "pyramid-3",
+        "law:피츠의 법칙",
+        "usability:행동유도성"
+      ],
+      "finding": "뒤로 가기로 나가 식당 빈 방문 상세(unmatched)에 결과 토스트가 서면, 토스트가 주 행동 「식당 정하기」 버튼 위쪽을 덮어 글자가 잘려 보인다. 390: 토스트 y 676~744 · 버튼 y 720~772 (24 겹침), 360: 토스트 y 632~700 · 버튼 y 676~728 (24 겹침). 이 상태 하단 바는 버튼 + 보조 줄 2단이라 높은데 토스트 자리가 1단 바 기준이다. 측정: design/05-review/quality-r1/verify/evidence/vr-unmatched-toast--register-confirm--default--left-unmatched-toast@mobile--audit.json · …@mobile-min--audit.json",
+      "suggestion": "토스트 아래 끝을 실제 하단 바 윗변(바 높이 측정값) 위로 올린다. 2단 바(unmatched · 자동 정함)에서도 같은 자리 규칙을 쓴다. visit-detail 묶음 VB-002 와 같은 원인일 수 있다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VR-002",
+      "target": "receipt.result.replace-confirm · receipt.result-for-visit.replace-confirm",
+      "size": "both",
+      "area": "writing",
+      "severity": "Major",
+      "tags": [
+        "writing:원칙8",
+        "usability:예측가능성",
+        "usability:사전방지성"
+      ],
+      "finding": "확인 창 제목은 「메뉴를 영수증 내용으로 바꿀까요?」인데 가장 강한 먹색 버튼은 「더하기」, 바꾸는 버튼은 두 번째 외곽선 「바꾸기」다. 제목을 읽고 큰 버튼을 누르면 물은 것과 반대(더하기)가 일어나 같은 메뉴가 두 번 들어간다(편육 · 물냉면 중복). 버튼 이름도 「더하기」·「바꾸기」 한 낱말이라 무엇에 무엇을 더하는지 말하지 않고, 어느 방문(을지면옥 8월 19일)의 기존 메뉴가 무엇인지 창 안에 없다. 계약 purpose 의 「영수증 내용으로 바꾸기」·「기존 메뉴에 더하기」와도 다르다",
+      "suggestion": "제목을 중립으로 — 「을지면옥 8월 19일에 이미 메뉴가 있어요」, 본문에 기존 메뉴 개수·이름 한 줄. 버튼은 「기존 메뉴에 더하기」(주) · 「영수증 내용으로 바꾸기」(보조) · 「취소」로 계약대로 동작을 말하게 한다",
+      "owner": "ux-writer",
+      "designFiles": true
+    },
+    {
+      "id": "VR-003",
+      "target": "receipt.result · receipt.result-for-visit · receipt.result-row-edit",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "tags": [
+        "usability:행동유도성",
+        "ui-detail:H",
+        "law:유사의 법칙"
+      ],
+      "finding": "「다른 사진 고르기」(pick-other)가 ghost 버튼에 좌우 여백 0 이라 배경이 바탕과 같고(대비 1:1) 굵은 글자 한 줄로만 보여, 바로 위 「1줄이 흐릿하게 읽혔어요」와 같은 소제목처럼 읽힌다. 측정: design/05-review/quality-r1/verify/evidence/vr-receipt-total--receipt--result@mobile--audit.json (pick-other 폭 107.8 · 높이 48 · 배경 투명)",
+      "suggestion": "하단 바를 visit-detail unmatched 와 같은 2단으로 — 주 행동 아래 보조 「다른 사진 고르기」. 자리를 유지한다면 외곽선(neutralOutline small)이나 앞 아이콘으로 조작 요소임을 보인다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VR-004",
+      "target": "receipt.result",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙8",
+        "usability:예측가능성"
+      ],
+      "finding": "홈에서 연 결과 화면은 주 행동이 「이 방문에 붙이기」인데 누르면 「어느 방문에 붙일까요」 시트가 떠 '이 방문'이 정해지지 않았음을 드러낸다. 위 「을지면옥 · 8월 19일 ›」 줄도 붙일 곳이라는 표시 없이 굵은 글자 한 줄이라 무엇인지 알기 어렵다. 메뉴가 있는 방문일 때 버튼 이름을 동작에 맞춘다는 계약 purpose 도 반영되지 않았다(result-for-visit · result-row-edit 도 같은 이름)",
+      "suggestion": "홈 진입은 「붙일 방문 고르기」, 방문 진입은 「을지면옥 방문에 붙이기」. 위 줄 앞에 작은 라벨 「붙일 방문」을 둔다",
+      "owner": "ux-writer · prototype-builder",
+      "designFiles": true
+    },
+    {
+      "id": "VR-005",
+      "target": "receipt.result.visit-picker",
+      "size": "both",
+      "area": "flow",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "writing:원칙8"
+      ],
+      "finding": "시트 셋째 줄에 「장소를 못 찾음」(식당 빈 방문, 8월 8일)이 붙일 후보로 나오고 「새 방문 만들기」도 식당 빈 방문을 만든다. 그런데 방문 상세 unmatched 는 「식당을 정하면 영수증을 더할 수 있어요」라며 영수증 추가를 막는다(register-confirm--default--left-unmatched-toast@mobile.png). 한 앱 안에서 식당 없는 방문에 영수증을 붙일 수 있는지 규칙이 서로 다르다",
+      "suggestion": "규칙을 하나로 — 붙일 수 있다면 방문 상세 unmatched 안내를 고치고 「영수증 추가」를 보인다. 붙일 수 없다면 시트에서 식당 빈 방문을 빼거나 흐리게 하고 이유를 한 줄 둔다",
+      "owner": "structure-builder · ux-writer",
+      "designFiles": true
+    },
+    {
+      "id": "VR-006",
+      "target": "receipt.result.visit-picker",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "tags": [
+        "usability:행동유도성",
+        "usability:일반화 가능성"
+      ],
+      "finding": "방문 줄에 누를 수 있다는 신호(›·선택 원)가 없다 — 같은 라운드에 등록 확인 후보 행에는 › 를 달았다(Q-036). 시트에 닫기 단추가 없어 손잡이·바깥 누르기에만 기댄다. 「+ 새 방문 만들기」는 ghost 에 좌우 여백 0 이라 눌림 면이 생기면 + 가 면 왼쪽 끝에 붙는다(캡처의 회색 면 · 눈대중)",
+      "suggestion": "방문 줄 끝에 › 를 두고 머리에 닫기(×)를 둔다. 「새 방문 만들기」는 방문 줄과 같은 줄 모양(왼쪽 아이콘 칸 48 + 글자)으로 맞춘다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VR-007",
+      "target": "register-confirm.find-place-empty",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙8",
+        "usability:정확성",
+        "ui-detail:G"
+      ],
+      "finding": "「고르지 않고 나가면 식당을 정하지 못한 방문으로 남아요」가 진입 경로와 상관없이 늘 나온다. 방문 id 로 연 식당 정하기 · 바꾸기에서는 나가도 아무것도 만들지 않고(계약 purpose), 이 화면에서 뒤로 가면 한 단계 앞(후보 목록)으로만 간다(pc-43). 결과가 있는 find-place 목록에는 이 안내가 없어 같은 단계에서 보였다 안 보였다 한다. 360 에서는 「식당을 / 정하지 못한」으로 구 가운데서 꺾인다",
+      "suggestion": "새 사진(방문 id 없음) 진입에서만 보이고, find-place 목록과 같은 자리 규칙으로 맞춘다. 360 에서 한 줄에 들도록 「안 고르고 나가면 식당 없는 방문으로 남아요」처럼 줄인다",
+      "owner": "prototype-builder · ux-writer",
+      "designFiles": true
+    },
+    {
+      "id": "VR-008",
+      "target": "receipt.result-for-visit.receipt-attached-toast",
+      "size": "both",
+      "area": "ux",
+      "severity": "Polish",
+      "tags": [
+        "usability:변화제시성"
+      ],
+      "finding": "「영수증을 붙였어요」 토스트가 방금 바뀐 메뉴 표 자리를 덮는다. 360 에서는 첫 줄(물냉면)부터 가려 무엇이 붙었는지 토스트가 사라질 때까지 볼 수 없다",
+      "suggestion": "붙인 뒤 메뉴 표가 첫 화면 안에 보이도록 스크롤을 표 머리로 옮기거나 토스트 높이를 줄인다",
+      "owner": "prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VR-009",
+      "target": "receipt.result-row-edit",
+      "size": "both",
+      "area": "writing",
+      "severity": "Polish",
+      "tags": [
+        "writing:원칙6",
+        "llm-inferred"
+      ],
+      "finding": "고치는 중 안내가 「흐린 줄은 고치거나 지울 수 있어요」로 결과 화면 「흐린 줄은 눌러서 고치거나 지울 수 있어요」와 한 단어만 다르다. 고치기를 끝내는 단추(완료)가 보이지 않아 언제 고침이 반영되는지 알 수 없다",
+      "suggestion": "고치는 중에는 끝내는 법을 알리거나 줄 끝 × 옆에 「완료」를 둔다",
+      "owner": "ux-writer · prototype-builder",
+      "designFiles": true
+    },
+    {
+      "id": "VR-010",
+      "target": "register-confirm.empty · register-confirm.no-candidates · register-confirm.find-place-empty",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Polish",
+      "tags": [
+        "usability:이해가능성",
+        "llm-inferred"
+      ],
+      "finding": "새 그림 search-empty-magnifier-blank-note.svg(수첩 + 돋보기)가 위치 없음 · 후보 0곳 · 검색 결과 없음 세 상태에 똑같이 쓰인다. 결과 없음에는 뜻이 맞지만, 위치 없음은 '사진에 위치가 없음'이라 Q-026 이 지적한 '그림으로 상태가 구분되지 않음'이 이 화면 안에서 다시 생겼다. 그림 품질(먹색 선 · 바닥 그림자 · 크기)은 다른 빈 화면 그림과 맞다",
+      "suggestion": "위치 없음(empty)에는 위치 핀에 물음표/빗금이 있는 그림을 쓰고, 수첩+돋보기는 후보 0곳 · 결과 없음에만 둔다",
+      "owner": "graphic · prototype-builder",
+      "designFiles": false
+    },
+    {
+      "id": "VR-011",
+      "target": "receipt.error · receipt.loading",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Polish",
+      "tags": [
+        "ui-detail:M",
+        "llm-inferred"
+      ],
+      "finding": "새 그림 두 장의 뜻은 맞다(구겨진 영수증+물음표 = 읽지 못함 · 스캔 줄 = 읽는 중). 다만 오류 그림에는 같은 묶음 그림(default 영수증 · 결과 썸네일의 빨간 돋보기)에 있는 인주 빨강 한 점 강조가 없어 밋밋하고, 읽는 중 그림은 바닥 굵은 선이 그림자 타원보다 훨씬 넓어 다른 그림의 바닥 그림자 규칙과 다르다(눈대중)",
+      "suggestion": "물음표 원이나 번진 줄 하나를 인주 빨강으로, 읽는 중 그림 바닥선은 빼거나 그림자 폭에 맞춘다",
+      "owner": "graphic",
+      "designFiles": false
+    }
+  ],
+  "outOfScope": [
+    {
+      "rootId": "Q-004",
+      "note": "방문 상세 쪽 수정 — 다른 묶음에서 판정"
+    },
+    {
+      "rootId": "Q-040",
+      "note": "영수증 주 버튼은 하단 바 안(attach-receipt y 776~828 · 측정 vr-receipt-total@mobile) — 규칙 정리는 다른 묶음에서 판정"
+    },
+    {
+      "rootId": "Q-093",
+      "note": "소개 3장 흐름 — 다른 묶음에서 판정"
+    }
+  ]
+}

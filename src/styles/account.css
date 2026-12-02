@@ -1,0 +1,470 @@
+/* 백엔드 1단계 「계정 · 카카오 로그인」 화면 스타일 (design-rules 17절). 값은 SEED 토큰만.
+   SEED 기본 스타일에 덮이는 곳은 클래스 둘 이상 선택자로 쓴다. 카카오 노랑은 KakaoLoginButton(app.css) 안에서만. */
+
+/* ── 로그인 시트 (17-5) ─────────────────────────────── */
+/* 처리 중(loading · migrating)에는 핸들을 숨긴다 — 자리는 그대로 두어 시트가 흔들리지 않는다 */
+.login-sheet.login-sheet[data-busy] .seed-bottom-sheet-handle__root {
+  visibility: hidden;
+}
+.login-sheet__pending {
+  min-height: calc(var(--seed-dimension-x16) * 3);
+}
+/* 처리 중 블록 — default 의 아래 내용을 숨긴 채 자리를 지키고 그 위에 가운데로 얹는다. 200ms 뒤 투명도 d3 로 나타난다 (6-6) */
+.login-loading.login-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: account-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) var(--seed-duration-d4) forwards;
+}
+@keyframes account-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+/* cancelled 본문 자리 = default 본문(두 줄) 자리 — 두 시트 높이가 같게 (aa-10) */
+.login-cancelled-note.login-cancelled-note {
+  min-height: calc(var(--seed-line-height-t4) * 2);
+}
+.migrate-recent.migrate-recent {
+  margin-top: var(--seed-dimension-x2);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x3_5);
+  background: var(--seed-color-bg-neutral-weak);
+  border-radius: var(--seed-radius-r3);
+}
+.migrate-recent.migrate-recent .migrate-recent__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--seed-dimension-x3);
+  min-height: var(--seed-dimension-x9);
+}
+.migrate-recent.migrate-recent .migrate-recent__place {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.login-done.login-done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-loading.login-loading {
+    animation-duration: var(--seed-duration-d2);
+  }
+}
+
+/* ── 설정 · 저장 요약 상자 (17-4) ─────────────────────── */
+/* 요약 상자: 안쪽 위아래 x2 · 좌우 x3_5 · 줄 사이 0(줄 자체 높이로 가른다). 로그인 전 한 줄 안내도 같은 상자 */
+.seed-callout__root.storage-summary {
+  border-radius: var(--seed-radius-r3);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x3_5);
+}
+.storage-summary .summary-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--seed-dimension-x2);
+  min-height: var(--seed-dimension-x9);
+}
+.storage-summary .summary-line:has(.summary-line__button) {
+  min-height: var(--seed-dimension-x12);
+}
+.storage-summary .summary-line__text {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.storage-summary .summary-line__button {
+  flex: none;
+  position: relative;
+}
+/* 건수 숫자는 굵게 하지 않고 tabular 만 — 브랜드 색 · 위험 색 · 배지 · 점 없음 (독촉 금지) */
+.storage-summary .tnum {
+  font-variant-numeric: tabular-nums;
+}
+/* 지워진 계정 줄 — 다른 묶음이라는 것을 구분선으로 가른다 */
+.storage-summary .summary-deleted {
+  margin-top: var(--seed-dimension-x2);
+  padding-top: var(--seed-dimension-x2);
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.storage-summary > .seed-callout__content > .seed-callout__description + .summary-deleted {
+  margin-top: var(--seed-dimension-x3);
+}
+.danger-zone {
+  margin-top: var(--seed-dimension-x12);
+}
+.danger-zone .danger-zone__rule {
+  height: 1px;
+  background: var(--seed-color-stroke-neutral-muted);
+}
+
+/* ── 위험 행동 창 공통 틀 (17-3) ──────────────────────── */
+.seed-content-dialog__content.risk-dialog .seed-content-dialog__body {
+  padding-inline: var(--seed-dimension-x5);
+  padding-top: var(--seed-dimension-x2);
+  padding-bottom: 0;
+}
+.seed-content-dialog__content.risk-dialog--erase .seed-content-dialog__body {
+  padding-bottom: var(--seed-dimension-x2);
+}
+/* Body 가 넘쳐 스크롤될 때 SEED 가 아래 x12 를 흐리게 가린다 — 끝까지 내렸을 때 마지막 줄이 그 흐림 밖에 서도록 같은 높이의 아래 여백을 둔다 (aa-03) */
+.seed-content-dialog__content.risk-dialog .seed-content-dialog__body[data-overflow] {
+  padding-bottom: var(--seed-dimension-x12);
+}
+.seed-content-dialog__content.risk-dialog .seed-content-dialog__footer {
+  padding-inline: var(--seed-dimension-x5);
+  padding-top: var(--seed-dimension-x4);
+}
+/* 로그아웃 창 — 경고가 펼쳐져도 버튼 줄이 제자리에 있게 창 아랫면을 펼친 뒤의 자리에 고정한다 (아래 여백은 RiskDialog 가 잰 값을 margin-bottom 으로 건다 · aa-14) */
+.seed-content-dialog__content.risk-dialog--erase {
+  align-self: flex-end;
+}
+.risk-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x3);
+}
+.risk-frame--compact {
+  gap: var(--seed-dimension-x2);
+}
+.risk-frame .risk-frame__label {
+  display: block;
+}
+.risk-frame .risk-frame__value {
+  display: block;
+  margin-top: var(--seed-dimension-x1);
+}
+.risk-frame--compact .risk-frame__value {
+  margin-top: 0;
+}
+.risk-frame .risk-frame__line {
+  display: block;
+}
+.risk-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+  margin-top: var(--seed-dimension-x3);
+}
+.seed-callout__root.risk-action {
+  margin-top: var(--seed-dimension-x3);
+  border-radius: var(--seed-radius-r3);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x4);
+}
+.seed-callout__root.risk-action + .seed-callout__root.risk-action {
+  margin-top: var(--seed-dimension-x2);
+}
+.risk-action .seed-callout__content {
+  min-height: var(--seed-dimension-x12);
+  display: flex;
+  align-items: center;
+}
+.seed-callout__root.risk-warning {
+  border-radius: var(--seed-radius-r3);
+  padding: var(--seed-dimension-x3) var(--seed-dimension-x4);
+}
+.risk-warning .seed-callout__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+}
+
+/* 로그아웃 창 「이 기기에서 기록도 지우기」 (17-3a) — 체크 줄 전체가 눌림 영역(≥ x12), 위에 구분선, 켜면 아래로 경고가 펼쳐진다 */
+.risk-erase {
+  margin-top: var(--seed-dimension-x3);
+  padding-top: var(--seed-dimension-x3);
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.risk-erase .risk-erase__check {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x3);
+  width: 100%;
+  min-height: var(--seed-dimension-x12);
+  box-sizing: border-box;
+  padding-block: var(--seed-dimension-x1);
+  border-radius: var(--seed-radius-r2);
+  cursor: pointer;
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.risk-erase .risk-erase__check:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+  transition-duration: var(--seed-duration-d1);
+}
+.risk-erase .risk-erase__label {
+  display: block;
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  color: var(--seed-color-fg-neutral);
+  word-break: keep-all;
+}
+.risk-erase .risk-erase__body {
+  display: block;
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  color: var(--seed-color-fg-neutral-muted);
+  word-break: keep-all;
+}
+.risk-erase .risk-erase__warn {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  margin-top: var(--seed-dimension-x2);
+  transition:
+    grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-exit),
+    opacity var(--seed-duration-d2) var(--seed-timing-function-exit),
+    visibility 0s linear var(--seed-duration-d4);
+}
+.risk-erase .risk-erase__warn[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-enter),
+    opacity var(--seed-duration-d4) var(--seed-timing-function-enter),
+    visibility 0s;
+}
+.risk-erase .risk-erase__warn-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+/* 확정 버튼 면 색은 SEED color-transition d3 · easing 으로 바뀐다 */
+.risk-dialog .risk-dialog__action {
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  .risk-erase .risk-erase__warn,
+  .risk-erase .risk-erase__warn[data-open] {
+    transition: opacity var(--seed-duration-d2) linear;
+  }
+  .risk-dialog .risk-dialog__action,
+  .risk-erase .risk-erase__check {
+    transition: none;
+  }
+}
+
+/* ── 기록함 보조 띠 (17-2) — Callout tone=neutral 한 문법 ─────────── */
+.band-slot {
+  flex: none; /* 본문이 세로 flex 라 줄어들지 않게 */
+  padding-top: var(--seed-dimension-x3); /* 앞 요소와 x3 · 아래는 목록의 기존 위 여백 x5 그대로 */
+}
+/* 360×800 에서 첫 카드가 바 아래로 밀리면 접는다 (닫은 것으로 세지 않는다 · 모션 없음) */
+.band-slot[data-folded],
+.fold-slot[data-folded] {
+  display: none;
+}
+/* 보조 띠 묶음 (21-2) — 묶음 위 x3 · 띠와 띠 사이 x2 (한 덩어리로 읽힌다). 간격은 각 칸의 위 여백이고 접히면 함께 사라진다 */
+.band-slot.band-slot--tight {
+  padding-top: var(--seed-dimension-x2);
+}
+/* 닫기: 투명도 d2 → 높이 접힘 d4 (exit), 접히는 동안 누름 안 받음 */
+.band-slot[data-closing] {
+  overflow: hidden;
+  pointer-events: none;
+  animation: band-close var(--seed-duration-d4) var(--seed-timing-function-exit) var(--seed-duration-d2) forwards;
+}
+.band-slot[data-closing] .home-band {
+  opacity: 0;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-exit);
+}
+@keyframes band-close {
+  from {
+    max-height: var(--seed-dimension-x16);
+  }
+  to {
+    max-height: 0;
+    padding-top: 0;
+  }
+}
+.seed-callout__root.home-band {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: var(--seed-dimension-x12);
+  padding: 0;
+  border-radius: var(--seed-radius-r3);
+  overflow: hidden;
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.seed-callout__root.home-band[data-pressed] {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+  transition-duration: var(--seed-duration-d1);
+}
+/* 열기 버튼 — 글 칸 전체(남은 폭 전부 · 높이 = 띠 높이) */
+.home-band.home-band .home-band__open {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--seed-dimension-x2) 0 var(--seed-dimension-x2) var(--seed-dimension-x3_5);
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.home-band.home-band .home-band__text {
+  word-break: keep-all;
+}
+.home-band.home-band .home-band__link {
+  text-decoration: underline;
+  text-underline-offset: var(--seed-dimension-x0_5);
+  color: inherit; /* 17-2: 빈 화면 한 줄의 행동 말은 줄 본문 색 그대로 · 밑줄만 단서 */
+}
+.home-band.home-band .home-band__sep::before {
+  content: " \0000b7\0000a0"; /* 17-2: 문장과 행동 말 사이 장식 (글자 키 아님) */
+}
+.home-band--note.home-band--note .home-band__open {
+  padding-right: var(--seed-dimension-x3_5);
+}
+/* 닫기 — 보이는 X 16 · 눌림 영역 48×48 (SEED 기본 40 · 음수 여백을 앱 CSS 로 48 로 키운다) */
+.seed-callout__root.home-band .home-band__close.home-band__close {
+  flex: none;
+  align-self: stretch;
+  width: var(--seed-dimension-x12);
+  min-width: var(--seed-dimension-x12);
+  height: auto;
+  min-height: var(--seed-dimension-x12);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--seed-color-fg-neutral-muted);
+  border-radius: 0;
+}
+.seed-callout__root.home-band .home-band__close.home-band__close:active {
+  background: transparent; /* 원 아래 바탕만 비운다 — 눌림 표시는 아래 ::before 원(x9) */
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-slot[data-closing] {
+    animation-duration: 0s;
+    animation-delay: var(--seed-duration-d2);
+  }
+}
+
+/* ── 변경 안내 띠 (21-1) — 17-2 와 같은 문법 + 구분 셋(테두리 1px · 글 먹 · 「보기」) ─────── */
+.seed-callout__root.home-band--notice {
+  box-shadow: inset 0 0 0 1px var(--seed-color-stroke-neutral-muted); /* 높이를 키우지 않는 안쪽 선 · 눌려도 그대로 */
+}
+.home-band--notice.home-band--notice .home-band__open {
+  gap: var(--seed-dimension-x3); /* 문장 ↔ 「보기」 */
+  padding-right: 0; /* 「보기」 오른쪽 끝 = 닫기 영역 왼쪽 끝 */
+}
+.home-band--notice.home-band--notice .home-band__text--notice {
+  flex: 1 1 0;
+  min-width: 0;
+  text-wrap: balance;
+}
+.home-band--notice.home-band--notice .home-band__link--notice {
+  flex: none;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: var(--seed-dimension-x0_5);
+}
+/* 닫기 눌림 바탕 — 지름 x9 원 (d1 켜짐 · d3 복귀). 보이는 X 는 그 위 */
+.seed-callout__root.home-band .home-band__close.home-band__close {
+  position: relative;
+}
+.seed-callout__root.home-band .home-band__close.home-band__close::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--seed-dimension-x9);
+  height: var(--seed-dimension-x9);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--seed-color-bg-neutral-weak-pressed);
+  opacity: 0;
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.seed-callout__root.home-band .home-band__close.home-band__close:active::before {
+  opacity: 1;
+  transition-duration: var(--seed-duration-d1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seed-callout__root.home-band .home-band__close.home-band__close::before,
+  .seed-callout__root.home-band--notice {
+    transition: none;
+  }
+}
+
+/* 설정 처리방침 줄 보조 문구 (21-5) — 줄 안 ListDetail · 라벨과 x1 · 줄 최소 56 */
+.policy-hint-row.policy-hint-row {
+  min-height: var(--seed-dimension-x14);
+}
+.policy-hint-row .policy-hint.policy-hint {
+  display: block;
+  margin-top: var(--seed-dimension-x0_5); /* SEED ListContent 기본 간격 2(실측) + 이 2 = 라벨 ↔ 보조 문구 정확히 x1(4) (21-5 · pn-02 — 옛 x1 을 더해 6 이었음) */
+  color: var(--seed-color-fg-neutral-muted); /* 페이지 면 위 4.5:1 이상 (SEED 기본 subtle 은 3.6 이라 muted 로) */
+  font-variant-numeric: tabular-nums;
+}
+
+/* 처리방침 「바뀌는 점」 요약 상자 (21-6) — 20-20 상자와 같은 모양 · 아이콘 · 닫기 · 눌림 없음 */
+.seed-callout__root.policy-change-summary {
+  margin-top: var(--seed-dimension-x3);
+}
+.policy-change-summary .seed-callout__description,
+.policy-change-summary .seed-callout__title {
+  display: block;
+}
+.policy-change-summary .seed-callout__title {
+  color: var(--seed-color-fg-neutral);
+  margin-bottom: 0;
+}
+.policy-change-summary .seed-callout__description {
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  color: var(--seed-color-fg-neutral);
+}
+.policy-change-summary .seed-callout__description::after {
+  content: none;
+}
+/* lead 줄 — 제목 아래 x1 · 한 단계 약한 글 */
+.policy-change-summary .seed-callout__description.policy-change-summary__lead {
+  margin-top: var(--seed-dimension-x1);
+  color: var(--seed-color-fg-neutral-muted);
+}
+/* 항목 — lead 아래 x3 · 왼쪽 들여쓰기 x3 · 항목 사이 x2 */
+.policy-change-summary .policy-change-summary__item {
+  margin-top: var(--seed-dimension-x2);
+  padding-inline-start: var(--seed-dimension-x3);
+}
+.policy-change-summary .seed-callout__description.policy-change-summary__lead + .policy-change-summary__item {
+  margin-top: var(--seed-dimension-x3);
+}
+.policy-change-summary .policy-change-summary__foot {
+  margin-top: var(--seed-dimension-x3);
+}
+.policy-change-summary .policy-change-summary__foot .seed-callout__description {
+  color: var(--seed-color-fg-neutral-muted);
+}
+
+/* ── 방문 상세 · 다른 기기 사진 자리 설명 (17-6) ─────────────── */
+/* 사진 없음 모양 그대로(면 + 그릇) — 설명이 서면 칸 안을 세로 두 영역으로: 위 = 그릇(남는 높이 안 contain) · 아래 = 설명(높이 x12 고정) */
+[data-photo-note].photo-responsive,
+[data-photo-note] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--seed-dimension-x12);
+}
+[data-photo-note] .photo-note__bowl {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--seed-dimension-x2);
+}
+[data-photo-note] .photo-note__text {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-inline: var(--seed-dimension-x4);
+  text-align: center;
+}

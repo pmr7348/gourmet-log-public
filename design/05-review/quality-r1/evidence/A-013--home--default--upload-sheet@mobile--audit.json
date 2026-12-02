@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "A-013",
+  "phase": "audit",
+  "screen": "home",
+  "state": "default",
+  "overlay": "upload-sheet",
+  "url": "/home?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7c899581ecab1509cbce83d51ece13a39ec36547226aa27b80a2ceae2259b321",
+  "measuredAt": "2026-11-07T01:27:03.587Z",
+  "screenshot": "design/04-build/evidence/A-013--home--default--upload-sheet@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=upload-receipt]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_neutralWeak",
+      "text": "영수증 영수증으로 메뉴 붙이기",
+      "disabled": false,
+      "rect": {
+        "x": 16,
+        "y": 762,
+        "width": 358,
+        "height": 66
+      },
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t5Bold",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-bottom-sheet__content.seed-bottom-sheet__content--headerAlign_left"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 22,
+            "y": 795
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 12,
+            "y": 795
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": "[data-testid=upload-sheet]",
+      "index": 0,
+      "tag": "div.seed-bottom-sheet__content.seed-bottom-sheet__content--headerAlign_left",
+      "text": "무엇을 올릴까요 사진 음식 사진으로 방문 남기기 영수증 영수증으로 메뉴 ",
+      "disabled": false,
+      "rect": {
+        "x": 0,
+        "y": 618,
+        "width": 390,
+        "height": 226
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "h2#_r_1_-title.seed-bottom-sheet__title.seed-bottom-sheet__title--headerAlign_left",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 6,
+            "y": 731
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 394,
+            "y": 731
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ]
+}

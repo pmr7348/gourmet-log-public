@@ -1,0 +1,700 @@
+{
+  "group": "D",
+  "reviewed": [
+    {
+      "target": "map.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 3,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--default@mobile.png",
+        "design/04-build/captures/map--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.default.pin-sheet",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--default--pin-sheet@mobile.png",
+        "design/04-build/captures/map--default--pin-sheet@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 3,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/map--loading@mobile.png",
+        "design/04-build/captures/map--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--empty@mobile.png",
+        "design/04-build/captures/map--empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "map.error",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/map--error@mobile.png",
+        "design/04-build/captures/map--error@mobile-min.png"
+      ]
+    },
+    {
+      "target": "revisit-notification.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/revisit-notification--default@mobile.png",
+        "design/04-build/captures/revisit-notification--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "revisit-notification.default.notification-actions",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/revisit-notification--default--notification-actions@mobile.png",
+        "design/04-build/captures/revisit-notification--default--notification-actions@mobile-min.png"
+      ]
+    },
+    {
+      "target": "revisit-notification.rated",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 4,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/revisit-notification--rated@mobile.png",
+        "design/04-build/captures/revisit-notification--rated@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--default@mobile.png",
+        "design/04-build/captures/nearby--default@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.ask-location",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--ask-location@mobile.png",
+        "design/04-build/captures/nearby--ask-location@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--loading@mobile.png",
+        "design/04-build/captures/nearby--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--empty@mobile.png",
+        "design/04-build/captures/nearby--empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.no-location",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--no-location@mobile.png",
+        "design/04-build/captures/nearby--no-location@mobile-min.png"
+      ]
+    },
+    {
+      "target": "nearby.no-places",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/nearby--no-places@mobile.png",
+        "design/04-build/captures/nearby--no-places@mobile-min.png"
+      ]
+    }
+  ],
+  "verify": [
+    {
+      "rootId": "Q-013",
+      "status": "partial",
+      "evidence": "src/screens/map/index.tsx locate()(current-location-button onClick) · my-location 점 · map--default@mobile.png",
+      "note": "onClick 과 내 위치 점은 생겼다. 그러나 위치 권한 거부 · 미지원이면 아무 안내 없이 끝나고(setMe(null) · return), 지도가 정적이라 실제 좌표가 종로 그림 범위 밖이면 점이 지도 밖에 찍혀 눌러도 변화가 없다. 제안의 「권한 없으면 nearby 와 같은 권한 안내」가 빠졌다"
+    },
+    {
+      "rootId": "Q-014",
+      "status": "partial",
+      "evidence": "map--default@mobile.png · map--default@mobile-min.png · 측정: design/05-review/quality-r1/verify/evidence/vd-map--map--default@mobile--audit.json",
+      "note": "이름 있는 정적 지도(map-default-static-seoul-jongno.svg + 코드 라벨 8개)로 바뀌었고 라벨 ↔ 핀 겹침은 없다(13-9 충족). 바탕은 핀 · 라벨보다 약하다. 다만 지도 그림이 높이 636.7 에서 끝나 화면(844) 아래 약 207 이 빈 종이 면으로 남는다(VD-001)"
+    },
+    {
+      "rootId": "Q-026",
+      "status": "fixed",
+      "evidence": "map--empty@*.png(map-empty-empty-pin-spot.svg) · map--error@*.png(map-error-torn-map.svg) · nearby--ask-location@*.png · nearby--empty@*.png · nearby--no-places@*.png",
+      "note": "이 묶음 대상 D-013 · D-015 · D-035 · D-041 · D-046 모두 상태별 전용 그림으로 바뀌었고 ✕ 가 없다. 다른 묶음 대상은 해당 묶음에서 확인"
+    },
+    {
+      "rootId": "Q-028",
+      "status": "partial",
+      "evidence": "map--loading@*.png · nearby--loading@*.png · src/screens/nearby/index.tsx SkeletonRows count=5 dateColumn=false",
+      "note": "map.loading(D-010): 지도 바탕 · 라벨을 그대로 깔아 튐은 없어졌으나 가운데 회색 원(Skeleton)뿐이고 안내 글이 안 보여 핀 없는 지도처럼 읽힌다 — partial. nearby.loading(D-037): 뼈대가 여전히 2줄 · 구분선 없음 · 거리 열 없음 · 행 간격이 실제 행보다 낮다 — not-fixed"
+    },
+    {
+      "rootId": "Q-029",
+      "status": "fixed",
+      "evidence": "map--error@mobile.png · map--error@mobile-min.png",
+      "note": "제목 + 두 문장 본문(문장마다 한 줄), 가운데 정렬. 390 · 360 모두 고아 줄 없음"
+    },
+    {
+      "rootId": "Q-030",
+      "status": "fixed",
+      "evidence": "map--default--pin-sheet@*.png · nearby--no-places@*.png",
+      "note": "D-008 시트 머리 「3번 방문」만 남고 행 도장 빠짐. D-045 본문 「식당을 정하지 못한 방문이 2건 있어요. 식당을 정하면 여기에 보여요」 + 「식당 정하기」. 단 줄바꿈 새 문제(VD-009)"
+    },
+    {
+      "rootId": "Q-033",
+      "status": "partial",
+      "evidence": "map--error@*.png · nearby--ask-location@*.png · nearby--empty@*.png · 측정: design/05-review/quality-r1/verify/evidence/vd-nearby-empty--nearby--empty@mobile-min--audit.json",
+      "note": "D-016 · D-034 fixed. D-039 not-fixed — 안내 「1km 안에는 가본 식당이 없어요」 16px(t5Bold) < 소제목 「가장 가까운 가본 식당」 18px(t6Bold), 가운데 ↔ 왼쪽 정렬 뒤집힘 그대로"
+    },
+    {
+      "rootId": "Q-036",
+      "status": "fixed",
+      "evidence": "map--default--pin-sheet@*.png · nearby--default@*.png",
+      "note": "시트 방문 행 오른쪽 › · 「식당 상세 보기」 외곽 보조 버튼. 근처 행 거리 오른쪽 ›"
+    },
+    {
+      "rootId": "Q-046",
+      "status": "fixed",
+      "evidence": "map--empty@*.png · map--error@*.png",
+      "note": "두 상태 모두 TopBar 「미식 지도」"
+    },
+    {
+      "rootId": "Q-079",
+      "status": "fixed",
+      "evidence": "map--default@*.png",
+      "note": "2회 이상 핀에 상호 말풍선(을지면옥 · 삼청수제비 · 삼청동 들기…), 선택 핀 링 강조"
+    },
+    {
+      "rootId": "Q-080",
+      "status": "fixed",
+      "evidence": "src/components/custom/PinMarker/index.tsx diameter() · map--default@*.png",
+      "note": "1 x6 · 2 x7 · 3 x8 · 4+ x10. 캡처에서 1 · 2 · 3 핀 지름 차이가 눈에 보인다(눈대중 — 측정은 누름 영역 48×48 만 잡힘)"
+    },
+    {
+      "rootId": "Q-081",
+      "status": "fixed",
+      "evidence": "map--default--pin-sheet@*.png",
+      "note": "「8월 19일 수」로 달까지 표기"
+    },
+    {
+      "rootId": "Q-082",
+      "status": "fixed",
+      "evidence": "map--empty@*.png",
+      "note": "본문 「방문 기록에 식당을 정하면 지도에 핀이 꽂혀요」 · 버튼 「첫 기록 올리기」"
+    },
+    {
+      "rootId": "Q-083",
+      "status": "fixed",
+      "evidence": "map--error@*.png",
+      "note": "제목 + 원인 단서 + 대안 길 문구, 버튼 「다시 불러오기」"
+    },
+    {
+      "rootId": "Q-111",
+      "status": "not-fixed",
+      "evidence": "map--default@*.png",
+      "note": "decision later — 확인만. 뒤로 · 현재 위치 버튼 면이 여전히 종이색, 제목 알약만 흰 면"
+    },
+    {
+      "rootId": "Q-112",
+      "status": "fixed",
+      "evidence": "map--default@*.png",
+      "note": "decision later 였으나 정적 지도 교체로 연분홍 구역이 사라졌다"
+    },
+    {
+      "rootId": "Q-015",
+      "status": "fixed",
+      "evidence": "revisit-notification--rated@mobile.png · revisit-notification--rated@mobile-min.png",
+      "note": "「평가 좋음」으로 고른 값이 보이고 「기록 보기」 · 「바꾸기」 두 버튼이 생겼다. 문구 되풀이 새 문제(VD-007)"
+    },
+    {
+      "rootId": "Q-084",
+      "status": "fixed",
+      "evidence": "revisit-notification--default@*.png",
+      "note": "접힌 상태 카드 아래 「길게 누르거나 펼침 단추를 눌러 바로 평가해요」 + 목업 안내가 함께 보인다"
+    },
+    {
+      "rootId": "Q-085",
+      "status": "fixed",
+      "evidence": "revisit-notification--default--notification-actions@*.png",
+      "note": "접기 버튼(⌃) 둘레에 회색 네모가 남지 않는다 (눈대중)"
+    },
+    {
+      "rootId": "Q-113",
+      "status": "not-fixed",
+      "evidence": "revisit-notification--default@*.png",
+      "note": "decision later — 확인만. 「3 번째」가 여전히 김 · 깨 위 밝은 부분에 얹혀 있다"
+    },
+    {
+      "rootId": "Q-114",
+      "status": "not-fixed",
+      "evidence": "revisit-notification--default@*.png",
+      "note": "decision later — 확인만. 머리 줄에 받은 시각 없음"
+    },
+    {
+      "rootId": "Q-115",
+      "status": "not-fixed",
+      "evidence": "revisit-notification--default--notification-actions@*.png",
+      "note": "decision later — 확인만. 펼치면 사진 칸이 길어지며 다시 잘린다"
+    },
+    {
+      "rootId": "Q-116",
+      "status": "fixed",
+      "evidence": "revisit-notification--default--notification-actions@*.png (revisit-notification-rating-*.svg)",
+      "note": "decision later 였으나 평가 버튼에 김 나는 그릇 · 그릇 · 엎은 그릇 선 아이콘이 붙었다. 뜻 · 크기 · 자리 맞음"
+    },
+    {
+      "rootId": "Q-117",
+      "status": "fixed",
+      "evidence": "revisit-notification--rated@*.png (revisit-notification-rated-seal-check.svg)",
+      "note": "decision later 였으나 완료 상자 왼쪽에 인주 원 체크가 들어갔다"
+    },
+    {
+      "rootId": "Q-016",
+      "status": "fixed",
+      "evidence": "nearby--no-location@*.png · 측정: design/05-review/quality-r1/verify/evidence/vd-nearby-noloc--nearby--no-location@mobile-min--audit.json",
+      "note": "「위치 허용하기」가 상자 아래 전폭 외곽 버튼 326×48 로 바뀌었고, 안내 글이 360 에서도 한 줄(상자 높이 50)이다"
+    },
+    {
+      "rootId": "Q-017",
+      "status": "fixed",
+      "evidence": "src/screens/register-confirm/index.tsx 40행 finding = mode=find-place || (id && data.location === null) · src/screens/nearby/index.tsx goNeeds()",
+      "note": "캡처로 볼 수 없는 이동이라 코드로 확인. 위치 없는 방문은 등록 확인을 열면 바로 식당 찾기로 들어간다"
+    },
+    {
+      "rootId": "Q-027",
+      "status": "fixed",
+      "evidence": "nearby--default@*.png · nearby--no-location@*.png (photoslot-empty-bowl-noodle · soup.svg)",
+      "note": "점선 테두리가 없어지고 종이 면 + 분류별 그릇 선 그림(면 · 국)으로 바뀌었다"
+    },
+    {
+      "rootId": "Q-031",
+      "status": "fixed",
+      "evidence": "nearby--ask-location@*.png · nearby--no-location@*.png",
+      "note": "두 상태 모두 「위치 허용하기」"
+    },
+    {
+      "rootId": "Q-035",
+      "status": "fixed",
+      "evidence": "nearby--ask-location@*.png",
+      "note": "「다음에」 → 「위치 없이 자주 간 곳 보기」"
+    },
+    {
+      "rootId": "Q-047",
+      "status": "fixed",
+      "evidence": "nearby--default@*.png",
+      "note": "default 행에도 「n번 방문」 + 평가 배지(좋음 · 보통), 평가 없는 행은 「평가 없음」으로 줄 높이 맞춤"
+    },
+    {
+      "rootId": "Q-049",
+      "status": "fixed",
+      "evidence": "nearby--no-places@*.png",
+      "note": "decision keep-contract — 확인만. ?state=no-places 로 열리고 버튼 · 문구 정상"
+    },
+    {
+      "rootId": "Q-086",
+      "status": "fixed",
+      "evidence": "nearby--default@*.png",
+      "note": "정렬 안내 아래 선이 다른 행 선과 같은 옅은 선"
+    },
+    {
+      "rootId": "Q-087",
+      "status": "fixed",
+      "evidence": "nearby--default@*.png · 측정: design/05-review/quality-r1/verify/evidence/vd-nearby-default--nearby--default@mobile-min--audit.json",
+      "note": "「삼청동 근처 · 가까운 순」 + 「방금 위치로 다시 찾기」(48 높이). 버튼 모양 새 문제(VD-011)"
+    },
+    {
+      "rootId": "Q-088",
+      "status": "fixed",
+      "evidence": "nearby--empty@*.png",
+      "note": "「2.4km」"
+    },
+    {
+      "rootId": "Q-089",
+      "status": "fixed",
+      "evidence": "nearby--empty@*.png",
+      "note": "「1km 안에는 가본 식당이 없어요」"
+    },
+    {
+      "rootId": "Q-118",
+      "status": "not-fixed",
+      "evidence": "nearby--default@*.png",
+      "note": "decision later — 확인만. 목록 끝 아래 빈 칸, 지도로 가는 길 없음"
+    }
+  ],
+  "issues": [
+    {
+      "id": "VD-001",
+      "target": "map.default · map.loading",
+      "size": "both",
+      "area": "visual",
+      "severity": "Major",
+      "tags": [
+        "prd",
+        "law:심미적 사용성 효과",
+        "ui-detail:M"
+      ],
+      "finding": "정적 지도 그림이 비율 390:640 으로 고정돼 390 에서 높이 636.7 에서 끝나고(지도 칸 844), 그 아래 약 207 이 아무것도 없는 종이 면으로 남는다. 360 에서는 빈 칸이 더 크다(눈대중 약 250). 지도가 중간에서 잘린 듯 보여 「미식 지도」가 미완성 화면처럼 읽힌다 — 측정: design/05-review/quality-r1/verify/evidence/vd-map--map--default@mobile--audit.json",
+      "suggestion": "지도 그림을 지도 칸 높이까지 채운다 — SVG 를 세로로 늘린 판(390×844 이상)으로 바꾸거나 위아래 이어지는 블록을 반복(background-repeat-y)해 채우고, 핀 · 라벨 좌표(%) 기준을 새 높이에 맞춘다. 현재 위치 버튼은 화면 아래 모서리에 둔다",
+      "owner": [
+        "prototype-builder",
+        "rules-builder"
+      ],
+      "designFiles": [
+        "design/03-rules/design-rules.md (14절 22행 지도 크기 390×640)"
+      ]
+    },
+    {
+      "id": "VD-002",
+      "target": "map.default.pin-sheet",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:L",
+        "usability:행동유도성"
+      ],
+      "finding": "시트가 열려 지도가 어둡게 덮였는데 뒤로 · 「미식 지도」 제목 · 현재 위치 버튼만 어둡게 되지 않고 밝게 떠 있다(zIndex 3 이 Backdrop 위). 시트를 보는 동안 뒤 조작이 살아 있는 것처럼 보인다",
+      "suggestion": "떠 있는 조작의 쌓임 순서를 Backdrop 아래로 내리거나 시트가 열릴 때 함께 흐리게 한다",
+      "owner": [
+        "prototype-builder"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-003",
+      "target": "map.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A",
+        "llm-inferred"
+      ],
+      "finding": "「북촌」 라벨 위로 블록 윤곽선이 지나가고, 「을지로」는 도로 가장자리 선 위에 얹혀 선이 글자를 가른다. 「광화문」 · 「삼청동」 · 「명동」은 흰 블록 면 안에 들어가 동네 이름이 아니라 건물 이름처럼 읽힌다 (눈대중)",
+      "suggestion": "라벨 좌표를 선이 없는 자리(도로 면 가운데 · 블록 사이)로 옮기거나 라벨 뒤에 종이색 얇은 테두리(halo)를 둔다",
+      "owner": [
+        "prototype-builder"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-004",
+      "target": "map.default",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "llm-inferred"
+      ],
+      "finding": "「삼청수제비」 핀이 청계천로 위, 「삼청동 들기름막국수」 핀이 을지로 아래에 꽂혀 위쪽 「삼청동」 라벨과 멀다. 13-9 「핀 좌표는 라벨이 가리키는 실제 위치와 맞춘다」와 어긋나 지도를 보고 위치를 잘못 알 수 있다 (목업 좌표)",
+      "suggestion": "msw 핀 목업 좌표를 상호가 가리키는 동네(삼청동 · 북촌 쪽)로 옮긴다",
+      "owner": [
+        "prototype-builder"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-005",
+      "target": "map.error",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Polish",
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "찢긴 지도 옆 신호 표시가 끊기지 않은 온전한 와이파이 물결이라 「연결 끊김」보다 「연결됨」으로 읽힌다",
+      "suggestion": "물결 한두 줄을 끊긴 점선으로 바꾸거나 빼서 찢긴 지도만으로 뜻을 전한다",
+      "owner": [
+        "graphic"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-006",
+      "target": "map.empty",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Polish",
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "「아직 지도에 올릴 식당이 없어요」인데 그림에는 인주 핀이 이미 지도에 꽂혀 있다. 원래 제안(빈 점선 자리 + 꽂히려는 핀)보다 「이미 있음」에 가깝게 읽힌다",
+      "suggestion": "핀 아래 자리를 점선 원으로 비우고 핀을 살짝 띄워 「곧 꽂힐」 모습으로 다듬는다",
+      "owner": [
+        "graphic"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-007",
+      "target": "revisit-notification.rated",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙5",
+        "writing:원칙6"
+      ],
+      "finding": "완료 상자가 「평가 좋음  평가를 남겼어요」로 「평가」를 한 줄에 두 번 쓴다. 원래 제안은 「좋음으로 남겼어요」 한 문장이었다",
+      "suggestion": "「좋음으로 남겼어요」 한 문장(값 부분만 굵게)으로 합친다 — content 키 rated-choice · rated-note 를 하나로",
+      "owner": [
+        "ux-writer"
+      ],
+      "designFiles": [
+        "design/03-rules/content.json"
+      ]
+    },
+    {
+      "id": "VD-008",
+      "target": "revisit-notification.rated",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성",
+        "usability:예측가능성"
+      ],
+      "finding": "default · notification-actions 에는 아래에 「알림이 왔을 때 보이는 모습의 예시예요」가 있는데 rated 에서는 사라진다. 평가 뒤 화면만 보면 실제 알림인지 예시인지 알 수 없다 (Q-084 와 같은 기준)",
+      "suggestion": "rated 에도 같은 자리(버튼 줄 아래)에 mock-note 를 둔다",
+      "owner": [
+        "prototype-builder"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-009",
+      "target": "nearby.no-places",
+      "size": "both",
+      "area": "responsive",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙7"
+      ],
+      "finding": "본문이 「식당을 정하지 못한 방문이 2건 / 있어요. 식당을 정하면 여기에 보여요」로 꺾여 첫 문장의 「2건 있어요」가 줄 사이로 갈리고 두 문장이 한 줄에 섞인다(13-7 줄바꿈 위반). 390 · 360 같다",
+      "suggestion": "map.error 처럼 문장마다 한 줄로 끊는다(문장 사이 줄바꿈 또는 두 Text) — 「식당을 정하지 못한 방문이 2건 있어요.」 / 「식당을 정하면 여기에 보여요」",
+      "owner": [
+        "prototype-builder"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-010",
+      "target": "nearby.empty",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C",
+        "usability:예측가능성"
+      ],
+      "finding": "하단 「가장 가까운 곳 보기」 버튼 아래 여백이 56(360×800 에서 버튼 692+52=744 — 측정: design/05-review/quality-r1/verify/evidence/vd-nearby-empty--nearby--empty@mobile-min--audit.json)으로, 같은 묶음 map.empty · map.error · nearby.no-places 의 하단 버튼(아래 약 16, 눈대중)보다 40 가량 높게 떠 있다. 13-7 하단 바 높이 규칙(위 x3 · 아래 x4)과 다르다",
+      "suggestion": "다른 빈 화면과 같은 하단 바 부품(같은 아래 여백)으로 바꾼다",
+      "owner": [
+        "prototype-builder"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-011",
+      "target": "nearby.default",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:H",
+        "usability:행동유도성"
+      ],
+      "finding": "「방금 위치로 다시 찾기」가 아이콘 · 밑줄 · 면 없이 굵은 먹색 글자만이라(ghost 버튼, 48 높이) 위 안내 줄의 소제목처럼 읽히고 누를 수 있다는 단서가 약하다 — 측정: design/05-review/quality-r1/verify/evidence/vd-nearby-default--nearby--default@mobile-min--audit.json",
+      "suggestion": "앞에 새로고침 선 아이콘을 붙이거나 안내 줄 오른쪽 끝에 작은 텍스트 버튼으로 옮겨 조작임을 드러낸다",
+      "owner": [
+        "prototype-builder"
+      ],
+      "designFiles": []
+    },
+    {
+      "id": "VD-012",
+      "target": "nearby.empty",
+      "size": "both",
+      "area": "ux",
+      "severity": "Polish",
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "주 행동 「가장 가까운 곳 보기」가 바로 위 부촌육회 행을 누르는 것과 같은 일을 한다. 같은 목적지로 가는 길이 둘이라 버튼이 새 행동을 주지 않는다",
+      "suggestion": "주 행동을 「미식 지도에서 보기」처럼 다른 길로 바꾸거나 행 하나만 남긴다 (Q-118 과 함께 정리)",
+      "owner": [
+        "structure-builder"
+      ],
+      "designFiles": [
+        "design/02-structure/screens.json"
+      ]
+    }
+  ]
+}

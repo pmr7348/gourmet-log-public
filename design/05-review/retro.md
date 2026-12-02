@@ -1,0 +1,442 @@
+# 회고 — 먹었지 (Refeat)
+
+## 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| reference-collector | /collect (후보 · 보강 · 수집) | 미측정 — 코디네이터가 시각을 재지 않음 | 미측정 | — | check-research 3/6 · WAIT (일반 에이전트로 실행됨) |
+| reference-collector | 보충 수집 021~028 | 미측정 | 미측정 | — | check-research 3/6 · WAIT |
+| research-analyst | /analyze | 미측정 | 미측정 | — | competitors.md 저장 · analysis.md 쓰기 권한 거부 → 사용자 승인으로 코디네이터가 전문 그대로 저장 · check-research 6/6 PASS |
+| structure-builder | /structure | 미측정 | 미측정 | — | check-contract 7/9 · WAIT (일반 에이전트로 실행됨) |
+| ux-auditor | /audit precheck | 2026-11-03T00:17:17+09:00 | 2026-11-03T00:20:39+09:00 | 3 | 판정 파일 갱신 · check-audit-output PASS · 검수 PASS (Critical 0 · Major 9 · Minor 9) · check-contract 9/9 PASS |
+| reference-collector | 추가 수집 029~038 (빈칸 보강) | 2026-11-03T00:25:28+09:00 | 2026-11-03T00:28:19+09:00 | 3 | check-research 6/6 PASS |
+| research-analyst | /analyze 추가 (029~038) | 2026-11-03T00:28:24+09:00 | 2026-11-03T00:32:59+09:00 | 5 | check-research 6/6 PASS · 패턴 32→41 |
+| structure-builder | /structure 수정 (precheck Major 9) | 2026-11-03T00:24:39+09:00 | 2026-11-03T00:27:31+09:00 | 3 | check-contract 9/9 PASS |
+| structure-builder | /structure 수정 (사용자 결정 5건) | 2026-11-03T00:32:47+09:00 | 2026-11-03T00:33:34+09:00 | 1 | check-contract 9/9 PASS |
+| structure-builder | /structure 수정 (precheck 회차 2 Minor 4) | 2026-11-03T00:37:05+09:00 | 2026-11-03T00:38:04+09:00 | 1 | check-contract 9/9 PASS |
+| rules-builder | /rules (사용자 직접 실행 · 1차 시안) | 직접 호출 — 세션 기록으로 채움 | 미측정 | — | check-rules --draft PASS · 시안 사진 없음·유사 → 코디네이터 반려 |
+| rules-builder | /rules 시안 다시 (실사 사진 · 컨셉 분리) | 2026-11-03T00:54:30+09:00 | 2026-11-03T01:00:13+09:00 | 6 | check-rules --draft PASS (12/12 · 보류 3) · capture --preview 4/4 |
+| rules-builder | /rules 시안 3라운드 (브랜드 소스 · 색) | 2026-11-03T01:01:01+09:00 | 2026-11-03T01:09:56+09:00 | 9 | check-rules --draft PASS (12/12 · 보류 3) · lint-tokens 6/6 PASS · capture --preview 4/4 |
+| ux-auditor | /audit preview (회차 1) | 2026-11-03T01:10:07+09:00 | 2026-11-03T01:13:20+09:00 | 3 | 판정 파일 갱신 · check-audit-output PASS · 검수 FAIL (Critical 0 · Major 4 · Minor 8) |
+| rules-builder | /rules 시안 수정 (preview 회차 1 지적 12) | 2026-11-03T01:14:41+09:00 | 2026-11-03T01:20:00+09:00 | 5 | check-rules --draft PASS · lint-tokens 6/6 PASS · capture --preview 4/4 |
+| ux-auditor | /audit preview (회차 2) | 2026-11-03T01:20:09+09:00 | 2026-11-03T01:21:54+09:00 | 2 | 판정 파일 갱신 · check-audit-output PASS · 검수 PASS (미해결 Critical 0 · Major 0 · Minor 2) |
+| rules-builder | /rules A안 선택 반영 (A + B 순간) | 2026-11-03T01:22:42+09:00 | 2026-11-03T01:27:21+09:00 | 5 | check-rules 14/15 · FAIL (시안 해시 바뀜 — pv-14 수정) · lint-tokens 6/6 PASS |
+| ux-auditor | /audit preview (회차 3) | 2026-11-03T01:27:21+09:00 | 2026-11-03T01:28:52+09:00 | 2 | 판정 파일 갱신 · check-audit-output PASS · 검수 PASS (미해결 Minor 1 · pv-15) |
+| rules-builder | /rules 사용자 결정 1~8 반영 | 2026-11-03T01:31:17+09:00 | 2026-11-03T01:35:44+09:00 | 4 | check-rules 15/15 PASS · lint-tokens 6/6 PASS |
+| rules-builder | /rules 안내 상자 중립 톤 (도장 전용) | 2026-11-03T01:35:54+09:00 | 2026-11-03T01:37:20+09:00 | 1 | check-rules PASS · lint-tokens PASS |
+| rules-builder | /rules 인주 도장 전용 (강조 글자까지) | 2026-11-03T01:37:20+09:00 | 2026-11-03T01:39:08+09:00 | 2 | check-rules PASS · lint-tokens PASS |
+| ux-writer | /write-copy (화면 13 · 54칸) | 2026-11-03T01:35:54+09:00 | 2026-11-03T01:41:23+09:00 | 5 | lint-copy 6/6 PASS · check-rules 15/15 PASS |
+| rules-builder | /rules 평가 칩 · 0건 후보 표기 맞춤 | 2026-11-03T01:42:37+09:00 | 2026-11-03T01:43:19+09:00 | 1 | check-rules 15/15 PASS · lint-copy 6/6 PASS |
+| prototype-builder | /build (화면 13 · 54칸 · 겹침 10) | 2026-11-03T01:44:53+09:00 | 2026-11-03T02:23:54+09:00 | 39 | lint-tokens 7/7 · lint-code-copy 1/1 · check-coverage 8/8 · capture 8/8 (64장) PASS · ux-writer 반송 (키 부족) |
+| ux-writer | /write-copy 키 보강 (구현 반송 · 25키 추가) | 2026-11-03T02:24:22+09:00 | 2026-11-03T02:25:09+09:00 | 1 | lint-copy 6/6 PASS · check-phase: G3 승인 무효 (content.json 키 추가만 25개) |
+| prototype-builder | /build 수정 (새 키 25개 반영) | 2026-11-03T06:47:28+09:00 | 2026-11-03T06:51:30+09:00 | 4 | lint-tokens · lint-code-copy · check-coverage · capture PASS (64장 · e87100c3…) · rules-builder 반송 4건 (seed-map · §4-1 표기) |
+| ux-auditor | /audit final (회차 1) | 2026-11-03T06:51:38+09:00 | 2026-11-03T06:58:20+09:00 | 7 | 판정 파일 갱신 · check-audit-output PASS · 검수 FAIL (Critical 0 · Major 11 · Minor 12) |
+| rules-builder | /rules 수정 (P5 회차 1 · 반송 4 + rv-06·08·11·13·14) | 2026-11-03T06:58:39+09:00 | 2026-11-03T07:00:59+09:00 | 2 | check-rules 15/15 PASS · lint-tokens 7/7 PASS · check-phase: G3 승인 무효 (design-rules · seed-map · visual-spec 내용 변경) |
+| prototype-builder | /build 수정 (P5 회차 1 지적) — 1차 시도 | 2026-11-03T07:16:37+09:00 | 2026-11-03T08:40:39+09:00 | 84 | 에이전트 멈춤 (600초 무진행 · 실패) · src 변경 없음 · 재배정 |
+| prototype-builder | /build 수정 (P5 회차 1 지적) — 재배정 | 2026-11-03T08:40:50+09:00 | 2026-11-03T08:48:54+09:00 | 8 | lint-tokens · lint-code-copy · check-coverage · capture PASS (64장 · 2cab4aa7…) · 반송 rules-builder 1 · ux-writer 3 |
+| ux-auditor | /audit final (회차 2) | 2026-11-03T08:49:00+09:00 | 2026-11-03T08:54:33+09:00 | 6 | 판정 파일 갱신 · check-audit-output PASS · 검수 FAIL (Critical 0 · Major 1 · Minor 7) |
+| ux-writer | /write-copy 수정 (P5 회차 2 · rv-19 · rv-03 · recent-title) | 2026-11-03T08:54:40+09:00 | 2026-11-03T08:55:23+09:00 | 1 | lint-copy 6/6 PASS · 기존 값 변경 3 |
+| rules-builder | /rules 수정 (P5 회차 2 · Chip.Root · rv-18 · rv-24) | 2026-11-03T08:54:40+09:00 | 2026-11-03T08:55:56+09:00 | 1 | check-rules PASS · lint-tokens PASS · check-phase: G3 승인 무효 (design-rules · seed-map · content 기존 값 변경 3) |
+| prototype-builder | /build 수정 (P5 회차 2 지적) | 2026-11-03T21:25:03+09:00 | 2026-11-03T21:36:33+09:00 | 11 | lint-tokens · lint-code-copy · check-coverage · capture PASS (64장 · 406cae3a…) · rules-builder 확인 요청 2 |
+| ux-auditor | /audit final (회차 3) | 2026-11-03T21:36:38+09:00 | 2026-11-03T21:42:15+09:00 | 6 | 판정 파일 갱신 · check-audit-output PASS · check-review 11/11 PASS · 검수 PASS (Critical 0 · Major 0 · Minor 3) |
+| rules-builder | /rules 문구 보강 (G5 뒤 · hover · 펼친 뒤) | 2026-11-03T21:45:33+09:00 | 2026-11-03T21:46:17+09:00 | 1 | check-rules 15/15 PASS · lint-tokens 7/7 PASS |
+| ux-writer | /write-copy 수정 (G5 뒤 · rv-25 · rv-27) | 2026-11-03T21:45:33+09:00 | 2026-11-03T21:46:28+09:00 | 1 | lint-copy 6/6 PASS · check-phase: G3 승인 무효 (design-rules 내용 변경 · content 기존 값 변경 5) |
+| prototype-builder | /build 수정 (G5 뒤 · rv-26 · 문구 반영) | 2026-11-03T21:47:34+09:00 | 2026-11-03T21:52:01+09:00 | 4 | lint-tokens · lint-code-copy · check-coverage (코디네이터 파이프 없이 재실행) · capture PASS (64장 · bdf7a3be…) |
+| ux-auditor | /audit final (회차 4 · G5 뒤 Minor 라운드) | 2026-11-03T21:52:12+09:00 | 2026-11-03T21:55:14+09:00 | 3 | 판정 파일 갱신 · check-audit-output PASS · 검수 FAIL (Major 1 rv-29 회귀 · Minor 1) · 라운드 초과 → 사용자 선택 대기 |
+| ux-writer | /write-copy 수정 (회차 4 · rv-30 호칭 통일) | 2026-11-03T22:08:00+09:00 | 2026-11-03T22:08:32+09:00 | 1 | lint-copy 6/6 PASS · check-phase: G3 승인 무효 (content 기존 값 변경 2) |
+| prototype-builder | /build 수정 (회차 4 · rv-29 회귀) | 2026-11-03T22:10:45+09:00 | 2026-11-03T22:13:33+09:00 | 3 | lint-tokens · lint-code-copy · check-coverage · capture PASS (64장 · c3466f2f…) |
+| ux-auditor | /audit final (회차 5 · 사용자 「한 라운드 더」) | 2026-11-03T22:13:38+09:00 | 2026-11-03T22:17:52+09:00 | 4 | 판정 파일 갱신 · check-audit-output PASS · check-review 11/11 PASS · 검수 PASS (Critical 0 · Major 0 · Minor 1 rv-31) |
+| structure-builder | /structure 웹 배포 라운드 (준비중 팝업 · 온보딩 첫 방문 · 저장 안내 · OCR 고지) | 2026-11-03T23:00:27+09:00 | 2026-11-03T23:02:19+09:00 | 2 | check-contract 9/9 PASS |
+| ux-auditor | /audit precheck (회차 3 · 웹 배포 라운드) | 2026-11-03T23:02:24+09:00 | 2026-11-03T23:07:12+09:00 | 5 | 판정 파일 갱신 · check-audit-output PASS · 검수 PASS (미해결 Major 4 · Minor 5) |
+| prototype-builder | 웹 배포 준비 (운영 msw · vercel.json) | 2026-11-03T23:03:46+09:00 | 2026-11-03T23:05:45+09:00 | 2 | lint-tokens · lint-code-copy PASS · check-coverage FAIL 7/8 (새 겹침 5 미구현 — 다음 /build) · vercel.json JSON 오류 1회 반송 · 코디네이터 Vercel 배포 23:07 (refeat-xi.vercel.app) |
+| structure-builder | /structure 수정 (precheck 회차 3 pc-23~31 + 예시 모드 ?demo=1) | 2026-11-03T23:11:11+09:00 | 2026-11-03T23:13:47+09:00 | 3 | check-contract 9/9 PASS |
+| ux-auditor | /audit precheck (회차 4 · 웹 배포 라운드) | 2026-11-03T23:13:52+09:00 | 2026-11-03T23:16:43+09:00 | 3 | 판정 파일 갱신 · check-audit-output PASS · 검수 PASS (미해결 Major 1 pc-32 · Minor 5) |
+| structure-builder | /structure 수정 (precheck 회차 4 pc-32~37 + 방문 상세 「확인하기」) | 2026-11-03T23:16:48+09:00 | 2026-11-03T23:18:51+09:00 | 2 | check-contract 9/9 PASS |
+| ux-auditor | /audit precheck (회차 5 · 웹 배포 라운드) | 2026-11-03T23:18:56+09:00 | 2026-11-03T23:21:07+09:00 | 2 | 판정 파일 갱신 · check-audit-output PASS · 검수 PASS (미해결 Major 1 pc-38 「확인하기」 이름 · Minor 4) |
+| structure-builder | /structure 수정 (precheck 회차 5 pc-38~42 · 버튼 이름 사용자 결정) | 2026-11-03T23:22:23+09:00 | 2026-11-03T23:23:36+09:00 | 1 | check-contract 9/9 PASS |
+| ux-writer | /write-copy 웹 배포 라운드 (58칸 · 새 키 49 · 값 변경 4) | 2026-11-03T23:28:01+09:00 | 2026-11-03T23:30:47+09:00 | 3 | lint-copy 6/6 PASS · 서비스 소개 문장 다듬은 안 제시 (사용자 결정 대기) |
+| rules-builder | /rules 웹 배포 라운드 (12장 · seed-map 새 상태 4 · 새 요소) | 2026-11-03T23:28:01+09:00 | 2026-11-03T23:37:51+09:00 | 10 | check-rules 15/15 PASS · lint-tokens 7/7 PASS · 카탈로그 밖 결정 2건 사용자 승인 반영 · seed-map ↔ content 키 정합 |
+| prototype-builder | /build 웹 배포 라운드 (58칸 · 겹침 14 · 데이터 층 real/demo/fixture) | 2026-11-03T23:38:33+09:00 | 2026-11-04T00:00:05+09:00 | 22 | lint-tokens · lint-code-copy · check-coverage · capture PASS (72장 · 375acb89…) · rules-builder 확인 요청 3 |
+| ux-auditor | /audit final (웹 배포 라운드 회차 1) | 2026-11-04T00:00:10+09:00 | 2026-11-04T00:08:23+09:00 | 8 | 판정 파일 갱신 · check-audit-output PASS · 검수 FAIL (Major 1 rv-32 로그인 시트 버튼 안 그려짐 · Minor 3) |
+| rules-builder | /rules 수정 (웹 회차 1 · rv-34 서비스 구역 · rv-35 pick-hint) | 2026-11-04T00:08:28+09:00 | 2026-11-04T00:09:53+09:00 | 1 | check-rules PASS · lint-tokens PASS · ux-writer 반송 1 (service-title) |
+| ux-writer | /write-copy 키 추가 (service-title 「서비스」) | 2026-11-04T00:09:53+09:00 | 2026-11-04T00:10:18+09:00 | 0 | lint-copy 6/6 PASS · 키 추가 1 |
+| prototype-builder | /build 수정 (웹 회차 1 · rv-32 · rv-33 · 캡처 없음) | 2026-11-04T00:08:28+09:00 | 2026-11-04T00:12:00+09:00 | 4 | tsc · build · lint-tokens · lint-code-copy PASS · rv-32 원인: 전체 페이지 캡처에서 고정 시트 어긋남 (실화면은 정상) |
+| prototype-builder | /build 수정 (웹 회차 1 · rv-34 · rv-35 + 전체 재캡처) | 2026-11-04T00:20:04+09:00 | 2026-11-04T00:23:45+09:00 | 4 | lint-tokens · lint-code-copy · check-coverage · capture PASS (72장 · 4bdfe1cc…) |
+| ux-auditor | /audit final (웹 배포 라운드 회차 2) | 2026-11-04T00:23:50+09:00 | 2026-11-04T00:27:43+09:00 | 4 | 판정 파일 갱신 · check-audit-output PASS · check-review 11/11 PASS · 검수 PASS (미해결 0 · 점수 전부 5) |
+| ux-auditor | /audit precheck (회차 2) | 2026-11-03T00:33:39+09:00 | 2026-11-03T00:36:20+09:00 | 3 | 판정 파일 갱신 · check-audit-output PASS · 검수 PASS (미해결 Critical 0 · Major 0 · 새 Minor 4) · check-contract 9/9 PASS |
+| structure-builder | 품질 보강 q1 · screens.json viewport 360 추가 | 2026-11-07T10:05:08+09:00 | 2026-11-07T10:05:37+09:00 | 0 | check-contract PASS 9/9 |
+| prototype-builder | 품질 보강 q1 · 390/360 캡처 + 흐름 연속 캡처 | 2026-11-07T10:05:44+09:00 | 2026-11-07T10:18:56+09:00 | 13 | capture PASS 8/8 (144장) · check-coverage PASS 8/8 |
+| ux-auditor | 품질 보강 q1 · 묶음 B (5개 동시 배정) | 2026-11-07T10:19:17+09:00 | 2026-11-07T10:30:22+09:00 (parts/B.json 저장 시각) | 11 | 결과 파일 완성 · 보고 전 멈춤(600초 감시) · 이슈 44 |
+| ux-auditor | 품질 보강 q1 · 묶음 C | 2026-11-07T10:19:17+09:00 | 2026-11-07T10:30:27+09:00 | 11 | 이슈 51 |
+| ux-auditor | 품질 보강 q1 · 묶음 D | 2026-11-07T10:19:17+09:00 | 2026-11-07T10:29:30+09:00 | 10 | 이슈 46 |
+| ux-auditor | 품질 보강 q1 · 묶음 F (흐름) | 2026-11-07T10:19:17+09:00 | 2026-11-07T10:29:13+09:00 (parts/F.json 저장 시각) | 10 | 결과 파일 완성 · 보고 전 멈춤(600초 감시) · 이슈 34 |
+| ux-auditor | 품질 보강 q1 · 묶음 A (멈춤 뒤 이어서) | 2026-11-07T10:19:17+09:00 | 2026-11-08T11:37:56+09:00 | — (멈춤 구간 포함 · 하루 넘김) | 이슈 45 · 확인 44장 |
+| ux-auditor | 품질 보강 q1 · 결과 통합 | 2026-11-08T11:37:56+09:00 | 2026-11-08T11:46:43+09:00 | 9 | 뿌리 이슈 118 (원본 220) · issues.md·by-area·graphic-plan·index.html |
+| structure-builder | quality-r1 개선 1 · 화면 계약 수정 | 2026-11-08T11:54:26+09:00 | 2026-11-08T12:02:05+09:00 | 8 | check-contract PASS 9/9 · 새 화면 1 · 상태 5 · 겹침 17 |
+| ux-auditor | quality-r1 · /audit precheck (회차 6) | 2026-11-08T12:02:05+09:00 | 2026-11-08T12:08:24+09:00 | 6 | check-audit-output-precheck PASS 4/4 · 새 지적 Major 2 · Minor 9 |
+| structure-builder | quality-r1 · precheck 회차 6 지적 반영 | 2026-11-08T12:08:40+09:00 | 2026-11-08T12:10:56+09:00 | 2 | check-contract PASS 9/9 · pc-43~53 반영 |
+| rules-builder | quality-r1 개선 2 · 규칙·시각 명세·매핑 | 2026-11-08T12:02:05+09:00 | 2026-11-08T12:17:57+09:00 | 16 | check-rules FAIL 13/15 (G2 재승인 대기 · 시안 해시 불일치) · lint-tokens PASS 7/7 |
+| ux-writer | quality-r1 개선 3 · 문구·처리방침·약관 초안 | 2026-11-08T12:18:11+09:00 | 2026-11-08T12:28:47+09:00 | 11 | lint-copy FAIL 5/6 (G2 재승인 대기만) · 키 442→756 |
+| rules-builder | quality-r1 · capture --preview 재캡처 (config 변경으로 해시 불일치) | 2026-11-08T12:29:12+09:00 | 2026-11-08T12:30:09+09:00 | 1 | capture--preview PASS 9/9 · 8장 |
+| ux-auditor | quality-r1 · /audit preview 회차 4 | 2026-11-08T12:30:09+09:00 | 2026-11-08T12:32:16+09:00 | 2 | 판정 PASS (check-audit-output-preview 결과는 아래 줄) |
+| prototype-builder | quality-r1 개선 4a · 그래픽 22자리 | 2026-11-08T13:31:37+09:00 | 2026-11-08T13:44:49+09:00 | 13 | SVG 19자리 제작 · 로고 3 공식 에셋 필요 (게이트 없음) |
+| prototype-builder | quality-r1 개선 4a · 그래픽 재작업 2회 (코디네이터 대조표 확인 뒤) | 2026-11-08T13:44:49+09:00 | 2026-11-08T13:48:42+09:00 | 4 | 6자리 다시 그림 + 2행 한 번 더 · 게이트 없음 |
+| prototype-builder | quality-r1 개선 4b · 코드 수정 | 2026-11-08T13:31:37+09:00 | 2026-11-08T14:11:17+09:00 | 40 | lint-code-copy PASS 1/1 · lint-tokens PASS 7/7 · check-coverage PASS 8/8 (화면×상태 65 · 겹침 31) |
+| prototype-builder | quality-r1 재캡처 + 흐름 r2 | 2026-11-08T14:11:17+09:00 | 2026-11-08T14:31:43+09:00 | 20 | capture PASS 8/8 (192장) · check-coverage PASS 8/8 · 흐름 52 blocked 0 |
+| ux-auditor ×7 (워크플로) | quality-r1 · 묶음 검증 6 + /audit final 통합 | 2026-11-08T14:31:44+09:00 | 2026-11-08T14:58:01+09:00 | 26 | check-audit-output-final·check-review 결과는 아래 확인 줄 · 92건 중 고쳐짐 74 · 남은 Major 11 |
+| structure-builder | quality-r1 수정 라운드 2 · 계약 (+ rv-q40 확인 창 등록 재배정) | 2026-11-08T17:10:46+09:00 | 2026-11-08T17:12:59+09:00 | 2 | check-contract PASS 9/9 |
+| rules-builder | quality-r1 수정 라운드 2 · 규칙·매핑·등록부 | 2026-11-08T17:12:59+09:00 | 2026-11-08T17:21:48+09:00 | 9 | check-rules FAIL 14/15 (G2 재승인 대기만) · lint-tokens PASS 7/7 |
+| ux-writer | quality-r1 수정 라운드 2 · 문구 | 2026-11-08T17:21:48+09:00 | 2026-11-08T17:26:34+09:00 | 5 | lint-copy FAIL 5/6 (G2 재승인 대기만) |
+| rules-builder | quality-r1 수정 라운드 2 · seed-map contentKey 정정 | 2026-11-08T17:26:34+09:00 | 2026-11-08T17:27:11+09:00 | 1 | check-rules FAIL 14/15 (G2 재승인 대기만) |
+| prototype-builder | quality-r1 수정 라운드 2 · 코드 + 재캡처 + 흐름 | 2026-11-08T17:32:57+09:00 | 2026-11-08T18:09:09+09:00 | 36 | lint-code-copy PASS · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · capture PASS 8/8 (194장) |
+| ux-auditor | 최종 검수 2라운드 · 검증 R | 2026-11-08T18:09:09+09:00 | 2026-11-08T18:15:29+09:00 | 6 | Critical·Major 0 · 새 Minor 5 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 2라운드 · 검증 D | 2026-11-08T18:09:09+09:00 | 2026-11-08T18:15:51+09:00 | 7 | 새 Major 1 (지도 말풍선) · Minor 3 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 2라운드 · 검증 C | 2026-11-08T18:09:09+09:00 | 2026-11-08T18:16:03+09:00 | 7 | Critical·Major 0 · 새 Minor 3 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 2라운드 · 검증 B | 2026-11-08T18:09:09+09:00 | 2026-11-08T18:17:29+09:00 | 8 | Critical·Major 0 · 새 Minor 4 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 2라운드 · 검증 A | 2026-11-08T18:09:09+09:00 | 2026-11-08T18:18:29+09:00 | 9 | Critical·Major 0 · 새 Minor 1 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 2라운드 · 검증 F (흐름) | 2026-11-08T18:09:09+09:00 | 2026-11-08T18:20:44+09:00 | 12 | 새 Major 1 (검색어 지우기 버튼 위계) · Minor 2 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 2라운드 · /audit final 통합 | 2026-11-08T18:20:44+09:00 | 2026-11-08T18:28:13+09:00 | 7 | check-audit-output-final·check-review 결과는 다음 실행 줄 · 남은 Major 2 · Minor 30 |
+| structure-builder | 3라운드 설계 묶음 · 계약 | 2026-11-08T18:37:55+09:00 | 2026-11-08T18:41:16+09:00 | 3 | check-contract PASS 9/9 |
+| rules-builder | 3라운드 설계 묶음 · 규칙 (상단 고정 · 줄바꿈 · 확인 창 간격) | 2026-11-08T18:41:16+09:00 | 2026-11-08T18:52:36+09:00 | 11 | check-rules FAIL 14/15 (G2 재승인 대기만) · lint-tokens PASS 7/7 |
+| ux-writer | 3라운드 설계 묶음 · 문구 | 2026-11-08T18:52:36+09:00 | 2026-11-08T18:57:47+09:00 | 5 | lint-copy FAIL 5/6 (G2 재승인 대기만) |
+| rules-builder | 3라운드 설계 묶음 · seed-map 문구 요청 반영 | 2026-11-08T18:58:00+09:00 | 2026-11-08T18:58:14+09:00 | 0 | check-rules FAIL 14/15 (G2 재승인 대기만) |
+| prototype-builder | 3라운드 준비 · 코드 + 재캡처 + 흐름 | 2026-11-08T19:01:37+09:00 | 2026-11-08T19:58:36+09:00 | 57 | lint-code-copy PASS · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · capture PASS 8/8 (206장) |
+| ux-auditor | 최종 검수 3라운드 · 검증 C | 2026-11-08T19:59:00+09:00 | 2026-11-08T20:09:22+09:00 | 10 | Critical·Major 0 · 새 Minor 6 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 3라운드 · 검증 R | 2026-11-08T19:59:00+09:00 | 2026-11-08T20:10:18+09:00 | 11 | 새 Major 1 (상단 뒤로 위치) · Minor 4 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 3라운드 · 검증 D | 2026-11-08T19:59:00+09:00 | 2026-11-08T20:10:39+09:00 | 12 | 새 Major 1 (nearby.empty 가장 가까운 식당) · Minor 5 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 3라운드 · 검증 F (흐름) | 2026-11-08T19:59:00+09:00 | 2026-11-08T20:11:46+09:00 | 13 | Critical·Major 0 · 새 Minor 5 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 3라운드 · 검증 A | 2026-11-08T19:59:00+09:00 | 2026-11-08T20:12:14+09:00 | 13 | Critical·Major 0 · 새 Minor 6 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 3라운드 · 검증 B | 2026-11-08T19:59:00+09:00 | 2026-11-08T20:12:37+09:00 | 14 | Critical·Major 0 · 새 Minor 3 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 3라운드 · /audit final 통합 | 2026-11-08T20:12:37+09:00 | 2026-11-08T20:20:43+09:00 | 8 | 결과는 check-audit-output-final · check-review 실행 줄 · Major 2 · Minor 23 · 라운드 초과 |
+| prototype-builder | quality-r1 4라운드 · 코드만 (rv-q80 · q81 · q13) + 재캡처 | 2026-11-08T20:23:28+09:00 | 2026-11-08T20:43:21+09:00 | 20 | lint-code-copy PASS · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · capture PASS 8/8 (206장) |
+| ux-auditor | 최종 검수 4라운드 · 검증 1 (상단 바 전 화면) | 2026-11-08T20:43:27+09:00 | 2026-11-08T20:54:38+09:00 | 11 | rv-q80 fixed · 회귀 0 · 새 Minor 1 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 4라운드 · 검증 2 (안내 상자 · nearby · 흐름) | 2026-11-08T20:43:27+09:00 | 2026-11-08T21:01:24+09:00 | 18 | rv-q81 · rv-q13 fixed · 회귀 0 · 새 Minor 2 (판정은 통합 뒤 게이트로) |
+| ux-auditor | 최종 검수 4라운드 · /audit final 통합 | 2026-11-08T21:01:24+09:00 | 2026-11-08T21:08:24+09:00 | 7 | check-audit-output-final · check-review 결과는 위 실행 줄 · Major 0 · Minor 25 |
+| ux-auditor | quality-r2 · r1 넘어온 39건 폴더 정리 | 2026-11-08T21:21:17+09:00 | 2026-11-08T21:33:53+09:00 | 13 | 39건 옮김 · 해소 0 · 폴더 36 (게이트 없음) |
+| prototype-builder | quality-r2 · 모션 캡처 (코드 수정 없음) | 2026-11-08T21:21:17+09:00 | 2026-11-08T21:40:35+09:00 | 19 | 인터랙션 49칸 캡처 · scan 로딩→완료 1건 못 찍음 (게이트 없음) |
+| ux-auditor | quality-r2 · 모션 검수 M1 (전환 · 시트 · 창 · 토스트) | 2026-11-08T21:40:39+09:00 | 2026-11-08T21:48:22+09:00 | 8 | 14건 · Major 5 (게이트 없음) |
+| ux-auditor | quality-r2 · 모션 검수 M2 (눌림 · 등장 · 로딩 · 상단 바 · 그림) | 2026-11-08T21:40:39+09:00 | 2026-11-08T21:52:37+09:00 | 12 | 15건 · Major 3 (게이트 없음) |
+| ux-auditor | quality-r2 · 결과 통합 + 검토 페이지 | 2026-11-08T21:52:37+09:00 | 2026-11-08T22:01:44+09:00 | 9 | 원본 69 → 뿌리 34 (Major 7) · 모션 체계 제안 (게이트 없음) |
+| structure-builder | quality-r2 개선 1 · 계약 (영수증 찍기 · 내보내기 통일 · 로그인 모달 등) | 2026-11-08T22:03:39+09:00 | 2026-11-08T22:11:46+09:00 | 8 | check-contract PASS 9/9 (첫 실행 FAIL 1회: 표 안 | 문자) |
+| ux-auditor | quality-r2 · /audit precheck 회차 7 | 2026-11-08T22:11:46+09:00 | 2026-11-08T22:20:24+09:00 | 9 | check-audit-output-precheck (위 줄) · 새 지적 Major 1 · Minor 8 |
+| structure-builder | quality-r2 · precheck 회차 7 반영 (pc-54~62) | 2026-11-08T22:20:24+09:00 | 2026-11-08T22:23:07+09:00 | 3 | check-contract PASS 9/9 · 새 상태 9 |
+| rules-builder | quality-r2 개선 2 · 모션 체계 · 브랜드 색 · 촬영 화면 · 매핑 | 2026-11-08T22:11:46+09:00 | 2026-11-08T22:34:08+09:00 | 22 | check-rules FAIL (G2 재승인 대기만) · lint-tokens PASS 7/7 |
+| ux-writer | quality-r2 개선 3 · 문구 (영수증 찍기 · 내보내기 통일 등) | 2026-11-08T22:34:08+09:00 | 2026-11-08T22:42:50+09:00 | 9 | lint-copy FAIL 5/6 (G2 재승인 대기만) · 새 키 24 |
+| prototype-builder | quality-r2 구현 A · 그래픽 브랜드색 · 그림 모션 | 2026-11-08T23:22:19+09:00 | 2026-11-08T23:25:49+09:00 | 4 | SVG 18개 재생성 · 옛 인주 hex 0곳 (게이트 없음) |
+| prototype-builder | quality-r2 구현 B · 코드 (캡처 전 멈춤 · 피커 교체 대기) | 2026-11-08T23:22:19+09:00 | 2026-11-09T00:11:01+09:00 | 49 | lint-code-copy PASS · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · capture 미실행 |
+| rules-builder · structure-builder | quality-r2 · SEED 날짜·시각 피커 매핑 · 계약 | 2026-11-09T00:08:34+09:00 | 2026-11-09T00:11:19+09:00 | 3 | check-contract PASS · check-rules FAIL (G2 대기만) · lint-tokens PASS |
+| prototype-builder | quality-r2 구현 B 마무리 · 피커 교체 + 캡처 + 모션 재캡처 + 흐름 | 2026-11-09T00:19:13+09:00 | 2026-11-09T01:15:44+09:00 | 57 | capture PASS 8/8 (258장) · check-coverage PASS · 흐름 62 blocked 0 |
+| ux-auditor | quality-r2 최종 검수 1라운드 · 검증 M (모션) | 2026-11-09T01:16:00+09:00 | 2026-11-09T01:32:38+09:00 | 17 | Major 2 · Minor 5 (판정은 통합 뒤 게이트로) |
+| ux-auditor | quality-r2 최종 검수 1라운드 · 검증 D | 2026-11-09T01:16:00+09:00 | 2026-11-09T01:32:47+09:00 | 17 | Major 1 · Minor 3 (판정은 통합 뒤 게이트로) |
+| ux-auditor | quality-r2 최종 검수 1라운드 · 검증 A | 2026-11-09T01:16:00+09:00 | 2026-11-09T01:33:47+09:00 | 18 | Major 2 · Minor 3 · Polish 4 (판정은 통합 뒤 게이트로) |
+| ux-auditor | quality-r2 최종 검수 1라운드 · 검증 C | 2026-11-09T01:16:00+09:00 | 2026-11-09T01:34:04+09:00 | 18 | Major 2 · Minor 6 (판정은 통합 뒤 게이트로) |
+| ux-auditor | quality-r2 최종 검수 1라운드 · 검증 R | 2026-11-09T01:16:00+09:00 | 2026-11-09T01:36:28+09:00 | 20 | Major 3 · Minor 4 (판정은 통합 뒤 게이트로) |
+| ux-auditor | quality-r2 최종 검수 1라운드 · 검증 B | 2026-11-09T01:16:00+09:00 | 2026-11-09T01:38:50+09:00 | 23 | Critical 1 · Major 3 · Minor 5 (판정은 통합 뒤 게이트로) |
+| ux-auditor | quality-r2 최종 검수 1라운드 · 검증 F (흐름) | 2026-11-09T01:16:00+09:00 | 2026-11-09T01:39:26+09:00 | 23 | Major 2 · Minor 3 · Polish 1 (판정은 통합 뒤 게이트로) |
+| ux-auditor | quality-r2 최종 검수 1라운드 · /audit final 통합 | 2026-11-09T01:39:26+09:00 | 2026-11-09T01:51:39+09:00 | 12 | check-review FAIL 9/11 · Critical 1 · Major 8 |
+| structure-builder | quality-r2 수정 라운드 2 · 계약 (먼 후보) | 2026-11-09T07:02:23+09:00 | 2026-11-09T07:03:36+09:00 | 1 | check-contract PASS 9/9 |
+| rules-builder | quality-r2 수정 라운드 2 · 규칙 (미래 시각 · 옛 색 문장 · 먼 후보 찾기 줄) | 2026-11-09T07:02:23+09:00 | 2026-11-09T07:04:46+09:00 | 2 | check-rules FAIL 14/15 (G2 재승인 대기만) |
+| ux-writer | quality-r2 수정 라운드 2 · 문구 (미래 시각 · 이름으로 찾기 · 저장 실패 토스트) | 2026-11-09T07:02:23+09:00 | 2026-11-09T07:05:49+09:00 | 3 | lint-copy FAIL 5/6 (G2 재승인 대기만) |
+| prototype-builder | quality-r2 수정 라운드 2 이어서 (재개) · 점검 + 최종 실행 | 2026-11-12T22:16:07+09:00 | 2026-11-12T23:03:38+09:00 | 48 | capture PASS 8/8 (258장) · check-coverage PASS · lint PASS · 흐름 66 blocked 0 |
+| ux-auditor | quality-r2 최종 검수 2라운드 · 검증 2 (화면 C·D) | 2026-11-12T23:03:38+09:00 | 2026-11-12T23:20:47+09:00 | 17 | 1라운드 Major 4 fixed · 새 Major 1 (약관 링크) · Minor 2 |
+| ux-auditor | quality-r2 최종 검수 2라운드 · 검증 1 (화면 A·B·R) | 2026-11-12T23:03:38+09:00 | 2026-11-12T23:33:37+09:00 | 30 | 1라운드 Critical·Major 9 fixed · 새 Minor 7 |
+| ux-auditor | quality-r2 최종 검수 2라운드 · 검증 3 (흐름·모션) | 2026-11-12T23:03:38+09:00 | 2026-11-12T23:37:33+09:00 | 34 | 새 Major 1 (본문 전체 페이드) · Minor 9 |
+| ux-auditor | quality-r2 최종 검수 2라운드 · /audit final 통합 | 2026-11-12T23:37:33+09:00 | 2026-11-12T23:45:14+09:00 | 8 | check-review FAIL 9/11 · Major 2 · Minor 24 · Polish 4 |
+| ux-writer | quality-r2 수정 라운드 3 · 시각 시트 안내 문구 | 2026-11-12T23:49:31+09:00 | 2026-11-12T23:49:50+09:00 | 0 | lint-copy PASS 6/6 |
+| prototype-builder | quality-r2 수정 라운드 3 · 코드 (Major 2 + 2절) | 2026-11-12T23:49:31+09:00 | 2026-11-13T00:15:54+09:00 | 26 | lint-code-copy PASS · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · 캡처 전 |
+| prototype-builder | quality-r2 수정 라운드 3 · 최종 실행 (캡처 1회 실패 뒤 재실행) | 2026-11-13T00:15:54+09:00 | 2026-11-13T00:55:11+09:00 | 39 | capture PASS 8/8 (258장) · 흐름 66 blocked 0 · 모션 81 |
+| ux-auditor | quality-r2 최종 검수 3라운드 · 검증 FM (흐름·모션 경량) | 2026-11-13T00:55:11+09:00 | 2026-11-13T01:05:16+09:00 | 10 | rv-r2-23 Major 몫 fixed · 새 Minor 2 |
+| ux-auditor | quality-r2 최종 검수 3라운드 · 검증 S (화면 경량) | 2026-11-13T00:55:11+09:00 | 2026-11-13T01:08:53+09:00 | 14 | rv-r2-44 · 23 fixed · 새 Minor 3 · 4점 미만 0 |
+| ux-auditor | quality-r2 최종 검수 3라운드 · /audit final 통합 (+ 표본 16칸) | 2026-11-13T01:08:53+09:00 | 2026-11-13T01:14:00+09:00 | 5 | check-review PASS 11/11 · Major 0 · Minor 13 · Polish 3 |
+
+## 단계별 요약 (2026-11-03 완료 · G5 승인 21:44:17)
+| 단계 | 게이트 | 첫 통과 | 재작업 | 측정된 에이전트 시간(분) | 비고 |
+|---|---|---|---|---|---|
+| P0 PRD 점검 | G0 check-prd | 예 | 0 | — | 원본 PRD 3종을 PRD.md 로 요약 |
+| P1 레퍼런스·분석 | G1 check-research | 아니오 (WAIT 3/6) | 3 (보충 수집 2 · 분석 추가 1) | 8+ (앞 3건 미측정) | 일반 에이전트로 잘못 실행된 회차 있음 · analysis.md 쓰기 거부 |
+| P2 화면 구조 | G2 check-contract · 👤 | 아니오 (WAIT 7/9) | 3 | 11 | precheck 2회 PASS |
+| P3 방향·규칙·문구 | G3 check-rules · lint-copy · 👤 | 예 (스크립트) | 시안 4라운드 · 시안 검수 3회 · 규칙 수정 6 | 46+ | 1차 시안이 와이어프레임 수준 → 사용자 반려 · G3 재승인 4회 |
+| P4 프로토타입 | lint-tokens · lint-code-copy · check-coverage · capture | 예 | 수정 4라운드 (1회 에이전트 멈춤) | 62 (+멈춤 84) | 첫 구현에서 문구 키 25개 부족 반송 |
+| P5 UX 검수 | check-audit-output · check-review · 👤 | 아니오 (회차 1·2 FAIL) | 2라운드 | 19 | 3회차 PASS · 점수 2·3·3·2·2·4 → 5·5·4·5·5·4 |
+
+## 남은 일 (다음 작업)
+- Minor 3건: rv-25 재방문 알림 본문 첫 마디(ux-writer) · rv-26 식당 상세 이력 행 제목 상호 반복(prototype-builder) · rv-27 확인 필요 보기 「확인 필요」 3회 반복(ux-writer)
+- 규칙 문구 보강 2건(rules-builder): 위험 버튼 hover 면 색 유지 · :active 만 눌림 색 (§4-1) · 평가 버튼 「펼친 뒤 카드 아래」 (§10-3)
+
+## 하네스를 고칠 근거
+
+- 하네스 근거 (quality-r1, 2026-11-08): 시안 해시(previewHashFiles)에 design/config.json 이 들어 있어, 실제 시안(src/preview)은 그대로인데 viewports 에 mobile-min 을 더한 것만으로 check-rules 「preview-review.md 가 현재 시안을 검수함」이 FAIL 이 된다. 지원 폭 추가 같은 config 변경은 시안 해시에서 빼거나, 시안이 쓰는 viewport 만 해시에 넣으면 거짓 FAIL 을 줄인다.
+1. **문구 키 부족이 구현 뒤에야 드러남** — 형식 키(금액 · 날짜) · 오류 경로 · 화면 읽기 라벨이 P3 문구 범위에 없었다. ux-writer 체크리스트에 `common.format.*` · 네트워크 오류 · aria 라벨을 넣으면 G3 재승인 1회를 줄인다.
+2. **G3 재승인이 4회** — P5 수정 라운드마다 규칙 표기 맞춤(컴포넌트 이름 · 재배선 표)이 생겼다. rules-builder 가 seed-map 컴포넌트 이름을 설치 패키지 타입(d.ts)으로 확인하는 단계가 있었다면 LoadingIndicator · ControlChip · Chip.Toggle 3건이 미리 걸렸다.
+3. **SEED 내부 스타일이 전역 규칙을 덮음** — 다이얼로그 content 의 `word-break: break-all` 이 body keep-all 을 막았다. 한국어 프로젝트 기본 css(겹침 컴포넌트 포함 keep-all)를 scaffold 에 넣을 만하다.
+4. **1차 시안 품질** — 소스(사진 · 브랜드 자산) 없이 시안을 만들면 와이어프레임처럼 나온다. /rules 전에 자산 생성 단계(Codex 사진 · SVG 브랜드)를 두는 것이 좋다.
+5. **에이전트 멈춤 1회 (84분 손실)** — 개발 서버 · 캡처 같은 끝나지 않는 명령이 원인으로 보인다. prototype-builder 지침에 서버 재사용 · 끝나는 방식 실행을 명시하자 재배정은 8분에 끝났다.
+6. **측정 증거 before/after 혼선** — 수정 전 measure 를 건너뛰거나 선택자 실패로 비는 경우가 있었다. 검수 증거(*--audit.json)를 before 로 쓰는 규칙을 명문화할 만하다.
+
+## G5 뒤 Minor 개선 라운드 (2026-11-03)
+- rv-25~27 · 규칙 문구 2건 반영 → 회차 4 FAIL (rv-29 회귀: 자리표시자 {n} 노출 — 한 줄이 두 상태 키를 읽는데 인자를 지움) → 사용자 「한 라운드 더」 → 회차 5 PASS → G5 재승인 22:57:05
+- 하네스 근거 7: 문구 값 변경으로 자리표시자 사용이 바뀔 때, 같은 코드 줄을 쓰는 다른 상태 키를 대조하는 점검(content {…} ↔ t() 인자)이 없어 회귀가 검수까지 갔다. lint-code-copy 에 넣을 만하다.
+- 남은 일: rv-31 (scan.done 「식당 8곳」 → 7곳, mock) — 웹 배포 라운드에서 처리
+
+## 웹 배포 라운드 (2026-11-03 ~ 11-04)
+- 흐름: /structure (precheck 회차 3~5, Major 14 해결) → G2 23:28 → /rules · /write-copy 병렬 → G3 23:38 → /build (22분) → 최종 검수 회차 1 FAIL (rv-32 로그인 시트 캡처 회귀 · Minor 3) → 규칙·구현 병렬 수정 → G3 00:20 → 회차 2 PASS (점수 전부 5) → G5 00:30:31
+- 하네스 근거 8: 전체 페이지 캡처에서 뒤 화면이 844보다 길면 고정 시트가 어긋나 버튼이 안 그려진 것처럼 찍힌다(실화면은 정상). capture 스크립트가 겹침 화면은 뷰포트 크기로 찍도록 하면 오판 1회를 줄인다.
+- 하네스 근거 9: 규칙·문구·구조 수정을 병렬로 돌리면 같은 요소를 다른 이름(login-note ↔ soon-note)으로 부른다. seed-map 요소에 content 키를 적는 칸을 규칙으로 두면 좋다.
+- 남은 일: content 키 screens.scan.empty.pick-hint 미사용 (정리 여부 rules-builder · ux-writer) · OCR 실연동 시점 미정 · Vercel 재배포 완료 2026-11-04T00:33 (사용자 허락 · refeat-622ydks0g → refeat-xi.vercel.app)
+
+## quality-r1 품질 보강 라운드 (2026-11-07 ~ 11-08 · G5 재승인 2026-11-08T21:17:10)
+
+사용자 요청: G5 를 통과한 MVP 에서 빠진 디테일을 출시 수준으로 검수하고, 이슈가 있는 화면만 폴더로 모아 검토한 뒤 개선한다. 지원 폭은 모바일 360~390px 로 넓혔다 (config `mobile-min` 360×800).
+
+| 단계 | 시작 | 끝 | 재작업 | 게이트 첫 통과 | 막힌 점 · 이상한 점 |
+|---|---|---|---|---|---|
+| 검수(5묶음) + 통합 | 2026-11-07T10:19 | 2026-11-08T11:46 | 묶음 A · B · F 멈춤(600초 감시) 3회 → 이어서 완료 | — (게이트 없음) | 원본 220건 → 뿌리 118건. 사용자 선별 (Critical·Major·Minor 92건 수정, Polish 25건 미룸) |
+| 설계 수정 1차 (계약 · 규칙 · 문구) + 재승인 | 11-08T11:54 | 11-08T13:31 | precheck 회차 6 지적 11건 반영 1회 | check-rules 첫 실행 FAIL (시안 해시 — config 변경 탓 거짓 FAIL) | G2 · G3 재승인 |
+| 그래픽 19자리 + 코드 4b | 11-08T13:31 | 11-08T14:11 | 그래픽 재작업 2회 (코디네이터 대조표 확인) | PASS | 로고 3종은 공식 에셋 필요로 비움 |
+| 최종 검수 1라운드 | 11-08T14:31 | 11-08T14:58 | — | check-review FAIL (Major 11) | 워크플로 도구를 사용자 동의 없이 씀 (사용자에게 알림) |
+| 수정 라운드 2 → 검수 2라운드 | 11-08T17:10 | 11-08T18:28 | 계약 · seed-map 추가 요청 2회 | check-review FAIL (Major 2) | 「고쳤다」 보고와 측정이 다름 1건 (지도 말풍선) |
+| 수정 라운드 3 → 검수 3라운드 | 11-08T18:37 | 11-08T20:20 | seed-map 추가 요청 1회 | check-review FAIL (Major 2, 둘 다 이번 수정이 만든 회귀) | 사용자 요청 추가: 상단 고정 · 로그인 문구 · 저장 불가 안내 |
+| 4라운드 (사용자 승인 추가 라운드, 코드만) | 11-08T20:23 | 11-08T21:08 | — | check-review **PASS 11/11** | 공통 부품 회귀 확인 위주 검증 2묶음 |
+
+결과: Major 11 → 2 → 2 → 0 · 차원 최저 3 → 4 · 일관성 평균 4.34 → 4.84. quality-r2 로 넘김: Minor 25건(설계 10 · 코드 15, verify-r4.md §5) · Polish 14건 · 인터랙션 · 모션 축. 출시 전 확인: 처리방침 · 약관 자리 표시와 법률 검토 · 소셜 로고 공식 SVG · 문의 이메일.
+
+### quality-r1 에서 나온 하네스를 고칠 근거
+- **SEED 기본 스타일에 같은 강도 선택자가 지는 문제가 세 번 반복** (확인 창 버튼 · 상단 바 · 안내 상자 `::after`). 앱 CSS 를 `@layer` 로 SEED 뒤에 두거나, 커스텀 부품 선택자를 클래스 둘 이상으로 쓰는 규칙을 scaffold · prototype-builder 지침에 넣으면 같은 회귀를 미리 막는다.
+- **"고쳤다" 자체 보고 ≠ 실제** (지도 말풍선 · 나중에 측정으로 확인). 수정 보고에 measure after 증거를 필수로 묶는 지침이 효과가 있었다 (3 · 4라운드는 일치).
+- **공통 부품 수정이 다른 화면을 깨는 회귀** (줄바꿈 공통 처리 → 안내 상자 빈 줄). 공통 CSS 를 바꾼 라운드는 그 부품을 쓰는 화면 전수 확인을 검수 범위로 자동 지정하면 좋다.
+- **긴 검수 에이전트가 결과 파일을 다 쓰고 보고 전에 멈춤** (600초 감시 3회). "화면마다 파일에 바로 덧붙여 쓰기" 지시 뒤로 멈춤이 없었다. ux-auditor 지침에 넣을 만하다.
+- **묶음 병렬 검증 때 공유 폴더의 같은 이름 임시 스크립트를 서로 실행**한 일이 1회 있었다. 임시 스크립트는 scratchpad 나 묶음 접두로 두게 했다.
+- **설계 수정을 계약 → 규칙 → 문구 순서로 돌려도** 문구 단계에서 seed-map 등록 요청이 매 라운드 1~2건 생겼다. ux-writer 가 새 키를 만들 때 seed-map 요소 등록을 같은 묶음 안에서 rules-builder 에 바로 돌려보내는 절차를 RUNBOOK 에 넣으면 좋다.
+
+- 배포: quality-r1 결과를 Vercel 프로덕션에 배포 2026-11-08T21:30:57+09:00 (사용자 허락 · 코드 해시 d0f4cb81… = G5 승인 캡처 해시 · build exit 0 · refeat-cf8eglu1y → https://refeat-xi.vercel.app, 공개 주소가 새 번들 index-D0yRflQN.js 를 서비스함을 확인)
+
+## quality-r2 품질 보강 라운드 (2026-11-08 ~ 11-13 · G5 재승인 2026-11-13T01:19:04)
+
+범위: 인터랙션 · 모션 축(새로 추가) · r1 에서 넘어온 Minor 25 · Polish 14 · 사용자 추가 결정(영수증 찍기 · 브랜드 #B93901 · 로그인 문구 · 저장 불가 안내 · SEED 날짜/시각 피커 · 미래 시각 막기 · 먼 후보).
+
+| 검수 라운드 | Critical | Major | 129칸 평균 | check-review |
+|---|---|---|---|---|
+| 1 | 1 | 8 | 4.68 | FAIL 9/11 |
+| 2 | 0 | 2 | 4.92 | FAIL 9/11 |
+| 3 | 0 | 0 | 4.94 | **PASS 11/11** |
+
+- 재승인: G2 · G3 각 4회(설계 묶음 · 피커 교체 · 수정 라운드 2 · 3(G3 만)) · G5 1회.
+- 다음 라운드로 넘김: Minor 13 · Polish 3 (design/05-review/quality-r2/verify3.md). 줄바꿈 묶기 표본에서 꺾임 이상 1칸 추가 발견 — 열지 않은 91칸 전수 확인 필요.
+- 배포: 2026-11-13T01:19:59+09:00 Vercel 프로덕션 (사용자 사전 허락 · 코드 해시 9307add3… = G5 캡처 해시 · build exit 0 · refeat-g92v9g67j → https://refeat-xi.vercel.app, 공개 주소가 새 번들 index-CQyoH9oV.js 를 서비스함을 확인).
+
+### quality-r2 에서 나온 하네스를 고칠 근거
+- **수정이 새 회귀를 만드는 일이 라운드마다 반복** (1라운드 회귀 6 · 2라운드 2 · 3라운드 2). 공통 부품 변경 뒤 쓰는 화면 전수 확인을 지시한 3라운드에서 Major 회귀가 0 이 됐다. prototype-builder 지침에 기본으로 넣을 만하다.
+- **build-log 의 「고쳤다/이미 맞다」와 화면 측정이 다른 경우** (rv-r2-28 · 30 · 57). 측정한 층(선언값)과 화면에 보이는 층이 다르다. 수정 증거를 프레임/캡처 기준으로 남기게 하면 좋다.
+- **설계에서 SEED 컴포넌트 누락** (DatePicker · TimePicker 가 seed-map 에 없어 브라우저 기본 입력을 덮는 구현이 나옴). rules-builder 가 설치 패키지 컴포넌트 목록 전체를 대조하는 단계가 필요하다.
+- **긴 에이전트 멈춤 · 브라우저 닫힘** 각 1회 — 진행 기록을 묶음마다 바로 쓰게 한 지시 덕에 재개가 빨랐다.
+- **PRD 대비 기능 누락(영수증 촬영)은 디테일 검수로는 잡히지 않았다** — 사용자가 짚음. 검수 묶음에 「PRD 기능 대조」를 한 번 넣을 만하다.
+
+## quality-r3 (평가 이유 칩) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure 수정 (평가 이유 칩) | 2026-11-20T21:55:36+09:00 | 2026-11-20T21:57:09+09:00 | 2 | check-contract 9/9 PASS |
+| ux-auditor | /audit precheck (회차 8) | 2026-11-20T21:57:45+09:00 | 2026-11-20T22:01:20+09:00 | 4 | check-audit-output 4/4 PASS · 판정 PASS (미해결 Major 1 · Minor 4) |
+| ux-writer | /write-copy (이유 문구) | 2026-11-20T21:57:45+09:00 | 2026-11-20T21:58:43+09:00 | 1 | lint-copy 5/6 FAIL (G2 승인 뒤 변경 — 재승인 대기) |
+| rules-builder | /rules 수정 (이유 칩 · 보완 2회 전달 포함) | 2026-11-20T21:57:45+09:00 | 2026-11-20T22:05:05+09:00 | 7 | check-rules FAIL (G2 승인 뒤 변경 1건 — 재승인 대기) |
+| structure-builder | /structure 보완 (pc-63~67) | 2026-11-20T22:01:37+09:00 | 2026-11-20T22:02:26+09:00 | 1 | check-contract 9/9 PASS |
+| ux-writer | /write-copy 보완 (+n 제거 등) | 2026-11-20T22:02:46+09:00 | 2026-11-20T22:05:05+09:00 | 2 | lint-copy 5/6 FAIL (G2 승인 뒤 변경 — 재승인 대기) |
+| prototype-builder | /build (평가 이유 칩) | 2026-11-20T22:21:03+09:00 | 2026-11-20T22:43:03+09:00 | 22 | lint-tokens 7/7 · lint-code-copy 1/1 · check-coverage 8/8 · capture PASS (262장) |
+| ux-auditor | /audit final (quality-r3 라운드 1) | 2026-11-20T22:43:26+09:00 | 2026-11-20T22:50:39+09:00 | 7 | check-review 11/11 PASS · check-audit-output 4/4 PASS · 새 지적 Minor 6 |
+| ux-writer | /write-copy (rv-r3-05) | 2026-11-20T22:56:17+09:00 | 2026-11-20T22:56:32+09:00 | 0 | lint-copy 6/6 PASS |
+| rules-builder | /rules 수정 (rv-r3-01~04) | 2026-11-20T22:56:17+09:00 | 2026-11-20T23:00:09+09:00 | 4 | check-rules 15/15 PASS |
+| prototype-builder | /build 수정 (rv-r3-01 · 04 · 06) | 2026-11-20T23:05:24+09:00 | 2026-11-20T23:12:56+09:00 | 8 | lint-tokens · lint-code-copy · check-coverage · capture PASS (262장) |
+| ux-auditor | /audit final (quality-r3 라운드 2) | 2026-11-20T23:13:11+09:00 | 2026-11-20T23:18:53+09:00 | 6 | check-audit-output 4/4 PASS · check-review 9/11 FAIL (회귀 Major 1 · rv-r3-07) |
+| prototype-builder | /build fix r2 (rv-r3-07) | 2026-11-20T23:19:11+09:00 | 2026-11-20T23:24:08+09:00 | 5 | lint-tokens · lint-code-copy · check-coverage · capture PASS (262장) |
+| rules-builder | /rules 수정 (rv-r3-08 켜짐 면) | 2026-11-20T23:27:41+09:00 | 2026-11-20T23:29:18+09:00 | 2 | check-rules 15/15 PASS (중간 FAIL 1회 뒤 수정) |
+| prototype-builder | /build fix r3 (rv-r3-08) | 2026-11-20T23:31:20+09:00 | 2026-11-20T23:34:30+09:00 | 3 | lint-tokens · lint-code-copy · check-coverage · capture PASS (262장) |
+| ux-auditor | /audit final (quality-r3 라운드 3) | 2026-11-20T23:34:33+09:00 | 2026-11-20T23:38:42+09:00 | 4 | check-review 11/11 PASS · check-audit-output 4/4 PASS |
+
+### quality-r3 회고 (2026-11-20 ~ 21 · 평가 이유 칩)
+- 범위: PRD 제외 항목(별점 · 태그 · 자유 메모)에서 「정해진 평가 이유 칩」만 범위로 옮김. 방문 상세(상태 2개 추가) · 근처에서 가본 곳(이유 글자).
+- 게이트: G0 PASS → check-contract 첫 통과 → 사전 점검 PASS(Major 1 은 계약 보완으로 반영) → G2 · G3 재승인 → 구현 게이트 첫 통과 → 검수 1라운드 PASS(Minor 6) → 사용자 결정으로 6건 반영 → 2라운드 FAIL(회귀 Major 1) → 3라운드 PASS → G5 (2026-11-21).
+- 재승인 횟수: G2 1회 · G3 3회 (기능 추가 1 · Minor 반영 1 · 켜짐 면 톤 1).
+- 배운 점
+  - **수정이 만든 회귀가 또 나왔다** (rv-r3-07 — 말줄임 틈을 만들려고 구조를 바꾸다 숨김 판정 기준이 바뀜). 코디네이터가 캡처를 직접 열어 봤지만 390 만 봐서 놓쳤다. 수정 뒤 확인은 손댄 부품의 **모든 폭 · 모든 상태**를 봐야 한다.
+  - **병렬 배정(사전 점검 · 문구 · 규칙)은 빨랐지만**, 점검 결과로 계약이 바뀌어 문구 · 규칙에 보완을 다시 전달해야 했다. 계약이 흔들릴 수 있는 새 기능은 사전 점검을 먼저 끝내고 문구 · 규칙을 배정하는 쪽이 재작업이 적다.
+  - **규칙의 어림값이 실측과 달랐다** (360 폭 줄 수 2 → 3 · 칩 폭). 새 요소의 배치 수치는 구현 뒤 실측으로 규칙을 다시 맞추는 단계가 필요하다.
+  - **SEED 기본 팔레트 값이 브랜드 톤과 어긋났다** (gray-400 차가운 회색). 새 면 색은 처음부터 프로젝트 원시값(`--op-*`)에서 고르게 하면 재승인 1회를 아낀다. `design/stack.json` projectVars 등록 담당이 정해져 있지 않아 코디네이터가 사용자 승인 뒤 등록했다.
+  - **슬래시 없는 「approve G2」 입력**을 승인 명령으로 처리했다 — 게이트를 명시한 발화라 받아들였지만, 스킬 문서는 명령 실행만 승인으로 본다. 다음부터는 명령 입력을 다시 요청한다.
+- 판정하지 못한 것: 모션(16-4) · 평가별 이유 기억 · 눌림 영역 44 는 정지 캡처로 볼 수 없어 구현 단계의 직접 확인 값에 기댄다.
+- 배포: 버셀 미반영 (사용자 허락 대기).
+- 다음: r2 에서 넘어온 Minor 16 · 「해당하는 이유가 없을 때」(이유 목록 보강 / 직접 적기)는 유저 테스트 뒤 판단.
+- 배포: 2026-11-21T00:04:06+09:00 Vercel 프로덕션 (사용자 허락 · 코드 해시 c697566f… = G5 캡처 해시 · build exit 0 · refeat-k243jtadf → https://refeat-xi.vercel.app, 공개 주소가 새 번들 index-CVA4DEoD.js 를 서비스함을 확인). `.vercelignore` 에 video · x 추가(영상 작업물이 업로드에 섞이지 않게).
+
+## 백엔드 1단계 (계정 · 카카오 로그인) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure 수정 (F11 계정 · 카카오 로그인) | 2026-11-21T13:39:53+09:00 | 2026-11-21T13:46:57+09:00 | 7 | check-contract 9/9 PASS |
+| ux-auditor | /audit precheck (회차 9 · 계정) | 2026-11-21T13:46:58+09:00 | 2026-11-21T13:54:37+09:00 | 8 | check-audit-output 4/4 PASS · 판정 FAIL (Critical 1 · Major 8 · Minor 5) · check-contract 8/9 FAIL |
+| structure-builder | /structure 보완 (pc-68~81 + 혼동 방지) | 2026-11-21T14:08:00+09:00 | 2026-11-21T14:17:44+09:00 | 10 | check-contract 8/9 FAIL (미해결 Critical pc-68 — 재점검 대기) |
+| ux-auditor | /audit precheck (회차 10) | 2026-11-21T14:17:46+09:00 | 2026-11-21T14:25:44+09:00(판정 파일 갱신 시각 · 보고 수신은 사용자 대화 뒤 2026-11-21T14:26:46+09:00) | 8 | check-audit-output 4/4 PASS · check-contract 9/9 PASS · 판정 PASS (미해결 Major 5 · Minor 5) |
+| structure-builder | /structure 보완 (pc-82~91) | 2026-11-21T14:28:30+09:00 | 2026-11-21T14:35:42+09:00 | 7 | check-contract 9/9 PASS |
+| ux-auditor | /audit precheck (회차 11) | 2026-11-21T14:35:44+09:00 | 2026-11-21T14:40:44+09:00(판정 파일 갱신 시각) | 5 | check-audit-output 4/4 PASS · check-contract 9/9 PASS · 판정 PASS (새 Major 2 · Minor 3) |
+| structure-builder | /structure 보완 (pc-92~96) | 2026-11-21T14:41:48+09:00 | 2026-11-21T14:44:52+09:00(보고 수신 · 사용자 대화 뒤) | - | check-contract 9/9 PASS |
+| ux-auditor | /audit precheck (회차 12 확인) | 2026-11-21T14:44:52+09:00 | 2026-11-21T14:47:05+09:00(판정 파일 갱신 시각) | 2 | check-audit-output 4/4 PASS · check-contract 9/9 PASS · 미해결 0 |
+| ux-writer | /write-copy (계정 · 카카오 로그인) | 2026-11-21T15:04:29+09:00 | 2026-11-21T18:49:51+09:00 | 225 | lint-copy 6/6 PASS (95/95칸) |
+| rules-builder | /rules 수정 (계정 · 카카오 로그인 · 17절) | 2026-11-21T15:04:29+09:00 | 2026-11-21T22:05:42+09:00(보고 수신) | - | check-rules 15/15 PASS |
+| prototype-builder | /build A 묶음 (계정 화면 · 보관함 모델 · 가짜 서버) | 2026-11-21T22:19:40+09:00 | 2026-11-21T23:11:52+09:00(보고 수신) | - | lint-tokens · lint-code-copy · check-coverage · capture PASS (336장) · 눌러 확인 9/9 |
+| ux-auditor | /audit final (account-a 라운드 1) | 2026-11-21T23:11:52+09:00 | 2026-11-21T23:24:45+09:00(보고 수신) | - | check-audit-output 4/4 PASS · check-review 9/11 FAIL (Major 6 · Minor 11) |
+| ux-writer | /write-copy (account-a 라운드 1 문구 몫) | 2026-11-21T23:24:45+09:00 | 2026-11-21T23:27:16+09:00 | 3 | lint-copy 6/6 PASS · 기존 값 변경 18 · 새 키 4 |
+| prototype-builder | /build fix (account-a 라운드 1 코드 몫 8건) | 2026-11-21T23:24:45+09:00 | 2026-11-21T23:46:10+09:00(보고 수신) | - | lint-tokens · lint-code-copy · capture PASS (336장) · check-coverage 7/8 FAIL (G3 승인 뒤 content 변경 — 재승인 대기) |
+| ux-writer | /write-copy (kakao-note 동의항목 결정) | 2026-11-21T23:48:30+09:00 | 2026-11-21T23:49:09+09:00 | - | lint-copy 6/6 PASS |
+| structure-builder | /structure 수정 (aa-06 · aa-15 · aa-17) | 2026-11-21T23:48:30+09:00 | 2026-11-21T23:49:23+09:00 | - | check-contract 9/9 PASS |
+| rules-builder | /rules 수정 (aa-15 · aa-08 · 카카오 가이드 17-1) | 2026-11-21T23:48:30+09:00 | 2026-11-21T23:50:01+09:00 | - | check-rules 14/15 FAIL (G2 승인 뒤 변경 — 재승인 대기) |
+| prototype-builder | /build 수정 2회차 (account-a fix r1 남은 코드 · 카카오 심볼) | 2026-11-22T01:05:16+09:00 | 2026-11-22T01:25:04+09:00 | 20 | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS |
+| ux-auditor | /audit final (account-a 2회차) | 2026-11-22T01:25:14+09:00 | 2026-11-22T10:42:36+09:00 | 557 | check-audit-output PASS · 검수 판정 FAIL (Major 2: aa-06 · aa-18) |
+| rules-builder | /rules 수정 (aa-19 등록부 · 14절 소셜 로고 행) | 2026-11-22T10:42:43+09:00 | 2026-11-22T10:44:13+09:00 | - | check-rules 15/15 PASS |
+| ux-writer | /write-copy 수정 (aa-18 · aa-08 · aa-20 · aa-21 · aa-22) | 2026-11-22T10:42:43+09:00 | 2026-11-22T10:45:13+09:00 | - | lint-copy 6/6 PASS |
+| rules-builder | /rules 수정 (17-2 · 17-5 용어 맞춤) | 2026-11-22T10:45:13+09:00 | 2026-11-22T10:45:36+09:00 | - | check-rules 15/15 PASS |
+| prototype-builder | /build 수정 3회차 (account-a fix r2) | 2026-11-22T10:51:41+09:00 | 2026-11-22T11:15:55+09:00 | - | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS |
+| ux-auditor | /audit final (account-a 3회차) | 2026-11-22T11:15:55+09:00 | 2026-11-22T11:19:55+09:00 | - | check-audit-output PASS · 검수 판정 PASS (Major 0 · Minor 19) |
+
+### account-a 정리 (2026-11-22)
+- 최종 검수 3라운드: 1회차 FAIL(Major 6) → 2회차 FAIL(Major 2: aa-06 남음 · aa-18 새로) → 3회차 PASS. G5 2026-11-22T11:20:32+09:00.
+- 재승인: G2 1회 · G3 2회 (수정 라운드마다 설계 수정을 모아 한 번씩).
+- 교훈: 용어 통일(aa-11)이 다른 묶음 이름을 덮어 새 Major(aa-18)를 만들었다 — 용어를 합칠 때는 같은 화면에 함께 나오는 다른 묶음부터 확인. 검수 제안(끝낸 곳 표지)이 계약과 어긋난 구현을 부른 사례(aa-23).
+- 넘긴 Minor: aa-23(설정에서 연 로그인 뒤 뒤로 가기 1회 헛돎) · aa-24(「옮기지 / 않은」 줄 갈림) · aa-25(빈 화면 줄 「 · 」 없음) → B 묶음.
+| prototype-builder | /build B-1 (수퍼베이스 연결 · SQL · aa-23~25) | 2026-11-22T11:28:47+09:00 | 2026-11-22T12:04:32+09:00 | - | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS |
+| prototype-builder | /build 라운드 6 · B-3 수정 (b3-01 저장 뒤 올리기 · b3-02 옮긴 뒤 요약) | 2026-11-22T22:00:35+09:00 | 2026-11-22T22:07:50+09:00 | 7 | lint-tokens · lint-code-copy · check-coverage · capture PASS · 실제 서버 재시험 5 — 올리기 1.7초 OK · B 첫 화면 옛 값(→ b3-03) |
+| prototype-builder | /build 라운드 6 · b3-03 (시작 때 받아온 뒤 화면 갱신) | 2026-11-22T22:08:51+09:00 | 2026-11-22T22:12:53+09:00 | 4 | lint-tokens · lint-code-copy · check-coverage · capture PASS · 실제 서버 재시험 5 PASS |
+| prototype-builder | /build 라운드 6 · b3-04 (자동 올리기 뒤 화면 갱신) | 2026-11-22T22:13:46+09:00 | 2026-11-22T22:17:46+09:00 | 4 | lint-tokens · lint-code-copy · check-coverage · capture PASS · 실제 서버 재시험 8 PASS · 5 PASS |
+
+### B-3 실제 시험 메모 (2026-11-22)
+- 시험 1 · 2 · 3 첫 시도 통과. 시험 5 · 8 은 「저장 뒤 올리기 · 받아온 뒤 화면 갱신」 빈틈 3건(b3-01 · 03 · 04)으로 처음 실패 → 라운드 6 에서 고쳐 통과. 가짜 서버 캡처 · 자체 시험은 이 빈틈을 잡지 못했다 — 실제 서버로 두 브라우저를 오가는 시험이 필요했다(하네스 교훈 후보).
+- 코디네이터 실수: B-2 안내에서 로컬 주소를 5173 으로 적음(실제 devPort 5279). 사용자가 한 번 더 고쳐야 했다 — 안내 전에 design/config.json devPort 를 확인할 것.
+- B-3 결과(2026-11-22 22:35): 시험 8개 모두 통과 — 1 · 2 · 3 · 4 · 6 · 7 · 8 은 실제 수퍼베이스 + 실제 카카오, 7 의 「동의 화면 취소」만 이미 동의한 계정이라 돌려보내는 주소로 대신 확인. 카카오 로그인은 사용자가 3번(시험 1 · 3 · 4) 직접. 스크립트 design/04-build/checks/b3/.
+| ux-auditor | /audit final (account-b 1회차 · B 묶음 회귀) | 2026-11-22T22:37:27+09:00 | 2026-11-22T22:41:43+09:00 | 4 | check-audit-output-final PASS · review.json account-b 1 verdict PASS |
+- B-5 배포(2026-11-22 23:15, 사용자 「A로 배포」 허락): 버셀 Production 환경 값 2개(VITE_SUPABASE_URL · VITE_SUPABASE_ANON_KEY) 추가 → vercel --prod → refeat-xi.vercel.app 반영 · 번들에 수퍼베이스 주소 확인 · 배포 주소에서 카카오 로그인 화면까지 이어짐(b5-prod-redirect.mjs). 휴대폰 확인은 사용자 몫으로 남음.
+| ux-writer | /write-copy 처리방침 · 약관 빈칸 · 실제 동작 맞추기 | 2026-11-22T23:34:45+09:00 | 2026-11-22T23:38:09+09:00 | 3 | lint-copy PASS · check-rules PASS · G3 재승인 대기 |
+| prototype-builder | /build 라운드 7 (처리방침 반영 · 0002 SQL) | 2026-11-22T23:46:27+09:00 | 2026-11-22T23:50:35+09:00 | 4 | lint-tokens · lint-code-copy · check-coverage · capture PASS (336장) · 화면 코드 변경 없음 |
+| ux-auditor | /audit final (account-b 2회차 · 처리방침 · 약관) | 2026-11-23T00:18:46+09:00 | 2026-11-23T00:23:54+09:00 | 5 | check-audit-output-final PASS · review.json account-b 2 verdict PASS · 새 Minor 3(ab-01~03) |
+| ux-writer | /write-copy ab-01 · ab-02 (처리방침 남기는 값 · 목록 줄 모양) | 2026-11-23T00:28:18+09:00 | 2026-11-23T00:31:00+09:00 | 3 | lint-copy PASS · G3 재승인 대기 |
+| prototype-builder | /build 라운드 7-b (캡처만 다시 · ab-01 · ab-02) | 2026-11-23T00:30:17+09:00 | 2026-11-23T00:33:30+09:00 | 3 | lint-tokens · lint-code-copy · check-coverage · capture PASS (336장) |
+| ux-auditor | /audit final (account-b 3회차 · ab-01 · ab-02 확인) | 2026-11-23T00:33:58+09:00 | 2026-11-23T00:36:37+09:00 | 3 | check-audit-output-final PASS · review.json account-b 3 verdict PASS · 새 Minor ab-04 |
+- 깃허브 · 배포(2026-11-23 00:4x, 사용자 「깃허브에 올리고 버셀 배포해줘」): 커밋 c05b7a0 → pmr7348/gourmet-log main · vercel --prod → refeat-xi.vercel.app 에 처리방침 새 문구 · 수퍼베이스 연결 확인, 배포 주소 카카오 로그인 화면까지 이어짐.
+| structure-builder | /structure C-1 (카카오 로컬 — 등록 확인 상태 보완) | 2026-11-23T21:47:11+09:00 | 2026-11-23T21:50:52+09:00 | 4 | check-contract PASS · register-confirm 새 4칸 + error 필수 전환 · G2 재승인 대기 |
+| ux-auditor | /audit precheck (회차 13 · C 묶음 장소 검색) | 2026-11-23T21:56:00+09:00 | 2026-11-23T22:00:03+09:00 | 4 | check-audit-output-precheck PASS · 판정 PASS · Major 1(pc-97) · Minor 7 |
+| structure-builder | /structure fix (precheck 회차 13 · pc-97~104) | 2026-11-23T22:02:47+09:00 | 2026-11-23T22:07:09+09:00 | 4 | check-contract PASS · 상태 칸 그대로 · 픽스처 · 규칙 보완 |
+| ux-auditor | /audit precheck (회차 14 · pc-97~104 해소 확인) | 2026-11-23T22:07:13+09:00 | 2026-11-23T22:09:59+09:00 | 3 | check-audit-output-precheck PASS · 8건 해소 · 새 Minor 3(pc-105~107) |
+| structure-builder | /structure fix (precheck 회차 14 · pc-105~107) | 2026-11-23T22:10:03+09:00 | 2026-11-23T22:12:53+09:00 | 3 | check-contract PASS · 상태 칸 그대로 |
+| ux-auditor | /audit precheck (회차 15 · pc-105~107 해소 확인) | 2026-11-23T22:12:57+09:00 | 2026-11-23T22:15:09+09:00 | 2 | check-audit-output-precheck PASS · 3건 해소 · 새 Minor 1(pc-108) |
+| structure-builder | /structure fix (precheck 회차 15 · pc-108) | 2026-11-23T22:15:12+09:00 | 2026-11-23T22:15:56+09:00 | 1 | check-contract PASS · flows.md 만 |
+| ux-writer | /write-copy C-2 (장소 검색 새 상태 · 처리방침 · ab-04) | 2026-11-23T22:21:17+09:00 | 2026-11-23T22:27:59+09:00 | 7 | lint-copy PASS · 새 키 47 · 기존 값 변경 12 |
+| rules-builder | /rules C-2 (장소 검색 새 요소 매핑 · 시간 값 18절) | 2026-11-23T22:28:02+09:00 | 2026-11-23T22:36:55+09:00 | 9 | check-rules PASS · lint-copy PASS · G3 재승인 대기 |
+| prototype-builder | /build 라운드 8 (C-4 카카오 장소 검색) | 2026-11-23T22:50:08+09:00 | 2026-11-23T23:22:22+09:00 | 32 | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage(100/100) · capture(346장) PASS · rules-builder 반송 2 |
+- C-5 · C-6(2026-11-23 23:2x~23:33): 서버 함수 배포(사용자 CLI 로그인 1회) · 실서버 시험 18개 모두 첫 시도 통과 · 카카오 로그인 사용자 1회. B 묶음과 달리 실서버에서 새 결함 0 — 구현 단계에서 함수 응답을 가로챈 자체 시험(c4/real-mode.mjs)을 미리 돌린 덕으로 보임(하네스 교훈 후보).
+| rules-builder + ux-writer | /rules C-7 준비(구현이 정한 값 · 18-7) → /write-copy 처리방침 시행일 11-24 (연달아 배정 · 사이 시각은 재지 못함) | 2026-11-23T23:33:35+09:00 | 2026-11-23T23:35:32+09:00 | 2 | check-rules PASS · lint-copy PASS · G3 재승인 대기 |
+| prototype-builder | /build 라운드 8-b (캡처만 다시 · 규칙 값 대조) | 2026-11-23T23:38:28+09:00 | 2026-11-23T23:42:56+09:00 | - | lint-tokens · lint-code-copy · check-coverage · capture PASS (346장) |
+| ux-auditor | /audit final (place-c 1회차 · C 묶음 장소 검색) | 2026-11-23T23:42:56+09:00 | 2026-11-23T23:53:27+09:00 | 11 | check-audit-output-final PASS · review.json place-c 1 verdict FAIL · Major 1(pl-01) · 새 Minor 7 |
+| rules-builder + ux-writer | fix (place-c 1회차) /rules pl-01 · 03 · 04 → /write-copy pl-02 · 05 · 07 · 08 (연달아 배정 · 사이 시각은 재지 못함) | 2026-11-23T23:56:38+09:00 | 2026-11-24T00:04:57+09:00 | - | check-rules PASS · lint-copy PASS · rules 편집 중 파일 사고 → 복구(1~17절 변경 0 확인) · G3 재승인 대기 |
+| prototype-builder | /build 라운드 9 (place-c fix · pl-01~04) | 2026-11-24T00:05:48+09:00 | 2026-11-24T00:15:40+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage · capture PASS (346장) · 재작업 1 |
+| ux-auditor | /audit final (place-c 2회차 · fix 재검수) | 2026-11-24T00:15:40+09:00 | 2026-11-24T00:21:40+09:00 | 6 | check-audit-output-final PASS · review.json place-c 2 verdict PASS · check-review PASS · 새 Minor 2(pl-09 · pl-10) |
+| ux-writer | /write-copy pl-09 · pl-10 (위치 고지 「먹었지 서버」 · 처리방침 §1 위치 줄) | 2026-11-24T00:24:14+09:00 | 2026-11-24T00:25:13+09:00 | - | lint-copy PASS · check-rules PASS · G3 재승인 대기 |
+| prototype-builder | /build 라운드 9-b (캡처만 다시 · pl-09 · pl-10 측정) | 2026-11-24T00:27:04+09:00 | 2026-11-24T00:33:07+09:00 | - | lint-tokens · lint-code-copy · check-coverage · capture PASS (346장) |
+| ux-auditor | /audit final (place-c 3회차 · pl-09 · pl-10) | 2026-11-24T00:33:07+09:00 | 2026-11-24T00:36:05+09:00 | - | check-audit-output-final PASS · review.json place-c 3 verdict PASS · pl-09 해소 · pl-10 Minor 유지 · 새 Minor pl-11 |
+- C 묶음 깃허브 · 배포(2026-11-24 09:0x, 사용자 「올리고 배포해줘」): 커밋 2cc3f8c → main · vercel --prod → refeat-xi.vercel.app · 배포 주소에서 실서버 시험 16/16 통과(c6/run-prod.mjs). supabase/.temp 를 .gitignore 에 추가. 휴대폰 확인은 사용자 몫으로 남음.
+| structure-builder | /structure D-2 (카카오맵 지도 · nearby 실제 위치 · pl-06) | 2026-11-24T20:17:39+09:00 | 2026-11-24T20:21:22+09:00 | - | check-contract PASS · map all-unplaced · unplaced-sheet · nearby no-coords |
+| structure-builder | /structure D-2 보완 (cluster-sheet) | 2026-11-24T20:21:25+09:00 | 2026-11-24T20:22:12+09:00 | - | check-contract PASS |
+| ux-auditor | /audit precheck (회차 16 · D 묶음 지도) | 2026-11-24T20:22:12+09:00 | 2026-11-24T20:28:40+09:00 | - | check-audit-output-precheck PASS · 판정 PASS · Major 2(pc-109 · 110) · Minor 5 |
+| structure-builder | /structure fix (precheck 회차 16 · pc-109~115) | 2026-11-24T20:28:40+09:00 | 2026-11-24T20:32:20+09:00 | - | check-contract PASS · 상태 칸 그대로 |
+| ux-auditor | /audit precheck (회차 17 · pc-109~115 해소 확인) | 2026-11-24T20:32:20+09:00 | 2026-11-24T20:36:16+09:00 | - | check-audit-output-precheck PASS · 7건 해소 · 새 Major 1(pc-116) · Minor 2 |
+| structure-builder | /structure fix (precheck 회차 17 · pc-116~118) | 2026-11-24T20:36:16+09:00 | 2026-11-24T20:37:01+09:00 | - | check-contract PASS · flows.md 만 |
+| rules-builder | /rules D-3 (카카오맵 19절 · 핀 · 묶음 · 값) | 2026-11-24T20:38:01+09:00 | 2026-11-24T20:50:44+09:00 | - | check-rules PASS · pending 5 |
+| ux-writer | /write-copy D-3 (지도 · 근처 · 일시 · 처리방침 · pl-10 · pl-11) | 2026-11-24T20:50:44+09:00 | 2026-11-24T21:01:02+09:00 | - | lint-copy PASS · 새 키 57 · 기존 값 변경 13 |
+| rules-builder | /rules 작은 정리 (nearby 중복 줄 · move-all-note · time-placeholder · sheet-close) | 2026-11-24T21:01:02+09:00 | 2026-11-24T21:02:22+09:00 | 1 | check-rules PASS(코디네이터가 기본 모드로 재실행) · 에이전트가 status·선택을 draft·보류로 잘못 보고 — 실제 파일은 confirmed · A 그대로 |
+| rules-builder | /rules pending 5건 확정 표시 | 2026-11-24T21:12:43+09:00 | 2026-11-24T21:13:32+09:00 | - | check-rules PASS |
+| prototype-builder | /build 라운드 10 (D-4 카카오맵 지도) | 2026-11-24T21:15:10+09:00 | 2026-11-24T22:01:07+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage(102/102) · capture(358장) PASS · 자체 시험 122건 · 재작업 4 |
+| ux-auditor | /audit final (map-d 1회차 · D 묶음 지도) | 2026-11-24T22:02:56+09:00 | 2026-11-24T22:12:35+09:00 | - | check-audit-output-final PASS · review.json map-d 1 verdict FAIL · Major 2(md-01 · md-02) · 사용성 2 |
+| rules-builder + ux-writer | fix (map-d 1회차) /rules md-02 · 03 · 04 · 05 · 07 → /write-copy md-02 · 05 · 06 → /write-copy 위치 고르기 머리 · 질문 (연달아 배정 · 사이 시각은 재지 못함) | 2026-11-24T22:12:35+09:00 | 2026-11-24T22:16:48+09:00 | - | check-rules PASS · lint-copy PASS · G3 재승인 대기 · rules 에이전트가 status 를 draft 로 또 잘못 보고(실제 confirmed) |
+| prototype-builder | /build 라운드 11 (map-d fix · md-01~05) | 2026-11-24T22:20:25+09:00 | 2026-11-24T22:46:40+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage · capture(358장) PASS · 자체 시험 160건 · 재작업 1 |
+| ux-auditor | /audit final (map-d 2회차 · fix 재검수) | 2026-11-24T22:46:40+09:00 | 2026-11-24T22:52:50+09:00 | - | check-audit-output-final PASS · review.json map-d 2 verdict PASS · check-review PASS · 새 Minor 4(md-08~11) |
+- D 묶음 깃허브 · 배포(2026-11-24 23:0x, 사용자 「올리고 배포해줘!」): 커밋 3dab6e9 → main · 버셀 Production 환경 값 VITE_KAKAO_JS_KEY 추가 · vercel --prod → refeat-xi.vercel.app · 배포 주소 예시 모드에서 진짜 카카오맵 · 핀 · 묶음 · 「지도에 없는 식당 2곳」 · 근처 실제 거리 확인(checks/d/prod-check.mjs · prod-map.png · prod-nearby.png). 휴대폰 확인은 사용자 몫.
+| rules-builder + ux-writer | E 묶음 /rules rv-r2-29 · md-10 · md-11 · rv-r2-39 · rv-r2-62 → /write-copy md-08 · md-10 · rv-r2-61 (연달아 배정 · 사이 시각은 재지 못함) | 2026-11-24T23:11:09+09:00 | 2026-11-24T23:14:57+09:00 | - | check-rules PASS · lint-copy PASS · G3 재승인 대기 |
+| prototype-builder | /build 라운드 12 (E 묶음 작은 지적 20건) | 2026-11-24T23:16:11+09:00 | 2026-11-25T00:07:37+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage · capture(358장) PASS · 자체 시험 207건 · 규칙과 다른 구현 1(6-6) |
+| ux-auditor | /audit final (polish-e 1회차 · E 묶음) | 2026-11-25T00:07:37+09:00 | 2026-11-25T00:18:57+09:00 | - | check-audit-output-final PASS · review.json polish-e 1 verdict PASS · check-review PASS · 이월 20건 해소 · 새 Minor 4(pe-01~04) |
+- E 묶음 깃허브 · 배포(2026-11-25 00:2x, 사용자 「깃허브에 올리고 버셀 배포해줘」): 커밋 8165f65 → main · vercel --prod · 배포 번들에 새 문구 키 · 새 그림 200 · 배포 주소 예시 모드 지도 정상(prod-check.mjs).
+| rules-builder | /rules E-2 (pe-01 동의 문장 링크 · pe-02 6-6) | 2026-11-25T09:08:13+09:00 | 2026-11-25T09:09:19+09:00 | - | check-rules PASS · G3 재승인 대기 |
+| prototype-builder | /build 라운드 13 (E-2 · pe-01 · 03 · 04 · 캡처 3장) | 2026-11-25T09:10:54+09:00 | 2026-11-25T09:21:18+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage · capture(358장) PASS · 로그인 시트 14px 높아짐(규칙 13-3 과 닿음) |
+| ux-auditor | /audit final (polish-e 2회차 · E-2) | 2026-11-25T09:21:18+09:00 | 2026-11-25T09:27:09+09:00 | - | check-audit-output-final PASS · review.json polish-e 2 verdict PASS · pe-01~04 해소 · 새 Minor pe-05(지도 토스트 띠 회귀) · pe-06(규칙 글) |
+| prototype-builder | /build 라운드 13-b (pe-05 지도 토스트 띠 회귀) | 2026-11-25T09:27:09+09:00 | 2026-11-25T09:32:58+09:00 | - | tsc · build · eslint 0 · lint-tokens · lint-code-copy · check-coverage · capture(358장) PASS |
+| ux-auditor | /audit final (polish-e 3회차 · pe-05 확인) | 2026-11-25T09:32:58+09:00 | 2026-11-25T09:35:04+09:00 | - | check-audit-output-final PASS · review.json polish-e 3 verdict PASS · check-review PASS · 새 지적 0 |
+- E-2 깃허브 · 배포(2026-11-25 09:4x, 사용자 「깃허브에 올리고 버셀 배포해줘」): main 푸시 · vercel --prod · 배포 주소 지도 정상(prod-check.mjs).
+| structure-builder | /structure F-2 (영수증 실연동 상태 보완) | 2026-11-25T23:27:30+09:00 | 2026-11-25T23:30:35+09:00 | - | check-contract PASS · 새 상태 error-connection · limit-reached · 열린 점 9 |
+| structure-builder | /structure F-2 후속 (사용자 결정 반영 · 로그인 전용 · 계정 한도 · 이름 고치기) | 2026-11-26T13:53:56+09:00 | 2026-11-26T13:55:28+09:00 | 2 | check-contract PASS · 새 상태 login-required · limit-reached 갈래 service/account · 열린 점 3 |
+| ux-auditor | /audit precheck (F 묶음) — 사용자 결정 변경(계정당 한도 뺌)으로 코디네이터가 중단 | 2026-11-26T13:55:33+09:00 | 2026-11-26T13:56:08+09:00 | - | 판정 파일 안 씀(중단) |
+| structure-builder | /structure F-2 후속 2 (계정당 30건 갈래 뺌) | 2026-11-26T13:56:08+09:00 | 2026-11-26T13:57:17+09:00 | 1 | check-contract PASS · limit-reached 한 문구 |
+| ux-auditor | /audit precheck (F 묶음 · 회차 18) | 2026-11-26T13:57:17+09:00 | 2026-11-26T14:03:29+09:00 | 6 | check-audit-output-precheck PASS · ux-precheck 회차 18 PASS · 새 지적 9(Major 3 · Minor 6) · 첫 보고 「명령 실패」는 오보(재개 1회) |
+| structure-builder | /structure F 묶음 precheck 회차 18 지적 반영(pc-119 ~ pc-127) | 2026-11-26T14:03:37+09:00 | 2026-11-26T14:06:51+09:00 | - | check-contract PASS · 9건 반영 · 새 문구 키 9개(ux-writer 몫) · 끝 시각은 알림 받은 때 |
+| ux-auditor | /audit precheck (F 묶음 · 회차 19 확인) | 2026-11-26T14:06:51+09:00 | 2026-11-26T14:10:24+09:00 | - | check-audit-output-precheck PASS · 회차 19 PASS · pc-119~127 resolved · 새 Minor 2(pc-128 · pc-129) · 끝 시각은 알림 받은 때 |
+| structure-builder | /structure F 묶음 pc-128 · pc-129 반영(점검 라운드 없이 · P5 에서 확인) | 2026-11-26T14:10:24+09:00 | 2026-11-26T14:11:28+09:00 | - | check-contract PASS · 새 문구 키 6(original-total-*) · 끝 시각은 알림 받은 때 |
+| ux-writer | /write-copy F-3 (영수증 새 상태 · ab-03 · 처리방침 6절) | 2026-11-26T14:13:52+09:00 | 2026-11-26T14:18:45+09:00 | - | lint-copy PASS · 새 키 36 · 처리방침 1·3·4·5·6·10절 값 변경 · 끝 시각은 알림 받은 때 |
+| rules-builder | /rules F-3 (영수증 새 상태 20절 · pe-06) | 2026-11-26T14:13:52+09:00 | 2026-11-26T14:22:12+09:00 | - | check-rules PASS · status confirmed 유지 · 새 20절 · 상태 그림 3개 명세 · 끝 시각은 알림 받은 때 |
+| prototype-builder | /build F-4 (receipt-ocr 서버 함수 · 0003 SQL · 영수증 새 상태 · 상태 그림 3) | 2026-11-26T14:23:42+09:00 | 2026-11-26T14:54:24+09:00 | - | lint-tokens · lint-code-copy · check-coverage · capture PASS · 370장 · 끝 시각은 알림 받은 때 |
+| ux-auditor | /audit final (ocr-f 1회차) | 2026-11-26T14:54:49+09:00 | 2026-11-26T15:06:42+09:00 | - | check-audit-output-final PASS · review.json FAIL(Major 1 f5-01 · Minor 4) · check-review FAIL · ab-03 해소 · 끝 시각은 알림 받은 때 |
+| ux-writer | /write-copy ocr-f fix (f5-01 · f5-03) | 2026-11-26T15:06:43+09:00 | 2026-11-26T15:07:17+09:00 | - | lint-copy PASS · login-required-note 한 문장 · 새 키 visit-picker-title-manual · 끝 시각은 알림 받은 때 |
+| rules-builder | /rules ocr-f fix (20-8 visit-picker-title-manual · 20-11) | 2026-11-26T15:07:17+09:00 | 2026-11-26T15:07:55+09:00 | - | check-rules PASS · 끝 시각은 알림 받은 때 |
+| prototype-builder | /build ocr-f fix r1 (f5-01~04) | 2026-11-26T15:12:05+09:00 | 2026-11-26T15:23:56+09:00 | - | 4 게이트 PASS · 새 코드 해시 739d7c66… · design/config.json capture.settleMs 3500 추가(범위 밖 — 코디네이터 확인) · 끝 시각은 알림 받은 때 |
+| ux-auditor | /audit final (ocr-f 2회차) | 2026-11-26T15:24:01+09:00 | 2026-11-26T15:29:12+09:00 | - | check-audit-output-final PASS · review.json PASS · check-review PASS · 새 Minor f5-05 · f5-06 · 끝 시각은 알림 받은 때 |
+- F 묶음 G5 승인 2026-11-26T15:29:40+09:00 (ocr-f 2회차 PASS). 배포는 F-5 · F-6 뒤로 미룸(코디네이터 권고).
+
+## F-8 묶음 (영수증 가게 후보 · 결제 시각) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure F-8 | 2026-12-01T20:41:11+09:00 | 2026-12-01T20:43:31+09:00 | 2 | check-contract PASS (9/9) · register-confirm 상태 2 추가 · flows F3-j |
+| ux-auditor | /audit precheck (F-8 · 회차 20) | 2026-12-01T20:43:34+09:00 | 2026-12-01T20:47:06+09:00 | 4 | check-audit-output-precheck PASS · 판정 PASS · 새 지적 Major 1(pc-130) · Minor 5(pc-131~135) |
+| structure-builder | /structure F-8 fix (pc-130~135) | 2026-12-01T20:47:15+09:00 | 2026-12-01T20:49:06+09:00 | 2 | check-contract PASS (9/9) · 상태 id 변화 없음 · timeSource · F3-j 네 경우 표 |
+| ux-auditor | /audit precheck (F-8 · 회차 21) | 2026-12-01T20:49:10+09:00 | 2026-12-01T20:50:42+09:00 | 2 | check-audit-output-precheck PASS · 판정 PASS · pc-130~135 해소 · 새 Minor pc-136 |
+| structure-builder | /structure F-8 fix (pc-136) | 2026-12-01T20:50:48+09:00 | 2026-12-01T20:51:26+09:00 | 1 | check-contract PASS (9/9) · timeSource manual 추가 · 재점검 없이 최종 검수에서 확인 |
+| ux-writer | /write-copy F-8 | 2026-12-01T20:56:08+09:00 | 2026-12-01T20:59:12+09:00 | 3 | lint-copy PASS 6/6 · 새 키 5 · 새 상태 2 · 기존 값 변경 7(receipt-ocr-notice · 처리방침 5곳) · 「가게」→「식당」(용어 사전) |
+| ux-writer | /write-copy F-8 fix (고지 네이버 미저장 복원) | 2026-12-01T20:59:16+09:00 | 2026-12-01T20:59:42+09:00 | 1 | lint-copy PASS 6/6 · receipt-ocr-notice 4문장 · 처리방침 6절 맞춤 |
+| rules-builder | /rules F-8 | 2026-12-01T20:56:08+09:00 | 2026-12-01T21:03:57+09:00 | - | 사용자 요청으로 중간에 멈춤 · 이어서 진행 예정 |
+| rules-builder | /rules F-8 (이어서) | 2026-12-01T23:22:15+09:00 | 2026-12-01T23:24:34+09:00 | 2 | check-rules FAIL 14/15 — 시안 해시 불일치(design/config.json settleMs 11-26 추가 탓 · 이번 작업과 무관) · 20-13~20-19 · seed-map · visual-spec |
+| rules-builder | /rules F-8 (열린 점 · capture --preview) | 2026-12-01T23:24:46+09:00 | 2026-12-01T23:26:19+09:00 | - | capture --preview PASS 10/10 · previewHash 287208d1… · check-rules FAIL 14/15(시안 검수 전 · 예상) |
+| ux-auditor | /audit preview (회차 5 · 해시 갱신) | 2026-12-01T23:26:21+09:00 | 2026-12-01T23:27:12+09:00 | 1 | check-audit-output-preview PASS · 판정 PASS · 새 지적 0 · 이어서 check-rules PASS · lint-copy PASS |
+| prototype-builder | /build F-8 | 2026-12-01T23:29:04+09:00 | 2026-12-02T00:22:31+09:00 | - | lint-tokens · lint-code-copy · check-coverage · capture PASS · 코드 해시 1310584e… · 고지 25% 초과(31.4%/30.7%) 멈춤 보고 · 끝 시각은 알림 받은 때 |
+| structure-builder | /structure F-8 수정 라운드 (unknown 날짜만 수정 갈래) | 2026-12-02T00:27:54+09:00 | 2026-12-02T00:28:40+09:00 | - | check-contract PASS 9/9 · 캡처 표 receipt-no-time-date-edited 추가 |
+| rules-builder | /rules F-8 수정 라운드 (고지 본문 이동 · 20-20) | 2026-12-02T00:27:54+09:00 | 2026-12-02T00:29:51+09:00 | - | check-rules FAIL 14/15 — G2 해시(flows.md 수정 · 재승인 대기) · 고지 이동 뒤 고정 영역 16.1%/16.2% |
+| prototype-builder | /build F-8 수정 라운드 (고지 본문 이동) | 2026-12-02T00:57:42+09:00 | 2026-12-02T01:14:32+09:00 | - | 4 게이트 PASS · 코드 해시 d93f69d6… · 고정 영역 16.1%/16.2% · 끝 시각은 알림 받은 때 |
+| ux-auditor | /audit final (f8 라운드 1) | 2026-12-02T01:14:32+09:00 | 2026-12-02T01:22:30+09:00 | - | check-audit-output-final 확인 · review.json FAIL · Major f8-01 · Minor f8-02 · 라이팅 3 · 끝 시각은 알림 받은 때 |
+| ux-writer | /write-copy F-8 fix (f8-01 · f8-02) | 2026-12-02T01:22:30+09:00 | 2026-12-02T01:23:30+09:00 | - | lint-copy PASS 6/6 · time-note 4곳 · receipt-ocr-notice 둘째 문장 · 끝 시각은 알림 받은 때 |
+| prototype-builder | /build F-8 재캡처 (f8-01·f8-02 문구 반영) | 2026-12-02T01:23:39+09:00 | 2026-12-02T01:34:09+09:00 | - | capture PASS · 코드 해시 8a96e827… · check-coverage FAIL(G3 재승인 대기) · 고지 4줄 · 상자 100px · 픽스처 증거 22장 · 끝 시각은 알림 받은 때 |
+| ux-auditor | /audit final (f8 라운드 2 · 시각 디테일 엄격) | 2026-12-02T01:34:28+09:00 | 2026-12-02T01:40:30+09:00 | - | check-audit-output-final PASS · review FAIL · f8-01·02 해소 · 새 Major f8-03 · Minor f8-04~06 · 끝 시각은 알림 받은 때 |
+| ux-writer | /write-copy ux-writing.project.md 131행 정리 | 2026-12-02T01:40:30+09:00 | 2026-12-02T01:40:56+09:00 | - | lint-copy PASS 6/6 · content.json 변경 없음 · 끝 시각은 알림 받은 때 |
+| rules-builder | /rules F-8 fix (f8-04 · f8-05) | 2026-12-02T01:40:30+09:00 | 2026-12-02T01:41:54+09:00 | - | check-rules PASS 15/15 · 제목 리듬 15/13 · 슬롯 118 유지 · 고지 글자 보조색 · 끝 시각은 알림 받은 때 |
+| prototype-builder | /build F-8 fix (f8-03~06) | 2026-12-02T01:43:21+09:00 | 2026-12-02T02:01:29+09:00 | - | 4 게이트 PASS · 코드 해시 d80f6bc5… · 픽스처 22장 코드 해시 기록 · 끝 시각은 알림 받은 때 |
+| ux-auditor | /audit final (f8 라운드 3) | 2026-12-02T02:01:29+09:00 | 2026-12-02T02:04:03+09:00 | - | check-audit-output-final PASS · review PASS · check-review PASS 11/11 · 새 지적 0 · 끝 시각은 알림 받은 때 |
+
+**F-8 묶음 완료** — G5 승인 2026-12-02T10:04:57+09:00 (check-review PASS 11/11 · artifactsHash sha256:ebc2e26d3d1d…). 최종 검수 3라운드 만에 PASS (1회차 f8-01·02 · 2회차 f8-03 Major · f8-04~06 Minor). G3 재승인 4회(규칙 수정 라운드마다 1회). 남은 Minor: pe-06 · f5-05 · f5-06 (이전 묶음 이월). 다음: 서버 함수 다시 붙여 넣기 → 로컬 실제 영수증 확인 → 처리방침 시행일 → 버셀 배포(허락 뒤).
+
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| ux-writer | /write-copy 처리방침 시행일 12-09 (배포 준비) | 2026-12-02T10:14:05+09:00 | 2026-12-02T10:14:29+09:00 | 0 | lint-copy PASS 6/6 · check-rules PASS · doc-effective-date 1곳만 변경 |
+| prototype-builder | /build 재캡처 (시행일 12-09 반영) | 2026-12-02T11:06:14+09:00 | 2026-12-02T11:14:22+09:00 | 8 | capture · check-coverage · lint-tokens · lint-code-copy PASS · 코드 해시 7332a6db… · npm run build 통과 |
+| ux-auditor | /audit final (f8-deploy 1 · 시행일 재캡처) | 2026-12-02T11:14:26+09:00 | 2026-12-02T11:17:08+09:00 | 3 | check-audit-output-final PASS · review PASS · check-review PASS 11/11 · 새 Minor f8-07(처리방침 변경 안내 자리 없음 · 배포 늦으면 7일 미달) |
+
+- F-8 완료 · 배포: G5 재승인 2026-12-02T11:22:17+09:00 (처리방침 시행일 12-09 반영 · sha256:ab73d5a3…). Vercel 프로덕션 배포 2026-12-02T11:22:32+09:00 (사용자 허락 · 코드 해시 7332a6db… = G5 캡처 해시 · refeat-e14bl90f2 → https://refeat-xi.vercel.app, 공개 주소가 새 번들 index-ChSnNrdd.js 를 서비스함을 확인). 남은 Minor: f8-07(처리방침 변경 안내 자리) · pe-06 · f5-05 · f5-06.
+
+### 처리방침 변경 안내 (f8-07) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure f8-07 | 2026-12-02T11:29:17+09:00 | 2026-12-02T11:31:39+09:00 | 2 | check-contract PASS 9/9 · home 2 · settings 1 · policy-document 2 상태 · F21 · F22 |
+| ux-auditor | /audit precheck f8-07 (회차 22) | 2026-12-02T11:31:42+09:00 | 2026-12-02T11:35:57+09:00 | 4 | check-audit-output-precheck PASS · 판정 PASS · 새 Minor pc-137~143 (pc-142 사용자 결정 필요) |
+| structure-builder | /structure f8-07 수정 (pc-137~143 · pc-142 사용자 결정) | 2026-12-02T11:40:39+09:00 | 2026-12-02T11:44:10+09:00 | 4 | check-contract PASS 9/9 · terms-notice required:false · 시행일 = 띠 배포일 + 7일 · Minor 라 재점검 없이 최종 검수에서 확인 |
+| ux-writer | /write-copy f8-07 | 2026-12-02T11:53:12+09:00 | 2026-12-02T11:55:03+09:00 | 2 | lint-copy PASS 6/6 · 111/111칸 · {date} 자리표시자 · common.format.date-full 추가 |
+| rules-builder | /rules f8-07 | 2026-12-02T11:53:12+09:00 | 2026-12-02T11:58:11+09:00 | 5 | check-rules PASS · 21절 · 새 Custom 없음 · 시안 생략 · seed-map contentKey 57개가 content.json 에 없음(코디네이터 대조) → 맞춤 배정 |
+| rules-builder | /rules f8-07 seed-map 키 맞춤 | 2026-12-02T11:58:26+09:00 | 2026-12-02T11:59:54+09:00 | 2 | check-rules PASS 15/15 · 누락 65 → 8(HEAD 와 같음) |
+| prototype-builder | /build f8-07 | 2026-12-02T12:54:18+09:00 | 2026-12-02T13:17:35+09:00 | 23 | capture · check-coverage(111/111) · lint-tokens · lint-code-copy PASS · 코드 해시 0ba3bbdd… · effectiveDate 2026-12-09 · 요약 상자 360 높이 235(목표 150 초과) |
+| ux-auditor | /audit final f8-07 라운드 1 | 2026-12-02T13:17:38+09:00 | 2026-12-02T13:24:56+09:00 | 7 | check-audit-output-final PASS · review PASS · check-review PASS 11/11 · 점수 모두 4 · 새 Minor pn-01~07 → 고퀄리티 요청에 따라 한 라운드로 정리 |
+| ux-writer | /write-copy f8-07 fix (pn-01 · pn-05 · pn-07 키 정리) | 2026-12-02T13:24:59+09:00 | 2026-12-02T13:26:14+09:00 | 1 | lint-copy PASS 6/6 · 「바뀌기 전 처리방침」 한 이름 · open-label 키 삭제 |
+| rules-builder | /rules f8-07 fix (pn-03 · pn-07 · pn-06 · pn-02 · pn-04 수치) | 2026-12-02T13:24:59+09:00 | 2026-12-02T13:26:52+09:00 | 2 | check-rules PASS · lead 줄 t3 muted · 항목 들여쓰기 12 · 닫기 눌림 원 다섯 띠 공통 · 빈 화면 안내 상자 x17 정렬 |
+| prototype-builder | /build f8-07 fix (pn-02·03·04·06 · pn-01 재측정) | 2026-12-02T16:38:07+09:00 | 2026-12-02T16:54:59+09:00 | 17 | 4 게이트 PASS · 코드 해시 96ad499f… · 요약 360 235→217(목표 150 미달) · 영수증 안내 4줄·100 그대로 |
+| ux-auditor | /audit final f8-07 라운드 2 | 2026-12-02T16:55:03+09:00 | 2026-12-02T17:00:23+09:00 | 5 | check-audit-output-final PASS · review PASS · check-review PASS 11/11 · pn-02~07 해소 · open pn-01(규칙 목표 문장) · 새 Minor pn-08 · pn-09(문구) |
+| ux-writer | /write-copy f8-07 fix r2 (pn-08 · pn-09) | 2026-12-02T17:15:18+09:00 | 2026-12-02T17:16:01+09:00 | 1 | lint-copy PASS · item-2·3 · current-before · request-before/after · 「바뀌기 전 처리방침」 통일 |
+| rules-builder | /rules f8-07 fix r2 (pn-01 목표 문장) | 2026-12-02T17:15:18+09:00 | 2026-12-02T17:16:07+09:00 | 1 | check-rules PASS · 21-6 높이 목표 → 목차 첫 화면 안 · 항목 ≤2줄 · 끝 안내 ≤2줄 |
+| prototype-builder | /build f8-07 재캡처 r2 | 2026-12-02T17:20:22+09:00 | 2026-12-02T17:28:41+09:00 | 8 | 4 게이트 PASS · 코드 해시 d4854fb7… · 360 시행 전 끝 안내 3줄(21-6 ≤2 미달) · 상자 235 |
+| ux-auditor | /audit final f8-07 라운드 3 (마지막) | 2026-12-02T17:28:44+09:00 | 2026-12-02T17:31:50+09:00 | 3 | check-audit-output-final PASS · review PASS · check-review PASS 11/11 · pn-01·08·09 해소 · 새 Minor pn-10~13 (다음 묶음 이월 · 3라운드 상한) |
+
+- f8-07 완료 · 배포: G2 11:53:12 · G3 재승인 여러 회 · G5 2026-12-02T17:40:19+09:00 (sha256:0279393a…). 최종 검수 3라운드(PASS · 상한). Vercel 프로덕션 2026-12-02T17:42:09+09:00 (사용자 허락 · 코드 해시 d4854fb7… = G5 캡처 해시 · refeat-r70s2plqu → https://refeat-xi.vercel.app, 새 번들 index-BGI-Jwz4.js 서비스 확인). 공지 시작 12-02 · 시행일 12-09(배포일+7 확인). 이월 Minor: pn-10~13 · pe-06 · f5-05 · f5-06.
+- 회고 메모: 문구·규칙 동시 배정에서 seed-map contentKey 가정 57건 어긋남(코디네이터 대조로 발견) → 문구 먼저, 규칙 나중이 안전. 문구 담당이 범위 밖 키(receipt-ocr-notice)를 바꾼 것을 G3 기록 뒤에 발견 → 승인 전 「바뀐 파일」 키 목록을 배정 범위와 대조할 것. pn-09 ③ 제안이 pn-10 회귀를 만듦(검수 제안도 길이 측정 필요).

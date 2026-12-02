@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "V3D-q36",
+  "phase": "audit",
+  "screen": "nearby",
+  "state": "empty",
+  "overlay": null,
+  "url": "/nearby?state=empty",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "measuredAt": "2026-11-08T11:05:58.690Z",
+  "screenshot": "design/04-build/evidence/V3D-q36--nearby--empty@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "text=1km 안에는",
+      "index": 0,
+      "tag": "span.copy-sentence",
+      "text": "1km 안에는 가본 식당이 없어요",
+      "disabled": false,
+      "rect": {
+        "x": 49.8,
+        "y": 272,
+        "width": 260.4,
+        "height": 24
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.copy-sentence",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 55.8,
+            "y": 284
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 45.8,
+            "y": 284
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "text=가장 가까운 가본 식당",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t4Bold",
+      "text": "가장 가까운 가본 식당",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 320,
+        "width": 326,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 329.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 329.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

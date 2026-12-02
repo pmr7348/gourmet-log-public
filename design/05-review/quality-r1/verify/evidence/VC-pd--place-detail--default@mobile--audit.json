@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "VC-pd",
+  "phase": "audit",
+  "screen": "place-detail",
+  "state": "default",
+  "overlay": null,
+  "url": "/place-detail?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "measuredAt": "2026-11-08T05:35:54.852Z",
+  "screenshot": "design/04-build/evidence/VC-pd--place-detail--default@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=place-name]",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t7Bold",
+      "text": "을지면옥",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 359,
+        "width": 356,
+        "height": 27
+      },
+      "fontSize": "20px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t7Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 372.5
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 372.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    },
+    {
+      "selector": "[data-testid=see-on-map]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "지도에서 보기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 421,
+        "width": 110.9,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 445
+          },
+          "rgb": "rgb(70, 68, 64)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 445
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 9.56
+      }
+    },
+    {
+      "selector": "[data-testid=menu-chip]",
+      "index": 0,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "평양냉면 3번",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 553,
+        "width": 86.8,
+        "height": 24
+      },
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 565
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 565
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": "[data-testid=menu-chip]",
+      "index": 1,
+      "tag": "span.seed-badge__root.seed-badge__root--size_large",
+      "text": "편육 1번",
+      "disabled": false,
+      "rect": {
+        "x": 111.8,
+        "y": 553,
+        "width": 62.8,
+        "height": 24
+      },
+      "fontSize": "12px",
+      "fontWeight": "500",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-badge__label.seed-badge__label--size_large",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 117.8,
+            "y": 565
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 107.8,
+            "y": 565
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    }
+  ]
+}

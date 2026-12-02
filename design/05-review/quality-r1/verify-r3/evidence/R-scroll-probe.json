@@ -1,0 +1,1088 @@
+{
+ "register-confirm.find-place@mobile": {
+  "url": "/register-confirm?state=find-place",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 116
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": {
+    "x": 1,
+    "y": 56,
+    "w": 388,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 116,
+    "w": 356,
+    "h": 36
+   },
+   "bottomBar": null,
+   "firstRow": {
+    "x": 1,
+    "y": 160,
+    "w": 388,
+    "h": 93
+   }
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 116
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": {
+    "x": 1,
+    "y": 56,
+    "w": 388,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 116,
+    "w": 356,
+    "h": 36
+   },
+   "bottomBar": null,
+   "firstRow": {
+    "x": 1,
+    "y": 160,
+    "w": 388,
+    "h": 93
+   }
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--register-confirm--find-place@mobile.png"
+ },
+ "register-confirm.default@mobile": {
+  "url": "/register-confirm?state=default",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 85.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 85.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--register-confirm--default@mobile.png"
+ },
+ "register-confirm.find-place-empty@mobile": {
+  "url": "/register-confirm?state=find-place-empty",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 116
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": {
+    "x": 1,
+    "y": 56,
+    "w": 388,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 116,
+    "w": 356,
+    "h": 36
+   },
+   "bottomBar": {
+    "x": 1,
+    "y": 763,
+    "w": 388,
+    "h": 81
+   },
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 116
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": {
+    "x": 1,
+    "y": 56,
+    "w": 388,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 116,
+    "w": 356,
+    "h": 36
+   },
+   "bottomBar": {
+    "x": 1,
+    "y": 763,
+    "w": 388,
+    "h": 81
+   },
+   "firstRow": null
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--register-confirm--find-place-empty@mobile.png"
+ },
+ "receipt.result@mobile": {
+  "url": "/receipt?state=result",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 707,
+    "w": 388,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 707,
+    "w": 388,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--receipt--result@mobile.png"
+ },
+ "receipt.result-for-visit@mobile": {
+  "url": "/receipt?state=result-for-visit",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 707,
+    "w": 388,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 707,
+    "w": 388,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--receipt--result-for-visit@mobile.png"
+ },
+ "receipt.loading@mobile": {
+  "url": "/receipt?state=loading",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 48,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 4,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 17,
+    "w": 48,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "didScroll": false,
+  "zoomInLoading": 0,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--receipt--loading@mobile.png"
+ },
+ "register-confirm.find-place@mobile-min": {
+  "url": "/register-confirm?state=find-place",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 108
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": {
+    "x": 1,
+    "y": 48,
+    "w": 358,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 108,
+    "w": 326,
+    "h": 36
+   },
+   "bottomBar": null,
+   "firstRow": {
+    "x": 1,
+    "y": 152,
+    "w": 358,
+    "h": 93
+   }
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 108
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": {
+    "x": 1,
+    "y": 48,
+    "w": 358,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 108,
+    "w": 326,
+    "h": 36
+   },
+   "bottomBar": null,
+   "firstRow": {
+    "x": 1,
+    "y": 152,
+    "w": 358,
+    "h": 93
+   }
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--register-confirm--find-place@mobile-min.png"
+ },
+ "register-confirm.default@mobile-min": {
+  "url": "/register-confirm?state=default",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 85.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "true",
+   "afterColor": "rgb(216, 208, 195)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 85.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "didScroll": true,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--register-confirm--default@mobile-min.png"
+ },
+ "register-confirm.find-place-empty@mobile-min": {
+  "url": "/register-confirm?state=find-place-empty",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 108
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": {
+    "x": 1,
+    "y": 48,
+    "w": 358,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 108,
+    "w": 326,
+    "h": 36
+   },
+   "bottomBar": {
+    "x": 1,
+    "y": 719,
+    "w": 358,
+    "h": 81
+   },
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 108
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": {
+    "x": 1,
+    "y": 48,
+    "w": 358,
+    "h": 60
+   },
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": {
+    "x": 17,
+    "y": 108,
+    "w": 326,
+    "h": 36
+   },
+   "bottomBar": {
+    "x": 1,
+    "y": 719,
+    "w": 358,
+    "h": 81
+   },
+   "firstRow": null
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--register-confirm--find-place-empty@mobile-min.png"
+ },
+ "receipt.result@mobile-min": {
+  "url": "/receipt?state=result",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 663,
+    "w": 358,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 663,
+    "w": 358,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--receipt--result@mobile-min.png"
+ },
+ "receipt.result-for-visit@mobile-min": {
+  "url": "/receipt?state=result-for-visit",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 663,
+    "w": 358,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 69.6,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": {
+    "x": 1,
+    "y": 663,
+    "w": 358,
+    "h": 137
+   },
+   "firstRow": null
+  },
+  "didScroll": false,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--receipt--result-for-visit@mobile-min.png"
+ },
+ "receipt.loading@mobile-min": {
+  "url": "/receipt?state=loading",
+  "top": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 48,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "afterScroll": {
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "row": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48
+   },
+   "search": null,
+   "scrolledAttr": "false",
+   "afterColor": "rgba(0, 0, 0, 0)",
+   "backBtn": {
+    "x": 17,
+    "y": 0,
+    "w": 56,
+    "h": 48
+   },
+   "backSvg": {
+    "x": 33,
+    "w": 24
+   },
+   "title": {
+    "x": 77,
+    "y": 13,
+    "w": 48,
+    "h": 22
+   },
+   "leave": null,
+   "bottomBar": null,
+   "firstRow": null
+  },
+  "didScroll": false,
+  "zoomInLoading": 0,
+  "shot": "design/05-review/quality-r1/verify-r3/evidence/R-scroll--receipt--loading@mobile-min.png"
+ }
+}

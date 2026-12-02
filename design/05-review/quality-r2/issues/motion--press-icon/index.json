@@ -1,0 +1,80 @@
+{
+ "id": "press-icon",
+ "dir": "press-icon",
+ "group": "눌림",
+ "desc": "상단 바 아이콘 버튼 눌림",
+ "url": "/home?state=default",
+ "finalUrl": "/home?state=default",
+ "viewport": "mobile",
+ "reducedMotion": false,
+ "action": "down:map-button",
+ "windowMs": 800,
+ "rawFrames": 12,
+ "gridFrames": 27,
+ "gridStepMs": 33,
+ "stripFrames": 27,
+ "stripEveryNth": 1,
+ "motion": "즉시",
+ "changedSteps": 1,
+ "firstChangeMs": 198,
+ "lastChangeMs": 198,
+ "durationMs": 33,
+ "continuesToWindowEnd": false,
+ "changedOffsetsMs": [
+  198
+ ],
+ "pixelCounts": {
+  "-66": 0,
+  "-33": 0,
+  "0": 0,
+  "33": 0,
+  "66": 11,
+  "99": 4,
+  "132": 0,
+  "165": 0,
+  "198": 43,
+  "231": 0,
+  "264": 0,
+  "297": 0,
+  "330": 0,
+  "363": 0,
+  "396": 0,
+  "429": 0,
+  "462": 0,
+  "495": 0,
+  "528": 0,
+  "561": 0,
+  "594": 0,
+  "627": 0,
+  "660": 0,
+  "693": 0,
+  "726": 0,
+  "759": 0,
+  "792": 0
+ },
+ "declaredAnimations": [
+  {
+   "kind": "CSSTransition",
+   "name": "background-color",
+   "target": "button[map-button].seed-action-button",
+   "duration": 150,
+   "iterations": "1",
+   "easing": "cubic-bezier(0.35, 0, 0.35, 1)",
+   "delay": 0
+  },
+  {
+   "kind": "CSSTransition",
+   "name": "scale",
+   "target": "button[map-button].seed-action-button",
+   "duration": 150,
+   "iterations": "1",
+   "easing": "cubic-bezier(0, 0, 0.15, 1)",
+   "delay": 0
+  }
+ ],
+ "pageErrors": [],
+ "files": [
+  "clip.webm",
+  "frames-strip.png"
+ ]
+}

@@ -1,0 +1,11 @@
+# flow--F2-b · 묶음 F (UX 흐름)
+
+- 캡처: design/04-build/flow-strips/F2-b/ (390 기준) · 복사한 단계: #1, #2, #3, #4
+- 표시본: strip--marked.png
+
+| id | 대상 | 크기 | area | severity | 근거 태그 | 현상 | 제안 | 담당 | 설계 파일 |
+|---|---|---|---|---|---|---|---|---|---|
+| F-006 | F2-a#1→#2 · F2-b#1 · F5-d#3 | both | flow | Major | pyramid-2 · usability:정확성 · usability:일반화 가능성 | 앞 화면이 「이 사진은 위치를 알 수 없어요」라고 말한 직후의 식당 찾기 목록이 첫 줄에 「가장 가까워요」 태그를 달고, 맨 위에 「사진 찍은 곳 근처 식당 보기」 줄을 보인다. 위치를 모른다고 해 놓고 가깝다고 권하는 모순이다. 코드: FindPlace 가 query 가 비면 첫 줄을 nearest 로 표시하고, 사진 위치 유무를 보지 않는다(photoData 를 받고도 쓰지 않음) | 사진 위치가 없으면 「가장 가까워요」 태그와 「사진 찍은 곳 근처 식당 보기」 줄을 빼고, 목록 머리를 「자주 간 곳」 등 실제 정렬 기준으로 바꾼다 | prototype-builder | - |
+| F-007 | F2-b#2→#4 | both | flow | Major | pyramid-2 · writing:원칙8 · law:손실 회피 · prd | find-place-empty 아래 안내 「고르지 않고 나가도 방문은 그대로 남아요」가 새 사진으로 들어온 흐름(F2 · F2-a · F2-c)에서는 사실이 아니다. 새 사진은 후보를 누를 때 처음 방문이 만들어지므로(POST /api/visits), 고르지 않고 뒤로 나가면 아무것도 남지 않고 고른 사진도 사라진다. flows.md F2-b 단계 3-4 는 나간 뒤 visit-detail.unmatched 로 간다고 적었으나 실제로는 이전 화면(기록함)으로 돌아간다. 안내를 믿고 나간 사용자는 기록을 잃는다 | 계약대로 고르지 않고 나가면 식당 빈 방문(unmatched)을 만들고 그 방문 상세로 보낸다. 또는 계약을 「남지 않는다」로 고치고 안내를 「고르지 않고 나가면 이 사진은 기록되지 않아요」로 바꾼다 — 어느 쪽인지 structure-builder 가 정하고 문구는 ux-writer | structure-builder | flows.md, content.json |
+| F-008 | F5-c#1 · F2-b#2 | both | flow | Major | usability:사용자 주도권 · usability:오류회복성 · law:자이가르닉 효과 · pyramid-3 | 식당이 빈 방문(unmatched) 상세에는 더 보기(⋯)가 없어 그 방문을 지우거나 날짜·메뉴를 고칠 수 없다 (screens.json 에도 overlays 없음). 그런데 찾는 식당이 목록에 없으면(F2-b · EX-11) 새 식당을 만들 수도 없어, 그 방문은 영원히 「확인 필요」로 남고 기록함 맨 위 「확인 필요 n건」 묶음도 사라지지 않는다. 가이드의 자이가르닉 효과 주의(미완료 표시는 언제든 무시할 수 있어야 한다)에 어긋난다 | unmatched 에도 더 보기(고치기 · 지우기)를 둔다. 식당을 못 찾을 때 「식당 없이 두기」(확인 필요에서 빼기) 같은 끝맺음 길을 준다 | structure-builder | screens.json, flows.md, content.json |
+| F-017 | F2-b#1→#4 (after-back) | both | flow | Minor | usability:예측가능성 · law:제이콥의 법칙 | F1-a · F2-b 의 about:blank 은 시작 주소를 직접 연 탓이다. F1-a 는 실제 진입에서도 건너뛰기가 이력을 대체하므로 앞 사이트(또는 빈 이력)로 나가는 것이 계약대로다. F2-b 는 실제 진입(기록함 → 사진 → 등록 확인 → 「다른 식당 찾기」)에서 식당 찾기가 같은 주소 안 화면 상태라 이력이 없다. 화면 위 < 는 후보 목록으로 돌아가지만, 브라우저·제스처 뒤로 가기는 등록 확인 전체를 빠져나가 기록함으로 간다(입력한 사진도 버려짐 — F-007). 같은 「뒤로」가 둘로 갈린다 | 식당 찾기를 열 때 이력 한 칸을 쌓아(?mode=find-place) 브라우저 뒤로 가기도 후보 목록으로 돌아오게 한다 | prototype-builder | - |

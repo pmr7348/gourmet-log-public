@@ -1,0 +1,1048 @@
+/* 앱 공통 스타일 — 값은 SEED 토큰만 (색 · 크기 · 간격 · 모서리 · 그림자) */
+html,
+body {
+  margin: 0;
+  background: var(--seed-color-bg-layer-default);
+  color: var(--seed-color-fg-neutral);
+  -webkit-text-size-adjust: 100%;
+  /* 안내·제목·오류 문구는 낱말 가운데서 줄을 바꾸지 않는다 (rv-10 · ui-detail:G) — 다이얼로그는 body 밖이 아니라 안이라 상속된다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* 구현 폭 360~480 유동 (RULE-LAYOUT-01) — 좁은 창에서는 줄어들고, 넓은 창에서는 가운데 한 단 */
+.app-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: calc(var(--seed-dimension-x16) * 7.5);
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--seed-color-bg-layer-default);
+  border-inline: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+
+.app-frame__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 줄바꿈 공통 처리 (design-rules 13-7a) — 앱의 모든 글은 블록 + keep-all + balance 한 곳에서.
+   balance 는 블록 요소에서만 동작하는데 SEED Text · Callout · Dialog 글은 inline 이라 여기서 블록으로 만든다.
+   maxLines 로 -webkit-box 가 된 글은 그대로 둔다 */
+.copy,
+[class*="seed-"].copy:not([class*="maxLines_multi"]) {
+  display: block;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+[class*="seed-"].copy[class*="maxLines_multi"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+[class*="seed-"].copy.copy--pretty,
+.copy.copy--pretty {
+  text-wrap: pretty;
+}
+
+/* 한 낱말이 폭보다 긴 경우(이메일 · 주소)만 */
+.copy.copy--anywhere {
+  overflow-wrap: anywhere;
+}
+
+/* 두 문장 이상 안내 — 문장마다 한 줄 (Sentences 부품) */
+.copy-sentence {
+  display: block;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* SEED 안내 상자 · 확인 창 · 알림 띠 안의 글 요소를 한꺼번에 블록으로 */
+.seed-callout__content :is(.seed-callout__title, .seed-callout__description),
+.seed-content-dialog__content :is(.seed-content-dialog__title, .seed-content-dialog__description),
+.seed-inline-banner__root :is([class*="__title"], [class*="__description"]) {
+  display: block;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+/* 글 요소를 블록으로 만들면 SEED 가 inline 글 뒤 간격용으로 둔 ::after("  " · white-space: pre)가 빈 둘째 줄이 된다 — 블록이면 줄이 이미 나뉘므로 없앤다 (rv-q13) */
+.seed-callout__content .seed-callout__title.seed-callout__title::after,
+.seed-callout__content .seed-callout__description.seed-callout__description:not(:last-child)::after,
+.seed-inline-banner__root .seed-inline-banner__title.seed-inline-banner__title::after {
+  content: none;
+}
+
+/* 안내 상자 글 칸 — 남은 폭 전부 쓰고(12-4 · 13-7 · rv-q13), 링크는 설명 아래 새 줄 · 글 시작선과 같은 x */
+.seed-callout__content {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-right: 0;
+}
+
+.seed-callout__content .seed-callout__link {
+  display: block;
+  width: fit-content;
+  padding: 0;
+  text-align: start;
+}
+
+.seed-callout__content :is(.seed-callout__title, .seed-callout__description) ~ .seed-callout__link {
+  margin-top: var(--seed-dimension-x1);
+}
+
+.seed-inline-banner__content {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.seed-inline-banner__content .seed-inline-banner__link {
+  display: block;
+  width: fit-content;
+  padding: 0;
+}
+
+.seed-inline-banner__content > * ~ .seed-inline-banner__link {
+  margin-top: var(--seed-dimension-x2);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* 줄 전체가 누르는 영역 — 눌림 · 키보드 초점 */
+.press {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--seed-dimension-x12);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.press:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+
+.press:focus-visible,
+.focusable:focus-visible {
+  outline: var(--seed-dimension-x0_5) solid var(--seed-color-fg-neutral);
+  outline-offset: calc(var(--seed-dimension-x0_5) * -1);
+}
+
+/* 하단 고정 줄 */
+.bottom-bar {
+  position: sticky;
+  bottom: 0;
+  box-sizing: border-box;
+  padding: var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) calc(var(--seed-dimension-x4) + var(--seed-safe-area-bottom, 0));
+  background: var(--seed-color-bg-layer-default);
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+
+.bottom-bar--tight {
+  /* 안내 한 줄 + 버튼 바 — 상단 + 바 고정 영역을 25% 안에 둔다 (13-14 ⑥ · rv-r2-36) */
+  padding-top: var(--seed-dimension-x2);
+}
+
+.bottom-bar--ledger {
+  border-top: var(--seed-dimension-x1) double var(--seed-color-fg-neutral);
+  /* 이중선(x1)이 계산식 밖 여백을 더하지 않게 윗 여백에서 덜어 낸다 — 높이 = 80 + 윗선 1px (13-14 ⑥ · Q2-018) */
+  padding-top: calc(var(--seed-dimension-x3) - var(--seed-dimension-x1) + 1px);
+}
+
+.rule-double {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x0_5);
+}
+
+.rule-double::before,
+.rule-double::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--seed-color-fg-neutral);
+}
+
+.screen-bottom {
+  height: var(--seed-dimension-spacing-y-screen-bottom);
+  flex: none;
+}
+
+/* 괘선 종이 (등록 확인) */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--seed-dimension-x8) - 1px),
+    var(--seed-color-stroke-neutral-muted) calc(var(--seed-dimension-x8) - 1px),
+    var(--seed-color-stroke-neutral-muted) var(--seed-dimension-x8)
+  );
+}
+
+/* 사진 위 스크림 — 아래쪽이 어둡게 */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--seed-color-palette-static-black-alpha-900) 0,
+    var(--seed-color-palette-static-black-alpha-500) 38%,
+    var(--seed-color-palette-static-black-alpha-300) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+
+.baseline {
+  align-items: baseline;
+}
+
+.clip {
+  overflow: hidden;
+}
+
+/* 하단 고정 줄이 있는 화면 — 화면 높이에 맞추고 가운데만 스크롤 (고정 줄은 항상 아래) */
+.app-frame--bar {
+  height: 100dvh;
+  min-height: 0;
+}
+
+.app-frame--bar > .app-frame__body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.app-frame--bar > .bottom-bar {
+  position: relative;
+  flex: none;
+}
+
+/* rv-10 (r2): SEED 겹침 화면(다이얼로그 · 시트)은 content 에 word-break: break-all 을 직접 걸어 body 값이 상속되지 않는다.
+   content 와 그 안의 제목 · 설명에 keep-all 을 직접 건다 (app.css 가 SEED 뒤에 로드되므로 같은 단계에서 이긴다) */
+.seed-content-dialog__content,
+.seed-dialog__content,
+.seed-bottom-sheet__content,
+.seed-action-sheet__content,
+.seed-menu-sheet__content,
+.seed-content-dialog__content :is([class*="__title"], [class*="__description"]),
+.seed-dialog__content :is([class*="__title"], [class*="__description"]),
+.seed-bottom-sheet__content :is([class*="__title"], [class*="__description"]),
+.seed-action-sheet__content :is([class*="__title"], [class*="__description"]) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 날짜 · 시각 칸(FieldButton) — 종이 위에서 눌림이 보이게 한 단계 진한 종이 (13-8) */
+.picker-field.picker-field:is(:active, [data-active]) {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+
+/* rv-18: 위험 버튼 면은 한 색 — 포인터가 머문 것(hover)만으로 눌림 색으로 바뀌지 않게 하고, 누르는 동안(:active)만 눌림 색 */
+@media (hover: hover) and (pointer: fine) {
+  .seed-action-button--variant_criticalSolid:is(:hover, [data-hover]):not(:is(:active, [data-active])) {
+    background: var(--seed-color-bg-critical-solid);
+  }
+}
+
+/* 예시 모드 띠 (design-rules 12-3) — 화면 폭 가득 · 맨 위 고정 · 보조 요소(주 행동보다 약함) */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1; /* 겹침 화면(딤 · 다이얼로그 · 시트 z-index 2)보다 아래 — 딤이 띠까지 덮는다 */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--seed-dimension-x2);
+  width: 100%;
+  height: var(--seed-dimension-x12);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-spacing-x-global-gutter);
+  background: var(--seed-color-bg-neutral-weak);
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+
+/* 띠가 서 있으면 화면 높이에서 띠 높이를 뺀다 — 하단 고정 줄이 화면 밖으로 밀리지 않게 */
+.demo-on .app-frame {
+  min-height: calc(100dvh - var(--seed-dimension-x12));
+}
+
+.demo-on .app-frame--bar {
+  height: calc(100dvh - var(--seed-dimension-x12));
+  min-height: 0;
+}
+
+/* 안내 상자 · 배너 안 링크 — 링크 자체는 줄 높이 그대로, 눌림 영역 x12 는 가상 요소로 (13-3 · 13-6 · rv-q13) */
+[data-hit="x12"] {
+  position: relative;
+}
+
+[data-hit="x12"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x3_5) * -1) calc(var(--seed-dimension-x2) * -1);
+}
+
+/* 눈에 보이는 버튼은 작게 두고 눌림 영역만 위아래 x12 로 넓힌다 (띠 안 버튼 · rv-q43) */
+.hit-extend {
+  position: relative;
+}
+
+.hit-extend::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x2) * -1) 0;
+}
+
+/* 눌러서 안내가 뜨는 「준비중」 줄 — 눌림 피드백은 SEED 기본 눌림 색 */
+.row-press {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.row-press:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+
+.row-press:focus-visible {
+  outline: var(--seed-dimension-x0_5) solid var(--seed-color-fg-neutral);
+  outline-offset: calc(var(--seed-dimension-x0_5) * -1);
+}
+
+/* 카카오 로그인 버튼 (17-1) — 공식 규격: 노랑 면 · 검정 85% 글자 · 반경 12 · 테두리 · 그림자 없음. 높이 x13 · 전폭 */
+.kakao-login.kakao-login {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--seed-dimension-x13);
+  box-sizing: border-box;
+  padding: 0 var(--seed-dimension-x12);
+  border: 0;
+  border-radius: var(--seed-radius-r3);
+  background: var(--op-kakao-yellow);
+  color: var(--op-kakao-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: none;
+}
+.kakao-login.kakao-login:is(:active, [data-navigating]) {
+  background: var(--op-kakao-yellow-pressed);
+}
+.kakao-login.kakao-login[data-navigating] {
+  cursor: default;
+}
+.kakao-login.kakao-login .kakao-login__label {
+  color: var(--op-kakao-label);
+  /* 17-1: 이 버튼 안 라벨만 OS 기본 서체(카카오 가이드) — 자간 · 크기는 그대로 */
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+/* 심볼: 공식 원본 비율(22x21) 유지 — 폭 16 · 높이 약 15, 파일 자체 색(#191919) 그대로 */
+.kakao-login.kakao-login .kakao-login__symbol {
+  position: absolute;
+  inset-inline-start: var(--seed-dimension-x4);
+  top: 50%;
+  width: var(--seed-dimension-x4);
+  aspect-ratio: 22 / 21;
+  transform: translateY(-50%);
+}
+
+/* 결과 토스트 영역 (13-4) — 좌우는 본문 여백, 아래는 화면 아래(바가 있으면 바 윗면 + x3) */
+.toast-region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--seed-dimension-spacing-y-screen-bottom) + var(--seed-safe-area-bottom, 0px)) !important;
+  z-index: 5;
+  box-sizing: border-box;
+  max-width: calc(var(--seed-dimension-x16) * 7.5);
+  margin-inline: auto;
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter) !important;
+  pointer-events: none;
+}
+
+/* 바가 있으면 아래 간격은 ResultToast 가 실제 바 높이를 재서 직접 정한다 (bottom = 바 높이 + x3) */
+.toast-region--bar {
+  transition: none; /* 자리 잡은 뒤 다시 움직이지 않는다 (6-11 ②) */
+}
+
+/* 토스트 아랫변과 하단 바 윗면 사이 x3 틈은 종이 바탕으로 덮는다 — 토스트 밑으로 지나가는 다음 구역 머리가 틈에 잘려 비치지 않게 (pe-03).
+   토스트 자리 · 간격(바 위 x3)은 그대로. 토스트가 떠 있는 동안에만. 지도 갈래(--map)는 지도 위에 서므로 띠를 빼서 지도를 가리지 않는다 (pe-05) */
+.toast-region--bar:not(.toast-region--map):has(.seed-snackbar__root)::before {
+  content: "";
+  position: absolute;
+  left: var(--seed-dimension-x0_5); /* 화면 틀 옆선은 덮지 않는다 */
+  right: var(--seed-dimension-x0_5);
+  bottom: calc(var(--seed-dimension-x1) * -1);
+  height: var(--seed-dimension-x3);
+  background: var(--seed-color-bg-layer-default);
+  pointer-events: none;
+}
+
+.toast-undo.toast-undo {
+  color: var(--seed-color-fg-neutral-inverted); /* 13-4 · 어두운 토스트 바탕 위 대비 (rv-r2-04) */
+  min-height: var(--seed-dimension-x12);
+  min-width: var(--seed-dimension-x12);
+}
+
+/* 확인 창 한 규칙 (13-1) — 배치(가로 두 칸 · 세로 셋)는 ConfirmDialog 의 SEED HStack/VStack 이 정하고,
+   SEED 에 props 가 없는 값은 클래스 둘 이상 선택자로 건다(SEED 와 선택 강도가 같아 순서에 지는 일이 없게) */
+.seed-content-dialog__content.confirm-dialog {
+  border-radius: var(--seed-radius-r4);
+}
+
+.seed-content-dialog__content.confirm-dialog .seed-content-dialog__header {
+  gap: var(--seed-dimension-x2);
+  padding-inline: var(--seed-dimension-x5);
+  padding-bottom: 0; /* 설명 ↔ 첫 버튼은 Footer 위 x4 하나만 (13-1 ③ · rv-q15) */
+}
+
+.seed-content-dialog__content.confirm-dialog .seed-content-dialog__footer {
+  padding-inline: var(--seed-dimension-x5);
+  padding-top: var(--seed-dimension-x4);
+}
+
+.seed-content-dialog__content.confirm-dialog .seed-content-dialog__title {
+  font-size: var(--seed-font-size-t5);
+  line-height: var(--seed-line-height-t5);
+  font-weight: var(--seed-font-weight-bold);
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.seed-content-dialog__content.confirm-dialog .seed-content-dialog__description {
+  font-size: var(--seed-font-size-t4);
+  line-height: var(--seed-line-height-t4);
+  font-weight: var(--seed-font-weight-regular);
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.seed-content-dialog__content.confirm-dialog .seed-action-button {
+  min-width: 0;
+  border-radius: var(--seed-radius-r1);
+  white-space: nowrap;
+}
+
+/* 고치기 줄 지우기 — 카드 오른쪽 위 끝에 붙고, 보조 굵기 · 보조 먹색 (rv-q21) */
+.line-delete {
+  margin-inline-end: calc(var(--seed-dimension-x3) * -1);
+  padding-inline-end: var(--seed-dimension-x3);
+  color: var(--seed-color-fg-neutral-muted);
+  --seed-icon-color: var(--seed-color-fg-neutral-muted);
+}
+
+/* 표 안 숫자 입력 (흐린 줄 고치기) — 눌림 높이 x12, 오른쪽 정렬 */
+.cell-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--seed-dimension-x12);
+  padding: 0 var(--seed-dimension-x2);
+  border: 1px solid var(--seed-color-stroke-neutral-muted);
+  border-radius: var(--seed-radius-r2);
+  background: var(--seed-color-bg-layer-default);
+  color: var(--seed-color-fg-neutral);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* 하단 고정 바 윗경계 그라데이션 (13-7) — 스크롤되는 글자가 바 아래로 반쯤 잘려 보이지 않게 */
+.bottom-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--seed-dimension-x5);
+  background: linear-gradient(to top, var(--seed-color-bg-layer-default), transparent);
+  pointer-events: none;
+}
+
+/* 360 대응 (13-7) — 폭 390 미만에서 사진 비율 16:10 */
+@media (max-width: 389px) {
+  .photo-responsive {
+    aspect-ratio: 16 / 10 !important;
+  }
+}
+
+/* 사진 칸이 폭 390 미만에서 16:10 으로 낮아진다 — SEED ImageFrame 의 비율 박스를 덮는다 (13-7) */
+@media (max-width: 389px) {
+  .photo-ratio > * {
+    --seed-image-frame-ratio: 1.6;
+    aspect-ratio: 16 / 10 !important;
+  }
+}
+
+/* 잠긴 합계 칸 (13-11) — 입력 칸의 선을 빼고 약한 면 + 자물쇠. 포커스 순서에서 빠진다 */
+.total-locked {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  box-sizing: border-box;
+  min-height: var(--seed-dimension-x12);
+  padding: 0 var(--seed-dimension-x3);
+  border-radius: var(--seed-radius-r3);
+  background: var(--seed-color-bg-neutral-weak);
+}
+
+/* 글 속 링크 단추 — 밑줄 + 눌림 영역 x12 (13-3 · 13-6) */
+.inline-link {
+  position: relative;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--seed-color-fg-neutral);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 눌림 영역 x12 는 줄 높이를 건드리지 않는 가상 요소로 얻는다 (13-6 · rv-q13) */
+.inline-link::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x3_5) * -1) calc(var(--seed-dimension-x2) * -1);
+}
+
+/* 동의 문장 안 링크 (pe-01 · 13-3 「글 속 링크 눌림 영역」) — 문장은 한 덩어리 글이다. 링크에 패딩 · min-height · line-height · inline-block 을 주지 않는다.
+   누름 높이 x12 는 보이지 않는 ::after 로만 얻는다. 두 링크가 위 아래 줄에 서면 겹치지 않도록 앞 링크는 위로만 · 뒤 링크는 아래로만 뻗어 줄 경계에서 멈춘다 (한 줄에 나란해도 가로로 안 겹친다). 좌우는 글 끝까지만 */
+[data-testid="terms-note"] .inline-link::after {
+  inset: auto 0 auto 0;
+  top: auto;
+  height: var(--seed-dimension-x12);
+}
+[data-testid="terms-note"] [data-testid="terms-link"]::after {
+  bottom: 0;
+  top: auto;
+}
+[data-testid="terms-note"] [data-testid="privacy-link"]::after {
+  top: 0;
+  bottom: auto;
+}
+
+/* 확인 창 · 시트가 열려 하단 바가 가려지면 윗경계 그라데이션 조각도 같이 감춘다 (13-7) */
+.bottom-bar[data-hide-fade]::before {
+  display: none;
+}
+
+/* 입력 칸 지우기 × — 눌림 영역 x12 (13-6 · 13-8) */
+.field-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--seed-dimension-x12);
+  height: 100%;
+  min-height: var(--seed-dimension-x12);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 읽는 중 스캔선 (14절 15a) — 고른 사진 위에 선 한 줄이 위아래로 지나간다. 움직임 줄이기면 가운데 정지 */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--seed-dimension-x1);
+  background: var(--seed-color-fg-neutral);
+  box-shadow: 0 0 0 var(--seed-dimension-x0_5) var(--seed-color-bg-layer-default);
+  /* 편도 600ms · 왕복 1.2s — 한 주기 1.2s (6-12 · rv-r2-25) */
+  animation: scanline-move 600ms var(--seed-timing-function-easing) infinite alternate;
+}
+
+@keyframes scanline-move {
+  from {
+    top: 6%;
+  }
+  to {
+    top: 92%;
+  }
+}
+
+
+/* 최근 검색어 칩 + 지우기 × (13-8) — 칩 모양 한 덩어리 안에 눌림 영역 x12 가 둘 */
+.chip-pill {
+  gap: 0;
+  border-radius: var(--seed-radius-full);
+  overflow: hidden;
+  background: var(--seed-color-bg-neutral-weak-alpha);
+}
+
+/* 알약 한 겹 — 안쪽 칩은 면 · 테두리 없이 글자만 (rv-q29) */
+.seed-chip__root.chip-pill__body {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 칩은 Chip medium 높이 그대로, 눌림 영역만 위아래 x12 로 넓힌다 (rv-q73 · 13-6) */
+.chip-pill__x {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: var(--seed-dimension-x8);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.chip-pill__x::after,
+.seed-chip__root.chip-pill__body::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x2) * -1);
+}
+
+.seed-chip__root.chip-pill__body {
+  position: relative;
+  padding-inline-end: 0;
+}
+
+.chip-pill {
+  overflow: visible;
+}
+
+/* 지도 하단 줄 (19-2 · 19-6) — 지도 칸 아래에 따로 선다(지도 위에 올라타지 않고 페이드도 없다). 면 · 윗선 · 위 x3 · 아래 x4(안전 영역 별도) */
+.map-bar {
+  flex: none;
+  box-sizing: border-box;
+  background: var(--seed-color-bg-layer-default);
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+  padding: var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) calc(var(--seed-dimension-x4) + var(--seed-safe-area-bottom, 0px));
+}
+
+/* 지도 시트 줄 눌림 (19-7) — 줄 전체가 눌리는 묶음 시트 줄 */
+button.map-list-row:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+
+/* 알림 접기 버튼 — 눌림 · 포커스 면이 카드 모서리에 남지 않는다. 키보드 포커스(:focus-visible)에서만 보인다 (Q-085) */
+.notif-toggle,
+.notif-toggle:hover,
+.notif-toggle:active {
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.notif-toggle:focus-visible {
+  outline: var(--seed-dimension-x0_5) solid var(--seed-color-fg-neutral);
+  outline-offset: calc(var(--seed-dimension-x0_5) * -1);
+}
+
+/* 사진 없는 칸의 그릇 그림은 칸 폭의 60% (13-12) */
+.bowl-fill {
+  width: 60%;
+}
+
+/* 면 · 윤곽이 있는 모든 버튼의 모서리는 r1 한 값 (13-3 · Q-059) — ghost 는 면이 없어 해당 없음. 인라인으로 모양을 정한 버튼(둥근 지도 단추 등)은 그대로 */
+.seed-action-button--variant_neutralSolid,
+.seed-action-button--variant_neutralWeak,
+.seed-action-button--variant_neutralOutline,
+.seed-action-button--variant_criticalSolid,
+.seed-action-button--variant_brandSolid {
+  border-radius: var(--seed-radius-r1);
+}
+
+/* 저장 불가 안내 링크 — 글 칸 맨 아래 새 줄, 글 시작선과 같은 x, 굵은 밑줄 (13-5) */
+.seed-inline-banner__link.blocked-link {
+  display: block;
+  width: fit-content;
+  margin: var(--seed-dimension-x2) 0 0;
+  padding: 0;
+  color: var(--seed-color-fg-neutral);
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  font-weight: var(--seed-font-weight-bold);
+  text-decoration: underline;
+}
+
+/* 사진이 화면 폭 가득 맨 위에서 시작할 때 — SEED 비율 박스 · 이미지 틀의 기본 모서리를 없앤다 (13-14 ④) */
+.photo-flush .seed-aspect-ratio,
+.photo-flush .seed-image-frame__root,
+.photo-flush .seed-image-frame__content {
+  border-radius: 0;
+}
+
+/* 영수증 크게 보기 (13-15) — 썸네일 오른쪽 아래 확대 아이콘 원 + 창 안 사진 */
+.thumb-zoom-trigger {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.thumb-zoom-badge {
+  position: absolute;
+  right: var(--seed-dimension-x1);
+  bottom: var(--seed-dimension-x1);
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x6);
+  height: var(--seed-dimension-x6);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-bg-neutral-inverted);
+}
+
+.thumb-zoom-photo {
+  margin-top: var(--seed-dimension-x3);
+  padding-inline: var(--seed-dimension-x5);
+}
+
+.thumb-zoom-photo img {
+  display: block;
+  width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+  border-radius: var(--seed-radius-r2);
+}
+
+/* 식당 줄의 구분선은 본문 여백 안에서 그린다 — 다른 선과 같은 길이 (Q2-028) */
+.place-row::after {
+  content: "";
+  position: absolute;
+  left: var(--seed-dimension-spacing-x-global-gutter);
+  right: var(--seed-dimension-spacing-x-global-gutter);
+  bottom: 0;
+  border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+
+/* 날짜 · 시각 칸 — 글자는 왼쪽, 아이콘은 오른쪽 끝 한 줄 (TextField 와 같은 모양 · 13-8) */
+.picker-field.picker-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--seed-dimension-x2);
+  width: 100%;
+  padding-inline: var(--seed-dimension-x4);
+  text-align: start;
+}
+
+/* 로그인 모달 — 문서 높이를 화면 크기로 묶는다 (rv-r2-10). 뒤 화면의 스크롤은 body 안에서 이어진다 */
+html[data-modal-clip] {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+html[data-modal-clip] body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* 스크롤은 #root 안에서 — body 가 넘치면 전체 캡처(fullPage)가 body 높이로 찍히기 때문 */
+html[data-modal-clip] #root {
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 정책 문서 목차 — 열리면 꺾쇠가 위를 향한다 (rv-r2-37) */
+.toc-chevron {
+  display: inline-flex;
+  transition: rotate var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+
+[data-testid="doc-toc-trigger"]:is([aria-expanded="true"], [data-state="open"], [data-open]) .toc-chevron {
+  rotate: 180deg;
+}
+
+/* 목차 머리 — 올림 면이 글자보다 안쪽에서 시작하지 않게 본문 여백 선에서 시작한다 (rv-r2-52) */
+.press[data-testid="doc-toc-trigger"][data-testid]::before {
+  inset: 0 !important;
+}
+
+/* ── 평가 이유 칩 줄 (quality-r3 · design-rules 16-1 ~ 16-2) ─────────────────────
+   평가 칩 줄 아래 한 묶음: 이름표 「이유」 → 칩 줄(왼쪽 정렬 · 여러 줄 · 가로 스크롤 없음).
+   SEED 칩(outlineWeak · small = 높이 32)을 그대로 쓰고, 눌림 영역만 위아래 x1_5 씩 투명 ::after 로 넓혀 44 로 한다. */
+.reasons-inner {
+  padding-top: var(--seed-dimension-x4);
+}
+.reasons-stage {
+  position: relative;
+  margin-top: var(--seed-dimension-x2);
+}
+.reasons-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: var(--seed-dimension-x4) var(--seed-dimension-spacing-x-between-chips);
+}
+.reasons-chips--ghost {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}
+.seed-chip__root.reason-chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.seed-chip__root.reason-chip .seed-chip__label {
+  white-space: nowrap;
+}
+/* 켜짐 면 — 한 단계 진한 중성 면(16-1 · rv-r3-01). SEED 기본(bg-neutral-weak · 눌림)을 클래스 둘 이상으로 덮는다 */
+.seed-chip__root.seed-chip__root--variant_outlineWeak.reason-chip[data-checked],
+.seed-chip__root.seed-chip__root--variant_outlineWeak.reason-chip[data-checked]:is(:hover, :active, [data-active], [data-hover]) {
+  background: var(--op-paper-strong);
+}
+/* 체크 슬롯 — 꺼진 칩에도 DOM 에 있고 폭 0 · 투명, 켜지면 안쪽 여백 x1_5 + 아이콘 14 = 20 (16-3 · 16-4) */
+.seed-chip__root.reason-chip .reason-chip__check {
+  box-sizing: border-box;
+  width: 0;
+  padding-left: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.seed-chip__root.reason-chip .reason-chip__check[data-checked] {
+  width: calc(var(--seed-dimension-x1_5) + var(--seed-dimension-x3_5));
+  padding-left: var(--seed-dimension-x1_5);
+  opacity: 1;
+}
+.seed-chip__root.reason-chip .reason-chip__check svg {
+  stroke-width: 2;
+}
+.seed-chip__root.reason-chip::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x1_5) * -1) 0;
+}
+
+/* ── 식당 줄(PlaceRow) 평가 옆 이유 글자 (quality-r3 · design-rules 16-6) ───────────
+   읽기 전용 글자 — 칩 · Badge · 테두리 · 면 · 눌림 없음. 390 이상 2개 · 미만 1개, 넘치면 끝 말줄임(+n 없음) · 줄바꿈 없음.
+   360 폭에서는 이유가 가장 먼저 줄어든다(다른 글자는 줄지 않음). 이유 사이 점은 CSS 로 그린다. */
+.place-row__reasons.place-row__reasons {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+/* 글자 칸은 잘라만 두고(clip) 「…」 는 바깥 줄 ::after 로 그려 앞에 틈(x1_5)을 준다 (rv-r3-04) */
+.place-row__reasons-text {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+.place-row__reasons[data-cut]::after {
+  content: "\2026";
+  flex: 0 0 auto;
+  margin-inline-start: var(--seed-dimension-x1_5);
+}
+.place-row__reason--second::before {
+  content: "";
+  display: inline-block;
+  width: var(--seed-dimension-x0_5);
+  height: var(--seed-dimension-x0_5);
+  margin-inline: var(--seed-dimension-x1_5);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-fg-neutral-subtle);
+  vertical-align: middle;
+}
+@media (min-width: 390px) {
+  .place-row__reasons[data-over2]::after {
+    content: "\2026";
+    flex: 0 0 auto;
+    margin-inline-start: var(--seed-dimension-x1_5);
+  }
+}
+@media (max-width: 389.98px) {
+  .place-row__reason--second {
+    display: none;
+  }
+  .place-row__reasons[data-over1]::after {
+    content: "\2026";
+    flex: 0 0 auto;
+    margin-inline-start: var(--seed-dimension-x1_5);
+  }
+}
+.sr-only {
+  position: absolute;
+  width: var(--seed-dimension-x0_5);
+  height: var(--seed-dimension-x0_5);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 요청 수 제한 안내 줄의 「다시 강조」 (design-rules 18-3 ⑨) — 한 번 반짝임: 투명 → 눌림 면(d2 올림) → 투명(d5 내림). 여백은 평소에도 잡아 두어 줄이 밀리지 않는다 */
+.rate-note {
+  padding: var(--seed-dimension-x1) var(--seed-dimension-x2);
+  border-radius: var(--seed-radius-r1);
+}
+.rate-note--flash {
+  animation:
+    rate-note-up var(--seed-duration-d2) var(--seed-timing-function-enter),
+    rate-note-down var(--seed-duration-d5) var(--seed-timing-function-easing) var(--seed-duration-d2) backwards;
+}
+@keyframes rate-note-up {
+  from {
+    background: transparent;
+  }
+  to {
+    background: var(--seed-color-bg-neutral-weak-pressed);
+  }
+}
+@keyframes rate-note-down {
+  from {
+    background: var(--seed-color-bg-neutral-weak-pressed);
+  }
+  to {
+    background: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rate-note--flash {
+    animation: none;
+  }
+}
+.rate-note {
+  margin-inline: calc(var(--seed-dimension-x2) * -1);
+}
+
+/* 영수증 읽은 결과 고치기 — 이름 입력 칸 (design-rules 20-6): 칸 모양은 방문 상세 고치기의 메뉴 이름 칸과 같다. 오류는 칸 선이 위험 색으로 바뀐다 */
+.cell-input--text {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--seed-radius-r3);
+  text-align: start;
+  transition: border-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.cell-input:focus,
+.cell-input:focus-visible {
+  outline: none;
+  border-color: var(--seed-color-stroke-neutral-contrast);
+}
+.cell-input[aria-invalid="true"],
+.cell-input[aria-invalid="true"]:focus,
+.cell-input[aria-invalid="true"]:focus-visible {
+  border-color: var(--seed-color-stroke-critical-solid);
+}
+
+/* 영수증 읽는 중 — 느린 읽기 안내 자리(두 줄 높이)를 처음부터 비워 두고, 나타날 때 투명도만 d3 로 바뀐다 (design-rules 20-4) */
+.slow-note-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(var(--seed-dimension-x9) + var(--seed-dimension-x1));
+}
+.slow-note {
+  animation: slow-note-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+@keyframes slow-note-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slow-note {
+    animation: none;
+  }
+}
+
+/* ── F-8 영수증 속 식당 후보 칸 (규칙 20-15 · 20-16) — 6절 기존 시간 · 이징만 ─────────────────────────────
+   열림 ↔ 접힘: 접힘은 내용이 먼저 투명해지고(d2) 이어서 높이가 줄어든다(d4 · exit). 펼침은 높이 + 투명도(d4 · enter). */
+.rslot {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-enter),
+    opacity var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+.rslot[data-open="false"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    opacity var(--seed-duration-d2) var(--seed-timing-function-exit),
+    grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-exit) var(--seed-duration-d2);
+}
+.rslot__in {
+  min-height: 0;
+  overflow: hidden;
+}
+/* 뼈대 층과 후보 층은 같은 칸에 겹쳐 선다 — 높이가 같아 도착해도 아래 줄이 움직이지 않는다 */
+.rslot__layers {
+  display: grid;
+}
+.rslot__layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.rslot__skel {
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.rslot__late {
+  animation: rslot-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+@keyframes rslot-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rslot,
+  .rslot[data-open="false"] {
+    transition: opacity var(--seed-duration-d2) linear;
+  }
+  .rslot__skel,
+  .rslot__late {
+    transition: opacity var(--seed-duration-d2) linear;
+    animation-duration: var(--seed-duration-d2);
+  }
+}
+
+/* 영수증 고지(하단 고정 영역 안)의 글자는 t3Regular — 규칙 20-19 ① (12-4 의 t3 ~ t4 중 작은 쪽). 고정 영역이 화면을 덜 가리게 한다 */
+.seed-callout__description.note-t3,
+.note-t3 {
+  font-size: var(--seed-font-size-t3);
+  line-height: var(--seed-line-height-t3);
+  /* 면(bg-neutral-weak)이 고지를 구분하므로 글은 한 단 낮춘다 — 규칙 20-20 · f8-05 (면 위 대비 4.5:1 이상) */
+  color: var(--seed-color-fg-neutral-muted);
+}

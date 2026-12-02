@@ -1,0 +1,606 @@
+{
+ "group": "M",
+ "round": "quality-r2 최종 검수 1라운드 — 묶음 M (모션 motion-r2b)",
+ "reviewedAt": "2026-11-09",
+ "inputs": {
+  "meta": "design/04-build/motion-r2b/{인터랙션}/meta.json",
+  "rawFrames": "C:/tmp/raw-r2b/{인터랙션}/f/*.jpg",
+  "strips": "design/05-review/quality-r2/verify/motion-strips/{인터랙션}/frames-strip.png · frames-zoom-0-660.png · index.json · reduced-compare/",
+  "rules": "design/03-rules/design-rules.md 6절 · src/styles/motion.css"
+ },
+ "note": "declared 의 CSS 애니메이션 easing 은 effect 값이라 linear 로 찍힌다 — 이징은 src/styles/motion.css 로 대조(모두 --seed-timing-function-* 토큰). ms 는 원본 프레임 시각(±17ms). 점수는 매기지 않는다.",
+ "reviewed": [
+  {
+   "target": "appear-home-list",
+   "verdict": "issue",
+   "note": "첫 화면 종이 바탕 OK(흰 번쩍임 없음). 뼈대 1125~1241ms(약 116ms)만 보이고 200ms 기다림 없이 첫 그림부터 뜸 · 본문 한 프레임 교체 · 뼈대에 '확인 필요' 상자 · 근처 줄 · 로고 없어 본문이 밀림 · 썸네일 1325~1358ms 툭툭 → V5M-002 · Q2-001 partial"
+  },
+  {
+   "target": "appear-nearby",
+   "verdict": "issue",
+   "note": "뼈대 1330~1380ms(약 50ms) 번쩍임 · 뼈대에 위치 줄 없음 · 2~4행 썸네일 자리 바탕 없이 1463ms 툭 → V5M-002 · Q2-010"
+  },
+  {
+   "target": "appear-search-results",
+   "verdict": "partial",
+   "note": "뼈대 1321~1704ms(약 383ms, 최소 300 OK) · 뼈대에 필터 탭 · 구역 머리 없어 교체 때 밀림 · 썸네일 1788~1821ms 툭"
+  },
+  {
+   "target": "art-first-save-stamp",
+   "verdict": "not-judged",
+   "note": "cold load — 2118ms 에야 첫 그림. 뼈대 2118~2185ms(약 84ms, V5M-002) · 도장 움직임은 창(2000ms) 밖이라 이번에도 판정 불가"
+  },
+  {
+   "target": "art-notification-expand",
+   "verdict": "issue",
+   "note": "펼침 aspect-ratio 200ms enter OK. 평가 단추 아이콘이 펼침 시작(40ms) 뒤 123~140ms 에 늦게 붙고 글자가 옆으로 밀림 → Q2-010(M2-013) not-fixed"
+  },
+  {
+   "target": "art-onboarding-next",
+   "verdict": "issue",
+   "note": "새 쪽 mo-page-in 250ms enter OK · 그림 미리 받음 OK. 앞 쪽이 65ms 한 프레임에 사라져 빈 화면(d3 페이드 아웃 없음) → V5M-007"
+  },
+  {
+   "target": "art-scanline",
+   "verdict": "issue",
+   "note": "선 + 종이색 테두리 잘 보임 OK. 한 방향 약 1.2s · alternate 라 왕복 2.4s → V5M-006"
+  },
+  {
+   "target": "art-scanline@reduced",
+   "verdict": "ok",
+   "note": "스캔선 숨김 · 옅은 띠 d2 페이드 뒤 정지 · 반복 없음"
+  },
+  {
+   "target": "cam-default-to-camera",
+   "verdict": "issue",
+   "note": "들어가기 250ms enter OK · 브래킷 · 안내 d2 뒤 OK. 누른 뒤 약 165ms 시작 지연(V5M-003)"
+  },
+  {
+   "target": "cam-open",
+   "verdict": "ok",
+   "note": "영상 1320~1419ms 투명도 OK · 안내 뒤따름 · 영상 전 셔터 막힘"
+  },
+  {
+   "target": "cam-open@reduced",
+   "verdict": "ok",
+   "note": "브래킷 · 영상 · 안내 100ms 페이드, 이동 없음"
+  },
+  {
+   "target": "cam-review-in",
+   "verdict": "ok",
+   "note": "확인 화면 · 사진 d3 페이드"
+  },
+  {
+   "target": "cam-shutter",
+   "verdict": "ok",
+   "note": "번쩍임 66~264ms(켜짐 d1 · 사라짐 d3) 끝난 뒤 429~594ms 들어가기 — 6-11 순서 OK"
+  },
+  {
+   "target": "cam-shutter@reduced",
+   "verdict": "ok",
+   "note": "번쩍임 100ms · 확인 화면 페이드(이동 없음)"
+  },
+  {
+   "target": "cam-starting",
+   "verdict": "ok",
+   "note": "권한 대기 — 셔터 막힘 · 안내만"
+  },
+  {
+   "target": "cam-starting@reduced",
+   "verdict": "ok",
+   "note": "페이드만"
+  },
+  {
+   "target": "date-sheet-close",
+   "verdict": "ok",
+   "note": "닫힘 200ms exit"
+  },
+  {
+   "target": "date-sheet-close@reduced",
+   "verdict": "issue",
+   "note": "시트 100ms 페이드 OK · 어둠 200ms(d2 아님) → V5M-005"
+  },
+  {
+   "target": "date-sheet-open",
+   "verdict": "ok",
+   "note": "열림 300ms (누른 뒤 약 132ms 시작)"
+  },
+  {
+   "target": "date-sheet-open@mobile-min",
+   "verdict": "ok",
+   "note": "열림 300ms"
+  },
+  {
+   "target": "date-sheet-open@reduced",
+   "verdict": "issue",
+   "note": "시트 100ms 페이드 OK · 어둠 300ms → V5M-005"
+  },
+  {
+   "target": "dialog-delete-close",
+   "verdict": "ok",
+   "note": "닫힘 100ms"
+  },
+  {
+   "target": "dialog-delete-open",
+   "verdict": "ok",
+   "note": "시트가 내려간 뒤 창 · 어둠 한 겹 이어짐 → Q2-012 fixed"
+  },
+  {
+   "target": "dialog-replace-close",
+   "verdict": "ok",
+   "note": "닫힘 100ms"
+  },
+  {
+   "target": "dialog-replace-open",
+   "verdict": "ok",
+   "note": "열림 200ms (누른 뒤 약 165ms 시작)"
+  },
+  {
+   "target": "edit-line-add",
+   "verdict": "issue",
+   "note": "펼침 200ms enter · 초점 OK. 새 줄 이름 칸이 하단 바에 반쯤 가리고 수량 · 단가 칸은 바 아래 → Q2-005(M2-010) partial"
+  },
+  {
+   "target": "edit-line-delete",
+   "verdict": "ok",
+   "note": "투명도 99~165ms → 접힘 198~363ms · 다음 줄 이름 칸 초점 · 접힘 뒤 토스트 429ms"
+  },
+  {
+   "target": "edit-line-undo",
+   "verdict": "ok",
+   "note": "토스트 먼저 내림(726~825ms) → 같은 자리 펼침(924~1023ms)"
+  },
+  {
+   "target": "export-toast-over-dialog",
+   "verdict": "ok",
+   "note": "확인 창 어둠 위 토스트 층 · 150ms"
+  },
+  {
+   "target": "load-receipt-result",
+   "verdict": "issue",
+   "note": "스캔선 사진 위에서 잘 보임 OK. 73ms 결과 화면이 빈 채 한 프레임 → 90ms 부터 썸네일 · 표 나타남(공유 요소 아님, 대체안) → V5M-007 · Q2-009(M2-007) partial"
+  },
+  {
+   "target": "load-scan-result",
+   "verdict": "not-judged",
+   "note": "캡처 실패(error-frames.txt: result-summary 대기 30s 초과) — scan-loading-to-done 으로 대신 판정"
+  },
+  {
+   "target": "login-modal-close",
+   "verdict": "issue",
+   "note": "시트 내려감 66~264ms OK. 561ms 에 설정이 다시 뼈대로 그려졌다 594ms 복귀(주소 걷은 뒤 재마운트) → Q2-003 not-fixed"
+  },
+  {
+   "target": "login-modal-open",
+   "verdict": "issue",
+   "note": "31~114ms 뒤 설정이 뼈대로 다시 그려지고 스크롤이 맨 위로 돌아간 뒤 시트가 올라옴 → Q2-003(M1-004) not-fixed"
+  },
+  {
+   "target": "login-modal-open@reduced",
+   "verdict": "issue",
+   "note": "같은 뼈대 번쩍임(66~99ms) — 6-7⑤ 위반"
+  },
+  {
+   "target": "nav-home-to-map",
+   "verdict": "issue",
+   "note": "들어가기 방향 OK. 약 198ms 시작 지연(V5M-003) · 지도 바탕이 전환 뒤 330ms 에 툭"
+  },
+  {
+   "target": "nav-home-to-search",
+   "verdict": "issue",
+   "note": "들어가기 방향 OK. 도착 뒤 264~396ms 아래가 빈 채 대기 → 429ms 덩어리로 나타남 → Q2-001(M1-003) not-fixed · V5M-003"
+  },
+  {
+   "target": "nav-home-to-settings",
+   "verdict": "issue",
+   "note": "들어가기 방향 OK · 뼈대 없음. 약 165ms 시작 지연(V5M-003)"
+  },
+  {
+   "target": "nav-home-to-visit",
+   "verdict": "issue",
+   "note": "들어가기 방향 OK · 뼈대 없음. 누른 뒤 264ms 동안 무변화(V5M-003)"
+  },
+  {
+   "target": "nav-receipt-to-visit",
+   "verdict": "ok",
+   "note": "바꿔치기 150ms 크로스페이드 · 토스트는 전환 끝 뒤 396ms"
+  },
+  {
+   "target": "nav-register-to-visit",
+   "verdict": "ok",
+   "note": "바꿔치기 · 토스트 429ms"
+  },
+  {
+   "target": "nav-settings-to-login",
+   "verdict": "issue",
+   "note": "login-modal-open 과 같음 — 뒤 설정 재마운트 · 뼈대 → Q2-003 not-fixed"
+  },
+  {
+   "target": "nav-visit-back",
+   "verdict": "issue",
+   "note": "돌아가기 방향 · 약 184ms(d4) OK. 아래 기록함이 217~267ms 뼈대로 보였다가 284ms 본문 → 6-7① 위반(Q2-001 partial) · 약 184ms 시작 지연(V5M-003)"
+  },
+  {
+   "target": "pin-sheet-nonmodal",
+   "verdict": "ok",
+   "note": "어둠 없음 · 핀 커짐 150 enter · 시트 300 → Q2-013 fixed"
+  },
+  {
+   "target": "press-button",
+   "verdict": "issue",
+   "note": "바탕이 70~137ms 에 걸쳐 천천히 짙어짐 — 켜짐 d1 아님(declared background-color 150) → Q2-008 partial"
+  },
+  {
+   "target": "press-chip",
+   "verdict": "issue",
+   "note": "눌림 바탕이 거의 안 보이고 96~196ms 에 걸쳐 천천히(declared 150) → Q2-008 partial"
+  },
+  {
+   "target": "press-icon",
+   "verdict": "ok",
+   "note": "66ms 즉시 바탕(d1 50)"
+  },
+  {
+   "target": "press-row",
+   "verdict": "ok",
+   "note": "즉시 바탕(d1 50)"
+  },
+  {
+   "target": "scan-loading-to-done",
+   "verdict": "issue",
+   "note": "100% 머묾 약 300ms · 90→100% 직선으로 차오름 · 완료 뒤 도장 지연 OK. 0%→90% 한 번에 건너뜀 · 90% 에서 약 800ms 정체 · 완료 교체 전 2887~2987ms 빈 화면 → Q2-009 partial · V5M-007"
+  },
+  {
+   "target": "scan-loading-to-done@reduced",
+   "verdict": "ok",
+   "note": "막대 즉시 · 100% 머묾 유지 · 교체 페이드 (빈 프레임은 기본과 같음 — V5M-007)"
+  },
+  {
+   "target": "search-clear",
+   "verdict": "issue",
+   "note": "결과 → 최근 목록 즉시 OK. 2 · 3행 썸네일 자리 바탕 없이 빈칸 → 175~208ms 위에서부터 그려짐 → Q2-010(M2-012) not-fixed"
+  },
+  {
+   "target": "select-rating",
+   "verdict": "ok",
+   "note": "칩 66~198ms 색 전환 · 뼈대 없음 → M2-001 fixed"
+  },
+  {
+   "target": "sheet-login-close",
+   "verdict": "ok",
+   "note": "Esc 로 내려감 66~231ms → M1-005 시트 모션 fixed"
+  },
+  {
+   "target": "sheet-more-close",
+   "verdict": "ok",
+   "note": "닫힘 200"
+  },
+  {
+   "target": "sheet-more-open",
+   "verdict": "ok",
+   "note": "열림 300 · 99ms 시작"
+  },
+  {
+   "target": "sheet-more-open@mobile-min",
+   "verdict": "ok",
+   "note": "열림 300"
+  },
+  {
+   "target": "sheet-picker-close",
+   "verdict": "ok",
+   "note": "닫힘 200"
+  },
+  {
+   "target": "sheet-picker-open",
+   "verdict": "ok",
+   "note": "열림 300 (165ms 시작)"
+  },
+  {
+   "target": "sheet-pin-open",
+   "verdict": "ok",
+   "note": "어둠 없음"
+  },
+  {
+   "target": "sheet-upload-close",
+   "verdict": "ok",
+   "note": "닫힘 200"
+  },
+  {
+   "target": "sheet-upload-open",
+   "verdict": "ok",
+   "note": "99ms 시작 · 열림 300 → M1-014 fixed"
+  },
+  {
+   "target": "sheet-upload-open@mobile-min",
+   "verdict": "ok",
+   "note": "132ms 시작 · 열림 300"
+  },
+  {
+   "target": "sheet-upload-open@reduced",
+   "verdict": "issue",
+   "note": "시트 100ms 페이드 OK · 어둠 약 300ms → V5M-005"
+  },
+  {
+   "target": "skeleton-home-loading",
+   "verdict": "ok",
+   "note": "뼈대 · 빛 띠 1.5s(SEED)"
+  },
+  {
+   "target": "skeleton-home-loading@reduced",
+   "verdict": "ok",
+   "note": "빛 띠 없음 · 고정 면"
+  },
+  {
+   "target": "skeleton-nearby-loading",
+   "verdict": "partial",
+   "note": "빛 띠 OK · 뼈대에 위치 줄 없음(본문과 구조 다름)"
+  },
+  {
+   "target": "skeleton-nearby-loading@reduced",
+   "verdict": "ok",
+   "note": "정지"
+  },
+  {
+   "target": "time-sheet-confirm",
+   "verdict": "ok",
+   "note": "닫힘 200"
+  },
+  {
+   "target": "time-sheet-open",
+   "verdict": "ok",
+   "note": "열림 300"
+  },
+  {
+   "target": "time-sheet-open@reduced",
+   "verdict": "issue",
+   "note": "시트 100ms 페이드 OK · 어둠 300 → V5M-005"
+  },
+  {
+   "target": "toast-dismiss",
+   "verdict": "ok",
+   "note": "사라짐 약 100ms"
+  },
+  {
+   "target": "toast-export-failed",
+   "verdict": "ok",
+   "note": "나타남 150"
+  },
+  {
+   "target": "toast-show",
+   "verdict": "issue",
+   "note": "토스트 99~231ms · 자리 잡은 뒤 안 움직임(M1-006 fixed). 상태 교체는 66ms 한 프레임 · 하단 바 높이 즉시 → V5M-004"
+  },
+  {
+   "target": "toast-show@mobile-min",
+   "verdict": "issue",
+   "note": "toast-show 와 같음 → V5M-004"
+  },
+  {
+   "target": "toast-show@reduced",
+   "verdict": "ok",
+   "note": "100ms 페이드 · 이동 없음 · 뼈대 없음"
+  },
+  {
+   "target": "toast-undo",
+   "verdict": "issue",
+   "note": "토스트 먼저 내림(66~165ms) → 198ms 상태 교체(M1-009 fixed). 교체가 한 프레임 → V5M-004"
+  },
+  {
+   "target": "topbar-home-scroll",
+   "verdict": "ok",
+   "note": "구분선 100ms 안"
+  },
+  {
+   "target": "topbar-home-scroll@mobile-min",
+   "verdict": "ok",
+   "note": "구분선 100ms 안"
+  },
+  {
+   "target": "topbar-photo-scroll",
+   "verdict": "issue",
+   "note": "바탕 · 제목 132~264ms OK. 77ms 투명 바 뒤로 본문 비침 · 93ms 이후 뒤로(<) · 더 보기(…) 아이콘이 사라짐 → V5M-001 · Q2-007 regressed"
+  },
+  {
+   "target": "topbar-photo-scroll@mobile-min",
+   "verdict": "issue",
+   "note": "같음 → V5M-001"
+  },
+  {
+   "target": "topbar-title-photo",
+   "verdict": "issue",
+   "note": "같음 → V5M-001"
+  },
+  {
+   "target": "topbar-title-photo@mobile-min",
+   "verdict": "issue",
+   "note": "같음(268ms 마지막 프레임에도 아이콘 없음) → V5M-001"
+  }
+ ],
+ "verify": [
+  {
+   "root": "Q2-001",
+   "verdict": "partial",
+   "detail": "M2-001 fixed(select-rating 뼈대 없음) · M1-008 partial(뼈대 없음 OK, 교체 한 프레임 — V5M-004) · M1-002 partial(들어가기 뼈대 없음 OK, 돌아가기에 기록함 뼈대 217~267ms) · M1-003 not-fixed(검색 빈 대기 264~396ms) · M2-014 partial(종이 바탕 OK, 첫 열림 뼈대 번쩍임 50~116ms — V5M-002, 뼈대 구조가 본문과 다름)"
+  },
+  {
+   "root": "Q2-002",
+   "verdict": "fixed",
+   "detail": "M1-001 fixed — push 250 · pop 약 184 · replace 150, 방향이 보인다 (nav-* 8종)"
+  },
+  {
+   "root": "Q2-003",
+   "verdict": "partial",
+   "detail": "M1-004 not-fixed(설정 재마운트 · 뼈대 31~114ms · 스크롤 맨 위로) · M1-005 partial(Esc 시트 내려감 OK, 닫은 뒤 561ms 설정 재마운트 뼈대)"
+  },
+  {
+   "root": "Q2-004",
+   "verdict": "fixed",
+   "detail": "M1-006 fixed(자리 잡은 뒤 안 움직임) · M1-007 fixed(전환 끝 뒤 396 · 429ms) · M1-009 fixed(내림 → 교체)"
+  },
+  {
+   "root": "Q2-005",
+   "verdict": "partial",
+   "detail": "M2-002 fixed(투명도 → 접힘 · 다음 줄 초점 · 되돌리기) · M2-010 partial(펼침 · 초점 OK, 새 줄 칸이 하단 바에 반쯤 가림)"
+  },
+  {
+   "root": "Q2-006",
+   "verdict": "partial",
+   "detail": "M2-003 fixed(Skeleton 정지 확인. ProgressCircle reduced 캡처는 없어 CSS 로만) · M1-013 partial(시트 · 토스트 100ms 페이드 OK, 어둠은 300/200 그대로 — V5M-005)"
+  },
+  {
+   "root": "Q2-007",
+   "verdict": "regressed",
+   "detail": "M2-006 fixed(구분선) · M2-005 regressed — 바뀐 뒤 상단 바 아이콘이 사라짐(V5M-001), 77ms 본문 비침은 남음"
+  },
+  {
+   "root": "Q2-008",
+   "verdict": "partial",
+   "detail": "M1-014 fixed(99ms · 360 132ms 시작) · M2-004 partial(행 · 아이콘 OK, 큰 버튼 · 칩은 켜짐이 여전히 150ms 이고 칩은 거의 안 보임)"
+  },
+  {
+   "root": "Q2-009",
+   "verdict": "partial",
+   "detail": "M2-007 partial(대체안 결과 d3 OK, 73ms 빈 프레임) · M2-009 partial(직선 차오름 · 100% 머묾 OK, 0→90% 건너뜀 · 90% 정체 약 800ms · 교체 전 빈 화면)"
+  },
+  {
+   "root": "Q2-010",
+   "verdict": "partial",
+   "detail": "M2-011 partial(그림 미리 받음 OK, 앞 쪽 빈 프레임 — V5M-007) · M2-012 not-fixed · M2-013 not-fixed"
+  },
+  {
+   "root": "Q2-011",
+   "verdict": "partial",
+   "detail": "M1-012 fixed(6절 표와 declared 일치: 시트 300/200 · 창 200/100 · 토스트 150/100) · M2-015 not-judged(첫 기록 도장 — 창 밖, 첫 그림 2118ms)"
+  },
+  {
+   "root": "Q2-012",
+   "verdict": "fixed",
+   "detail": "M1-010 fixed — 시트 내려간 뒤 창, 어둠 한 겹"
+  },
+  {
+   "root": "Q2-013",
+   "verdict": "fixed",
+   "detail": "M1-011 fixed — 핀 시트 어둠 없음 · 핀 커짐 보임"
+  },
+  {
+   "root": "Q2-014",
+   "verdict": "fixed",
+   "detail": "M2-008 fixed — 사진 위 선 + 종이색 테두리 잘 보임 · reduced 선 숨김 + 옅은 띠 (주기는 V5M-006)"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V5M-001",
+   "target": "topbar-photo-scroll · topbar-title-photo (visit-detail.default)",
+   "size": "390 · 360",
+   "area": "motion",
+   "severity": "Major",
+   "tags": [
+    "usability:행동유도성",
+    "usability:사용자 주도권",
+    "pyramid-3"
+   ],
+   "finding": "사진 상세에서 스크롤해 사진을 지나면 93ms 이후(293ms 마지막 프레임까지) 상단 바에 제목만 남고 뒤로(<) · 더 보기(…) 아이콘이 사라진다. 360 도 같다. 원인 코드: src/components/custom/ScreenTopBar/index.tsx 128~130행이 .top-circle 의 opacity 를 1-p 로 내리는데 아이콘(Ico)이 .top-circle 안에 있어 아이콘까지 투명해진다. 77ms 한 프레임은 투명 바 뒤로 본문(평가 줄 · 칩)이 비친다. 맨 위로 다시 올려야 더 보기(고치기 · 지우기)와 뒤로에 닿는다.",
+   "suggestion": "원형 바탕만 투명하게 — opacity 를 아이콘이 아닌 바탕(배경 전용 요소 또는 background-color 알파)에 건다. 아이콘은 늘 보이게 두고 x2 이동만.",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "strip": "design/05-review/quality-r2/verify/motion-strips/V5M-001/frames-strip--marked.png"
+  },
+  {
+   "id": "V5M-002",
+   "target": "appear-home-list · appear-nearby · art-first-save-stamp · login-modal-open(설정 재마운트)",
+   "size": "390",
+   "area": "motion",
+   "severity": "Major",
+   "tags": [
+    "usability:반응성",
+    "usability:변화제시성",
+    "law:도허티 임계"
+   ],
+   "finding": "처음 불러올 때 뼈대가 첫 그림부터 바로 보이고 300ms 를 못 채운 채 본문으로 바뀐다: nearby 1330~1380ms(약 50ms) · home 1125~1241ms(약 116ms) · first-saved 2118~2185ms(약 84ms) · 설정 재마운트 31~114ms(약 83ms). 6-6 「200ms 기다림 · 보이면 최소 300ms」가 첫 불러오기에 걸리지 않아 Q2-001 의 뼈대 번쩍임이 첫 열림에 남았다. 본문은 페이드 없이 한 프레임에 교체된다.",
+   "suggestion": "useApi 의 기다림 · 최소 표시를 첫 불러오기에도 적용(뼈대가 보인 시각부터 300ms 보장, 기다림 동안 data-skeleton-wait 유지) · 뼈대를 보였으면 본문 d3 페이드.",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "strip": "design/05-review/quality-r2/verify/motion-strips/V5M-002/frames-strip--marked.png"
+  },
+  {
+   "id": "V5M-003",
+   "target": "nav-home-to-visit · nav-home-to-map · nav-home-to-search · nav-home-to-settings · nav-visit-back · cam-default-to-camera",
+   "size": "390",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:반응성",
+    "law:도허티 임계"
+   ],
+   "finding": "누른 뒤 화면 전환이 시작되기까지 165~264ms 동안 아무 변화가 없다(visit 264ms · map 198 · back 약 184 · search · settings · camera 165). 시트(99ms)보다 늦고 그 사이 눌림 표시도 안 보인다. 6-10 「누른 결과는 다음 프레임에 시작」 · 6-4 「응답은 전환이 도는 동안 도착」과 다르다. 데이터를 기다린 뒤 전환을 부르는 것으로 보이나 코드는 확인하지 않았다.",
+   "suggestion": "전환을 먼저 시작하고 도착 화면은 상단 바 실물 · 이전 값으로 그린 뒤 데이터가 전환 중에 들어오게 한다.",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "strip": "design/05-review/quality-r2/verify/motion-strips/V5M-003/frames-strip--marked.png"
+  },
+  {
+   "id": "V5M-004",
+   "target": "toast-show · toast-show@mobile-min · toast-undo",
+   "size": "390 · 360",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:변화제시성",
+    "law:선택적 주의"
+   ],
+   "finding": "같은 화면의 상태 교체(식당 못 찾음 ↔ 식당 미정)가 66ms(toast-undo 는 198ms) 한 프레임에 글 · 버튼 · 하단 바가 동시에 바뀐다. 6-7③ 「바뀐 덩어리만 d3 크로스페이드 · 하단 바 높이 d4 exit」가 없다(declared 에도 해당 전환 없음).",
+   "suggestion": "바뀐 덩어리(상태 안내 · 하단 바)에 d3 easing 크로스페이드, 하단 바 높이는 d4 exit. 토스트 순서(배치 뒤)는 지금대로.",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "strip": "design/05-review/quality-r2/verify/motion-strips/V5M-004/frames-strip--marked.png"
+  },
+  {
+   "id": "V5M-005",
+   "target": "sheet-upload-open@reduced · date-sheet-open@reduced · date-sheet-close@reduced · time-sheet-open@reduced · login-modal-open@reduced",
+   "size": "390",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:개인화",
+    "usability:일반화 가능성"
+   ],
+   "finding": "움직임 줄이기에서 시트 본체는 100ms 페이드로 바뀌었지만 어둠(seed-bottom-sheet__backdrop)은 열림 300ms · 닫힘 200ms 그대로다(declared fade-in 300 · fade-out 200, 프레임에서도 시트가 다 뜬 뒤 어둠이 계속 짙어짐). 6-14 는 어둠도 d2.",
+   "suggestion": "motion.css reduced 블록에서 .seed-bottom-sheet__backdrop 의 animation-duration 을 --seed-duration-d2 로 맞춘다.",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "strip": "design/05-review/quality-r2/verify/motion-strips/V5M-005/frames-strip--marked.png"
+  },
+  {
+   "id": "V5M-006",
+   "target": "art-scanline (+ load-receipt-result)",
+   "size": "390",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:일반화 가능성"
+   ],
+   "finding": "스캔선이 아래 → 위 한 번에 약 1.2s(-66 → 1221ms) 걸리고 alternate 로 되돌아와 왕복 주기가 2.4s 다(src/styles/app.css 517행 1.2s infinite alternate). 6-12 는 「왕복 1.2s · 한 주기 1.2s 를 넘지 않는다」.",
+   "suggestion": "편도 600ms + alternate 로 왕복 1.2s 를 맞추거나, rules-builder 가 규칙을 「편도 1.2s」로 고친다(그때는 설계 파일 변경).",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "strip": "design/05-review/quality-r2/verify/motion-strips/V5M-006/frames-strip--marked.png"
+  },
+  {
+   "id": "V5M-007",
+   "target": "art-onboarding-next · load-receipt-result · scan-loading-to-done",
+   "size": "390",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:변화제시성",
+    "law:선택적 주의"
+   ],
+   "finding": "교체 때 앞 내용이 한 프레임에 사라져 빈 화면이 끼어든다: 온보딩 다음 65ms 화면 전체가 빈 종이(앞 쪽 d3 페이드 아웃 없음, 새 쪽은 0 에서 페이드) · 영수증 읽기 → 결과 73ms 빈 결과 화면 · 스캔 100% → 완료 2887~2987ms 빈 화면. 6-12 「이전 쪽은 d3 투명도로 나감」 · 「완료 교체는 d3 투명도」와 다르다.",
+   "suggestion": "앞 내용을 d3 동안 남긴 채 새 내용을 겹쳐 페이드(크로스페이드)해 빈 프레임을 없앤다.",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "strip": "design/05-review/quality-r2/verify/motion-strips/V5M-007/frames-strip--marked.png"
+  }
+ ]
+}

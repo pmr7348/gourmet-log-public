@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "V3D-denied",
+  "phase": "audit",
+  "screen": "map",
+  "state": "default",
+  "overlay": "location-denied",
+  "url": "/map?state=default",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "measuredAt": "2026-11-08T11:06:32.589Z",
+  "screenshot": "design/04-build/evidence/V3D-denied--map--default--location-denied@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=location-denied-dialog] .copy-sentence, [data-testid=location-denied-dialog] p",
+      "index": 0,
+      "tag": "p#_r_1_-description.seed-content-dialog__description.seed-content-dialog__description--size_medium",
+      "text": "브라우저 설정에서 위치를 허용으로 바꾸면 지도에서 내 자리를 볼 수 있어",
+      "disabled": false,
+      "rect": {
+        "x": 38,
+        "y": 362,
+        "width": 284,
+        "height": 38
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.copy-sentence",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 44,
+            "y": 381
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 34,
+            "y": 381
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=location-denied-dialog] .copy-sentence, [data-testid=location-denied-dialog] p",
+      "index": 1,
+      "tag": "span.copy-sentence",
+      "text": "브라우저 설정에서 위치를 허용으로 바꾸면 지도에서 내 자리를 볼 수 있어",
+      "disabled": false,
+      "rect": {
+        "x": 38,
+        "y": 362,
+        "width": 284,
+        "height": 38
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.copy-sentence",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 44,
+            "y": 381
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 34,
+            "y": 381
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+/* 시안용 브랜드 색 — 정의는 이 파일 한 곳. 값은 custom-registry.json 의 brandTokens 와 같다.
+   :root[data-op-brand="a|b"] 범위 (SEED 모드 규칙보다 구체적으로) 안에서만 SEED 의미 토큰(역할)을 브랜드 색으로 다시 꽂는다 (SEED 컴포넌트가 그대로 브랜드 색으로 그려진다). */
+
+/* ── A 「기록장」 : 먹 · 종이 · 인주 ───────────────────────── */
+:root[data-op-brand="a"][data-seed-color-mode] {
+  --op-a-ink: #22201c;
+  --op-a-ink-muted: #6b655b;      /* 파생: 종이 위 보조 글자 (대비 5.6:1) */
+  --op-a-ink-subtle: #8c857a;     /* 파생: 아이콘 · 장식 (글자 아님) */
+  --op-a-paper: #fffdf8;
+  --op-a-paper-weak: #f4f1ea;     /* 파생: 종이 한 단 아래 칸 */
+  --op-a-paper-weak-pressed: #ebe7de;
+  --op-a-seal: #c8402e;
+  --op-a-seal-pressed: #a93322;
+  --op-a-seal-weak: #f6dcd5;
+  --op-a-line: #d8d0c3;
+
+  --seed-color-bg-layer-default: var(--op-a-paper);
+  --seed-color-bg-layer-floating: var(--op-a-paper);
+  --seed-color-bg-neutral-weak: var(--op-a-paper-weak);
+  --seed-color-bg-neutral-weak-pressed: var(--op-a-paper-weak-pressed);
+  --seed-color-fg-neutral: var(--op-a-ink);
+  --seed-color-fg-neutral-muted: var(--op-a-ink-muted);
+  --seed-color-fg-neutral-subtle: var(--op-a-ink-subtle);
+  --seed-color-stroke-neutral-muted: var(--op-a-line);
+  --seed-color-stroke-neutral-subtle: var(--op-a-line);
+  --seed-color-bg-neutral-inverted: var(--op-a-ink);
+  --seed-color-bg-neutral-inverted-pressed: var(--op-a-ink);
+  --seed-color-fg-neutral-inverted: var(--op-a-paper);
+  /* 강조 = 인주 빨강 (informative 파랑을 대체) */
+  --seed-color-fg-informative: var(--op-a-seal);
+  --seed-color-bg-informative-solid: var(--op-a-seal);
+  --seed-color-bg-informative-solid-pressed: var(--op-a-seal-pressed);
+  --seed-color-bg-informative-weak: var(--op-a-seal-weak);
+  --seed-color-fg-informative-contrast: var(--op-a-ink);
+  --seed-color-stroke-informative-solid: var(--op-a-seal);
+}
+
+/* ── B 「식탁 갤러리」 : 숯 · 크림 · 놋쇠 ───────────────────── */
+:root[data-op-brand="b"][data-seed-color-mode] {
+  --op-b-char: #1c1714;
+  --op-b-char-face: #2b231e;
+  --op-b-char-face-pressed: #362d26;  /* 파생 */
+  --op-b-cream: #f5ede1;
+  --op-b-cream-muted: #b4ada3;        /* 파생: 숯 위 보조 글자 (대비 8:1) */
+  --op-b-cream-subtle: #7d756b;       /* 파생: 아이콘 · 장식 (글자 아님) */
+  --op-b-brass: #d9a441;
+  --op-b-brass-pressed: #c28f2f;      /* 파생 */
+  --op-b-brass-weak: #4a3a22;
+  --op-b-line: #3d332b;               /* 파생: 숯 면 위 가는 선 */
+
+  --seed-color-bg-layer-default: var(--op-b-char);
+  --seed-color-bg-layer-floating: var(--op-b-char-face);
+  --seed-color-bg-neutral-weak: var(--op-b-char-face);
+  --seed-color-bg-neutral-weak-pressed: var(--op-b-char-face-pressed);
+  --seed-color-fg-neutral: var(--op-b-cream);
+  --seed-color-fg-neutral-muted: var(--op-b-cream-muted);
+  --seed-color-fg-neutral-subtle: var(--op-b-cream-subtle);
+  --seed-color-stroke-neutral-muted: var(--op-b-line);
+  --seed-color-stroke-neutral-subtle: var(--op-b-line);
+  /* 주 버튼(neutralSolid) = 놋쇠 면 + 숯 글자 */
+  --seed-color-bg-neutral-inverted: var(--op-b-brass);
+  --seed-color-bg-neutral-inverted-pressed: var(--op-b-brass-pressed);
+  --seed-color-fg-neutral-inverted: var(--op-b-char);
+  /* 강조 = 놋쇠 금색 (brand 주황을 대체) */
+  --seed-color-bg-brand-solid: var(--op-b-brass);
+  --seed-color-bg-brand-solid-pressed: var(--op-b-brass-pressed);
+  --seed-color-fg-brand: var(--op-b-brass);
+  --seed-color-stroke-brand-solid: var(--op-b-brass);
+  --seed-color-bg-brand-weak: var(--op-b-brass-weak);
+  --seed-color-fg-brand-contrast: var(--op-b-brass);
+}

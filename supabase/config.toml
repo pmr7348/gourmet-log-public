@@ -1,0 +1,13 @@
+# 수퍼베이스 CLI 설정 — 함수 배포에 필요한 것만 둔다 (전체 설정은 `supabase init` 이 만드는 기본값을 따른다)
+project_id = "gourmet-log"
+
+# 장소 검색 함수 (2단계 C 묶음). 로그인 전에도 쓰므로 로그인 토큰(JWT)이 없는 호출을 받는다.
+# 이 프로젝트의 anon 키는 새 형식(sb_publishable_…)이라 JWT 가 아니어서 verify_jwt = true 면 게이트웨이가 401 로 막는다.
+# 남용은 함수 안의 허용 주소(CORS) · 요청 수 제한으로 막는다. 옛 형식(JWT) anon 키를 쓰는 프로젝트면 true 로 바꿔도 된다.
+[functions.place-search]
+verify_jwt = false
+
+# 영수증 글자 읽기 함수 (4단계 F 묶음). 토큰 검증 방식은 place-search 와 같다(새 형식 anon 키는 JWT 가 아니라 게이트웨이 검증을 끈다).
+# 로그인 필수는 함수 안에서 확인한다 — Authorization 의 사용자 토큰을 수퍼베이스(/auth/v1/user)에 물어 보고, 아니면 login-required 를 돌려준다.
+[functions.receipt-ocr]
+verify_jwt = false

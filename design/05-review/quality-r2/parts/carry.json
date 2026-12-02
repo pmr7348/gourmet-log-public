@@ -1,0 +1,908 @@
+{
+  "group": "carry",
+  "source": "design/05-review/review.json (quality-r1 4라운드) · design/05-review/quality-r1/verify-r4.md §5",
+  "codeHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+  "reviewedAt": "2026-11-08",
+  "counts": {
+    "carried": 39,
+    "resolved": 0,
+    "minor": 25,
+    "polish": 14,
+    "designFileChange": 14,
+    "codeOnly": 25,
+    "folders": 36
+  },
+  "resolved": [],
+  "issues": [
+    {
+      "id": "R2C-001",
+      "from": "rv-q12",
+      "target": "visit-detail.unmatched",
+      "size": "360",
+      "area": "responsive",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "finding": "text-wrap balance 공통 처리가 여러 자리에서 화면에 먹지 않아 구 가운데 꺾임 · 고아 줄이 남는다: scan.default 단계 2 「한 / 방문」(390·360, 측정 design/05-review/quality-r1/verify/evidence/VA-010--scan--default@mobile--audit.json) · onboarding.page-3 360 「보지는 / 않아요」(Q-051 남음) · receipt.default 외부 전송 고지 「보내요」 홀로(Q-029 not-fixed) · settings.default 저장 안내 「브라우저 / 데이터」 · settings.default.export-toast 파일 이름 하이픈 꺾임 · place-detail.share-fallback 390 「이미지로 / 저장」 · nearby.no-places 「2건 / 있어요」 · visit-detail.auto-decided 360 「정했어요」 홀로 · 버튼 좌우 여백 거의 0 · visit-detail.unmatched 360 「올린 / 시각」 · register-confirm.find-place-empty 360 「식당을 / 정하지」. Polish 2건(onboarding.permission-denied 390 · login.migrate)도 같은 원인 ‖ r1 마지막 판정(partial): A·C·D 자리 fixed. B partial: visit-detail.unmatched 계열 360 「…없어 올린 / 시각으로 적었어요」 구 가운데 꺾임(글 칸 326 · 높이 36, 측정 V3B-rvq12--visit-detail--unmatched@mobile-min) · auto-decided 360 「다른 식당으로 바꾸기」 라벨이 폭 145 버튼을 거의 꽉 채움. 공통 처리가 새로 만든 꺾임은 rv-q84 · rv-q93 · rv-q95 · rv-q96 로 따로 올림",
+      "suggestion": "Callout.Description · Text 등 SEED 부품 안 글에 balance/pretty 가 실제로 걸리게 선택자를 고치고, 두 문장 상자는 문장마다 한 줄. 파일 이름에는 줄바꿈 금지. 360 auto-decided 버튼은 세로로 쌓거나 라벨 줄임",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/visit-detail--unmatched/",
+      "stillVisible": true,
+      "alsoIn": [
+        "design/05-review/quality-r2/issues/visit-detail--auto-decided/"
+      ],
+      "dimension": "readability",
+      "check": "360 「사진에 찍은 시각이 없어 올린 / 시각으로 적었어요」 구 가운데 꺾임 그대로(박스: V3B-rvq12 측정 자리). auto-decided 360 「다른 식당으로 바꾸기」 라벨이 폭 145 버튼을 거의 꽉 채움 그대로(박스: V4C-rvq13 측정 change-button). 390 은 두 자리 모두 한 줄"
+    },
+    {
+      "id": "R2C-002",
+      "from": "rv-q14",
+      "target": "search.loading",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:반응성",
+        "pyramid-2"
+      ],
+      "finding": "로딩 뼈대가 실제 화면 구조와 아직 달라 다 불러오면 화면이 튄다: login.loading 시트가 기본보다 크게 낮고 제목·안내가 없어 무엇을 기다리는지 안 보이며 핸들이 뼈대에 겹침 · home.loading 월 머리·타임라인 선 없음, 360 1·4·7행 시작선 어긋남 · visit-detail.loading 한 줄 평가 · 메뉴 머리 · 하단 바 자리 없음 · register-confirm.loading 사진·일시 원장 칸 · 질문 제목 없음 · search.loading 날짜 열 · 월 머리 · 필터 뼈대 없음 · map.loading 회색 원뿐 안내 없음 · nearby.loading 2줄 · 거리 열 없음 ‖ r1 마지막 판정(partial): A·B fixed (home.loading · login.loading · visit-detail.loading 뼈대 일치). C not-fixed: search.loading 뼈대에 날짜 열 · 월 머리 · 필터 자리가 아직 없음 — R4 수정이 기록함 · 방문 상세에만 닿음",
+      "suggestion": "뼈대를 실제 행·구역과 같은 열 폭 · 높이로 그리고, 화면 머리 · 하단 바 · 고정 글은 그대로 둔다. login 은 버튼 자리만 뼈대로",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/search--loading/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "search.loading 뼈대가 사진 + 두 줄 5행뿐 — 필터 탭 · 월 머리 · 날짜 열 자리 없음 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-003",
+      "from": "rv-q47",
+      "target": "home.empty",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "writing:원칙6"
+      ],
+      "finding": "본문 「사진을 올리면…」 · 주 행동 「사진 고르기」로 같은 행동을 두 동사로 부른다",
+      "suggestion": "본문을 「사진을 고르면…」으로",
+      "owner": "ux-writer",
+      "designFiles": [
+        "design/03-rules/content.json"
+      ],
+      "folder": "design/05-review/quality-r2/issues/home--empty/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "writing",
+      "check": "본문 「사진을 올리면…」 ↔ 주 행동 「사진 고르기」 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-004",
+      "from": "rv-q48",
+      "target": "visit-detail.default.place-changed-toast",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "usability:정확성",
+        "llm-inferred"
+      ],
+      "finding": "바꾼 식당이 「삼청동 카페 온」(카페)인데 사진·메뉴는 평양냉면·편육 — 예시 조합이 어색하다",
+      "suggestion": "캡처 시나리오의 바꾼 식당을 같은 갈래로",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/visit-detail--default--place-changed-toast/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "바꾼 식당이 「삼청동 카페 온」(카페) → 「하동관」(목 데이터 갈래 한식 · 곰탕)으로 바뀌었다. 사진 · 메뉴는 여전히 평양냉면 · 편육이라 갈래가 다른 조합은 남음 (덜 어색해짐 — 일부 남음)"
+    },
+    {
+      "id": "R2C-005",
+      "from": "rv-q49",
+      "target": "visit-detail.unmatched-kept",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "식당 없이 둔 방문이 unmatched 방문과 같은 수제비 사진을 쓴다",
+      "suggestion": "keptVisit 예시 사진 교체",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/visit-detail--unmatched-kept/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "식당 없이 둔 방문 사진이 unmatched 와 같은 수제비 사진 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-006",
+      "from": "rv-q50",
+      "target": "search.results",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "ui-detail:D",
+        "llm-inferred"
+      ],
+      "finding": "식당 결과 구분선만 화면 끝까지 닿고 다른 선은 본문 여백 안이다",
+      "suggestion": "구분선을 본문 폭에 맞춘다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/search--results/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "식당 결과(을지면옥) 줄 아래 구분선이 화면 왼쪽 끝부터 닿고, 월 머리 선은 본문 여백 안 — 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-007",
+      "from": "rv-q51",
+      "target": "place-detail.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "law:근접의 법칙",
+        "llm-inferred"
+      ],
+      "finding": "「지도에서 보기」 눌림 상자 패딩 + 구역 간격이 더해져 다음 구역까지 다른 구역 사이보다 넓게 빈다(측정 design/05-review/quality-r1/verify/evidence/VC-pd--place-detail--default@mobile--audit.json)",
+      "suggestion": "아래 구역 간격을 패딩만큼 줄인다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/place-detail--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "density",
+      "check": "「지도에서 보기」 아래 ~ 「이 식당에서 먹은 메뉴」 사이가 다른 구역 사이보다 넓게 비어 보임 그대로 (눈대중 · 수치는 r1 측정 VC-pd 그대로 — 이번에 다시 재지 않음)"
+    },
+    {
+      "id": "R2C-008",
+      "from": "rv-q52",
+      "target": "policy-document.default",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "law:점진적 공개",
+        "usability:단축성",
+        "llm-inferred"
+      ],
+      "finding": "조항 12개를 한 줄로 이어 스크롤해야 하고 목차 · 맨 위로 가기가 없다",
+      "suggestion": "조항 목차(앵커)나 조항 번호",
+      "owner": "rules-builder · prototype-builder",
+      "designFiles": [
+        "design/03-rules/design-rules.md (문서 화면 목차 규칙 — 넣을 경우)"
+      ],
+      "folder": "design/05-review/quality-r2/issues/policy-document--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "조항 12개가 이어진 한 문서 · 문서 머리에 목차 · 조항 번호 · 맨 위로 가기 없음 그대로"
+    },
+    {
+      "id": "R2C-009",
+      "from": "rv-q53",
+      "target": "map.error",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "찢긴 지도 옆 신호 표시가 온전한 와이파이 물결이라 「연결됨」으로 읽힌다",
+      "suggestion": "물결을 끊긴 점선으로 바꾸거나 뺀다",
+      "owner": "graphic",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/map--error/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "찢긴 지도 옆 온전한 와이파이 물결 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-010",
+      "from": "rv-q54",
+      "target": "map.empty",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "「아직 지도에 올릴 식당이 없어요」인데 핀이 이미 꽂혀 있다",
+      "suggestion": "핀 아래를 점선 원으로 비우고 핀을 띄운다",
+      "owner": "graphic",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/map--empty/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "「아직 지도에 올릴 식당이 없어요」 그림에 핀이 꽂혀 있음 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-011",
+      "from": "rv-q55",
+      "target": "nearby.empty",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "주 행동 「가장 가까운 곳 보기」가 바로 위 행을 누르는 것과 같은 일을 한다",
+      "suggestion": "주 행동을 다른 길(미식 지도에서 보기)로 바꾸거나 행 하나만 — Q-118 과 함께",
+      "owner": "structure-builder",
+      "designFiles": [
+        "design/02-structure/screens.json"
+      ],
+      "folder": "design/05-review/quality-r2/issues/nearby--empty/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "주 행동 「가장 가까운 곳 보기」가 바로 위 을지면옥 1.1km 행을 누르는 것과 같은 일 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-012",
+      "from": "rv-q56",
+      "target": "visit-detail.editing-invalid",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "usability:오류감지성",
+        "llm-inferred"
+      ],
+      "finding": "빈 메뉴 이름을 고친 뒤에도 빨간 테두리 · 오류 문구가 저장을 누를 때까지 남는다",
+      "suggestion": "칸 값이 규칙을 채우면 그 칸 오류를 바로 지운다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/visit-detail--editing-invalid/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "정지 캡처로는 고친 뒤 모습이 안 보인다 — 코드로 확인: src/screens/visit-detail/Editor.tsx 의 행 onChange 는 setRows 만 하고 오류(errs)는 저장 때만 다시 계산 → 고쳐도 빨간 테두리 · 문구가 남는 동작 그대로. 박스는 오류가 걸린 메뉴 이름 칸"
+    },
+    {
+      "id": "R2C-013",
+      "from": "rv-q57",
+      "target": "receipt.result-for-visit.receipt-attached-toast",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "usability:변화제시성"
+      ],
+      "finding": "「영수증을 붙였어요」 토스트가 방금 바뀐 메뉴 표를 덮어 360 에서는 첫 줄부터 가린다",
+      "suggestion": "붙인 뒤 표 머리로 스크롤하거나 토스트를 낮춘다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/receipt--result-for-visit--receipt-attached-toast/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "「영수증을 붙였어요」 토스트가 방금 바뀐 메뉴 표를 덮음 그대로 — 360 은 둘째 줄(편육)부터 합계까지 가림 (첫 줄 물냉면은 보임)"
+    },
+    {
+      "id": "R2C-014",
+      "from": "rv-q58",
+      "target": "receipt.result-row-edit",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "writing:원칙6",
+        "llm-inferred"
+      ],
+      "finding": "고치는 중 안내가 결과 화면 안내와 한 단어만 다르고 고치기를 끝내는 단추가 없다",
+      "suggestion": "끝내는 법을 알리거나 「완료」를 둔다",
+      "owner": "ux-writer · prototype-builder",
+      "designFiles": [
+        "design/03-rules/content.json"
+      ],
+      "folder": "design/05-review/quality-r2/issues/receipt--result-row-edit/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "writing",
+      "check": "고치는 중 안내 「흐린 줄은 고치거나 지울 수 있어요」가 결과 화면 안내와 거의 같고, 고치는 줄에 끝내기(완료) 단추 없음 그대로"
+    },
+    {
+      "id": "R2C-015",
+      "from": "rv-q59",
+      "target": "register-confirm.empty",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "usability:이해가능성",
+        "llm-inferred"
+      ],
+      "finding": "수첩 + 돋보기 그림이 위치 없음 · 후보 0곳 · 검색 결과 없음 세 상태에 똑같이 쓰인다",
+      "suggestion": "위치 없음에는 위치 핀 그림을 따로",
+      "owner": "graphic · prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/register-confirm--empty/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "위치 정보 없는 사진에도 수첩 + 돋보기 그림 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-016",
+      "from": "rv-q60",
+      "target": "receipt.error",
+      "size": "both",
+      "area": "graphic",
+      "severity": "Minor",
+      "polish": true,
+      "tags": [
+        "ui-detail:M",
+        "llm-inferred"
+      ],
+      "finding": "오류 그림에 같은 묶음의 인주 빨강 한 점이 없고, 읽는 중 그림 바닥선이 그림자보다 넓다",
+      "suggestion": "물음표 원을 인주 빨강으로 · 바닥선 정리",
+      "owner": "graphic",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/receipt--error/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "오류 그림 물음표 원이 검은 선 그대로 — 인주 빨강 한 점 없음 (읽는 중 그림 바닥선은 이번 폴더 캡처 밖)"
+    },
+    {
+      "id": "R2C-017",
+      "from": "rv-q73",
+      "target": "search.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:C",
+        "llm-inferred"
+      ],
+      "finding": "칩 글자 칸 높이 48 + × 칸 48×48 이라 칩이 크고, 360 에서 칩 셋이 두 줄로 넘어가 「최근 기록」을 밀어낸다. 측정: design/05-review/quality-r1/verify-r2/evidence/V2C-rvq29--search--default@mobile--audit.json · @mobile-min ‖ r1 마지막 판정(partial): C partial — 높이 48 → 36 고쳐짐. 보이는 알약이 × 눌림 칸 48 까지 감싸 글자 ↔ × 사이가 크게 비고, 360 에서 셋째 칩이 둘째 줄(y 224)로 넘어감 (측정 V3C-topbar--search--default@mobile-min--audit.json)",
+      "suggestion": "보이는 칩은 SEED Chip medium 높이, 눌림 영역만 48",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/search--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "density",
+      "check": "최근 검색어 칩 글자 ↔ × 사이 빈 곳 그대로, 360 에서 셋째 칩 「수제비」가 둘째 줄로 넘어감 그대로 (박스: V3C-topbar 측정 칩 자리 y180 · 224)"
+    },
+    {
+      "id": "R2C-018",
+      "from": "rv-q77",
+      "target": "flow.F5-e",
+      "size": "both",
+      "area": "flow",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:예측가능성",
+        "usability:변화제시성",
+        "law:유사의 법칙",
+        "ui-detail:H"
+      ],
+      "finding": "rv-q09 수정 부작용 — 바꾸기 목록 맨 위 「가장 가까워요」가 지금 식당 자신인데 표시가 없고, 고르면 바뀐 것이 없는데 「식당을 바꿨어요」 + 되돌리기가 뜬다. 바꾸기 진입 머리도 「식당 정하기」 ‖ r1 마지막 판정(partial): R·F partial — 머리 「식당 바꾸기」 · 「어느 식당으로 바꿀까요」 · 지금 식당 읽기 줄, 같은 식당 고르면 바꾸지 않고 토스트 없이 돌아감(고쳐짐). 남은 것: 바로 아래 후보 목록 맨 위에 같은 식당이 「가장 가까워요 · 43m · 을지면옥 · 3번 방문 ›」 고르기 줄로 또 나오고(지금 식당 표시 없음), 누르면 아무 말 없이 돌아가 눌림이 먹었는지 모름. 안내는 「한 곳을 누르면 바로 정해져요」 그대로 (F5-e2 #3→#4 · F5-e #3 · F5-auto #2, 390 · 360). V3R-004 · V3F-001 합침",
+      "suggestion": "바꾸기 길에서는 후보 목록에서 지금 식당을 뺀다(위 읽기 줄이 이미 있음). 남긴다면 그 줄에 「지금 식당」 배지 · › 없음. design-rules 13-15 · flows F5-e 단계 3 에 한 줄 더하고, 바꾸기 길 안내 문구는 ux-writer",
+      "owner": "rules-builder · prototype-builder · ux-writer",
+      "designFiles": [
+        "design/02-structure/flows.md"
+      ],
+      "folder": "design/05-review/quality-r2/issues/flow--F5-e/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "F5-e #3 「식당 바꾸기」 화면: 읽기 줄 「을지면옥 · 지금 식당」 바로 아래 후보 맨 위가 「가장 가까워요 · 43m · 을지면옥 · 3번 방문 ›」 고르기 줄로 또 나옴(지금 식당 표시 없음) · 안내 「한 곳을 누르면 바로 정해져요」 그대로"
+    },
+    {
+      "id": "R2C-019",
+      "from": "rv-q82",
+      "target": "receipt.result",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:M",
+        "law:피츠의 법칙"
+      ],
+      "finding": "고정 영역 합이 design-rules 13-14 ⑤ⓖ 상한 17% 를 넘는다: receipt.result · result-for-visit · result-row-edit 193/844(22.9%) · 185/800(23.1%), visit-detail.unmatched · unmatched-first-saved 22.9% · 23.1%, home.demo-edited(예시 띠 48 포함) 22.3% · 22.5% 이고 그 하단 바는 84 로 ① 계산식 80 과 다르다. 지금 데이터는 모두 스크롤 없이 들어가고(B: 상단이 사진 위 투명 바라 실제로 답답하지 않음), 줄어든 본문은 560 높이 같은 작은 창에서만 드러난다(R: 두 바 사이 375). 규칙 문장과 화면이 어긋난 것이 핵심이라 Minor. 측정: design/04-build/evidence/V3B-003--visit-detail--unmatched@mobile(-min)--audit.json · design/04-build/evidence/V3A-003--home--demo-edited@mobile(-min)--audit.json · R 묶음 receipt 측정(verify-r3/R.md V3R-005)",
+      "suggestion": "코드는 그대로 두고 13-14 ⑤ⓖ 에 예외를 적는다 — 「두 줄 하단 바 화면 · 예시 띠 화면은 25% 까지(본문이 기준 화면에서 스크롤 없이 들어갈 때)」. 예시 띠 화면 하단 바 84 ↔ 계산식 80 도 한쪽으로 맞춘다",
+      "owner": "rules-builder",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "folder": "design/05-review/quality-r2/issues/receipt--result/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "density",
+      "check": "상단 바 + 두 줄 하단 바(불일 방문 고르기 · 다른 사진 고르기) 고정 구성 그대로 — 규칙 문장(13-14 ⑤ⓖ 17%)은 바뀌지 않음. 박스 높이는 눈대중이고 비율 수치는 r1 측정값을 옮김"
+    },
+    {
+      "id": "R2C-020",
+      "from": "rv-q83",
+      "target": "flow.F8-blocked",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "writing:원칙8",
+        "usability:일반화 가능성",
+        "usability:정확성"
+      ],
+      "finding": "같은 내보내기인데 토스트가 둘이다 — 저장 불가 「지금 내보내기」 뒤는 「기록을 내보냈어요」, 설정 「기록 내보내기」 뒤는 「내려받기 폴더에 저장했어요 (gourmet-log-export.json)」. 코드(src/ui/BlockedBanner.tsx:16)는 design-rules 13-5 대로 common.toast.exported 에 file 을 넘기지만, content.json common 아래에 같은 경로가 둘(평평한 키 \"toast.exported\" 「기록을 내보냈어요」 929줄 · 중첩 toast.exported 「내려받기 폴더에 저장했어요 ({file})」 948줄) 있어 평평한 옛 값이 잡힌다 — ux-auditor 가 content.json 에서 두 줄 확인. 기록이 사라질 수 있는 화면에서 파일 위치 · 이름을 말하지 않는다. 확정 규칙 문장과 화면이 어긋나지만 원인이 문구 파일 키 충돌이고 과업(내려받기)은 끝나 Minor. 증거: design/05-review/quality-r1/verify-r3/evidence/V3A-export-toast--home-error@mobile.png · flow-strips-r2/F8-blocked #2 · #4 ↔ F9 #3",
+      "suggestion": "content.json 의 평평한 \"toast.exported\" 를 지우고 중첩 하나만 남긴다(ux-writer). 저장 불가 두 화면의 토스트가 설정과 같은 「내려받기 폴더에 저장했어요 ({file})」 인지 prototype-builder 가 다시 캡처로 확인",
+      "owner": "ux-writer → prototype-builder",
+      "designFiles": [
+        "design/03-rules/content.json"
+      ],
+      "folder": "design/05-review/quality-r2/issues/flow--F8-blocked/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "writing",
+      "check": "F8-blocked #2 · #4 「지금 내보내기」 뒤 토스트가 「기록을 내보냈어요」 그대로. content.json 929줄 평평한 \"toast.exported\" 와 948줄 중첩 exported 가 둘 다 남아 있음(ux-auditor 확인)"
+    },
+    {
+      "id": "R2C-021",
+      "from": "rv-q84",
+      "target": "login.migrate",
+      "size": "360",
+      "area": "responsive",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "finding": "360 에서 「옮기지 않아도 이 / 브라우저 기록은 그대로예요」 — 관형사 「이」가 줄 끝에 홀로 남는다(문장 높이 44, 측정 design/04-build/evidence/V3A-002--login--migrate@mobile-min--audit.json). 13-7a 끝말 묶음 + balance 가 만든 꺾임. 비슷한 예: 360 기록함 확인 필요 상자 「식당을 아직 / 정하지 못한 방문이에요」",
+      "suggestion": "한 글자 관형사 · 지시어(이 · 그 · 저 · 한)는 뒤 낱말과 묶는다(Sentences 처리). 13-7a 를 보강하면 rules-builder",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/login--migrate/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "readability",
+      "check": "360 「옮기지 않아도 이 / 브라우저 기록은 그대로예요」 관형사 홀로 줄 끝 그대로 (박스: V3A-002 측정 자리). 390 은 한 줄"
+    },
+    {
+      "id": "R2C-022",
+      "from": "rv-q85",
+      "target": "home.needs-check",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:일반화 가능성",
+        "llm-inferred"
+      ],
+      "finding": "13-14 ③ · seed-map 은 기록함 전 상태가 「로고 + 미식 지도 · 검색 · 설정」 인데 needs-check 는 왼쪽이 뒤로(back-to-all, 계약에 없음), empty 는 설정 하나뿐. 화면 자체는 말이 되나 계약과 코드가 갈라졌다",
+      "suggestion": "한쪽으로 맞춘다 — 지금 모양을 유지하면 13-14 ③ · seed-map 에 예외와 testid 를 등록",
+      "owner": "rules-builder (→ structure-builder)",
+      "designFiles": [
+        "design/03-rules/design-rules.md",
+        "design/03-rules/seed-map.json"
+      ],
+      "folder": "design/05-review/quality-r2/issues/home--needs-check/",
+      "stillVisible": true,
+      "alsoIn": [
+        "design/05-review/quality-r2/issues/home--empty/"
+      ],
+      "dimension": "consistency",
+      "check": "needs-check 왼쪽이 로고 대신 뒤로 · empty 는 로고 + 설정 하나뿐 그대로 (계약은 로고 + 미식 지도 · 검색 · 설정)"
+    },
+    {
+      "id": "R2C-023",
+      "from": "rv-q86",
+      "target": "home.loading",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:반응성",
+        "llm-inferred"
+      ],
+      "finding": "뼈대에 「근처에서 가본 곳」 줄 자리가 없어 불러온 뒤 목록이 그만큼 아래로 밀린다(R4 뿌리, 수치는 재지 않음)",
+      "suggestion": "근처 줄 자리를 뼈대에 둔다(13-7 Skeleton 일치)",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/home--loading/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "뼈대가 제목 바로 아래 월 머리부터 시작 — home.default 에 있는 「근처에서 가본 곳」 줄 자리 없음 그대로 (흐름 F8-blocked #3 의 기록함과 대조)"
+    },
+    {
+      "id": "R2C-024",
+      "from": "rv-q87",
+      "target": "policy-document.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:일반화 가능성",
+        "llm-inferred"
+      ],
+      "finding": "바 제목 「개인정보 처리방침」 바로 아래에 같은 글자의 문서 제목이 다시 선다(terms 도 같음). 같은 상황인 설정은 큰 제목이 지나간 뒤에야 바 제목을 보여 준다. 13-14 ③ 「그 밖 화면」 대로 만든 결과",
+      "suggestion": "문서 화면을 13-14 ③ 「큰 제목이 본문에 있는 화면」 줄로 옮긴다",
+      "owner": "rules-builder",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "folder": "design/05-review/quality-r2/issues/policy-document--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "바 제목 「개인정보 처리방침」 바로 아래 같은 글자의 문서 제목 그대로 (두 크기)"
+    },
+    {
+      "id": "R2C-025",
+      "from": "rv-q88",
+      "target": "place-detail.default",
+      "size": "360",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "360 에서 사진을 지나면 바에 「을지면옥」이 나오는데 최대 스크롤이 그 지점이라 바 제목과 본문 이름이 위아래로 붙은 채 멈춘다. 13-14 ④ 가 미리 적어 둔 경우(B 는 visit-detail 에서 같은 구간을 거슬리지 않는다고 판정 — visual-spec pending, 사용자 결정 몫)",
+      "suggestion": "제목이 나오는 시점을 본문 이름 줄 아랫면 기준으로 옮긴다(④ 의 대안) — 사용자 확인 뒤",
+      "owner": "rules-builder",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "folder": "design/05-review/quality-r2/issues/place-detail--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "density",
+      "check": "상태 캡처(맨 위)로는 안 보임 — 같은 해시의 스크롤 끝 화면(verify-r4 V4T-scroll--place-detail-default--end@mobile-min, scrollTop 189 = 최대)에서 바 제목 「을지면옥」(x65 y13, 측정 V4T-scroll.json) 바로 아래 본문 이름이 붙은 채 멈춤 그대로"
+    },
+    {
+      "id": "R2C-026",
+      "from": "rv-q89",
+      "target": "settings.default",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:예측가능성",
+        "llm-inferred"
+      ],
+      "finding": "스크롤 약 20~59 구간에서 큰 제목은 가려졌는데 바 제목은 아직 없어 화면 어디에도 「설정」이 보이지 않는다(감시 요소가 글자를 감싼 div). 증거: design/05-review/quality-r1/verify-r3/evidence/C-scroll.json",
+      "suggestion": "감시 기준을 큰 제목 글자 요소 아랫면으로 바꾼다(13-14 ③ 문장 그대로)",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/settings--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "정지 캡처로는 스크롤 20~59 구간이 안 보임 — 코드로 확인: src/screens/settings/index.tsx:108 감시 대상(titleEl)이 여전히 큰 제목을 감싼 div → 동작 그대로. 박스는 큰 제목 자리"
+    },
+    {
+      "id": "R2C-027",
+      "from": "rv-q90",
+      "target": "login.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:예측가능성",
+        "llm-inferred"
+      ],
+      "finding": "시트 뒤 설정 화면에 상단 바 대신 높이 56 으로 고정된 빈 자리가 있어 뒤로 버튼이 없고, 360 에서는 실제 높이(48)보다 8 커서 제목이 아래로 밀린다 — 13-14 ⑤ⓕ(시트를 연 상태에서 상단이 딤에 덮임)를 확인할 수 없다",
+      "suggestion": "behindSheet 에서도 ScreenTopBar 를 그린다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/login--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "시트 뒤 설정 화면 상단이 뒤로 없는 빈 자리 그대로 (코드 src/screens/settings/index.tsx:106 behindSheet → 높이 x14 빈 div)"
+    },
+    {
+      "id": "R2C-028",
+      "from": "rv-q91",
+      "target": "policy-document.default",
+      "size": "390",
+      "area": "responsive",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:G"
+      ],
+      "finding": "390 에서 「(카카오 / ·Apple·Google)」 — 둘째 줄이 가운뎃점으로 시작한다",
+      "suggestion": "세 이름을 nowrap 으로 묶는다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/policy-document--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "readability",
+      "check": "390 「(카카오 / ·Apple·Google)」 둘째 줄 가운뎃점 시작 그대로. 360 은 「(카카오·Apple·Google)」 한 줄"
+    },
+    {
+      "id": "R2C-029",
+      "from": "rv-q92",
+      "target": "nearby.loading",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:E",
+        "usability:일관성"
+      ],
+      "finding": "뼈대 썸네일 48(실제 56) · 행 간격 64(실제 97~119) · 거리 칸 · 정렬 줄 없음 · 첫 행 y 64(실제 109) — 13-7 Skeleton 일치 위반(R4 뿌리, rv-q14 수정이 근처에는 닿지 않음). 측정: design/05-review/quality-r1/verify-r3/evidence/V3D-nearby-loading · V3D-nearby-row",
+      "suggestion": "PlaceRow 구조대로 뼈대 + 정렬 줄 실물",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/nearby--loading/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "뼈대 5행이 썸네일 작고 행 간격 좁음 · 거리 칸 · 정렬 줄 없음 그대로 (nearby.default 행 구조와 대조)"
+    },
+    {
+      "id": "R2C-030",
+      "from": "rv-q93",
+      "target": "map.default.location-denied",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "writing:원칙8",
+        "usability:정확성",
+        "ui-detail:G"
+      ],
+      "finding": "다시 물을 수 있을 때만 뜨는 두 버튼 창인데 본문은 「브라우저 설정에서 … 허용으로 바꾸면」 — 버튼 「위치 허용하기」(이 자리에서 다시 물음)와 어긋난다. 같은 본문이 두 크기 모두 「…허용으로 / 바꾸면…」 구 가운데서 꺾인다(높이 38, 측정 design/05-review/quality-r1/verify-r3/evidence/V3D-* location-denied)",
+      "suggestion": "「위치를 허용하면 지도에서 내 자리를 볼 수 있어요」처럼 고치고(ux-writer, content.json screens.map.default.location-denied-body), 뜻 단위 꺾임을 다시 확인(prototype-builder)",
+      "owner": "ux-writer → prototype-builder",
+      "designFiles": [
+        "design/03-rules/content.json"
+      ],
+      "folder": "design/05-review/quality-r2/issues/map--default--location-denied/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "writing",
+      "check": "본문 「브라우저 설정에서 위치를 허용으로 / 바꾸면…」(두 크기 꺾임) ↔ 버튼 「위치 허용하기」 그대로. content.json 687줄 문구 그대로"
+    },
+    {
+      "id": "R2C-031",
+      "from": "rv-q94",
+      "target": "map.default.location-unsupported-toast",
+      "size": "both",
+      "area": "ux",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:E",
+        "llm-inferred"
+      ],
+      "finding": "여는 방법이 거부 창과 같은 「현재 위치 누르기」이고 어느 것이 뜰지는 같은 창 안 누른 횟수(localStorage)가 정한다 — measure 4회(두 토스트 × 두 크기) 모두 「겹침 화면을 열지 못함」 FAIL. 캡처는 순서에 기대어 찍혀 재현 · 수치 증거가 되지 않는다(location-out-of-range-toast 도 같음)",
+      "suggestion": "겹침마다 따로 열리게(주소 조각 등) 여는 방법을 바꾸고 routes.json · screens.json 을 맞춘다",
+      "owner": "prototype-builder · structure-builder",
+      "designFiles": [
+        "design/02-structure/screens.json"
+      ],
+      "folder": "design/05-review/quality-r2/issues/map--default--location-unsupported-toast/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "routes.json 의 location-unsupported-toast · location-out-of-range-toast 여는 방법이 여전히 「current-location-button 누르기」 하나 — 거부 창과 같은 조작이라 따로 열 수 없음 그대로. 박스: 토스트 · 현재 위치 버튼"
+    },
+    {
+      "id": "R2C-032",
+      "from": "rv-q95",
+      "target": "register-confirm.find-place",
+      "size": "both",
+      "area": "responsive",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "finding": "「…나가면 식당을 / 정하지 못한 방문으로 남아요」 — 명사구 「식당을 정하지 못한 방문」이 갈리고 두 줄 모두 칸 폭의 약 6할만 쓴다. 측정: design/04-build/evidence/rv-q62--register-confirm--find-place-empty@mobile(-min)--audit.json (find-place-leave-note 높이 36 · 폭 356/326)",
+      "suggestion": "조건절 끝에서 꺾이도록 묶거나 한 줄에 들어가게 줄인다",
+      "owner": "prototype-builder · ux-writer",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/register-confirm--find-place/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "readability",
+      "check": "「정하지 않고 등록을 나가면 식당을 / 정하지 못한 방문으로 남아요」 명사구 갈림 그대로 (두 크기 · find-place-empty 도 같은 문장, rv-q62 측정 자리)"
+    },
+    {
+      "id": "R2C-033",
+      "from": "rv-q96",
+      "target": "receipt.result.replace-confirm",
+      "size": "360",
+      "area": "responsive",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "finding": "360 에서 「을지면옥 · 8월 19일 / 방문에 이미 메뉴가 있어요」 — 대상 이름 「8월 19일 방문」이 둘로 갈린다. 측정: design/04-build/evidence/V3R-replace--receipt--result--replace-confirm@mobile-min--audit.json (높이 38)",
+      "suggestion": "대상 덩어리를 nowrap 으로 묶는다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/receipt--result--replace-confirm/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "readability",
+      "check": "360 「을지면옥 · 8월 19일 / 방문에 이미 메뉴가 있어요」 대상 이름 갈림 그대로 (박스: V3R-replace 측정 자리). 390 은 한 줄"
+    },
+    {
+      "id": "R2C-034",
+      "from": "rv-q97",
+      "target": "flow.F12-a",
+      "size": "both",
+      "area": "flow",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:일반화 가능성",
+        "usability:예측가능성"
+      ],
+      "finding": "같은 회색 안내 상자 안 밑줄 링크 「…내보내기」가 자리마다 다르게 움직인다 — 첫 기록 안내 · 스캔 완료의 「기록 내보내기」는 설정으로 이동(F12-a #2), 저장 불가의 「지금 내보내기」는 그 자리에서 바로 내려받음(F8-blocked #2). 둘 다 계약대로지만 바로 내려받기를 겪은 사람은 첫 기록 안내에서도 파일이 받아질 것으로 예측한다",
+      "suggestion": "한쪽으로 맞춘다 — 첫 기록 안내 링크도 바로 내려받기 + 같은 토스트, 또는 이동하는 링크 이름이 이동을 말하게(flows F12-a 갱신)",
+      "owner": "structure-builder",
+      "designFiles": [
+        "design/02-structure/flows.md"
+      ],
+      "folder": "design/05-review/quality-r2/issues/flow--F12-a/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "F12-a #1 첫 기록 안내의 「기록 내보내기」 밑줄 링크가 #2 설정 화면으로 이동 그대로 — 저장 불가의 「지금 내보내기」(F8-blocked #2)는 바로 내려받음. 두 링크 모양 같음"
+    },
+    {
+      "id": "R2C-035",
+      "from": "rv-q98",
+      "target": "flow.F2-a2",
+      "size": "both",
+      "area": "flow",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:정확성",
+        "pyramid-2"
+      ],
+      "finding": "「근처에서 식당을 찾지 못했어요」 바로 다음 식당 찾기 첫 줄이 「가장 가까워요 · 48m · 삼청수제비」(F2-a2 #1→#2). 「위치 정보가 없는 사진이에요」 뒤 찾기 목록도 48m · 73m 와 「가장 가까워요」를 단다(F2-a #1→#2, 무엇에서 가까운지 없음). 고정 응답과 찾기 목록 데이터가 따로 노는 캡처 데이터 한계 쪽이라 Minor",
+      "suggestion": "위치 없는 사진의 찾기 목록은 거리 · 「가장 가까워요」 없이 자주 간 곳 순(F5-c 와 같은 모양), 후보 0곳 뒤에는 「가장 가까워요」를 달지 않는다. 캡처 시나리오도 그 데이터로",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/flow--F2-a2/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "usability",
+      "check": "F2-a2 #1 「근처에서 식당을 찾지 못했어요」 → #2 식당 찾기 첫 줄 「가장 가까워요 · 48m · 삼청수제비」 그대로"
+    },
+    {
+      "id": "R2C-036",
+      "from": "rv-q99",
+      "target": "flow.demo",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "usability:행동유도성",
+        "ui-detail:L"
+      ],
+      "finding": "흐름 demo #2(/home?state=demo-edited&demo=1)에서 예시 끝내기 확인 창이 떴는데 예시 띠만 딤 밖에 원래 밝기로 남는다 — 13-14 ① 쌓임 순서(예시 띠 1 < 확인 창 · 딤 2)와 다르고 띠 버튼이 눌러도 되는 것처럼 보인다. 1라운드 흐름에선 띠도 어두웠으므로 상단 묶음 변경의 회귀로 보이나, 같은 겹침의 상태 캡처(home--demo-edited--demo-exit-confirm@mobile.png)는 띠가 어둡게 찍혀 진입 차이일 수 있고, 그 창은 띠 자신이 연 창이라 과업 영향이 작아 Minor",
+      "suggestion": "예시 띠가 어느 틀에 있든 확인 창 · 시트 딤 아래에 들게 쌓임 순서를 맞추고, 흐름 주소로 다시 확인",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/flow--demo/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "흐름 demo #2 예시 끝내기 확인 창이 떴는데 맨 위 예시 띠만 딤 밖에 밝게 남음 그대로"
+    },
+    {
+      "id": "R2C-037",
+      "from": "rv-q100",
+      "target": "visit-detail.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:D",
+        "usability:일반화 가능성"
+      ],
+      "finding": "사진을 지나 종이 바탕이 된 뒤에도 버튼이 원 자리 그대로라 뒤로 아이콘 x25 · 바 제목 x65 · 더 보기 아이콘 오른쪽 끝 365(390) 다. 바로 아래 본문 왼쪽 선(x17)보다 바 제목이 8 안쪽이고, 같은 종이 바탕의 다른 화면(nearby · settings 등 아이콘 x17 · 제목 x57)과도 8 갈린다. 13-14 ④ 「③ 에서 아이콘 크기 · 자리는 그대로」 대로 만든 결과라 코드 위반은 아니다(3라운드 x29 보다 줄어듦, 회귀 아님). 측정: design/05-review/quality-r1/verify-r4/evidence/V4T-scroll.json (visit-detail-default · save-blocked · place-detail-default@mobile-min 의 end) · 화면: design/05-review/quality-r1/verify-r4/evidence/V4T-scroll--visit-detail-default--end@mobile-min.png",
+      "suggestion": "③ 에서 원이 사라질 때 버튼 여백도 그 밖 화면 값(−x3)으로 바꿔 아이콘 x17 · 제목 x57 에 맞출지, 버튼이 움직이지 않는 지금 규칙을 둘지 13-14 ④ 에서 정한다(바꾸면 전환 순간 아이콘이 8 옮겨 간다)",
+      "owner": "rules-builder",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "folder": "design/05-review/quality-r2/issues/visit-detail--default/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "consistency",
+      "check": "상태 캡처(맨 위, 사진 위 원 버튼)로는 안 보임 — 같은 해시의 스크롤 끝 화면에서 뒤로 아이콘 x25 · 바 제목 x65 그대로 (박스: V4T-scroll.json end 측정 자리)"
+    },
+    {
+      "id": "R2C-038",
+      "from": "rv-q101",
+      "target": "visit-detail.auto-decided",
+      "size": "360",
+      "area": "responsive",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:G"
+      ],
+      "finding": "360 에서 「사진 찍은 곳에서 가장 / 가까운 식당으로 정했어요」 — 「가장 가까운」 이 한 구인데 그 가운데서 꺾인다(설명 높이 38 · 폭 298, 측정 V4C-rvq13--visit-detail--auto-decided@mobile-min). 3라운드 캡처(design/04-build/evidence/V3B-rvq12--visit-detail--auto-decided@mobile-min--audit.png)에도 같은 꺾임이 있어 이번 ::after 변경이 만든 회귀는 아님. 390 은 한 줄",
+      "suggestion": "문구는 그대로 두고 「가장 가까운 식당으로」를 nowrap 덩어리로 묶거나, 첫 줄을 「사진 찍은 곳에서」 로 끊는다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/visit-detail--auto-decided/",
+      "stillVisible": true,
+      "alsoIn": [],
+      "dimension": "readability",
+      "check": "360 「사진 찍은 곳에서 가장 / 가까운 식당으로 정했어요」 구 가운데 꺾임 그대로 (박스: V4C-rvq13 측정 설명 자리). 390 은 한 줄"
+    },
+    {
+      "id": "R2C-039",
+      "from": "rv-q102",
+      "target": "scan.default",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "polish": false,
+      "tags": [
+        "ui-detail:C",
+        "usability:일반화 가능성"
+      ],
+      "finding": "scan 화면 상단은 ScreenTopBar 가 아니라 옛 TopBar(src/ui/Frame.tsx)를 써서 이번 rv-q80 수정이 닿지 않았다. 측정: 뒤로 버튼 (9,12) 48×48 · 아이콘 x21 · 제목 「고른 사진 정리」 x61 y25 (두 크기 같음, V4C-scan-top--scan--done-first-saved@mobile(-min)). 같은 라운드 nearby.empty 는 아이콘 x17 · 제목 x57 · y17(390)/13(360) (V4C-nearby). 본문 왼쪽 선 17 보다 4 안쪽이고, 화면을 오가면 뒤로 · 제목 자리가 가로 4 · 세로 8~12 만큼 뛴다. rv-q80 대상 31칸 목록에 scan · map 이 없어 함께 빠졌다. 4 차이라 과업 영향은 없어 Minor ux-auditor 추가 확인: map.empty 도 svg x21 y24 (두 크기, 측정 design/04-build/evidence/V4C-002--map--empty@mobile--audit.json · @mobile-min--audit.json). 옛 TopBar 를 쓰는 곳은 scan 5상태(default · loading · done · done-first-saved · empty)와 map.empty · map.error (src/screens/scan/index.tsx:70 · src/screens/map/index.tsx:128 · 147). map.default 는 지도 위 원이라 해당 없음",
+      "suggestion": "scan(과 map) 상단을 ScreenTopBar 로 바꾸거나 TopBar 에 같은 정렬 규칙(아이콘 = 본문 선 · 제목 = 뒤로 오른쪽 x1)을 적용한다",
+      "owner": "prototype-builder",
+      "designFiles": [],
+      "folder": "design/05-review/quality-r2/issues/scan--default/",
+      "stillVisible": true,
+      "alsoIn": [
+        "design/05-review/quality-r2/issues/map--empty/",
+        "design/05-review/quality-r2/issues/map--error/"
+      ],
+      "dimension": "consistency",
+      "check": "scan 상단 옛 TopBar(뒤로 + 「고른 사진 정리」) 그대로 · map.empty · map.error 도 같은 TopBar (박스: V4C-scan-top · V4C-002 측정 뒤로 버튼 (9,12) 48×48 자리)"
+    }
+  ]
+}

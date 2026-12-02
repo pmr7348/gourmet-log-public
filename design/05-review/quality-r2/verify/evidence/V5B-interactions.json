@@ -1,0 +1,188 @@
+{
+ "mobile": {
+  "lineDelete": {
+   "rowsBefore": 2,
+   "deleteButtonsAfterDoubleTap": 1,
+   "focusedAfterDelete": "edit-menu-name-0",
+   "toast": "메뉴 1줄을 지웠어요\n되돌리기",
+   "deleteButtonsAfterUndo": 2,
+   "namesAfterUndo": [
+    "평양냉면",
+    "편육"
+   ]
+  },
+  "lineAdd": {
+   "focused": "INPUT:edit-menu-name-2",
+   "inputBottom": 775,
+   "barTop": 763,
+   "visible": false
+  },
+  "rating": {
+   "msUntilPressed": 78,
+   "polls": 3,
+   "finalPressed": "true",
+   "skeletonMutations": 0
+  },
+  "keepToast": [
+   {
+    "ms": 100,
+    "toastBottom": 704,
+    "barTop": 763,
+    "gap": 59,
+    "goHomeBg": null
+   },
+   {
+    "ms": 400,
+    "toastBottom": 751,
+    "barTop": 763,
+    "gap": 12,
+    "goHomeBg": null
+   },
+   {
+    "ms": 1000,
+    "toastBottom": 751,
+    "barTop": 763,
+    "gap": 12,
+    "goHomeBg": null
+   },
+   {
+    "ms": 2000,
+    "toastBottom": 751,
+    "barTop": 763,
+    "gap": 12,
+    "goHomeBg": null
+   }
+  ],
+  "placeChangedToast": {
+   "gap": 12,
+   "undoColor": "rgb(185, 57, 1)",
+   "toastBg": "rgba(0, 0, 0, 0)",
+   "url": "http://localhost:5279/visit-detail/v1",
+   "goHomeBg": null
+  },
+  "editSaved": [
+   {
+    "ms": 300,
+    "goHomeBg": null,
+    "goHomeOpacity": null,
+    "gap": 12,
+    "hovered": null,
+    "active": null
+   },
+   {
+    "ms": 1000,
+    "goHomeBg": null,
+    "goHomeOpacity": null,
+    "gap": 12,
+    "hovered": null,
+    "active": null
+   },
+   {
+    "ms": 2500,
+    "goHomeBg": null,
+    "goHomeOpacity": null,
+    "gap": 12,
+    "hovered": null,
+    "active": null
+   }
+  ],
+  "exportLink": {
+   "download": null,
+   "urlSame": true,
+   "toast": null
+  }
+ },
+ "mobile-min": {
+  "lineDelete": {
+   "rowsBefore": 2,
+   "deleteButtonsAfterDoubleTap": 1,
+   "focusedAfterDelete": "edit-menu-name-0",
+   "toast": "메뉴 1줄을 지웠어요\n되돌리기",
+   "deleteButtonsAfterUndo": 2,
+   "namesAfterUndo": [
+    "평양냉면",
+    "편육"
+   ]
+  },
+  "lineAdd": {
+   "focused": "INPUT:edit-menu-name-2",
+   "inputBottom": 731,
+   "barTop": 719,
+   "visible": false
+  },
+  "rating": {
+   "msUntilPressed": 79,
+   "polls": 3,
+   "finalPressed": "true",
+   "skeletonMutations": 0
+  },
+  "keepToast": [
+   {
+    "ms": 100,
+    "toastBottom": 653,
+    "barTop": 719,
+    "gap": 66,
+    "goHomeBg": null
+   },
+   {
+    "ms": 400,
+    "toastBottom": 651,
+    "barTop": 719,
+    "gap": 68,
+    "goHomeBg": null
+   },
+   {
+    "ms": 1000,
+    "toastBottom": 651,
+    "barTop": 719,
+    "gap": 68,
+    "goHomeBg": null
+   },
+   {
+    "ms": 2000,
+    "toastBottom": 651,
+    "barTop": 719,
+    "gap": 68,
+    "goHomeBg": null
+   }
+  ],
+  "placeChangedToast": {
+   "gap": 12,
+   "undoColor": "rgb(185, 57, 1)",
+   "toastBg": "rgba(0, 0, 0, 0)",
+   "url": "http://localhost:5279/visit-detail/v1",
+   "goHomeBg": null
+  },
+  "editSaved": [
+   {
+    "ms": 300,
+    "goHomeBg": null,
+    "goHomeOpacity": null,
+    "gap": 12,
+    "hovered": null,
+    "active": null
+   },
+   {
+    "ms": 1000,
+    "goHomeBg": null,
+    "goHomeOpacity": null,
+    "gap": 12,
+    "hovered": null,
+    "active": null
+   },
+   {
+    "ms": 2500,
+    "goHomeBg": null,
+    "goHomeOpacity": null,
+    "gap": 12,
+    "hovered": null,
+    "active": null
+   }
+  ],
+  "exportLink": {
+   "download": null,
+   "urlSame": true,
+   "toast": null
+  }
+ }
+}

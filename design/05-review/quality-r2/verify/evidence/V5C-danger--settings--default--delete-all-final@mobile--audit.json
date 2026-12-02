@@ -1,0 +1,65 @@
+{
+  "tool": "measure",
+  "tag": "V5C-danger",
+  "phase": "audit",
+  "screen": "settings",
+  "state": "default",
+  "overlay": "delete-all-final",
+  "url": "/settings?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+  "measuredAt": "2026-11-08T16:29:16.408Z",
+  "screenshot": "design/04-build/evidence/V5C-danger--settings--default--delete-all-final@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=delete-all-final-ok]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_criticalSolid",
+      "text": "모두 지우기",
+      "disabled": false,
+      "rect": {
+        "x": 199,
+        "y": 466.5,
+        "width": 151.5,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_criticalSolid",
+      "backgroundColor": "rgb(190, 18, 60)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-content-dialog__content.seed-content-dialog__content--size_medium"
+      },
+      "surface": "rgb(190, 18, 60)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 205,
+            "y": 492.5
+          },
+          "rgb": "rgb(190, 18, 60)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 195,
+            "y": 492.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.29,
+        "surfaceOnBackdrop": 6.18,
+        "pixelSurfaceOnBackdrop": 6.18
+      }
+    }
+  ]
+}

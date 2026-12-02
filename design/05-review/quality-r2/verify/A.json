@@ -1,0 +1,788 @@
+{
+  "group": "A",
+  "round": 1,
+  "reviewedAt": "2026-11-09",
+  "scope": [
+    "onboarding",
+    "login",
+    "scan",
+    "home"
+  ],
+  "captureIndex": "design/04-build/captures/index.json",
+  "captureHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+  "currentHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+  "opened": {
+    "officialCaptures": 48,
+    "liveServerShots": "login 4종 × 2크기 + 모션 프레임(스크린캐스트)"
+  },
+  "brandCheck": {
+    "filledButtons": "#B93901 brandSolid — home.default · home.error · scan.default 측정 흰 글자 5.76:1 · 종이 위 5.66:1, 눌림 #962D00(스크린캐스트 픽셀)",
+    "inkTextIcons": "상단 바 아이콘 · 제목 · 본문 rgb(34,32,28) 유지 · 진행 막대 · 토스트 먹",
+    "danger": "home.error 제목 #BE123C (5.57:1) — 브랜드 버튼과 장미색/주황 갈색으로 구분. 설정 「기록 모두 지우기」 장미색",
+    "stampsArt": "도장(기록함 · 온보딩 · scan 완료 · 빈 기록함 · 권한 거부 그림) #B93901/#F6DACD. scan 읽는 중 · 온보딩 3쪽 스캔선 먹색은 14절 1 · 3행 규정대로",
+    "result": "화면 회귀 없음 — 문서 잔재 V5A-009 만"
+  },
+  "reviewed": [
+    {
+      "target": "onboarding.default",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/onboarding--default@mobile.png",
+        "design/04-build/captures/onboarding--default@mobile-min.png"
+      ],
+      "note": "밀도 4: 본문 아래 빈 면이 크다(두 크기). 「다음」 브랜드 채운 버튼, 사진 위 도장 브랜드 색"
+    },
+    {
+      "target": "onboarding.page-2",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/onboarding--page-2@mobile.png",
+        "design/04-build/captures/onboarding--page-2@mobile-min.png"
+      ],
+      "note": "두 크기 같은 줄바꿈"
+    },
+    {
+      "target": "onboarding.page-3",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/onboarding--page-3@mobile.png",
+        "design/04-build/captures/onboarding--page-3@mobile-min.png"
+      ],
+      "note": "360 「사진첩 전체를 보지는 않아요」 한 줄. 그림 스캔선은 14절 1행대로 먹색"
+    },
+    {
+      "target": "onboarding.permission-denied",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/onboarding--permission-denied@mobile.png",
+        "design/04-build/captures/onboarding--permission-denied@mobile-min.png"
+      ],
+      "note": "그림 속 도장 한 점 브랜드 색"
+    },
+    {
+      "target": "login.default",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 3,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/login--default@mobile.png",
+        "design/04-build/captures/login--default@mobile-min.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-default@mobile.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-default@mobile-min.png"
+      ],
+      "note": "공식 캡처는 판정 불가(V5A-002) — 서버 직접 캡처로 판정. 사용성 3: V5A-001(뒤 설정 뼈대 번쩍임). 위계 4: 세 버튼 모두 준비중이라 주 행동 없음(계약대로)"
+    },
+    {
+      "target": "login.default.app-soon-login",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/login--default--app-soon-login@mobile.png",
+        "design/04-build/captures/login--default--app-soon-login@mobile-min.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-app-soon@mobile.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-app-soon@mobile-min.png"
+      ],
+      "note": "공식 캡처는 뒤 시트가 잘린 채 찍힘(V5A-002). 서버 캡처 기준"
+    },
+    {
+      "target": "login.migrate",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 4,
+        "usability": 3,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/login--migrate@mobile.png",
+        "design/04-build/captures/login--migrate@mobile-min.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-migrate@mobile.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-migrate@mobile-min.png"
+      ],
+      "note": "360 「옮기지 않아도 이 / 브라우저 기록은 그대로예요」 남음(Q2-015, 측정 design/04-build/evidence/V5A-migrate--login--migrate@mobile-min--audit.json 문장 높이 44). 사용성 3: V5A-001"
+    },
+    {
+      "target": "login.loading",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 3,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/login--loading@mobile.png",
+        "design/04-build/captures/login--loading@mobile-min.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-loading@mobile.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-loading@mobile-min.png"
+      ],
+      "note": "버튼 자리만 뼈대 3줄 · 제목 · 안내 · 약관 줄 실물. 사용성 3: V5A-001"
+    },
+    {
+      "target": "scan.default",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/scan--default@mobile.png",
+        "design/04-build/captures/scan--default@mobile-min.png"
+      ],
+      "note": "ScreenTopBar: 뒤로 아이콘 x17 · 제목 x57 · y17(390)/13(360) — 측정 design/04-build/evidence/V5A-scan-top--scan--default@mobile(-min)--audit.json. 「사진 고르기」 brandSolid 흰 글자 5.76:1"
+    },
+    {
+      "target": "scan.default.app-soon-scan-all",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/scan--default--app-soon-scan-all@mobile.png",
+        "design/04-build/captures/scan--default--app-soon-scan-all@mobile-min.png"
+      ],
+      "note": "「닫기」 브랜드 채움 · 딤"
+    },
+    {
+      "target": "scan.loading",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/scan--loading@mobile.png",
+        "design/04-build/captures/scan--loading@mobile-min.png"
+      ],
+      "note": "진행 막대 먹 · 보조 「기록함으로」 neutralWeak"
+    },
+    {
+      "target": "scan.done",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/scan--done@mobile.png",
+        "design/04-build/captures/scan--done@mobile-min.png"
+      ],
+      "note": "완료 그림 도장 브랜드 색"
+    },
+    {
+      "target": "scan.done-first-saved",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/scan--done-first-saved@mobile.png",
+        "design/04-build/captures/scan--done-first-saved@mobile-min.png"
+      ],
+      "note": "「기록 내보내기」 링크 → 바로 내려받기"
+    },
+    {
+      "target": "scan.done-first-saved.export-note-toast",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/scan--done-first-saved--export-note-toast@mobile.png",
+        "design/04-build/captures/scan--done-first-saved--export-note-toast@mobile-min.png"
+      ],
+      "note": "토스트 = common.toast.exported(파일 이름 포함) · 하단 버튼 위. 꺾임 V5A-004 (측정 design/04-build/evidence/V5A-toast--scan--done-first-saved--export-note-toast@mobile--audit.json 높이 58)"
+    },
+    {
+      "target": "scan.empty",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/scan--empty@mobile.png",
+        "design/04-build/captures/scan--empty@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "home.default",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--default@mobile.png",
+        "design/04-build/captures/home--default@mobile-min.png"
+      ],
+      "note": "「올리기」 brandSolid 흰 글자 5.76:1 · 종이 위 5.66:1 (측정 design/04-build/evidence/V5A-brand-home--home--default@mobile(-min)--audit.json). 도장 2. 사용성 4: V5A-006"
+    },
+    {
+      "target": "home.default.upload-sheet",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--default--upload-sheet@mobile.png",
+        "design/04-build/captures/home--default--upload-sheet@mobile-min.png"
+      ],
+      "note": "누르면 면이 #962D00 까지 짙어지고 손 뗀 뒤 약 90ms 에 시트 시작(서버 스크린캐스트)"
+    },
+    {
+      "target": "home.needs-check",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--needs-check@mobile.png",
+        "design/04-build/captures/home--needs-check@mobile-min.png"
+      ],
+      "note": "상단 로고 + 지도 · 검색 · 설정, 제목 줄 「전체 보기」(Q2-016). V5A-003 · V5A-007"
+    },
+    {
+      "target": "home.demo-edited",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--demo-edited@mobile.png",
+        "design/04-build/captures/home--demo-edited@mobile-min.png"
+      ],
+      "note": ""
+    },
+    {
+      "target": "home.demo-edited.demo-exit-confirm",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--demo-edited--demo-exit-confirm@mobile.png",
+        "design/04-build/captures/home--demo-edited--demo-exit-confirm@mobile-min.png"
+      ],
+      "note": "예시 띠도 딤 아래(Q2-023)"
+    },
+    {
+      "target": "home.loading",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--loading@mobile.png",
+        "design/04-build/captures/home--loading@mobile-min.png"
+      ],
+      "note": "상단 바 · 제목 · 월 머리 · 타임라인 선 실물. 「근처에서 가본 곳」 줄 자리 없음(R2C-023) → 불러온 뒤 목록이 밀림"
+    },
+    {
+      "target": "home.empty",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--empty@mobile.png",
+        "design/04-build/captures/home--empty@mobile-min.png"
+      ],
+      "note": "본문 「사진을 고르면…」 = 주 행동 「사진 고르기」(Q2-027). 로고 + 설정만(13-14 ③ 예외)"
+    },
+    {
+      "target": "home.error",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--error@mobile.png",
+        "design/04-build/captures/home--error@mobile-min.png"
+      ],
+      "note": "위험 제목 rgb(190,18,60)=#BE123C(종이 약한 면 위 5.57:1) vs 「올리기」 #B93901 — 장미색 / 주황 갈색으로 구분 (측정 design/04-build/evidence/V5A-danger-home--home--error@mobile(-min)--audit.json). 「지금 내보내기」 먹 글자 · 눌림 영역 data-hit x12"
+    },
+    {
+      "target": "home.error.export-now-toast",
+      "sizes": [
+        "mobile",
+        "mobile-min"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/home--error--export-now-toast@mobile.png",
+        "design/04-build/captures/home--error--export-now-toast@mobile-min.png"
+      ],
+      "note": "바로 내려받기 + 같은 토스트 문구. V5A-004 같은 꺾임"
+    }
+  ],
+  "verify": [
+    {
+      "id": "Q2-003",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/captures/login--default@mobile.png",
+        "design/04-build/captures/login--default@mobile-min.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-default@mobile.png",
+        "design/05-review/quality-r2/verify/evidence-A/V5A-001--login-open-72ms.png",
+        "design/05-review/quality-r2/verify/evidence-A/V5A-001--login-close-esc+549ms.png",
+        "design/04-build/motion-r2b/sheet-login-close/meta.json",
+        "design/04-build/motion-r2b/login-modal-open/meta.json"
+      ],
+      "note": "고쳐짐: 뒤 설정에 상단 바 실물(R2C-027) · Esc 닫힘이 drawer-slide-to-bottom 200ms + 어둠 fade-out 200ms(M1-005) · 닫힌 뒤 /settings 복귀 · 시트 열림 drawer-slide-from-bottom 300ms · 뒤 화면 스크롤 잠김. 남음(M1-004 핵심): 계정 줄을 누르면 66~156ms 동안 뒤 설정 본문이 썸네일+두 줄 모양 뼈대 15개로 바뀌었다 돌아오고, Esc 닫힘 뒤 약 520~555ms 에 한 번 더 뼈대로 번쩍인다(뒤 화면 재마운트 — login-modal-open meta declared 에 Skeleton slide-x). → V5A-001"
+    },
+    {
+      "id": "Q2-016",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/scan--default@mobile.png",
+        "design/04-build/captures/scan--default@mobile-min.png",
+        "design/04-build/captures/home--needs-check@mobile.png",
+        "design/04-build/captures/home--needs-check@mobile-min.png",
+        "design/04-build/evidence/V5A-scan-top--scan--default@mobile--audit.json",
+        "design/04-build/evidence/V5A-scan-top--scan--default@mobile-min--audit.json"
+      ],
+      "note": "A 범위(home.needs-check · scan.default). scan 상단 = ScreenTopBar: 뒤로 단추 48×48 (5,4)/(5,0) · 아이콘 x17 · 제목 x57 · y17(390)/13(360) — nearby 와 같은 값. needs-check 상단 = 로고 + 미식 지도 · 검색 · 설정, 제목 줄 오른쪽 back-to-all(13-14 ③ 에 등록). empty = 로고 + 설정(예외 등록). 문서 화면(R2C-024)은 이 묶음 밖"
+    },
+    {
+      "id": "Q2-017",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/scan--done-first-saved--export-note-toast@mobile.png",
+        "design/04-build/captures/scan--done-first-saved--export-note-toast@mobile-min.png",
+        "design/04-build/captures/home--error--export-now-toast@mobile.png",
+        "design/04-build/captures/home--error--export-now-toast@mobile-min.png",
+        "design/04-build/evidence/V5A-toast--scan--done-first-saved--export-note-toast@mobile--audit.json"
+      ],
+      "note": "A 범위(첫 기록 안내 scan.done-first-saved · home.error). 두 링크 모두 설정으로 가지 않고 그 자리에서 내려받고 「내려받기 폴더에 저장했어요 (gourmet-log-export.json)」 토스트. content.json 평평한 \"toast.exported\" 키 없음(중첩 하나). 줄바꿈은 V5A-004 로 따로"
+    },
+    {
+      "id": "Q2-027",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/home--empty@mobile.png",
+        "design/04-build/captures/home--empty@mobile-min.png"
+      ],
+      "note": "본문 「사진을 고르면 먹은 식당과 시간을 알아서 정리해 둬요」 · 주 행동 「사진 고르기」 — 한 동사"
+    },
+    {
+      "id": "Q2-015",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/login--migrate@mobile.png",
+        "design/04-build/captures/login--migrate@mobile-min.png",
+        "design/05-review/quality-r2/verify/evidence-A/live-login-migrate@mobile-min.png",
+        "design/04-build/evidence/V5A-migrate--login--migrate@mobile-min--audit.json",
+        "design/04-build/captures/scan--default@mobile.png",
+        "design/04-build/captures/scan--default@mobile-min.png",
+        "design/04-build/captures/onboarding--page-3@mobile.png",
+        "design/04-build/captures/onboarding--page-3@mobile-min.png"
+      ],
+      "note": "A 범위 남은 자리: login.migrate 360 「옮기지 않아도 이 / 브라우저 기록은 그대로예요」 그대로(문장 높이 44 · 폭 328). build-log 도 「이번에 건드리지 않았다」. scan.default 단계 2 「한 / 방문」 · onboarding.page-3 360 「보지는 / 않아요」는 지금 캡처에서 꺾이지 않는다(공통 처리 수정이 아니라 문구 · 폭 변화로 사라짐)"
+    },
+    {
+      "id": "Q2-010",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/motion-r2b/art-onboarding-next/meta.json",
+        "design/05-review/quality-r2/verify/evidence-A/V5A-005--onboarding-next-66ms.png"
+      ],
+      "note": "A 범위(art-onboarding-next)만 판정. 「다음」 뒤 92ms 프레임에 2쪽 사진이 반쪽 없이 통째로 페이드 인(mo-page-in 250ms · 세 그림 미리 받기). 남은 한 프레임 빈 쪽은 V5A-005(Polish). 검색 · 알림 부분은 build-log 상 미완 — 다른 묶음 판정"
+    },
+    {
+      "id": "Q2-009",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/motion-r2b/scan-loading-to-done/meta.json"
+      ],
+      "note": "A 범위(scan loading → done)만. 서버 /scan?state=loading-to-done rAF 기록: 91% → 94% → 97% → 100%(3806ms) 머문 뒤 4131ms 완료 화면(약 325ms 머묾) · 완료 d3 페이드. 영수증 쪽(M2-007)은 다른 묶음"
+    },
+    {
+      "id": "Q2-001",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/captures/home--loading@mobile.png",
+        "design/04-build/captures/home--loading@mobile-min.png",
+        "design/04-build/motion-r2b/appear-home-list/meta.json",
+        "design/04-build/motion-r2b/skeleton-home-loading/meta.json"
+      ],
+      "note": "A 범위(home.loading · appear-home-list). 고쳐짐: 첫 화면 종이 바탕 · 상단 바 · 제목 · 월 머리 · 타임라인 선이 뼈대에 실물. 남음: home.loading 뼈대에 「근처에서 가본 곳」 줄 자리 없음(R2C-023 그대로 — build-log 「뼈대 모양은 손대지 않음」). 로그인 모달 뒤 설정 뼈대 번쩍임(V5A-001)도 6-6 「200ms 안이면 뼈대 금지」 위반"
+    },
+    {
+      "id": "Q2-007",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/motion-r2b/topbar-home-scroll/meta.json",
+        "design/04-build/motion-r2b/topbar-home-scroll@mobile-min/meta.json"
+      ],
+      "note": "A 범위(topbar-home-scroll). 기록함 스크롤 시 상단 바 전환 100ms(d2) easing — 두 크기"
+    },
+    {
+      "id": "Q2-008",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/motion-r2b/sheet-upload-open/meta.json",
+        "design/04-build/motion-r2b/sheet-upload-open@mobile-min/meta.json"
+      ],
+      "note": "A 범위(sheet-upload-open). 서버 스크린캐스트 픽셀: 누른 뒤 55~150ms 에 버튼 면 rgb(185,57,1) → rgb(150,45,0)(brand-pressed), 손 뗀 뒤 약 90ms 에 시트 시작. 누른 순간 반응이 비지 않는다"
+    },
+    {
+      "id": "Q2-006",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/motion-r2b/skeleton-home-loading@reduced/meta.json",
+        "design/04-build/motion-r2b/sheet-upload-open@reduced/meta.json",
+        "design/04-build/motion-r2b/login-modal-open@reduced/meta.json",
+        "design/04-build/motion-r2b/scan-loading-to-done@reduced/meta.json"
+      ],
+      "note": "A 범위. 고쳐짐: reduced 에서 기록함 뼈대 빛 띠 정지 · 올리기 · 로그인 시트 내용 mo-fade-in 100ms(이동 없음). 남음: 시트 어둠 SEED fade-in 300ms 그대로 · scan 완료 교체 reduced 에서도 150ms → V5A-008"
+    },
+    {
+      "id": "Q2-002",
+      "status": "partial",
+      "evidence": [
+        "design/04-build/motion-r2b/nav-home-to-settings/meta.json"
+      ],
+      "note": "A 범위(nav-home-to-*). 기록함 → 설정에 view transition(vt-push-new 250ms)으로 방향이 생김. 상단 · 하단 바도 함께 움직임(build-log 「일부」 인정)"
+    },
+    {
+      "id": "Q2-023",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/home--demo-edited--demo-exit-confirm@mobile.png",
+        "design/04-build/captures/home--demo-edited--demo-exit-confirm@mobile-min.png"
+      ],
+      "note": "A 화면(home.demo-edited) 범위. 예시 끝내기 확인 창에서 예시 띠도 어둠 아래(두 크기)"
+    }
+  ],
+  "issues": [
+    {
+      "id": "V5A-001",
+      "target": "login.default · login.migrate · login.loading (설정 → 로그인 모달 열기 · 닫기)",
+      "size": "both (390 으로 재현)",
+      "area": "motion",
+      "severity": "Major",
+      "tags": [
+        "prd",
+        "usability:예측가능성",
+        "ref:seukku"
+      ],
+      "finding": "로그인 모달 라우트가 뒤 설정 화면을 다시 마운트한다 — 계정 줄을 누르면 66~156ms(약 6프레임) 동안 설정 본문이 썸네일 + 두 줄 모양 뼈대 15개(설정 구조와 다른 모양)로 바뀌었다 돌아온 뒤 시트가 오르고, Esc 로 닫으면 시트가 내려간 뒤 약 520~555ms 에 다시 뼈대로 번쩍인다. 사용자 결정 「로그인 모달 라우트(뒤 화면 유지)」와 6-6 「200ms 안 응답이면 뼈대를 보이지 않는다」 둘 다 어긋난다. 증거: design/05-review/quality-r2/verify/evidence-A/V5A-001--login-open-72ms.png · V5A-001--login-close-esc+549ms.png (CDP 스크린캐스트), design/04-build/motion-r2b/login-modal-open/meta.json declared 에 Skeleton slide-x",
+      "suggestion": "/settings ↔ /login 에서 뒤 설정의 컴포넌트 key 와 데이터를 유지해 다시 불러오지 않게(같은 주소 재요청이면 loading 으로 돌아가지 않기 · 6-7). 닫힘 뒤 주소 복귀(goBack/replace)도 화면을 다시 그리지 않게",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V5A-002",
+      "target": "login.default · login.default.app-soon-login · login.migrate · login.loading (공식 캡처 8장)",
+      "size": "both",
+      "area": "capture",
+      "severity": "Major",
+      "tags": [
+        "usability:정확성",
+        "prd"
+      ],
+      "finding": "login 캡처 8장이 화면 크기가 아니라 780×2406 · 720×2390(= 390×1203 · 360×1195) 전체 페이지로 찍혀, 시트가 아래로 끝없이 늘어난 모양이고 버튼이 빠져 있다(default 390 은 카카오 하나, 360 은 0개 · migrate 는 「계정으로 옮기기」·「이 브라우저에만 두기」 없음 · app-soon 은 뒤 시트가 반쯤 그려짐). 서버에서 직접 연 화면은 정상(시트 아래 끝 = 화면 아래, 세 버튼 · 약관 줄 보임 — design/05-review/quality-r2/verify/evidence-A/live-login-*.png). 원인: 모달 뒤 설정 문서 높이(scrollHeight 1203/1195)가 화면보다 길어 캡처가 전체 페이지로 늘어남. G5 에서 이 캡처를 보면 깨진 화면으로 보인다",
+      "suggestion": "모달이 열린 동안 뒤 화면 컨테이너를 화면 높이로 묶어(문서 높이 = 화면 높이) 캡처가 화면 크기로 찍히게 하고 login 4줄을 다시 캡처. 시트 끝까지 보이는지 확인",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V5A-003",
+      "target": "home.needs-check",
+      "size": "both",
+      "area": "visual",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:H",
+        "usability:일관성"
+      ],
+      "finding": "제목 줄 오른쪽 개수 「2건」과 버튼 「전체 보기」가 같은 14px 굵은 먹 글자(rgb(34,32,28))라 누르는 것인지 모양으로 구분되지 않는다. 또 48 높이 버튼이 제목 줄을 키워 이중 먹선이 기본 기록함 y106 → y124(390)로 18 내려가 기본 ↔ 확인 필요를 오갈 때 목록 시작이 뛴다. 측정: design/04-build/evidence/V5A-needs--home--needs-check@mobile(-min)--audit.json · V5A-needs-default--home--default@mobile--audit.json",
+      "suggestion": "「전체 보기」에 조작 표시(밑줄 또는 ›)를 주거나 개수를 muted 로 낮춘다. 눌림 영역은 data-hit 로 넓히고 보이는 높이는 글자 줄에 맞춰 제목 줄 높이를 기본과 같게",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V5A-004",
+      "target": "scan.done-first-saved.export-note-toast · home.error.export-now-toast (내보내기 성공 토스트 전부)",
+      "size": "both",
+      "area": "writing",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙1"
+      ],
+      "finding": "내보내기 토스트가 「내려받기 폴더에 / 저장했어요 (gourmet-log-export.json)」로 꺾여 첫 줄이 폭의 절반만 쓰고 서술어가 파일 이름과 함께 둘째 줄로 밀린다(390 도 같음 — 토스트 폭 358 · 높이 58, 측정 design/04-build/evidence/V5A-toast--scan--done-first-saved--export-note-toast@mobile--audit.json)",
+      "suggestion": "「내려받기 폴더에 저장했어요」를 한 덩어리로 묶고 파일 이름만 둘째 줄로",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V5A-005",
+      "target": "onboarding.default → page-2 (다음)",
+      "size": "390",
+      "area": "motion",
+      "severity": "Polish",
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "「다음」을 누르면 66ms 프레임에서 이전 쪽 그림 · 글이 한 번에 사라져 빈 쪽(건너뛰기 · 점 · 버튼만)이 한 프레임 보인 뒤 새 쪽이 페이드 인한다. 체계안의 「이전 쪽은 150ms 투명도로 나감」이 빠졌다. 증거: design/05-review/quality-r2/verify/evidence-A/V5A-005--onboarding-next-66ms.png",
+      "suggestion": "이전 쪽을 d3 투명도로 내보내며 새 쪽과 교차",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V5A-006",
+      "target": "home.default (기록함 도착 — 전체 보기 · 뒤로 등)",
+      "size": "390",
+      "area": "motion",
+      "severity": "Minor",
+      "tags": [
+        "usability:반응성",
+        "law:프래그난츠 법칙"
+      ],
+      "finding": "기록함에 도착하면 글은 먼저 서고 썸네일 칸이 바탕 없이 비었다가(332ms) 한 장씩 따로 나타난다(521ms 에 다 참). Q2-010 M2-012 「그림 나타남」(자리 바탕 + 150ms 투명도)이 기록함 목록에는 닿지 않았다. 증거: design/05-review/quality-r2/verify/evidence-A/V5A-006--home-after-back-to-all-332ms.png · -521ms.png",
+      "suggestion": "목록 썸네일 칸에 --op-paper-weak 자리 바탕을 깔고, 받은 뒤 d3 투명도로",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V5A-007",
+      "target": "home.needs-check → 전체 보기",
+      "size": "both",
+      "area": "ux",
+      "severity": "Polish",
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "확인 필요 화면은 2건(8월 8일 · 8월 2일)인데 「전체 보기」를 누르면 기록함은 「확인 필요 1건」이고 8월 2일 방문이 목록에 없다 — 시나리오 데이터가 상태마다 달라 흐름으로 보면 기록이 사라진 것처럼 보인다(Q2-026 과 같은 예시 데이터 종류)",
+      "suggestion": "needs-check 와 default 시나리오의 방문 목록을 맞춘다",
+      "owner": "prototype-builder",
+      "designFileChange": false
+    },
+    {
+      "id": "V5A-008",
+      "target": "scan.loading → done (reduced) · 올리기 · 로그인 시트 어둠 (reduced)",
+      "size": "390",
+      "area": "motion",
+      "severity": "Polish",
+      "tags": [
+        "llm-inferred"
+      ],
+      "finding": "움직임 줄이기에서 scan 완료 교체가 mo-fade-in 150ms(div.seed-box · div)로 선언되고 시트 어둠은 SEED fade-in 300ms 그대로다. 6-14 「reduced 는 투명도 d2」 와 다르다 (design/04-build/motion-r2b/scan-loading-to-done@reduced · sheet-upload-open@reduced · login-modal-open@reduced meta)",
+      "suggestion": "reduced 선택자에서 교체 페이드를 d2 로. 어둠 300ms 는 둘지 6-14 에 예외로 적을지 정한다",
+      "owner": "prototype-builder · rules-builder",
+      "designFileChange": "예외로 둘 때만 design-rules 6-14"
+    },
+    {
+      "id": "V5A-009",
+      "target": "design-rules.md 318행 · seed-map.json 249 · 405 · 1629행",
+      "size": "-",
+      "area": "docs",
+      "severity": "Polish",
+      "tags": [
+        "usability:일반화 가능성"
+      ],
+      "finding": "브랜드 색 전환 뒤에도 설계 문장이 옛 값을 말한다 — design-rules 318행 기록함 구성 「하단 고정 「올리기」(먹색 전폭)」, seed-map note 3곳 「brand 계열 토큰은 재배선하지 않는다 → 먹 면 brandSolid」. 화면은 #B93901 brandSolid 라 코드가 맞고 문서가 틀렸다",
+      "suggestion": "318행을 「브랜드 채운 전폭」으로, seed-map note 를 4-1 재배선 문장과 같게",
+      "owner": "rules-builder",
+      "designFileChange": true
+    }
+  ]
+}

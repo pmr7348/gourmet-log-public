@@ -1,0 +1,12 @@
+# visit-detail--default--delete-confirm — 품질 보강 검수 묶음 B (quality-r1)
+
+- 원본: visit-detail--default--delete-confirm@mobile.png · visit-detail--default--delete-confirm@mobile-min.png
+- 표시본: visit-detail--default--delete-confirm@mobile--marked.png · visit-detail--default--delete-confirm@mobile-min--marked.png
+- 이 화면에 표시한 이슈 4개 (다른 상태가 대상인 이슈도 이 화면에서 보이면 함께 표시)
+
+| id | 화면.상태(.겹침) | 크기 | area | severity | 근거 태그 | 현상 | 제안 | 담당 | 설계 파일 변경 |
+|---|---|---|---|---|---|---|---|---|---|
+| B-020 | visit-detail.default.delete-confirm | both | ux | Major | usability:예측가능성 · usability:일반화 가능성 · pyramid-2 | 한 화면의 두 확인 창이 같은 자리에 반대 뜻을 둔다. 지우기 확인은 아래 칸(y 467)이 위험 행동 「지우기」(빨강 면), 위 칸(y 415)이 「취소」. 나가기 확인은 아래 칸(y 468)이 안전 행동 「계속 고치기」(먹색 면), 위 칸(y 416)이 위험 행동 「버리고 나가기」(옅은 면) — 측정: design/05-review/quality-r1/evidence/B-021--visit-detail--default--delete-confirm@mobile--audit.json · B-020--visit-detail--editing--leave-confirm@mobile--audit.json. 손에 익은 '아래 칸 = 진행'이 한 번은 지우기, 한 번은 남기기라 되돌릴 수 없는 실수를 부른다. | 앱 전체 확인 창 규칙을 하나로 정한다 — 예: 아래(주) 칸 = 그 창이 묻는 행동, 위험 행동이면 빨강. 나가기 확인은 「버리고 나가기」를 아래 빨강, 「계속 고치기」를 위 옅은 면으로 맞추거나, 반대로 둘 다 안전 행동을 아래에 둔다. design-rules 확인 창 절에 순서를 적는다. | rules-builder · prototype-builder | design-rules.md |
+| B-021 | visit-detail.default.delete-confirm | both | visual | Minor | law:피츠의 법칙 · law:근접의 법칙 | 두 버튼 사이 틈이 0px — 「취소」 y 415 · 높이 52 → 아래끝 467, 「지우기」 y 467. 「취소」 면 rgb(244, 241, 234)와 창 바탕 rgb(255, 253, 248)의 대비가 1.11:1 이라 취소 버튼 윤곽이 거의 안 보여 빨간 「지우기」에 붙은 한 덩어리처럼 보인다 — 측정: design/05-review/quality-r1/evidence/B-021--visit-detail--default--delete-confirm@mobile--audit.json. 나가기 확인도 같다(B-020 증거). | 버튼 사이에 x2(8px) 틈을 둔다. 옅은 버튼은 테두리(stroke-neutral-muted)를 더하거나 면 색을 한 단계 진하게 해 창 바탕과 구분한다. | prototype-builder · rules-builder | design-rules.md |
+| B-022 | visit-detail.default.delete-confirm | both | writing | Minor | writing:원칙6 · writing:원칙8 · law:손실 회피 | 제목 「이 방문을 지울까요」가 어떤 방문인지(을지면옥 · 8월 19일) 말하지 않고, 무엇이 함께 사라지는지(사진·메뉴·평가)도 없다. 같은 화면 나가기 확인은 물음표가 있고(…나갈까요?) 이 창은 없다 — 프로젝트 규칙 §4는 확인 창 질문에 물음표를 유지한다. | 제목 「을지면옥 방문을 지울까요?」 · 본문 「사진과 메뉴, 평가가 함께 지워지고 되돌릴 수 없어요」. | ux-writer | content.json |
+| B-023 | visit-detail.default.delete-confirm | 360 | responsive | Polish | llm-inferred | 360에서 확인 창이 뜨면 하단 바가 숨겨지는데, 그 자리 위에 잘린 「합계 · 54,000원」 글자 윗부분 조각이 남고 아래는 빈 회색 면이다(본문 스크롤 영역이 바 높이만큼 잘려 있음). | 바를 숨길 때 본문 영역 아래 잘림을 함께 풀거나, B-014 의 그라데이션 처리로 잘린 조각이 보이지 않게 한다. | prototype-builder | 없음 |

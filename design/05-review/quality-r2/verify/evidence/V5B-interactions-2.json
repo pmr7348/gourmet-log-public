@@ -1,0 +1,152 @@
+{
+ "mobile": {
+  "keepAt400": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(150, 45, 0)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": true,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "keepAfterMouseAway": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(185, 57, 1)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": false,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "savedAt1200": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(150, 45, 0)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": true,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "savedAfterMouseAway": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(185, 57, 1)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": false,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "export": {
+   "exists": [
+    {
+     "tag": "BUTTON",
+     "text": "기록 내보내기",
+     "rect": {
+      "x": 91,
+      "y": 555,
+      "width": 88.921875,
+      "height": 19,
+      "top": 555,
+      "right": 179.921875,
+      "bottom": 574,
+      "left": 91
+     }
+    }
+   ],
+   "download": null,
+   "req": [
+    "POST http://localhost:5279/api/export"
+   ],
+   "url": "http://localhost:5279/visit-detail?state=first-saved",
+   "toast": null,
+   "toasts": []
+  }
+ },
+ "mobile-min": {
+  "keepAt400": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(150, 45, 0)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": true,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "keepAfterMouseAway": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(185, 57, 1)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": false,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "savedAt1200": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(150, 45, 0)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": true,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "savedAfterMouseAway": [
+   {
+    "id": "visit-detail-done",
+    "text": "기록함으로",
+    "bg": "rgb(185, 57, 1)",
+    "op": "1",
+    "filter": "none",
+    "pressed": false,
+    "hover": false,
+    "dataAttr": "data-testid"
+   }
+  ],
+  "export": {
+   "exists": [
+    {
+     "tag": "BUTTON",
+     "text": "기록 내보내기",
+     "rect": {
+      "x": 91,
+      "y": 487.75,
+      "width": 88.921875,
+      "height": 19,
+      "top": 487.75,
+      "right": 179.921875,
+      "bottom": 506.75,
+      "left": 91
+     }
+    }
+   ],
+   "download": null,
+   "req": [
+    "POST http://localhost:5279/api/export"
+   ],
+   "url": "http://localhost:5279/visit-detail?state=first-saved",
+   "toast": null,
+   "toasts": []
+  }
+ }
+}

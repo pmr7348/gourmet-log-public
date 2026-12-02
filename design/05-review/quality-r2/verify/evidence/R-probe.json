@@ -1,0 +1,423 @@
+{
+  "thumbZoom": {
+    "mobile": {
+      "dialog": {
+        "x": 21.796875,
+        "y": 68,
+        "w": 86.390625,
+        "h": 72
+      },
+      "close": {
+        "x": 41.796875,
+        "y": 220.78125,
+        "w": 46.390625,
+        "h": 52
+      },
+      "chain": [
+        {
+          "tag": "DIV",
+          "cls": "seed-content-dialog__content seed-content-dialog__content--size_medium confirm-d",
+          "tid": "thumb-zoom-dialog",
+          "transform": "none",
+          "animation": "seed-enter",
+          "willChange": "auto",
+          "z": "2",
+          "contain": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "seed-content-dialog__positioner seed-content-dialog__positioner--size_medium",
+          "tid": null,
+          "transform": "none",
+          "animation": "none",
+          "willChange": "auto",
+          "z": "2",
+          "contain": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "thumb-fly",
+          "tid": null,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "animation": "mo-fly",
+          "willChange": "auto",
+          "z": "auto",
+          "contain": "none"
+        }
+      ]
+    },
+    "mobile-min": {
+      "dialog": {
+        "x": 21.796875,
+        "y": 60,
+        "w": 86.390625,
+        "h": 72
+      },
+      "close": {
+        "x": 41.796875,
+        "y": 212.78125,
+        "w": 46.390625,
+        "h": 52
+      },
+      "chain": [
+        {
+          "tag": "DIV",
+          "cls": "seed-content-dialog__content seed-content-dialog__content--size_medium confirm-d",
+          "tid": "thumb-zoom-dialog",
+          "transform": "none",
+          "animation": "seed-enter",
+          "willChange": "auto",
+          "z": "2",
+          "contain": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "seed-content-dialog__positioner seed-content-dialog__positioner--size_medium",
+          "tid": null,
+          "transform": "none",
+          "animation": "none",
+          "willChange": "auto",
+          "z": "2",
+          "contain": "none"
+        },
+        {
+          "tag": "DIV",
+          "cls": "thumb-fly",
+          "tid": null,
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "animation": "mo-fly",
+          "willChange": "auto",
+          "z": "auto",
+          "contain": "none"
+        }
+      ]
+    }
+  },
+  "error": {
+    "buttons": [
+      {
+        "tid": "back-button",
+        "text": ""
+      },
+      {
+        "tid": "retake-receipt",
+        "text": "다시 찍기"
+      },
+      {
+        "tid": "skip",
+        "text": "영수증 없이 기록함으로"
+      }
+    ],
+    "hasPickReceipt": false,
+    "afterRetake": {
+      "url": "/receipt?step=camera",
+      "shutter": true
+    },
+    "afterBack": {
+      "url": "/receipt?state=error",
+      "take": false,
+      "retake": true
+    }
+  },
+  "cameraHistory": {
+    "steps": [
+      {
+        "label": "receipt default",
+        "url": "/receipt",
+        "take": true,
+        "shutter": false,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 3
+      },
+      {
+        "label": "camera",
+        "url": "/receipt?step=camera",
+        "take": false,
+        "shutter": true,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 4
+      },
+      {
+        "label": "review",
+        "url": "/receipt?step=review",
+        "take": false,
+        "shutter": false,
+        "usePhoto": true,
+        "attach": false,
+        "histLen": 5
+      },
+      {
+        "label": "back from review",
+        "url": "/receipt?step=camera",
+        "take": false,
+        "shutter": true,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 5
+      },
+      {
+        "label": "back from camera",
+        "url": "/receipt",
+        "take": true,
+        "shutter": false,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 5
+      },
+      {
+        "label": "camera-close",
+        "url": "/receipt",
+        "take": true,
+        "shutter": false,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 4
+      },
+      {
+        "label": "review top back button",
+        "url": "/receipt?step=camera",
+        "take": false,
+        "shutter": true,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 5
+      },
+      {
+        "label": "after use-photo (reading)",
+        "url": "/receipt?step=read",
+        "take": false,
+        "shutter": false,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 4
+      },
+      {
+        "label": "result",
+        "url": "/receipt?step=read",
+        "take": false,
+        "shutter": false,
+        "usePhoto": false,
+        "attach": true,
+        "histLen": 4
+      },
+      {
+        "label": "back from result",
+        "url": "/receipt",
+        "take": true,
+        "shutter": false,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 4
+      },
+      {
+        "label": "back from default",
+        "url": "/home?state=default",
+        "take": false,
+        "shutter": false,
+        "usePhoto": false,
+        "attach": false,
+        "histLen": 4
+      }
+    ],
+    "focusOnCamera": "camera-close",
+    "focusOnReview": "use-photo"
+  },
+  "loadingLeave": {
+    "hadLeave": true,
+    "url": "/receipt?state=default",
+    "take": true
+  },
+  "dismissed": {
+    "buttons": [
+      "back-button",
+      "pick-receipt",
+      "retry-camera"
+    ],
+    "afterRetryEarly": {
+      "url": "/receipt?step=camera",
+      "hint": "영수증을 틀 안에 맞춰 주세요"
+    },
+    "afterRetry": {
+      "url": "/receipt?step=camera",
+      "shutter": true
+    }
+  },
+  "unavailable": {
+    "camera-unavailable": {
+      "buttons": [
+        "back-button:",
+        "pick-receipt:",
+        "use-phone-camera:"
+      ],
+      "note": {
+        "role": null,
+        "live": null,
+        "parentRole": "status"
+      }
+    },
+    "camera-unavailable-no-device": {
+      "buttons": [
+        "back-button:",
+        "pick-receipt:"
+      ],
+      "note": {
+        "role": null,
+        "live": null,
+        "parentRole": "status"
+      }
+    },
+    "camera-unavailable-unsupported": {
+      "buttons": [
+        "back-button:",
+        "pick-receipt:",
+        "use-phone-camera:"
+      ],
+      "note": {
+        "role": null,
+        "live": null,
+        "parentRole": "status"
+      }
+    }
+  },
+  "noDeviceReal": {
+    "url": "/receipt?step=unavail&why=no-device",
+    "shutter": false,
+    "note": "카메라를 찾지 못했어요. 휴대폰으로 열면 바로 찍을 수 있어요",
+    "afterBack": {
+      "url": "/receipt?state=default",
+      "take": true
+    }
+  },
+  "visitEntry": {
+    "url": "/receipt/v1",
+    "take": true,
+    "pick": true,
+    "notice": true,
+    "result": {
+      "url": "/receipt/v1?step=read",
+      "target": "을지면옥 · 8월 19일"
+    },
+    "back1": {
+      "url": "/receipt/v1",
+      "take": true
+    },
+    "back2": {
+      "url": "/visit-detail/v1?state=default"
+    }
+  },
+  "findPlace": {
+    "no-candidates": {
+      "url": "/register-confirm?mode=find-place",
+      "rows": [
+        "48m | 가장 가까워요 | 삼청수제비 | 한식 · 수제비 | 2번 방문",
+        "73m | 삼청동 카페 온 | 카페 | 지난 방문 없음",
+        "231m | 고성막국수 | 한식 · 막국수 | 1번 방문",
+        "463m | 삼청동 들기름막국수 전문점 본점 별관 | 한식 · 막국수 | 3번 방문"
+      ],
+      "freqTitle": false,
+      "reqs": [
+        {
+          "url": "/api/candidates",
+          "cand": 0,
+          "loc": "서울 종로구 삼청동 근처"
+        },
+        {
+          "url": "/api/candidates",
+          "cand": 0,
+          "loc": "서울 종로구 삼청동 근처"
+        },
+        {
+          "url": "/api/places?q=",
+          "loc": null,
+          "places": 8
+        },
+        {
+          "url": "/api/candidates",
+          "cand": 3,
+          "loc": "서울 종로구 삼청동 근처"
+        },
+        {
+          "url": "/api/places?q=",
+          "loc": null,
+          "places": 8
+        },
+        {
+          "url": "/api/candidates",
+          "cand": 3,
+          "loc": "서울 종로구 삼청동 근처"
+        }
+      ]
+    },
+    "empty": {
+      "url": "/register-confirm?mode=find-place",
+      "rows": [
+        "48m | 가장 가까워요 | 삼청수제비 | 한식 · 수제비 | 2번 방문",
+        "73m | 삼청동 카페 온 | 카페 | 지난 방문 없음",
+        "231m | 고성막국수 | 한식 · 막국수 | 1번 방문",
+        "463m | 삼청동 들기름막국수 전문점 본점 별관 | 한식 · 막국수 | 3번 방문"
+      ],
+      "freqTitle": false,
+      "reqs": [
+        {
+          "url": "/api/candidates",
+          "cand": 0,
+          "loc": null
+        },
+        {
+          "url": "/api/candidates",
+          "cand": 0,
+          "loc": null
+        },
+        {
+          "url": "/api/places?q=",
+          "loc": null,
+          "places": 8
+        },
+        {
+          "url": "/api/candidates",
+          "cand": 3,
+          "loc": "서울 종로구 삼청동 근처"
+        },
+        {
+          "url": "/api/places?q=",
+          "loc": null,
+          "places": 8
+        },
+        {
+          "url": "/api/candidates",
+          "cand": 3,
+          "loc": "서울 종로구 삼청동 근처"
+        }
+      ]
+    }
+  },
+  "changePath": {
+    "url": "/register-confirm/v1",
+    "current": "을지면옥\n지금 식당",
+    "rows": [
+      "269m | 가장 가까워요 | 하동관 | 한식 · 곰탕 | 1번 방문",
+      "664m | 삼청동 들기름막국수 전문점 본점 별관 | 한식 · 막국수 | 3번 방문",
+      "675m | 북촌손만두 삼청동 본점 별관 | 한식 · 만두 | 1번 방문"
+    ],
+    "findPlace": {
+      "url": "/register-confirm/v1?mode=find-place",
+      "rows": [
+        "269m | 가장 가까워요 | 하동관 | 한식 · 곰탕 | 1번 방문",
+        "664m | 삼청동 들기름막국수 전문점 본점 별관 | 한식 · 막국수 | 3번 방문",
+        "675m | 북촌손만두 삼청동 본점 별관 | 한식 · 만두 | 1번 방문",
+        "892m | 부촌육회 | 한식 · 육회 | 1번 방문",
+        "1.1km | 삼청수제비 | 한식 · 수제비 | 2번 방문",
+        "1.1km | 삼청동 카페 온 | 카페 | 지난 방문 없음",
+        "1.2km | 고성막국수 | 한식 · 막국수 | 1번 방문"
+      ]
+    }
+  },
+  "changeNoOthers": {
+    "url": "/register-confirm/v1?state=change-no-others",
+    "note": "근처에 다른 식당이 없어요. 이름으로 찾아보세요",
+    "search": true,
+    "cand": 0
+  }
+}

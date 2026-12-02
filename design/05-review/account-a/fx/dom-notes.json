@@ -1,0 +1,74 @@
+{
+  "band-close@mobile": {
+    "html": "",
+    "children": 0,
+    "rect": {
+      "x": 325,
+      "y": 188,
+      "width": 48,
+      "height": 48,
+      "top": 188,
+      "right": 373,
+      "bottom": 236,
+      "left": 325
+    }
+  },
+  "erase-warning-body:signed-in@mobile": {
+    "bodyClass": "seed-content-dialog__body seed-content-dialog__body--size_medium risk-dialog__body",
+    "scrollTop": 0,
+    "scrollHeight": 494,
+    "clientHeight": 494,
+    "overflowAttr": null,
+    "scrolledAttr": null,
+    "linkTop": 606.75,
+    "linkBottom": 625.75,
+    "bodyBottom": 645.75
+  },
+  "erase-warning-body:signed-in-sync-pending@mobile": {
+    "bodyClass": "seed-content-dialog__body seed-content-dialog__body--size_medium risk-dialog__body",
+    "scrollTop": 118,
+    "scrollHeight": 656,
+    "clientHeight": 537,
+    "overflowAttr": "",
+    "scrolledAttr": "",
+    "linkTop": 628.90625,
+    "linkBottom": 647.90625,
+    "bodyBottom": 667.59375
+  },
+  "band-close@mobile-min": {
+    "html": "",
+    "children": 0,
+    "rect": {
+      "x": 295,
+      "y": 180,
+      "width": 48,
+      "height": 52,
+      "top": 180,
+      "right": 343,
+      "bottom": 232,
+      "left": 295
+    }
+  },
+  "erase-warning-body:signed-in@mobile-min": {
+    "bodyClass": "seed-content-dialog__body seed-content-dialog__body--size_medium risk-dialog__body",
+    "scrollTop": 49,
+    "scrollHeight": 551,
+    "clientHeight": 502,
+    "overflowAttr": "",
+    "scrolledAttr": "",
+    "linkTop": 588.5,
+    "linkBottom": 607.5,
+    "bodyBottom": 628
+  },
+  "erase-warning-body:signed-in-sync-pending@mobile-min": {
+    "bodyClass": "seed-content-dialog__body seed-content-dialog__body--size_medium risk-dialog__body",
+    "scrollTop": 211,
+    "scrollHeight": 713,
+    "clientHeight": 502,
+    "overflowAttr": "",
+    "scrolledAttr": "",
+    "linkTop": 588.5,
+    "linkBottom": 607.5,
+    "bodyBottom": 628
+  }
+}

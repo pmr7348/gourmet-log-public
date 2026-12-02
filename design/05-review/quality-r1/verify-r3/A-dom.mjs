@@ -1,0 +1,11 @@
+import { createRequire } from "module";
+const require = createRequire("~/Downloads/Gourmet Log/package.json");
+const { chromium } = require("playwright");
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+await page.goto("http://localhost:5279/login?state=default", { waitUntil: "networkidle" });
+await page.click('[data-testid="login-kakao"]'); await page.waitForTimeout(800);
+console.log(await page.evaluate(() => { const d = document.querySelector('[data-testid="app-soon-dialog"]'); const walk = (e, dep) => dep > 6 ? "" : `${"  ".repeat(dep)}${e.tagName.toLowerCase()}.${(e.className && e.className.baseVal === undefined ? e.className : "").toString().split(" ").slice(0,3).join(".")} ${e.getAttribute("data-testid")||""} ${Math.round(e.getBoundingClientRect().y)}-${Math.round(e.getBoundingClientRect().bottom)}\n` + Array.from(e.children).map((c) => walk(c, dep + 1)).join(""); return walk(d, 0); }));
+await page.goto("http://localhost:5279/scan?state=done-first-saved", { waitUntil: "networkidle" }); await page.waitForTimeout(800);
+console.log(await page.evaluate(() => { const d = document.querySelector('.seed-callout, [class*="callout"]'); const walk = (e, dep) => dep > 7 ? "" : `${"  ".repeat(dep)}${e.tagName.toLowerCase()}.${(typeof e.className==="string"?e.className:"").split(" ").slice(0,3).join(".")} ${e.getAttribute("data-testid")||""} y${Math.round(e.getBoundingClientRect().y)}-${Math.round(e.getBoundingClientRect().bottom)} x${Math.round(e.getBoundingClientRect().x)}\n` + Array.from(e.children).map((c) => walk(c, dep + 1)).join(""); return d ? walk(d, 0) : "no callout"; }));
+await browser.close();

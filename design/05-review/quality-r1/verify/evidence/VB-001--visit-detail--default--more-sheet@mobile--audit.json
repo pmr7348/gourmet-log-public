@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "VB-001",
+  "phase": "audit",
+  "screen": "visit-detail",
+  "state": "default",
+  "overlay": "more-sheet",
+  "url": "/visit-detail?state=default",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:2d3239d269922f8c1852a94937e19be653227a21c1b4c021b9b228a1c07cf02d",
+  "measuredAt": "2026-11-08T05:34:37.961Z",
+  "screenshot": "design/04-build/evidence/VB-001--visit-detail--default--more-sheet@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=more-sheet]",
+      "index": 0,
+      "tag": "div.seed-bottom-sheet__content.seed-bottom-sheet__content--headerAlign_left",
+      "text": "이 방문 고치기 식당 바꾸기 지우기",
+      "disabled": false,
+      "rect": {
+        "x": 0,
+        "y": 638,
+        "width": 390,
+        "height": 206
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Bold",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 6,
+            "y": 741
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 394,
+            "y": 741
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    },
+    {
+      "selector": "[data-testid=more-sheet] .seed-bottom-sheet__handle, [data-testid=more-sheet] [class*=handle]",
+      "index": 0,
+      "tag": "div.seed-bottom-sheet-handle__root",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 177,
+        "y": 644,
+        "width": 36,
+        "height": 4
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "div.seed-bottom-sheet-handle__root",
+      "backgroundColor": "rgb(220, 222, 227)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-bottom-sheet__content.seed-bottom-sheet__content--headerAlign_left"
+      },
+      "surface": "rgb(220, 222, 227)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 183,
+            "y": 646
+          },
+          "rgb": "rgb(220, 222, 227)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 173,
+            "y": 646
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 12.08,
+        "surfaceOnBackdrop": 1.32,
+        "pixelSurfaceOnBackdrop": 1.32
+      }
+    },
+    {
+      "selector": "[data-testid=more-sheet] .seed-bottom-sheet__handle, [data-testid=more-sheet] [class*=handle]",
+      "index": 1,
+      "tag": "div.seed-bottom-sheet-handle__touchArea",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 173,
+        "y": 624,
+        "width": 44,
+        "height": 44
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "div.seed-bottom-sheet-handle__touchArea",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(220, 222, 227)",
+        "from": "div.seed-bottom-sheet-handle__root"
+      },
+      "surface": "rgb(220, 222, 227)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 179,
+            "y": 646
+          },
+          "rgb": "rgb(220, 222, 227)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 169,
+            "y": 646
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 12.08,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.32
+      }
+    },
+    {
+      "selector": "[data-testid=more-sheet] span:text-is('이 방문')",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t3Bold",
+      "text": "이 방문",
+      "disabled": false,
+      "rect": {
+        "x": 16,
+        "y": 638,
+        "width": 358,
+        "height": 22
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.seed-bottom-sheet__content.seed-bottom-sheet__content--headerAlign_left"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 22,
+            "y": 649
+          },
+          "rgb": "rgb(127, 122, 113)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 12,
+            "y": 649
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.68,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.19
+      }
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+/* 모션 체계 (design-rules 6절이 SSOT) — 시간은 --seed-duration-d1~d6, 이징은 --seed-timing-function-* 토큰만.
+   d1 50 눌림 켜짐 · d2 100 나감/구분선/reduced · d3 150 크로스페이드/복귀 · d4 200 돌아가기/접힘 · d5 250 들어가기/쪽 · d6 300 */
+
+@keyframes mo-fade-in {
+  from { opacity: 0; }
+}
+@keyframes mo-fade-out {
+  to { opacity: 0; }
+}
+@keyframes mo-rise-in {
+  from { opacity: 0; transform: translate3d(0, var(--seed-dimension-x2), 0); }
+}
+@keyframes mo-rise-in-x1 {
+  from { opacity: 0; transform: translate3d(0, var(--seed-dimension-x1), 0); }
+}
+
+/* ── 6-4 화면 전환 (View Transition) ───────────────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-nav="push"]::view-transition-old(root) {
+  animation: vt-push-old var(--seed-duration-d5) var(--seed-timing-function-enter) both;
+}
+html[data-nav="push"]::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-push-new var(--seed-duration-d5) var(--seed-timing-function-enter) both;
+}
+html[data-nav="pop"]::view-transition-old(root) {
+  z-index: 2;
+  animation: vt-pop-old var(--seed-duration-d4) var(--seed-timing-function-exit) both;
+}
+html[data-nav="pop"]::view-transition-new(root) {
+  animation: vt-pop-new var(--seed-duration-d4) var(--seed-timing-function-exit) both;
+}
+html[data-nav="replace"]::view-transition-old(root) {
+  animation: mo-fade-out var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+html[data-nav="replace"]::view-transition-new(root) {
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+/* 소개 쪽 넘김 — 들어오는 쪽은 d5 · enter(이동 x6 은 .page-in), 나가는 쪽은 d3 (6-12 · rv-r2-62) */
+html[data-nav="replace"][data-vt="page"]::view-transition-new(root) {
+  animation-duration: var(--seed-duration-d5);
+  animation-timing-function: var(--seed-timing-function-enter);
+}
+/* 하단 바 높이가 바뀌는 제자리 교체 — 높이는 d4 · exit, 안의 덩어리는 d3 로 겹쳐 바뀐다 (6-7 ③ · rv-r2-23) */
+html[data-vt="bar"]::view-transition-group(vt-bottom-bar) {
+  animation-duration: var(--seed-duration-d4);
+  animation-timing-function: var(--seed-timing-function-exit);
+  z-index: 3;
+}
+html[data-vt="bar"]::view-transition-old(vt-bottom-bar),
+html[data-vt="bar"]::view-transition-new(vt-bottom-bar) {
+  animation-duration: var(--seed-duration-d3);
+  animation-timing-function: var(--seed-timing-function-easing);
+}
+/* 상단 · 하단 바는 전환 중 제자리 — 바뀌는 글자만 d3 로 겹쳐 페이드 (6-4 · rv-r2-29) */
+/* 도착 화면에 같은 종류의 바가 없으면(이름이 짝을 못 찾으면) 떠나는 바는 빨리 사라진다 — 새 화면 위에 잔상으로 남지 않게 (rv-r2-46) */
+::view-transition-old(vt-top-bar):only-child,
+::view-transition-old(vt-bottom-bar):only-child {
+  animation: mo-fade-out var(--seed-duration-d2) var(--seed-timing-function-easing) both;
+}
+::view-transition-group(vt-top-bar),
+::view-transition-group(vt-bottom-bar) {
+  animation-duration: var(--seed-duration-d3);
+  animation-timing-function: var(--seed-timing-function-easing);
+  z-index: 3;
+}
+@keyframes vt-push-new {
+  from { transform: translate3d(100%, 0, 0); }
+}
+@keyframes vt-push-old {
+  to { transform: translate3d(-25%, 0, 0); filter: brightness(0.8); }
+}
+@keyframes vt-pop-old {
+  to { transform: translate3d(100%, 0, 0); }
+}
+@keyframes vt-pop-new {
+  from { transform: translate3d(-25%, 0, 0); filter: brightness(0.8); }
+}
+/* View Transition 이 없는 브라우저 — 방향 없이 d3 페이드 */
+html[data-fallback-fade] #root > * {
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+
+/* ── 6-6 로딩 — 뼈대는 200ms 지난 뒤에만 보이고, 본문은 d3 페이드 ───── */
+html[data-skeleton-wait] .seed-skeleton {
+  visibility: hidden;
+}
+html[data-body-fade] .app-frame__body > :not(.screen-top-bar):not(.top-sentinel) {
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+
+/* 제자리 갱신 — 바뀐 덩어리만 d3 로 겹쳐 나타난다 (6-7 · rv-r2-23). 사진 · 본문 전체는 건드리지 않는다 */
+.swap-in {
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+
+/* 사진 자리는 종이색 바탕을 먼저 깔고, 사진은 다 받아지면 d3 로 나타난다 — 그림이 바탕 없이 툭 붙지 않게 (rv-r2-19) */
+[data-photo-slot="photo"] .seed-image-frame__content {
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+[data-photo-slot="photo"] .seed-image-frame__content:not([data-loading-state="loaded"]) {
+  opacity: 0;
+}
+
+/* ── 6-10 눌림 시간표 — 켜짐 d1 · 복귀 d3 ───────────────────────── */
+.press,
+.row-press,
+.kakao-login,
+.notif-toggle {
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.press:active,
+.row-press:active,
+.kakao-login:active,
+.notif-toggle:active {
+  transition-duration: var(--seed-duration-d1);
+  transition-timing-function: var(--seed-timing-function-enter);
+}
+/* 눌림 켜짐 d1 — 바탕이 바뀌는 층에서 바로 건다. 마우스 포인터는 올려 둔 순간부터 SEED 가 눌림 색을 칠하므로(:hover) 눌림 전에 시작한 d3 변화가 눌린 뒤까지 이어지지 않게 :hover 에도 같이 건다 (6-10 · rv-r2-30).
+   SEED 버튼 transition 은 [바탕 · 크기 · 윤곽] 세 칸이고 칩은 [바탕 · 글자 · 선 · 그림자 · 윤곽 · 크기] 여섯 칸이라 칸마다 따로 적는다(짧게 적으면 시간이 되풀이돼 칸이 어긋난다) */
+.seed-action-button.seed-action-button:is(:hover, :active, [data-active]) {
+  transition-duration: var(--seed-duration-d1), var(--seed-duration-pressed-scale), var(--seed-duration-d3);
+  transition-timing-function: var(--seed-timing-function-enter), var(--seed-timing-function-pressed-scale), var(--seed-timing-function-easing);
+}
+.seed-chip__root.seed-chip__root:is(:hover, :active, [data-active]) {
+  transition-duration: var(--seed-duration-d1), var(--seed-duration-d1), var(--seed-duration-d1), var(--seed-duration-d1), var(--seed-duration-d3), var(--seed-duration-pressed-scale);
+  transition-timing-function: var(--seed-timing-function-enter), var(--seed-timing-function-enter), var(--seed-timing-function-enter), var(--seed-timing-function-enter), var(--seed-timing-function-easing), var(--seed-timing-function-pressed-scale);
+}
+/* 종이 바탕 위 투명 부품(ghost)의 눌림 바탕은 한 단계 진한 종이 */
+.seed-action-button.seed-action-button--variant_ghost:is(:active, [data-active]) {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+/* 칩은 눌렀다는 것이 더 또렷해야 한다 — 종이(#FFFDF8)와 한 단계(#EBE7DE)는 대비 1.2:1 이라 두 단계 진한 종이로 (rv-r2-30) */
+.seed-chip__root.seed-chip__root--variant_outline:is(:active, [data-active]),
+.seed-chip__root.seed-chip__root--variant_outlineStrong:not([data-checked]):is(:active, [data-active]) {
+  background: var(--op-paper-strong);
+}
+
+/* ── 6-5 토스트 — 아래에서 x2 올라오며 d3, 사라짐 d2 ───────────────── */
+.seed-snackbar__root.seed-snackbar__root {
+  --seed-enter-translate-y: var(--seed-dimension-x2);
+  --seed-enter-scale: 1;
+  --seed-exit-scale: 1;
+}
+
+/* ── 6-9 상단 바 — 구분선 d2 · 바 제목 d3 ──────────────────────── */
+.screen-top-bar::after {
+  transition: background-color var(--seed-duration-d2) var(--seed-timing-function-easing);
+}
+.screen-top-bar__title > * {
+  animation: mo-rise-in-x1 var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+/* 사진 상세: 사진 아랫면이 바 아랫면에 닿기 전 마지막 x14 구간을 스크롤에 연동한다.
+   진행(0 → 1)은 ScreenTopBar 가 스크롤마다 아래 요소의 style 에 직접 쓴다 (종이 바탕 · 원형 바탕 · 아이콘 이동) */
+.screen-top-bar[data-variant="photo-detail"] {
+  background: var(--seed-color-bg-transparent);
+}
+.screen-top-bar__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--seed-color-bg-layer-default);
+  opacity: 0;
+  pointer-events: none;
+}
+.screen-top-bar[data-variant="photo-detail"] .screen-top-bar__row {
+  position: relative;
+}
+
+/* ── 6-8 메뉴 줄 지움 · 더함 — 투명도 + 높이 펼침/접힘 ─────────────── */
+.line-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-enter), opacity var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+.line-wrap > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.line-wrap[data-entering="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.line-wrap[data-leaving="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-exit), grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-exit) var(--seed-duration-d2);
+}
+
+/* ── 6-12 쪽 넘김 · 로딩 → 결과 · 진행 막대 ─────────────────────── */
+/* 쪽 넘김은 이동만 — 투명도는 crossfade(View Transition)가 지난 쪽과 겹쳐 맡는다 (빈 프레임 없음 · rv-r2-26) */
+@keyframes mo-page-in {
+  from { transform: translate3d(var(--seed-dimension-x6), 0, 0); }
+}
+@keyframes mo-page-in-back {
+  from { transform: translate3d(calc(var(--seed-dimension-x6) * -1), 0, 0); }
+}
+.page-in {
+  animation: mo-page-in var(--seed-duration-d5) var(--seed-timing-function-enter) both;
+}
+.page-in[data-dir="back"] {
+  animation-name: mo-page-in-back;
+}
+.result-in {
+  animation: mo-rise-in var(--seed-duration-d3) var(--seed-timing-function-enter) backwards;
+}
+.thumb-fly {
+  /* backwards — 끝난 뒤 transform · opacity 를 남기지 않는다 (남으면 안의 크게 보기 창이 이 상자에 갇힌다 · rv-r2-05) */
+  animation: mo-fly var(--seed-duration-d5) var(--seed-timing-function-enter-expressive) backwards;
+}
+@keyframes mo-fly {
+  from { opacity: 0; transform: translate3d(0, var(--seed-dimension-x6), 0) scale(1.4); }
+}
+.scanline-band {
+  display: none;
+}
+
+/* ── 6-13 영수증 촬영 ───────────────────────────────────────── */
+.camera-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--seed-color-bg-layer-default);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.camera-flash[data-on="true"] {
+  opacity: 1;
+  transition-duration: var(--seed-duration-d1);
+}
+.camera-video {
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+.camera-hint-in {
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) var(--seed-duration-d2) both;
+}
+/* 브래킷은 프레임 바깥쪽 x2 에서 제자리로 한 번 조여든다 */
+.camera-bracket--tl { animation: mo-bracket-tl var(--seed-duration-d5) var(--seed-timing-function-enter) 1 both; }
+.camera-bracket--tr { animation: mo-bracket-tr var(--seed-duration-d5) var(--seed-timing-function-enter) 1 both; }
+.camera-bracket--bl { animation: mo-bracket-bl var(--seed-duration-d5) var(--seed-timing-function-enter) 1 both; }
+.camera-bracket--br { animation: mo-bracket-br var(--seed-duration-d5) var(--seed-timing-function-enter) 1 both; }
+@keyframes mo-bracket-tl { from { transform: translate(calc(var(--seed-dimension-x2) * -1), calc(var(--seed-dimension-x2) * -1)); opacity: 0; } }
+@keyframes mo-bracket-tr { from { transform: translate(var(--seed-dimension-x2), calc(var(--seed-dimension-x2) * -1)); opacity: 0; } }
+@keyframes mo-bracket-bl { from { transform: translate(calc(var(--seed-dimension-x2) * -1), var(--seed-dimension-x2)); opacity: 0; } }
+@keyframes mo-bracket-br { from { transform: translate(var(--seed-dimension-x2), var(--seed-dimension-x2)); opacity: 0; } }
+.shutter-inner {
+  transition: scale var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.shutter:active .shutter-inner {
+  scale: 0.9;
+  transition-duration: var(--seed-duration-d1);
+  transition-timing-function: var(--seed-timing-function-pressed-scale);
+}
+
+/* ── 6-14 움직임 줄이기 — 이동 · 크기만 끄고 투명도는 d2 로 남긴다. 시간을 0.01ms 로 일괄 줄이지 않는다 ─ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+  }
+  /* 시트 · 확인 창 어둠 · 본문 교체(로딩 → 본문 · 완료 교체)도 d2 (rv-r2-24) */
+  .seed-bottom-sheet__backdrop,
+  .seed-content-dialog__backdrop {
+    animation-duration: var(--seed-duration-d2) !important;
+  }
+  html[data-body-fade] .app-frame__body > :not(.screen-top-bar):not(.top-sentinel),
+  .swap-in {
+    animation-duration: var(--seed-duration-d2) !important;
+  }
+  [data-photo-slot="photo"] .seed-image-frame__content {
+    transition-duration: var(--seed-duration-d2);
+  }
+  /* 화면 전환: 방향 없이 d2 페이드 */
+  html[data-nav]::view-transition-old(root),
+  html[data-nav]::view-transition-new(root) {
+    animation-duration: var(--seed-duration-d2) !important;
+    animation-timing-function: var(--seed-timing-function-easing) !important;
+  }
+  html[data-nav]::view-transition-new(root) {
+    animation-name: mo-fade-in !important;
+  }
+  html[data-nav]::view-transition-old(root) {
+    animation-name: mo-fade-out !important;
+  }
+  html[data-vt="bar"]::view-transition-group(vt-bottom-bar),
+  html[data-vt="bar"]::view-transition-old(vt-bottom-bar),
+  html[data-vt="bar"]::view-transition-new(vt-bottom-bar) {
+    animation-duration: var(--seed-duration-d2) !important;
+    animation-timing-function: var(--seed-timing-function-easing) !important;
+  }
+  /* 시트 · 확인 창 · 토스트 — 이동 없이 투명도 d2 */
+  .seed-bottom-sheet__content:is([data-state="open"], [data-open]),
+  .seed-content-dialog__content:is([data-state="open"], [data-open]),
+  .seed-snackbar__root.seed-snackbar__root {
+    --seed-enter-translate-y: 0px;
+    --seed-enter-scale: 1;
+    animation-name: mo-fade-in !important;
+    animation-duration: var(--seed-duration-d2) !important;
+    transform: none !important;
+  }
+  .seed-bottom-sheet__content:not(:is([data-state="open"], [data-open])),
+  .seed-content-dialog__content:not(:is([data-state="open"], [data-open])),
+  .seed-snackbar__root:not([data-open]) {
+    --seed-exit-translate-y: 0px;
+    --seed-exit-scale: 1;
+    animation-name: mo-fade-out !important;
+    animation-duration: var(--seed-duration-d2) !important;
+    transform: none !important;
+  }
+  /* 눌림 크기 줄임 끔 · 색 즉시 */
+  :root {
+    --seed-scale-s95: 1;
+    --seed-scale-s97: 1;
+    --seed-scale-s98: 1;
+  }
+  .seed-action-button,
+  .seed-chip__root,
+  .press,
+  .row-press,
+  .kakao-login,
+  .notif-toggle {
+    transition: none !important;
+    scale: 1 !important;
+  }
+  .screen-top-bar::after {
+    transition: none;
+  }
+  /* 이동 · 크기는 끄고 투명도만 */
+  .screen-top-bar__title > *,
+  .result-in,
+  .camera-bracket--tl,
+  .camera-bracket--tr,
+  .camera-bracket--bl,
+  .camera-bracket--br,
+  .page-in,
+  .page-in[data-dir="back"],
+  .thumb-fly {
+    animation-name: mo-fade-in !important;
+    animation-duration: var(--seed-duration-d2) !important;
+  }
+  .line-wrap,
+  .line-wrap[data-leaving="true"] {
+    grid-template-rows: 1fr;
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing) !important;
+  }
+  .line-wrap[data-entering="true"] {
+    grid-template-rows: 1fr;
+  }
+  .shutter:active .shutter-inner {
+    scale: 1;
+  }
+  .camera-flash,
+  .camera-flash[data-on="true"] {
+    transition-duration: var(--seed-duration-d2);
+  }
+  .camera-hint-in,
+  .camera-video {
+    animation-duration: var(--seed-duration-d2);
+  }
+  .bar-fill {
+    transition: none;
+  }
+  /* 반복 움직임: 부품별 정지 모습 */
+  .seed-skeleton:after {
+    animation: none !important;
+    display: none;
+    background-image: none !important;
+  }
+  /* 빛 띠 없는 고정 바탕(bg-neutral-weak 면) — 요소 자체의 그라데이션도 없앤다 (6-14 · rv-r2-57) */
+  .seed-skeleton.seed-skeleton,
+  .seed-skeleton--tone_neutral.seed-skeleton--tone_neutral,
+  .seed-skeleton--tone_magic.seed-skeleton--tone_magic {
+    background-image: none !important;
+    background-color: var(--seed-color-bg-neutral-weak) !important;
+  }
+  .seed-progress-circle__root[data-progress-state="indeterminate"] {
+    animation: none !important;
+  }
+  .seed-progress-circle__range[data-progress-state="indeterminate"] {
+    animation: none !important;
+    stroke-dasharray: 36 100 !important;
+  }
+  .scanline {
+    animation: none;
+    opacity: 0;
+  }
+  .scanline-band {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 38%;
+    height: 24%;
+    background: var(--seed-color-bg-neutral-weak-alpha);
+    pointer-events: none;
+    animation: mo-fade-in var(--seed-duration-d2) var(--seed-timing-function-easing) both;
+  }
+}
+
+/* ── 16-4 평가 이유 줄 — 나타남 d4 · enter / 사라짐 투명도 d2 → 높이 d4 · exit / 평가 바꿈 칩 묶음 겹침 d3 ───────── */
+.reasons-wrap[data-armed="true"] {
+  transition: height var(--seed-duration-d4) var(--seed-timing-function-enter), opacity var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+.reasons-wrap[data-armed="true"][data-shrink="true"] {
+  transition-timing-function: var(--seed-timing-function-exit);
+}
+.reasons-wrap[data-moving="true"] {
+  overflow: hidden;
+}
+.reasons-wrap[data-open="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.reasons-wrap[data-armed="true"][data-open="false"] {
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-exit), height var(--seed-duration-d4) var(--seed-timing-function-exit) var(--seed-duration-d2);
+}
+.reasons-chips--ghost {
+  animation: mo-fade-out var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+/* 켜질 때 체크 슬롯 폭 · 투명도 d3 · easing (16-4) — 켜진 칩 폭이 서서히 늘어 뒤 칩이 튀지 않는다 */
+.seed-chip__root.reason-chip .reason-chip__check {
+  transition: width var(--seed-duration-d3) var(--seed-timing-function-easing), padding-left var(--seed-duration-d3) var(--seed-timing-function-easing), opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seed-chip__root.reason-chip .reason-chip__check {
+    transition: none;
+  }
+}
+/* 이유 칩 눌림 — 종이 위 투명 부품이라 SEED 기본 눌림 면이 안 보여 한 단계 진한 종이 면으로 (켜짐 · 꺼짐 같음) */
+.seed-chip__root.seed-chip__root--variant_outlineWeak:is(:active, [data-active]) {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reasons-wrap[data-armed="true"],
+  .reasons-wrap[data-armed="true"][data-open="false"] {
+    transition: opacity var(--seed-duration-d2) linear;
+  }
+  .reasons-chips--ghost {
+    animation: none;
+    display: none;
+  }
+}

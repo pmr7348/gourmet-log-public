@@ -1,0 +1,875 @@
+{
+  "tool": "measure",
+  "tag": "V3D-map",
+  "phase": "audit",
+  "screen": "map",
+  "state": "default",
+  "overlay": null,
+  "url": "/map?state=default",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "measuredAt": "2026-11-08T11:01:14.481Z",
+  "screenshot": "design/04-build/evidence/V3D-map--map--default@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-map-label]",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t2Bold",
+      "text": "삼청동",
+      "disabled": false,
+      "rect": {
+        "x": 212.1,
+        "y": 73,
+        "width": 36,
+        "height": 16
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 218.1,
+            "y": 81
+          },
+          "rgb": "rgb(206, 176, 136)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 208.1,
+            "y": 81
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 2.03
+      }
+    },
+    {
+      "selector": "[data-map-label]",
+      "index": 1,
+      "tag": "span.seed-text.seed-text--textStyle_t2Bold",
+      "text": "북촌",
+      "disabled": false,
+      "rect": {
+        "x": 291.9,
+        "y": 155.6,
+        "width": 24,
+        "height": 16
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 297.9,
+            "y": 163.6
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 287.9,
+            "y": 163.6
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-map-label]",
+      "index": 2,
+      "tag": "span.seed-text.seed-text--textStyle_t2Bold",
+      "text": "광화문",
+      "disabled": false,
+      "rect": {
+        "x": 58.2,
+        "y": 74.6,
+        "width": 36,
+        "height": 16
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 64.2,
+            "y": 82.6
+          },
+          "rgb": "rgb(107, 101, 91)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 54.2,
+            "y": 82.6
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 5.68
+      }
+    },
+    {
+      "selector": "[data-map-label]",
+      "index": 3,
+      "tag": "span.seed-text.seed-text--textStyle_t2Bold",
+      "text": "명동",
+      "disabled": false,
+      "rect": {
+        "x": 135.8,
+        "y": 505.9,
+        "width": 24,
+        "height": 16
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 141.8,
+            "y": 513.9
+          },
+          "rgb": "rgb(107, 101, 113)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 131.8,
+            "y": 513.9
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 5.55
+      }
+    },
+    {
+      "selector": "[data-map-label]",
+      "index": 4,
+      "tag": "span.seed-text.seed-text--textStyle_t2Regular",
+      "text": "종로",
+      "disabled": false,
+      "rect": {
+        "x": 64.2,
+        "y": 205.1,
+        "width": 24,
+        "height": 16
+      },
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 70.2,
+            "y": 213.1
+          },
+          "rgb": "rgb(107, 101, 91)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 60.2,
+            "y": 213.1
+          },
+          "rgb": "rgb(226, 220, 208)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.23
+      }
+    },
+    {
+      "selector": "[data-map-label]",
+      "index": 5,
+      "tag": "span.seed-text.seed-text--textStyle_t2Regular",
+      "text": "을지로",
+      "disabled": false,
+      "rect": {
+        "x": 290.9,
+        "y": 406.7,
+        "width": 36,
+        "height": 16
+      },
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 296.9,
+            "y": 414.7
+          },
+          "rgb": "rgb(107, 101, 91)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 286.9,
+            "y": 414.7
+          },
+          "rgb": "rgb(216, 208, 195)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.77
+      }
+    },
+    {
+      "selector": "[data-map-label]",
+      "index": 6,
+      "tag": "span.seed-text.seed-text--textStyle_t2Regular",
+      "text": "세종대로",
+      "disabled": false,
+      "rect": {
+        "x": 25.9,
+        "y": 279.2,
+        "width": 16,
+        "height": 48
+      },
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 29.9,
+            "y": 303.2
+          },
+          "rgb": "rgb(251, 249, 244)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 21.9,
+            "y": 303.2
+          },
+          "rgb": "rgb(216, 208, 195)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.45
+      }
+    },
+    {
+      "selector": "[data-map-label]",
+      "index": 7,
+      "tag": "span.seed-text.seed-text--textStyle_t2Regular",
+      "text": "청계천로",
+      "disabled": false,
+      "rect": {
+        "x": 206.1,
+        "y": 296,
+        "width": 48,
+        "height": 16
+      },
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 212.1,
+            "y": 304
+          },
+          "rgb": "rgb(123, 105, 91)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 202.1,
+            "y": 304
+          },
+          "rgb": "rgb(235, 231, 222)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.24
+      }
+    },
+    {
+      "selector": "[data-testid=pin-name-bubble]",
+      "index": 0,
+      "tag": "div.seed-box",
+      "text": "을지면옥",
+      "disabled": false,
+      "rect": {
+        "x": 223.8,
+        "y": 332.1,
+        "width": 70,
+        "height": 24
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Bold",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 229.8,
+            "y": 344.1
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 219.8,
+            "y": 344.1
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=pin-name-bubble]",
+      "index": 1,
+      "tag": "div.seed-box",
+      "text": "삼청동 들기…",
+      "disabled": false,
+      "rect": {
+        "x": 186,
+        "y": 190.9,
+        "width": 99.6,
+        "height": 24
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Bold",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 192,
+            "y": 202.9
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 182,
+            "y": 202.9
+          },
+          "rgb": "rgb(216, 208, 195)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.5
+      }
+    },
+    {
+      "selector": "[data-testid=pin-name-bubble]",
+      "index": 2,
+      "tag": "div.seed-box",
+      "text": "삼청수제비",
+      "disabled": false,
+      "rect": {
+        "x": 174.3,
+        "y": 96.7,
+        "width": 83,
+        "height": 24
+      },
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Bold",
+      "backgroundColor": "rgb(255, 253, 248)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 180.3,
+            "y": 108.7
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 170.3,
+            "y": 108.7
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": "[data-testid^=map-pin-] > :last-child",
+      "index": 0,
+      "tag": "div.seed-box",
+      "text": "3",
+      "disabled": false,
+      "rect": {
+        "x": 242.8,
+        "y": 368.1,
+        "width": 32,
+        "height": 32
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 248.8,
+            "y": 384.1
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 238.8,
+            "y": 384.1
+          },
+          "rgb": "rgb(251, 249, 244)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 15.46
+      }
+    },
+    {
+      "selector": "[data-testid^=map-pin-] > :last-child",
+      "index": 1,
+      "tag": "div.seed-box",
+      "text": "1",
+      "disabled": false,
+      "rect": {
+        "x": 145.1,
+        "y": 553.1,
+        "width": 24,
+        "height": 24
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 151.1,
+            "y": 565.1
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 141.1,
+            "y": 565.1
+          },
+          "rgb": "rgb(251, 249, 244)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 15.46
+      }
+    },
+    {
+      "selector": "[data-testid^=map-pin-] > :last-child",
+      "index": 2,
+      "tag": "div.seed-box",
+      "text": "1",
+      "disabled": false,
+      "rect": {
+        "x": 223.8,
+        "y": 434.9,
+        "width": 24,
+        "height": 24
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 229.8,
+            "y": 446.9
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 219.8,
+            "y": 446.9
+          },
+          "rgb": "rgb(251, 249, 244)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 15.46
+      }
+    },
+    {
+      "selector": "[data-testid^=map-pin-] > :last-child",
+      "index": 3,
+      "tag": "div.seed-box",
+      "text": "1",
+      "disabled": false,
+      "rect": {
+        "x": 145.1,
+        "y": 130.9,
+        "width": 24,
+        "height": 24
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 151.1,
+            "y": 142.9
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 141.1,
+            "y": 142.9
+          },
+          "rgb": "rgb(251, 249, 244)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 15.46
+      }
+    },
+    {
+      "selector": "[data-testid^=map-pin-] > :last-child",
+      "index": 4,
+      "tag": "div.seed-box",
+      "text": "3",
+      "disabled": false,
+      "rect": {
+        "x": 219.8,
+        "y": 226.9,
+        "width": 32,
+        "height": 32
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 225.8,
+            "y": 242.9
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 215.8,
+            "y": 242.9
+          },
+          "rgb": "rgb(251, 249, 244)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 15.46
+      }
+    },
+    {
+      "selector": "[data-testid^=map-pin-] > :last-child",
+      "index": 5,
+      "tag": "div.seed-box",
+      "text": "1",
+      "disabled": false,
+      "rect": {
+        "x": 291.1,
+        "y": 230.9,
+        "width": 24,
+        "height": 24
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 297.1,
+            "y": 242.9
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 287.1,
+            "y": 242.9
+          },
+          "rgb": "rgb(240, 237, 230)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 13.91
+      }
+    },
+    {
+      "selector": "[data-testid^=map-pin-] > :last-child",
+      "index": 6,
+      "tag": "div.seed-box",
+      "text": "2",
+      "disabled": false,
+      "rect": {
+        "x": 201.8,
+        "y": 134.7,
+        "width": 28,
+        "height": 28
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(255, 253, 248)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgb(34, 32, 28)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(34, 32, 28)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 207.8,
+            "y": 148.7
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 197.8,
+            "y": 148.7
+          },
+          "rgb": "rgb(251, 249, 244)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 14.42,
+        "pixelSurfaceOnBackdrop": 15.46
+      }
+    },
+    {
+      "selector": "[data-testid=map-plate]",
+      "index": 0,
+      "tag": "div",
+      "text": "삼청동 북촌 광화문 명동 종로 을지로 세종대로 청계천로 을지면옥 3 1 ",
+      "disabled": false,
+      "rect": {
+        "x": 1,
+        "y": 0,
+        "width": 358,
+        "height": 826.1
+      },
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "color": "rgb(107, 101, 91)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t2Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-box"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 7,
+            "y": 413.1
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 363,
+            "y": 413.1
+          },
+          "rgb": null
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.12,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": null
+      }
+    }
+  ]
+}

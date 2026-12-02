@@ -1,0 +1,3758 @@
+{
+  "schemaVersion": 1,
+  "screens": {
+    "onboarding": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ImageFrame": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PageDots": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "rhythm": {
+        "introVisualHeight": {
+          "value": "세 장 같음 · ImageFrame 4:3 · --seed-radius-r4",
+          "source": "ui-detail:M"
+        },
+        "titleStartsAtSameY": {
+          "value": "세 장 모두 그림 아래 같은 y",
+          "source": "ui-detail:D"
+        },
+        "order": {
+          "value": "그림 → 제목 → 설명 → 안심 상자 → 페이지 점 → 주 행동",
+          "source": "ui-detail:A"
+        },
+        "safetyBoxToDots": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "openPhotoSettingsGap": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        }
+      }
+    },
+    "scan": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "E"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "VStack": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ProgressBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ListItem": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ImageFrame": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PhotoSlot": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [],
+      "rhythm": {
+        "foundStripThumb": {
+          "value": "--seed-dimension-x14",
+          "source": "ui-detail:B"
+        },
+        "foundStripGap": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "summaryToStrip": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:B"
+        },
+        "stripToNeedsCheckLine": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:B"
+        },
+        "stripRadius": {
+          "value": "--seed-radius-r2",
+          "source": "ds-spec"
+        },
+        "noDottedEmptyCell": {
+          "value": "점선 칸 없음 — 사진 없는 방문은 그릇 칸",
+          "source": "ui-detail:H"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        }
+      }
+    },
+    "home": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "E"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "VisitCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A",
+              "maxLines": 2
+            },
+            "2": {
+              "slot": "day",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "summary",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "titleToSummary": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "BottomSheet": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Skeleton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "InlineBanner": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "SealStamp": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "number",
+              "value": "--op-brand",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "suffix",
+              "value": "--op-brand",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "numberToSuffix": {
+              "value": "--seed-dimension-x0_5",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "Box": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "InlineBannerLink": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "CalloutCloseButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "같은 목록 안 월 묶음 사이 간격",
+          "value": "--seed-dimension-x6",
+          "reason": "월 머리로 끊는 같은 목록(vis-01)이라 섹션 간격(x12)보다 좁게 둔다 — 카탈로그 C 는 서로 다른 섹션 기준",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "인주 도장 기울기 · 머리 아래 이중 먹선",
+          "value": "SEED 토큰에 없음(회전 -6deg · 선 2줄)",
+          "reason": "A 기록장 브랜드 표현 — 값이 토큰이 아니다",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "예시 모드 띠 — 화면 폭 가득한 바탕 띠(bg-neutral-weak + 아래 선)",
+          "value": "--seed-color-bg-neutral-weak · --seed-color-stroke-neutral-muted · --seed-dimension-x2",
+          "reason": "규칙 1·D 는 full-bleed 를 구분선으로 제한한다. 모든 화면 위에 고정으로 서는 앱 공통 띠라 폭 가득 바탕이 필요하다. 색은 화면 주 행동(먹 면)보다 약한 종이 톤",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "상단 바 높이 390 이상 x14 · 360 x12",
+          "value": "--seed-dimension-x14 / --seed-dimension-x12",
+          "reason": "360×800 에서 상단 + 하단 바 = 화면 16% 를 유지(390×844 16.1%)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (3라운드 상단 영역 — 고정 · 상태 구성은 사용자 결정 2026-11-08, 아래 값은 규칙 제안)"
+        },
+        {
+          "decision": "상단 아래 경계는 그림자가 아니라 1px 구분선",
+          "value": "--seed-color-stroke-neutral-muted",
+          "reason": "앱의 다른 선과 한 종류로 맞춤 · 종이 톤 위 그림자는 탁함",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (3라운드 상단 영역 — 고정 · 상태 구성은 사용자 결정 2026-11-08, 아래 값은 규칙 제안)"
+        },
+        {
+          "decision": "보조 띠 4종 — Callout neutral 한 줄 · t3Regular muted · 높이 48/52 · 닫기 48×48 · 한 번에 하나",
+          "value": "--seed-dimension-x12 · --seed-dimension-x2 · --seed-color-fg-neutral-muted",
+          "reason": "기존 확인 필요 묶음보다 약한 위계(독촉 금지) — 카탈로그에 보조 띠 룰 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "360×800 접는 규칙 — 첫 방문 카드 아랫면 ≤ 화면 높이 − 하단 바 80(= x13 + x3 + x4)",
+          "value": "y ≤ 720",
+          "reason": "pc-79 의 수치화 — 띠만 접고 닫은 것으로 세지 않는다",
+          "source": "prd",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "띠 사라짐 모션 d2 투명도 → d4 높이 접힘(exit), 나타남은 첫 그림에 포함",
+          "value": "--seed-duration-d2 · --seed-duration-d4",
+          "reason": "6-8 나감과 같은 값 — 새 시간 단계 없음",
+          "source": "ds-spec",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "변경 안내 띠 — 17-2 보조 띠와 같은 문법에 구분 셋(1px 안쪽 선 · 글 먹 · 「보기」 밑줄)",
+          "value": "--seed-color-stroke-neutral-muted · --seed-color-fg-neutral · --seed-dimension-x12",
+          "reason": "날짜가 있는 공지를 권유 · 안내 띠와 구분하되 브랜드색 · 위험색 · 굵은 글을 쓰지 않는다 — 카탈로그에 보조 띠 룰 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (f8-07 2026-12-02)"
+        }
+      ],
+      "rhythm": {
+        "skeletonMatchesLayout": {
+          "value": "앱 머리 · 월 머리 줄 · 타임라인 선·점 · 하단 올리기 바는 로딩에도 실물, 뼈대는 실제 행과 같은 크기·개수",
+          "source": "ui-detail:E"
+        },
+        "needsCheckRowBadge": {
+          "value": "needs-check 보기에서는 행 배지 없음",
+          "source": "ui-detail:K"
+        },
+        "emptyTotalHidden": {
+          "value": "빈 기록함에서 합계 숨김",
+          "source": "ui-detail:K"
+        },
+        "warningBannerOrder": {
+          "value": "제목 줄 아래 · 확인 필요 상자 위",
+          "source": "ui-detail:A"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "saveBlockedWarning": {
+          "value": "제목(t4Bold fg-critical) → 본문 x1 → 도움 줄(muted) x2 → 링크(t3Bold 밑줄) x2, 글 칸 같은 시작선",
+          "source": "ui-detail:A"
+        },
+        "dialogDescToButton": {
+          "value": "설명 ↔ 첫 버튼 --seed-dimension-x4 (Header 아래 0 + Footer 위 x4)",
+          "source": "ui-detail:B"
+        },
+        "copyBlock": {
+          "value": "글 요소 display:block + keep-all + balance · 두 문장은 문장마다 줄 · 끝 낱말 묶음 (13-7a)",
+          "source": "ui-detail:G"
+        },
+        "backToAll": {
+          "value": "본문 제목 줄 오른쪽 ghost small · 눌림 --seed-dimension-x12",
+          "source": "ui-detail:H"
+        },
+        "bandHeightOneLine": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:B"
+        },
+        "bandHeightTwoLines": {
+          "value": "52 (= x2 + 글 2줄 + x2)",
+          "source": "ui-detail:B"
+        },
+        "bandPadding": {
+          "value": "위아래 --seed-dimension-x2 · 왼쪽 --seed-dimension-x3_5 · 오른쪽 0",
+          "source": "ui-detail:C"
+        },
+        "bandAbove": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bandBelow": {
+          "value": "--seed-dimension-x5 (목록 기존 위 여백)",
+          "source": "ui-detail:C"
+        },
+        "bandCloseHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "bandCloseIcon": {
+          "value": "--seed-dimension-x4",
+          "source": "ds-spec"
+        },
+        "bandText": {
+          "value": "t3Regular --seed-color-fg-neutral-muted · 최대 두 줄",
+          "source": "ui-detail:A"
+        },
+        "emptyNoteAbovePickHint": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "foldRule360": {
+          "value": "첫 방문 카드 아랫면 ≤ 720 (360×800) — 띠만 접음",
+          "source": "prd"
+        },
+        "noTakenAtDatetime": {
+          "value": "찍은 시각을 믿을 수 없는 방문의 일시는 날짜만 · 글자 단계 · 색 · 줄 높이는 시각 아는 방문과 같음 · 값 없음 표시 없음",
+          "source": "prd"
+        },
+        "policyNoticeBand": {
+          "value": "Callout neutral · 면 --seed-color-bg-neutral-weak · 안쪽 선 1px --seed-color-stroke-neutral-muted · 글 t3Regular --seed-color-fg-neutral · 한 줄 --seed-dimension-x12 · 두 줄 52 · 문장 ↔ 「보기」 --seed-dimension-x3 · 닫기 눌림 --seed-dimension-x12",
+          "source": "custom-spec"
+        },
+        "policyNoticeGap": {
+          "value": "위 --seed-dimension-x3 · 띠 사이 --seed-dimension-x2 · 아래(목록 앞) --seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "policyNoticeFold": {
+          "value": "360×800 첫 방문 카드 아랫면 ≤ 720 · 변경 안내 띠 · 계정 지워짐은 접지 않음 · 근처 진입 접기 → 받아들임",
+          "source": "prd"
+        },
+        "policyNoticeMotion": {
+          "value": "닫기 d2 투명도 → d4 높이 접힘 exit · 처음 나타남 모션 없음 · 움직임 줄이기 시 접힘 즉시",
+          "source": "ds-spec"
+        }
+      }
+    },
+    "register-confirm": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "L"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PhotoSlot": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "CandidateRow": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "name",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "distance",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "category",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            },
+            "4": {
+              "slot": "address",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "nameToCategory": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            },
+            "categoryToAddress": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Skeleton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "TextField": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Snackbar": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "인화 사진 틀의 기울기 · 테이프 · 공책 줄 바탕",
+          "value": "--seed-shadow-s3 (기울기 -1.5deg 는 토큰 없음)",
+          "reason": "A 시안 유지 결정 — 기록장 컨셉을 이 화면에 잇는 장식",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "시간 · 횟수 값(검색 대기 350ms · 허용 물음 15초 · 위치 얻기 10초 · 응답 상한 8초 · 기본 대기 30초 · 요청 제한 60초 30회)",
+          "value": "최상위 timing 블록 · design-rules 18-1",
+          "reason": "SEED 토큰 밖 동작 상수 — 계약이 /rules 로 넘긴 값(계획 제안 일부 조정)",
+          "source": "llm-inferred",
+          "status": "confirmed",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-23",
+          "note": "근거: 사용자 결정 2026-11-23 (stage2-local-plan.md C-2 뒤 결정)"
+        },
+        {
+          "decision": "다시 강조 한 번 반짝임(rate-limited 안내 줄)",
+          "value": "--seed-color-bg-neutral-weak-pressed · d2 올림 · d5 내림 · 움직임 줄이기에서는 끔",
+          "reason": "계약 pc-107 이 모양을 /rules 로 넘김 — 새 움직임 한 종류",
+          "source": "llm-inferred",
+          "status": "confirmed",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-23",
+          "note": "근거: 사용자 결정 2026-11-23 (stage2-local-plan.md C-2 뒤 결정)"
+        },
+        {
+          "decision": "error · locate-denied 상태에 그림 없음",
+          "value": "ContentPlaceholder 없이 제목 + 본문만",
+          "reason": "새 일러스트를 만들면 14-2 제작 표가 늘어난다 — 필요하면 사용자가 요청",
+          "source": "llm-inferred",
+          "status": "confirmed",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-23",
+          "note": "근거: 사용자 결정 2026-11-23 (stage2-local-plan.md C-2 뒤 결정)"
+        },
+        {
+          "decision": "empty-recent 의 고지를 하단 바 안이 아니라 본문 맨 아래에 둠",
+          "value": "고지 상자 + 하단 바 두 버튼이 25% 상한을 넘는 것을 피함",
+          "reason": "receipt 의 바 안 고지(12-4)와 자리가 다르다",
+          "source": "ui-detail:F",
+          "status": "confirmed",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-23",
+          "note": "근거: 사용자 결정 2026-11-23 (stage2-local-plan.md C-2 뒤 결정)"
+        },
+        {
+          "decision": "후보 검색 기다림 5초 · 사진 줄이기 기준(짧은 변 1000 · 긴 변 3200 · 6000 · 6,000,000자) · 결제 시각 확신도 0.8",
+          "value": "최상위 timing · design-rules 20-1 · 20-14",
+          "reason": "계약이 /rules 로 넘긴 값이고 SEED 토큰 밖 동작 상수 · CLOVA 한도는 미확인",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인: 5초 · 사진 축소는 F-6 실측으로 조정(design-rules 20-19 ① ②)"
+        }
+      ],
+      "rhythm": {
+        "candidateRowMinHeight": {
+          "value": "--seed-dimension-x16",
+          "source": "ui-detail:B"
+        },
+        "candidateTrailingChevron": {
+          "value": "--seed-color-fg-neutral-subtle",
+          "source": "ui-detail:H"
+        },
+        "pickingState": {
+          "value": "눌린 행 --seed-color-bg-neutral-weak-pressed + 진행 표시, 요청 중 다른 행 무시",
+          "source": "ui-detail:L"
+        },
+        "loadingKeepsPhotoAndLedger": {
+          "value": "올린 사진·원장 칸 유지, 후보 행 모양만 뼈대",
+          "source": "ui-detail:E"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "currentPlaceRow": {
+          "value": "읽기 줄 높이 --seed-dimension-x12 이상 · 위아래 --seed-dimension-x3 · 아래 구분선 --seed-color-stroke-neutral-muted · › 없음 · Badge weak 「지금 식당」",
+          "source": "ui-detail:H"
+        },
+        "changeNoOthersNote": {
+          "value": "지금 식당 줄 아래 --seed-dimension-x3 · t4Regular --seed-color-fg-neutral · 후보 목록 없음 · 하단 brandSolid large 전폭",
+          "source": "ui-detail:B"
+        },
+        "currentLocationBasis": {
+          "value": "t4Bold --seed-color-fg-neutral · 위 --seed-dimension-x3 · 아래 --seed-dimension-x1 · 읽기 줄(› 없음)",
+          "source": "ui-detail:A"
+        },
+        "locationNoticeBox": {
+          "value": "empty-recent 에만 — Callout neutral · t3Regular --seed-color-fg-neutral · 면 --seed-color-bg-neutral-weak · --seed-radius-r3 · 위아래 --seed-dimension-x3 (fix 라운드 2026-11-24, pl-04: 그 밖 칸은 줄형)",
+          "source": "ui-detail:H"
+        },
+        "locationNoticeLine": {
+          "value": "empty-recent 뺀 위치 고지 모든 칸 — Text t3Regular --seed-color-fg-neutral-muted · 왼쪽 --seed-dimension-spacing-x-global-gutter · 지금 위치 길은 기준 줄 아래 --seed-dimension-x1 · 목록과 --seed-dimension-x3, 그 밖은 옛 상자 자리에서 위아래 --seed-dimension-x3 · 문장 단위 줄 나눔(Sentences) · 360 두 줄 이하 · 오류 칸에서 error-body(t4Regular)보다 작고 더 진하지 않음",
+          "source": "ui-detail:A"
+        },
+        "noCandidatesArt": {
+          "value": "empty-recent 와 같은 compact — 그림 폭 --seed-dimension-x16 × 2.5 · 그림 위아래 --seed-dimension-x3 · 그림 ↔ 제목 --seed-dimension-x4 · 확인: 360×800 · 390×844 에서 empty-body 아랫면 < 하단 바 윗면 − --seed-dimension-x3 (사진 위치 · 지금 위치 두 갈래, 18-3 ⑩ · pl-01)",
+          "source": "ui-detail:F"
+        },
+        "findPlaceErrorLeaveNote": {
+          "value": "error-body 아래 --seed-dimension-x3 · t4Regular --seed-color-fg-neutral-muted · error 와 같은 순서(입력칸 → 고지 → 제목 → 설명 → 나가기 안내) (18-3 ④ · pl-03)",
+          "source": "ui-detail:A"
+        },
+        "emptyRecentNoticePlace": {
+          "value": "본문 맨 아래 · 하단 바 위 --seed-dimension-x3 (바 + 상단 25% 상한 안)",
+          "source": "ui-detail:F"
+        },
+        "emptyRecentBar": {
+          "value": "use-current-location brandSolid large + search-place neutralOutline medium · 간격 --seed-dimension-x2",
+          "source": "ui-detail:F"
+        },
+        "emptyRecentArt": {
+          "value": "그림 폭 --seed-dimension-x16 × 2.5 · 그림 위아래 여백 --seed-dimension-x3 · 그림 ↔ 제목 --seed-dimension-x4 (no-candidates 도 같은 값 — 아래 noCandidatesArt) (EmptyState compact — 360×800 · 390×844 에서 스크롤 없이 고지 줄이 보임, 18-3 ⑩)",
+          "source": "ui-detail:F"
+        },
+        "ledgerLocationText": {
+          "value": "서버가 준 동네 이름(주소 앞 세 칸) · 근처 0곳이면 좌표 숫자(소수 4자리) · 원장 기존 위치 칸 모양 그대로(18-3 ⑪)",
+          "source": "llm-inferred"
+        },
+        "locateDeniedBar": {
+          "value": "search-place brandSolid large · dismissed · timeout 만 retry-locate neutralOutline medium 아래 --seed-dimension-x2",
+          "source": "ui-detail:F"
+        },
+        "currentLocationLoadingBar": {
+          "value": "search-place neutralOutline large 전폭 하나(주 행동 없음) · 사진 위치 길 loading 은 바 없음",
+          "source": "ui-detail:F"
+        },
+        "errorBlock": {
+          "value": "error-title t5Bold fg-neutral → error-body t4Regular fg-neutral-muted → leave-keeps-note --seed-dimension-x3 · 하단 바 retry-place-search brandSolid large · 그림 없음",
+          "source": "ui-detail:E"
+        },
+        "findPlaceHint": {
+          "value": "목록 자리 맨 위 --seed-dimension-x6 아래 t4Regular --seed-color-fg-neutral-muted 한 줄",
+          "source": "ui-detail:E"
+        },
+        "addressLine": {
+          "value": "t3Regular --seed-color-fg-neutral-muted · 한 줄 말줄임 · 이름 열 시작선에서 › 앞까지 전폭 · 위 --seed-dimension-x1 · 주소 없으면 줄 없음",
+          "source": "ui-detail:A"
+        },
+        "currentPlaceRowAddress": {
+          "value": "이름 아래 --seed-dimension-x1 · t3Regular --seed-color-fg-neutral-muted · 줄 높이 --seed-dimension-x12 이상",
+          "source": "ui-detail:A"
+        },
+        "rateLimitedBody": {
+          "value": "안쪽 여백 위아래 --seed-dimension-x1 좌우 --seed-dimension-x2 항상 · 모서리 --seed-radius-r1 · 눌림 시 한 번 반짝임(motion.rateLimitEmphasis)",
+          "source": "ui-detail:L"
+        },
+        "skeletonRowHeight": {
+          "value": "주소 줄을 가진 실제 후보 행의 높이(이름 · 분류 · 주소 세 줄) — loading 3줄 · find-place-loading 4줄",
+          "source": "ui-detail:E"
+        },
+        "noTakenAtDatetime": {
+          "value": "찍은 시각을 믿을 수 없는 방문의 일시는 날짜만 · 글자 단계 · 색 · 줄 높이는 시각 아는 방문과 같음 · 값 없음 표시 없음",
+          "source": "prd"
+        },
+        "receiptSlot": {
+          "value": "라벨 t3Bold --seed-color-fg-neutral-muted · 라벨 글자 윗면 ↔ 앞 요소 아랫면 15 · 라벨 ↔ 후보 줄 --seed-dimension-x3(글자↔줄 13) · 후보 줄 최소 --seed-dimension-x16 · 아래 --seed-dimension-x3 · 슬롯 아랫선 ↔ 「자주 간 곳」 15 — 두 목록 제목 같은 리듬(위 15 · 아래 13) · 슬롯 위 안쪽 여백 = --seed-dimension-x3 − 앞 요소가 주는 여백(입력 묶음 아래 x2 이면 --seed-dimension-x1) · 슬롯 높이 118 유지(loading · 후보 같음) · 처음부터 후보 칸 높이로 자리 확보 · 입력이 비어 있는 동안만",
+          "source": "ui-detail:I"
+        },
+        "receiptCandidateRow": {
+          "value": "이름 t5Bold --seed-color-fg-neutral 한 줄 말줄임 · 주소 t3Regular --seed-color-fg-neutral-muted 한 줄 말줄임 · 이름 아래 --seed-dimension-x1 · 거리 · 방문 · 분류 · 도장 없음 · › --seed-color-fg-neutral-subtle · 눌림 --seed-color-bg-neutral-weak-pressed · 눌림 영역 높이 ≥ --seed-dimension-x12",
+          "source": "ui-detail:H"
+        },
+        "receiptSlotMotion": {
+          "value": "후보 도착 투명도 d3 easing(이동 없음) · 접힘 투명도 d2 → 높이 d4 exit · 펼침 d4 enter · 스켈레톤은 열린 뒤 d4 뒤에 보이고 최소 d6 · 움직임 줄이기 높이 즉시 · 투명도 d2",
+          "source": "ui-detail:E"
+        },
+        "receiptSlotTouchGuard": {
+          "value": "스크롤 중(마지막 스크롤 뒤 d3) · 줄 누르는 중 · 입력칸 초점 중에는 후보 도착 · 자리 접기 · 중복 줄 빼기를 미루고 끝난 순간 한 번에 · 5초 상한 뒤 스켈레톤만 걷고 높이는 그대로 · 사용자 스스로 한 변화(입력 · 줄 누름)는 즉시",
+          "source": "prd"
+        }
+      }
+    },
+    "visit-detail": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PhotoSlot": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ReceiptTable": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "menuName",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "qtyPrice",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "total",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            }
+          },
+          "internal": {
+            "source": "custom-spec",
+            "note": "이름 t4Bold · 수량/단가 t4Regular · 합계 줄 t5Bold"
+          }
+        },
+        "Chip": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec",
+            "note": "평가 칩 outlineStrong medium · 이유 칩 outlineWeak small — 두 단계 위계 (design-rules 16-1)"
+          }
+        },
+        "VisitCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "day",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "summary",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "titleToSummary": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "InlineBanner": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Skeleton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "TextField": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Field": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "BottomSheet": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ListItem": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Snackbar": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "InlineBannerLink": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "FieldButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "DatePicker": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "TimePicker": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "일시 줄과 메뉴 섹션 사이 간격을 x8 로 줄임",
+          "value": "--seed-dimension-x8",
+          "reason": "카탈로그 C 는 섹션 사이 x12. 첫 화면에 합계가 들어오게 줄임 (Q-037 B-018)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (quality-r1)"
+        },
+        {
+          "decision": "폭 390 미만에서 사진 비율 16:10",
+          "value": "16:10",
+          "reason": "합계 줄이 첫 화면 안에 들게 (Q-037 B-014 제안). 카탈로그에 비율 룰 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (quality-r1)"
+        },
+        {
+          "decision": "잠긴 합계 칸 — 선 없는 약한 면 + 자물쇠",
+          "value": "--seed-color-bg-neutral-weak · --seed-color-fg-neutral-subtle",
+          "reason": "입력 칸과 구분 (Q-010). 카탈로그 L(활성·비활성)에 잠금 모양 없음",
+          "source": "ui-detail:L",
+          "status": "pending",
+          "note": "사용자 확인 필요 (quality-r1)"
+        },
+        {
+          "decision": "사진 위 원형 바탕 — 불투명 종이 + s1 그림자 · 사진 지난 뒤 기준점",
+          "value": "--seed-color-bg-layer-default · --seed-shadow-s1 · 사진 아랫면 ≤ 상단 아랫면",
+          "reason": "투명도를 쓰면 사진 밝기에 따라 아이콘 대비가 흔들림. 제목이 나타난 직후 본문 이름과 잠시 겹쳐 보이는 구간은 허용(검수 지적 시 시점을 본문 이름 아랫면으로)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (3라운드 상단 영역 — 고정 · 상태 구성은 사용자 결정 2026-11-08, 아래 값은 규칙 제안)"
+        },
+        {
+          "decision": "이유 칩 줄 사이 세로 간격 --seed-dimension-x4(카탈로그 칩 사이 가로 간격과 다름)",
+          "value": "--seed-dimension-x4",
+          "reason": "눌림 영역 44 를 보이는 크기 변경 없이 채우려면 줄 사이가 44 − 32 + x1 이상 필요 (13-6)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (quality-r3)"
+        },
+        {
+          "decision": "켜진 이유 칩 면 --op-paper-strong(#E2DDD1) + 글자 앞 체크 아이콘 (rv-r3-01 · rv-r3-08)",
+          "value": "--op-paper-strong",
+          "reason": "bg-neutral-weak(1.11:1)는 면 신호가 안 되고 bg-neutral-weak-pressed(1.21:1)는 눌림 값과 겹친다. --op-paper-strong(#E2DDD1)은 종이 바탕 1.33:1 · 글자 12.00:1 · 눌림 값 1.10:1, 먹 면(평가 칩)보다 약함. 카탈로그에 칩 켜짐 면 룰 없음 — 사용자 결정(rv-r3-08): 차가운 gray-400 대신 같은 밝기의 따뜻한 종이 톤 원시값. gray-400 재배선은 SEED 구분선 · 시트 손잡이 · 슬라이더에 번져 이 칩 전용 변수로 둠",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 결정 반영 (quality-r3 rv-r3-08)"
+        },
+        {
+          "decision": "photo-elsewhere-note — 사진 없음 칸 안 아래 설명 글(t3Regular 먹 · 가운데 · 최대 두 줄), 그림은 위 영역에 contain",
+          "value": "--seed-dimension-x12 · --seed-dimension-x4",
+          "reason": "다른 기기에서 본 사진이 고장으로 읽히지 않게(pc-75) — 새 모양 금지를 이 한 곳에서 푼다",
+          "source": "prd",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        }
+      ],
+      "rhythm": {
+        "dateToMenuSection": {
+          "value": "--seed-dimension-x8",
+          "source": "llm-inferred"
+        },
+        "titleBlockInner": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "sectionBetween": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "photoRatio": {
+          "value": "4:3 (폭 390) · 16:10 (폭 390 미만)",
+          "source": "ui-detail:G"
+        },
+        "ratingChipsPosition": {
+          "value": "식당 이름 묶음 안, 메뉴 표 위",
+          "source": "ui-detail:F"
+        },
+        "autoDecidedButtons": {
+          "value": "auto-note 상자 안 아래 · 같은 너비 · 간격 --seed-dimension-x2",
+          "source": "ui-detail:H"
+        },
+        "unmatchedNote": {
+          "value": "곁글 t4Regular --seed-color-fg-neutral-muted (상자 아님)",
+          "source": "ui-detail:H"
+        },
+        "warningBanner": {
+          "value": "제목 묶음 아래 · 안내 상자와 같은 자리",
+          "source": "ui-detail:A"
+        },
+        "lockedTotalNoteGap": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "lineDeleteHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "skeleton": {
+          "value": "사진 4:3 → 배지 → 제목 → 일시 → 메뉴 표 3줄 → 하단 바 자리 (실제 배치와 일치)",
+          "source": "ui-detail:E"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "originalTotalNoteGap": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "originalTotalNote": {
+          "value": "t3Regular --seed-color-fg-neutral-muted, 자동 계산 보조 줄 바로 아래 한 줄, 눌리지 않음",
+          "source": "ui-detail:A"
+        },
+        "totalMismatchConfirm": {
+          "value": "선택지 셋 세로 --seed-dimension-x2 간격: brandSolid(원래 합계 유지) → neutralOutline(줄 합으로 바꾸기) → ghost(계속 고치기), 모두 size large",
+          "source": "ui-detail:F"
+        },
+        "unmatchedReceiptAddHierarchy": {
+          "value": "unmatched · unmatched-first-saved: set-place(solid large) > receipt-add(neutralWeak medium) > ghost. unmatched-kept: go-home-done(solid large) > set-place(neutralOutline medium) > receipt-add(neutralWeak medium), 사이 --seed-dimension-x2",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "topBarPhotoCircle": {
+          "value": "지름 --seed-dimension-x10 · 면 --seed-color-bg-layer-default 불투명 · 아이콘 --seed-color-fg-neutral --seed-dimension-x6 · 분리 --seed-shadow-s1 · 눌림 --seed-color-bg-layer-default-pressed",
+          "source": "llm-inferred"
+        },
+        "topBarPastPhoto": {
+          "value": "사진 칸 아랫면 ≤ 상단 아랫면 → 종이 바탕 + 구분선 + 제목(t5Bold, 한 줄, 끝 낱말 보존 말줄임), 원형 바탕 사라짐",
+          "source": "custom-spec"
+        },
+        "saveBlockedWarning": {
+          "value": "제목(t4Bold fg-critical) → 본문 x1 → 도움 줄(muted) x2 → 링크(t3Bold 밑줄) x2, 글 칸 같은 시작선",
+          "source": "ui-detail:A"
+        },
+        "topBarButtonX": {
+          "value": "③ 이후 뒤로 아이콘 왼쪽 끝 = 본문 왼쪽 선(측정 17) · 제목 x57 (다른 화면과 같음)",
+          "source": "ui-detail:D",
+          "approvedBy": "user-decision 2026-11-08 (Q2-007)"
+        },
+        "topBarTransition": {
+          "value": "사진 아랫면 앞 --seed-dimension-x14 구간 스크롤 연동, 아이콘 가로 --seed-dimension-x2 이동, 제목은 본문 이름 글자 요소가 바 아랫면 +x2 에 닿을 때",
+          "source": "llm-inferred",
+          "approvedBy": "user-decision 2026-11-08 (Q2-007)"
+        },
+        "fixedAreaCapTwoLineBar": {
+          "value": "unmatched · unmatched-first-saved 25% (13-14 ⑥)",
+          "source": "custom-spec",
+          "approvedBy": "user-decision 2026-11-08 (Q2-018)"
+        },
+        "lineRemovedToast": {
+          "value": "메뉴 줄 지움 되돌리기 토스트 6초 (13-4 · 6-8)",
+          "source": "llm-inferred"
+        },
+        "dateTimeField": {
+          "value": "FieldButton 높이 --seed-dimension-x12 · 모서리 --seed-radius-r3 · 선 --seed-color-stroke-neutral-muted · 오른쪽 끝 아이콘 --seed-color-fg-neutral-subtle",
+          "source": "ds-spec"
+        },
+        "dateTimeSheet": {
+          "value": "BottomSheet(--seed-radius-r6) 제목 t5Bold → 피커 → 하단 확인 brandSolid large(위 --seed-dimension-x3 · 아래 --seed-dimension-x4) · 닫기·밖 누름은 값 불변",
+          "source": "ds-spec",
+          "approvedBy": "user-decision 2026-11-08"
+        },
+        "pickerColors": {
+          "value": "선택일 --seed-color-bg-neutral-inverted/--seed-color-fg-neutral-inverted(먹, SEED 레시피 date-picker.css) · 오늘 --seed-color-bg-neutral-weak · 막힌 날짜 --seed-color-fg-disabled · 요일 --seed-color-fg-neutral-subtle · 시각 휠 선택 --seed-color-fg-neutral / 띠 --seed-color-bg-neutral-weak",
+          "source": "ds-spec"
+        },
+        "pickerConstraint": {
+          "value": "날짜: 오늘 이후 막기 (dateOnOrBefore) · 요일 머리 한국어 locale ko-KR",
+          "source": "prd"
+        },
+        "reasonChipShape": {
+          "value": "Chip outlineWeak small — 보이는 높이 32(SEED), 안쪽 좌우 --seed-dimension-x1_5, 라벨 t4 한 줄 nowrap(말줄임 · 줄바꿈 없음), 모서리 SEED 알약",
+          "source": "ds-spec"
+        },
+        "reasonChipHit": {
+          "value": "눌림 영역 44(= 32 + 위아래 --seed-dimension-x1_5 ::after 투명 패딩), 가로는 칩 폭(≥ 82)이라 44 이상 — 보이는 크기·줄 높이는 바뀌지 않는다",
+          "source": "ui-detail:B"
+        },
+        "reasonChipGap": {
+          "value": "가로 --seed-dimension-spacing-x-between-chips · 세로(줄 사이) --seed-dimension-x4 (눌림 영역 사이 ≥ x1)",
+          "source": "ui-detail:B"
+        },
+        "ratingToReasons": {
+          "value": "평가 칩 줄 아래 → 이유 머리말 줄 --seed-dimension-x4 · 머리말 줄 → 칩 --seed-dimension-x2 · 칩 마지막 줄 → 다음 요소 --seed-dimension-x8(rv-r3-02 — 구현 · 기존 구역 리듬과 같음 · 「영수증 추가」 눌림 영역과 겹침 방지)",
+          "source": "ui-detail:C"
+        },
+        "reasonHeading": {
+          "value": "이름표 「이유」 t3Regular --seed-color-fg-neutral-muted 한 줄(묻는 꼴 아님 · 안내 글 없음 — 평가 제목 t4Bold 보다 두 단계 낮다)",
+          "source": "ui-detail:A"
+        },
+        "reasonChipWrap": {
+          "value": "왼쪽 시작선 = 화면 좌우 여백, flex-wrap 여러 줄(가로 스크롤 없음). 실측: 꺼진 칩 폭 94~127 · 좋음 5개 390 에서 2줄 · 360 에서 3줄(2+2+1). 켜진 칩은 체크 아이콘으로 폭 +20(114~147)이어도 한 줄에 항상 2개 이상이라 최대 3줄(= 높이 128) — 「최대 4줄」로 바꾸지 않음. 평가한 방문에서 메뉴 표가 첫 화면 밖으로 밀리는 것은 받아들임(rv-r3-03 · 사진 높이 유지)",
+          "source": "ui-detail:G"
+        },
+        "reasonChipOnOff": {
+          "value": "꺼짐: 투명 + --seed-color-stroke-neutral-muted 선 · 글자 --seed-color-fg-neutral / 켜짐: --op-paper-strong(#E2DDD1) 면(종이 바탕 대비 1.33:1 · 글자 12.00:1) + --seed-color-stroke-neutral-contrast 선 + 글자 앞 체크 아이콘(Chip.PrefixIcon · svgs.check · --seed-dimension-x3_5 · 선 굵기 2)(먹 면 아님 · 브랜드 색 없음) / 눌림: 켜짐은 같은 면 + SEED 크기 줄임, 꺼짐은 --seed-color-bg-neutral-weak-pressed",
+          "source": "ds-spec"
+        },
+        "reasonRowMotion": {
+          "value": "나타남 d4 · enter(투명도 + 높이) / 사라짐 투명도 d2 → 높이 d4 · exit / 평가 바꿈·되돌아옴 칩 교체 크로스페이드 d3 · easing / 움직임 줄이기 투명도 d2 · 높이 즉시 / 체크 아이콘 슬롯 폭 0 → 20(--seed-dimension-x1_5 + --seed-dimension-x3_5) · 투명도 0 → 1 d3 · easing(움직임 줄이기 즉시)",
+          "source": "ui-detail:E"
+        },
+        "reasonRatedEmphasis": {
+          "value": "rated(이유 0개): 칩 모두 꺼짐 outlineWeak(가장 낮은 강조) · 점/개수/배지/0 표시/재촉 글 없음 · 머리말은 묻지 않는 이름표만",
+          "source": "ui-detail:F"
+        },
+        "reasonMemory": {
+          "value": "평가별 이유를 화면 상태에 기억(저장 안 함) — 평가를 바꿨다 돌아오면 그 이유를 다시 켠다 · 토스트/확인 창/안내 글 없음",
+          "source": "prd"
+        },
+        "photoElsewhereNoteArea": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:B"
+        },
+        "photoElsewhereNoteInset": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "photoElsewhereText": {
+          "value": "t3Regular --seed-color-fg-neutral · 최대 두 줄 · 가운데",
+          "source": "ui-detail:A"
+        },
+        "deleteConfirmOtherDevice": {
+          "value": "delete-confirm-body 아래 --seed-dimension-x2 · t4Regular --seed-color-fg-neutral-muted · 한 줄(로그인 상태에서만)",
+          "source": "ui-detail:B"
+        },
+        "noTakenAtDatetime": {
+          "value": "찍은 시각을 믿을 수 없는 방문의 일시는 날짜만 · 글자 단계 · 색 · 줄 높이는 시각 아는 방문과 같음 · 값 없음 표시 없음",
+          "source": "prd"
+        },
+        "datetimeSourceLabel": {
+          "value": "receipt 만 시각 뒤 같은 줄 label-datetime-receipt · 일시와 같은 글자 단계 · 색 · 줄 높이 · nowrap 묶음 · unknown 날짜만 · manual 라벨 없이 날짜 · 시 · 분 · photo 지금 그대로 · 네 값의 줄 높이 같음",
+          "source": "prd"
+        }
+      }
+    },
+    "receipt": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PhotoSlot": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ProgressCircle": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ReceiptTable": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "total",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "label",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "BottomSheet": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ListItem": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Snackbar": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ImageFrame": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "CameraViewfinder": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "ShutterButton": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "앱에서 유일한 어두운 화면(촬영 camera · camera-starting)",
+          "value": "--seed-color-bg-neutral-inverted 먹 바탕",
+          "reason": "카메라 영상 화면은 밝은 종이 바탕 위보다 어두운 바탕이 가이드 프레임을 보이게 한다(ref:payhere · ref:sato). 4-1 의 다크 고정 금지와 부딪히는지 사용자 확인",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-08"
+        },
+        {
+          "decision": "셔터 Custom 모양(링 + 안쪽 원)",
+          "value": "ShutterButton x16 / x13",
+          "reason": "SEED 에 원형 셔터가 없다",
+          "source": "custom-spec",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-08",
+          "note": "영수증 찍기 사용자 결정에 포함"
+        },
+        {
+          "decision": "고지 줄 + 버튼 줄인 하단 바(default · camera-review · camera-unavailable*)도 두 줄 바로 보아 25% 상한 적용",
+          "value": "13-14 ⑥",
+          "reason": "사용자 결정은 「하단 바가 두 줄인 화면」. 버튼 두 줄이 아니라 고지+버튼 줄도 두 줄로 해석함",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-08"
+        },
+        {
+          "decision": "상태 그림 셋(error-connection · limit-reached · login-required)",
+          "value": "receipt-error-connection-receipt-signal.svg · receipt-limit-reached-spool-calendar.svg · receipt-login-required-receipt-account.svg",
+          "reason": "각 상태의 뜻이 다르므로 기존 receipt 그림을 빌려 쓰지 않는다(14-3 원칙). 파일은 아직 없음 — 제작 필요",
+          "source": "ui-detail:A",
+          "status": "pending"
+        },
+        {
+          "decision": "흐림 확신도 기준 · 느린 안내 6초 · 읽기 상한 25초 · 한 기기 60초 5회",
+          "value": "0.8 · 6s · 25s · 5/60s",
+          "reason": "계약이 규칙 몫으로 넘겼으나 실제 CLOVA 응답으로 시험하기 전의 값이다(20-1). F-6 시험 뒤 조정",
+          "source": "llm-inferred",
+          "status": "pending"
+        }
+      ],
+      "rhythm": {
+        "attachTargetRowHeight": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:B"
+        },
+        "visitPickerRowHeight": {
+          "value": "--seed-dimension-x14",
+          "source": "ui-detail:B"
+        },
+        "visitPickerThumb": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:B"
+        },
+        "totalAlignedToUnitColumn": {
+          "value": "합계 줄 오른쪽 끝 = 단가 열 오른쪽 끝 (× 자리 x12 비움)",
+          "source": "ui-detail:I"
+        },
+        "noDottedPickArea": {
+          "value": "pick-area 점선 없음 · 눌리지 않음",
+          "source": "ui-detail:H"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "attachTargetLabelToRow": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "attachGroupToNext": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:B"
+        },
+        "attachTargetReadOnly": {
+          "value": "result-for-visit 의 읽기 줄은 › · 눌림 면 · 테두리 없음, 라벨 t3Regular --seed-color-fg-neutral-muted, 식당 t4Bold --seed-color-fg-neutral",
+          "source": "ui-detail:H"
+        },
+        "resultPrimaryAction": {
+          "value": "receipt.result 은 방문 줄 없이 하단 바 brandSolid large 「붙일 방문 고르기」 하나",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "thumbZoomBadge": {
+          "value": "썸네일 오른쪽 아래 안쪽 --seed-dimension-x1 · 원 --seed-dimension-x6 · --seed-color-bg-neutral-inverted · 아이콘 --seed-color-fg-neutral-inverted --seed-dimension-x4 · 결과 3상태만",
+          "source": "llm-inferred"
+        },
+        "thumbZoomDialog": {
+          "value": "confirm-dialog 모양 · 제목 ↔ 사진 --seed-dimension-x3 · 사진 ↔ 푸터 --seed-dimension-x4 · 닫기 neutralOutline large 전폭",
+          "source": "ui-detail:B"
+        },
+        "pairButtons": {
+          "value": "HStack gap --seed-dimension-x2 · 두 ActionButton large(--seed-dimension-x13) flexGrow 1 같은 폭 · 왼쪽 neutralOutline · 오른쪽 brandSolid · 라벨 한 칸 7자 이내",
+          "source": "ui-detail:F"
+        },
+        "pairNoticeToButtons": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "cameraBackground": {
+          "value": "--seed-color-bg-neutral-inverted (먹) · 글자·아이콘 --seed-color-fg-neutral-inverted",
+          "source": "custom-spec"
+        },
+        "cameraGuideBrackets": {
+          "value": "한 변 --seed-dimension-x6 · 두께 --seed-dimension-x1 · 안쪽 --seed-dimension-x4 · 프레임 밖 --seed-color-bg-overlay",
+          "source": "custom-spec"
+        },
+        "cameraHintGap": {
+          "value": "영상 칸 아래 --seed-dimension-x3 · t4Regular --seed-color-fg-neutral-inverted",
+          "source": "ui-detail:C"
+        },
+        "shutterSize": {
+          "value": "링 --seed-dimension-x16 · 안쪽 --seed-dimension-x13 · 선 --seed-dimension-x0_5",
+          "source": "custom-spec"
+        },
+        "unavailableNote": {
+          "value": "t4Regular --seed-color-fg-neutral (먹, muted 아님) · ContentPlaceholder 가운데",
+          "source": "ui-detail:A"
+        },
+        "reviewPhotoFrame": {
+          "value": "면 --seed-color-bg-neutral-inverted · contain · --seed-radius-r4",
+          "source": "custom-spec"
+        },
+        "errorBottom": {
+          "value": "retake-receipt brandSolid large 아래 pick-receipt neutralOutline medium (--seed-dimension-x2)",
+          "source": "ui-detail:F"
+        },
+        "fixedAreaCap": {
+          "value": "두 줄 하단 바 화면 25% (13-14 ⑥)",
+          "source": "custom-spec",
+          "approvedBy": "user-decision 2026-11-08 (Q2-018)"
+        },
+        "stateGroupLayout": {
+          "value": "error-connection · limit-reached · login-required 는 한 짜임: ContentPlaceholder 그림 → t5Bold 제목 → (t4Regular muted 본문) → 하단 바. 그림 폭 --seed-dimension-x16 × 3.5",
+          "source": "ui-detail:A"
+        },
+        "stateGroupPrimary": {
+          "value": "단독 주 행동 brandSolid large --seed-dimension-x13 전폭 하단 바 · 채운 버튼 하나 · login-required 보조 add-menu-by-hand neutralOutline medium 아래 --seed-dimension-x2",
+          "source": "ui-detail:F"
+        },
+        "retryNoticeToButton": {
+          "value": "--seed-dimension-x3 (receipt-ocr-notice ↔ retry-read)",
+          "source": "ui-detail:C"
+        },
+        "loadingSlowNote": {
+          "value": "loading-text 아래 --seed-dimension-x2 · t3Regular --seed-color-fg-neutral-muted · 자리 처음부터 확보(밀림 0) · 나타남 --seed-duration-d3",
+          "source": "ui-detail:G"
+        },
+        "forVisitHiddenNote": {
+          "value": "Callout neutral · 본문 맨 위 상단 바 아래 --seed-dimension-x3 · 아래 --seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "lowBadge": {
+          "value": "Badge weak neutral medium 「흐림」 한 모양(이유 셋 → 하나) · 색만으로 구분 안 함",
+          "source": "ui-detail:H"
+        },
+        "rowPress": {
+          "value": "모든 줄 눌림 높이 --seed-dimension-x12 이상 · 흐린 줄은 배지만 다름",
+          "source": "ui-detail:H"
+        },
+        "totalCheckNote": {
+          "value": "합계 줄 아래 --seed-dimension-x3 · Callout neutral t3Regular 세 줄 이내 · 금액 nowrap tabular",
+          "source": "ui-detail:G"
+        },
+        "rowEditName": {
+          "value": "이름 칸 높이 --seed-dimension-x12 · 모서리 --seed-radius-r3 · 선 --seed-color-stroke-neutral-muted · 맨 위 한 줄 전폭 · 오류 선 --seed-color-stroke-critical-solid · 오류 문구 t3Regular --seed-color-fg-critical 칸 아래 --seed-dimension-x1",
+          "source": "ui-detail:I"
+        },
+        "confirmDialogs": {
+          "value": "total-only-dialog 가로 두 칸(neutralOutline | brandSolid) · original-total-dialog 세로 셋(brandSolid → neutralOutline → ghost) · 칸 사이 --seed-dimension-x2 · 높이 --seed-dimension-x13",
+          "source": "ui-detail:F"
+        },
+        "ocrNoticeInBody": {
+          "value": "receipt-ocr-notice 는 본문 안(안내 글 · 이유 안내 · 확인 사진 · 오류 본문 바로 아래 --seed-dimension-x3) · Callout neutral t3Regular 글자 --seed-color-fg-neutral-muted(대비 ≥ 4.5 · 사용법 안내와 같은 색) --seed-color-bg-neutral-weak --seed-radius-r3 · 하단 바는 버튼만(상단 + 하단 ≤ 17%) · 첫 화면에 상자 전체 · 넘치면 스크롤하고 바닥 여백 = 바 높이 + --seed-dimension-x3",
+          "source": "prd"
+        }
+      }
+    },
+    "search": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "E"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "TextField": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Chip": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "VisitCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "day",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "summary",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "titleToSummary": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "SegmentedControl": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "CandidateRow": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "name",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "category",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "nameToCategory": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Skeleton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "같은 목록 안 월 묶음 사이 간격",
+          "value": "--seed-dimension-x6",
+          "reason": "월 머리로 끊는 같은 목록(vis-01)이라 섹션 간격(x12)보다 좁게 둔다 — 카탈로그 C 는 서로 다른 섹션 기준",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        }
+      ],
+      "rhythm": {
+        "sectionHeaders": {
+          "value": "식당 / 방문 / 최근 기록 구역 머리 t6Bold",
+          "source": "ui-detail:K"
+        },
+        "visitRowSecondLine": {
+          "value": "메뉴 고정, 없을 때만 「메뉴 기록 없음」",
+          "source": "ui-detail:K"
+        },
+        "recentChipDeleteHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        }
+      }
+    },
+    "place-detail": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "E"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PhotoSlot": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Chip": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "VisitCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "day",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "summary",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "titleToSummary": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Skeleton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ShareCard": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "hierarchy": {
+            "1": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral-inverted",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "nth",
+              "value": "--seed-color-fg-neutral-inverted",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "menus",
+              "value": "--seed-color-fg-neutral-inverted",
+              "source": "ui-detail:A"
+            }
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "같은 목록 안 월 묶음 사이 간격",
+          "value": "--seed-dimension-x6",
+          "reason": "월 머리로 끊는 같은 목록(vis-01)이라 섹션 간격(x12)보다 좁게 둔다 — 카탈로그 C 는 서로 다른 섹션 기준",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "B 순간 사진 스크림(아래쪽 어둡게 깔림)",
+          "value": "--seed-color-palette-static-black-alpha-900 → 300",
+          "reason": "사진 위 흰 글자 대비 확보. 팔레트 토큰으로 근사했으나 그라데이션 모양은 카탈로그에 없다",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "사진 위 원형 바탕 — visit-detail 과 같음",
+          "value": "--seed-color-bg-layer-default · --seed-shadow-s1",
+          "reason": "두 사진 시작 상세가 한 모양",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (3라운드 상단 영역 — 고정 · 상태 구성은 사용자 결정 2026-11-08, 아래 값은 규칙 제안)"
+        }
+      ],
+      "rhythm": {
+        "metaLine": {
+          "value": "분류 · n번 방문 · 마지막 방문 — 한 줄 t4Regular muted",
+          "source": "ui-detail:A"
+        },
+        "seeOnMapHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "menuChipIsBadge": {
+          "value": "눌리지 않는 정보는 Badge weak",
+          "source": "ui-detail:H"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "topBarPhotoCircle": {
+          "value": "지름 --seed-dimension-x10 · 면 --seed-color-bg-layer-default 불투명 · 아이콘 --seed-color-fg-neutral --seed-dimension-x6 · 분리 --seed-shadow-s1 · 눌림 --seed-color-bg-layer-default-pressed",
+          "source": "llm-inferred"
+        },
+        "topBarPastPhoto": {
+          "value": "사진 칸 아랫면 ≤ 상단 아랫면 → 종이 바탕 + 구분선 + 제목(t5Bold, 한 줄, 끝 낱말 보존 말줄임), 원형 바탕 사라짐",
+          "source": "custom-spec"
+        },
+        "topBarButtonX": {
+          "value": "③ 이후 뒤로 아이콘 왼쪽 끝 = 본문 왼쪽 선(측정 17) · 제목 x57 (다른 화면과 같음)",
+          "source": "ui-detail:D",
+          "approvedBy": "user-decision 2026-11-08 (Q2-007)"
+        },
+        "topBarTransition": {
+          "value": "사진 아랫면 앞 --seed-dimension-x14 구간 스크롤 연동, 아이콘 가로 --seed-dimension-x2 이동, 제목은 본문 이름 글자 요소가 바 아랫면 +x2 에 닿을 때",
+          "source": "llm-inferred",
+          "approvedBy": "user-decision 2026-11-08 (Q2-007)"
+        },
+        "placeAddress": {
+          "value": "place-meta 아래 --seed-dimension-x1 · t4Regular --seed-color-fg-neutral-muted · 한 줄 말줄임 · 주소 없으면 줄 없음",
+          "source": "ui-detail:A"
+        },
+        "noCoordsSeeOnMap": {
+          "value": "see-on-map 을 내지 않음 · 빈 자리 · 값 없음 표시 없음 · 아래 구역 간격 --seed-dimension-x12 한 번",
+          "source": "ui-detail:C"
+        }
+      }
+    },
+    "settings": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ListItem": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Snackbar": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "CalloutLink": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "Checkbox": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "결과 토스트 표시 시간 — 되돌리기 있음 6초 · 없음 4초",
+          "value": "6s / 4s",
+          "reason": "카탈로그에 시간 룰 없음. 되돌릴 시간을 주기 위함 (13-4)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (quality-r1)"
+        },
+        {
+          "decision": "저장 안내 요약 상자 — 줄 높이 x9(글만) · x12(행동 있는 줄)",
+          "value": "--seed-dimension-x9 · --seed-dimension-x12",
+          "reason": "한 상자 안에 줄이 여럿인 요약은 카탈로그에 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "위험 구역 맨 아래 — 전폭 구분선 + ghost 위험 글자 행동 하나, 구역 머리 없음",
+          "value": "--seed-dimension-x12 · --seed-color-stroke-neutral-muted",
+          "reason": "되돌릴 수 없는 행동을 멀리 두는 판단(usability:사전방지성)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "로그아웃 창 체크 줄 ↔ 확정 버튼 줄 간격 x6(13-1 의 x4 를 늘림)",
+          "value": "--seed-dimension-x6",
+          "reason": "손이 체크를 먼저 건드리지 않게 — pc-87",
+          "source": "prd",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "로그아웃 창의 두 버튼 폭 2 : 3(라벨 「지우고 로그아웃」 8자)",
+          "value": "flexGrow 2 : 3",
+          "reason": "13-1 같은 너비 규칙의 예외 — 360 에서 라벨이 든다. 측정에서 넘치면 세로로 쌓는다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "경고 펼침 모션 d4 · enter / 접힘 d2 → d4 exit",
+          "value": "--seed-duration-d4 · --seed-duration-d2",
+          "reason": "6-8 목록 들어옴 · 나감과 같은 값 — 새 시간 단계 없음",
+          "source": "ds-spec",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "보조 문구가 붙은 처리방침 줄 최소 높이 56",
+          "value": "--seed-dimension-x14",
+          "reason": "기존 정보 줄 48 에 한 줄(18) + 4 를 더하면 4의 배수 56 으로 맞춘다 — 카탈로그에 두 줄 목록 줄 높이 룰 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (f8-07 2026-12-02)"
+        }
+      ],
+      "rhythm": {
+        "sectionBetween": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToFirstRow": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "infoRowHeight": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:B"
+        },
+        "versionRowNotPressable": {
+          "value": "눌림 면·› 없음",
+          "source": "ui-detail:H"
+        },
+        "singleActionException": {
+          "value": "export-data 는 내 데이터 구역 안(목록형 화면 예외)",
+          "source": "ui-detail:F"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "settings 는 구역 안(하단 바 없음) — 예외",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "summaryBoxPaddingBlock": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:C"
+        },
+        "summaryBoxPaddingInline": {
+          "value": "--seed-dimension-x3_5",
+          "source": "ds-spec"
+        },
+        "summaryTextRowMin": {
+          "value": "--seed-dimension-x9",
+          "source": "ui-detail:B"
+        },
+        "summaryActionRowMin": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "summaryCountEmphasis": {
+          "value": "--seed-font-weight-bold (숫자만 · 색 없음)",
+          "source": "ui-detail:A"
+        },
+        "deletedRowDivider": {
+          "value": "--seed-color-stroke-neutral-muted 1px · 위 --seed-dimension-x2",
+          "source": "ui-detail:C"
+        },
+        "deletedActionsGap": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "exportScopeNoteTop": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "dangerZoneTop": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "dangerZoneDividerToButton": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "riskFrameLabelToValue": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "riskFrameRowGap": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "riskFrameValueMaxLines": {
+          "value": "3",
+          "source": "ui-detail:G"
+        },
+        "riskNoteTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "riskNoteMax": {
+          "value": "두 줄 · 두 개",
+          "source": "ui-detail:G"
+        },
+        "checkRowMin": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "checkRowToButtons": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        },
+        "warningTop": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "dialogBodyScroll": {
+          "value": "ContentDialog.Body 스크롤 · Header · Footer 고정 (SEED 최대 높이 0.8 × 100dvh)",
+          "source": "ds-spec"
+        },
+        "confirmButtonColors": {
+          "value": "로그아웃 brandSolid · 지우고 로그아웃 · 기록 · 계정 · 이 기기에서 지우기 criticalSolid",
+          "source": "ui-detail:F"
+        },
+        "riskFrameFirstWindowOnly": {
+          "value": "세 줄 틀은 첫째 창에만 · 둘째(final) 창은 한 문장 본문 + 확정 버튼",
+          "source": "ui-detail:G"
+        },
+        "policyNoticeHintRow": {
+          "value": "privacy-row 안 ListDetail t3Regular --seed-color-fg-neutral-muted · 라벨 ↔ 보조 --seed-dimension-x1 · 줄 최소 --seed-dimension-x14 · 한 줄",
+          "source": "ui-detail:B"
+        }
+      }
+    },
+    "map": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "E"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "MapCanvas": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "PinMarker": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "BottomSheet": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "VisitCard": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "day",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "summary",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "titleToSummary": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "ProgressCircle": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "InlineBanner": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ClusterPin": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "LocationDot": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "MapListRow": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "name",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "visits",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "nameToVisits": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            },
+            "rowPadY": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "noteTop": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Snackbar": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "이름 있는 정적 지도 바탕 + 코드 라벨 레이어",
+          "value": "illustrations/map-default-static-seoul-jongno.svg (390x900 · SVG 안 글자 없음 · 지도 칸 전체를 채움, 13-9)",
+          "reason": "Q-014 사용자 결정: 정적 지도로 교체, SDK 는 앱 출시 때",
+          "source": "custom-spec",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-08"
+        },
+        {
+          "decision": "지도 라벨 말줄임 예외 (핀 말풍선 최대 6자)",
+          "value": "6자 + …",
+          "reason": "지도 위 공간이 좁다. 전체 이름은 핀 시트에 있음 (Q-079). 규칙 3 은 말줄임 금지",
+          "source": "ui-detail:G",
+          "status": "pending",
+          "note": "사용자 확인 필요 (quality-r1)"
+        },
+        {
+          "decision": "지도 핀 면이 브랜드 색",
+          "value": "--seed-color-bg-brand-solid (구 먹 bg-neutral-solid)",
+          "reason": "브랜드 메인 컬러 결정 — 지도 핀 등 기존 인주 자리가 브랜드 색",
+          "source": "ds-spec",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-08"
+        },
+        {
+          "decision": "핀 시트 비모달(어둠 없음)",
+          "value": "BottomSheetBackdrop 없음",
+          "reason": "레퍼런스 naver · walkon 은 지도를 그대로 둔다(Q2-013 사용자 수정 범위)",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-08"
+        },
+        {
+          "decision": "SDK 수준 숫자와 「약 10m」 환산",
+          "value": "최대 확대 수준 1 · 서울 시청 수준 4 · 단일 점 수준 3 · 풀리지 않는 묶음 약 10m",
+          "reason": "SDK 수준 표를 설치본에서 확인할 수 없어 제안값을 채택(계획 제안)",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-24",
+          "note": "D-4 구현 실측으로 확정(사용자 결정) — 구현이 실측값(수준 숫자 · 약 10m 환산)을 build-log 에 적는다 (design-rules 19-13 #1)"
+        },
+        {
+          "decision": "현재 위치 점 색 — SEED informative(파랑)",
+          "value": "--seed-color-bg-informative-solid",
+          "reason": "핀(브랜드) · 묶음(먹)과 구분되는 색이 필요. 앱 색 체계(먹 · 종이 · 브랜드)의 지도 위 예외 한 곳",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-24",
+          "note": "사용자 확정 (19-13 #2)"
+        },
+        {
+          "decision": "지도 위 토스트가 현재 위치 버튼을 잠깐 덮음",
+          "value": "토스트 아래 끝 = 지도 칸 아래 끝 + --seed-dimension-x8 (버튼은 x10)",
+          "reason": "카카오 로고 · 저작권 띠를 토스트가 가리지 않게 올리면 버튼 자리와 겹친다",
+          "source": "custom-spec",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-24",
+          "note": "사용자 확정 (19-13 #3)"
+        },
+        {
+          "decision": "확대 · 축소 버튼을 두지 않음",
+          "value": "SDK 기본 조작(두 손가락 · 더블 탭 · 휠)만",
+          "reason": "하단 로고 · 저작권 띠와 버튼 자리 충돌 · 화면 밀도",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-24",
+          "note": "사용자 확정 — 버튼 없음 (19-13 #4)"
+        },
+        {
+          "decision": "시트가 떠 있는 동안 카카오 로고 · 저작권이 가려짐",
+          "value": "pin-sheet(비모달) · unplaced-sheet · cluster-sheet(모달)",
+          "reason": "시트는 지도 아래쪽을 덮는다. 계획서가 로고 · 저작권 가림 허용 여부를 문서에서 확인하지 못함",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-24",
+          "note": "사용자 확정 — 카카오 정책 확인은 출시 전 확인 목록 (19-13 #5)"
+        }
+      ],
+      "rhythm": {
+        "pinSizes": {
+          "value": "1회 --seed-dimension-x6 · 2회 --seed-dimension-x7 · 3회 --seed-dimension-x8 · 4회 이상 --seed-dimension-x10",
+          "source": "custom-spec"
+        },
+        "pinHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "nameBubble": {
+          "value": "t3Bold · bg-layer-floating · 선 stroke-neutral-muted · r2 · 최대 6자",
+          "source": "custom-spec"
+        },
+        "labelDistrict": {
+          "value": "t2Bold --seed-color-fg-neutral-muted",
+          "source": "custom-spec"
+        },
+        "labelRoad": {
+          "value": "t2Regular --seed-color-fg-neutral-muted",
+          "source": "custom-spec"
+        },
+        "pinSheetHeader": {
+          "value": "「n번 방문」 글자만 — 행 도장 없음",
+          "source": "ui-detail:K"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "mapBottomBar": {
+          "value": "지도 칸 아래에 따로 섬(지도 위에 올라타지 않음 · 페이드 없음) · 면 --seed-color-bg-layer-default · 윗선 --seed-color-stroke-neutral-muted 1px · 위 --seed-dimension-x3 · 아래 --seed-dimension-x4",
+          "source": "custom-spec"
+        },
+        "unplacedLineDefault": {
+          "value": "ActionButton neutralWeak large 전폭 · --seed-dimension-x13 · 글자 t4Bold --seed-color-fg-neutral",
+          "source": "ui-detail:F"
+        },
+        "unplacedLineAllUnplaced": {
+          "value": "ActionButton brandSolid large 전폭 — 화면의 채운 버튼은 이 하나",
+          "source": "ui-detail:F"
+        },
+        "clusterPinSizes": {
+          "value": "2~4곳 --seed-dimension-x10 · 5~9곳 --seed-dimension-x12 · 10곳+ --seed-dimension-x14 · 눌림 최소 --seed-dimension-x12",
+          "source": "custom-spec"
+        },
+        "clusterPinFace": {
+          "value": "--seed-color-bg-neutral-solid · 숫자 t3Bold --seed-color-fg-neutral-inverted · 종이 고리 --seed-dimension-x0_5 · --seed-shadow-s1",
+          "source": "custom-spec"
+        },
+        "clusterSameRing": {
+          "value": "바깥 고리 두께 --seed-dimension-x0_5 선 --seed-color-stroke-neutral-contrast (틈 --seed-dimension-x0_5)",
+          "source": "custom-spec"
+        },
+        "clusterSelectedRing": {
+          "value": "--seed-color-stroke-brand-solid 두께 --seed-dimension-x0_5 + --seed-shadow-s3",
+          "source": "custom-spec"
+        },
+        "clusterGrid": {
+          "value": "화면 격자 --seed-dimension-x16 · 묶음 중심 간 --seed-dimension-x14 미만이면 재합침(최대 2회)",
+          "source": "llm-inferred"
+        },
+        "locationDot": {
+          "value": "지름 --seed-dimension-x4 · 면 --seed-color-bg-informative-solid · 종이 고리 --seed-dimension-x0_5 · --seed-shadow-s1",
+          "source": "custom-spec"
+        },
+        "currentLocationButtonSpot": {
+          "value": "오른쪽 --seed-dimension-spacing-x-global-gutter · 지도 칸 아래 끝에서 --seed-dimension-x10 위",
+          "source": "custom-spec"
+        },
+        "kakaoClearBand": {
+          "value": "지도 칸 아래 끝 --seed-dimension-x8 이내에 앱 요소를 두지 않음",
+          "source": "custom-spec"
+        },
+        "fitPadding": {
+          "value": "위 --seed-dimension-x16 · 왼쪽 --seed-dimension-x12 · 오른쪽 --seed-dimension-x16 · 아래 --seed-dimension-x16",
+          "source": "llm-inferred"
+        },
+        "pinRing": {
+          "value": "종이 고리 --seed-dimension-x0_5 + --seed-shadow-s1 (선택 --seed-shadow-s3)",
+          "source": "custom-spec"
+        },
+        "mapToastSpot": {
+          "value": "지도 칸 아래 끝 + --seed-dimension-x8 (13-4 의 바 윗면 + x3 대신)",
+          "source": "custom-spec"
+        },
+        "sheetRow": {
+          "value": "최소 --seed-dimension-x16 · 이름 t5Bold 한 줄 말줄임 · 「n번 방문」 t3Regular --seed-color-fg-neutral-muted · 줄 사이 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:K"
+        },
+        "sheetReadOnly": {
+          "value": "시트는 읽는 곳 — 닫기(BottomSheet.CloseButton, --seed-dimension-x12)만. 안내 줄은 › · 면 · 테두리 없음",
+          "source": "ui-detail:H"
+        }
+      }
+    },
+    "revisit-notification": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "NotificationPreview": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "hierarchy": {
+            "1": {
+              "slot": "nth",
+              "value": "--seed-color-fg-neutral-inverted",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral-inverted",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "sentence",
+              "value": "--seed-color-fg-neutral-inverted",
+              "source": "ui-detail:A"
+            }
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "잠금화면 알림 목업 틀",
+          "value": "--seed-color-bg-layer-floating (카드) · 잠금화면 시계 + 배경 면",
+          "reason": "잠금화면 시계 · 배경 위 알림 카드. 카드 안은 B 순간 + A 색 (NotificationPreview 명세)",
+          "source": "custom-spec",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "B 순간 사진 스크림",
+          "value": "--seed-color-palette-static-black-alpha-900 → 300",
+          "reason": "사진 위 글자 대비 확보",
+          "source": "llm-inferred",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03"
+        }
+      ],
+      "rhythm": {
+        "expandHint": {
+          "value": "접힌 카드 아래 곁글 t3Regular muted, 접힌 상태에도 보임",
+          "source": "ui-detail:A"
+        },
+        "mockNoteAlways": {
+          "value": "mock-note 접힌 상태에도 같은 자리",
+          "source": "ui-detail:A"
+        },
+        "collapseButtonInset": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "ratingIcons": {
+          "value": "라벨 앞 선 아이콘 24, 색 구분 없음",
+          "source": "ui-detail:H"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        }
+      }
+    },
+    "nearby": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "E"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PlaceRow": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "name",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "lastMenu",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            },
+            "4": {
+              "slot": "reasons",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "nameToMenu": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            },
+            "badgeToReasons": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentPlaceholder": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Skeleton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "nearby.empty 주 행동이 하단 버튼이 아니라 근처 행 한 줄",
+          "value": "7절 예외 한 곳",
+          "reason": "계약(Q2-031) — 같은 일을 하는 버튼을 또 두지 않는다",
+          "source": "ui-detail:F",
+          "status": "approved",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-08"
+        }
+      ],
+      "rhythm": {
+        "rowShape": {
+          "value": "식당명 / 지난 메뉴 / n번 방문+평가 Badge(없으면 평가 없음) / 거리+›",
+          "source": "ui-detail:K"
+        },
+        "allowLocationButtonHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "dividerLine": {
+          "value": "--seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadTop": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "bottomBarPadBottom": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "bottomBarFadeHeight": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "primaryButtonPosition": {
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "emptyPrimaryRow": {
+          "value": "가장 가까운 가본 식당 PlaceRow 한 줄이 주 행동 · 높이 --seed-dimension-x16 이상 · 별도 채운 버튼 없음",
+          "source": "ui-detail:F"
+        },
+        "reasonText": {
+          "value": "PlaceRow 셋째 줄 평가 Badge 오른쪽 읽기 전용 글자 t3Regular --seed-color-fg-neutral-muted — 칩 · Badge · 테두리 · 면 · 눌림 없음",
+          "source": "ui-detail:H"
+        },
+        "reasonGap": {
+          "value": "Badge → 첫 이유 --seed-dimension-x2 · 이유 사이 점(--seed-dimension-x0_5 원, --seed-color-fg-neutral-subtle) 좌우 --seed-dimension-x1_5 · 말줄임 「…」 앞 틈 --seed-dimension-x1_5(rv-r3-04)",
+          "source": "ui-detail:B"
+        },
+        "reasonMax": {
+          "value": "보이는 이유 최대 N = 2(390 이상) · 1(390 미만). 넘치면 끝 말줄임 표시(+n 없음 · 숫자/배지 없음), 줄바꿈 없음. nearby.empty 의 open-nearest-place 줄도 같음",
+          "source": "ui-detail:G"
+        },
+        "reasonTruncate": {
+          "value": "360 우선순위: 이름 · 거리 · 지난 메뉴 · n번 방문 · 평가 Badge 는 줄이지 않고 이유가 가장 먼저 줄어든다(한 줄 말줄임). 이유 칸이 --seed-dimension-x12 보다 좁으면 이유 글자를 숨기고 평가만 남김",
+          "source": "ui-detail:G"
+        },
+        "nearbyBasis": {
+          "value": "t3Regular --seed-color-fg-neutral-muted 한 줄 · 읽는 글 · 동네 이름 없음",
+          "source": "ui-detail:H"
+        },
+        "nearbyUnplacedNote": {
+          "value": "t3Regular --seed-color-fg-neutral-muted · 마지막 줄 아래 --seed-dimension-x4 · 360 두 줄 이하 · 누르는 곳 아님",
+          "source": "ui-detail:H"
+        },
+        "noCoords": {
+          "value": "no-location 과 같은 짜임 · Callout neutral 이유 상자 · 거리 칸 없음 · 위치 다시 허용 줄 없음 · 기준 줄 없음",
+          "source": "ui-detail:E"
+        }
+      }
+    },
+    "login": {
+      "rulesApplied": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "BottomSheet": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ProgressCircle": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ContentDialog": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Snackbar": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "KakaoLoginButton": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "label",
+              "value": "--seed-dimension-x13",
+              "source": "custom-spec"
+            }
+          },
+          "spacing": {
+            "symbolInset": {
+              "value": "--seed-dimension-x4",
+              "source": "custom-spec"
+            },
+            "buttonHeight": {
+              "value": "--seed-dimension-x13",
+              "source": "ui-detail:F"
+            },
+            "radius": {
+              "value": "--seed-radius-r3",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "ProgressBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "카카오 로그인 버튼의 노란 브랜드 색 → Custom KakaoLoginButton",
+          "value": "--op-kakao-yellow (#FEE500) · --op-kakao-label (#262200 = #000000 85% 합성)",
+          "reason": "카카오 디자인 가이드 준수 — custom-registry brandTokens K · KakaoLoginButton 등록. 시안은 brandSolid — 시안과 다름, 규칙 우선",
+          "source": "custom-spec",
+          "status": "superseded",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03",
+          "note": "quality-r1 Q-023 (2026-11-08)로 폐지 — 카카오 노란 채움 제거, 버튼마다 준비중 배지 + 같은 보조 색 (design-rules 13-3)"
+        },
+        {
+          "decision": "준비중인 로그인 버튼에도 카카오 공식 노랑 유지 (보조 색으로 어둡게 하지 않음)",
+          "value": "--op-kakao-yellow · --op-kakao-label 그대로, Apple · Google 은 neutralOutline 그대로",
+          "reason": "카카오 디자인 가이드가 버튼 색 변경을 막고(4-2) login.default 의 primaryAction 이 none 이라 우세 위계 충돌이 없다. 준비중은 시트 머리 안내 한 줄과 누르면 뜨는 dialog 로 알린다",
+          "source": "llm-inferred",
+          "status": "superseded",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-03",
+          "note": "quality-r1 Q-023 (2026-11-08)로 폐지 — 카카오 노란 채움 제거, 버튼마다 준비중 배지 + 같은 보조 색 (design-rules 13-3)"
+        },
+        {
+          "decision": "소셜 로고 공식 색 유지 (Apple 검정 · Google 4색 · 카카오 심볼 먹색 단색)",
+          "value": "공식 에셋 24x24",
+          "reason": "각 사 로고 가이드 — 보조 색으로 어둡히지 않음. 카카오 심볼은 노랑 면 없이 먹색 단색 (브랜드 가이드상 앱 출시 때 재검토)",
+          "source": "custom-spec",
+          "status": "superseded",
+          "note": "백엔드 1단계(2026-11-21)로 대체 — SocialLoginButton 폐지 · KakaoLoginButton 재개(design-rules 4-2 · 17-1)"
+        },
+        {
+          "decision": "카카오 로그인 버튼 노랑 면 · 검정 85% 글자 · 모서리 r3(12) — 브랜드 색 체계의 유일한 예외",
+          "value": "--op-kakao-yellow #FEE500 · --op-kakao-yellow-pressed #F0D800 · --op-kakao-label #262200 · --op-kakao-symbol #000000 · --seed-radius-r3",
+          "reason": "카카오 디자인 가이드 규격(공급자). 눌림 면 · 높이 52 · 심볼 배치는 가이드에 없어 파생 — 공식 가이드 대조 완료 — 컨테이너 #FEE500 · 심볼 #000000 · 레이블 검정 85% · 모서리 12 확인. 권장 높이 · 심볼 크기 · 위치 수치는 가이드에 없음(높이 52 는 「레이블 세로 ≤ 컨테이너 1/3」 규정 충족으로 근거 변경)",
+          "source": "custom-spec",
+          "status": "confirmed",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-22",
+          "note": "공식 심볼 필수(심볼 없는 버튼 구성 불가) — 글자만 모양은 로컬 개발 한정 · 배포(버셀) 전 파일 필수. 파일은 login-social-kakao-mark.svg 또는 .png(PSD 원본 심볼). 레이블 서체는 OS 기본 시스템 서체(Pretendard 아님)"
+        },
+        {
+          "decision": "카카오 버튼에 테두리 · 그림자를 더하지 않는다(종이 위 노랑 면 대비 1.26:1 — 공식 규격이라 그대로)",
+          "value": "없음",
+          "reason": "노랑 면 대비 1.26:1 은 카카오 공식 규격이라 유지한다 — 사용자 확인",
+          "source": "custom-spec",
+          "status": "confirmed",
+          "approvedBy": "user-decision",
+          "approvedAt": "2026-11-22",
+          "note": "면 대비 유지 · 공식 심볼 사용 확인됨(decisions.md 2026-11-22). 공식 가이드 대조 완료(2026-11-22)"
+        },
+        {
+          "decision": "error 상태의 retry-login 을 노랑이 아니라 brandSolid large 로",
+          "value": "ActionButton brandSolid large",
+          "reason": "실패한 자리에 공급자 면을 세우지 않는 판단 — 사용자 확인",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "처리 중(loading · migrating) 핸들 · 닫기 X 숨김(visibility hidden)",
+          "value": "자리 유지",
+          "reason": "닫을 수 없음을 보이는 단서 — 카탈로그에 룰 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "loading 진행 원 지연 d4(200ms) · 최소 d6(300ms)",
+          "value": "--seed-duration-d4 · --seed-duration-d6",
+          "reason": "6-6 로딩 규칙을 시트에 적용 — 카탈로그에 시간 룰 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "migrate 최근 기록 목록 상자 — 줄 높이 x9 · 최대 3줄",
+          "value": "--seed-dimension-x9",
+          "reason": "눌리지 않는 정보 목록이라 눌림 영역 48 규칙 밖(ui-detail:H) — 카탈로그 밖",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        },
+        {
+          "decision": "migrate 시트에서 일러스트 제거",
+          "value": "없음",
+          "reason": "정보가 많아 주 버튼이 첫 화면에 들게 — 이전 매핑의 migrate-illustration 삭제",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (백엔드 1단계 2026-11-21)"
+        }
+      ],
+      "rhythm": {
+        "sheetOrder": {
+          "value": "sheet-title → sheet-body(또는 login-result-note) → 카카오 버튼 → login-scope-note → terms-note",
+          "source": "ui-detail:A"
+        },
+        "titleToBody": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "bodyToNote": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "buttonsToTerms": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "buttonHeight": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:B"
+        },
+        "termsLinkHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "appSoonDialogTitleToBody": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "appSoonDialogBodyToButton": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "kakaoToSheetBody": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "kakaoToScopeNote": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "scopeNoteToTerms": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "resultNoteToButton": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "migrateCountToList": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "migrateListRowMin": {
+          "value": "--seed-dimension-x9",
+          "source": "ui-detail:B"
+        },
+        "migrateButtonsGap": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "migrateButtonsTop": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:C"
+        },
+        "migrateDoneLineGap": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "loadingBlockHeight": {
+          "value": "default 시트 본문 높이와 같다(min-height)",
+          "source": "ui-detail:C"
+        },
+        "skipHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "sheetMotion": {
+          "value": "--seed-duration-d3 · --seed-timing-function-easing (상태 교체) · 높이 --seed-duration-d4",
+          "source": "ds-spec"
+        },
+        "termsNoteBottomExtra": {
+          "value": "terms-note 아래 --seed-dimension-x3_5 (맨 아래 링크 누름 칸 자리 · 시트 +14 허용 · 보이는 문장 높이 불변)",
+          "source": "ui-detail:C"
+        }
+      }
+    },
+    "policy-document": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "G"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        },
+        "Accordion": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ListItem": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        }
+      },
+      "rhythm": {
+        "docTitle": {
+          "value": "t7Bold",
+          "source": "ui-detail:A"
+        },
+        "effectiveDate": {
+          "value": "t3Regular --seed-color-fg-neutral-muted · 제목과 --seed-dimension-x1",
+          "source": "ui-detail:A"
+        },
+        "clauseTitle": {
+          "value": "t5Bold",
+          "source": "ui-detail:A"
+        },
+        "clauseBody": {
+          "value": "t4Regular --seed-color-fg-neutral",
+          "source": "ui-detail:A"
+        },
+        "listItemGap": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "wrap": {
+          "value": "keep-all + pretty",
+          "source": "ui-detail:G"
+        },
+        "noBottomBar": {
+          "value": "읽는 화면 — 아래 여백 --seed-dimension-spacing-y-screen-bottom",
+          "source": "ui-detail:F"
+        },
+        "topBarHeight": {
+          "value": "--seed-dimension-x14 (390 이상) · --seed-dimension-x12 (390 미만) + --seed-safe-area-top",
+          "source": "custom-spec"
+        },
+        "topBarBorder": {
+          "value": "맨 위 --seed-color-bg-transparent 1px(자리 유지) · 스크롤 중 --seed-color-stroke-neutral-muted 1px",
+          "source": "ui-detail:C"
+        },
+        "topBarZOrder": {
+          "value": "본문 0 < 상단 · 하단 바 · 예시 띠 1 < 시트 · 확인 창 2 < 토스트 5",
+          "source": "custom-spec"
+        },
+        "topBarTouch": {
+          "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "tocTitle": {
+          "value": "t5Bold --seed-color-fg-neutral · 접힘이 처음",
+          "source": "ui-detail:A"
+        },
+        "tocItemHeight": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:B"
+        },
+        "backToTopGap": {
+          "value": "마지막 조항 아래 --seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "barTitle": {
+          "value": "맨 위 뒤로만 · 큰 제목 글자 요소가 바 아랫면 +x2 에 닿으면 t5Bold 제목 (6-9)",
+          "source": "ui-detail:D"
+        },
+        "changeSummaryBox": {
+          "value": "시행일 줄 아래 --seed-dimension-x3 · 아래 구분선 --seed-dimension-x3 → 목차 · Callout neutral(20-20 상자와 같은 모양) · 제목 t4Bold 먹 → lead 줄(위 --seed-dimension-x1) t3Regular --seed-color-fg-neutral-muted → 아래 --seed-dimension-x3 → 항목 t3Regular --seed-color-fg-neutral 왼쪽 들여쓰기 --seed-dimension-x3 · 항목 사이 --seed-dimension-x2 → 끝 안내 위 --seed-dimension-x3 muted 들여쓰기 없음",
+          "source": "ui-detail:C"
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "요약 상자 글 먹(20-20 고지 상자의 muted 와 다름)",
+          "value": "--seed-color-fg-neutral",
+          "reason": "요약은 이 화면의 읽을 내용이고 위에 경쟁하는 사용법 안내가 없다 — 본문(t4Regular)보다 t3 로 위계를 낮춘다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (f8-07 2026-12-02)"
+        }
+      ]
+    }
+  },
+  "note": "uncataloged 항목은 모두 status approved · approvedBy user-decision (사용자 승인 2026-11-03; source 칸은 check-rules 허용값만 써서 승인 근거는 approvedBy 에 둔다). 승인 목록: 인주 도장 기울기 · 이중 먹선 · 인화 틀 기울기 · 테이프 · 공책 줄 · 월 묶음 간격 x6 · B 순간 사진 스크림 · 카카오 노랑 · 지도 타일 · 잠금화면 목업 [quality-r1] 화면별 rhythm 블록과 policy-document 화면 추가. 새 uncataloged 는 status pending(사용자 확인 필요), 카카오 노랑 두 건은 superseded, 지도 정적 지도는 user-decision 2026-11-08. [quality-r2] 최상위 motion(모션 체계 6절) · color(브랜드 메인 컬러 #B93901) 블록과 receipt 촬영 rhythm 추가. quality-r2 uncataloged 는 모두 approved(user-decision 2026-11-08). [백엔드 1단계 2026-11-21] login · settings · home · visit-detail 에 17절 수치와 uncataloged 를 더했다(모두 status pending — 사용자 확인). 카카오 노랑 항목은 이전 superseded 를 대체한다.",
+  "motion": {
+    "durations": {
+      "value": "d1 50ms · d2 100ms · d3 150ms · d4 200ms · d5 250ms · d6 300ms (--seed-duration-d1~d6, 설치본 확인)",
+      "source": "ds-spec"
+    },
+    "easings": {
+      "value": "enter cubic-bezier(0,0,.15,1) · exit (.35,0,1,1) · easing (.35,0,.35,1) · enter-expressive (.03,.4,.1,1) · linear (--seed-timing-function-*)",
+      "source": "ds-spec"
+    },
+    "press": {
+      "value": "켜짐 --seed-duration-d1 · 복귀 --seed-duration-d3 --seed-timing-function-easing · 종이 위 투명 부품 눌림 바탕 --seed-color-bg-neutral-weak-pressed",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08 (decisions.md 모션 체계)"
+    },
+    "navPush": {
+      "value": "--seed-duration-d5 --seed-timing-function-enter · 앞 화면 폭의 1/4 이동 + --seed-color-bg-overlay-muted",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08"
+    },
+    "navPop": {
+      "value": "--seed-duration-d4 --seed-timing-function-exit",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08"
+    },
+    "navReplace": {
+      "value": "--seed-duration-d3 --seed-timing-function-easing (크로스페이드) · View Transition 미지원 브라우저의 대체와 같음",
+      "source": "llm-inferred"
+    },
+    "loadingDelay": {
+      "value": "--seed-duration-d4 (200ms 안이면 뼈대 없음)",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08"
+    },
+    "loadingMin": {
+      "value": "--seed-duration-d6 (300ms)",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08"
+    },
+    "loadingSwap": {
+      "value": "--seed-duration-d3 --seed-timing-function-easing",
+      "source": "llm-inferred"
+    },
+    "toast": {
+      "value": "나타남 --seed-duration-d3 --seed-timing-function-enter (SEED 값, 13-4 d4 에서 수정) · 사라짐 --seed-duration-d2 --seed-timing-function-exit",
+      "source": "ds-spec",
+      "approvedBy": "user-decision 2026-11-08"
+    },
+    "sheet": {
+      "value": "열림 --seed-duration-d6 enter-expressive · 닫힘 --seed-duration-d4 exit (SEED 값)",
+      "source": "ds-spec"
+    },
+    "dialog": {
+      "value": "열림 --seed-duration-d4 · 닫힘 --seed-duration-d2 · 어둠 --seed-duration-d2 (SEED 값)",
+      "source": "ds-spec"
+    },
+    "topBar": {
+      "value": "구분선 --seed-duration-d2 · 제목 나타남 --seed-duration-d3 + --seed-dimension-x1 · 사진 상세 바탕 전환 = 스크롤 연동 마지막 --seed-dimension-x14 구간",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08 (Q2-007)"
+    },
+    "listItem": {
+      "value": "들어옴 --seed-duration-d4 enter · 나감 투명 --seed-duration-d2 → 접힘 --seed-duration-d4 exit · 접히는 동안 250ms 누름 막기",
+      "source": "llm-inferred"
+    },
+    "progressBar": {
+      "value": "폭 전환 = 다시 받는 간격 · --seed-timing-function-linear · 100% 머묾 --seed-duration-d6",
+      "source": "llm-inferred"
+    },
+    "cameraShutter": {
+      "value": "눌림 --seed-duration-d1 → 복귀 --seed-duration-d3 · 번쩍임 나타남 d1 / 사라짐 d3 · 이어서 확인 화면 들어가기 d5",
+      "source": "llm-inferred"
+    },
+    "cameraBrackets": {
+      "value": "--seed-dimension-x2 바깥에서 1회 조임 --seed-duration-d5 --seed-timing-function-enter",
+      "source": "llm-inferred"
+    },
+    "artMotion": {
+      "value": "도장 d5 enter · 스캔 완료 d4 지연 + d5 · 동심원 1회(d6) · 스캔 읽는 중 주기 1.2s 하나 · 스캔선 왕복 1.2s easing",
+      "source": "llm-inferred"
+    },
+    "reduced": {
+      "value": "이동·크기 끔 · 투명도 --seed-duration-d2 유지 · 색 즉시 · animation-iteration-count 1 + 부품별 정지 모습 · 누름 막기/초점 이동/되돌리기 유지",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08"
+    },
+    "rateLimitEmphasis": {
+      "value": "한 번 반짝임 — 바탕 투명 → --seed-color-bg-neutral-weak-pressed (--seed-duration-d2 --seed-timing-function-enter) → 투명 (--seed-duration-d5 --seed-timing-function-easing) · 움직임 줄이기에서 끔(값 갱신만)",
+      "source": "llm-inferred"
+    }
+  },
+  "color": {
+    "brand": {
+      "value": "--op-brand #B93901 (흰 글자 5.76:1 · 종이 위 5.66:1)",
+      "source": "prd",
+      "approvedBy": "user-decision 2026-11-08 (브랜드 메인 컬러)"
+    },
+    "brandPressed": {
+      "value": "--op-brand-pressed #962D00 (흰 글자 7.86:1)",
+      "source": "llm-inferred"
+    },
+    "brandWeak": {
+      "value": "--op-brand-weak #FBEBE3 (먹 글자 14.01:1) · --op-brand-weak-pressed #F6DACD (먹 12.26:1)",
+      "source": "llm-inferred"
+    },
+    "danger": {
+      "value": "--op-danger #BE123C (흰 글자 6.29:1 · 종이 위 6.18:1) · 브랜드와 ΔE 33.1",
+      "source": "llm-inferred",
+      "approvedBy": "user-decision 2026-11-08 — 위험 색은 브랜드와 구분(필요하면 조정)"
+    },
+    "primaryButton": {
+      "value": "brandSolid (--seed-color-bg-brand-solid ← --op-brand)",
+      "source": "ds-spec",
+      "approvedBy": "user-decision 2026-11-08"
+    },
+    "textAndIcon": {
+      "value": "먹 --seed-color-fg-neutral 유지 — 브랜드 색은 행동과 강조 점에만",
+      "source": "prd",
+      "approvedBy": "user-decision 2026-11-08"
+    }
+  },
+  "timing": {
+    "searchDebounce": {
+      "value": "350ms (find-place 입력 멈춤 대기) · 엔터 · 검색 키는 즉시 1회",
+      "source": "llm-inferred"
+    },
+    "searchMinLength": {
+      "value": "2자 (앞뒤 공백 뺀 길이, IME 조합 끝난 뒤)",
+      "source": "prd"
+    },
+    "locatePromptTimeout": {
+      "value": "15초 (앱 타이머 · 누른 순간부터 · 허용 물음 무응답 → locate-denied timeout) — 계획 제안 10초에서 조정",
+      "source": "llm-inferred"
+    },
+    "locateFixTimeout": {
+      "value": "10초 (허용 뒤 위치 받기 · timeout 10000 · enableHighAccuracy false · maximumAge 60000)",
+      "source": "llm-inferred"
+    },
+    "placeRequestTimeout": {
+      "value": "8초 (후보 · 검색 응답 대기 상한 → error server)",
+      "source": "llm-inferred"
+    },
+    "rateLimit": {
+      "value": "한 기기 60초 30회 (서버 함수 쪽 값)",
+      "source": "prd"
+    },
+    "defaultRateWait": {
+      "value": "30초 (응답이 기다릴 시간을 안 줄 때 · 남은 시간은 올림 · 카운트다운 없음)",
+      "source": "llm-inferred"
+    },
+    "searchRadius": {
+      "value": "사진 위치 후보 500m · 3곳 / 식당 바꾸기 길 1000m / 입력 전 찾기 목록 2000m · 15곳 (design-rules 18-1)",
+      "source": "llm-inferred",
+      "approvedBy": "실서버 시험 통과 2026-11-23 (design/04-build/checks/c6/)"
+    },
+    "serverFunction": {
+      "value": "place-search: verify_jwt=false (공개 키 sb_publishable_ 가 JWT 아님) · 허용 주소 2곳(https://refeat-xi.vercel.app · http://localhost:5279) · 한 기기 60초 30회 + IP 60초 300회 · 카카오 응답 대기 6초 (design-rules 18-7)",
+      "source": "llm-inferred",
+      "approvedBy": "실서버 시험 통과 2026-11-23 (design/04-build/checks/c6/)"
+    },
+    "recentPhotoWindow": {
+      "value": "2시간 (takenAt 기준 · 없거나 지금보다 뒤면 방금이 아님)",
+      "source": "prd",
+      "approvedBy": "user-decision 2026-11-23"
+    },
+    "receiptCandidateWaitLimit": {
+      "value": "5초(후보 검색 시작부터 · 검색 최대 2회 합산 · 넘으면 결과 버리고 조용히 find-place) — design-rules 20-1",
+      "source": "llm-inferred"
+    },
+    "receiptImageResize": {
+      "value": "짧은 변 하한 1000px · 긴 변 상한 3200px · 극단 긴 변 6000px · 늘리지 않음 · JPEG 0.85 · 6,000,000자 초과 시 0.7 → 0.8배 최대 2번 — design-rules 20-14",
+      "source": "llm-inferred"
+    },
+    "receiptPaymentTime": {
+      "value": "paymentInfo.time 시 · 분 정수 + 두 값 확신도 ≥ 0.8(흐린 줄 기준과 같은 상수)일 때만 읽음 · 날짜 없으면 쓰지 않음 · 못 읽으면 date 만 — design-rules 20-1 · 20-14",
+      "source": "llm-inferred"
+    }
+  }
+}

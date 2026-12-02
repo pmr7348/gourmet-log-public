@@ -1,0 +1,565 @@
+{
+  "group": "R",
+  "title": "quality-r1 verify-r3 · register-confirm · receipt",
+  "reviewedAt": "2026-11-08",
+  "captureHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "currentHash": "sha256:7cc6517fe5806376dea2c68424f78ce5af89b63fcaae92d22dec5cc1ab8377d6",
+  "imagesOpened": 50,
+  "imagesNote": "design/04-build/captures 의 묶음 R 42장 전부(390 @mobile · 360 @mobile-min) + 흐름 연속 캡처 5장(flow-strips-r2 3라운드 재실행본: F5-e2/03 ×2 · F5-e2/04 · F5-auto/02 — rv-q77 확인용) + 서버 직접 확인 스크린샷 3장(verify-r3/evidence R-sticky ×2 · R-scroll register-confirm default 360)",
+  "outOfScope": "Polish(rv-q57 · q58 · q59 · q60) · 인터랙션 · 모션 · 처리방침 자리 표시 · 소셜 로고 파일 — 판정하지 않음",
+  "reviewed": [
+    {
+      "target": "register-confirm.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 3,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--default@mobile.png",
+        "register-confirm--default@mobile-min.png",
+        "flow-strips-r2/F5-e2/03-register-confirm--change-place.png",
+        "flow-strips-r2/F5-e2/03-register-confirm--change-place@mobile-min.png",
+        "flow-strips-r2/F5-e2/04-visit-detail--same-place-no-change.png",
+        "flow-strips-r2/F5-auto/02-register-confirm--change-place.png",
+        "verify-r3/evidence/R-scroll--register-confirm--default@mobile-min.png"
+      ],
+      "notes": "V3R-001(뒤로 · 제목 시작선) · V3R-004(바꾸기 길 후보 목록에 지금 식당이 표시 없이 다시 나옴). 360 에서 스크롤하면 바 아래 1px 선 rgb(216,208,195) 이 생기고 윗면 y=0 (R-scroll-probe.json)"
+    },
+    {
+      "target": "register-confirm.default.place-set-toast",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--default--place-set-toast@mobile.png",
+        "register-confirm--default--place-set-toast@mobile-min.png"
+      ]
+    },
+    {
+      "target": "register-confirm.default.left-unmatched-toast",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--default--left-unmatched-toast@mobile.png",
+        "register-confirm--default--left-unmatched-toast@mobile-min.png"
+      ],
+      "notes": "360 에서 토스트 문장이 「식당을 정하지 못한 / 방문으로 남겼어요」 로 나뉜다 — 구 경계라 문제 없음. 2라운드의 뒤로 단추 회색 면(캡처 흔적)은 이번에 없음"
+    },
+    {
+      "target": "register-confirm.loading",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--loading@mobile.png",
+        "register-confirm--loading@mobile-min.png"
+      ],
+      "notes": "V3R-001"
+    },
+    {
+      "target": "register-confirm.empty",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--empty@mobile.png",
+        "register-confirm--empty@mobile-min.png"
+      ],
+      "notes": "V3R-001. 그림 공유(rv-q59)는 Polish 범위 밖"
+    },
+    {
+      "target": "register-confirm.no-candidates",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--no-candidates@mobile.png",
+        "register-confirm--no-candidates@mobile-min.png"
+      ],
+      "notes": "V3R-001"
+    },
+    {
+      "target": "register-confirm.find-place",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--find-place@mobile.png",
+        "register-confirm--find-place@mobile-min.png",
+        "verify-r3/evidence/R-sticky--register-confirm--find-place@360x560.png",
+        "verify-r3/evidence/R-sticky--register-confirm--find-place@390x600.png"
+      ],
+      "notes": "V3R-001 · V3R-002. 기본 데이터(8곳)는 390×844 · 360×800 에서 스크롤이 생기지 않아, 높이를 줄인 창(360×560 · 390×600)에서 고정을 확인: 뒤로 줄 + 검색 칸 묶음이 윗면 y=0 · 높이 108/116 그대로, 묶음 맨 아래 1px 선, 나가기 안내는 본문과 함께 올라가 사라짐 — 13-14 「검색 칸이 같이 고정되는 화면」 대로 (R-sticky-probe.json)"
+    },
+    {
+      "target": "register-confirm.find-place-empty",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "register-confirm--find-place-empty@mobile.png",
+        "register-confirm--find-place-empty@mobile-min.png"
+      ],
+      "notes": "rv-q62 fixed (measure). V3R-001 · V3R-002. 상단 묶음 116/108 + 하단 바 81 = 390 23.3% · 360 23.6% — 13-14 검색 계열 25% 이하"
+    },
+    {
+      "target": "receipt.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--default@mobile.png",
+        "receipt--default@mobile-min.png"
+      ],
+      "notes": "V3R-001"
+    },
+    {
+      "target": "receipt.loading",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--loading@mobile.png",
+        "receipt--loading@mobile-min.png"
+      ],
+      "notes": "V3R-001. 새 시나리오 그림(을지면옥 영수증)이 결과 표와 같다. 썸네일 크게 보기 누름 없음(receipt-thumb-zoom 0개 — R-scroll-probe.json zoomInLoading 0)"
+    },
+    {
+      "target": "receipt.result",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result@mobile.png",
+        "receipt--result@mobile-min.png",
+        "verify-r3/evidence/R-sticky--receipt--result@360x560.png"
+      ],
+      "notes": "V3R-001 · V3R-005. 확대 표시 원 24×24 가 썸네일 오른쪽 아래 안쪽 4 (measure V3R-zoom). 높이를 줄인 창에서 바 고정 · 1px 선 확인"
+    },
+    {
+      "target": "receipt.result.visit-picker",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result--visit-picker@mobile.png",
+        "receipt--result--visit-picker@mobile-min.png"
+      ],
+      "notes": "딤이 상단까지 덮음. 390 캡처의 뒤로 자리 옅은 원은 캡처 조작 흔적"
+    },
+    {
+      "target": "receipt.result.replace-confirm",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result--replace-confirm@mobile.png",
+        "receipt--result--replace-confirm@mobile-min.png"
+      ],
+      "notes": "V3R-003(360). 설명 아래 끝 ↔ 첫 버튼 16 (390 352.5→368.5 · 360 340→356, measure V3R-replace)"
+    },
+    {
+      "target": "receipt.result.thumb-zoom",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result--thumb-zoom@mobile.png",
+        "receipt--result--thumb-zoom@mobile-min.png"
+      ],
+      "notes": "제목 「영수증 사진」(대상 이름) · 제목 ↔ 사진 12 · 사진 ↔ 닫기 16 (390 · 360 같음, measure V3R-zoom). 사진 contain · 닫기 neutralOutline 전폭 · 딤이 상단까지"
+    },
+    {
+      "target": "receipt.result-for-visit",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result-for-visit@mobile.png",
+        "receipt--result-for-visit@mobile-min.png"
+      ],
+      "notes": "V3R-001 · V3R-005"
+    },
+    {
+      "target": "receipt.result-for-visit.replace-confirm",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result-for-visit--replace-confirm@mobile.png",
+        "receipt--result-for-visit--replace-confirm@mobile-min.png"
+      ],
+      "notes": "V3R-003(360)"
+    },
+    {
+      "target": "receipt.result-for-visit.receipt-attached-toast",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result-for-visit--receipt-attached-toast@mobile.png",
+        "receipt--result-for-visit--receipt-attached-toast@mobile-min.png"
+      ],
+      "notes": "토스트가 360 표를 덮는 rv-q57 은 Polish 범위 밖. 390 「보통」 칩의 옅은 면은 캡처 조작 흔적"
+    },
+    {
+      "target": "receipt.result-for-visit.thumb-zoom",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result-for-visit--thumb-zoom@mobile.png",
+        "receipt--result-for-visit--thumb-zoom@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.result-row-edit",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result-row-edit@mobile.png",
+        "receipt--result-row-edit@mobile-min.png"
+      ],
+      "notes": "V3R-001 · V3R-005. rv-q58 은 Polish 범위 밖"
+    },
+    {
+      "target": "receipt.result-row-edit.thumb-zoom",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--result-row-edit--thumb-zoom@mobile.png",
+        "receipt--result-row-edit--thumb-zoom@mobile-min.png"
+      ]
+    },
+    {
+      "target": "receipt.error",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 3,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "receipt--error@mobile.png",
+        "receipt--error@mobile-min.png"
+      ],
+      "notes": "V3R-001. 그림(rv-q60)은 Polish 범위 밖"
+    }
+  ],
+  "verify": [
+    {
+      "id": "rv-q62",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/evidence/rv-q62--register-confirm--find-place-empty@mobile--audit.json",
+        "design/04-build/evidence/rv-q62--register-confirm--find-place-empty@mobile-min--audit.json",
+        "register-confirm--find-place-empty@mobile.png",
+        "register-confirm--find-place-empty@mobile-min.png"
+      ],
+      "note": "「검색어 지우기」가 seed-action-button--variant_neutralSolid · 하단 바 자리 · 390 폭 356 높이 52 · 360 폭 326 높이 52, 면 rgb(34, 32, 28) / 바탕 rgb(255, 253, 248) 대비 16:1 (전 라운드 neutralWeak · 1.11:1). 화면에서 가장 강한 조작 요소다. 주의: 같은 이름의 2라운드 audit 측정 파일을 이번 측정이 덮어썼다 — 전 라운드 값은 review.json rv-q62 observation 에 남아 있다"
+    },
+    {
+      "id": "rv-q26",
+      "status": "fixed",
+      "evidence": [
+        "register-confirm--find-place@mobile.png · @mobile-min.png",
+        "register-confirm--find-place-empty@mobile.png · @mobile-min.png",
+        "src/screens/register-confirm/index.tsx 265~272줄",
+        "design/03-rules/content.json find-place.leave-note · find-place-empty.leave-note",
+        "design/04-build/evidence/rv-q62--register-confirm--find-place-empty@mobile--audit.json (find-place-leave-note 요소)"
+      ],
+      "note": "남은 두 가지가 고쳐졌다. ① 자리: 두 상태 모두 검색 칸 바로 아래(390 y 116 · 360 y 108 — 측정). ② 문구: 「정하지 않고 등록을 나가면 식당을 정하지 못한 방문으로 남아요」 — 등록 전체를 나갈 때로 뜻이 바뀌어 ‹(한 단계 뒤로)와 어긋나지 않는다. 방문 id 진입에서는 숨김(코드). 줄바꿈 자리는 새 이슈 V3R-002"
+    },
+    {
+      "id": "rv-q28",
+      "status": "fixed",
+      "evidence": [
+        "receipt--result--thumb-zoom · result-for-visit--thumb-zoom · result-row-edit--thumb-zoom @mobile · @mobile-min (6장)",
+        "receipt--loading@mobile.png · @mobile-min.png",
+        "design/04-build/evidence/V3R-zoom--receipt--result--thumb-zoom@mobile--audit.json · @mobile-min--audit.json",
+        "verify-r3/evidence/R-scroll-probe.json (receipt.loading zoomInLoading 0)",
+        "design/02-structure/screens.json receipt overlays"
+      ],
+      "note": "새 겹침 thumb-zoom 이 결과 3상태에 등록 · 캡처됐다. 썸네일 오른쪽 아래 안쪽 4 에 먹 면 확대 원 24×24, 눌림 영역 96×72. 창 제목은 대상 이름 「영수증 사진」, 사진 contain, 닫기 「사진 닫기」 neutralOutline 전폭. 제목 ↔ 사진 12 · 사진 ↔ 닫기 16 (13-15 대로). 읽는 중 썸네일에는 누름이 없다(창이 결과 전환 때 사라지는 문제 제거)"
+    },
+    {
+      "id": "rv-q69",
+      "status": "fixed",
+      "evidence": [
+        "receipt--loading · result · result-for-visit · result-row-edit 와 thumb-zoom 캡처"
+      ],
+      "note": "시나리오 사진이 receipt-sample-photo.svg(을지면옥 · 2026-08-19 12:50 · 물냉면 1 13,000 · 편육 1 24,000 · 만두 1 9,000 · 합계 46,000)로 바뀌어 결과 표와 숫자 · 이름이 모두 같다. 읽는 중 화면도 영수증 위로 읽는 선이 지난다"
+    },
+    {
+      "id": "rv-q70",
+      "status": "fixed",
+      "evidence": [
+        "design/02-structure/screens.json receipt.loading primaryAction"
+      ],
+      "note": "reason 「주 행동 없음 — 보조 그만두기만」 — 화면의 「그만두기」와 맞다"
+    },
+    {
+      "id": "rv-q71",
+      "status": "fixed",
+      "evidence": [
+        "design/02-structure/flows.md F3 단계 4~6 · F3-b",
+        "design/02-structure/screens.json receipt purpose"
+      ],
+      "note": "계약 문장이 content 키 이름(visit-picker-new · replace-confirm-add · replace-confirm-ok · replace-confirm-cancel …)으로 적혀 문구와 갈라지지 않는다. 화면 문구는 「새 방문 만들기」 · 「메뉴에 더하기」 · 「메뉴 바꾸기」 · 「취소」 그대로"
+    },
+    {
+      "id": "rv-q77",
+      "status": "partial",
+      "evidence": [
+        "flow-strips-r2/F5-e2/03-register-confirm--change-place.png · @mobile-min.png",
+        "flow-strips-r2/F5-e2/04-visit-detail--same-place-no-change.png",
+        "flow-strips-r2/F5-auto/02-register-confirm--change-place.png",
+        "src/screens/register-confirm/index.tsx 74~83 · 125 · 161~178줄",
+        "design/02-structure/flows.md F5-e 단계 2~3"
+      ],
+      "note": "고쳐진 것: 머리 「식당 바꾸기」, 질문 「어느 식당으로 바꿀까요」, 질문 아래 지금 식당 읽기 줄(이름 + 「지금 식당」 배지 · › 없음 · 구분선), 같은 식당을 고르면 기록 변경 · 「바꿨어요」 토스트 없이 방문 상세로 돌아감(F5-e2/04 에 토스트 없음), flows F5-e 에 규칙 한 줄. 남은 것: 바로 아래 후보 목록 맨 위에 같은 식당이 「가장 가까워요」 · › 를 단 고를 수 있는 줄로 다시 나와(을지면옥 · 고성막국수 두 경로 모두) 원래 지적(맨 위 후보가 지금 식당인데 그 줄에 표시가 없음)이 그 줄에는 그대로다 — V3R-004"
+    },
+    {
+      "id": "rv-q15",
+      "status": "fixed",
+      "scope": "이 묶음 창 한정(대표 지적 자리는 login · 다른 묶음)",
+      "evidence": [
+        "design/04-build/evidence/V3R-replace--receipt--result--replace-confirm@mobile--audit.json · @mobile-min--audit.json",
+        "design/04-build/evidence/V3R-zoom--receipt--result--thumb-zoom@mobile--audit.json · @mobile-min--audit.json"
+      ],
+      "note": "replace-confirm 설명 ↔ 첫 버튼 16 (390 · 360), thumb-zoom 사진 ↔ 닫기 16"
+    }
+  ],
+  "issues": [
+    {
+      "id": "V3R-001",
+      "target": "register-confirm 전 상태(default · loading · empty · no-candidates · find-place · find-place-empty) · receipt 전 상태(default · loading · result · result-for-visit · result-row-edit · error)",
+      "size": "both",
+      "area": "고정 상단 왼쪽 — 뒤로 버튼 · 제목",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:D",
+        "usability:일반화 가능성",
+        "law:유사의 법칙"
+      ],
+      "observation": "design-rules 13-14 「그 밖 화면」은 뒤로 버튼 눌림 x12(48) · 아이콘 왼쪽 끝 = 본문 왼쪽 선(첫 버튼 margin-inline-start −x3) · 제목은 뒤로 버튼 오른쪽 x1 로 정했다. 측정하면 뒤로 버튼이 폭 56 · x 17(여백 −12 가 먹지 않음), 아이콘 x 33, 제목 x 77 이다 — 아이콘이 본문 시작선(17)보다 16 안쪽, 제목은 규칙 자리(57)보다 20 안쪽에 서서 상단 글자 줄과 본문 글자 줄의 시작선이 갈린다(캡처에서 ‹ 와 「식당 정하기」 · 「읽은 결과」 · 「영수증」이 본문 왼쪽 선보다 눈에 띄게 들어가 있다). 원인 추정: src/styles/topbar.css 의 `.top-btn`(padding 0) · `.top-btn--first`(margin) 한 클래스 선택자가 SEED ActionButton 기본 규칙에 진다 — 13-1 ② 처럼 클래스 둘 이상 선택자가 필요. ScreenTopBar 공통 부품이라 같은 바를 쓰는 다른 화면도 같을 것. 측정: design/04-build/evidence/V3R-001--register-confirm--default@mobile--audit.json · @mobile-min--audit.json · V3R-001--receipt--result@mobile--audit.json · @mobile-min--audit.json",
+      "suggestion": "`.screen-top-bar .top-btn.top-btn--first`(또는 `.seed-action-button.top-btn`)처럼 SEED 규칙보다 구체적인 선택자로 padding 0 · min-width x12 · margin-inline-start −x3 를 걸고, measure 로 뒤로 아이콘 x = 17 · 버튼 폭 48 · 제목 x = 뒤로 오른쪽 + 4 를 390 · 360 에서 확인. home 의 오른쪽 버튼(`top-btn--last`)도 함께 확인",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "confidence": "규칙이 수치로 정한 자리와 측정이 16 어긋남 — 확정 규칙 위반이 화면에 보이므로 Major(§1 정의). 과업은 막지 않는다"
+    },
+    {
+      "id": "V3R-002",
+      "target": "register-confirm.find-place · find-place-empty",
+      "size": "both",
+      "area": "검색 칸 아래 나가기 안내",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "observation": "「정하지 않고 등록을 나가면 식당을 / 정하지 못한 방문으로 남아요」 — 균형 줄바꿈이 「식당을 정하지 못한 방문」(한 덩어리 명사구) 가운데서 꺾는다. 안내 칸은 390 폭 356 · 360 폭 326 인데 두 줄(높이 36)로 각 줄이 칸의 약 6할만 쓴다. 측정: design/04-build/evidence/rv-q62--register-confirm--find-place-empty@mobile--audit.json · @mobile-min--audit.json (find-place-leave-note 요소)",
+      "suggestion": "13-7a 묶음 규칙으로 「식당을 정하지 못한 방문으로 남아요」 앞(조건절 「정하지 않고 등록을 나가면」 끝)에서 꺾이게 하거나 ux-writer 가 한 줄에 드는 길이로 줄인다",
+      "owner": "prototype-builder · ux-writer",
+      "designChange": false
+    },
+    {
+      "id": "V3R-003",
+      "target": "receipt.result.replace-confirm · receipt.result-for-visit.replace-confirm",
+      "size": "mobile-min",
+      "area": "확인 창 설명",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "observation": "360 에서 설명이 「을지면옥 · 8월 19일 / 방문에 이미 메뉴가 있어요」로 나뉘어 「8월 19일 방문」(대상 이름)이 두 줄로 갈린다. 390 은 한 줄. 측정: design/04-build/evidence/V3R-replace--receipt--result--replace-confirm@mobile-min--audit.json (설명 높이 38 = 두 줄 · 폭 284)",
+      "suggestion": "대상(「을지면옥 · 8월 19일 방문에」)을 nowrap 묶음으로 두어 「이미 메뉴가 있어요」 앞에서 꺾이게 한다(13-7a 끝 묶음과 같은 방식)",
+      "owner": "prototype-builder",
+      "designChange": false
+    },
+    {
+      "id": "V3R-004",
+      "target": "register-confirm.default (식당 바꾸기 길 — 흐름 F5-e2 #3 · F5-auto #2)",
+      "size": "both",
+      "area": "지금 식당 줄 아래 후보 목록 첫 줄",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성",
+        "ui-detail:H",
+        "law:유사의 법칙"
+      ],
+      "observation": "지금 식당 줄(「을지면옥 · 지금 식당」) 바로 아래 후보 목록 맨 위에 같은 을지면옥이 「가장 가까워요」 배지 · › 를 단 고를 수 있는 줄로 또 나온다(고성막국수 경로도 같음). 한 화면에 같은 식당이 읽기 줄과 고르기 줄로 두 번 보이고, 고르기 줄은 눌러도 아무 일도 하지 않는다(규칙대로 변경 없음 복귀). 질문 아래 안내도 바꾸기 길에서 「한 곳을 누르면 바로 정해져요」 그대로다",
+      "suggestion": "바꾸기 길에서는 후보 목록에서 지금 식당을 빼거나(「가장 가까워요」는 다음 후보로) 그 줄을 지금 식당 줄로 합친다. design-rules 13-15 · flows F5-e 에 목록 처리 한 줄. 바꾸기 길 안내 문구는 ux-writer",
+      "owner": "rules-builder · prototype-builder · ux-writer",
+      "designChange": true
+    },
+    {
+      "id": "V3R-005",
+      "target": "receipt.result · result-for-visit · result-row-edit",
+      "size": "both",
+      "area": "고정 상단 + 두 줄 하단 바",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "law:피츠의 법칙"
+      ],
+      "observation": "상단 56/48 + 두 줄 하단 바 137 = 390 193/844(22.9%) · 360 185/800(23.1%) — design-rules 13-14 ⑤ⓖ 「상단 + 하단 바 ≤ 17%」를 넘는다. 기본 데이터(3줄 표)는 스크롤 없이 다 보여 지금은 가리는 것이 없지만, 높이 560 창에서는 두 바 사이 본문이 약 375 만 남는다(R-sticky--receipt--result@360x560.png). prototype-builder 가 build-log 에 규칙 쪽 판단을 요청해 둔 항목. 측정: verify-r3/evidence/R-scroll-probe.json (bar · bottomBar)",
+      "suggestion": "rules-builder 가 두 줄 하단 바 화면의 예외 상한(예: 25%)을 13-14 에 적거나 보조 「다른 사진 고르기」를 본문 쪽으로 옮긴다",
+      "owner": "rules-builder",
+      "designChange": true
+    }
+  ],
+  "summary": {
+    "verify": {
+      "fixed": 7,
+      "partial": 1,
+      "not-fixed": 0,
+      "regressed": 0
+    },
+    "issues": {
+      "Critical": 0,
+      "Major": 1,
+      "Minor": 4
+    },
+    "below4": [
+      "register-confirm.default",
+      "register-confirm.loading",
+      "register-confirm.empty",
+      "register-confirm.no-candidates",
+      "register-confirm.find-place",
+      "register-confirm.find-place-empty",
+      "receipt.default",
+      "receipt.loading",
+      "receipt.result",
+      "receipt.result-for-visit",
+      "receipt.result-row-edit",
+      "receipt.error"
+    ]
+  }
+}

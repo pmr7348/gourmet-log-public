@@ -1,0 +1,460 @@
+{
+  "group": "C",
+  "reviewedAt": "2026-11-08",
+  "captureHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "currentHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "imagesOpened": 36,
+  "reviewed": [
+    {
+      "target": "search.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--default@mobile.png",
+        "design/04-build/captures/search--default@mobile-min.png"
+      ],
+      "note": "최근 검색어 칩이 한 겹 알약이 됨(rv-q29 고침). 칩 높이 48이고 360에서는 두 줄로 넘어감(V2C-003)"
+    },
+    {
+      "target": "search.results",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--results@mobile.png",
+        "design/04-build/captures/search--results@mobile-min.png"
+      ],
+      "note": "식당 결과 구분선만 화면 끝까지 닿음(rv-q50, Polish — 이번 범위 밖)"
+    },
+    {
+      "target": "search.loading",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--loading@mobile.png",
+        "design/04-build/captures/search--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "search.empty",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/search--empty@mobile.png",
+        "design/04-build/captures/search--empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "place-detail.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--default@mobile.png",
+        "design/04-build/captures/place-detail--default@mobile-min.png"
+      ],
+      "note": "「지도에서 보기」 아래 간격이 넓게 빔(rv-q51, Polish — 이번 범위 밖)"
+    },
+    {
+      "target": "place-detail.default.share-card",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--default--share-card@mobile.png",
+        "design/04-build/captures/place-detail--default--share-card@mobile-min.png"
+      ],
+      "note": "시트 머리에 닫기 ×가 생김(rv-q10). 카드 로고 배지 오른쪽이 빔(V2C-002). 360 캡처에서 「이미지로 저장」에 회색 면이 깔린 것은 캡처 때 마우스가 그 자리에 남아 생긴 hover로 보여 지적하지 않음"
+    },
+    {
+      "target": "place-detail.loading",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--loading@mobile.png",
+        "design/04-build/captures/place-detail--loading@mobile-min.png"
+      ]
+    },
+    {
+      "target": "place-detail.empty",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--empty@mobile.png",
+        "design/04-build/captures/place-detail--empty@mobile-min.png"
+      ]
+    },
+    {
+      "target": "place-detail.share-fallback",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--share-fallback@mobile.png",
+        "design/04-build/captures/place-detail--share-fallback@mobile-min.png"
+      ],
+      "note": "390 안내 상자 줄바꿈(V2C-001) · 로고 배지(V2C-002)"
+    },
+    {
+      "target": "settings.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default@mobile.png",
+        "design/04-build/captures/settings--default@mobile-min.png"
+      ],
+      "note": "앱 버전이 1.0.0으로 바뀜(rv-q31 고침). 내 데이터 안내가 「브라우저 / 데이터를」로 갈림(V2C-001). 계정 줄 문구는 알려진 다음 묶음(로그인 「앱 출시」 정정)"
+    },
+    {
+      "target": "settings.default.export-toast",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--export-toast@mobile.png",
+        "design/04-build/captures/settings--default--export-toast@mobile-min.png"
+      ],
+      "note": "토스트 자체는 이상 없음. 뒤 화면 안내 상자의 줄바꿈(V2C-001)이 그대로 보여 가독성 4"
+    },
+    {
+      "target": "settings.default.delete-all-confirm",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png"
+      ],
+      "note": "버튼이 가로 두 칸 · 같은 폭 · 왼쪽 취소(rv-q01 고침, measure). 내보내기 상자가 창 안쪽 여백 안으로 들어옴(rv-q30 고침). 390 설명 줄바꿈(V2C-001)"
+    },
+    {
+      "target": "settings.default.delete-all-final",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-final@mobile-min.png"
+      ],
+      "note": "버튼 가로 두 칸(rv-q01 고침, measure)"
+    },
+    {
+      "target": "settings.default.app-soon-notification",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--app-soon-notification@mobile.png",
+        "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png"
+      ],
+      "note": "두 문장 사이 마침표 생김 · 390은 문장마다 한 줄(rv-q04). 360은 둘째 문장이 「쓸 수 / 있어요」로 꺾여 셋째 줄에 한 낱말만 남음(rv-q04 partial)"
+    },
+    {
+      "target": "settings.default.delete-all-done-toast",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-done-toast@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-done-toast@mobile-min.png"
+      ],
+      "note": "홈 빈 화면으로 옮긴 뒤 토스트가 하단 안내 줄 · 주 버튼 위에 겹치지 않게 뜸"
+    },
+    {
+      "target": "policy-document.default",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/policy-document--default@mobile.png",
+        "design/04-build/captures/policy-document--default@mobile-min.png"
+      ],
+      "note": "목차 · 맨 위로 가기 없음(rv-q52, Polish — 이번 범위 밖). [회사명] 같은 자리 표시는 rv-q32(출시 체크리스트 — 새 지적 아님)"
+    },
+    {
+      "target": "policy-document.terms",
+      "sizes": "both",
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/policy-document--terms@mobile.png",
+        "design/04-build/captures/policy-document--terms@mobile-min.png"
+      ],
+      "note": "rv-q52 · rv-q32와 같음"
+    }
+  ],
+  "verify": [
+    {
+      "id": "rv-q01",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq01--settings--default--delete-all-confirm@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq01--settings--default--delete-all-confirm@mobile-min--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq01--settings--default--delete-all-final@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq01--settings--default--delete-all-final@mobile-min--audit.json",
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-final@mobile-min.png"
+      ],
+      "note": "이 묶음의 확인 창 둘(delete-all-confirm · delete-all-final)만 확인함. 390: 취소 (39.5, 484) 폭 151.5 · 계속 지우기 (199, 484) 폭 151.5 · 높이 52 — 같은 y · 같은 폭 · 사이 8, 왼쪽 안전 · 오른쪽 실행. 360: 폭 138 / 138 · 같은 y 471.5. final도 같음(390 y 474.5 · 360 y 452.5). 다른 화면 확인 창은 다른 묶음이 봄"
+    },
+    {
+      "id": "rv-q04",
+      "status": "partial",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq04--settings--default--app-soon-notification@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq04--settings--default--app-soon-notification@mobile-min--audit.json",
+        "design/04-build/captures/settings--default--app-soon-notification@mobile-min.png"
+      ],
+      "note": "두 문장 사이 마침표가 생겼고 390은 문장마다 한 줄(설명 높이 38 = 두 줄). 360은 설명 높이 57 = 세 줄로, 둘째 문장이 「…그대로 쓸 수 / 있어요」로 꺾여 셋째 줄에 「있어요」 한 낱말만 남는다. 원래 지적한 「구 가운데 꺾임」이 360에 남아 있음. 「앱 출시」 문구는 알림이 웹에서 안 되는 기능이라 결정대로 둠"
+    },
+    {
+      "id": "rv-q10",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/place-detail--default--share-card@mobile.png",
+        "design/04-build/captures/place-detail--default--share-card@mobile-min.png",
+        "src/screens/place-detail/index.tsx 236~251줄"
+      ],
+      "note": "두 크기 캡처 모두 시트 머리 오른쪽에 닫기 ×가 있음. share-photo-pick에 onClick={pickShot}이 붙어, 고른 사진을 카드에 쓰고 버튼은 사라짐. 사진 없는 식당 캡처가 없어 사진 고르기 버튼의 모양은 코드로만 확인함"
+    },
+    {
+      "id": "rv-q29",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq29--search--default@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq29--search--default@mobile-min--audit.json",
+        "design/04-build/captures/search--default@mobile.png"
+      ],
+      "note": "알약 하나 안에 글자 + ×가 한 겹으로 들어감. 글자 칸 높이 48 · × 칸 48×48"
+    },
+    {
+      "id": "rv-q30",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq01--settings--default--delete-all-confirm@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r2/evidence/V2C-rvq01--settings--default--delete-all-confirm@mobile-min--audit.json"
+      ],
+      "note": "390에서 상자 (39.5, 404) 폭 311 = 제목 · 버튼 줄 폭, 360도 x38 폭 284 = 버튼 줄. 상자 높이 64 = 링크 눌림 영역 48 + 위아래 8(x2)"
+    },
+    {
+      "id": "rv-q31",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/settings--default@mobile.png"
+      ],
+      "note": "앱 버전 「1.0.0」"
+    },
+    {
+      "id": "rv-q32",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/policy-document--default@mobile.png",
+        "design/04-build/captures/policy-document--terms@mobile.png"
+      ],
+      "note": "[회사명] · [시행일] 등이 그대로 있음. 출시 체크리스트 항목이라 새 지적으로 올리지 않음"
+    },
+    {
+      "id": "rv-q50",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/search--results@mobile.png"
+      ],
+      "note": "Polish로 미룬 지적(build-log 「하지 않은 것」) — 이번 범위 밖"
+    },
+    {
+      "id": "rv-q51",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/place-detail--default@mobile.png"
+      ],
+      "note": "Polish로 미룬 지적 — 이번 범위 밖"
+    },
+    {
+      "id": "rv-q52",
+      "status": "not-fixed",
+      "evidence": [
+        "design/04-build/captures/policy-document--default@mobile.png"
+      ],
+      "note": "Polish로 미룬 지적 — 이번 범위 밖"
+    }
+  ],
+  "issues": [
+    {
+      "id": "V2C-001",
+      "target": [
+        "settings.default.delete-all-confirm (390)",
+        "place-detail.share-fallback (390)",
+        "settings.default 내 데이터 안내 상자 (both)"
+      ],
+      "size": "both",
+      "area": "줄바꿈",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:일관성"
+      ],
+      "observation": "rv-q12의 「두 문장은 한 줄씩 · 구 가운데서 꺾지 않기」가 준비중 창에만 걸리고 다른 두 문장 안내에는 걸리지 않는다. 확인 창 설명은 390에서 「…기록이 이 브라우저에서 / 지워져요. 지운 기록은…」으로 꺾이고(360은 문장마다 한 줄이라 크기마다 모양이 다름), 공유 대체 안내 상자는 390에서 「…없어요. 이미지로 / 저장한 뒤 보내 주세요」, 설정 안내 상자는 두 크기 모두 「…저장돼요. 브라우저 / 데이터를 지우면…」으로 「브라우저 데이터」가 갈린다. 캡처로 직접 확인했고 수치는 없다",
+      "suggestion": "확인 창 설명과 Callout 안의 두 문장 안내에도 준비중 창과 같은 처리(문장 단위 줄 나눔, 또는 balance + keep-all)를 공통으로 건다",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": false
+    },
+    {
+      "id": "V2C-002",
+      "target": [
+        "place-detail.default.share-card",
+        "place-detail.share-fallback"
+      ],
+      "size": "both",
+      "area": "그래픽 · 공유 카드",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "llm-inferred"
+      ],
+      "observation": "공유 카드 왼쪽 위 로고 배지(측정 폭 91 · 높이 32 — 측정: design/05-review/quality-r1/verify-r2/evidence/V2C-002--place-detail--share-fallback@mobile--audit.json) 안에서 「먹었지」 글자 뒤 오른쪽 빈 곳이 왼쪽 안쪽 여백보다 눈에 띄게 넓다(눈대중). lockup-a.svg를 img로 넣어서 SVG 안 글자가 Pretendard를 쓰지 못하고 대체 글꼴로 좁게 그려지는데, viewBox 폭(200)은 그대로라 생기는 것으로 보인다. 공유물(카드 그림)에 그대로 나가는 브랜드 자리다",
+      "suggestion": "글자를 윤곽(path)으로 바꾼 로고 lockup을 쓰거나 viewBox를 글자 끝에 맞춘다. renderShareCard 그림도 같은지 확인한다",
+      "owner": "prototype-builder (로고 파일을 바꾸면 그래픽 담당)",
+      "designChange": false,
+      "regression": false
+    },
+    {
+      "id": "V2C-003",
+      "target": [
+        "search.default"
+      ],
+      "size": "both",
+      "area": "칩 크기 · 밀도",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C",
+        "llm-inferred"
+      ],
+      "observation": "rv-q29로 한 겹 알약이 됐지만 글자 칸 높이 48 · × 칸 48×48이라 칩 하나가 폭 104~118 · 높이 48로 크다(측정: design/05-review/quality-r1/verify-r2/evidence/V2C-rvq29--search--default@mobile--audit.json · @mobile-min). 글자와 × 사이가 넓게 비고, 360에서는 칩 셋이 두 줄(y144 · y200)로 넘어가 아래 「최근 기록」을 밀어낸다",
+      "suggestion": "눈에 보이는 칩은 SEED Chip medium 높이로 줄이고 눌림 영역만 48로 넓힌다(rv-q43의 hit-extend 방식). ×를 글자 쪽으로 당긴다",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": false
+    }
+  ],
+  "knownNext": [
+    {
+      "item": "로그인 「앱 출시」 문구 정정",
+      "where": "settings.default 계정 줄 「로그인·회원가입 · 준비중」",
+      "note": "decisions.md — 다음 설계 묶음에서 처리. 지적 아님"
+    },
+    {
+      "item": "처리방침 · 약관 자리 표시",
+      "where": "policy-document.default · terms",
+      "note": "출시 체크리스트(rv-q32). 지적 아님"
+    }
+  ]
+}

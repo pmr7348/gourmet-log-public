@@ -1,0 +1,2337 @@
+{
+ "group": "S1",
+ "reviewed": [
+  {
+   "target": "onboarding.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "밀도 4: 본문 아래 빈 면이 크다(두 크기). 「다음」 브랜드 채운 버튼이 가장 강하다",
+   "files": [
+    "design/04-build/captures/onboarding--default@mobile.png",
+    "design/04-build/captures/onboarding--default@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "onboarding.page-2",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "화면은 1쪽과 같은 짜임. 사용성 4: 쪽 넘김 첫 프레임이 비는 rv-r2-26 그대로(motion-r2c/art-onboarding-next 42ms 빈 쪽)",
+   "files": [
+    "design/04-build/captures/onboarding--page-2@mobile.png",
+    "design/04-build/captures/onboarding--page-2@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "onboarding.page-3",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "360 제목 두 줄은 자연스러운 자리에서 꺾임. 「사진 고르기」 주 행동 하나",
+   "files": [
+    "design/04-build/captures/onboarding--page-3@mobile.png",
+    "design/04-build/captures/onboarding--page-3@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "onboarding.permission-denied",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 4,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「기록함으로」 + 글자 버튼 「설정에서 사진 접근 허용하기」, 빈 면 큼",
+   "files": [
+    "design/04-build/captures/onboarding--permission-denied@mobile.png",
+    "design/04-build/captures/onboarding--permission-denied@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "login.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-10 해결: 두 크기 모두 화면 크기(390×844 · 360×800)로 찍혀 시트 · 버튼 셋 · 약관 줄이 다 보인다. 뒤 설정은 딤",
+   "files": [
+    "design/04-build/captures/login--default@mobile.png",
+    "design/04-build/captures/login--default@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "login.default.app-soon-login",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "시트 위 확인 창이 가운데, 「닫기」 하나",
+   "files": [
+    "design/04-build/captures/login--default--app-soon-login@mobile.png",
+    "design/04-build/captures/login--default--app-soon-login@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "login.migrate",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 4
+   },
+   "note": "가독성 · 라이팅 4: 360 본문이 「옮기지 않아도 이 / 브라우저 기록은…」로 꺾임(rv-r2-27 그대로)",
+   "files": [
+    "design/04-build/captures/login--migrate@mobile.png",
+    "design/04-build/captures/login--migrate@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "login.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "버튼 자리 뼈대 3개 — 실제 버튼과 같은 높이 · 자리",
+   "files": [
+    "design/04-build/captures/login--loading@mobile.png",
+    "design/04-build/captures/login--loading@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "scan.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "단계 1~3 · 「사진 고르기」 · 준비중 줄. 바 아이콘 · 제목 자리 일관",
+   "files": [
+    "design/04-build/captures/scan--default@mobile.png",
+    "design/04-build/captures/scan--default@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "scan.default.app-soon-scan-all",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "확인 창 가운데 · 딤",
+   "files": [
+    "design/04-build/captures/scan--default--app-soon-scan-all@mobile.png",
+    "design/04-build/captures/scan--default--app-soon-scan-all@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "scan.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "정적 화면은 정상(64% · 27/42장 · 막대 64%). 사용성 4: 진행 중에는 숫자와 막대가 어긋난다 → V6S-004(rv-r2-31 partial)",
+   "files": [
+    "design/04-build/captures/scan--loading@mobile.png",
+    "design/04-build/captures/scan--loading@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "scan.done",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "썸네일 4 + 「+7」 = 11건 · 주 행동 「기록함으로」",
+   "files": [
+    "design/04-build/captures/scan--done@mobile.png",
+    "design/04-build/captures/scan--done@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "scan.done-first-saved",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "첫 기록 안내 상자 + 「기록 내보내기」 글자 링크",
+   "files": [
+    "design/04-build/captures/scan--done-first-saved@mobile.png",
+    "design/04-build/captures/scan--done-first-saved@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "scan.done-first-saved.export-note-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-18 해결: 「내려받기 폴더에 저장했어요」가 첫 줄을 채우고 파일 이름만 둘째 줄(두 크기)",
+   "files": [
+    "design/04-build/captures/scan--done-first-saved--export-note-toast@mobile.png",
+    "design/04-build/captures/scan--done-first-saved--export-note-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "scan.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "이유 + 다음 행동(기록함으로 / 사진 고르기)",
+   "files": [
+    "design/04-build/captures/scan--empty@mobile.png",
+    "design/04-build/captures/scan--empty@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "가독성 4: 360 확인 필요 상자가 「식당을 아직 / 정하지 못한 방문이에요」로 꺾여 3줄(rv-r2-27 계열). 일관성 4: 방문 행 → 방문 상세 전환 때 기록함 상단 바가 사진 위에 잔상으로 남음(V6S-001). 사용성 4: 사진 자리 · 전환 시작 늦음 rv-r2-19 · 22 그대로",
+   "files": [
+    "design/04-build/captures/home--default@mobile.png",
+    "design/04-build/captures/home--default@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.default.upload-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「무엇을 올릴까요」 사진 · 영수증 두 줄. rv-r2-24(움직임 줄이기 어둠 d2) 해결",
+   "files": [
+    "design/04-build/captures/home--default--upload-sheet@mobile.png",
+    "design/04-build/captures/home--default--upload-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.needs-check",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-17 해결: 「2건」 먹 굵게 · 「전체 보기 ›」 약한 색 rgb(107,101,91) (측정: design/04-build/evidence/rv-r2-17--home--needs-check@mobile--audit.json), 이중선이 기록함과 같은 높이로 보임",
+   "files": [
+    "design/04-build/captures/home--needs-check@mobile.png",
+    "design/04-build/captures/home--needs-check@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.demo-edited",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "예시 띠 + 「예시 끝내고 내 기록 시작」. 가독성 4: 360 확인 필요 상자 3줄(home.default 와 같음)",
+   "files": [
+    "design/04-build/captures/home--demo-edited@mobile.png",
+    "design/04-build/captures/home--demo-edited@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.demo-edited.demo-exit-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "예시 띠까지 딤 아래. 「계속 보기 | 끝내기」",
+   "files": [
+    "design/04-build/captures/home--demo-edited--demo-exit-confirm@mobile.png",
+    "design/04-build/captures/home--demo-edited--demo-exit-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.loading",
+   "scores": {
+    "hierarchy": 4,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "위계 · 일관성 4: 뼈대에 확인 필요 상자 · 「근처에서 가본 곳」 줄 자리가 없어 다 불러오면 목록이 밀린다(rv-r2-20 home 부분 그대로)",
+   "files": [
+    "design/04-build/captures/home--loading@mobile.png",
+    "design/04-build/captures/home--loading@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "그림 · 이유 · 「사진 고르기」. 상단은 설정만",
+   "files": [
+    "design/04-build/captures/home--empty@mobile.png",
+    "design/04-build/captures/home--empty@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.error",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "오류 상자(장미색 제목) + 「지금 내보내기」. 가독성 4: 360 확인 필요 상자 3줄",
+   "files": [
+    "design/04-build/captures/home--error@mobile.png",
+    "design/04-build/captures/home--error@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "home.error.export-now-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-18 해결 — 첫 줄 한 문장 · 둘째 줄 파일 이름. 토스트가 하단 바 위",
+   "files": [
+    "design/04-build/captures/home--error--export-now-toast@mobile.png",
+    "design/04-build/captures/home--error--export-now-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "48m 「가장 가까워요」 · 73m · 615m, 아래 「다른 식당 찾기」. 360 은 문서가 4 더 길어 끝 여백만 넘침",
+   "files": [
+    "design/04-build/captures/register-confirm--default@mobile.png",
+    "design/04-build/captures/register-confirm--default@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.default.place-set-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "방문 상세로 옮긴 뒤 토스트 · 「되돌리기」 종이색(rv-r2-04 해결)",
+   "files": [
+    "design/04-build/captures/register-confirm--default--place-set-toast@mobile.png",
+    "design/04-build/captures/register-confirm--default--place-set-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.default.left-unmatched-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "360 토스트 문장 두 줄, 「되돌리기」 종이색",
+   "files": [
+    "design/04-build/captures/register-confirm--default--left-unmatched-toast@mobile.png",
+    "design/04-build/captures/register-confirm--default--left-unmatched-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "사진 자리 그릇 그림 + 행 뼈대 3",
+   "files": [
+    "design/04-build/captures/register-confirm--loading@mobile.png",
+    "design/04-build/captures/register-confirm--loading@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "위치 정보 없음 · 「식당 찾기」 하나",
+   "files": [
+    "design/04-build/captures/register-confirm--empty@mobile.png",
+    "design/04-build/captures/register-confirm--empty@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.no-candidates",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "화면 자체는 정상. 사용성 4: 「식당 찾기」 뒤 목록이 삼청동 사진에 삼청동 가게를 3.0~3.5km 로 보인다(V6S-007). rv-r2-33(가장 가까워요 다시 붙음)은 해결",
+   "files": [
+    "design/04-build/captures/register-confirm--no-candidates@mobile.png",
+    "design/04-build/captures/register-confirm--no-candidates@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.change-no-others",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-35 해결: 「한 곳을 누르면…」 없이 「근처에 다른 식당이 없어요. 이름으로 찾아보세요」 + 「다른 식당 찾기」",
+   "files": [
+    "design/04-build/captures/register-confirm--change-no-others@mobile.png",
+    "design/04-build/captures/register-confirm--change-no-others@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.find-place",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "가독성 4: 안내 「정하지 않고 등록을 나가면 식당을 / 정하지 못한 방문으로 남아요」가 두 크기 모두 구절 중간에서 꺾임(rv-r2-27)",
+   "files": [
+    "design/04-build/captures/register-confirm--find-place@mobile.png",
+    "design/04-build/captures/register-confirm--find-place@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "register-confirm.find-place-empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「‘없는글자’로 찾은 식당이 없어요」 + 「검색어 지우기」. 가독성 4: find-place 와 같은 안내 줄바꿈",
+   "files": [
+    "design/04-build/captures/register-confirm--find-place-empty@mobile.png",
+    "design/04-build/captures/register-confirm--find-place-empty@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "사진 위 원형 뒤로 · 더 보기, 평가 칩, 메뉴 표. 일관성 4: 들어올 때 기록함 바 잔상(V6S-001). 사용성 4: 큰 버튼 눌림 시간 rv-r2-30 partial. 스크롤 뒤 바 아이콘 · 제목은 정상(rv-r2-02 · 11 해결)",
+   "files": [
+    "design/04-build/captures/visit-detail--default@mobile.png",
+    "design/04-build/captures/visit-detail--default@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.default.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "고치기 · 식당 바꾸기 · 지우기(장미색)",
+   "files": [
+    "design/04-build/captures/visit-detail--default--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--default--more-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.default.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「취소 | 지우기(장미색)」",
+   "files": [
+    "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--default--delete-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.default.delete-done-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "기록함으로 돌아가 「방문을 지웠어요 | 되돌리기(종이색)」",
+   "files": [
+    "design/04-build/captures/visit-detail--default--delete-done-toast@mobile.png",
+    "design/04-build/captures/visit-detail--default--delete-done-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.default.place-changed-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "사용성 4: 이름은 「삼청동 들기름막국수…」로 바뀌었는데 사진 · 메뉴는 평양냉면 그대로(rv-r2-40 그대로)",
+   "files": [
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.auto-decided",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 4
+   },
+   "note": "「맞아요 | 다른 식당으로 바꾸기」. 가독성 · 라이팅 4: 360 「가장 / 가까운 식당으로…」(rv-r2-27)",
+   "files": [
+    "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+    "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 4
+   },
+   "note": "「식당 정하기」 주 + 글자 버튼 둘. 가독성 · 라이팅 4: 360 「올린 / 시각으로 적었어요」(rv-r2-27)",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "고치기 · 지우기 (식당 바꾸기 없음 — 맞음)",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「이 방문을 지울까요?」",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched.keep-without-place-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "rv-r2-13 해결: 토스트 아랫면과 바 윗면 12(두 크기, 측정: design/04-build/evidence/rv-r2-13--visit-detail--unmatched--keep-without-place-toast@mobile--audit.json · @mobile-min). 사용성 4: 하단 바 높이 d4 는 아직(rv-r2-23 partial)",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 4
+   },
+   "note": "첫 방문 안내 상자. 가독성 · 라이팅 4: 360 「올린 / 시각」(rv-r2-27)",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "unmatched 와 같은 메뉴",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "확인 창 정상",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.export-note-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "토스트 문장 rv-r2-18 해결 모양",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved--export-note-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved--export-note-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched-kept",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「식당 미정」 + 「식당 정하기」 테두리 버튼 + 「기록함으로」",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-kept@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-kept@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched-kept.more-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "고치기 · 지우기",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.unmatched-kept.delete-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "확인 창 정상",
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.save-blocked",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "오류 상자 + 「지금 내보내기」. 더 보기 버튼 없음(맞음)",
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.save-blocked.export-now-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "토스트 문장 두 줄(첫 줄 한 문장)",
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.save-blocked-export-failed",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "save-blocked 와 같은 화면",
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked-export-failed@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked-export-failed@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.save-blocked-export-failed.export-failed-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「내보내지 못했어요. 다시 시도해 주세요」 한 줄",
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked-export-failed--export-failed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked-export-failed--export-failed-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.first-saved",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "첫 방문 안내 · 보통 칩 선택",
+   "files": [
+    "design/04-build/captures/visit-detail--first-saved@mobile.png",
+    "design/04-build/captures/visit-detail--first-saved@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.first-saved.export-note-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "토스트가 메뉴 줄 위 — 일반 토스트 자리",
+   "files": [
+    "design/04-build/captures/visit-detail--first-saved--export-note-toast@mobile.png",
+    "design/04-build/captures/visit-detail--first-saved--export-note-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "사진 · 이름 · 칩 · 메뉴 뼈대 + 뒤로 원형",
+   "files": [
+    "design/04-build/captures/visit-detail--loading@mobile.png",
+    "design/04-build/captures/visit-detail--loading@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.empty",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「이 방문을 찾을 수 없어요」 + 「기록함으로」",
+   "files": [
+    "design/04-build/captures/visit-detail--empty@mobile.png",
+    "design/04-build/captures/visit-detail--empty@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "캡처 화면은 정상. 사용성 4: 오늘 + 지금 이후 시각을 고르면 오류 문장이 좁은 시각 칸 아래 3줄로 꺾이고 시각 칸 테두리는 회색 그대로(V6S-002). 메뉴 더하기 뒤 새 줄이 바 위로 다 보임(rv-r2-14 해결)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing@mobile.png",
+    "design/04-build/captures/visit-detail--editing@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing.leave-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「계속 고치기 | 버리고 나가기」",
+   "files": [
+    "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--editing--leave-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing.edit-saved-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "단가 12,000원 반영 · 「되돌리기」 종이색",
+   "files": [
+    "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile.png",
+    "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing.edit-line-removed-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「메뉴 1줄을 지웠어요 | 되돌리기」 · 합계 잠김",
+   "files": [
+    "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing.date-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "rv-r2-01 해결 모양: 제목 「방문 날짜」 · 확인 · 닫기, 시트 폭 = 화면 폭. 사용성 4: 「다음 달」이 오늘이 든 달 뒤로도 눌려 모든 날이 지워진 달로 넘어간다(V6S-003)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing--date-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing--date-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing.time-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "오전/오후 · 시 · 분 바퀴 + 확인",
+   "files": [
+    "design/04-build/captures/visit-detail--editing--time-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing--time-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-no-menu",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「메뉴가 없어요…」 + 메뉴 더하기 + 합계 직접 입력",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-no-menu.total-mismatch-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "360 캡처는 「메뉴 합은 10,000원」. 사용성 4: 390 공식 캡처만 「메뉴 합은 0원」 · 바탕 합계 0원으로 찍힘 — 서버에서 같은 단계 4회는 모두 10,000원(V6S-005, 캡처 흔들림)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-no-menu.date-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "rv-r2-01 해결: 「방문 날짜」 제목 · 「확인」, 키 글자 없음, 시트 폭 390/360(측정: design/04-build/evidence/rv-r2-01--visit-detail--editing-no-menu--date-sheet@mobile--audit.json · @mobile-min). 사용성 4: V6S-003",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu--date-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--date-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-no-menu.time-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-01 해결: 「방문 시각」 · 확인 · 시트 폭 = 화면 폭(측정: …rv-r2-01--visit-detail--editing-no-menu--time-sheet@mobile--audit.json · @mobile-min)",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu--time-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--time-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-invalid",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「고칠 곳이 2군데 있어요」 + 붉은 테두리 · 문장 두 곳",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-invalid.date-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "rv-r2-01 해결(측정: …rv-r2-01--visit-detail--editing-invalid--date-sheet@mobile--audit.json · @mobile-min). 사용성 4: V6S-003",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid--date-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid--date-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "visit-detail.editing-invalid.time-sheet",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "키 글자 없음 · 시트 정상",
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.default",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "고지 + [사진에서 고르기 | 영수증 찍기]. rv-r2-36 해결: 하단 바 151 · 상단 56/48 → 고정 영역 24.5% · 24.9% (측정: design/04-build/evidence/rv-r2-36--receipt--default@mobile--audit.json · rv-r2-36b--receipt--default@mobile-min--audit.json)",
+   "files": [
+    "design/04-build/captures/receipt--default@mobile.png",
+    "design/04-build/captures/receipt--default@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.camera",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 4,
+    "writing": 5
+   },
+   "note": "틀 · 안내 · 셔터 · 사진에서 고르기. 사용성 4: 「영수증 찍기」에서 카메라 단계가 바로 바뀌면 화면 전환이 건너뛰어지고 처리 안 된 오류가 남는다(V6S-006). 캡처의 파란 포커스 링은 주소로 바로 연 캡처에서만 보이는 키보드 포커스 표시라 지적하지 않음",
+   "files": [
+    "design/04-build/captures/receipt--camera@mobile.png",
+    "design/04-build/captures/receipt--camera@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.camera-starting",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「카메라를 확인하고 있어요」 · 셔터 흐림",
+   "files": [
+    "design/04-build/captures/receipt--camera-starting@mobile.png",
+    "design/04-build/captures/receipt--camera-starting@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.camera-review",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "[다시 찍기 | 이 사진 쓰기]",
+   "files": [
+    "design/04-build/captures/receipt--camera-review@mobile.png",
+    "design/04-build/captures/receipt--camera-review@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.camera-unavailable",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "[사진에서 고르기 | 휴대폰으로 찍기]",
+   "files": [
+    "design/04-build/captures/receipt--camera-unavailable@mobile.png",
+    "design/04-build/captures/receipt--camera-unavailable@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.camera-dismissed",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "[사진에서 고르기 | 다시 시도]",
+   "files": [
+    "design/04-build/captures/receipt--camera-dismissed@mobile.png",
+    "design/04-build/captures/receipt--camera-dismissed@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.camera-unavailable-no-device",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「사진에서 고르기」 채운 버튼 하나",
+   "files": [
+    "design/04-build/captures/receipt--camera-unavailable-no-device@mobile.png",
+    "design/04-build/captures/receipt--camera-unavailable-no-device@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.camera-unavailable-unsupported",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "[사진에서 고르기 | 휴대폰으로 찍기]",
+   "files": [
+    "design/04-build/captures/receipt--camera-unavailable-unsupported@mobile.png",
+    "design/04-build/captures/receipt--camera-unavailable-unsupported@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.loading",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "스캔선 그림 + 「그만두기」. rv-r2-25 해결(scanline-move 600ms 반복 · motion-r2c/art-scanline/meta.json)",
+   "files": [
+    "design/04-build/captures/receipt--loading@mobile.png",
+    "design/04-build/captures/receipt--loading@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "흐린 줄 표시 · 「붙일 방문 고르기」 + 「다른 사진 고르기」",
+   "files": [
+    "design/04-build/captures/receipt--result@mobile.png",
+    "design/04-build/captures/receipt--result@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result.visit-picker",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "방문 4 + 새 방문 만들기, 「가까운 날짜」 표시",
+   "files": [
+    "design/04-build/captures/receipt--result--visit-picker@mobile.png",
+    "design/04-build/captures/receipt--result--visit-picker@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result.replace-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「메뉴에 더하기 | 메뉴 바꾸기 | 취소」. 가독성 4: 360 「을지면옥 · 8월 19일 / 방문에 이미…」(rv-r2-27)",
+   "files": [
+    "design/04-build/captures/receipt--result--replace-confirm@mobile.png",
+    "design/04-build/captures/receipt--result--replace-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result.thumb-zoom",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-05 해결: 창이 화면 가운데(상 230 · 높이 383 / 360: 상 219 · 높이 363), 제목 한 줄, 「사진 닫기」 창 안 (측정: design/04-build/evidence/rv-r2-05--receipt--result--thumb-zoom@mobile--audit.json · @mobile-min)",
+   "files": [
+    "design/04-build/captures/receipt--result--thumb-zoom@mobile.png",
+    "design/04-build/captures/receipt--result--thumb-zoom@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result-for-visit",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "「붙일 방문 을지면옥 · 8월 19일」 + 「이 방문에 붙이기」. 일관성 4: 붙인 뒤 방문 상세로 갈 때 두 버튼 바 잔상이 새 바 위에 겹침(V6S-001)",
+   "files": [
+    "design/04-build/captures/receipt--result-for-visit@mobile.png",
+    "design/04-build/captures/receipt--result-for-visit@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result-for-visit.replace-confirm",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "가독성 4: 360 문장 꺾임(rv-r2-27)",
+   "files": [
+    "design/04-build/captures/receipt--result-for-visit--replace-confirm@mobile.png",
+    "design/04-build/captures/receipt--result-for-visit--replace-confirm@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result-for-visit.receipt-attached-toast",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-04 해결: 「되돌리기」 rgb(255,253,248) 먹 면 위 16:1. rv-r2-28 해결: 메뉴 표 아랫면 671 · 토스트 윗면 683(360: 627 · 639) (측정: design/04-build/evidence/rv-r2-04--receipt--result-for-visit--receipt-attached-toast@mobile--audit.json · rv-r2-28--…@mobile · @mobile-min)",
+   "files": [
+    "design/04-build/captures/receipt--result-for-visit--receipt-attached-toast@mobile.png",
+    "design/04-build/captures/receipt--result-for-visit--receipt-attached-toast@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result-for-visit.thumb-zoom",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "창 가운데 · 정상",
+   "files": [
+    "design/04-build/captures/receipt--result-for-visit--thumb-zoom@mobile.png",
+    "design/04-build/captures/receipt--result-for-visit--thumb-zoom@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result-row-edit",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-32 해결: 안내가 「다 고쳤으면 아래 버튼을 눌러 주세요」 — 두 길 모두 맞음. 수량 · 단가 칸",
+   "files": [
+    "design/04-build/captures/receipt--result-row-edit@mobile.png",
+    "design/04-build/captures/receipt--result-row-edit@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.result-row-edit.thumb-zoom",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "창 가운데 · 정상",
+   "files": [
+    "design/04-build/captures/receipt--result-row-edit--thumb-zoom@mobile.png",
+    "design/04-build/captures/receipt--result-row-edit--thumb-zoom@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  },
+  {
+   "target": "receipt.error",
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "note": "rv-r2-06 해결: [사진에서 고르기 | 다시 찍기] + 「영수증 없이 기록함으로」, 바 137 (측정: design/04-build/evidence/rv-r2-06--receipt--error@mobile--audit.json · @mobile-min)",
+   "files": [
+    "design/04-build/captures/receipt--error@mobile.png",
+    "design/04-build/captures/receipt--error@mobile-min.png"
+   ],
+   "sizes": [
+    "mobile",
+    "mobile-min"
+   ]
+  }
+ ],
+ "verify": [
+  {
+   "id": "rv-r2-01",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-01--visit-detail--editing-no-menu--date-sheet@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-01--visit-detail--editing-no-menu--date-sheet@mobile-min--audit.json",
+    "design/04-build/evidence/rv-r2-01--visit-detail--editing-no-menu--time-sheet@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-01--visit-detail--editing-no-menu--time-sheet@mobile-min--audit.json",
+    "design/04-build/evidence/rv-r2-01--visit-detail--editing-invalid--date-sheet@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-01--visit-detail--editing-invalid--date-sheet@mobile-min--audit.json",
+    "design/04-build/captures/visit-detail--editing-no-menu--date-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile-min.png"
+   ],
+   "note": "서버(measure)에서 직접 연 날짜 · 시각 시트 6칸 모두 제목 「방문 날짜 · 방문 시각」 · 「확인」, 키 글자 없음. 시트 폭 390(360) = 화면 폭 · 좌표 x0, 확인 버튼 358(328) 폭 · 흰 글자 대비 5.76:1. 일 · 토 열 · 다음 달 버튼 · 닫기 모두 화면 안(캡처 12장 확인)"
+  },
+  {
+   "id": "rv-r2-02",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s02-visit-scrolled-wheel@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s02-visit-scrolled-wheel@mobile-min.png",
+    "design/04-build/captures/receipt--result-for-visit--receipt-attached-toast@mobile-min.png"
+   ],
+   "note": "서버에서 방문 상세를 휠로 끝까지 내린 뒤 종이 바탕 바에 뒤로 · 「을지면옥」 · 더 보기 아이콘이 먹색으로 보인다(두 크기). 스크롤이 바뀌는 중간(receipt-attached-toast 360 캡처)에도 아이콘이 보인다. 바 아이콘 위치 숫자는 measure 가 스크롤 상태를 열 수 없어 적지 않음"
+  },
+  {
+   "id": "rv-r2-03",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s03-login-open@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s03-login-closed@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s03-login-open@mobile-min.png",
+    "design/04-build/motion-r2c/login-modal-open/frames-strip.png",
+    "design/04-build/motion-r2c/login-modal-close/frames-strip.png"
+   ],
+   "note": "서버: 설정을 359 내린 뒤 계정 줄 → 로그인 → Esc. 열 때 · 닫은 뒤 1.5초 동안 매 프레임 뼈대 요소 0개, 뒤 설정 DOM 표식이 그대로 남음(다시 마운트 없음), 닫은 뒤 스크롤 359 복귀(두 크기). 모달 동안 문서 높이 = 화면 높이, 스크롤은 #root 가 359 를 이어받고 딤 위 휠은 뒤를 움직이지 않음 — #root 스크롤 이동 회귀 없음. 모션 프레임에도 번쩍임 없음"
+  },
+  {
+   "id": "rv-r2-04",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-04--receipt--result-for-visit--receipt-attached-toast@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-04--receipt--result-for-visit--receipt-attached-toast@mobile-min--audit.json",
+    "design/04-build/captures/register-confirm--default--place-set-toast@mobile.png",
+    "design/04-build/captures/visit-detail--default--delete-done-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png",
+    "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile.png"
+   ],
+   "note": "measure: 「되돌리기」 글자 rgb(255,253,248) · 토스트 면 rgb(34,32,28) · 대비 16:1 (두 크기). 되돌리기가 있는 토스트 캡처 7종 모두 종이색 글자"
+  },
+  {
+   "id": "rv-r2-05",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-05--receipt--result--thumb-zoom@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-05--receipt--result--thumb-zoom@mobile-min--audit.json",
+    "design/04-build/captures/receipt--result--thumb-zoom@mobile.png",
+    "design/04-build/captures/receipt--result-for-visit--thumb-zoom@mobile-min.png",
+    "design/04-build/captures/receipt--result-row-edit--thumb-zoom@mobile.png"
+   ],
+   "note": "measure: 창 x19.5 · y230 · 351×383 (360: x18 · y219 · 324×363) — 화면 가운데. 제목 「영수증 사진」 한 줄, 「사진 닫기」 창 안, 딤이 화면 전체(캡처 6장)"
+  },
+  {
+   "id": "rv-r2-06",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-06--receipt--error@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-06--receipt--error@mobile-min--audit.json",
+    "design/04-build/captures/receipt--error@mobile.png",
+    "design/04-build/captures/receipt--error@mobile-min.png"
+   ],
+   "note": "measure: 「사진에서 고르기」 174×52(360: 159×52) 테두리 버튼이 「다시 찍기」 왼쪽, 하단 바 137. 본문 「다시 찍거나 사진에서 골라 주세요」와 행동이 맞는다"
+  },
+  {
+   "id": "rv-r2-07",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s07-time-sheet-today@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s07-future-time-error@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s07-future-time-error@mobile-min.png",
+    "design/05-review/quality-r2/verify2/evidence/s07-future-save-blocked@mobile.png"
+   ],
+   "note": "서버(시계 2026-11-12 00:30 KST 고정): 날짜를 오늘(11월 12일)로 바꾸고 시각 시트를 열면 「오늘은 지금 시각까지만 고를 수 있어요」, 12:20 확인 → 시각 칸 아래 「지금보다 늦은 시각은 넣을 수 없어요」, 저장 눌러도 고치기 화면 그대로. 날짜를 11일로 바꾸면 오류가 사라지고 저장됨(두 크기). 표시 방식 문제는 V6S-002"
+  },
+  {
+   "id": "rv-r2-08",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s07-future-save-blocked@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s07-future-save-blocked@mobile-min.png"
+   ],
+   "note": "같은 시계(00:30 KST — 예전에 UTC 어제가 되던 시간대)에서 피커가 오늘 12일을 고르게 하고, 저장 검증도 날짜 오류를 내지 않는다(오류는 미래 시각 하나뿐). 코드: Editor.tsx validate 가 localToday() 사용"
+  },
+  {
+   "id": "rv-r2-10",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-10--login--default@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-10--login--default@mobile-min--audit.json",
+    "design/04-build/captures/login--default@mobile.png",
+    "design/04-build/captures/login--migrate@mobile-min.png",
+    "design/04-build/captures/login--loading@mobile.png"
+   ],
+   "note": "공식 캡처 8장 모두 390×844 · 360×800(2배 780×1688 · 720×1600) — 시트 · 버튼 셋 · 약관 줄 모두 보임. measure: 시트 y461 · 높이 383(360: y417)"
+  },
+  {
+   "id": "rv-r2-11",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s02-visit-scrolled-wheel@mobile-min.png",
+    "design/05-review/quality-r2/verify2/evidence/s14-line-add@mobile-min.png"
+   ],
+   "note": "바뀐 사진 상세 바의 제목 「을지면옥」 왼쪽이 「방문 고치기」 종이 바 제목과 같은 선에 선다(서버 화면 두 장 비교)"
+  },
+  {
+   "id": "rv-r2-13",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-13--visit-detail--unmatched--keep-without-place-toast@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-13--visit-detail--unmatched--keep-without-place-toast@mobile-min--audit.json"
+   ],
+   "note": "measure: 토스트 y683 · 높이 68 → 아랫면 751, 바 윗면 763 → 12 (360: 707 · 719 → 12). 다른 토스트와 같은 자리"
+  },
+  {
+   "id": "rv-r2-14",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s14-line-add@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s14-line-add@mobile-min.png"
+   ],
+   "note": "서버: 메뉴 3줄 더한 뒤 새 줄 카드(이름 · 수량 · 단가)가 하단 바 위에 다 보인다(두 크기)"
+  },
+  {
+   "id": "rv-r2-15",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s07-time-sheet-today@mobile.png"
+   ],
+   "note": "서버: 닫기 중심에서 ±21 은 모두 닫기 버튼, ±25 는 아님 → 누름 칸 약 44(보이는 원은 28). 코드 변경 없이 맞음"
+  },
+  {
+   "id": "rv-r2-17",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-17--home--needs-check@mobile--audit.json",
+    "design/04-build/captures/home--needs-check@mobile.png",
+    "design/04-build/captures/home--needs-check@mobile-min.png"
+   ],
+   "note": "measure: 「2건」 14px 700 rgb(34,32,28) · 「전체 보기」 14px 700 rgb(107,101,91) + 꺾쇠 — 정보와 조작이 구분된다. 이중선은 home.default 와 같은 높이로 보임"
+  },
+  {
+   "id": "rv-r2-18",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/captures/home--error--export-now-toast@mobile.png",
+    "design/04-build/captures/scan--done-first-saved--export-note-toast@mobile-min.png",
+    "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile.png"
+   ],
+   "note": "첫 줄 「내려받기 폴더에 저장했어요」 한 문장, 둘째 줄 「(gourmet-log-export.json)」 — 두 크기 · 5자리 같음"
+  },
+  {
+   "id": "rv-r2-19",
+   "status": "not-fixed",
+   "evidence": [
+    "design/04-build/build-log.md 「quality-r2 수정 라운드 2」 남은 것"
+   ],
+   "note": "build-log 가 남은 것으로 적음. 정적 캡처로는 볼 수 없어 이번에 따로 재현하지 않음"
+  },
+  {
+   "id": "rv-r2-20",
+   "status": "not-fixed",
+   "evidence": [
+    "design/04-build/captures/home--loading@mobile.png",
+    "design/04-build/captures/home--loading@mobile-min.png",
+    "design/04-build/build-log.md 「quality-r2 수정 라운드 2」 남은 것"
+   ],
+   "note": "S1 범위 home.loading: 뼈대에 확인 필요 상자 · 「근처에서 가본 곳」 줄 자리가 여전히 없다"
+  },
+  {
+   "id": "rv-r2-22",
+   "status": "not-fixed",
+   "evidence": [
+    "design/04-build/motion-r2c/nav-home-to-visit/frames-strip.png",
+    "design/04-build/build-log.md 「quality-r2 수정 라운드 2」 남은 것"
+   ],
+   "note": "build-log 남은 것. 프레임 띠 22ms 는 기록함 그대로, 139ms 부터 움직임"
+  },
+  {
+   "id": "rv-r2-23",
+   "status": "partial",
+   "evidence": [
+    "src/screens/visit-detail/Reader.tsx:90 · 98 (fadeBody)",
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+    "design/04-build/build-log.md 「quality-r2 수정 라운드 2」 남은 것"
+   ],
+   "note": "바뀐 덩어리 d3 크로스페이드는 들어감(코드). 하단 바 높이 d4 는 하지 않음(build-log)"
+  },
+  {
+   "id": "rv-r2-24",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/motion-r2c/sheet-upload-open@reduced/meta.json",
+    "design/04-build/motion-r2c/scan-loading-to-done@reduced/meta.json"
+   ],
+   "note": "움직임 줄이기: 시트 열림 fade-in 100 · mo-fade-in 100, scan 완료 교체 100 — 모두 d2"
+  },
+  {
+   "id": "rv-r2-25",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/motion-r2c/art-scanline/meta.json",
+    "design/04-build/captures/receipt--loading@mobile.png"
+   ],
+   "note": "scanline-move 600ms 반복(왕복 1.2s)"
+  },
+  {
+   "id": "rv-r2-26",
+   "status": "not-fixed",
+   "evidence": [
+    "design/04-build/motion-r2c/art-onboarding-next/frames-strip.png",
+    "design/04-build/build-log.md 「quality-r2 수정 라운드 2」 남은 것"
+   ],
+   "note": "온보딩 다음 쪽 42ms 프레임이 빈 종이(건너뛰기만), 76ms 부터 페이드"
+  },
+  {
+   "id": "rv-r2-27",
+   "status": "not-fixed",
+   "evidence": [
+    "design/04-build/captures/login--migrate@mobile-min.png",
+    "design/04-build/captures/visit-detail--auto-decided@mobile-min.png",
+    "design/04-build/captures/visit-detail--unmatched@mobile-min.png",
+    "design/04-build/captures/receipt--result--replace-confirm@mobile-min.png",
+    "design/04-build/captures/register-confirm--find-place@mobile.png",
+    "design/04-build/captures/home--default@mobile-min.png"
+   ],
+   "note": "남은 것 그대로: login.migrate 360 「이 / 브라우저」, auto-decided 360 「가장 / 가까운」, unmatched 계열 360 「올린 / 시각」, replace-confirm 360, find-place 안내는 390 에서도 「식당을 / 정하지 못한」. 더해 home 확인 필요 상자 360 「식당을 아직 / 정하지 못한 방문이에요」 3줄"
+  },
+  {
+   "id": "rv-r2-28",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-28--receipt--result-for-visit--receipt-attached-toast@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-28--receipt--result-for-visit--receipt-attached-toast@mobile-min--audit.json",
+    "design/04-build/captures/receipt--result-for-visit--receipt-attached-toast@mobile.png",
+    "design/04-build/motion-r2c/nav-receipt-to-visit/frames-strip.png"
+   ],
+   "note": "measure: 메뉴 표 y378 · 높이 293 → 아랫면 671, 토스트 윗면 683(360: 626.8 · 639) — 붙인 편육 · 만두 줄이 토스트 위로 다 보인다"
+  },
+  {
+   "id": "rv-r2-29",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/motion-r2c/nav-home-to-visit/frames-strip.png",
+    "design/04-build/motion-r2c/nav-visit-back/frames-strip.png",
+    "design/04-build/motion-r2c/nav-receipt-to-visit/frames-strip.png"
+   ],
+   "note": "S1 범위 전환(기록함 ↔ 방문 상세 · 영수증 → 방문 상세)에서 상단 · 하단 바가 본문과 함께 밀리지 않고 제자리에서 바뀐다. 다만 모양이 다른 바끼리도 같은 이름이 붙어 앞 화면 바가 잔상으로 남는 새 문제 → V6S-001"
+  },
+  {
+   "id": "rv-r2-30",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/motion-r2c/press-chip/frames-strip.png",
+    "design/04-build/motion-r2c/press-chip/meta.json"
+   ],
+   "note": "평가 칩 눌림 바탕은 60ms 프레임부터 보인다(고쳐짐). meta 에 background-color 150ms 전환이 함께 남아 큰 버튼 눌림 d1 은 이 자료로 확인하지 못함"
+  },
+  {
+   "id": "rv-r2-31",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/motion-r2c/scan-loading-to-done/frames-strip.png",
+    "src/screens/scan/index.tsx:69 · 163 · 166"
+   ],
+   "note": "숫자는 0 에서 700ms 로 오르지만(고쳐짐) 막대는 status.percent 를 그대로 써서 먼저 약 90% 로 차 있다 — 592ms 숫자 16% · 막대 거의 끝. 새 어긋남 → V6S-004"
+  },
+  {
+   "id": "rv-r2-32",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/captures/receipt--result-row-edit@mobile.png",
+    "design/04-build/captures/receipt--result-row-edit@mobile-min.png"
+   ],
+   "note": "안내가 「다 고쳤으면 아래 버튼을 눌러 주세요」로 바뀌어 「이 방문에 붙이기」 · 「붙일 방문 고르기」 두 길 모두에 맞는다"
+  },
+  {
+   "id": "rv-r2-33",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s33-nocand-find@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s33-nocand-find@mobile-min.png"
+   ],
+   "note": "서버: no-candidates 에서 「식당 찾기」 → 주소에 state=no-candidates 가 이어지고 목록에 「가장 가까워요」 없음, 가장 가까운 곳 1.7km. 다만 거리 값이 어색함 → V6S-007"
+  },
+  {
+   "id": "rv-r2-34",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s34-far-candidates@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s34-far-candidates@mobile-min.png",
+    "design/04-build/motion-r2c/far-candidates-enter/frames-strip.png"
+   ],
+   "note": "서버: 자동 결정 방문(v5) 「다른 식당으로 바꾸기」 → 고성막국수(지금 식당) 아래 239m · 283m · 517m, 「가장 가까워요」 없음, 맨 아래 「이름으로 찾기」"
+  },
+  {
+   "id": "rv-r2-35",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s35-change-no-others@mobile.png",
+    "design/04-build/captures/register-confirm--change-no-others@mobile.png",
+    "design/04-build/captures/register-confirm--change-no-others@mobile-min.png"
+   ],
+   "note": "「한 곳을 누르면 바로 정해져요」가 없고 「근처에 다른 식당이 없어요. 이름으로 찾아보세요」만 남음"
+  },
+  {
+   "id": "rv-r2-36",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/evidence/rv-r2-36--receipt--default@mobile--audit.json",
+    "design/04-build/evidence/rv-r2-36b--receipt--default@mobile-min--audit.json"
+   ],
+   "note": "measure: 하단 바 151, 상단 바 56(360: 48) → 고정 영역 207/844 = 24.5% · 199/800 = 24.9% — 25% 안"
+  },
+  {
+   "id": "rv-r2-40",
+   "status": "not-fixed",
+   "evidence": [
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+    "design/04-build/captures/home--needs-check@mobile.png"
+   ],
+   "note": "place-changed 는 이름만 바뀌고 사진 · 메뉴 평양냉면 그대로. build-log 남은 것"
+  },
+  {
+   "id": "rv-r2-42",
+   "status": "fixed",
+   "evidence": [
+    "design/03-rules/design-rules.md:318",
+    "design/03-rules/seed-map.json"
+   ],
+   "note": "「올리기(먹색 전폭)」 · 「먹 면 brandSolid」 문장이 design-rules · seed-map 어디에도 없다(grep 0). 318행은 「브랜드 색 전폭 brandSolid」"
+  },
+  {
+   "id": "rv-r2-43",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F5-5b",
+    "design/04-build/flow-strips-r3/F5-future",
+    "design/04-build/flow-strips-r3/F5-far",
+    "design/04-build/flow-strips-r3/F5-rate-fail"
+   ],
+   "note": "흐름 띠에 날짜 · 시각 시트 · 미래 시각 · 먼 후보 · 평가 저장 실패 시나리오가 있다(67개). 내용 판정은 이번 라이브 확인으로 대신함"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V6S-001",
+   "target": "home.default → visit-detail.default · receipt.result-for-visit → visit-detail(F3) 화면 전환",
+   "size": "both (390 프레임으로 확인)",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:예측가능성",
+    "law:프래그난츠 법칙"
+   ],
+   "finding": "rv-r2-29 수정으로 .screen-top-bar · .bottom-bar 가 화면마다 하나면 늘 같은 이름(vt-top-bar · vt-bottom-bar)을 받는다. 모양이 다른 바끼리도 한 덩어리로 겹쳐 바뀌어, 기록함 → 방문 상세에서는 기록함 종이 바(로고 · 미식 지도 · 검색 · 설정)가 들어오는 사진 위에 172~205ms 잔상으로 떠 있고, 영수증 결과 → 방문 상세에서는 두 버튼 바(「이 방문에 붙이기」 · 「다른 사진 고르기」)가 새 「기록함으로」 바 위에 225ms 쯤 반투명으로 겹친다",
+   "suggestion": "바 이름은 앞 · 뒤 화면의 바가 같은 종류(같은 variant · 같은 버튼 수)일 때만 붙이고, 다르면 본문과 함께 움직이게 둔다(또는 바 묶음을 d2 로 빨리 페이드)",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "evidence": [
+    "design/04-build/motion-r2c/nav-home-to-visit/frames-strip.png",
+    "design/04-build/motion-r2c/nav-receipt-to-visit/frames-strip.png",
+    "src/lib/router.tsx nameBars"
+   ]
+  },
+  {
+   "id": "V6S-002",
+   "target": "visit-detail.editing (미래 시각 오류)",
+   "size": "both",
+   "area": "visual",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:G",
+    "usability:오류감지성",
+    "usability:일반화 가능성"
+   ],
+   "finding": "오늘 + 지금 이후 시각을 고르면 「지금보다 늦은 시각은 넣을 수 없어요」가 좁은 시각 칸 아래에서 「지금보다 늦은 / 시각은 넣을 수 / 없어요」 3줄로 꺾인다(두 크기). 시각 칸 테두리는 회색 그대로라 붉은 테두리가 서는 다른 오류 칸(수량 · 메뉴 이름)과 다르다",
+   "suggestion": "시각 · 날짜 오류 문장은 두 칸 줄 아래 전폭으로 내리고, 피커 칸(FieldButton)도 invalid 일 때 다른 칸과 같은 붉은 테두리를 보인다",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s07-future-time-error@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s07-future-time-error@mobile-min.png",
+    "design/04-build/captures/visit-detail--editing-invalid@mobile.png"
+   ]
+  },
+  {
+   "id": "V6S-003",
+   "target": "visit-detail.editing · editing-no-menu · editing-invalid 날짜 시트",
+   "size": "both",
+   "area": "interaction",
+   "severity": "Minor",
+   "tags": [
+    "usability:사전방지성",
+    "ui-detail:L"
+   ],
+   "finding": "「다음 달」 버튼이 오늘이 든 달을 지나서도 눌린다. 시계 11월 12일에 8월에서 네 번 누르면 2026년 12월로 넘어가고 그 달의 날은 모두 줄 그어 비활성이다 — 고를 수 없는 달로 들어가는 길이 열려 있다",
+   "suggestion": "오늘이 든 달에서 「다음 달」을 비활성으로(달 이동도 dateOnOrBefore(today) 에 맞춤)",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s07-date-sheet-after-4next@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s07-date-sheet-after-4next@mobile-min.png"
+   ]
+  },
+  {
+   "id": "V6S-004",
+   "target": "scan.loading (진행 중)",
+   "size": "both",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:I",
+    "usability:정확성"
+   ],
+   "finding": "rv-r2-31 수정 뒤 숫자(shownPercent)는 0 에서 700ms 로 오르는데 막대(ProgressBar value=status.percent)는 받은 값으로 바로 차서, 592ms 숫자 16% 인데 막대는 거의 끝, 1008ms 70% 인데 막대 그대로처럼 둘이 어긋난다. 「사진 32/42장 · 찾은 방문 6건」은 % 가 16 → 100 으로 바뀌는 동안 그대로다",
+   "suggestion": "막대도 같은 tween 값을 쓰게 하거나 숫자를 막대와 같은 값으로. 예시 진행 데이터의 장 수 · % 를 서로 맞춘다",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "evidence": [
+    "design/04-build/motion-r2c/scan-loading-to-done/frames-strip.png",
+    "src/screens/scan/index.tsx:69 · 163 · 166"
+   ]
+  },
+  {
+   "id": "V6S-005",
+   "target": "visit-detail.editing-no-menu.total-mismatch-confirm 공식 캡처",
+   "size": "390",
+   "area": "capture",
+   "severity": "Minor",
+   "tags": [
+    "usability:정확성"
+   ],
+   "finding": "390 공식 캡처만 메뉴 합이 0원(「원래 합계는 18,000원, 메뉴 합은 0원이에요」 · 바탕 합계 0원)으로 찍혔다. 360 캡처와 서버에서 같은 단계(빠른 fill · 천천히 입력, 두 크기 4회)는 모두 「메뉴 합은 10,000원」. 사용자 화면 결함은 아니지만 G5 증거가 다른 상태를 보인다",
+   "suggestion": "이 칸을 다시 찍고, routes.json 열기 단계에서 가격 입력 뒤 합계 반영을 기다린 다음 저장을 누르게(waitFor)",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "evidence": [
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile-min.png"
+   ]
+  },
+  {
+   "id": "V6S-006",
+   "target": "receipt.default → receipt.camera(영수증 찍기)",
+   "size": "both",
+   "area": "motion",
+   "severity": "Minor",
+   "tags": [
+    "usability:반응성",
+    "llm-inferred"
+   ],
+   "finding": "「영수증 찍기」를 누르면 영수증 단계 주소가 100ms 안에 두 번 바뀌어 첫 View Transition 이 건너뛰어지고 「AbortError: Transition was skipped」가 처리되지 않은 페이지 오류로 남는다(서버 6회 중 5회, 카메라 없는 브라우저 기준 — 끝 화면 camera-unavailable-no-device). 전환 모션이 빠지고 흐름 러너의 pageError 0 과도 다르다",
+   "suggestion": "router 의 startViewTransition 결과(ready · updateCallbackDone)에 catch 를 달고, 같은 화면 안 단계 바꿈(replace)은 앞 전환이 끝나기 전이면 전환 없이 바꾼다",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s-camera-click-open@mobile.png",
+    "src/lib/router.tsx:186"
+   ]
+  },
+  {
+   "id": "V6S-007",
+   "target": "register-confirm.no-candidates → 식당 찾기(F2-a)",
+   "size": "both",
+   "area": "data",
+   "severity": "Minor",
+   "tags": [
+    "usability:정확성",
+    "llm-inferred"
+   ],
+   "finding": "rv-r2-33 수정(far=1) 뒤 목록이 「서울 종로구 삼청동 근처」 사진에 삼청동 들기름막국수 3.0km · 삼청수제비 3.4km · 삼청동 카페 온 3.5km 로 보인다. 같은 가게가 다른 흐름(v5 바꾸기)에서는 283m 다. 0곳 이유(반경 밖)는 맞지만 거리 값이 사진 위치와 맞지 않는다",
+   "suggestion": "예시 데이터의 먼 후보를 사진 위치 밖 동네 가게로 바꾸거나 거리 값을 사진 위치 기준으로 다시 계산(rv-r2-40 과 함께)",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "evidence": [
+    "design/05-review/quality-r2/verify2/evidence/s33-nocand-find@mobile.png",
+    "design/05-review/quality-r2/verify2/evidence/s34-far-candidates@mobile.png"
+   ]
+  }
+ ],
+ "round": 2,
+ "reviewedAt": "2026-11-12",
+ "scope": [
+  "onboarding",
+  "login",
+  "scan",
+  "home",
+  "visit-detail",
+  "register-confirm",
+  "receipt"
+ ],
+ "captureIndex": "design/04-build/captures/index.json",
+ "captureHash": "sha256:f8305efdf4b2378c7c45407cd419d2b91fa8990d721284212273d0a8f012d062",
+ "currentHash": "sha256:f8305efdf4b2378c7c45407cd419d2b91fa8990d721284212273d0a8f012d062",
+ "opened": {
+  "officialCaptures": 182,
+  "how": "공식 캡처 182장(91칸 × 390 · 360, 겹침 포함)을 한 장씩 열어 봄(1배 축소본으로 열고, 의심 자리는 원본 · 서버 화면으로 다시 봄)",
+  "liveServer": "http://localhost:5279 — Playwright 로 직접 연 화면 · 시계 고정(2026-11-12 00:30 KST) · 스크롤 · 클릭. 증거 이미지: design/05-review/quality-r2/verify2/evidence/",
+  "measure": "design/04-build/evidence/rv-r2-01 · 04 · 05 · 06 · 10 · 13 · 17 · 28 · 36 · 36b · V6S-title --*--audit.json (34건)",
+  "motion": "design/04-build/motion-r2c/ 의 frames-strip.png · meta.json (nav-home-to-visit · nav-visit-back · nav-receipt-to-visit · login-modal-open · login-modal-close · press-chip · art-onboarding-next · scan-loading-to-done · art-scanline · *@reduced)"
+ }
+}

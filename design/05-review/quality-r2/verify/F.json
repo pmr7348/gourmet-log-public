@@ -1,0 +1,704 @@
+{
+ "group": "F",
+ "round": 1,
+ "reviewedAt": "2026-11-09",
+ "scope": "quality-r2 최종 검수 1라운드 — 묶음 F: UX 흐름 (design/04-build/flow-strips-r3, 62 시나리오 × 390 · 360) + 이력 · 시트 프로브",
+ "inputs": [
+  "design/04-build/flow-strips-r3/*/index.json",
+  "design/02-structure/flows.md",
+  "design/02-structure/quality-r2-changes.md",
+  "design/05-review/quality-r2/decisions.md",
+  "design/05-review/quality-r2/issues.json",
+  "design/04-build/build-log.md 「quality-r2 구현 B」"
+ ],
+ "imagesOpened": {
+  "390": "62 시나리오 244 단계 전부 (시나리오별 4장 묶음판으로 열람)",
+  "360": "바뀐 흐름(F3 계열 전부 · F9-login · F5-line-undo · F7-loc · F8-blocked · F8-export-failed · F2-b-leave) + 토스트 · 시트 · 확인 창 단계(F3 · F3-b · F3-attach-toast · F5 · F5-e · F9 · demo)",
+  "extra": "flow-strips-r2 비교 2장 · captures/receipt--result--thumb-zoom@mobile.png · 프로브 화면 11장"
+ },
+ "probes": [
+  "design/05-review/quality-r2/verify/evidence/V5F-receipt-history-probe.json",
+  "design/05-review/quality-r2/verify/evidence/V5F-receipt-history-probe.cjs",
+  "나머지 프로브 화면 design/05-review/quality-r2/verify/evidence/V5F-*.png (스크립트 원본은 scratchpad)"
+ ],
+ "reviewed": [
+  {
+   "target": "F1",
+   "verdict": "pass",
+   "note": "소개 3장 → 사진 3장 → 정리 중 26% → 완료 → 기록함(14건, 고성막국수 2번째)"
+  },
+  {
+   "target": "F1-a",
+   "verdict": "pass",
+   "note": "건너뛰기 → 기록함, 뒤로 = 앱 밖(goto 로 시작한 흐름)"
+  },
+  {
+   "target": "F1-b",
+   "verdict": "pass",
+   "note": "사진 권한 없음 → 기록함으로"
+  },
+  {
+   "target": "F2",
+   "verdict": "pass",
+   "note": "올리기 시트 → 사진 1장 → 등록 확인(48m 가장 가까워요) → 삼청동 카페 온 상세 + 토스트 → 기록함 14건 + 토스트"
+  },
+  {
+   "target": "F2-a",
+   "verdict": "issue",
+   "note": "위치 없는 사진(empty) → 식당 찾기가 거리 · 「가장 가까워요」를 단다 — 시나리오 맥락이 ?mode=find-place 로 이어지지 않음(V5F-004 · Q2-020 partial)"
+  },
+  {
+   "target": "F2-a2",
+   "verdict": "issue",
+   "note": "후보 0곳(no-candidates) → 식당 찾기 맨 위 48m 「가장 가까워요」 — 앞 화면 「근처에서 식당을 찾지 못했어요」와 모순(V5F-004 · Q2-020 partial)"
+  },
+  {
+   "target": "F2-b",
+   "verdict": "pass",
+   "note": "없는 글자 → 빈 결과 + 검색어 지우기 → 목록 복귀. 뒤로 = 앱 밖(goto 시작)"
+  },
+  {
+   "target": "F2-b-leave",
+   "verdict": "pass",
+   "note": "고르지 않고 나감 → 식당 미정 방문 + 토스트(하단 묶음 위) → 되돌리기 → 기록함 「되돌렸어요」"
+  },
+  {
+   "target": "F2-c",
+   "verdict": "pass",
+   "note": "빈 기록함 → 사진 1장 → 등록 확인 → 첫 방문 상세 + 첫 기록 상자 + 토스트"
+  },
+  {
+   "target": "F2-c2",
+   "verdict": "pass",
+   "note": "빈 기록함 → 사진 2장 → 정리 → 완료(저장 안내 + 내보내기 링크) → 기록함 1건"
+  },
+  {
+   "target": "F2-undo",
+   "verdict": "pass",
+   "note": "새 방문 토스트 되돌리기 → 기록함 13건 + 「되돌렸어요」, 토스트가 먼저 내려가 새 버튼과 겹치지 않음"
+  },
+  {
+   "target": "F3",
+   "verdict": "issue",
+   "note": "올리기 → 영수증 기본(두 버튼) → 사진에서 고르기 → 읽는 중 → 결과 → 붙일 방문 시트 → 메뉴 확인 창 → 방문 상세 토스트. 단 토스트가 붙인 줄(물냉면 · 편육 · 만두)을 덮는다(Q2-004 partial)"
+  },
+  {
+   "target": "F3-a",
+   "verdict": "issue",
+   "note": "receipt.error 「다시 찍기」 → 촬영 화면. 계약의 보조 「사진에서 고르기」가 없다(V5F-001)"
+  },
+  {
+   "target": "F3-attach-toast",
+   "verdict": "issue",
+   "note": "result-for-visit → 메뉴 바꾸기 → 토스트가 바뀐 표를 덮음(Q2-004 partial) → 되돌리기 → 원래 메뉴(평양냉면 · 편육) 복귀"
+  },
+  {
+   "target": "F3-b",
+   "verdict": "issue",
+   "note": "방문 상세 「영수증 추가」 → 같은 영수증 화면 · 같은 두 버튼 → 결과(붙일 방문 줄) → 더하기 → 토스트가 더한 줄을 덮음(Q2-004 partial)"
+  },
+  {
+   "target": "F3-c",
+   "verdict": "issue",
+   "note": "흐린 줄 고치기 — 기록함 길(result)에서 안내가 화면에 없는 버튼 「이 방문에 붙이기」를 가리킴(V5F-003)"
+  },
+  {
+   "target": "F3-camera",
+   "verdict": "pass",
+   "note": "default → 영수증 찍기 → camera → 셔터 → 확인 → 다시 찍기 → camera → 셔터 → 이 사진 쓰기 → 읽는 중 → 결과 → 뒤로 = receipt.default (pc-55 와 같은 결과)"
+  },
+  {
+   "target": "F3-camera-pick",
+   "verdict": "pass",
+   "note": "촬영 화면 보조 「사진에서 고르기」 → 읽는 중 → 결과"
+  },
+  {
+   "target": "F3-picker",
+   "verdict": "issue",
+   "note": "결과 → 새 방문 만들기 → 식당 빈 방문 + 영수증 토스트 — 토스트가 붙인 표를 덮음(Q2-004 partial)"
+  },
+  {
+   "target": "F3-unavailable",
+   "verdict": "pass",
+   "note": "묻기 창 닫음 → 다시 시도 → camera / 막아 둠 · 카메라 없음(single) · 미지원 — 네 상태 모두 안내와 버튼이 맞고 막다른 길 없음"
+  },
+  {
+   "target": "F3-zoom",
+   "verdict": "regressed",
+   "note": "영수증 크게 보기 창이 표 · 하단 바 아래로 깔리고(reduced) 일반 모션에서는 썸네일 상자 안에 갇힌다(V5F-002, flow-strips-r2 에서는 정상)"
+  },
+  {
+   "target": "F4",
+   "verdict": "pass",
+   "note": "기록함 → 검색 → 을지 → 방문 상세 → 식당 상세 → 뒤로 두 번 → 검색 결과 유지"
+  },
+  {
+   "target": "F4-a",
+   "verdict": "pass",
+   "note": "결과 없음 → 검색어 지우기 → 최근 검색어 · 최근 기록"
+  },
+  {
+   "target": "F4-b",
+   "verdict": "pass",
+   "note": "결과 → 식당 상세 → 뒤로 결과 유지 / 최근 검색어 하나 지우기 · 모두 지우기"
+  },
+  {
+   "target": "F5",
+   "verdict": "pass",
+   "note": "기록함 → 방문 상세 → 더 보기 → 고치기 → 저장 토스트 → 더 보기 → 지우기 확인 → 기록함 12건 + 토스트"
+  },
+  {
+   "target": "F5-a",
+   "verdict": "pass",
+   "note": "없는 방문 → 기록함으로"
+  },
+  {
+   "target": "F5-auto",
+   "verdict": "issue",
+   "note": "자동으로 정함 → 다른 식당으로 바꾸기 → 후보 3곳(239m~) default — 계약(pc-54)은 자동 결정 방문이면 늘 change-no-others(V5F-005). 지금 식당(고성막국수)은 목록에서 빠짐(Q2-019)"
+  },
+  {
+   "target": "F5-b",
+   "verdict": "pass",
+   "note": "이름 비움 → 저장 → 빨간 테두리 + 안내 → 이름 채우자 바로 사라짐(Q2-032) → 저장 토스트"
+  },
+  {
+   "target": "F5-c",
+   "verdict": "pass",
+   "note": "식당 빈 방문 → 식당 정하기 → 자주 간 곳(거리 없음) → 정함 토스트"
+  },
+  {
+   "target": "F5-d",
+   "verdict": "pass",
+   "note": "확인 필요 1건 묶음 → 바로 식당 찾기 → 정함 토스트"
+  },
+  {
+   "target": "F5-e",
+   "verdict": "pass",
+   "note": "더 보기 → 식당 바꾸기 → 지금 식당 줄 + 후보(지금 식당 빠짐 · 하동관 「가장 가까워요」) → 바꿈 토스트 → 되돌리기 → 을지면옥 3번째"
+  },
+  {
+   "target": "F5-e2",
+   "verdict": "gap",
+   "note": "지금 식당이 후보에서 빠져 candidate-row-first 가 하동관이 됨 → 식당이 바뀌고 토스트가 선다. 「같은 식당을 고르면 무변경」 규칙(find-place 경유)은 이 시나리오로 더는 확인되지 않음(V5F-006)"
+  },
+  {
+   "target": "F5-edit-toast",
+   "verdict": "pass",
+   "note": "단가 12,000 저장 토스트 → 되돌리기 → 15,000 · 편육 줄 복귀"
+  },
+  {
+   "target": "F5-f",
+   "verdict": "pass",
+   "note": "메뉴 없음 → 줄 더하기 → 이름 · 단가 → 합계 확인 창 → 원래 합계 유지 → 토스트. 상세에 냉면 줄이 안 보이는 것은 ?state 시나리오가 고정 데이터를 다시 주기 때문 — 실제 모드(/visit-detail/v2)에서는 냉면 1 · 10,000 + 합계 18,000 저장 확인(evidence V5F-keep-real.png)"
+  },
+  {
+   "target": "F5-f2",
+   "verdict": "pass",
+   "note": "이름 빈 줄 + 단가 → 저장 → 이름 검증이 먼저(합계 창 없음)"
+  },
+  {
+   "target": "F5-g",
+   "verdict": "pass",
+   "note": "식당 없이 두기 → 식당 미정 + 토스트 → 되돌리기 → 확인 필요 복귀"
+  },
+  {
+   "target": "F5-h",
+   "verdict": "pass",
+   "note": "식당 빈 방문 더 보기(고치기 · 지우기) → 지우기 → 기록함 12건 + 토스트 → 되돌리기 13건"
+  },
+  {
+   "target": "F5-line-undo",
+   "verdict": "pass",
+   "note": "줄 지우기 → 「메뉴 1줄을 지웠어요」 + 되돌리기 → 같은 자리 복귀 → 메뉴 더하기 → 새 줄이 하단 바 위로 스크롤 + 이름 칸 초점(Q2-005)"
+  },
+  {
+   "target": "F6",
+   "verdict": "pass",
+   "note": "기록함 → 근처 → 위치 허용 → 가까운 순 4곳 → 식당 상세"
+  },
+  {
+   "target": "F6-a",
+   "verdict": "pass",
+   "note": "나중에 → 위치 없이 자주 간 순 → 식당 상세"
+  },
+  {
+   "target": "F6-b",
+   "verdict": "pass",
+   "note": "가본 식당 없음 → 식당 정하기 → 확인 필요 2건(상단 로고 + 지도 · 검색 · 설정, 전체 보기 — Q2-016)"
+  },
+  {
+   "target": "F6-c",
+   "verdict": "pass",
+   "note": "1km 안 없음 → 가장 가까운 가본 식당 행이 주 행동(별도 버튼 없음, Q2-031) → 을지면옥 상세"
+  },
+  {
+   "target": "F7",
+   "verdict": "pass",
+   "note": "지도 → 핀 시트 → 식당 상세 → 공유 카드 시트 → 공유하기(헤드리스라 시트 유지 — 지난 라운드와 같음)"
+  },
+  {
+   "target": "F7-a",
+   "verdict": "pass",
+   "note": "공유 불가 → 이미지로 저장"
+  },
+  {
+   "target": "F7-b",
+   "verdict": "pass",
+   "note": "기록함 → 지도 → 뒤로 기록함"
+  },
+  {
+   "target": "F7-c",
+   "verdict": "pass",
+   "note": "식당 상세 지도에서 보기 → 그 핀 시트가 열린 지도"
+  },
+  {
+   "target": "F7-loc",
+   "verdict": "pass",
+   "note": "locate-denied 창(닫기 · 위치 허용하기 — 문구와 버튼이 맞음, Q2-021) · unsupported 토스트 · out-of-range 토스트를 상태별로 따로 염(Q2-022)"
+  },
+  {
+   "target": "F8",
+   "verdict": "pass",
+   "note": "알림 → 펼침 → 좋음 → 「좋음 평가를 남겼어요」 + 기록 보기 · 바꾸기"
+  },
+  {
+   "target": "F8-a",
+   "verdict": "pass",
+   "note": "알림 → 방문 상세 v6"
+  },
+  {
+   "target": "F8-b",
+   "verdict": "pass",
+   "note": "평가 칩 누름 · 다시 누름 토글 동작. 시작 데이터가 이미 「좋음」이라 단계 이름(rated · unrated)이 화면과 반대(V5F-006)"
+  },
+  {
+   "target": "F8-blocked",
+   "verdict": "pass",
+   "note": "저장 불가 「지금 내보내기」 → 그 자리 내려받기 토스트, 안내 상자 유지 / 기록함 error 같은 동작(Q2-017)"
+  },
+  {
+   "target": "F8-c",
+   "verdict": "gap",
+   "note": "editing 시나리오라 저장이 성공 토스트로 끝나고 save-blocked 에 닿지 않음 — 흐름 F8-c(고침 → 저장 불가)는 이 시나리오로 확인되지 않음(V5F-006)"
+  },
+  {
+   "target": "F8-export-failed",
+   "verdict": "pass",
+   "note": "내보내기 실패 토스트, 링크 그대로(pc-61)"
+  },
+  {
+   "target": "F9",
+   "verdict": "pass",
+   "note": "설정 → 내보내기 토스트(이동 없음) → 전체 지우기 1 · 2차 확인 → 빈 기록함 + 토스트"
+  },
+  {
+   "target": "F9-login",
+   "verdict": "pass",
+   "note": "설정 → 로그인 시트(뒤 설정 · 상단 바 유지) → 준비중 창 → 닫기 → 시트 유지 → 뒤로 = 설정. 프로브: Esc 로 닫으면 /settings, 이어서 뒤로 = 기록함(로그인 칸 한 칸만 걷힘). 뒤 설정이 뼈대로 번쩍이는 모션은 V5A-001 · V5C-004 몫"
+  },
+  {
+   "target": "F9-migrate",
+   "verdict": "pass",
+   "note": "옮기지 않기 → 기록함"
+  },
+  {
+   "target": "F10",
+   "verdict": "pass",
+   "note": "알림 준비중 창 → 닫기"
+  },
+  {
+   "target": "F10-a",
+   "verdict": "pass",
+   "note": "사진첩 전체 정리 준비중 창 → 닫기"
+  },
+  {
+   "target": "F11",
+   "verdict": "pass",
+   "note": "설정 → 소개 다시 보기 → 건너뛰기 → 설정(goBackTo) → 뒤로 = 앱 밖(설정 두 칸 안 쌓임)"
+  },
+  {
+   "target": "F12-a",
+   "verdict": "pass",
+   "note": "첫 기록 안내 「기록 내보내기」 → 설정으로 가지 않고 그 자리 토스트(Q2-017)"
+  },
+  {
+   "target": "F13",
+   "verdict": "pass",
+   "note": "지도 → 핀 시트 → 방문 상세 → 기록함으로 → 기록함, 뒤로 = 앱 밖"
+  },
+  {
+   "target": "demo",
+   "verdict": "pass",
+   "note": "예시 끝내기 확인 창에서 예시 띠도 어둠 아래(Q2-023) → 끝내기 → 소개"
+  },
+  {
+   "target": "probe:receipt-history (pc-55)",
+   "verdict": "pass",
+   "note": "Playwright 실제 클릭(가짜 카메라 · 390 · 360): camera 뒤로 · 닫기 = default · review 뒤로 = camera · 이 사진 쓰기/고르기/촬영 중 고르기 → 결과 뒤로 = default, 한 번 더 = 기록함 · 읽는 중 그만두기 = default · 방문 상세 길도 같음(결과 뒤로 = /receipt/v1, 한 번 더 = 방문 상세). ?state=error 로 직접 연 error 의 다시 찍기 뒤로 = error(앞에 default 칸이 없는 개발 주소라서 — 실제 읽기 실패는 ?step=read 칸에서 REWIND.read=1 로 default 까지 되감음, flow.ts)"
+  },
+  {
+   "target": "probe:date-time-sheet",
+   "verdict": "pass",
+   "note": "날짜 칸 → 시트(달력) → 10일 → 확인 = 「8월 10일 월요일」 · 다시 열어 고른 뒤 Esc = 값 유지 · 시각 시트(휠) → 확인 · 저장 토스트. 390 · 360 같음, 페이지 오류 0. flow-strips-r3 에는 이 흐름 시나리오가 없음(V5F-006)"
+  }
+ ],
+ "verify": [
+  {
+   "id": "F-REC",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F3-camera/04-receipt--camera.png",
+    "design/04-build/flow-strips-r3/F3-camera/04-receipt--camera@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-camera/05-receipt--camera-review.png",
+    "design/04-build/flow-strips-r3/F3-camera/05-receipt--camera-review@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-camera/10-receipt--after-back-default.png",
+    "design/04-build/flow-strips-r3/F3-camera/10-receipt--after-back-default@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-unavailable/03-receipt--camera-unavailable.png",
+    "design/04-build/flow-strips-r3/F3-unavailable/03-receipt--camera-unavailable@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-unavailable/04-receipt--camera-unavailable-no-device.png",
+    "design/04-build/flow-strips-r3/F3-unavailable/04-receipt--camera-unavailable-no-device@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-b/02-receipt--default.png",
+    "design/04-build/flow-strips-r3/F3-b/02-receipt--default@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-a/01-receipt--error.png",
+    "design/04-build/flow-strips-r3/F3-a/01-receipt--error@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5F-receipt-history-probe.json",
+    "src/screens/receipt/index.tsx (error 분기 341~363행)"
+   ],
+   "note": "찍기 길은 계약대로다 — default 하단 「사진에서 고르기」(테두리 · 왼쪽) + 「영수증 찍기」(채움 · 오른쪽) 같은 폭, 촬영 화면(가이드 프레임 · 안내 한 줄 · 셔터 · 닫기 · 보조 고르기), 찍은 사진 확인(다시 찍기 / 이 사진 쓰기 + 고지), 카메라 불가 4종(dismissed 다시 시도 · 막아 둠 설정 안내 + 휴대폰 카메라 · 카메라 없음 single · 미지원), 방문 상세 「영수증 추가」도 같은 화면. 이력(pc-55)은 프로브로 계약과 같은 결과. 남은 것: receipt.error 에 계약(F3-a · screens.json)의 보조 「사진에서 고르기」(pick-receipt)가 없다 — 「다시 찍기」 + 「영수증 없이 기록함으로」뿐인데 본문은 「다시 찍거나 사진에서 골라 주세요」(V5F-001)."
+  },
+  {
+   "id": "pc-55",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5F-receipt-history-probe.json",
+    "design/05-review/quality-r2/verify/evidence/V5F-receipt-history-probe.cjs",
+    "design/04-build/flow-strips-r3/F3-camera/10-receipt--after-back-default.png",
+    "design/04-build/flow-strips-r3/F3-camera/10-receipt--after-back-default@mobile-min.png",
+    "src/screens/receipt/flow.ts"
+   ],
+   "note": "계약은 「loading 칸을 쌓고 result · error 가 replace」, 코드는 읽기 칸(?step=read) 하나 안에서 loading → result · error 로 바뀐다(build-log 「계약과 다르게 한 곳」). 사용자가 겪는 이력은 같다: history.length 가 camera 4 → review 5 → 이 사진 쓰기 4(되감고 쌓음) → 결과 뒤로 /receipt → 한 번 더 /home?state=default. 그만두기 = /receipt, 방문 상세 길 = /receipt/v1 → /visit-detail/v1. camera 닫기 = default. error 다시 찍기는 ?step=read 칸에서 REWIND.read=1 로 default 까지 되감은 뒤 camera 를 쌓는다(코드 확인 · 개발 주소 ?state=error 는 앞 칸이 없어 프로브에서 뒤로 = error)."
+  },
+  {
+   "id": "Q2-003",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F9-login/02-login--default.png",
+    "design/04-build/flow-strips-r3/F9-login/02-login--default@mobile-min.png",
+    "design/04-build/flow-strips-r3/F9-login/04-login--after-close.png",
+    "design/04-build/flow-strips-r3/F9-login/04-login--after-close@mobile-min.png",
+    "design/04-build/flow-strips-r3/F9-login/05-settings--after-back.png",
+    "design/04-build/flow-strips-r3/F9-login/05-settings--after-back@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5F-receipt-history-probe.json (I-login-esc · J-login-direct)"
+   ],
+   "note": "흐름 쪽은 맞다 — 로그인 시트 뒤에 설정이 그대로(상단 바 · 제목 보임), 준비중 창 닫으면 시트 유지, 뒤로 · Esc 모두 /settings 로 돌아오고 로그인 칸 한 칸만 걷힌다(Esc 뒤 뒤로 = 기록함). /login 직접 열기 → Esc = /settings replace(pc-60). 남은 것은 모션 — 열고 닫을 때 뒤 설정이 뼈대로 번쩍이는 재마운트(V5A-001 · V5C-004)라 뿌리 판정은 partial."
+  },
+  {
+   "id": "Q2-004",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F3/08-visit-detail--after-attach-toast.png",
+    "design/04-build/flow-strips-r3/F3/08-visit-detail--after-attach-toast@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-b/06-visit-detail--after-attach-toast.png",
+    "design/04-build/flow-strips-r3/F3-b/06-visit-detail--after-attach-toast@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-attach-toast/03-visit-detail--attached-toast.png",
+    "design/04-build/flow-strips-r3/F3-attach-toast/03-visit-detail--attached-toast@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-picker/03-visit-detail--new-unmatched.png",
+    "design/04-build/flow-strips-r3/F3-picker/03-visit-detail--new-unmatched@mobile-min.png",
+    "design/04-build/flow-strips-r3/F2-undo/05-after-undo.png",
+    "design/04-build/flow-strips-r3/F2-undo/05-after-undo@mobile-min.png",
+    "design/04-build/flow-strips-r3/F5-line-undo/03-visit-detail--line-restored.png",
+    "design/04-build/flow-strips-r3/F5-line-undo/03-visit-detail--line-restored@mobile-min.png"
+   ],
+   "note": "고쳐진 것: 토스트는 도착 화면과 함께 서고, 되돌리기 뒤 토스트가 남아 새 버튼과 겹친 장면이 없다(F2-undo · F2-b-leave · F5-e · F5-g · F5-h · F5-line-undo · F3-attach-toast #4). 안 고쳐진 것: 「방금 바뀐 내용(붙인 영수증 표)을 덮지 않는다」 — 영수증을 붙인 네 흐름 모두 토스트가 붙인 줄 위에 선다. F3 #8 · F3-b #6 은 평양냉면 아래 더한 물냉면 · 편육 · 만두 줄이, F3-attach-toast #3 은 바꾼 표의 편육 · 만두가, F3-picker #3 은 새 방문의 둘째 줄부터 토스트 아래다(390 · 360 같음). build-log 도 「붙인 영수증 표를 덮는지 확인하지 않았다」. 자리 고정 · 하단 바 따라 움직임은 정지 캡처로 판정 불가(모션 묶음 V5M-004 몫)."
+  },
+  {
+   "id": "Q2-005",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F5-line-undo/02-visit-detail--line-removed-toast.png",
+    "design/04-build/flow-strips-r3/F5-line-undo/02-visit-detail--line-removed-toast@mobile-min.png",
+    "design/04-build/flow-strips-r3/F5-line-undo/03-visit-detail--line-restored.png",
+    "design/04-build/flow-strips-r3/F5-line-undo/03-visit-detail--line-restored@mobile-min.png",
+    "design/04-build/flow-strips-r3/F5-line-undo/04-visit-detail--line-added.png",
+    "design/04-build/flow-strips-r3/F5-line-undo/04-visit-detail--line-added@mobile-min.png",
+    "design/04-build/flow-strips-r3/F5-f/02-visit-detail--editing-no-menu-line-added.png",
+    "design/04-build/flow-strips-r3/F5-f/02-visit-detail--editing-no-menu-line-added@mobile-min.png"
+   ],
+   "note": "줄 지우기 → 「메뉴 1줄을 지웠어요 · 되돌리기」 → 되돌리기면 평양냉면 줄이 맨 위 제자리로 복귀. 메뉴 더하기 → 새 줄이 하단 저장 바 위까지 스크롤되고 이름 칸에 초점(두 크기). 지운 직후 아랫줄 「지우기」가 같은 자리로 올라오는 배치는 그대로(#2 에서 커서 아래 눌림 배경) — 260ms 막기와 되돌리기로 위험이 줄어 참고로만 남긴다. 움직임(접힘 · 펼침)은 모션 묶음 몫."
+  },
+  {
+   "id": "Q2-016",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F6-b/02-next-after-needs-check.png",
+    "design/04-build/flow-strips-r3/F6-b/02-next-after-needs-check@mobile-min.png",
+    "design/04-build/flow-strips-r3/F10-a/01-scan--default.png",
+    "design/04-build/flow-strips-r3/F10-a/01-scan--default@mobile-min.png"
+   ],
+   "note": "흐름으로 닿는 home.needs-check 상단이 기록함과 같은 로고 + 미식 지도 · 검색 · 설정, 제목 줄 오른쪽 「전체 보기」. scan 상단도 화면 상단 형(뒤로 + 「고른 사진 정리」). 흐름 범위 판정만 — 정렬 수치는 다른 묶음 몫."
+  },
+  {
+   "id": "Q2-017",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F12-a/02-settings--after-export-link.png",
+    "design/04-build/flow-strips-r3/F12-a/02-settings--after-export-link@mobile-min.png",
+    "design/04-build/flow-strips-r3/F8-blocked/02-visit-detail--after-export-toast-stays.png",
+    "design/04-build/flow-strips-r3/F8-blocked/02-visit-detail--after-export-toast-stays@mobile-min.png",
+    "design/04-build/flow-strips-r3/F8-blocked/04-home--after-export-toast-stays.png",
+    "design/04-build/flow-strips-r3/F8-blocked/04-home--after-export-toast-stays@mobile-min.png",
+    "design/04-build/flow-strips-r3/F9/03-settings--export-toast.png",
+    "design/04-build/flow-strips-r3/F9/03-settings--export-toast@mobile-min.png",
+    "design/04-build/flow-strips-r3/F8-export-failed/02-visit-detail--export-failed-toast.png",
+    "design/04-build/flow-strips-r3/F8-export-failed/02-visit-detail--export-failed-toast@mobile-min.png",
+    "design/04-build/flow-strips-r3/F2-c2/03-scan--done.png",
+    "design/04-build/flow-strips-r3/F2-c2/03-scan--done@mobile-min.png"
+   ],
+   "note": "첫 기록 안내 · 저장 불가 · 기록함 error · 설정 모두 이동 없이 같은 토스트 「내려받기 폴더에 저장했어요 (gourmet-log-export.json)」, 실패는 「내보내지 못했어요. 다시 시도해 주세요」 + 링크 유지. 주소가 바뀌지 않는다(F12-a url /visit-detail/v1?state=first-saved 그대로)."
+  },
+  {
+   "id": "Q2-019",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F5-e/03-register-confirm--default.png",
+    "design/04-build/flow-strips-r3/F5-e/03-register-confirm--default@mobile-min.png",
+    "design/04-build/flow-strips-r3/F5-auto/02-register-confirm--change-place.png",
+    "design/04-build/flow-strips-r3/F5-auto/02-register-confirm--change-place@mobile-min.png",
+    "design/04-build/flow-strips-r3/F5-e2/03-register-confirm--change-place.png",
+    "design/04-build/flow-strips-r3/F5-e2/03-register-confirm--change-place@mobile-min.png"
+   ],
+   "note": "식당 바꾸기 목록 위에 「을지면옥 · 지금 식당」 줄, 후보에서 을지면옥이 빠지고 「가장 가까워요」는 남은 후보 중 가장 가까운 하동관 269m(auto-decided 길은 고성막국수가 빠지고 삼청수제비 239m). F5-e2 시나리오는 이 변경으로 더는 「같은 식당 고르기」를 재현하지 못한다(V5F-006)."
+  },
+  {
+   "id": "Q2-020",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F2-a/02-register-confirm--find-place.png",
+    "design/04-build/flow-strips-r3/F2-a/02-register-confirm--find-place@mobile-min.png",
+    "design/04-build/flow-strips-r3/F2-a2/02-register-confirm--find-place.png",
+    "design/04-build/flow-strips-r3/F2-a2/02-register-confirm--find-place@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5F-fp-nocand.png",
+    "design/05-review/quality-r2/verify/evidence/V5F-fp-empty.png",
+    "src/screens/register-confirm/index.tsx (275~322행)"
+   ],
+   "note": "규칙 코드는 맞다 — 시나리오를 주소에 붙여 바로 열면 no-candidates 는 거리 · 거리순만 있고 「가장 가까워요」가 없고(V5F-fp-nocand), empty 는 「자주 간 곳」 거리 없이(V5F-fp-empty). 그러나 흐름(F2-a · F2-a2)에서 「식당 찾기」를 누르면 주소가 /register-confirm?mode=find-place 로 바뀌며 ?state 가 빠져 기본 사진 맥락(위치 있음 · 후보 있음)으로 다시 불러와 두 흐름 모두 48m 삼청수제비에 「가장 가까워요」가 붙는다 — 이슈가 처음 나온 흐름 화면이 그대로다(V5F-004)."
+  },
+  {
+   "id": "Q2-021",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F7-loc/02-map--location-denied-dialog.png",
+    "design/04-build/flow-strips-r3/F7-loc/02-map--location-denied-dialog@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5F-loc-after-allow.png",
+    "src/screens/map/index.tsx (207~230행)"
+   ],
+   "note": "다시 물을 수 있는 거부(again)는 「위치를 허용하면 지도에서 내 자리를 볼 수 있어요」 + 닫기 · 위치 허용하기 — 문구와 버튼이 같은 일을 말한다. 막아 둔 경우(blocked)는 설정 안내 + 닫기만 있는 별도 창(NoticeDialog). 줄바꿈 「지도에서 / 내 자리를」 구 가운데 꺾임 없음(두 크기)."
+  },
+  {
+   "id": "Q2-022",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F7-loc/02-map--location-denied-dialog.png",
+    "design/04-build/flow-strips-r3/F7-loc/02-map--location-denied-dialog@mobile-min.png",
+    "design/04-build/flow-strips-r3/F7-loc/05-map--location-unsupported-toast.png",
+    "design/04-build/flow-strips-r3/F7-loc/05-map--location-unsupported-toast@mobile-min.png",
+    "design/04-build/flow-strips-r3/F7-loc/07-map--location-out-of-range-toast.png",
+    "design/04-build/flow-strips-r3/F7-loc/07-map--location-out-of-range-toast@mobile-min.png"
+   ],
+   "note": "세 결과가 상태(locate-denied · -unsupported · -out-of-range)로 나뉘어 각 상태에서 현재 위치 버튼 한 번으로 따로 열린다."
+  },
+  {
+   "id": "Q2-023",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/demo/02-home--demo-exit-dialog.png",
+    "design/04-build/flow-strips-r3/demo/02-home--demo-exit-dialog@mobile-min.png"
+   ],
+   "note": "예시 끝내기 확인 창에서 상단 예시 띠도 어둠 아래로 들어가 눌러도 되는 것처럼 보이지 않는다."
+  },
+  {
+   "id": "Q2-031",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F6-c/01-nearby--empty.png",
+    "design/04-build/flow-strips-r3/F6-c/01-nearby--empty@mobile-min.png",
+    "design/04-build/flow-strips-r3/F6-c/02-place-detail--default.png",
+    "design/04-build/flow-strips-r3/F6-c/02-place-detail--default@mobile-min.png"
+   ],
+   "note": "별도 「가장 가까운 곳 보기」 버튼이 없고 을지면옥 1.1km 행(open-nearest-place)이 주 행동 — 누르면 식당 상세."
+  },
+  {
+   "id": "Q2-032",
+   "status": "fixed",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F5-b/03-visit-detail--editing-invalid.png",
+    "design/04-build/flow-strips-r3/F5-b/03-visit-detail--editing-invalid@mobile-min.png",
+    "design/04-build/flow-strips-r3/F5-b/04-visit-detail--editing-fixed.png",
+    "design/04-build/flow-strips-r3/F5-b/04-visit-detail--editing-fixed@mobile-min.png"
+   ],
+   "note": "이름을 채우자마자 빨간 테두리 · 「메뉴 이름을 적어 주세요」가 사라지고 칸이 초점 테두리로 바뀐다(저장 전)."
+  },
+  {
+   "id": "Q2-033",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/flow-strips-r3/F3-c/02-receipt--result-row-edit.png",
+    "design/04-build/flow-strips-r3/F3-c/02-receipt--result-row-edit@mobile-min.png",
+    "design/04-build/flow-strips-r3/F3-c/03-receipt--result-row-edit-direct.png",
+    "design/04-build/flow-strips-r3/F3-c/03-receipt--result-row-edit-direct@mobile-min.png",
+    "design/03-rules/content.json 580행 screens.receipt.result-row-edit.row-edit-hint"
+   ],
+   "note": "안내가 결과 화면과 다른 문장이 됐지만 「다 고쳤으면 ‘이 방문에 붙이기’를 눌러 주세요」 한 키를 두 길에 같이 써서, 기록함에서 연 결과(주 버튼 「붙일 방문 고르기」)에서는 화면에 없는 버튼을 가리킨다(V5F-003). 고치기를 끝내는 단추는 여전히 없음(안내로 갈음)."
+  }
+ ],
+ "issues": [
+  {
+   "id": "V5F-001",
+   "target": [
+    "receipt.error",
+    "flow F3-a"
+   ],
+   "size": "both",
+   "area": "flow",
+   "severity": "Major",
+   "tags": [
+    "prd",
+    "usability:대체성",
+    "usability:오류회복성",
+    "writing:원칙8"
+   ],
+   "observation": "글자 읽기 실패 화면에 「다시 찍기」(채움)와 「영수증 없이 기록함으로」(보조)만 있고, 계약(flows.md F3-a 단계 1 · screens.json receipt 설명 「error 에는 보조로 사진에서 고르기(pick-receipt)를 곁에 둔다」)의 「사진에서 고르기」가 없다. 본문은 「조금 더 밝은 곳에서 평평하게 놓고 다시 찍거나 사진에서 골라 주세요」라 안내와 버튼이 어긋난다(Q2-021 과 같은 꼴). 고른 사진이 흐려 실패한 사람은 상단 뒤로(<)로 default 까지 가야 고르는 길이 있고, 카메라가 없는 PC 에서는 「다시 찍기」 → 카메라 없음 상태 → 「사진에서 고르기」로 한 번 더 돌아간다. 코드: src/screens/receipt/index.tsx error 분기에 retake-receipt · skip 만 있음. 증거: design/04-build/flow-strips-r3/F3-a/01-receipt--error.png · 01-receipt--error@mobile-min.png",
+   "suggestion": "error 의 보조를 「사진에서 고르기」(pick-receipt, 고르면 default 로 되감고 읽기 칸을 쌓는 기존 choose 길)로 두고, 「영수증 없이 기록함으로」는 그 아래 텍스트 버튼으로 낮추거나 상단 뒤로에 맡긴다. 문구는 그대로 둬도 버튼과 맞게 된다",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "regression": false,
+   "relatedRoot": "F-REC"
+  },
+  {
+   "id": "V5F-002",
+   "target": [
+    "receipt.result.thumb-zoom",
+    "receipt.result-for-visit.thumb-zoom",
+    "receipt.result-row-edit.thumb-zoom",
+    "flow F3-zoom"
+   ],
+   "size": "both",
+   "area": "flow",
+   "severity": "Major",
+   "tags": [
+    "pyramid-1",
+    "prd",
+    "usability:예측가능성"
+   ],
+   "observation": "영수증 사진 크게 보기 창이 깨졌다(지난 flow-strips-r2/F3-zoom/02 는 정상 → 회귀). 움직임 줄이기(흐름 캡처 조건)에서는 어둠이 상단 바 · 하단 바를 덮지 않고, 표의 물냉면 · 편육 · 만두 · 합계 줄과 구분선이 창과 영수증 그림 위로 그려진다(F3-zoom/02 두 크기). 일반 모션에서는 창이 썸네일 상자 안에 갇혀 「영수증 사진」 · 「사진 닫기」 글자가 썸네일 밖으로 넘친다 — 창 요소 rect (21.8,68) 86×72, 조상에 transform 이 남은 div.thumb-fly(Q2-009 의 썸네일 이동)가 고정 위치의 기준 상자가 된다(evidence V5F-zoom-no-preference-390.png, 같은 모습이 최종 캡처 design/04-build/captures/receipt--result--thumb-zoom@mobile.png 에도 있음). 사진을 크게 볼 수 없고 닫기 단추도 제 모양이 아니다",
+   "suggestion": "thumb-fly 애니메이션이 끝나면 transform 을 none 으로 돌리거나(animation-fill-mode 정리) 크게 보기 창을 결과 본문 밖 포털(body)로 그린다. 결과 표 result-in 의 쌓임 맥락이 창 · 어둠 위로 올라오지 않게 z-index 를 확인하고 thumb-zoom 세 칸을 다시 캡처한다",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "regression": true,
+   "relatedRoot": "Q2-009"
+  },
+  {
+   "id": "V5F-003",
+   "target": [
+    "receipt.result-row-edit (기록함 길 · receipt.result 에서 줄을 누른 뒤)",
+    "flow F3-c"
+   ],
+   "size": "both",
+   "area": "writing",
+   "severity": "Minor",
+   "tags": [
+    "writing:원칙8",
+    "usability:일관성"
+   ],
+   "observation": "기록함에서 연 결과에서 흐린 줄을 누르면 안내가 「다 고쳤으면 ‘이 방문에 붙이기’를 눌러 주세요」로 바뀌는데, 이 화면의 주 버튼은 「붙일 방문 고르기」다(F3-c/02 두 크기). 방문 상세에서 온 길(result-for-visit, F3-c/03)에서만 맞는 문장이다. content.json 의 screens.receipt.result-row-edit.row-edit-hint 한 키를 두 길에 같이 쓴다. Q2-033 수정이 만든 어긋남",
+   "suggestion": "길마다 버튼 이름을 따르는 키 둘(붙일 방문 고르기 / 이 방문에 붙이기)로 나누거나, 버튼 이름을 부르지 않는 문장(예: 「다 고쳤으면 아래 버튼으로 이어 가세요」 취지)으로 바꾼다",
+   "owner": "ux-writer",
+   "designFileChange": true,
+   "regression": true,
+   "relatedRoot": "Q2-033"
+  },
+  {
+   "id": "V5F-004",
+   "target": [
+    "register-confirm.find-place (empty · no-candidates 에서 연 경우)",
+    "flow F2-a · F2-a2"
+   ],
+   "size": "both",
+   "area": "flow",
+   "severity": "Minor",
+   "tags": [
+    "prd",
+    "usability:정확성",
+    "usability:일관성"
+   ],
+   "observation": "empty · no-candidates 에서 「식당 찾기」를 누르면 주소가 /register-confirm?mode=find-place 로 바뀌며 ?state 시나리오가 빠지고, find-place 는 /api/candidates 를 기본 맥락(위치 있음 · 후보 있음)으로 다시 받아 48m 삼청수제비에 「가장 가까워요」를 단다(F2-a/02 · F2-a2/02 두 크기). 바로 앞 화면이 「위치 정보가 없는 사진이에요」 · 「근처에서 식당을 찾지 못했어요」라 서로 모순이고, 사용성 테스트 · 캡처가 Q2-020 수정을 볼 수 없다. 시나리오를 유지해 바로 열면(?state=…&mode=find-place) 규칙대로다(evidence V5F-fp-nocand · V5F-fp-empty). 또 no-candidates 시나리오 데이터의 목록 첫 줄이 48m 라 「근처(50m) 후보 0곳」과 맞지 않는다(pc-62 「50m 밖에서 먹은 사람은 거리로 알아본다」)",
+   "suggestion": "앱 안 이동(navigate)이 개발 시나리오 ?state 를 다음 칸 주소에 이어 붙이거나 시나리오를 세션에 기억하게 하고, no-candidates 시나리오의 장소 거리를 50m 밖으로 둔다",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "regression": false,
+   "relatedRoot": "Q2-020"
+  },
+  {
+   "id": "V5F-005",
+   "target": [
+    "visit-detail.auto-decided → register-confirm (다른 식당으로 바꾸기)",
+    "flow F5-auto"
+   ],
+   "size": "both",
+   "area": "flow",
+   "severity": "Minor",
+   "tags": [
+    "prd",
+    "usability:일관성"
+   ],
+   "observation": "자동으로 정한 고성막국수 방문에서 「다른 식당으로 바꾸기」를 누르면 default(삼청수제비 239m 「가장 가까워요」 · 삼청동 카페 온 283m · 들기름막국수 517m)가 열린다(F5-auto/02 두 크기). 계약 flows.md F5 단계 3 · pc-54 는 「자동으로 정한 방문은 50m 안 후보가 1곳뿐이라 남은 후보 0곳 → 늘 change-no-others(지금 식당 줄 + 근처에 다른 식당이 없어요 + 다른 식당 찾기)」다. 직접 고른 방문(F5-e)도 후보가 269m~675m 라 후보 목록이 50m 안으로 한정되지 않는다. 계약 상태 change-no-others 는 ?state 로만 닿고 흐름으로는 닿지 않는다",
+   "suggestion": "후보 목록을 계약의 50m 반경으로 한정하고 auto-decided 데이터(50m 안 1곳)를 맞추거나, 반경 밖 후보도 보이는 지금 쪽이 맞다면 structure-builder 가 F5 단계 3 · pc-54 문장을 고친다(어느 쪽이든 계약과 화면을 한 가지로)",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "regression": false,
+   "relatedRoot": null
+  },
+  {
+   "id": "V5F-006",
+   "target": [
+    "design/04-build/flow-strips-r3/run-flows.mjs (F5-e2 · F8-c · F8-b · F5-f · 날짜 · 시각 시트)"
+   ],
+   "size": "both",
+   "area": "flow",
+   "severity": "Polish",
+   "tags": [
+    "llm-inferred"
+   ],
+   "observation": "흐름 캡처 시나리오 몇 개가 지금 화면과 어긋나 확인하려던 규칙을 못 본다. F5-e2: 지금 식당이 후보에서 빠져 candidate-row-first 가 하동관이라 「같은 식당이면 무변경」 대신 식당이 바뀌고 토스트가 선다. F8-c: ?state=editing 이라 저장이 성공해 save-blocked 에 닿지 않는다. F8-b: 시작 데이터가 이미 「좋음」이라 rated · unrated 단계 이름이 화면과 반대다. 날짜 · 시각 시트(F5 5-b, 이번 라운드 새 흐름)는 시나리오가 없다 — 이번 검수는 프로브(evidence V5F-date-open-360 · V5F-time-open-390 · V5F-date-saved-390)로 확인. F5-f 는 ?state 시나리오가 저장 뒤에도 고정 데이터를 다시 줘 저장된 줄이 안 보인다(실제 모드는 정상 — V5F-keep-real)",
+   "suggestion": "F5-e2 는 다른 식당 찾기 → 지금 식당 고르기로, F8-c 는 저장이 막히는 시나리오로 바꾸고, F8-b 는 미평가 방문으로 시작, F5 5-b(날짜 · 시각 시트 열기 · 고르기 · 확인 · 닫기)를 시나리오에 더한다",
+   "owner": "prototype-builder",
+   "designFileChange": false,
+   "regression": false,
+   "relatedRoot": null
+  }
+ ],
+ "summary": {
+  "scenarios": 62,
+  "probes": 2,
+  "verdicts": {
+   "pass": 50,
+   "issue": 9,
+   "regressed": 1,
+   "gap": 2
+  },
+  "verify": {
+   "partial": 5,
+   "fixed": 10
+  },
+  "newIssues": {
+   "Major": 2,
+   "Minor": 3,
+   "Polish": 1
+  },
+  "regressions": [
+   "V5F-002",
+   "V5F-003"
+  ]
+ }
+}

@@ -1,0 +1,155 @@
+{
+  "tool": "measure",
+  "tag": "V4C-rvq13",
+  "phase": "audit",
+  "screen": "scan",
+  "state": "done-first-saved",
+  "overlay": null,
+  "url": "/scan?state=done-first-saved",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+  "measuredAt": "2026-11-08T11:50:06.781Z",
+  "screenshot": "design/04-build/evidence/V4C-rvq13--scan--done-first-saved@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=first-save-note]",
+      "index": 0,
+      "tag": "div.seed-callout__root.seed-callout__root--tone_neutral",
+      "text": "기록은 이 브라우저에만 저장돼요 기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 547.5,
+        "width": 356,
+        "height": 70
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.copy-sentence",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 582.5
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 582.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": "[data-testid=first-save-note] .seed-callout__description",
+      "index": 0,
+      "tag": "span.seed-callout__description.seed-callout__description--tone_neutral",
+      "text": "기록은 이 브라우저에만 저장돼요",
+      "disabled": false,
+      "rect": {
+        "x": 31,
+        "y": 561.5,
+        "width": 328,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.copy-sentence",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 37,
+            "y": 571
+          },
+          "rgb": "rgb(53, 116, 188)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 27,
+            "y": 571
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.25
+      }
+    },
+    {
+      "selector": "[data-testid=export-from-note]",
+      "index": 0,
+      "tag": "button.seed-callout__link.seed-callout__link--tone_neutral",
+      "text": "기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 31,
+        "y": 584.5,
+        "width": 88.9,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-callout__link.seed-callout__link--tone_neutral",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 37,
+            "y": 594
+          },
+          "rgb": "rgb(53, 116, 188)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 27,
+            "y": 594
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 4.25
+      }
+    }
+  ]
+}

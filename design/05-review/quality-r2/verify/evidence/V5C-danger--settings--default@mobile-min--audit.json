@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "V5C-danger",
+  "phase": "audit",
+  "screen": "settings",
+  "state": "default",
+  "overlay": null,
+  "url": "/settings?state=default",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+  "measuredAt": "2026-11-08T16:29:52.582Z",
+  "screenshot": "design/04-build/evidence/V5C-danger--settings--default@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=export-button]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "text": "기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 232,
+        "width": 326,
+        "height": 52
+      },
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "color": "rgb(255, 255, 255)",
+      "textFrom": "button.seed-action-button.seed-action-button--variant_brandSolid",
+      "backgroundColor": "rgb(185, 57, 1)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(185, 57, 1)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 258
+          },
+          "rgb": "rgb(185, 57, 1)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 258
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.76,
+        "surfaceOnBackdrop": 5.66,
+        "pixelSurfaceOnBackdrop": 5.66
+      }
+    },
+    {
+      "selector": "[data-testid=delete-all-button]",
+      "index": 0,
+      "tag": "button.seed-action-button.seed-action-button--variant_ghost",
+      "text": "기록 모두 지우기",
+      "disabled": false,
+      "rect": {
+        "x": 110.1,
+        "y": 335,
+        "width": 139.8,
+        "height": 48
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(190, 18, 60)",
+      "textFrom": "span",
+      "backgroundColor": "rgba(255, 255, 255, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 116.1,
+            "y": 359
+          },
+          "rgb": "rgb(255, 253, 248)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 106.1,
+            "y": 359
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 6.18,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    }
+  ]
+}

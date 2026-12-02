@@ -1,0 +1,623 @@
+{
+ "photoBar": {
+  "/place-detail?state=default@mobile": {
+   "rows": [
+    {
+     "wheel": 0,
+     "scrolled": "",
+     "past": "false",
+     "barBg": "0",
+     "circleOpacity": 1,
+     "circleBg": "block/1",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 120,
+     "scrolled": "app-frame__body:120",
+     "past": "false",
+     "barBg": "0",
+     "circleOpacity": 1,
+     "circleBg": "block/1",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 200,
+     "scrolled": "app-frame__body:200",
+     "past": "false",
+     "barBg": "0.375",
+     "circleOpacity": 1,
+     "circleBg": "block/0.625",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 22,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 240,
+     "scrolled": "app-frame__body:240",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 280,
+     "scrolled": "app-frame__body:256",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 320,
+     "scrolled": "app-frame__body:256",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 400,
+     "scrolled": "app-frame__body:256",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 560,
+     "scrolled": "app-frame__body:256",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": "end",
+     "scrolled": "app-frame__body:256",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    }
+   ],
+   "shot": "V6T-probe--_place-detail-end@mobile.png"
+  },
+  "/visit-detail/v1?state=default@mobile": {
+   "rows": [
+    {
+     "wheel": 0,
+     "scrolled": "",
+     "past": "false",
+     "barBg": "0",
+     "circleOpacity": 1,
+     "circleBg": "block/1",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": "1@341",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 120,
+     "scrolled": "app-frame__body:120",
+     "past": "false",
+     "barBg": "0",
+     "circleOpacity": 1,
+     "circleBg": "block/1",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": "1@341",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 200,
+     "scrolled": "app-frame__body:200",
+     "past": "false",
+     "barBg": "0.375",
+     "circleOpacity": 1,
+     "circleBg": "block/0.625",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 22,
+     "lastSvg": "1@344",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 240,
+     "scrolled": "app-frame__body:240",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@349",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 280,
+     "scrolled": "app-frame__body:280",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@349",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 320,
+     "scrolled": "app-frame__body:320",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@349",
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 400,
+     "scrolled": "app-frame__body:396",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@349",
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 560,
+     "scrolled": "app-frame__body:396",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@349",
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": "end",
+     "scrolled": "app-frame__body:396",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@349",
+     "titleX": 57,
+     "title": "을지면옥"
+    }
+   ],
+   "shot": "V6T-probe--_visit-detail_v1-end@mobile.png"
+  },
+  "/place-detail?state=default@mobile-min": {
+   "rows": [
+    {
+     "wheel": 0,
+     "scrolled": "",
+     "past": "false",
+     "barBg": "0",
+     "circleOpacity": 1,
+     "circleBg": "block/1",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 120,
+     "scrolled": "app-frame__body:120",
+     "past": "false",
+     "barBg": "0.00446429",
+     "circleOpacity": 1,
+     "circleBg": "block/0.995536",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 200,
+     "scrolled": "app-frame__body:200",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 240,
+     "scrolled": "app-frame__body:233",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 280,
+     "scrolled": "app-frame__body:233",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 320,
+     "scrolled": "app-frame__body:233",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 400,
+     "scrolled": "app-frame__body:233",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 560,
+     "scrolled": "app-frame__body:233",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": "end",
+     "scrolled": "app-frame__body:233",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": null,
+     "titleX": 57,
+     "title": "을지면옥"
+    }
+   ],
+   "shot": "V6T-probe--_place-detail-end@mobile-min.png"
+  },
+  "/visit-detail/v1?state=default@mobile-min": {
+   "rows": [
+    {
+     "wheel": 0,
+     "scrolled": "",
+     "past": "false",
+     "barBg": "0",
+     "circleOpacity": 1,
+     "circleBg": "block/1",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": "1@311",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 120,
+     "scrolled": "app-frame__body:120",
+     "past": "false",
+     "barBg": "0.00446429",
+     "circleOpacity": 1,
+     "circleBg": "block/0.995536",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "lastSvg": "1@311",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 200,
+     "scrolled": "app-frame__body:200",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@319",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 240,
+     "scrolled": "app-frame__body:240",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@319",
+     "titleX": null,
+     "title": ""
+    },
+    {
+     "wheel": 280,
+     "scrolled": "app-frame__body:280",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@319",
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 320,
+     "scrolled": "app-frame__body:320",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@319",
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 400,
+     "scrolled": "app-frame__body:373",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@319",
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": 560,
+     "scrolled": "app-frame__body:373",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@319",
+     "titleX": 57,
+     "title": "을지면옥"
+    },
+    {
+     "wheel": "end",
+     "scrolled": "app-frame__body:373",
+     "past": "true",
+     "barBg": "1",
+     "circleOpacity": 1,
+     "circleBg": "none/0",
+     "svgOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 17,
+     "lastSvg": "1@319",
+     "titleX": 57,
+     "title": "을지면옥"
+    }
+   ],
+   "shot": "V6T-probe--_visit-detail_v1-end@mobile-min.png"
+  }
+ },
+ "inAppLoad": {
+  "map": [
+   {
+    "t": 16,
+    "sk": 0,
+    "wait": false,
+    "path": "/home"
+   },
+   {
+    "t": 53,
+    "sk": 0,
+    "wait": false,
+    "path": "/map"
+   }
+  ],
+  "search": [
+   {
+    "t": 17,
+    "sk": 0,
+    "wait": false,
+    "path": "/home"
+   },
+   {
+    "t": 53,
+    "sk": 0,
+    "wait": false,
+    "path": "/search"
+   }
+  ],
+  "nearby": [
+   {
+    "t": 1,
+    "sk": 0,
+    "wait": false,
+    "path": "/home"
+   },
+   {
+    "t": 52,
+    "sk": 0,
+    "wait": false,
+    "path": "/nearby"
+   }
+  ]
+ },
+ "notifyFail": [
+  {
+   "t": 0,
+   "rated": false,
+   "actions": true,
+   "toast": false
+  },
+  {
+   "t": 58,
+   "rated": true,
+   "actions": false,
+   "toast": false
+  },
+  {
+   "t": 460,
+   "rated": false,
+   "actions": true,
+   "toast": false
+  },
+  {
+   "t": 490,
+   "rated": false,
+   "actions": true,
+   "toast": true
+  }
+ ],
+ "settingsBack": {
+  "mobile": {
+   "before": 359,
+   "ch": [
+    {
+     "t": 0,
+     "y": 359,
+     "sk": 0,
+     "path": "/policy-document"
+    },
+    {
+     "t": 12,
+     "y": 359,
+     "sk": 0,
+     "path": "/settings"
+    },
+    {
+     "t": 145,
+     "y": 0,
+     "sk": 0,
+     "path": "/settings"
+    }
+   ]
+  }
+ }
+}

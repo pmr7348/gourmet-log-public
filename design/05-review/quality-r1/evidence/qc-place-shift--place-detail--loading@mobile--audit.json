@@ -1,0 +1,110 @@
+{
+  "tool": "measure",
+  "tag": "qc-place-shift",
+  "phase": "audit",
+  "screen": "place-detail",
+  "state": "loading",
+  "overlay": null,
+  "url": "/place-detail?state=loading",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:7c899581ecab1509cbce83d51ece13a39ec36547226aa27b80a2ceae2259b321",
+  "measuredAt": "2026-11-07T01:25:14.138Z",
+  "screenshot": "design/04-build/evidence/qc-place-shift--place-detail--loading@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[aria-busy=true] > *:nth-child(2)",
+      "index": 0,
+      "tag": "div.seed-skeleton.seed-skeleton--radius_16",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 106,
+        "width": 356,
+        "height": 192
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "div.seed-skeleton.seed-skeleton--radius_16",
+      "backgroundColor": "rgb(235, 231, 222)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(235, 231, 222)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 202
+          },
+          "rgb": "rgb(235, 231, 222)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 202
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.18,
+        "surfaceOnBackdrop": 1.21,
+        "pixelSurfaceOnBackdrop": 1.21
+      }
+    },
+    {
+      "selector": "[aria-busy=true] > *:nth-child(3)",
+      "index": 0,
+      "tag": "div.seed-skeleton.seed-skeleton--radius_8",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 314,
+        "width": 256,
+        "height": 28
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "div.seed-skeleton.seed-skeleton--radius_8",
+      "backgroundColor": "rgb(235, 231, 222)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(235, 231, 222)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 328
+          },
+          "rgb": "rgb(235, 231, 222)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 328
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 13.18,
+        "surfaceOnBackdrop": 1.21,
+        "pixelSurfaceOnBackdrop": 1.21
+      }
+    }
+  ]
+}

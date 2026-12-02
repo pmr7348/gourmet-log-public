@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "V2A-home-error",
+  "phase": "audit",
+  "screen": "home",
+  "state": "error",
+  "overlay": null,
+  "url": "/home?state=error",
+  "viewport": {
+    "name": "mobile-min",
+    "width": 360,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:16:45.279Z",
+  "screenshot": "design/04-build/evidence/V2A-home-error--home--error@mobile-min--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=error-banner-link]",
+      "index": 0,
+      "tag": "button.seed-inline-banner__link.seed-inline-banner__link--variant_neutralWeak",
+      "text": "기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 49,
+        "y": 203,
+        "width": 88.2,
+        "height": 18
+      },
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-inline-banner__link.seed-inline-banner__link--variant_neutralWeak",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-inline-banner__root.seed-inline-banner__root--variant_neutralWeak"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 55,
+            "y": 212
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 45,
+            "y": 212
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=blocked-banner] span.seed-text",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t4Bold",
+      "text": "이 브라우저가 저장을 막고 있어요",
+      "disabled": false,
+      "rect": {
+        "x": 61,
+        "y": 144,
+        "width": 266,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(202, 29, 19)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-inline-banner__root.seed-inline-banner__root--variant_neutralWeak"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 67,
+            "y": 153.5
+          },
+          "rgb": "rgb(238, 211, 204)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 57,
+            "y": 153.5
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.04,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1.26
+      }
+    },
+    {
+      "selector": "[data-testid=blocked-banner] span.seed-text",
+      "index": 1,
+      "tag": "span.seed-text.seed-text--textStyle_t3Regular",
+      "text": "바꾼 내용은 새로고침하면 사라지니 기록 내보내기로 남겨 두세요",
+      "disabled": false,
+      "rect": {
+        "x": 61,
+        "y": 167,
+        "width": 266,
+        "height": 36
+      },
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t3Regular",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-inline-banner__root.seed-inline-banner__root--variant_neutralWeak"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 67,
+            "y": 185
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 57,
+            "y": 185
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 1
+      }
+    },
+    {
+      "selector": "[data-testid=blocked-banner]",
+      "index": 0,
+      "tag": "div.seed-inline-banner__root.seed-inline-banner__root--variant_neutralWeak",
+      "text": "이 브라우저가 저장을 막고 있어요 바꾼 내용은 새로고침하면 사라지니 기록",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 134,
+        "width": 326,
+        "height": 97
+      },
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "color": "rgb(202, 29, 19)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t4Bold",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame.app-frame--bar"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 182.5
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 182.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 5.04,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    }
+  ]
+}

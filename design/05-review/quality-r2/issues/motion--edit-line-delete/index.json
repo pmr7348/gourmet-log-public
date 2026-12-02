@@ -1,0 +1,71 @@
+{
+ "id": "edit-line-delete",
+ "dir": "edit-line-delete",
+ "group": "선택 · 편집",
+ "desc": "메뉴 줄 지우기",
+ "url": "/visit-detail/v1?state=editing",
+ "finalUrl": "/visit-detail/v1?state=editing",
+ "viewport": "mobile",
+ "reducedMotion": false,
+ "action": "click:edit-line-delete",
+ "windowMs": 800,
+ "rawFrames": 12,
+ "gridFrames": 27,
+ "gridStepMs": 33,
+ "stripFrames": 27,
+ "stripEveryNth": 1,
+ "motion": "즉시",
+ "changedSteps": 1,
+ "firstChangeMs": 66,
+ "lastChangeMs": 66,
+ "durationMs": 33,
+ "continuesToWindowEnd": false,
+ "changedOffsetsMs": [
+  66
+ ],
+ "pixelCounts": {
+  "-66": 0,
+  "-33": 0,
+  "0": 0,
+  "33": 0,
+  "66": 3904,
+  "99": 0,
+  "132": 0,
+  "165": 0,
+  "198": 0,
+  "231": 0,
+  "264": 0,
+  "297": 0,
+  "330": 0,
+  "363": 0,
+  "396": 0,
+  "429": 0,
+  "462": 0,
+  "495": 0,
+  "528": 0,
+  "561": 0,
+  "594": 0,
+  "627": 0,
+  "660": 0,
+  "693": 0,
+  "726": 0,
+  "759": 0,
+  "792": 0
+ },
+ "declaredAnimations": [
+  {
+   "kind": "CSSTransition",
+   "name": "background-color",
+   "target": "button[edit-line-delete].seed-action-button",
+   "duration": 150,
+   "iterations": "1",
+   "easing": "cubic-bezier(0.35, 0, 0.35, 1)",
+   "delay": 0
+  }
+ ],
+ "pageErrors": [],
+ "files": [
+  "clip.webm",
+  "frames-strip.png"
+ ]
+}

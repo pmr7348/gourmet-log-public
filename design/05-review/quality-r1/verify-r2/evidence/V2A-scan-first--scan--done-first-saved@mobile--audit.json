@@ -1,0 +1,200 @@
+{
+  "tool": "measure",
+  "tag": "V2A-scan-first",
+  "phase": "audit",
+  "screen": "scan",
+  "state": "done-first-saved",
+  "overlay": null,
+  "url": "/scan?state=done-first-saved",
+  "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2
+  },
+  "codeHash": "sha256:de388d80ca473ed69b9236e56bb03355240ff94d052781cd4d251254ea8759a3",
+  "measuredAt": "2026-11-08T09:14:28.227Z",
+  "screenshot": "design/04-build/evidence/V2A-scan-first--scan--done-first-saved@mobile--audit.png",
+  "elements": [
+    {
+      "selector": "[data-testid=first-save-note]",
+      "index": 0,
+      "tag": "div.seed-callout__root.seed-callout__root--tone_neutral",
+      "text": "기록은 이 브라우저에만 저장돼요기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 557.5,
+        "width": 356,
+        "height": 50
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-callout__description.seed-callout__description--tone_neutral",
+      "backgroundColor": "rgb(244, 241, 234)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 582.5
+          },
+          "rgb": "rgb(244, 241, 234)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 582.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1.11,
+        "pixelSurfaceOnBackdrop": 1.11
+      }
+    },
+    {
+      "selector": "[data-testid=export-from-note]",
+      "index": 0,
+      "tag": "button.seed-callout__link.seed-callout__link--tone_neutral",
+      "text": "기록 내보내기",
+      "disabled": false,
+      "rect": {
+        "x": 251.6,
+        "y": 573.5,
+        "width": 88.9,
+        "height": 19
+      },
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "button.seed-callout__link.seed-callout__link--tone_neutral",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(244, 241, 234)",
+        "from": "div.seed-callout__root.seed-callout__root--tone_neutral"
+      },
+      "surface": "rgb(244, 241, 234)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 257.6,
+            "y": 583
+          },
+          "rgb": "rgb(34, 51, 111)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 247.6,
+            "y": 583
+          },
+          "rgb": "rgb(244, 241, 234)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 14.42,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 10.51
+      }
+    },
+    {
+      "selector": "[data-testid=found-thumbs]",
+      "index": 0,
+      "tag": "div.seed-box",
+      "text": "",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 465.5,
+        "width": 356,
+        "height": 68
+      },
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "div.seed-box",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 499.5
+          },
+          "rgb": "rgb(167, 129, 82)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 499.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 3.5
+      }
+    },
+    {
+      "selector": "[data-testid=result-summary]",
+      "index": 0,
+      "tag": "span.seed-text.seed-text--textStyle_t8Bold",
+      "text": "사진 9장에서 방문 3건을 찾았어요",
+      "disabled": false,
+      "rect": {
+        "x": 17,
+        "y": 392.5,
+        "width": 356,
+        "height": 30
+      },
+      "fontSize": "22px",
+      "fontWeight": "700",
+      "color": "rgb(34, 32, 28)",
+      "textFrom": "span.seed-text.seed-text--textStyle_t8Bold",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "opacity": 1,
+      "backdrop": {
+        "color": "rgb(255, 253, 248)",
+        "from": "div.app-frame"
+      },
+      "surface": "rgb(255, 253, 248)",
+      "pixel": {
+        "surface": {
+          "at": {
+            "x": 23,
+            "y": 407.5
+          },
+          "rgb": "rgb(34, 32, 28)"
+        },
+        "backdrop": {
+          "at": {
+            "x": 13,
+            "y": 407.5
+          },
+          "rgb": "rgb(255, 253, 248)"
+        }
+      },
+      "contrast": {
+        "textOnSurface": 16,
+        "surfaceOnBackdrop": 1,
+        "pixelSurfaceOnBackdrop": 16
+      }
+    }
+  ]
+}

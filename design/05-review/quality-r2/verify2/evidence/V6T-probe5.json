@@ -1,0 +1,156 @@
+{
+ "mobile": {
+  "idle": {
+   "trigger": [
+    17,
+    150,
+    356,
+    54
+   ],
+   "label": [
+    17,
+    166
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "before": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "0px",
+    "content": "\"\""
+   },
+   "after": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "auto",
+    "content": "none"
+   },
+   "marginInline": "0px",
+   "padding": "16px 0px"
+  },
+  "afterTap": {
+   "trigger": [
+    17,
+    150,
+    356,
+    54
+   ],
+   "label": [
+    17,
+    166
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "before": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "0px",
+    "content": "\"\""
+   },
+   "after": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "auto",
+    "content": "none"
+   },
+   "marginInline": "0px",
+   "padding": "16px 0px"
+  },
+  "pressing": {
+   "trigger": [
+    17,
+    150,
+    356,
+    54
+   ],
+   "label": [
+    17,
+    166
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "before": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "0px",
+    "content": "\"\""
+   },
+   "after": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "auto",
+    "content": "none"
+   },
+   "marginInline": "0px",
+   "padding": "16px 0px"
+  }
+ },
+ "mobile-min": {
+  "idle": {
+   "trigger": [
+    17,
+    142,
+    326,
+    54
+   ],
+   "label": [
+    17,
+    158
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "before": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "0px",
+    "content": "\"\""
+   },
+   "after": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "auto",
+    "content": "none"
+   },
+   "marginInline": "0px",
+   "padding": "16px 0px"
+  },
+  "afterTap": {
+   "trigger": [
+    17,
+    142,
+    326,
+    54
+   ],
+   "label": [
+    17,
+    158
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "before": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "0px",
+    "content": "\"\""
+   },
+   "after": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "auto",
+    "content": "none"
+   },
+   "marginInline": "0px",
+   "padding": "16px 0px"
+  },
+  "pressing": {
+   "trigger": [
+    17,
+    142,
+    326,
+    54
+   ],
+   "label": [
+    17,
+    158
+   ],
+   "bg": "rgba(0, 0, 0, 0)",
+   "before": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "0px",
+    "content": "\"\""
+   },
+   "after": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "inset": "auto",
+    "content": "none"
+   },
+   "marginInline": "0px",
+   "padding": "16px 0px"
+  }
+ }
+}

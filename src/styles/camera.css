@@ -1,0 +1,164 @@
+/* 영수증 촬영 (design-rules 13-16) — 앱에서 유일한 어두운 화면: camera · camera-starting */
+.app-frame.camera-frame {
+  background: var(--seed-color-bg-neutral-inverted);
+  color: var(--seed-color-fg-neutral-inverted);
+  border-inline-color: var(--seed-color-bg-neutral-inverted);
+}
+.camera-frame .app-frame__body {
+  padding-top: var(--seed-safe-area-top, 0px);
+}
+.camera-close-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--seed-dimension-x14);
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter);
+}
+@media (max-width: 389px) {
+  .camera-close-row {
+    height: var(--seed-dimension-x12);
+  }
+}
+.camera-close-row .camera-close.camera-close {
+  margin-inline-start: calc(var(--seed-dimension-x3) * -1);
+  min-width: var(--seed-dimension-x12);
+  min-height: var(--seed-dimension-x12);
+  padding: 0;
+  color: var(--seed-color-fg-neutral-inverted);
+}
+.camera-close-row .camera-close.camera-close:is(:active, [data-active]),
+.camera-controls .camera-pick.camera-pick:is(:active, [data-active]) {
+  background: var(--seed-color-bg-neutral-inverted-pressed);
+}
+.camera-stage {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter);
+}
+.camera-viewfinder {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--seed-radius-r4);
+  background: var(--seed-color-bg-neutral-inverted);
+}
+.camera-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.camera-video.camera-video--off {
+  opacity: 0;
+  animation: none;
+}
+.camera-guide {
+  position: absolute;
+  inset: var(--seed-dimension-x4);
+  box-shadow: 0 0 0 calc(var(--seed-dimension-x16) * 20) var(--seed-color-bg-overlay);
+  pointer-events: none;
+}
+.camera-bracket {
+  position: absolute;
+  width: var(--seed-dimension-x6);
+  height: var(--seed-dimension-x6);
+  box-sizing: border-box;
+  border: 0 solid var(--seed-color-fg-neutral-inverted);
+}
+.camera-bracket--tl { top: 0; left: 0; border-top-width: var(--seed-dimension-x1); border-left-width: var(--seed-dimension-x1); border-top-left-radius: var(--seed-radius-r1); }
+.camera-bracket--tr { top: 0; right: 0; border-top-width: var(--seed-dimension-x1); border-right-width: var(--seed-dimension-x1); border-top-right-radius: var(--seed-radius-r1); }
+.camera-bracket--bl { bottom: 0; left: 0; border-bottom-width: var(--seed-dimension-x1); border-left-width: var(--seed-dimension-x1); border-bottom-left-radius: var(--seed-radius-r1); }
+.camera-bracket--br { bottom: 0; right: 0; border-bottom-width: var(--seed-dimension-x1); border-right-width: var(--seed-dimension-x1); border-bottom-right-radius: var(--seed-radius-r1); }
+.camera-hint {
+  flex: none;
+  padding-top: var(--seed-dimension-x3);
+  text-align: center;
+  color: var(--seed-color-fg-neutral-inverted);
+}
+.camera-controls {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--seed-dimension-x4) var(--seed-dimension-spacing-x-global-gutter) calc(var(--seed-dimension-spacing-y-screen-bottom) + var(--seed-safe-area-bottom, 0px));
+}
+.camera-controls .camera-pick.camera-pick {
+  justify-self: start;
+  min-height: var(--seed-dimension-x12);
+  margin-inline-start: calc(var(--seed-dimension-x3) * -1);
+  color: var(--seed-color-fg-neutral-inverted);
+  white-space: nowrap;
+}
+.shutter {
+  display: grid;
+  place-items: center;
+  width: var(--seed-dimension-x16);
+  height: var(--seed-dimension-x16);
+  padding: 0;
+  border: 0;
+  border-radius: var(--seed-radius-full);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.shutter-ring {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--seed-dimension-x16);
+  height: var(--seed-dimension-x16);
+  border: var(--seed-dimension-x0_5) solid var(--seed-color-fg-neutral-inverted);
+  border-radius: var(--seed-radius-full);
+}
+.shutter-inner {
+  width: var(--seed-dimension-x13);
+  height: var(--seed-dimension-x13);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-bg-layer-default);
+}
+.shutter[data-disabled="true"] {
+  cursor: default;
+}
+.shutter[data-disabled="true"] .shutter-ring {
+  border-color: var(--seed-color-fg-neutral-muted);
+}
+.shutter[data-disabled="true"] .shutter-inner {
+  background: var(--seed-color-fg-neutral-muted);
+}
+.shutter:focus-visible {
+  outline: var(--seed-dimension-x0_5) solid var(--seed-color-fg-neutral-inverted);
+  outline-offset: var(--seed-dimension-x0_5);
+}
+/* 확인 화면 — 사진 칸 (먹 면 위 contain) */
+.camera-review-photo {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  box-sizing: border-box;
+  margin: var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) 0;
+  /* 고지 상자(본문 안)가 첫 화면에서 밀려나지 않게 사진 칸이 남는 높이 안에서 줄어든다 — 작은 창에서만 이 바닥 높이로 멈추고 본문이 스크롤된다 (20-20 ②) */
+  min-height: calc(var(--seed-dimension-x16) * 2);
+  overflow: hidden;
+  border-radius: var(--seed-radius-r4);
+  background: var(--seed-color-bg-neutral-inverted);
+}
+.camera-review-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.two-buttons {
+  display: flex;
+  gap: var(--seed-dimension-x2);
+}
+/* SEED 버튼 기본 규칙(클래스 하나)에 지지 않게 클래스 둘 — 같은 폭 · 같은 높이 (13-16 ①) */
+.two-buttons > .seed-action-button {
+  flex: 1 1 calc((100% - var(--seed-dimension-x2)) / 2);
+  min-width: 0;
+  width: auto;
+}

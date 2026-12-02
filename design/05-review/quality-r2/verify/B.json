@@ -1,0 +1,1219 @@
+{
+ "group": "B",
+ "round": 1,
+ "reviewedAt": "2026-11-09",
+ "scope": "quality-r2 최종 검수 1라운드 묶음 B — visit-detail 전 상태 · 겹침(날짜 · 시각 SEED 피커 시트 · 메뉴 줄 지우기/더하기 · 사진 상세 상단 · 내보내기 · 색)",
+ "captureHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+ "currentHash": "sha256:7e68b055a3d2d456c7be7308098f8778f745cb80848d688f4c62f82ea381bc4b",
+ "imagesOpened": 76,
+ "imagesOpenedList": [
+  "design/04-build/captures/visit-detail--default@mobile.png",
+  "design/04-build/captures/visit-detail--default--more-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+  "design/04-build/captures/visit-detail--default--delete-done-toast@mobile.png",
+  "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+  "design/04-build/captures/visit-detail--default@mobile-min.png",
+  "design/04-build/captures/visit-detail--default--more-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--default--delete-confirm@mobile-min.png",
+  "design/04-build/captures/visit-detail--default--delete-done-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--default--place-changed-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+  "design/04-build/captures/visit-detail--auto-decided@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved--export-note-toast@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched-first-saved--export-note-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched-kept@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile.png",
+  "design/04-build/captures/visit-detail--unmatched-kept@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile-min.png",
+  "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+  "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile.png",
+  "design/04-build/captures/visit-detail--save-blocked@mobile-min.png",
+  "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--save-blocked-export-failed@mobile.png",
+  "design/04-build/captures/visit-detail--save-blocked-export-failed--export-failed-toast@mobile.png",
+  "design/04-build/captures/visit-detail--save-blocked-export-failed@mobile-min.png",
+  "design/04-build/captures/visit-detail--save-blocked-export-failed--export-failed-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--first-saved@mobile.png",
+  "design/04-build/captures/visit-detail--first-saved--export-note-toast@mobile.png",
+  "design/04-build/captures/visit-detail--first-saved@mobile-min.png",
+  "design/04-build/captures/visit-detail--first-saved--export-note-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--loading@mobile.png",
+  "design/04-build/captures/visit-detail--loading@mobile-min.png",
+  "design/04-build/captures/visit-detail--empty@mobile.png",
+  "design/04-build/captures/visit-detail--empty@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing@mobile.png",
+  "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png",
+  "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile.png",
+  "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile.png",
+  "design/04-build/captures/visit-detail--editing--date-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--editing--time-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--editing@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing--leave-confirm@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing--date-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing--time-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing-no-menu@mobile.png",
+  "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile.png",
+  "design/04-build/captures/visit-detail--editing-no-menu--date-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--editing-no-menu--time-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--editing-no-menu@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing-no-menu--date-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing-no-menu--time-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+  "design/04-build/captures/visit-detail--editing-invalid--date-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile.png",
+  "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing-invalid--date-sheet@mobile-min.png",
+  "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile-min.png"
+ ],
+ "imagesOpenedExtra": [
+  "design/05-review/quality-r2/verify/evidence/V5B-line-add@mobile.png"
+ ],
+ "serverChecks": {
+  "server": "http://localhost:5279 (끄지 않음)",
+  "scripts": "~/AppData/Local/Temp/claude/6f651ad35f5d26f5/f96b21f4-2136-4e37-9949-6004ae7c8a87/scratchpad/ (scroll.cjs · title.cjs · pick.cjs · future.cjs · misc.cjs · misc2.cjs · exp.cjs · q32.cjs)",
+  "results": [
+   "design/05-review/quality-r2/verify/evidence/V5B-scroll-summary.json",
+   "design/05-review/quality-r2/verify/evidence/V5B-topbar-title-x.json",
+   "design/05-review/quality-r2/verify/evidence/V5B-picker-run.json",
+   "design/05-review/quality-r2/verify/evidence/V5B-future-datetime.json",
+   "design/05-review/quality-r2/verify/evidence/V5B-interactions.json",
+   "design/05-review/quality-r2/verify/evidence/V5B-interactions-2.json",
+   "design/05-review/quality-r2/verify/evidence/V5B-export-links.json",
+   "design/05-review/quality-r2/verify/evidence/V5B-q2-032-and-keep.json"
+  ],
+  "measure": "design/04-build/evidence/V5B-*--audit.json (measure.mjs --phase audit)"
+ },
+ "reviewed": [
+  {
+   "target": "visit-detail.default",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--default@mobile.png",
+    "design/04-build/captures/visit-detail--default@mobile-min.png"
+   ],
+   "note": "주 행동 「기록함으로」 brandSolid #B93901(측정 rgb(185,57,1)). 사진 상세 상단: 스크롤 후 아이콘 x17 · 제목은 이름 줄이 지난 뒤(V5B-scroll) · 바 제목 x65(V5B-005) → 일관성 4"
+  },
+  {
+   "target": "visit-detail.default.more-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--default--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--default--more-sheet@mobile-min.png"
+   ],
+   "note": "지우기 행 위험 색 rgb(190,18,60)=#BE123C(측정 V5B-color) · 고치기 · 식당 바꾸기 먹. 위험 색이 브랜드(#B93901)와 확실히 갈림"
+  },
+  {
+   "target": "visit-detail.default.delete-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--default--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--default--delete-confirm@mobile-min.png"
+   ],
+   "note": "「지우기」 criticalSolid rgb(190,18,60) · 대비 6.18:1(측정) · 「취소」 테두리. 뒤 「기록함으로」는 딤 뒤"
+  },
+  {
+   "target": "visit-detail.default.delete-done-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--default--delete-done-toast@mobile.png",
+    "design/04-build/captures/visit-detail--default--delete-done-toast@mobile-min.png"
+   ],
+   "note": "기록함으로 이동 후 토스트(도착 화면 뒤). 「되돌리기」 글자 #B93901 on #22201C ≈ 2.8:1 — V5B-004"
+  },
+  {
+   "target": "visit-detail.default.place-changed-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile-min.png"
+   ],
+   "note": "바꾼 식당 「삼청동 들기름막국수 전문점 본점 별관」인데 사진 · 메뉴는 평양냉면(Q2-026 partial). 되돌리기 대비 V5B-004"
+  },
+  {
+   "target": "visit-detail.auto-decided",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+    "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+   ],
+   "note": "360 「사진 찍은 곳에서 가장 / 가까운 식당으로 정했어요」 구 가운데 꺾임 · 「다른 식당으로 바꾸기」 라벨이 버튼을 거의 꽉 채움 — Q2-015 not-fixed. 상단 제목 x65(V5B-005)"
+  },
+  {
+   "target": "visit-detail.unmatched",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched@mobile-min.png"
+   ],
+   "note": "360 「…없어 올린 / 시각으로 적었어요」 구 가운데 꺾임(Q2-015 not-fixed). 두 줄 하단 바(25% 예외)"
+  },
+  {
+   "target": "visit-detail.unmatched.more-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--more-sheet@mobile-min.png"
+   ],
+   "note": "고치기 · 지우기(위험 색) 두 줄"
+  },
+  {
+   "target": "visit-detail.unmatched.delete-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--delete-confirm@mobile-min.png"
+   ],
+   "note": "「이 방문을 지울까요?」 criticalSolid"
+  },
+  {
+   "target": "visit-detail.unmatched.keep-without-place-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png"
+   ],
+   "note": "뼈대 깜빡임 0(MutationObserver, V5B-q2-032-and-keep). 토스트가 하단 바와 떨어져 섬(360 간격 68 고정 · 390 59→12 로 이동, V5B-006). 캡처의 진한 「기록함으로」는 마우스가 올라간 hover(rgb(150,45,0)) — 터치에서는 없음. 되돌리기 대비 V5B-004"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 4,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png"
+   ],
+   "note": "첫 기록 상자 도장 = 브랜드 색 계열(눈으로 확인, 측정 없음). 360 Q2-015 꺾임 그대로"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.more-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved--more-sheet@mobile-min.png"
+   ],
+   "note": "변화 없음"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.delete-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved--delete-confirm@mobile-min.png"
+   ],
+   "note": "변화 없음"
+  },
+  {
+   "target": "visit-detail.unmatched-first-saved.export-note-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-first-saved--export-note-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved--export-note-toast@mobile-min.png"
+   ],
+   "note": "「기록 내보내기」가 그 자리 내려받기 + 「내려받기 폴더에 저장했어요 (gourmet-log-export.json)」(Q2-017 fixed). 파일 이름 줄바꿈 없음"
+  },
+  {
+   "target": "visit-detail.unmatched-kept",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-kept@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-kept@mobile-min.png"
+   ],
+   "note": "떡볶이 사진으로 교체 — unmatched 와 겹치지 않음(Q2-026 일부 fixed)"
+  },
+  {
+   "target": "visit-detail.unmatched-kept.more-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-kept--more-sheet@mobile-min.png"
+   ],
+   "note": "변화 없음"
+  },
+  {
+   "target": "visit-detail.unmatched-kept.delete-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-kept--delete-confirm@mobile-min.png"
+   ],
+   "note": "변화 없음"
+  },
+  {
+   "target": "visit-detail.save-blocked",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked@mobile-min.png"
+   ],
+   "note": "경고 제목 · 아이콘만 위험 색, 「지금 내보내기」 굵은 밑줄. 상단 제목 x65(V5B-005)"
+  },
+  {
+   "target": "visit-detail.save-blocked.export-now-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile-min.png"
+   ],
+   "note": "토스트가 설정과 같은 「내려받기 폴더에 저장했어요 (…)」 — R2C-020 해결"
+  },
+  {
+   "target": "visit-detail.save-blocked-export-failed",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked-export-failed@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked-export-failed@mobile-min.png"
+   ],
+   "note": "save-blocked 와 같은 화면"
+  },
+  {
+   "target": "visit-detail.save-blocked-export-failed.export-failed-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--save-blocked-export-failed--export-failed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked-export-failed--export-failed-toast@mobile-min.png"
+   ],
+   "note": "「내보내지 못했어요. 다시 시도해 주세요」 6초 · 링크는 그대로 남아 다시 누를 수 있음"
+  },
+  {
+   "target": "visit-detail.first-saved",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--first-saved@mobile.png",
+    "design/04-build/captures/visit-detail--first-saved@mobile-min.png"
+   ],
+   "note": "스크롤 최대 136(390)/113(360)이라 사진이 지나가지 않아 ① 상태로 끝(규칙대로)"
+  },
+  {
+   "target": "visit-detail.first-saved.export-note-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--first-saved--export-note-toast@mobile.png",
+    "design/04-build/captures/visit-detail--first-saved--export-note-toast@mobile-min.png"
+   ],
+   "note": "Q2-017 fixed"
+  },
+  {
+   "target": "visit-detail.loading",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--loading@mobile.png",
+    "design/04-build/captures/visit-detail--loading@mobile-min.png"
+   ],
+   "note": "뼈대가 배지 · 이름 · 일시 · 평가 · 메뉴 머리 · 표 · 하단 바 자리와 맞음"
+  },
+  {
+   "target": "visit-detail.empty",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--empty@mobile.png",
+    "design/04-build/captures/visit-detail--empty@mobile-min.png"
+   ],
+   "note": "변화 없음 · 「기록함으로」 브랜드 색"
+  },
+  {
+   "target": "visit-detail.editing",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing@mobile.png",
+    "design/04-build/captures/visit-detail--editing@mobile-min.png"
+   ],
+   "note": "FieldButton 칸(높이 52 측정 · 글자 왼쪽 · 아이콘 오른쪽). 「저장」 brandSolid. 미래 일시 저장됨(V5B-002) · KST 0~9시 오늘 날짜 저장 막힘(V5B-003) → 사용성 3. 메뉴 더하기 뒤 새 줄이 하단 바 아래 12 가림(V5B-007)"
+  },
+  {
+   "target": "visit-detail.editing.leave-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing--leave-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--editing--leave-confirm@mobile-min.png"
+   ],
+   "note": "「버리고 나가기」 brandSolid — 13-1(실제 기록 삭제가 아니면 brand) 그대로"
+  },
+  {
+   "target": "visit-detail.editing.edit-saved-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile.png",
+    "design/04-build/captures/visit-detail--editing--edit-saved-toast@mobile-min.png"
+   ],
+   "note": "저장 → 읽기 화면 제자리 갱신 + 토스트. 캡처의 진한 「기록함으로」는 hover. 되돌리기 대비 V5B-004"
+  },
+  {
+   "target": "visit-detail.editing.edit-line-removed-toast",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 3,
+    "density": 5,
+    "consistency": 4,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile-min.png"
+   ],
+   "note": "120ms 안 두 번 눌러도 1줄만 지워짐 · 초점 다음 줄 이름 칸 · 되돌리기로 같은 자리 복원(V5B-interactions). 되돌리기 대비 V5B-004"
+  },
+  {
+   "target": "visit-detail.editing.date-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing--date-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing--date-sheet@mobile-min.png"
+   ],
+   "note": "한 달 · ko-KR · 일요일 시작 · 오늘(11월 9일) 이후 aria-disabled · 선택 먹 면(측정 rgb(34,32,28)) · 확인만 반영 · 닫기/Esc/밖 누름은 값 유지(390·360 실측). 시트 360 안에 들어감. 닫기 28×28(V5B-008). 오늘 고르면 KST 0~9시 저장 막힘(V5B-003)"
+  },
+  {
+   "target": "visit-detail.editing.time-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 4,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing--time-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing--time-sheet@mobile-min.png"
+   ],
+   "note": "휠 3열 오전·오후/시/분 · 확인만 반영 · 닫기는 유지. 오늘 + 지금 이후 시각 막지 않음(V5B-002). 닫기 28×28(V5B-008)"
+  },
+  {
+   "target": "visit-detail.editing-no-menu",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu@mobile-min.png"
+   ],
+   "note": "메뉴 0줄에도 머리 · 더하기 · 합계 칸. 미래 일시 V5B-002/003 같음"
+  },
+  {
+   "target": "visit-detail.editing-no-menu.date-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 3,
+    "readability": 2,
+    "density": 3,
+    "consistency": 2,
+    "usability": 2,
+    "writing": 2
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu--date-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--date-sheet@mobile-min.png"
+   ],
+   "note": "V5B-001 — 제목 · 확인 · 닫기 라벨이 문구 키 그대로, 시트 폭 480 으로 넘쳐 닫기 · 다음 달 · 일/토 열이 화면 밖"
+  },
+  {
+   "target": "visit-detail.editing-no-menu.time-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 3,
+    "readability": 2,
+    "density": 3,
+    "consistency": 2,
+    "usability": 2,
+    "writing": 2
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu--time-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--time-sheet@mobile-min.png"
+   ],
+   "note": "V5B-001 같음"
+  },
+  {
+   "target": "visit-detail.editing-no-menu.total-mismatch-confirm",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 5,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile.png",
+    "design/04-build/captures/visit-detail--editing-no-menu--total-mismatch-confirm@mobile-min.png"
+   ],
+   "note": "세 칸 세로 · brandSolid 맨 위 · 13-1 그대로. 360 설명 두 줄 쉼표 뒤 꺾임(자연스러움)"
+  },
+  {
+   "target": "visit-detail.editing-invalid",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 5,
+    "readability": 5,
+    "density": 5,
+    "consistency": 5,
+    "usability": 3,
+    "writing": 5
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid@mobile-min.png"
+   ],
+   "note": "오류 2개 → 요약 줄 · 고치면 즉시 사라짐(Q2-032 fixed). 미래 일시 V5B-002/003 같음"
+  },
+  {
+   "target": "visit-detail.editing-invalid.date-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 3,
+    "readability": 2,
+    "density": 3,
+    "consistency": 2,
+    "usability": 2,
+    "writing": 2
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid--date-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid--date-sheet@mobile-min.png"
+   ],
+   "note": "V5B-001 같음"
+  },
+  {
+   "target": "visit-detail.editing-invalid.time-sheet",
+   "sizes": [
+    "390",
+    "360"
+   ],
+   "scores": {
+    "hierarchy": 3,
+    "readability": 2,
+    "density": 3,
+    "consistency": 2,
+    "usability": 2,
+    "writing": 2
+   },
+   "files": [
+    "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile.png",
+    "design/04-build/captures/visit-detail--editing-invalid--time-sheet@mobile-min.png"
+   ],
+   "note": "V5B-001 같음"
+  }
+ ],
+ "verify": [
+  {
+   "id": "Q2-001",
+   "scope": "visit-detail 쪽만 — select-rating · keep-without-place 제자리 갱신 · visit-detail.loading",
+   "status": "partial",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5B-interactions.json",
+    "design/05-review/quality-r2/verify/evidence/V5B-q2-032-and-keep.json",
+    "design/04-build/motion-r2b/select-rating/meta.json",
+    "design/04-build/captures/visit-detail--loading@mobile.png"
+   ],
+   "note": "평가 칩 · 식당 없이 두기에서 뼈대 나타남 0회(MutationObserver) — 깜빡임은 없어짐. 칩 색 전환 150ms. 다만 칩은 서버 응답 뒤에 채워진다(Reader.rate 가 patch 를 기다린 뒤 reload, 목업에서 누름 → aria-pressed 78ms) — 「누르는 즉시 채움 · 실패면 되돌림」 미반영 → V5B-009. 다른 묶음 대상(nav-* · home/search/nearby.loading)은 판정하지 않음"
+  },
+  {
+   "id": "Q2-004",
+   "scope": "toast-show(식당 없이 두기) · toast-undo",
+   "status": "partial",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5B-interactions.json",
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched--keep-without-place-toast@mobile-min.png",
+    "design/04-build/motion-r2b/toast-show/meta.json",
+    "design/04-build/motion-r2b/toast-undo/meta.json"
+   ],
+   "note": "토스트 영역 bottom 전환은 없어짐(meta 에 seed-enter 150 만) · 되돌리기는 토스트 seed-exit 100 먼저. 그러나 식당 없이 두기 토스트는 하단 바가 두 줄 → 한 버튼으로 줄기 전 높이로 자리를 잡아 390 은 100ms 에 바 위 59 → 400ms 에 12 로 내려앉고, 360 은 68 위에 떠 있는 채로 남는다(다른 토스트는 12) → V5B-006"
+  },
+  {
+   "id": "Q2-005",
+   "status": "partial",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5B-interactions.json",
+    "design/05-review/quality-r2/verify/evidence/V5B-line-add@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5B-line-add@mobile-min.png",
+    "design/04-build/motion-r2b/edit-line-add/meta.json",
+    "design/04-build/captures/visit-detail--editing--edit-line-removed-toast@mobile.png"
+   ],
+   "note": "지우기 fixed: 같은 자리 120ms 간격 두 번 눌러도 1줄만 지워짐(2 → 1) · 초점 edit-menu-name-0 · 「메뉴 1줄을 지웠어요 · 되돌리기」 → 되돌리면 평양냉면 · 편육 같은 순서로 복원(두 크기). 더하기 partial: 새 줄 이름 칸에 초점 · 펼침 200ms 는 있으나 칸 아랫면이 하단 바 윗면보다 12 아래(390: 775 vs 763 · 360: 731 vs 719) — 수량 · 단가는 바 아래 → V5B-007"
+  },
+  {
+   "id": "Q2-007",
+   "scope": "visit-detail 사진 상세 상단(topbar-photo-scroll · visit-detail.default) — 설정 · 식당 상세는 다른 묶음",
+   "status": "partial",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5B-scroll-summary.json",
+    "design/05-review/quality-r2/verify/evidence/V5B-scroll--visit-detail--default@mobile.json",
+    "design/05-review/quality-r2/verify/evidence/V5B-scroll--visit-detail--default@mobile-min.json",
+    "design/05-review/quality-r2/verify/evidence/V5B-scroll--visit-detail--default--title-appears@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5B-scroll--visit-detail--default--past@mobile-min.png",
+    "design/05-review/quality-r2/verify/evidence/V5B-topbar-title-x.json"
+   ],
+   "note": "2px 간격 스크롤 실측(default · save-blocked × 390 · 360): ③ 이후 뒤로 아이콘 x17 · 더 보기 오른쪽 373/343 (본문 선과 같음) ✓ · 바 바탕 0→1 구간에서 바 뒤에 걸친 본문 글자 0 프레임 ✓ · 제목은 이름 글자 아랫면이 62/55(바 56/48 + 6~7) 지점에서 투명도 0 으로 시작해 올라옴 — 이중 표기 없음 ✓. 그러나 바 제목 글자 x65 — nearby · 고치기 화면 x57 과 8 갈림(뒤로 버튼 상자는 x61 까지 그대로, svg 만 transform 으로 옮김) → V5B-005"
+  },
+  {
+   "id": "Q2-012",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/motion-r2b/dialog-delete-open/meta.json"
+   ],
+   "note": "meta.declared: 시트 어둠 fade-out 200 · 시트 drawer-slide-to-bottom 200 과 창 어둠 seed-enter 100 · 창 seed-enter 200 이 둘 다 선언 — 어둠 두 겹 교차는 build-log 대로 남음(SEED ContentDialog 자체 Backdrop). d2 간격만 넣음. 원본 프레임은 저장소 밖이라 영상 프레임으로는 보지 않음"
+  },
+  {
+   "id": "Q2-015",
+   "scope": "visit-detail.unmatched · auto-decided (R2C-001 B · R2C-038)",
+   "status": "not-fixed",
+   "evidence": [
+    "design/04-build/captures/visit-detail--unmatched@mobile-min.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png",
+    "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+   ],
+   "note": "360 「사진에 찍은 시각이 없어 올린 / 시각으로 적었어요」 · 「사진 찍은 곳에서 가장 / 가까운 식당으로 정했어요」 그대로 · 「다른 식당으로 바꾸기」 버튼 좌우 여백 거의 0 그대로. build-log 「이번에 건드리지 않았다」와 일치"
+  },
+  {
+   "id": "Q2-017",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5B-export-links.json",
+    "design/04-build/captures/visit-detail--first-saved--export-note-toast@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked--export-now-toast@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked-export-failed--export-failed-toast@mobile.png"
+   ],
+   "note": "first-saved · unmatched-first-saved 「기록 내보내기」와 save-blocked 「지금 내보내기」 모두 주소 그대로 POST /api/export → export-toast 「내려받기 폴더에 저장했어요 (gourmet-log-export.json)」, 실패 시나리오는 export-failed-toast. 같은 문장 · 같은 동작. (목업 fixture 모드는 파일을 돌려주지 않아 실제 내려받기 이벤트는 없음 — handlers.ts 의도)"
+  },
+  {
+   "id": "Q2-026",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/captures/visit-detail--default--place-changed-toast@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-kept@mobile.png"
+   ],
+   "note": "unmatched-kept 사진이 떡볶이로 바뀌어 unmatched(수제비)와 겹치지 않음 ✓. place-changed 는 바꾼 식당이 「삼청동 들기름막국수 전문점 본점 별관」(카페 → 국수집)이라 덜 어색해졌으나 사진 · 메뉴는 평양냉면 · 편육 그대로"
+  },
+  {
+   "id": "Q2-032",
+   "status": "fixed",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5B-q2-032-and-keep.json"
+   ],
+   "note": "editing-invalid 에서 빈 이름 칸을 채우자 저장 없이 요약 줄이 사라지고 오류 칸 1개만 남음(13-11: 오류 2개 이상일 때만 요약) → 수량 1 입력 뒤 aria-invalid 0"
+  },
+  {
+   "id": "13-8 날짜 · 시각 피커(새 결정)",
+   "status": "partial",
+   "evidence": [
+    "design/05-review/quality-r2/verify/evidence/V5B-picker-run.json",
+    "design/04-build/evidence/V5B-picker--visit-detail--editing--date-sheet@mobile--audit.json",
+    "design/04-build/evidence/V5B-picker--visit-detail--editing--date-sheet@mobile-min--audit.json",
+    "design/04-build/evidence/V5B-picker--visit-detail--editing--time-sheet@mobile-min--audit.json",
+    "design/04-build/evidence/V5B-field--visit-detail--editing@mobile--audit.png",
+    "design/05-review/quality-r2/verify/evidence/V5B-picker--date-sheet--today-month@mobile.png",
+    "design/05-review/quality-r2/verify/evidence/V5B-future-datetime.json",
+    "design/04-build/evidence/V5B-001--visit-detail--editing-no-menu--date-sheet@mobile-min--audit.json"
+   ],
+   "note": "editing 에서는 규칙대로: FieldButton(높이 52 · 232/202 × 52), 시트 390/360 안(폭 = 화면), 제목 「방문 날짜」, 2026년 8월 → 다음 달 넘겨 11월: 9일 data-today · 10~30일 aria-disabled + data-unavailable, 미래 날 눌러도 선택 안 됨, 요일 일~토 한국어, 선택일 먹 면(rgb(34,32,28), 16:1). 10일 고르고 닫기 · Esc · 밖 누름 → 칸 「8월 19일 수요일」 유지, 확인 → 「8월 10일 월요일」. 시각 휠 ArrowDown → 21분, 닫기 → 12:20 유지. 확인 brandSolid rgb(185,57,1). 그러나 ① editing-no-menu · editing-invalid 시트는 문구 키 노출 · 폭 480 넘침(V5B-001) ② 오늘 + 지금 이후 시각 저장됨(V5B-002) ③ 저장 검증이 UTC 날짜라 KST 0~9시에 오늘이 막힘(V5B-003) ④ 닫기 28×28(V5B-008)"
+  },
+  {
+   "id": "브랜드 · 위험 · 도장 색",
+   "status": "partial",
+   "evidence": [
+    "design/04-build/evidence/V5B-color--visit-detail--default--delete-confirm@mobile--audit.json",
+    "design/04-build/evidence/V5B-color--visit-detail--default--more-sheet@mobile--audit.json",
+    "design/04-build/evidence/V5B-color--visit-detail--first-saved@mobile--audit.json",
+    "design/04-build/evidence/V5B-toast-undo--visit-detail--editing--edit-line-removed-toast@mobile--audit.json"
+   ],
+   "note": "주 버튼(기록함으로 · 저장 · 시트 확인 · 식당 정하기) rgb(185,57,1)=#B93901, 흰 글자 5.66:1 ✓. 위험(지우기 확인 · 더 보기 지우기 글자) rgb(190,18,60)=#BE123C, 6.18:1 — 브랜드와 붉기가 확실히 갈림 ✓. 첫 기록 도장은 캡처에서 브랜드 계열 주황 갈색(측정 선택자 불일치로 수치 없음). 토스트 「되돌리기」가 13-4 의 fg-neutral-inverted 가 아니라 브랜드 색(측정 rgb(185,57,1) on rgb(34,32,28)) → V5B-004"
+  }
+ ],
+ "issues": [
+  {
+   "id": "V5B-001",
+   "target": [
+    "visit-detail.editing-no-menu.date-sheet",
+    "visit-detail.editing-no-menu.time-sheet",
+    "visit-detail.editing-invalid.date-sheet",
+    "visit-detail.editing-invalid.time-sheet"
+   ],
+   "size": "both",
+   "area": "날짜 · 시각 시트 제목 · 확인 · 닫기 라벨 · 시트 폭",
+   "severity": "Critical",
+   "tags": [
+    "pyramid-2",
+    "usability:이해가능성",
+    "ui-detail:G",
+    "usability:일반화 가능성"
+   ],
+   "observation": "메뉴 없는 방문 · 오류가 있는 고치기에서 날짜 · 시각 칸을 누르면 시트 제목이 「screens.visit-detail.editing-no-menu.date-sheet-title」, 확인 버튼이 「screens.visit-detail.editing-invalid.date-sheet-confirm」 처럼 문구 키 그대로 나온다(닫기 aria-label · 달력 접근성 이름도 키). 끊기지 않는 키 글자 때문에 시트 폭이 480 으로 넘쳐 좌표 x −45(390) · −60(360) — 닫기 버튼 x391/376 이 화면 밖, 다음 달 화살표 · 일/토 열 · 확인 글자가 잘린다(측정 V5B-001--…--editing-no-menu--date-sheet@mobile-min · V5B-picker-run.json). 원인: Editor.tsx:159 tk 가 지금 상태 키(sk = editing-invalid | editing-no-menu | editing)로 문구를 찾는데 content.json 에는 editing 아래에만 시트 키가 있다. sk 는 실제 데이터(메뉴 0줄 · 저장 시도 뒤 오류)로 정해지므로 메뉴 없는 방문(식당 미정 방문 전부)과 오류 뒤 고치기에서 실제로 나온다. 고르고 「확인」은 눌리므로 과업은 끝나지만 화면이 개발용 키를 보이는 신뢰 단계 결함이고 이번 피커 교체가 만든 회귀다. 캡처 게이트 · lint-code-copy 가 잡지 못했다",
+   "suggestion": "시트 · 피커 문구는 상태와 무관하게 editing 키(t(`${k}.editing.…`))로 읽는다(labels 처럼). 키가 없을 때 키 글자를 그대로 그리지 않게 content 로더에 개발 경고를 두는 것도 검토. 고친 뒤 editing-no-menu · editing-invalid 의 date-sheet · time-sheet 를 다시 캡처",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": true,
+   "finding": "메뉴 없는 방문 · 오류가 있는 고치기에서 날짜 · 시각 칸을 누르면 시트 제목이 「screens.visit-detail.editing-no-menu.date-sheet-title」, 확인 버튼이 「screens.visit-detail.editing-invalid.date-sheet-confirm」 처럼 문구 키 그대로 나온다(닫기 aria-label · 달력 접근성 이름도 키). 끊기지 않는 키 글자 때문에 시트 폭이 480 으로 넘쳐 좌표 x −45(390) · −60(360) — 닫기 버튼 x391/376 이 화면 밖, 다음 달 화살표 · 일/토 열 · 확인 글자가 잘린다(측정 V5B-001--…--editing-no-menu--date-sheet@mobile-min · V5B-picker-run.json). 원인: Editor.tsx:159 tk 가 지금 상태 키(sk = editing-invalid | editing-no-menu | editing)로 문구를 찾는데 content.json 에는 editing 아래에만 시트 키가 있다. sk 는 실제 데이터(메뉴 0줄 · 저장 시도 뒤 오류)로 정해지므로 메뉴 없는 방문(식당 미정 방문 전부)과 오류 뒤 고치기에서 실제로 나온다. 고르고 「확인」은 눌리므로 과업은 끝나지만 화면이 개발용 키를 보이는 신뢰 단계 결함이고 이번 피커 교체가 만든 회귀다. 캡처 게이트 · lint-code-copy 가 잡지 못했다"
+  },
+  {
+   "id": "V5B-002",
+   "target": [
+    "visit-detail.editing.time-sheet",
+    "visit-detail.editing",
+    "visit-detail.editing-no-menu",
+    "visit-detail.editing-invalid"
+   ],
+   "size": "both",
+   "area": "방문 시각 — 오늘 + 지금 이후 시각",
+   "severity": "Major",
+   "tags": [
+    "prd",
+    "usability:사전방지성",
+    "usability:정확성"
+   ],
+   "observation": "방문 일시는 지금보다 미래일 수 없는데(사용자 확인) 시각 피커에는 제약이 없고 저장 검증도 날짜만 본다(Editor.tsx:87, 시각 비교 없음). 서버에서 실제로 저장: 시간대 UTC 브라우저에서 지금 2026-11-08 16:27 → 날짜 「11월 8일 일요일」(오늘) · 시각 19:20(지금 + 3시간)으로 「저장」 → 오류 없이 「고친 내용을 저장했어요」, 읽기 화면 「11월 8일 일요일 19:20」(V5B-future-datetime.json · V5B-future--future--UTC@mobile.png). 한국 시간에서는 V5B-003 때문에 우연히 막혔을 뿐, 오전 9시 이후에는 같은 조작으로 미래 일시가 저장된다(같은 코드 경로). 미래 방문이 기록함 · 재방문 순서 · 「N번째 방문」 계산을 흐트러뜨린다",
+   "suggestion": "날짜가 오늘이면 ① TimePicker 에서 지금 이후 시각을 막거나(SEED TimePicker 제약이 없으면 시트 안 확인 시점 검사), ② 시각 시트 「확인」 · 「저장」 때 지금 이후면 시각 칸 오류로 막고 안내한다. 날짜를 오늘로 바꿨을 때 이미 고른 시각이 미래가 되는 경우도 같은 검사. 문구 키 제안(ux-writer): `screens.visit-detail.editing-invalid.error-time` 「지금보다 늦은 시각은 넣을 수 없어요」 · (시트 안 안내를 둔다면) `screens.visit-detail.editing.time-sheet-future-note` 「오늘은 지금 시각까지만 고를 수 있어요」. design-rules 13-8 시각 시트 행에 「오늘이면 지금 이후 막기」 한 줄 추가(rules-builder)",
+   "owner": "prototype-builder · ux-writer · rules-builder",
+   "designChange": true,
+   "regression": false,
+   "finding": "방문 일시는 지금보다 미래일 수 없는데(사용자 확인) 시각 피커에는 제약이 없고 저장 검증도 날짜만 본다(Editor.tsx:87, 시각 비교 없음). 서버에서 실제로 저장: 시간대 UTC 브라우저에서 지금 2026-11-08 16:27 → 날짜 「11월 8일 일요일」(오늘) · 시각 19:20(지금 + 3시간)으로 「저장」 → 오류 없이 「고친 내용을 저장했어요」, 읽기 화면 「11월 8일 일요일 19:20」(V5B-future-datetime.json · V5B-future--future--UTC@mobile.png). 한국 시간에서는 V5B-003 때문에 우연히 막혔을 뿐, 오전 9시 이후에는 같은 조작으로 미래 일시가 저장된다(같은 코드 경로). 미래 방문이 기록함 · 재방문 순서 · 「N번째 방문」 계산을 흐트러뜨린다"
+  },
+  {
+   "id": "V5B-003",
+   "target": [
+    "visit-detail.editing",
+    "visit-detail.editing.date-sheet",
+    "visit-detail.editing-no-menu",
+    "visit-detail.editing-invalid"
+   ],
+   "size": "both",
+   "area": "저장 검증의 「오늘」 기준",
+   "severity": "Major",
+   "tags": [
+    "usability:정확성",
+    "usability:오류감지성",
+    "prd"
+   ],
+   "observation": "날짜 피커는 기기 현지 날짜(new Date() 의 연 · 월 · 일)로 오늘까지 열어 주지만 저장 검증은 new Date().toISOString().slice(0,10) — UTC 날짜 — 와 비교한다(Editor.tsx:87). 한국 시간 0~9시에는 UTC 가 하루 전이라, 피커가 허락한 오늘을 고르고 지난 시각(00:20)으로 저장해도 날짜 칸에 「오늘보다 늦은 날짜는 넣을 수 없어요」가 뜨고 저장이 막힌다(실측 2026-11-09 01:27 KST, V5B-future-datetime.json · V5B-future--past-midnight--Asia-Seoul@mobile.png). 고칠 방법이 없는 오류이고 문구도 사실과 다르다",
+   "suggestion": "피커와 검증이 같은 기준을 쓴다 — 현지 날짜 문자열(YYYY-MM-DD 를 getFullYear/Month/Date 로)과 비교하고, V5B-002 와 함께 「현지 지금 시각」 기준 일시 비교로 바꾼다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "finding": "날짜 피커는 기기 현지 날짜(new Date() 의 연 · 월 · 일)로 오늘까지 열어 주지만 저장 검증은 new Date().toISOString().slice(0,10) — UTC 날짜 — 와 비교한다(Editor.tsx:87). 한국 시간 0~9시에는 UTC 가 하루 전이라, 피커가 허락한 오늘을 고르고 지난 시각(00:20)으로 저장해도 날짜 칸에 「오늘보다 늦은 날짜는 넣을 수 없어요」가 뜨고 저장이 막힌다(실측 2026-11-09 01:27 KST, V5B-future-datetime.json · V5B-future--past-midnight--Asia-Seoul@mobile.png). 고칠 방법이 없는 오류이고 문구도 사실과 다르다"
+  },
+  {
+   "id": "V5B-004",
+   "target": [
+    "visit-detail.default.place-changed-toast",
+    "visit-detail.default.delete-done-toast",
+    "visit-detail.unmatched.keep-without-place-toast",
+    "visit-detail.editing.edit-saved-toast",
+    "visit-detail.editing.edit-line-removed-toast",
+    "(공통 result-toast)"
+   ],
+   "size": "both",
+   "area": "결과 토스트 「되돌리기」 글자 색",
+   "severity": "Major",
+   "tags": [
+    "usability:이해가능성",
+    "usability:일반화 가능성"
+   ],
+   "observation": "「되돌리기」가 브랜드 색으로 그려진다 — 측정 글자 rgb(185,57,1) on 토스트 면 rgb(34,32,28)(V5B-toast-undo--visit-detail--editing--edit-line-removed-toast@mobile · @mobile-min). 두 측정 색으로 계산한 대비 약 2.8:1 로 3:1 에도 못 미친다. design-rules 13-4 와 seed-map(result-toast-undo)은 `--seed-color-fg-neutral-inverted` 다. brand.css 가 SEED `--seed-color-fg-brand` 를 #B93901 로 재배선하면서 SnackbarActionButton 기본 색이 따라 바뀐 것으로 보인다. 되돌리기는 지우기 · 식당 바꾸기 · 줄 지우기의 회복 수단이라 잘 안 읽히면 오류 회복이 약해진다",
+   "suggestion": "`result-toast-undo` 글자 색을 13-4 대로 `--seed-color-fg-neutral-inverted` 로 고정한다(토스트 부품에서 덮어쓰기). 공통 부품이라 다른 화면 토스트도 함께 고쳐진다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": true,
+   "finding": "「되돌리기」가 브랜드 색으로 그려진다 — 측정 글자 rgb(185,57,1) on 토스트 면 rgb(34,32,28)(V5B-toast-undo--visit-detail--editing--edit-line-removed-toast@mobile · @mobile-min). 두 측정 색으로 계산한 대비 약 2.8:1 로 3:1 에도 못 미친다. design-rules 13-4 와 seed-map(result-toast-undo)은 `--seed-color-fg-neutral-inverted` 다. brand.css 가 SEED `--seed-color-fg-brand` 를 #B93901 로 재배선하면서 SnackbarActionButton 기본 색이 따라 바뀐 것으로 보인다. 되돌리기는 지우기 · 식당 바꾸기 · 줄 지우기의 회복 수단이라 잘 안 읽히면 오류 회복이 약해진다"
+  },
+  {
+   "id": "V5B-005",
+   "target": [
+    "visit-detail.default",
+    "visit-detail.auto-decided",
+    "visit-detail.unmatched",
+    "visit-detail.unmatched-first-saved",
+    "visit-detail.unmatched-kept",
+    "visit-detail.save-blocked",
+    "visit-detail.save-blocked-export-failed"
+   ],
+   "size": "both",
+   "area": "사진 상세 ④ 바 제목 x",
+   "severity": "Minor",
+   "tags": [
+    "ui-detail:D",
+    "usability:일반화 가능성"
+   ],
+   "observation": "스크롤해 ④ 가 되면 뒤로 아이콘은 x17 로 옮겨 가지만(svg transform) 버튼 상자는 오른쪽 끝 61 그대로라 바 제목 글자가 x65 에 선다. nearby · 방문 고치기 바 제목은 x57(V5B-topbar-title-x.json, 두 크기 같음). 13-14 ④ 「제목 x57 — 다른 화면과 같다」 · ⑤ⓗ 와 8 어긋난다. 눌림 칸 · 아이콘은 맞음",
+   "suggestion": "③ 이 되면 제목 칸 시작도 그 밖 화면 값으로(뒤로 버튼 margin-inline-start 를 진행값에 맞춰 −x3 로 바꾸거나 제목에 같은 −x2 이동을 함께 건다)",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "finding": "스크롤해 ④ 가 되면 뒤로 아이콘은 x17 로 옮겨 가지만(svg transform) 버튼 상자는 오른쪽 끝 61 그대로라 바 제목 글자가 x65 에 선다. nearby · 방문 고치기 바 제목은 x57(V5B-topbar-title-x.json, 두 크기 같음). 13-14 ④ 「제목 x57 — 다른 화면과 같다」 · ⑤ⓗ 와 8 어긋난다. 눌림 칸 · 아이콘은 맞음"
+  },
+  {
+   "id": "V5B-006",
+   "target": [
+    "visit-detail.unmatched.keep-without-place-toast"
+   ],
+   "size": "both",
+   "area": "식당 없이 두기 결과 토스트 자리",
+   "severity": "Minor",
+   "tags": [
+    "usability:예측가능성",
+    "ui-detail:C"
+   ],
+   "observation": "하단 바가 두 줄(식당 정하기 + 링크 둘)에서 「기록함으로」 한 버튼으로 줄어드는데 토스트는 줄기 전 높이로 자리를 잡는다. 실측(V5B-interactions.json): 390 은 100ms 에 바 윗면 위 59 → 400ms 에 12 로 내려앉고(자리 잡은 뒤 다시 움직임), 360 은 68 위에 뜬 채 그대로(다른 토스트 · 같은 화면 place-changed 는 12). 캡처 두 장에도 토스트가 본문 가운데 떠 있다. 13-4 Q2-004 ②. 마지막 회귀 수정(keepWithoutPlace 를 showResultToast 로 바로 세움)이 바 배치 전 높이를 잰 것으로 보인다",
+   "suggestion": "상태 교체(바 높이 변화)가 그려진 다음 프레임에 토스트를 세우거나, 바 높이를 상태 교체 뒤 한 번 재서 그 값으로만 띄운다",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": true,
+   "finding": "하단 바가 두 줄(식당 정하기 + 링크 둘)에서 「기록함으로」 한 버튼으로 줄어드는데 토스트는 줄기 전 높이로 자리를 잡는다. 실측(V5B-interactions.json): 390 은 100ms 에 바 윗면 위 59 → 400ms 에 12 로 내려앉고(자리 잡은 뒤 다시 움직임), 360 은 68 위에 뜬 채 그대로(다른 토스트 · 같은 화면 place-changed 는 12). 캡처 두 장에도 토스트가 본문 가운데 떠 있다. 13-4 Q2-004 ②. 마지막 회귀 수정(keepWithoutPlace 를 showResultToast 로 바로 세움)이 바 배치 전 높이를 잰 것으로 보인다"
+  },
+  {
+   "id": "V5B-007",
+   "target": [
+    "visit-detail.editing",
+    "visit-detail.editing-no-menu"
+   ],
+   "size": "both",
+   "area": "메뉴 더하기 뒤 새 줄 스크롤",
+   "severity": "Minor",
+   "tags": [
+    "law:피츠의 법칙",
+    "usability:변화제시성"
+   ],
+   "observation": "「메뉴 더하기」 뒤 새 줄 이름 칸에 초점은 가지만 900ms 뒤에도 칸 아랫면이 하단 바 윗면보다 12 아래다(390: 775 vs 763 · 360: 731 vs 719, V5B-interactions.json · V5B-line-add@mobile.png). 칸 아래 테두리와 새 줄의 수량 · 단가가 바 아래에 가려진다. 13-11 · 6-8 「하단 바에 가려지지 않게 · 바 + x3 위에서 멈춤」",
+   "suggestion": "펼침(d4)이 끝난 뒤의 높이로 스크롤 목표를 다시 잡는다(새 줄 카드 전체 또는 적어도 이름 칸 아랫면 + x3 가 바 위로)",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "finding": "「메뉴 더하기」 뒤 새 줄 이름 칸에 초점은 가지만 900ms 뒤에도 칸 아랫면이 하단 바 윗면보다 12 아래다(390: 775 vs 763 · 360: 731 vs 719, V5B-interactions.json · V5B-line-add@mobile.png). 칸 아래 테두리와 새 줄의 수량 · 단가가 바 아래에 가려진다. 13-11 · 6-8 「하단 바에 가려지지 않게 · 바 + x3 위에서 멈춤」"
+  },
+  {
+   "id": "V5B-008",
+   "target": [
+    "visit-detail.editing.date-sheet",
+    "visit-detail.editing.time-sheet"
+   ],
+   "size": "both",
+   "area": "시트 닫기 버튼 눌림 크기",
+   "severity": "Minor",
+   "tags": [
+    "law:피츠의 법칙",
+    "usability:일반화 가능성"
+   ],
+   "observation": "날짜 · 시각 시트의 닫기(×)가 28×28(측정 V5B-picker--…--date-sheet · time-sheet@mobile(-min)) — 13-6 「터치 영역 최소 44」에 못 미친다. 밖 누름 · Esc 로도 닫히므로 과업 영향은 작다",
+   "suggestion": "SheetClose 의 눌림 영역을 투명 패딩으로 x12 까지 넓힌다(보이는 원 크기는 그대로). 같은 부품을 쓰는 다른 시트도 확인",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "finding": "날짜 · 시각 시트의 닫기(×)가 28×28(측정 V5B-picker--…--date-sheet · time-sheet@mobile(-min)) — 13-6 「터치 영역 최소 44」에 못 미친다. 밖 누름 · Esc 로도 닫히므로 과업 영향은 작다"
+  },
+  {
+   "id": "V5B-009",
+   "target": [
+    "visit-detail.default"
+   ],
+   "size": "both",
+   "area": "한 줄 평가 칩 누름 반영",
+   "severity": "Minor",
+   "tags": [
+    "usability:반응성",
+    "llm-inferred"
+   ],
+   "observation": "뼈대 깜빡임은 없어졌으나 칩은 서버 응답 뒤에 채워진다(Reader.tsx rate: await patch → reload). 목업에서 누름 → 채움 78ms(V5B-interactions.json). 실제 네트워크 지연만큼 누른 칩이 바뀌지 않는다 — Q2-001 제안 「누르는 즉시 채움 · 실패면 되돌림 + 토스트」 미반영",
+   "suggestion": "누르는 즉시 로컬 rating 을 바꾸고(낙관적 갱신) 저장 실패 시 이전 값으로 되돌린 뒤 토스트",
+   "owner": "prototype-builder",
+   "designChange": false,
+   "regression": false,
+   "finding": "뼈대 깜빡임은 없어졌으나 칩은 서버 응답 뒤에 채워진다(Reader.tsx rate: await patch → reload). 목업에서 누름 → 채움 78ms(V5B-interactions.json). 실제 네트워크 지연만큼 누른 칩이 바뀌지 않는다 — Q2-001 제안 「누르는 즉시 채움 · 실패면 되돌림 + 토스트」 미반영"
+  }
+ ],
+ "tally": {
+  "verify": {
+   "fixed": 2,
+   "partial": 8,
+   "not-fixed": 1,
+   "regressed": 0
+  },
+  "issues": {
+   "Critical": 1,
+   "Major": 3,
+   "Minor": 5
+  }
+ },
+ "notScored": "Q2-001 · Q2-002 · Q2-004 의 nav-* · home/search/nearby · 설정 · 식당 상세(Q2-007 의 나머지)는 다른 묶음 몫. 모션 판정은 motion-r2b meta.declared 와 직접 측정으로만 했다(원본 프레임 jpg 는 저장소 밖)",
+ "captureIndex": "design/04-build/captures/index.json",
+ "opened": 76,
+ "brandCheck": {
+  "id": "브랜드 · 위험 · 도장 색",
+  "status": "partial",
+  "evidence": [
+   "design/04-build/evidence/V5B-color--visit-detail--default--delete-confirm@mobile--audit.json",
+   "design/04-build/evidence/V5B-color--visit-detail--default--more-sheet@mobile--audit.json",
+   "design/04-build/evidence/V5B-color--visit-detail--first-saved@mobile--audit.json",
+   "design/04-build/evidence/V5B-toast-undo--visit-detail--editing--edit-line-removed-toast@mobile--audit.json"
+  ],
+  "note": "주 버튼(기록함으로 · 저장 · 시트 확인 · 식당 정하기) rgb(185,57,1)=#B93901, 흰 글자 5.66:1 ✓. 위험(지우기 확인 · 더 보기 지우기 글자) rgb(190,18,60)=#BE123C, 6.18:1 — 브랜드와 붉기가 확실히 갈림 ✓. 첫 기록 도장은 캡처에서 브랜드 계열 주황 갈색(측정 선택자 불일치로 수치 없음). 토스트 「되돌리기」가 13-4 의 fg-neutral-inverted 가 아니라 브랜드 색(측정 rgb(185,57,1) on rgb(34,32,28)) → V5B-004"
+ }
+}

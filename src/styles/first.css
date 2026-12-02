@@ -1,0 +1,5 @@
+/* 첫 화면 바탕 — JS 가 CSS 를 넣기 전에도 종이색 (design-rules 6-6 「첫 화면」). index.html <head> 에서 brand.css 와 함께 먼저 불러온다 */
+html,
+body {
+  background: var(--seed-color-bg-layer-default, var(--op-paper));
+}

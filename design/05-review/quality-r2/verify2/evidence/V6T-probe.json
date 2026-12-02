@@ -1,0 +1,1035 @@
+{
+ "photoBar": {
+  "/place-detail?state=default@mobile": {
+   "rows": [
+    {
+     "at": "top",
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 150,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 200,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 230,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 260,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 290,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 9999,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    }
+   ],
+   "shot": "V6T-probe--_place-detail-end@mobile.png"
+  },
+  "/visit-detail/v1?state=default@mobile": {
+   "rows": [
+    {
+     "at": "top",
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 150,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 200,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 230,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 260,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 290,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 9999,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    }
+   ],
+   "shot": "V6T-probe--_visit-detail_v1-end@mobile.png"
+  },
+  "/place-detail?state=default@mobile-min": {
+   "rows": [
+    {
+     "at": "top",
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 150,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 200,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 230,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 260,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 290,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 9999,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    }
+   ],
+   "shot": "V6T-probe--_place-detail-end@mobile-min.png"
+  },
+  "/visit-detail/v1?state=default@mobile-min": {
+   "rows": [
+    {
+     "at": "top",
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 150,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 200,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 230,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 260,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 290,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    },
+    {
+     "at": 9999,
+     "scrollY": 0,
+     "maxScroll": 0,
+     "past": "false",
+     "barBgOpacity": "0",
+     "circleOpacity": 1,
+     "circleBgOpacity": "1",
+     "circleBgDisplay": "block",
+     "svgEffOpacity": 1,
+     "svgColor": "rgb(34, 32, 28)",
+     "svgX": 25,
+     "titleX": null,
+     "titleText": ""
+    }
+   ],
+   "shot": "V6T-probe--_visit-detail_v1-end@mobile-min.png"
+  }
+ },
+ "settingsLogin": {
+  "mobile": {
+   "open": [
+    {
+     "t": 0,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": false,
+     "sheet": false
+    },
+    {
+     "t": 109,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": true,
+     "sheet": true
+    }
+   ],
+   "close": [
+    {
+     "t": 0,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": true,
+     "sheet": true
+    },
+    {
+     "t": 230,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": true,
+     "sheet": false
+    },
+    {
+     "t": 513,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": false,
+     "sheet": false
+    }
+   ],
+   "after": {
+    "a": {
+     "scrollY": 359,
+     "rootScroll": 0,
+     "bodyOverflow": "visible",
+     "clip": false
+    },
+    "top": {
+     "scrollY": 0,
+     "barTitle": "",
+     "scrolled": "false"
+    },
+    "mid": {
+     "scrollY": 200,
+     "barTitle": "설정",
+     "scrolled": "true"
+    }
+   },
+   "backFromPolicy": {
+    "url": "/settings",
+    "scrollY": 0,
+    "sk": 0
+   }
+  },
+  "mobile-min": {
+   "open": [
+    {
+     "t": 0,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": false,
+     "sheet": false
+    },
+    {
+     "t": 114,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": true,
+     "sheet": true
+    }
+   ],
+   "close": [
+    {
+     "t": 0,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": true,
+     "sheet": true
+    },
+    {
+     "t": 248,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": true,
+     "sheet": false
+    },
+    {
+     "t": 515,
+     "sk": 0,
+     "mark": true,
+     "scroll": 359,
+     "clip": false,
+     "sheet": false
+    }
+   ],
+   "after": {
+    "a": {
+     "scrollY": 359,
+     "rootScroll": 0,
+     "bodyOverflow": "visible",
+     "clip": false
+    },
+    "top": {
+     "scrollY": 0,
+     "barTitle": "",
+     "scrolled": "false"
+    },
+    "mid": {
+     "scrollY": 200,
+     "barTitle": "설정",
+     "scrolled": "true"
+    }
+   },
+   "backFromPolicy": {
+    "url": "/settings",
+    "scrollY": 0,
+    "sk": 0
+   }
+  }
+ },
+ "firstLoad": {
+  "/nearby?state=default": [
+   {
+    "t": 21,
+    "sk": 0,
+    "op": null,
+    "txt": false
+   },
+   {
+    "t": 849,
+    "sk": 15,
+    "op": 1,
+    "txt": false
+   },
+   {
+    "t": 872,
+    "sk": 0,
+    "op": null,
+    "txt": true
+   }
+  ],
+  "/map?state=default": [
+   {
+    "t": 27,
+    "sk": 0,
+    "op": null,
+    "txt": false
+   },
+   {
+    "t": 838,
+    "sk": 1,
+    "op": 1,
+    "txt": false
+   },
+   {
+    "t": 869,
+    "sk": 0,
+    "op": null,
+    "txt": true
+   }
+  ],
+  "/place-detail?state=default": [
+   {
+    "t": 32,
+    "sk": 0,
+    "op": null,
+    "txt": false
+   },
+   {
+    "t": 922,
+    "sk": 5,
+    "op": 1,
+    "txt": false
+   },
+   {
+    "t": 990,
+    "sk": 0,
+    "op": null,
+    "txt": true
+   }
+  ],
+  "/search?state=results": [
+   {
+    "t": 30,
+    "sk": 0,
+    "op": null,
+    "txt": false
+   },
+   {
+    "t": 904,
+    "sk": 15,
+    "op": 1,
+    "txt": false
+   },
+   {
+    "t": 1249,
+    "sk": 0,
+    "op": null,
+    "txt": true
+   }
+  ]
+ },
+ "mapPin": {
+  "mobile": {
+   "afterPin1": {
+    "sheet": true,
+    "top": 620,
+    "title": "을지면옥",
+    "selected": 1
+   },
+   "afterPin2": {
+    "sheet": true,
+    "top": 620,
+    "title": "하동관",
+    "selected": 1
+   },
+   "afterBlank": {
+    "at": {
+     "x": 20,
+     "y": 120,
+     "tag": "DIV."
+    },
+    "sheet": false,
+    "top": null,
+    "title": null,
+    "selected": 0
+   },
+   "afterBubble": {
+    "bubble": {
+     "t": "삼청동 들기…",
+     "r": {
+      "x": 205.703125,
+      "y": 211.234375,
+      "width": 99.625,
+      "height": 24,
+      "top": 211.234375,
+      "right": 305.328125,
+      "bottom": 235.234375,
+      "left": 205.703125
+     },
+     "inBtn": true
+    },
+    "sheet": true,
+    "top": 590,
+    "title": "삼청동 들기름막국수 전문점 본점 별관",
+    "selected": 1
+   },
+   "afterDrag": {
+    "sheet": false,
+    "top": null,
+    "title": null,
+    "selected": 0
+   },
+   "afterInsideSheet": {
+    "sheet": true,
+    "top": 620,
+    "title": "을지면옥",
+    "selected": 1
+   },
+   "locateBtn": {
+    "btnTop": 784,
+    "hitIsBtn": false
+   }
+  },
+  "mobile-min": {
+   "afterPin1": {
+    "sheet": true,
+    "top": 576,
+    "title": "을지면옥",
+    "selected": 1
+   },
+   "afterPin2": {
+    "sheet": true,
+    "top": 576,
+    "title": "하동관",
+    "selected": 1
+   },
+   "afterBlank": {
+    "at": {
+     "x": 20,
+     "y": 120,
+     "tag": "DIV."
+    },
+    "sheet": false,
+    "top": null,
+    "title": null,
+    "selected": 0
+   },
+   "afterBubble": {
+    "bubble": {
+     "t": "삼청동 들기…",
+     "r": {
+      "x": 186.03125,
+      "y": 190.875,
+      "width": 99.625,
+      "height": 24,
+      "top": 190.875,
+      "right": 285.65625,
+      "bottom": 214.875,
+      "left": 186.03125
+     },
+     "inBtn": true
+    },
+    "sheet": true,
+    "top": 546,
+    "title": "삼청동 들기름막국수 전문점 본점 별관",
+    "selected": 1
+   },
+   "afterDrag": {
+    "sheet": false,
+    "top": null,
+    "title": null,
+    "selected": 0
+   },
+   "afterInsideSheet": {
+    "sheet": true,
+    "top": 576,
+    "title": "을지면옥",
+    "selected": 1
+   },
+   "locateBtn": {
+    "btnTop": 740,
+    "hitIsBtn": false
+   }
+  }
+ },
+ "vt": {
+  "search": {
+   "homeBars": {
+    "top": 1,
+    "bottom": 1
+   },
+   "destBars": {
+    "top": 1,
+    "bottom": 0,
+    "url": "/search"
+   },
+   "pseudo": [
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-old(vt-bottom-bar)",
+    "::view-transition-old(vt-top-bar)"
+   ]
+  },
+  "settings": {
+   "homeBars": {
+    "top": 1,
+    "bottom": 1
+   },
+   "destBars": {
+    "top": 1,
+    "bottom": 0,
+    "url": "/settings"
+   },
+   "pseudo": [
+    "::view-transition-group(root)",
+    "::view-transition-group(vt-top-bar)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-old(vt-bottom-bar)",
+    "::view-transition-new(vt-top-bar)",
+    "::view-transition-old(vt-top-bar)"
+   ]
+  },
+  "map": {
+   "homeBars": {
+    "top": 1,
+    "bottom": 1
+   },
+   "destBars": {
+    "top": 0,
+    "bottom": 0,
+    "url": "/map"
+   },
+   "pseudo": [
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-old(vt-bottom-bar)",
+    "::view-transition-old(vt-top-bar)"
+   ]
+  }
+ },
+ "policy": {
+  "default@mobile": {
+   "closed": {
+    "expanded": "false",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "opened": {
+    "expanded": "true",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "items": [
+    {
+     "text": "수집하는 개인정보 항목",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "수집하고 이용하는 목적",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "보유 기간과 파기",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    }
+   ],
+   "lineStarts": [
+    " 제공자(카카오·Apple·G"
+   ]
+  },
+  "terms@mobile": {
+   "closed": {
+    "expanded": "false",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "opened": {
+    "expanded": "true",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "items": [
+    {
+     "text": "목적",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "용어의 뜻",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "서비스의 내용",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    }
+   ],
+   "lineStarts": []
+  },
+  "default@mobile-min": {
+   "closed": {
+    "expanded": "false",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "opened": {
+    "expanded": "true",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "items": [
+    {
+     "text": "수집하는 개인정보 항목",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "수집하고 이용하는 목적",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "보유 기간과 파기",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    }
+   ],
+   "lineStarts": []
+  },
+  "terms@mobile-min": {
+   "closed": {
+    "expanded": "false",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "opened": {
+    "expanded": "true",
+    "transform": "none",
+    "parentTransform": "none"
+   },
+   "items": [
+    {
+     "text": "목적",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "용어의 뜻",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    },
+    {
+     "text": "서비스의 내용",
+     "hasSvg": true,
+     "color": "rgb(34, 32, 28)"
+    }
+   ],
+   "lineStarts": []
+  }
+ },
+ "shareCard": {
+  "mobile": [
+   {
+    "t": "",
+    "bg": "rgb(244, 241, 234)",
+    "cls": "seed-bottom-sheet__closeButton seed-bottom-sheet__closeButton--headerAlign_left ",
+    "active": false
+   },
+   {
+    "t": "공유하기",
+    "bg": "rgb(185, 57, 1)",
+    "cls": "seed-action-button seed-action-button--variant_brandSolid seed-action-button--si",
+    "active": false
+   },
+   {
+    "t": "이미지로 저장",
+    "bg": "rgba(0, 0, 0, 0.027)",
+    "cls": "seed-action-button seed-action-button--variant_ghost seed-action-button--size_me",
+    "active": true
+   }
+  ],
+  "mobile-min": [
+   {
+    "t": "",
+    "bg": "rgb(244, 241, 234)",
+    "cls": "seed-bottom-sheet__closeButton seed-bottom-sheet__closeButton--headerAlign_left ",
+    "active": false
+   },
+   {
+    "t": "공유하기",
+    "bg": "rgb(185, 57, 1)",
+    "cls": "seed-action-button seed-action-button--variant_brandSolid seed-action-button--si",
+    "active": false
+   },
+   {
+    "t": "이미지로 저장",
+    "bg": "rgba(0, 0, 0, 0.027)",
+    "cls": "seed-action-button seed-action-button--variant_ghost seed-action-button--size_me",
+    "active": true
+   }
+  ]
+ },
+ "notify": {
+  "rateBtns": [
+   "rate-good",
+   "rate-so-so",
+   "rate-bad"
+  ],
+  "fail": [
+   {
+    "t": 0,
+    "rated": false,
+    "actions": true,
+    "toast": false
+   },
+   {
+    "t": 48,
+    "rated": true,
+    "actions": false,
+    "toast": false
+   }
+  ]
+ }
+}

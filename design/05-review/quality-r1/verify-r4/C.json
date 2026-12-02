@@ -1,0 +1,701 @@
+{
+  "group": "C",
+  "round": 4,
+  "reviewedAt": "2026-11-08",
+  "scope": "검증 2 — 안내 상자(Callout) · 알림 띠(InlineBanner) ::after 제거 회귀 · nearby 거리(rv-q81) · rv-q13 측정 · 관련 흐름",
+  "captureHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+  "currentHash": "sha256:d0f4cb81cacaf90b320eb40219e3f6bf1fc8c24983431479124fc93709c76ea2",
+  "imagesOpened": 49,
+  "imagesOpenedList": [
+    "design/04-build/captures/nearby--default@mobile.png",
+    "design/04-build/captures/nearby--default@mobile-min.png",
+    "design/04-build/captures/nearby--ask-location@mobile.png",
+    "design/04-build/captures/nearby--ask-location@mobile-min.png",
+    "design/04-build/captures/nearby--loading@mobile.png",
+    "design/04-build/captures/nearby--loading@mobile-min.png",
+    "design/04-build/captures/nearby--empty@mobile.png",
+    "design/04-build/captures/nearby--empty@mobile-min.png",
+    "design/04-build/captures/nearby--no-location@mobile.png",
+    "design/04-build/captures/nearby--no-location@mobile-min.png",
+    "design/04-build/captures/nearby--no-places@mobile.png",
+    "design/04-build/captures/nearby--no-places@mobile-min.png",
+    "design/04-build/captures/scan--done-first-saved@mobile.png",
+    "design/04-build/captures/scan--done-first-saved@mobile-min.png",
+    "design/04-build/captures/visit-detail--first-saved@mobile.png",
+    "design/04-build/captures/visit-detail--first-saved@mobile-min.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png",
+    "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png",
+    "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+    "design/04-build/captures/visit-detail--auto-decided@mobile-min.png",
+    "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+    "design/04-build/captures/visit-detail--save-blocked@mobile-min.png",
+    "design/04-build/captures/home--error@mobile.png",
+    "design/04-build/captures/home--error@mobile-min.png",
+    "design/04-build/captures/settings--default@mobile.png",
+    "design/04-build/captures/settings--default@mobile-min.png",
+    "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png",
+    "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+    "design/04-build/captures/settings--default--delete-all-final@mobile-min.png",
+    "design/04-build/captures/place-detail--share-fallback@mobile.png",
+    "design/04-build/captures/place-detail--share-fallback@mobile-min.png",
+    "design/04-build/captures/onboarding--page-3@mobile.png",
+    "design/04-build/captures/onboarding--page-3@mobile-min.png",
+    "design/04-build/captures/onboarding--permission-denied@mobile.png",
+    "design/04-build/captures/onboarding--permission-denied@mobile-min.png",
+    "design/04-build/captures/home--needs-check@mobile.png",
+    "design/04-build/captures/home--needs-check@mobile-min.png",
+    "design/04-build/captures/home--demo-edited@mobile.png",
+    "design/04-build/captures/home--demo-edited@mobile-min.png",
+    "design/04-build/captures/revisit-notification--rated@mobile.png",
+    "design/04-build/captures/revisit-notification--rated@mobile-min.png",
+    "design/04-build/captures/receipt--default@mobile.png",
+    "design/04-build/captures/receipt--default@mobile-min.png",
+    "design/04-build/captures/onboarding--default@mobile-min.png",
+    "design/04-build/captures/home--default@mobile.png",
+    "design/04-build/captures/receipt--result@mobile-min.png",
+    "design/04-build/captures/login--default@mobile-min.png",
+    "design/04-build/captures/login--migrate@mobile.png"
+  ],
+  "imagesOpenedExtra": [
+    "design/04-build/flow-strips-r2/F6-c/01-nearby--empty.png",
+    "design/04-build/flow-strips-r2/F6-c/02-place-detail--default@mobile-min.png",
+    "design/04-build/flow-strips-r2/F8-blocked/02-visit-detail--after-export-toast-stays@mobile-min.png",
+    "design/04-build/flow-strips-r2/F8-blocked/04-home--after-export-toast-stays@mobile-min.png",
+    "design/04-build/flow-strips-r2/F2/03-register-confirm--default@mobile-min.png",
+    "design/04-build/flow-strips-r2/F2/04-visit-detail--default-toast@mobile-min.png",
+    "design/04-build/flow-strips-r2/F2-b/04-after-back@mobile-min.png",
+    "design/04-build/evidence/V3B-rvq12--visit-detail--auto-decided@mobile-min--audit.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F2-c--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F2-c2--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F2-b-leave--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F5-auto--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F6--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F6-a--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F6-b--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F2-undo--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F2-a2--360.png",
+    "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F2-b--360.png"
+  ],
+  "calloutProbe": {
+    "file": "design/05-review/quality-r1/verify-r4/evidence/V4C-callout-probe.json",
+    "script": "design/05-review/quality-r1/verify-r4/evidence/V4C-callout-probe.mjs",
+    "note": "routes.json 65칸 × 2크기 + 겹침 화면 전부를 개발 서버(5279)에서 열어 안내 상자 · 알림 띠가 있는 58개 (칸×크기)를 찾음. 모든 title · description 높이 = 줄 수 × 19(빈 줄 0), title · (뒤따르는 것이 있는) description 의 ::after content = none. 링크의 ::after(\"\")는 SEED 밑줄 · 눌림 칸용 — 빈 줄 없음"
+  },
+  "flows": [
+    {
+      "id": "F6-c",
+      "result": "pass",
+      "note": "nearby.empty 을지면옥 1.1km → 식당 상세 을지면옥(3번 방문) — rv-q81 흐름 쪽도 맞음"
+    },
+    {
+      "id": "F6",
+      "result": "pass",
+      "note": "기록함 → 위치 물음 → 목록 48~615m → 삼청수제비 상세(2번 방문)"
+    },
+    {
+      "id": "F6-a",
+      "result": "pass",
+      "note": "위치 없이 → 안내 상자 한 줄 + 자주 간 순 → 을지면옥 상세"
+    },
+    {
+      "id": "F6-b",
+      "result": "pass",
+      "note": "식당 없음 → 확인 필요 목록, 안내 상자 제목 + 설명 두 줄"
+    },
+    {
+      "id": "F8-blocked",
+      "result": "pass",
+      "note": "저장 불가 상자 네 줄 그대로 → 내보내기 토스트가 떠도 상자 유지 → 기록함 error 같은 상자 → 토스트"
+    },
+    {
+      "id": "F2",
+      "result": "pass",
+      "note": "업로드 시트 → 식당 정하기 → 상세 토스트 → 기록함"
+    },
+    {
+      "id": "F2-c",
+      "result": "pass",
+      "note": "빈 기록함 → 첫 방문 → 첫 기록 상자(제목 · 설명 · 링크, 빈 줄 없음)"
+    },
+    {
+      "id": "F2-c2",
+      "result": "pass",
+      "note": "스캔 → 완료 저장 안내 상자 한 줄 + 링크 → 기록함"
+    },
+    {
+      "id": "F2-undo · F2-b-leave · F2-a2 · F2-b · F5-auto",
+      "result": "pass",
+      "note": "단계 순서대로 이상 없음. F2-b#4 뒤로 = about:blank 는 goto 로 시작한 흐름(지난 라운드와 같음 · 결함 아님). F5-auto 첫 장의 360 꺾임은 V4C-001"
+    }
+  ],
+  "reviewed": [
+    {
+      "target": "nearby.empty",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--empty@mobile.png",
+        "design/04-build/captures/nearby--empty@mobile-min.png"
+      ],
+      "note": "rv-q81 fixed — 「1km 안에는 가본 식당이 없어요」 아래 을지면옥 1.1km(두 크기). 그림의 핀도 원 밖. 상단 뒤로 아이콘 x17 · 제목 x57(측정 V4C-nearby) — 앞 라운드 사용성 3 · 일관성 4 회복"
+    },
+    {
+      "target": "nearby.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--default@mobile.png",
+        "design/04-build/captures/nearby--default@mobile-min.png"
+      ],
+      "note": "1km 안 4곳 48 · 231 · 463 · 615m 가까운 순 그대로(모두 1km 안). 상단 바는 nearby.empty 와 같은 부품(측정 x17 · x57)"
+    },
+    {
+      "target": "nearby.ask-location",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--ask-location@mobile.png",
+        "design/04-build/captures/nearby--ask-location@mobile-min.png"
+      ],
+      "note": "변화 없음 · 상단 바 정렬(nearby.empty 와 같은 부품)"
+    },
+    {
+      "target": "nearby.loading",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--loading@mobile.png",
+        "design/04-build/captures/nearby--loading@mobile-min.png"
+      ],
+      "note": "뼈대 5행이 실제 행(사진 56 · 3줄)과 크기 다름 — V3D-003 그대로(이번 범위 밖)"
+    },
+    {
+      "target": "nearby.no-location",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--no-location@mobile.png",
+        "design/04-build/captures/nearby--no-location@mobile-min.png"
+      ],
+      "note": "안내 상자 한 줄(상자 50 · 설명 19 — probe) · 자주 간 순 7곳 · 거리 표시 없음(위치 없음이라 맞음)"
+    },
+    {
+      "target": "nearby.no-places",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/nearby--no-places@mobile.png",
+        "design/04-build/captures/nearby--no-places@mobile-min.png"
+      ],
+      "note": "두 문장 문장마다 한 줄 · 「식당 정하기」"
+    },
+    {
+      "target": "scan.done-first-saved",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 5,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/scan--done-first-saved@mobile.png",
+        "design/04-build/captures/scan--done-first-saved@mobile-min.png"
+      ],
+      "note": "rv-q13 fixed — 상자 70 · 설명 19(한 줄) · 글↔링크 4(측정). 밀도 4 → 5. 일관성 4: 이 화면 상단은 옛 TopBar(아이콘 x21 · 제목 x61, 측정 V4C-scan-top) → V4C-002. 위계 4 는 앞 라운드 사유 그대로"
+    },
+    {
+      "target": "visit-detail.first-saved",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--first-saved@mobile.png",
+        "design/04-build/captures/visit-detail--first-saved@mobile-min.png"
+      ],
+      "note": "rv-q13 fixed — 제목 19 → 설명 19 → 링크(설명 아래 4), 상자 89(두 크기), 설명 한 줄. 밀도 4 → 5"
+    },
+    {
+      "target": "visit-detail.unmatched-first-saved",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile.png",
+        "design/04-build/captures/visit-detail--unmatched-first-saved@mobile-min.png"
+      ],
+      "note": "rv-q13 fixed(글↔링크 4) · 밀도 4 → 5. 가독성 4 는 360 시각 안내 「…없어 올린 / 시각으로」 rv-q12 partial 그대로 — 안내 상자 밖"
+    },
+    {
+      "target": "visit-detail.auto-decided",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--auto-decided@mobile.png",
+        "design/04-build/captures/visit-detail--auto-decided@mobile-min.png"
+      ],
+      "note": "rv-q13 fixed — 설명 끝 ↔ 버튼 12(390: 532 → 544 · 360: 483.8 → 495.8) · 밀도 4 → 5. 360 설명 「사진 찍은 곳에서 가장 / 가까운 식당으로 정했어요」 구 가운데 꺾임 → V4C-001(3라운드 캡처에도 같은 꺾임 — 새 회귀 아님)"
+    },
+    {
+      "target": "visit-detail.save-blocked",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/visit-detail--save-blocked@mobile.png",
+        "design/04-build/captures/visit-detail--save-blocked@mobile-min.png"
+      ],
+      "note": "저장 불가 상자는 SEED title/description 대신 Text 를 써서 이번 ::after 변경을 받지 않음 — 네 줄 · 상자 167 두 크기 같음(probe) · 제목 ↔ 본문 · 본문 ↔ 도움 줄 간격 유지"
+    },
+    {
+      "target": "home.error",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 4
+      },
+      "files": [
+        "design/04-build/captures/home--error@mobile.png",
+        "design/04-build/captures/home--error@mobile-min.png"
+      ],
+      "note": "저장 불가 상자 167(두 크기) 변화 없음. 아래 확인 필요 상자: 제목 19 → 설명(390 한 줄 · 360 두 줄 38) → 오른쪽 링크, 빈 줄 없음(probe). 앞 라운드 위계 · 밀도 · 라이팅 4 의 사유(A 묶음)는 이번 변경과 무관해 그대로. 일관성은 다른 묶음 판정을 따름 — 여기서는 상자 관련 감점 없음"
+    },
+    {
+      "target": "home.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--default@mobile.png",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-flow-sheet--F6--360.png"
+      ],
+      "note": "확인 필요 상자 66(390) · 85(360) — 제목/설명/링크 겹침 · 빈 줄 없음(probe). 360 은 F6 · F2-undo 흐름 첫 장으로 확인. 앞 라운드 점수 유지"
+    },
+    {
+      "target": "home.needs-check",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 4,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--needs-check@mobile.png",
+        "design/04-build/captures/home--needs-check@mobile-min.png"
+      ],
+      "note": "안내 상자 제목 19 + 설명 19 = 상자 66(두 크기). 앞 라운드 사유(V3A-005 뒤로 · 로고) 그대로"
+    },
+    {
+      "target": "home.demo-edited",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/home--demo-edited@mobile.png",
+        "design/04-build/captures/home--demo-edited@mobile-min.png"
+      ],
+      "note": "확인 필요 상자 home.default 와 같음(probe). 앞 라운드 점수 유지"
+    },
+    {
+      "target": "settings.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default@mobile.png",
+        "design/04-build/captures/settings--default@mobile-min.png"
+      ],
+      "note": "저장 안내 상자 두 문장 각 한 줄(상자 66 · 설명 38, probe). ::after 제거 뒤 둘째 문장 뒤 빈 줄 없음. 뒤로 화살표가 큰 제목 「설정」과 같은 선으로 보임(rv-q80 판정은 다른 묶음)"
+    },
+    {
+      "target": "settings.default.delete-all-confirm",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-confirm@mobile-min.png"
+      ],
+      "note": "창 안 「먼저 기록 내보내기」 상자 64(두 크기) — 링크만 있는 상자라 ::after 영향 없음, 최소 높이 48 + 위아래 8 의 의도 높이(src/screens/settings/index.tsx). 확인 창 문장 줄바꿈 유지"
+    },
+    {
+      "target": "settings.default.delete-all-final",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/settings--default--delete-all-final@mobile.png",
+        "design/04-build/captures/settings--default--delete-all-final@mobile-min.png"
+      ],
+      "note": "같은 상자 64 · 한 줄 설명"
+    },
+    {
+      "target": "place-detail.share-fallback",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/place-detail--share-fallback@mobile.png",
+        "design/04-build/captures/place-detail--share-fallback@mobile-min.png"
+      ],
+      "note": "공유 대체 안내 두 문장 각 한 줄(상자 66 · 설명 38, probe)"
+    },
+    {
+      "target": "onboarding.page-3",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/onboarding--page-3@mobile.png",
+        "design/04-build/captures/onboarding--page-3@mobile-min.png"
+      ],
+      "note": "안심 상자 두 문장 각 한 줄(상자 66 · 설명 38). 앞 라운드 밀도 4 사유 그대로"
+    },
+    {
+      "target": "onboarding.permission-denied",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/onboarding--permission-denied@mobile.png",
+        "design/04-build/captures/onboarding--permission-denied@mobile-min.png"
+      ],
+      "note": "거부 안내 상자 두 문장 각 한 줄(상자 66 · 설명 38). 앞 라운드 점수 유지"
+    },
+    {
+      "target": "receipt.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/receipt--default@mobile.png",
+        "design/04-build/captures/receipt--default@mobile-min.png"
+      ],
+      "note": "외부 전송 안내 상자 한 문장이 두 줄(두 크기 「…읽으려고 / 외부 서비스로 보내요」, 설명 38 · 2줄 — probe) — 구 경계에서 꺾여 문제 없음. 뒤로 + 「영수증」 자리가 nearby 와 같은 위치(캡처 대조)"
+    },
+    {
+      "target": "revisit-notification.rated",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 5,
+        "density": 5,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/revisit-notification--rated@mobile.png",
+        "design/04-build/captures/revisit-notification--rated@mobile-min.png"
+      ],
+      "note": "제목만 있는 상자 60 · 아이콘과 가운데 정렬 — ::after 제거 뒤에도 같은 높이(probe)"
+    },
+    {
+      "target": "login.default",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 4,
+        "readability": 5,
+        "density": 4,
+        "consistency": 5,
+        "usability": 4,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/login--default@mobile-min.png"
+      ],
+      "note": "시트 뒤 설정의 저장 안내 상자 66 · 38(probe 두 크기). 앞 라운드 점수 유지"
+    },
+    {
+      "target": "login.migrate",
+      "sizes": [
+        "390",
+        "360"
+      ],
+      "scores": {
+        "hierarchy": 5,
+        "readability": 4,
+        "density": 4,
+        "consistency": 5,
+        "usability": 5,
+        "writing": 5
+      },
+      "files": [
+        "design/04-build/captures/login--migrate@mobile.png"
+      ],
+      "note": "시트 뒤 설정 안내 상자 같음(probe 두 크기). 앞 라운드 V3A-002 그대로"
+    }
+  ],
+  "verify": [
+    {
+      "id": "rv-q81",
+      "status": "fixed",
+      "evidence": [
+        "design/04-build/captures/nearby--empty@mobile.png",
+        "design/04-build/captures/nearby--empty@mobile-min.png",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-nearby--nearby--empty@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-nearby--nearby--empty@mobile-min--audit.json",
+        "design/04-build/flow-strips-r2/F6-c/01-nearby--empty.png",
+        "design/04-build/flow-strips-r2/F6-c/02-place-detail--default@mobile-min.png"
+      ],
+      "note": "두 크기 모두 「1km 안에는 가본 식당이 없어요」 → 「가장 가까운 가본 식당」 을지면옥 1.1km — 제목과 숫자가 맞음. 가장 가까운 행 (1,364) 388×97 · 「가장 가까운 곳 보기」 (17,776) 356×52 (360: (1,356) 358×97 · (17,732) 326×52) (측정). 그림의 붉은 핀도 반경 원 밖. 흐름 F6-c: 을지면옥 → 식당 상세 을지면옥(3번 방문 일치). 코드: handlers.ts farthestNearest = 1km 초과 방문 식당 중 가장 가까운 곳 — 1km 밖 식당이 없으면 nearest 없음. 다른 상태: default 48 · 231 · 463 · 615m 모두 1km 안 · 가까운 순, no-location 은 거리 없이 자주 간 순 7곳, no-places · ask-location · loading 변화 없음. 식당 찾기 목록(F2-a2 · F2-b)에서도 을지면옥 1.1km — 같은 거리 값"
+    },
+    {
+      "id": "rv-q13",
+      "status": "fixed",
+      "evidence": [
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--scan--done-first-saved@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--scan--done-first-saved@mobile-min--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--visit-detail--first-saved@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--visit-detail--first-saved@mobile-min--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--visit-detail--unmatched-first-saved@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--visit-detail--unmatched-first-saved@mobile-min--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--visit-detail--auto-decided@mobile--audit.json",
+        "design/05-review/quality-r1/verify-r4/evidence/V4C-rvq13--visit-detail--auto-decided@mobile-min--audit.json"
+      ],
+      "note": "규칙 4 (글↔링크): scan.done-first-saved 390 설명 (31,561.5) h19 끝 580.5 → 링크 584.5 = 4 · 상자 70 (360: 573.5 → 577.5 = 4 · 상자 70). visit-detail.first-saved 390 제목 513–532 → 설명 532–551 → 링크 555 = 4 · 상자 89 (360: 483.8 → 487.8 = 4 · 상자 89). unmatched-first-saved 390 512 → 516 = 4 (360: 462.8 → 466.8 = 4) · 상자 89. 규칙 12 (설명↔버튼): auto-decided 390 설명 h19 끝 532 → 버튼 544 = 12 · 상자 107, 360 설명 h38(두 줄) 끝 483.8 → 버튼 495.8 = 12 · 상자 126. 모든 설명 높이 = 줄 수 × 19 — 빈 둘째 줄 없음. 3라운드 23 · 31 → 4 · 12. scan--done-first-saved@mobile(-min).png 에서 빈 줄 없음 직접 확인"
+    }
+  ],
+  "issues": [
+    {
+      "id": "V4C-001",
+      "target": [
+        "visit-detail.auto-decided"
+      ],
+      "size": "360",
+      "area": "자동으로 정함 안내 상자 설명",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "360 에서 「사진 찍은 곳에서 가장 / 가까운 식당으로 정했어요」 — 「가장 가까운」 이 한 구인데 그 가운데서 꺾인다(설명 높이 38 · 폭 298, 측정 V4C-rvq13--visit-detail--auto-decided@mobile-min). 3라운드 캡처(design/04-build/evidence/V3B-rvq12--visit-detail--auto-decided@mobile-min--audit.png)에도 같은 꺾임이 있어 이번 ::after 변경이 만든 회귀는 아님. 390 은 한 줄",
+      "suggestion": "문구는 그대로 두고 「가장 가까운 식당으로」를 nowrap 덩어리로 묶거나, 첫 줄을 「사진 찍은 곳에서」 로 끊는다",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": false
+    },
+    {
+      "id": "V4C-002",
+      "target": [
+        "scan.* (상단 바가 있는 상태)",
+        "map (같은 TopBar — 측정 안 함)"
+      ],
+      "size": "both",
+      "area": "상단 바 뒤로 아이콘 · 제목 시작선",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C",
+        "usability:일반화 가능성"
+      ],
+      "observation": "scan 화면 상단은 ScreenTopBar 가 아니라 옛 TopBar(src/ui/Frame.tsx)를 써서 이번 rv-q80 수정이 닿지 않았다. 측정: 뒤로 버튼 (9,12) 48×48 · 아이콘 x21 · 제목 「고른 사진 정리」 x61 y25 (두 크기 같음, V4C-scan-top--scan--done-first-saved@mobile(-min)). 같은 라운드 nearby.empty 는 아이콘 x17 · 제목 x57 · y17(390)/13(360) (V4C-nearby). 본문 왼쪽 선 17 보다 4 안쪽이고, 화면을 오가면 뒤로 · 제목 자리가 가로 4 · 세로 8~12 만큼 뛴다. rv-q80 대상 31칸 목록에 scan · map 이 없어 함께 빠졌다. 4 차이라 과업 영향은 없어 Minor",
+      "suggestion": "scan(과 map) 상단을 ScreenTopBar 로 바꾸거나 TopBar 에 같은 정렬 규칙(아이콘 = 본문 선 · 제목 = 뒤로 오른쪽 x1)을 적용한다",
+      "owner": "prototype-builder",
+      "designChange": false,
+      "regression": false
+    }
+  ],
+  "notScored": "이 묶음에서 다시 매긴 칸은 안내 상자 · 알림 띠가 있는 칸과 nearby 6칸뿐. rv-q80(상단 바) 판정은 다른 검증 묶음 몫 — 점수에는 직접 잰 nearby.empty(x17 · x57) · scan(x21 · x61)만 반영"
+}

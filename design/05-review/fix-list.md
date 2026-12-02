@@ -1,0 +1,23 @@
+해결됨 — 라운드 f8-07 3 PASS (처리방침 변경 안내 3회차 · 마지막 · 2026-12-02 · 코드 해시 sha256:d4854fb77afcb288a80d4d531339c382426863cb15e43cdadb8fc46d69a187b4 · pn-01 · pn-08 · pn-09 해소 · 새 Minor pn-10 ~ pn-13 과 이월 Minor pe-06 · f5-05 · f5-06 은 review.json 에만)
+
+해결됨 — 라운드 f8-07 2 PASS (처리방침 변경 안내 2회차 · 2026-12-02 · 코드 해시 sha256:96ad499f863ded4c0d58f5eccd295e94bb7d6218146f839121794f37ba5753df · pn-02 ~ pn-07 해소 · open Minor pn-01 · 새 Minor pn-08 · pn-09 와 이월 Minor pe-06 · f5-05 · f5-06 은 review.json 에만)
+
+해결됨 — 라운드 f8-07 1 PASS (처리방침 변경 안내 · 2026-12-02 · 코드 해시 sha256:0ba3bbdd7e615e4776891979d553c319715aa8797b879a9904f8ec6375c13f45 · f8-07 해소 · 새 Minor pn-01 ~ pn-07 과 이월 Minor pe-06 · f5-05 · f5-06 은 review.json 에만)
+
+해결됨 — 라운드 f8-deploy 1 PASS (배포 준비 재검수 · 2026-12-02 · 코드 해시 sha256:7332a6db50d1d87f10572851be6a7a84f8ef06b0b62b7ed306eab9dc98b81f2f · 처리방침 시행일 12월 9일 확인 · 새 Minor f8-07 과 이월 Minor pe-06 · f5-05 · f5-06 은 review.json 에만)
+
+해결됨 — 라운드 3 PASS (f8 3회차 · 2026-12-02 · 코드 해시 sha256:d80f6bc5110c110b0ae20af404fceefee2d2ca5736a80653841ae42329953ec2 · f8-03 · f8-04 · f8-06 해소 · f8-05 도 해소 — 남은 open Minor f5-05 · f5-06 · pe-06 은 review.json 에만)
+
+# fix-list · f8 라운드 2 (최대 3라운드)
+- 대상: F-8 묶음 · review.json track f8 round 2 · 코드 해시 sha256:8a96e827952c5910630bf7e4f17c229244b21c9a796fd758689bc0762da70648
+- 앞 fix-list: history/fix-list-f8-1.md (f8-01 · f8-02 — 이번 라운드에 해소)
+- 이번 라운드는 시각 디테일을 measure 로 새로 쟀다(design/04-build/evidence/f8d-*--audit.json)
+
+| 순위 | 지적 id | 화면.상태 | 심각도 | 고칠 것 | 담당 | 근거 태그 |
+|---|---|---|---|---|---|---|
+| 1 | f8-03 | receipt.error-connection | Major | 고지 상자가 오류 본문 아래 x3(규칙 20-2 · 20-20) 대신 바닥 근처에 있다 — 본문↔상자 149.5(360) · 167.5(390), 다른 상태는 12. 그림 · 제목 · 본문 · 상자를 한 묶음으로 가운데 정렬해 본문 아래 12 에 붙이고, measure 로 본문↔상자 = 12 · 상자↔바 ≥ 12 를 390 · 360 증거로 남긴다 | prototype-builder | ui-detail:B · usability:일관성 · prd |
+| 2 | f8-06 | visit-detail.unmatched (fx receipt-time) · register-confirm.find-place-receipt | Minor | **측정 요청**: ① 「결제」 꼬리말 — 일시 span 과 같은 글자 크기 · 굵기 · 색 · 아랫선 y · 사이 간격(공백 한 칸)을 390 · 360 에서 measure 로(fx 주소를 routes.json 에 잴 수 있는 줄로 올리거나 같은 값을 쓰는 원장 photo-meta 로) ② 후보 줄 · place-row-first 의 눌린 모습(:active 면 색) 증거 그림. 못 열면 build-log 에 사유와 확인 스크립트 값 | prototype-builder | ui-detail:H · ui-detail:L · prd |
+| 3 | f8-04 | register-confirm.find-place-receipt (+ loading 자리) | Minor | 「영수증 속 식당」(위 23 · 아래 5)과 「자주 간 곳」(위 15 · 아래 13)의 간격 리듬이 다르다. 20-15 라벨 아래 간격을 「자주 간 곳」과 같게, 위 간격도 맞추고 슬롯 높이 · 자리 일치 값(20-16 ① · 20-18 ⓐ)을 함께 고친다 → prototype-builder 반영 · measure | rules-builder | ui-detail:B · ui-detail:C · usability:일관성 |
+
+- 남은 open: f8-05(Minor · rules-builder — 고지 글자 진하기 결정) · f5-05(Minor · ux-writer) · f5-06(Minor · prototype-builder) · pe-06(Minor · rules-builder) — review.json 에만 둔다.
+- 3(f8-04) 은 design-rules.md 변경이라 G3 승인 뒤 설계 파일 변경 — 라운드 재승인 대상. 1 · 2 는 코드 · 증거만(설계 파일 변경 없음).

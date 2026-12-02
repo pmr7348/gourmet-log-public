@@ -1,0 +1,1830 @@
+---
+status: confirmed
+seedVersion: 2.6.1
+---
+# 디자인 규칙 (SSOT) — 먹었지 (Gourmet Log)
+
+> 방향: **A 「기록장」 + B 순간 차용** (사용자 선택 2026-11-03). 목록·찾기는 A, 회상·보여주기 순간만 B 의 사진 비중·배치, 색·글자·아이콘·도장은 A 체계. 선택 근거는 direction.md. 이 문서는 status draft — confirmed 는 사용자가 직접 표시한다.
+> 값은 모두 SEED 토큰 이름이다 (`seed-inventory.md` 에서 확인한 것). 직접 값(px · hex) 금지. config 에 `layout` 고정 치수가 없어 `--layout-…` 변수는 쓰지 않는다. 브랜드 색 `--op-…` 는 Custom 토큰(4-1)이다 (시안은 `--op-a-…` 이름 — 값 같음).
+> 근거 태그: `ref:` 앱 · `vis/ux/cmp-NN`(analysis.md 패턴) · `ui-detail:룰ID` · `prd`
+
+## 1. 레이아웃
+| 규칙 | 값 (SEED 토큰) | 근거 |
+|---|---|---|
+| 화면 크기 | 모두 mobile 390×844 한 가지. 가로 확장 없음 (desktop 화면 없음) | prd · screens.json |
+| 화면 좌우 여백 | `--seed-dimension-spacing-x-global-gutter` (최상위 컨테이너에 한 번만 선언) | ui-detail:C |
+| 모든 섹션 왼쪽 시작점 | 위 여백 하나. 가로 스크롤 첫 칸도 같은 선. full-bleed 는 구분선(Divider)만 | ui-detail:D |
+| 섹션 ↔ 섹션 | `--seed-dimension-x12` | ui-detail:C |
+| 섹션 머리 ↔ 내용 | `--seed-dimension-x3` | ui-detail:C |
+| 같은 목록 안 월 묶음 사이 | `--seed-dimension-x6` (카탈로그 밖 결정 — visual-spec `uncataloged` · 사용자 승인 `user-decision` 2026-11-03) | vis-01 |
+| 화면 아래 여백 | `--seed-dimension-spacing-y-screen-bottom` (고정 「올리기」 바가 있으면 바 높이만큼 더) | ds-spec |
+| 하단 고정 영역 | 기록함 「올리기」 한 버튼(전폭 · 브랜드 색 `brandSolid` · 모서리 `--seed-radius-r1`). 위에 `--seed-color-stroke-neutral-muted` 1px 선, 안쪽 `--seed-dimension-x3` 위 · `--seed-dimension-x4` 아래. 방문 상세 「기록함으로」도 같은 바(12-5) | cmp-04 · vis-04 |
+| 앱 머리(기록함) | 워드마크 lockup 높이 `--seed-dimension-x9`(아이콘 + 먹었지 한 덩어리) + 오른쪽 미식 지도 · 검색 · 설정 아이콘. **화면 위에 고정**(13-14). 아래 제목 줄은 이중 먹선(본문, 스크롤과 함께 올라간다) | prd 브랜드 · pv-02 · 3라운드 |
+| 시트(하단) | 위 모서리 `--seed-radius-r6`, 뒤 화면 `--seed-color-bg-overlay`, 핸들(BottomSheetHandle) | cmp-01 |
+
+## 2. 간격
+| 자리 | 토큰 | 근거 |
+|---|---|---|
+| 카드 안 썸네일 ↔ 글 | `--seed-dimension-x3` | ui-detail:B |
+| 상호 ↔ 요약 줄 · 이름 ↔ 분류 | `--seed-dimension-x1` | ui-detail:B |
+| 칩 사이 | `--seed-dimension-spacing-x-between-chips` | ds-spec |
+| 목록 한 줄 위아래 | `--seed-dimension-x3` (줄 전체가 탭 영역, 높이 `--seed-dimension-x12` 이상. 후보 줄 `--seed-dimension-x16`) | law:피츠 · ux-04 |
+| 버튼 ↔ 버튼 | `--seed-dimension-x2` | ds-spec |
+
+## 3. 타이포
+| 역할 | Text textStyle | 색 토큰 | 근거 |
+|---|---|---|---|
+| 최상위 화면 제목(기록함 · 설정) | `t8Bold` | `--seed-color-fg-neutral` | ui-detail:A |
+| 하위 화면 상단 제목 | `t5Bold` | `--seed-color-fg-neutral` | ui-detail:A |
+| 질문·소개 제목 | `t7Bold` | `--seed-color-fg-neutral` | ui-detail:A |
+| 섹션 머리 | `t6Bold` (월 머리 `t3Bold` 보조색) | `--seed-color-fg-neutral` | ui-detail:A |
+| 카드 제목(상호) | `t5Bold` — 카드 안 1순위는 하나, **최대 두 줄**(같은 이름 지점을 가르는 끝말 보존 · pv-14, 후보 줄도 동일) | `--seed-color-fg-neutral` | ui-detail:A·G |
+| 요약 줄 · 분류 · 날짜 · 안내 | `t3Regular` ~ `t4Regular` | `--seed-color-fg-neutral-muted` | ui-detail:A |
+| 거리 · 금액 · 핵심 수치 | `t4Bold`, 숫자는 tabular(자릿수 정렬) | `--seed-color-fg-neutral` | ui-detail:A·I |
+| B 순간의 큰 n번째 · 사진 위 상호 | 큰 숫자 `t8Bold`~`t10Bold` + 「번째」 `t5Bold` · 상호 `t8Bold` | 사진 위: `--seed-color-fg-neutral-inverted`(A 에서 종이색) | law:피크엔드 · pyramid-3 |
+- 3순위(보조색) 글자만으로 뜻을 전달하지 않는다. 요약 줄은 글자가 서로 달라서 구분(기능명세 §3: 색으로 구분하지 않음).
+- **상호·메뉴명은 `word-break: keep-all`** — 낱말 가운데서 줄을 바꾸지 않는다(공백에서만 줄바꿈). 시안 pv-15(상호 낱말 가운데 줄바꿈 · Minor)를 규칙으로 막는다. 시안은 고치지 않았다 — 시안과 다름, 규칙 우선 (ui-detail:G).
+- 제목 마지막 한두 글자만 넘어가면 위반 — 폭·배치를 먼저 고친다. 칩·배지·버튼 라벨은 한 줄 (ui-detail:G).
+
+## 4. 색
+| 용도 | 토큰 | 근거 |
+|---|---|---|
+| 화면 바탕 | `--seed-color-bg-layer-default` | ds-spec |
+| 칸·칩·사진 없는 칸·보조 버튼 바탕 | `--seed-color-bg-neutral-weak` | cmp-11 |
+| 구분선 | `--seed-color-stroke-neutral-muted` | ds-spec |
+| 강조(한 화면 1~2곳: n번째 도장 · 지도 핀 · 그림 속 포인트 한 점). **브랜드 색(`--op-brand`)은 행동(채운 주 버튼)과 강조 점(도장 · 핀 · 그림 포인트)에만** — 강조 글자(가장 가까운 거리 등)는 브랜드 색이 아니라 먹 위계(`--seed-color-fg-neutral`, 굵기 `--seed-font-weight-bold` · 큰 크기)와 글자 「가장 가까워요」 로 구분한다. **글자 · 아이콘은 먹색을 유지한다**(브랜드 색 글자 금지 — 링크도 먹 밑줄). 확인 필요 상자도 제외(7). 먹색 합계 · 재방문 점은 강조 아님(pv-04) | user-decision 2026-11-03 · 2026-11-08(브랜드 메인 컬러 `#B93901`) · vis-07 · vis-09 |
+| 주 CTA | `ActionButton variant=brandSolid`(면 `--seed-color-bg-brand-solid` = `--op-brand` `#B93901`, 눌림 `--seed-color-bg-brand-solid-pressed` = `--op-brand-pressed` `#962D00`, 글자 SEED 가 `--seed-color-palette-static-white` 로 그린다 — 흰 글자 5.76:1). **사용자 결정 2026-11-08: 주 버튼(채운 버튼)이 먹색에서 브랜드 색으로 바뀐다.** SEED 의 brand 계열 의미 토큰을 `--op-brand*` 로 재배선해(4-1, 13-2 의 위험 색 재배선과 같은 방식) SEED 컴포넌트가 그대로 브랜드 색을 그리게 한다 — 옛 `neutralSolid` 자리(소개 3장째 · 스캔 시작 · 기록함 빈 상태 · 저장 · 영수증 찍기 등)가 모두 `brandSolid` 다. `neutralSolid`(먹)는 채운 버튼에 쓰지 않는다(확인 창 지우기만 `criticalSolid`) | vis-04 · user-decision 2026-11-08 |
+| **F 예외 — 기록함 「올리기」** | 기록함의 주 행동은 collection(방문 카드가 주인공)이라 F 는 곁 버튼을 `neutralWeak` 로 낮추라 하지만, **기록함 「올리기」는 채운 `brandSolid` 유지**한다. 이유: ① 기록 생성이 이 앱의 핵심 입력이고 화면 어디서나 닿아야 한다(하단 고정) ② 기록함에서 채운 버튼은 이것 하나뿐이라 우세 위계가 깨지지 않는다 ③ 브랜드 색 면이 종이 위 글자 카드와 색으로 다투지 않는다(카드는 종이 · 먹). 다른 화면에서 채운 버튼을 둘 이상 쓰지 않는다. 승인: user-decision 2026-11-03 | ui-detail:F 예외 |
+| 보조 버튼 | `neutralWeak`. 곁 행동(다른 식당 찾기)은 `neutralOutline`(`--seed-color-stroke-neutral-muted` 선 · 모서리 `--seed-radius-r1`) · 보조 이동은 `ghost` | vis-04 |
+| 위험(전체 삭제 · 방문 지우기) | 글자 `--seed-color-fg-critical`(= `--op-danger` `#BE123C` 로 재배선, 종이 위 6.18:1 — 13-2), 확인 모달 안에서만 `criticalSolid`. **면 색은 앱 전체에서 한 색**(방문 「지우기」 · 설정 「모두 지우기」 동일) + 흰 글자 6.29:1(4.5:1 이상). **브랜드 색과 확실히 구분한다**(2026-11-08): 브랜드 `#B93901` 은 주황 갈색(색상각 약 18°), 위험은 붉은 장미색(약 345°)으로 옮겼다 — 옛 `#CA1D13`(약 3°)은 브랜드와 CIELAB 색차 ΔE 14.5 · 색상각 9° 차이로 가까워 주 버튼과 헷갈릴 수 있었고, 새 값은 ΔE 33.1 · 색상각 27° 차이다. 위험 면은 확인 창 안에서만 서고 같은 창에 `brandSolid` 와 함께 놓지 않으며 글자(「지우기」)가 늘 함께 있다. 재배선은 4-1 | cmp-05 · rv-18 · user-decision 2026-11-08 |
+| 평가 3단계 | 칩 + 글자(좋음 · 보통 · 별로). 색만으로 구분하지 않음 | vis-02 |
+| 금지 | 사회적 증거·인기·추천·압박 색(빨강 배지로 독촉). 브랜드 색을 「확인 필요」 상자 · 독촉 배지에 쓰지 않는다 | prd · ux-principles.project §3 |
+| **브랜드 색 체계의 유일한 예외 — 카카오 로그인 버튼 면 (17-1, 백엔드 1단계 · 2026-11-21 재개)** | 로그인 시트의 `login-kakao` 버튼 한 곳만 카카오 공식 노랑 `--op-kakao-yellow`(#FEE500) 면 + 검정 85% 글자 `--op-kakao-label`(#262200)을 쓴다. 카카오 디자인 가이드가 색 변경을 막기 때문이다(공급자 규격 — 공식 가이드 확인 필요). **이 노랑은 이 버튼 안에서만 쓴다** — 다른 면 · 글자 · 아이콘 · 띠 · 강조에 쓰지 않고, 브랜드 색(`--op-brand` #B93901)을 이 버튼에 섞지 않으며, 이 버튼을 가리는 채운 `brandSolid` 를 같은 시트 화면에 두지 않는다(채운 버튼은 한 시트 화면에 하나 — 아래 17-5 가 화면별로 정한다). 4-2 가 자세한 값 · 4-1 표에 원시값 4개 | prd · 사용자 결정 2026-11-21 · usability:일관성(공급자 규격) |
+
+### 4-1. 브랜드 색 (A 기록장 · Custom 토큰 · 앱 정의 방식 확정)
+SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 팔레트(숯 · 크림 · 놋쇠)는 앱에 옮기지 않는다. **다크 고정 금지의 예외 한 곳(사용자 결정 2026-11-08): 영수증 촬영 camera · camera-starting 두 상태만 먹 바탕(`--seed-color-bg-neutral-inverted`)의 어두운 화면이다 — 카메라 영상 위에서 가이드 프레임이 보이게 하려는 것이고, 그 밖 모든 화면(camera-review · 카메라 불가 4상태 포함)은 종이 바탕이다 (13-16)** (다크 고정 안 씀). 결정: user-decision 2026-11-03.
+
+**앱 정의 방식** (lint-tokens 의 `brandFile` 확장에 맞춤)
+- 정의 파일은 **`src/styles/brand.css` 한 곳**. 앱에서 hex(`#RRGGBB`)는 이 파일의 `--op-…` 정의 값 자리에만 쓴다 (다른 파일의 hex 는 lint-tokens FAIL). 색 함수 · 8자리 알파 hex · 이름 색 금지 — 반투명이 필요하면 합성한 6자리 값을 따로 정의한다.
+- `design/stack.json` 에 적을 것 — **P4 가 만든다** (stack.json 은 rules-builder 편집 범위 밖이고, projectVars 는 정의 파일이 실제로 있어야 하므로 brand.css 와 함께 P4 가 만든다). `stack` 등 나머지 키는 P4 가 프로젝트 스택에 맞춰 적는다:
+```json
+{
+  "brandFile": "src/styles/brand.css",
+  "projectVars": {
+    "--op-ink": "src/styles/brand.css",
+    "--op-ink-muted": "src/styles/brand.css",
+    "--op-ink-subtle": "src/styles/brand.css",
+    "--op-paper": "src/styles/brand.css",
+    "--op-paper-weak": "src/styles/brand.css",
+    "--op-paper-weak-pressed": "src/styles/brand.css",
+    "--op-paper-strong": "src/styles/brand.css",
+    "--op-brand": "src/styles/brand.css",
+    "--op-brand-pressed": "src/styles/brand.css",
+    "--op-brand-weak-pressed": "src/styles/brand.css",
+    "--op-line": "src/styles/brand.css",
+    "--op-danger": "src/styles/brand.css",
+    "--op-danger-pressed": "src/styles/brand.css"
+  }
+}
+```
+- brand.css 는 `src/main.tsx` 에서 SEED CSS 다음에 불러온다. 선택자는 SEED 모드 규칙보다 구체적이어야 하므로 `:root[data-seed-color-mode]` 로 쓴다 (시안은 `:root[data-op-brand="a"][data-seed-color-mode]` — 앱은 브랜드가 하나라 `data-op-brand` 속성이 필요 없다).
+
+**변수 이름 · 값** (A 팔레트 + 파생색. 시안 `--op-a-X` 에서 a 를 뗀 이름, 값 동일)
+| 변수 | 값 | 역할 |
+|---|---|---|
+| `--op-ink` | #22201C | 글자 · 주 버튼 면(먹) |
+| `--op-ink-muted` | #6B655B | 보조 글자 (종이 위 5.7:1) · 파생 |
+| `--op-ink-subtle` | #8C857A | 아이콘 · 장식(글자 아님) · 파생 |
+| `--op-paper` | #FFFDF8 | 바탕(종이) |
+| `--op-paper-weak` | #F4F1EA | 칸 · 보조 버튼 · 사진 없는 칸 · 확인 필요 상자 · 파생 |
+| `--op-paper-weak-pressed` | #EBE7DE | 보조 버튼 눌림 · 파생 |
+| `--op-paper-strong` | #E2DDD1 | **켜진 이유 칩 면 전용**(16-1 · rv-r3-08, 사용자 결정 — 차가운 회색 `palette-gray-400` 대신 같은 밝기의 따뜻한 종이 톤). 종이 `#FFFDF8` 면 대비 1.33:1 · 약한 면 `#F4F1EA` 1.20:1 · 눌림 `#EBE7DE` 1.10:1 · 글자 `#22201C` 12.00:1. SEED 토큰에 다시 꽂지 않고 앱 CSS 가 이 변수를 직접 쓴다 |
+| `--op-brand` | #B93901 | **브랜드 메인 컬러**(랜딩페이지와 같음, 사용자 결정 2026-11-08). 채운 주 버튼 면 · 도장(SealStamp 테 · 글자) · 지도 핀 · 그림 속 포인트 한 점. 옛 인주 `#C8402E` 를 통합했다 — 「인주」는 도장에 찍는 브랜드 색의 이름일 뿐 별도 색이 아니다. 대비: 흰 글자 5.76:1 · 종이 `#FFFDF8` 위 5.66:1 · 종이 약한 면 `#F4F1EA` 위 5.10:1. 글자 · 아이콘에는 쓰지 않는다(먹 유지) |
+| `--op-brand-pressed` | #962D00 | 브랜드 눌림 · 파생 — 흰 글자 7.86:1 · 종이 위 7.73:1. `fg-brand-contrast`(브랜드 연한 면 위 짙은 글씨)로도 쓴다: `--op-brand-weak` 위 6.77:1 |
+| `--op-brand-weak` | #FBEBE3 | 브랜드 연한 바탕 · 파생(SEED `bg-brand-weak`) — 먹 글자 14.01:1 · 브랜드 글자 4.96:1. 종이와는 면 구분용(1.14:1)이라 글자 대비가 아닌 장식 면에만 쓴다 |
+| `--op-brand-weak-pressed` | #F6DACD | 도장 바탕(옛 인주 연한 `#F6DCD5` 자리) · 브랜드 연한 면 눌림 · 파생 — 먹 글자 12.26:1. 이 면 위에 브랜드 색 글자는 4.34:1 이라 두지 않는다 |
+| `--op-line` | #D8D0C3 | 구분선 · 점선 테두리 |
+| `--op-danger` | #BE123C | 위험 버튼(criticalSolid) 면 · 오류 글자 — 흰 글자 6.29:1 · 종이 위 6.18:1 · 약한 면 위 5.57:1. **브랜드와 별개 · 확인 모달 안 버튼에만**(rv-18). 옛 `#CA1D13` 에서 장미색 쪽으로 옮김(브랜드와 ΔE 14.5 → 33.1) |
+| `--op-danger-pressed` | #9F0E2E | 위험 버튼 눌림 · 파생 — 흰 글자 8.15:1 |
+
+**SEED 의미 토큰 재배선 (앱에서도 쓴다)** — brand.css 안에서 `--seed-color-…: var(--op-…)` 로 SEED 컴포넌트가 그대로 브랜드 색을 그리게 한다. 이 파일 밖에서 `--seed-…` 값을 덮어쓰지 않는다.
+| SEED 의미 토큰 | ← 브랜드 변수 | 용도 |
+|---|---|---|
+| `--seed-color-bg-layer-default` · `--seed-color-bg-layer-floating` | `--op-paper` | 바탕 · 떠 있는 면 |
+| `--seed-color-bg-neutral-weak` · `--seed-color-bg-neutral-weak-pressed` | `--op-paper-weak` · `--op-paper-weak-pressed` | 칸 · 보조 버튼 |
+| `--seed-color-fg-neutral` | `--op-ink` | 글자 |
+| `--seed-color-fg-neutral-muted` · `--seed-color-fg-neutral-subtle` | `--op-ink-muted` · `--op-ink-subtle` | 보조 글자 · 아이콘 |
+| `--seed-color-stroke-neutral-muted` · `--seed-color-stroke-neutral-subtle` | `--op-line` | 선 |
+| `--seed-color-bg-neutral-inverted` · `…-pressed` | `--op-ink` | 먹 면(토스트 · 촬영 화면 바탕 · 확대 표시 원). 채운 주 버튼 면이 아니다 |
+| `--seed-color-fg-neutral-inverted` | `--op-paper` | 먹 면 위 글자 · 사진 위 글자(종이색) |
+| `--seed-color-bg-brand-solid` · `--seed-color-bg-brand-solid-pressed` | `--op-brand` · `--op-brand-pressed` | **brandSolid 면**(주 버튼, 2026-11-08). 설치본 기본은 carrot-600/700(주황)이라 재배선한다 |
+| `--seed-color-bg-brand-weak` · `--seed-color-bg-brand-weak-pressed` | `--op-brand-weak` · `--op-brand-weak-pressed` | 브랜드 연한 면 — `brandWeak`·`tone=brand` 부품은 쓰지 않는다(5·7절). 재배선은 SEED 기본 주황이 새지 않게 막는 안전망 |
+| `--seed-color-fg-brand` · `--seed-color-fg-brand-contrast` · `--seed-color-stroke-brand-solid` | `--op-brand` · `--op-brand-pressed` · `--op-brand` | 같은 이유의 안전망. 앱 규칙은 브랜드 색 글자 금지(4절)이므로 이 토큰으로 글자를 그리지 않는다. 라이트·다크 모드 선택자 둘 다 같은 값(위험 색 재배선과 같은 방식) |
+| `--seed-color-bg-neutral-solid` | `--op-ink` | 진행 바 · 점 · 핀의 채움(먹) |
+| `--seed-color-bg-neutral-solid-muted` | `--op-ink-muted` | 평가 칩 · 선택된 칩의 면 |
+| `--seed-color-bg-neutral-solid-muted-pressed` | `--op-ink` | 위 면의 눌림 |
+| `--seed-color-bg-critical-solid` | `--op-danger` | criticalSolid 면. 한 색(rv-18). 흰 글자 대비 4.5:1 이상 |
+| `--seed-color-bg-critical-solid-pressed` | `--op-danger-pressed` | criticalSolid 눌림 |
+| `--seed-color-fg-critical` · `--seed-color-stroke-critical-solid` | `--op-danger` | 오류 · 위험 글자 · 아이콘 · 오류 칸 선 한 색 (13-2, Q-008) |
+| `--seed-color-palette-gray-200` | `--op-paper-weak-pressed` | 로딩 면: Skeleton 바탕 · ProgressCircle 트랙 (종이 톤, rv-13) |
+| `--seed-color-palette-gray-500` | `--op-ink-subtle` | ProgressCircle 도는 호 (rv-13) |
+- **위험 버튼 색 규칙(rv-18)**: `criticalSolid` 는 한 색이다. brand.css 가 위 두 행(`--seed-color-bg-critical-solid` · `-pressed`)을 `:root[data-seed-color-mode]` 로 재배선하고, 라이트·다크 모드 규칙 모두에서 같은 값을 준다(SEED 기본은 모드·눌림에 따라 red-600 `rgb(250,52,44)` / red-700 `rgb(202,29,19)` 로 갈려 3.76:1 이 나온다). 화면 쪽에서 `style` 로 색을 덮지 않는다. 글자는 `fg-critical-contrast`(흰) 그대로.
+- **위험 버튼 상호작용(rv-18)**: `criticalSolid` 는 hover 에서 면 색을 바꾸지 않고 `--op-danger` 를 유지한다. `:active`(눌리는 동안)에만 `--op-danger-pressed` 로 바뀐다. (구현 src/styles/app.css 에 이미 있는 처리)
+- 로딩 표현은 **Skeleton(`tone=neutral`) · ProgressCircle(`tone=neutral`)** 만 쓴다. `LoadingIndicator` 는 쓰지 않는다(seed-map 은 ProgressCircle). `tone=brand`·`magic`은 푸른/주황 계열이라 쓰지 않는다. 회색 palette 토큰 재배선은 brand.css 한 곳에서만 하고, 같은 palette 를 쓰는 비활성 면(`bg-disabled` 등)도 종이 톤이 되는 것은 의도한 결과다. 물결(shimmer)은 SEED 기본 흰색 반투명을 그대로 둔다.
+- **informative 계열은 인주로 재배선하지 않는다(먹/중립)**: `stroke-informative-solid` · `bg-informative-solid`(`-pressed`) · `fg-informative-contrast` 는 재배선 대상에서 뺀다. Callout · Badge 등 SEED 컴포넌트는 `tone: informative` 를 쓰지 않고 `tone: neutral`(종이 톤 면 `--op-paper-weak` + 먹 글씨)로 쓴다. informative 계열은 재배선하지 않는다 — SEED 기본값이 나오므로 쓰지 않는다. 도장(SealStamp · ShareCard · NotificationPreview 안의 도장)은 SEED informative 가 아니라 Custom 부품 안에서 `--op-brand`(테 · 글자) · `--op-brand-weak-pressed`(바탕)을 직접 쓴다. (user-decision 2026-11-03)
+- `brandSolid` 면이 `#B93901` 로 나오는지는 P4 가 설치된 SEED 로 다시 확인한다 — `.seed-action-button--variant_brandSolid` 는 `--seed-color-bg-brand-solid`(눌림 `-pressed`)와 흰 글자 `--seed-color-palette-static-white` 를 쓴다(설치본 `recipes/action-button.css` 확인). 값이 다르면 값이 우선이고 보고한다. 먹 면 변수(`bg-neutral-inverted`)는 토스트 · 촬영 화면 바탕에 남는다.
+- 도장 강조는 한 화면 1~2곳. 브랜드 색은 도장 밖 글자에 쓰지 않는다(user-decision 2026-11-03 → 2026-11-08 에 인주와 통합). 도장 안 글자는 도장 바탕(`--op-brand-weak-pressed`) 또는 종이(`--op-paper`) 위, 브랜드 면 위 흰 글자 5.76:1. **브랜드 색 사용처는 셋뿐**: ① 채운 주 버튼(화면당 하나) ② 도장 · 지도 핀 · 그림 속 포인트 한 점(화면 도장 합계 2 이하 — 주 버튼은 이 합계에 세지 않는다) ③ SEED 부품 기본값(위 재배선 표)이 새지 않게 하는 안전망. 선택 칩 · 진행 바 · 토스트 · 타임라인 점은 먹을 유지한다.
+- 브랜드 색은 독촉·압박 색이 아니다(위 「금지」). **「확인 필요」 안내 상자에는 쓰지 않는다** (7). 위험(`--op-danger`)과 섞어 쓰지 않는다 — 한 항목에서 오류는 위험 색, 행동은 브랜드 색으로 가른다.
+- 사진 위 글자: 사진 아래쪽 스크림(`--seed-color-palette-static-black-alpha-900` → `…-300` → 투명) 위에서 `--seed-color-fg-neutral-inverted`(종이색). 뒤로 가기 같은 사진 위 아이콘은 반투명 어두운 원 바탕(`…-alpha-700`).
+
+### 4-2. 카카오 로그인 버튼 색 — 재개 (백엔드 1단계 · 2026-11-21, 이전 폐지(quality-r1 Q-023)를 되돌린다)
+> 이력: 웹 배포 라운드에는 로그인이 「준비중」이라 카카오 노랑을 닫았다(Q-023). 1단계에서 카카오 로그인이 실제 동작하므로(결정 2026-11-21 — 1차는 카카오 하나) 공식 버튼 규격을 다시 연다. `SocialLoginButton` 은 폐지하고 `KakaoLoginButton`(Custom, 17-1)으로 대체한다. Apple · Google 버튼은 두지 않는다(추후 고려 — 구조는 막지 않는다: 그때 공급자별 가이드대로 Custom 부품을 따로 더한다).
+
+**원시값 4개 — `src/styles/brand.css` 에 정의** (앱에서 hex 는 이 파일의 `--op-…` 정의 값 자리에만 — 4-1 규칙 그대로)
+| 변수 | 값 | 역할 | 비고 |
+|---|---|---|---|
+| `--op-kakao-yellow` | #FEE500 | 버튼 면 | 카카오 공식 노랑 — **공식 가이드 확인 필요** |
+| `--op-kakao-yellow-pressed` | #F0D800 | 버튼 눌림 면 · 파생 | 공식 가이드에 눌림 값이 없어 한 단계 어둡게 파생(5% 안팎). 라벨 대비 11.1:1. **공식 가이드 확인 필요** |
+| `--op-kakao-label` | #262200 | 라벨 글자 | 검정 85% 를 노랑 면 위에 합성한 6자리 값(알파 hex 금지 — 4-1). 노랑 면 위 12.5:1 · 눌림 면 위 11.1:1. **공식 가이드 확인 필요**(글자 검정 85%) |
+| `--op-kakao-symbol` | #000000 | 말풍선 심볼 색 | 공식 리소스를 `<img>` 로 쓰면 파일 자체 색이 나와 이 변수는 안 쓰이고, 심볼을 인라인 SVG 로 넣을 때만 `fill` 로 쓴다 |
+- **재배선하지 않는다** — SEED 의미 토큰(`--seed-color-…`)에 꽂지 않는다. `KakaoLoginButton` 부품 안에서만 `var(--op-kakao-…)` 로 쓴다(`--op-paper-strong` 과 같은 방식 — 앱 전체 톤이 바뀌는 부작용 없음).
+- stack.json `projectVars` 에 네 줄을 더한다(구현자, 17-1 끝 「구현자 메모」): `"--op-kakao-yellow"` · `"--op-kakao-yellow-pressed"` · `"--op-kakao-label"` · `"--op-kakao-symbol"` 모두 `"src/styles/brand.css"`.
+- 공식 가이드 수치(**아는 범위 — 사용자가 카카오 디자인 가이드 원문과 대조 필요**): 노랑 `#FEE500` · 말풍선 심볼 검정 · 글자 검정 85% · 모서리 반경 12px(`--seed-radius-r3` = 12px 와 일치) · 버튼에 테두리 · 그림자를 더하지 않는다 · 라벨 「카카오 로그인」 계열. 높이 · 심볼 크기 · 심볼 ↔ 글자 간격은 가이드의 이미지 버튼 규격(가로 · 세로 비율)을 따르며, 앱은 CSS 버튼으로 만들기 때문에 `--seed-dimension-x13`(52) · 심볼 `--seed-dimension-x6`(24)로 둔 것이 **확인 대상**이다(17-1).
+
+## 5. 모서리 · 그림자
+**채운·윤곽 `ActionButton` 은 어디서나(창·시트·하단 바 포함) `--seed-radius-r1` 한 값**(Q-059, 13-3). 썸네일 `--seed-radius-r2` · 카드·입력·안내 상자 `--seed-radius-r3` · 큰 사진·모달 `--seed-radius-r4` · 시트 위 모서리 `--seed-radius-r6` · 칩·핸들·진행 바 `--seed-radius-full`. 그림자는 떠 있는 버튼에만 `--seed-shadow-s1` (SEED 컴포넌트 기본이면 따른다).
+
+## 6. 모션 체계 (quality-r2 — 이 절이 앱 모션의 SSOT)
+> 목적: 서비스가 살아 있는 느낌. **꾸밈 모션은 넣지 않는다** — 모든 움직임은 「무엇이 바뀌었나 · 어디로 갔나 · 눌렸나 · 기다리는 중인가」 중 하나를 알린다. 값은 설치본(`@seed-design/css` 2.9.2 `all.css` 의 `--seed-duration-*` · `--seed-timing-function-*`)에서 확인한 것만 쓴다. SEED 부품(시트 · 확인 창 · 토스트 · 버튼 · 칩)은 **기본 모션을 그대로** 두고 표에 「SEED 값」으로 올린다. 직접 두는 모션은 아래 단계 밖의 시간을 쓰지 않는다. 근거: `quality-r2` 모션 체계 제안(M1 · M2 검수) · 사용자 결정 2026-11-08(decisions.md 「모션 체계」) · ds-spec.
+
+### 6-1. 시간 단계 (SEED 길이 토큰 — 설치본 값 확인)
+| 단계 | 토큰 | 값 | 쓰는 곳 |
+|---|---|---|---|
+| 즉시 | `--seed-duration-d1` | 50ms | 눌림 바탕이 켜지는 시간 |
+| 짧게 | `--seed-duration-d2` | 100ms | 상단 구분선 · 목록 항목 나감 투명도 · 겹침 화면 교체 간격 · 토스트 사라짐(SEED) · 확인 창 닫힘(SEED) · 확인 창 어둠(SEED) · 움직임 줄이기의 투명도 대체 |
+| 작은 요소 | `--seed-duration-d3` | 150ms | 토스트 나타남(SEED) · 같은 화면 크로스페이드 · 본문 · 사진 나타남 · 눌림 복귀(SEED `--seed-duration-color-transition` · `--seed-duration-pressed-scale` 가 이 값) · 바꿔치기 전환 · 상단 바 제목 나타남 · 지도 핀 커짐 |
+| 창 · 닫힘 | `--seed-duration-d4` | 200ms | **돌아가기 전환** · 시트 닫힘(SEED) · 확인 창 열림(SEED) · 목록 펼침 · 접힘 · 하단 바 높이 변화 · 알림 카드 펼침 · 로딩 뼈대 보이기 전 기다림 |
+| 들어옴 | `--seed-duration-d5` | 250ms | **들어가기 전환** · 쪽 넘김 · 로딩 → 결과 공유 요소 · 도장 찍힘(그림 안) |
+| 큰 면 | `--seed-duration-d6` | 300ms | 시트 열림(SEED) · 뼈대 최소 표시 · 진행 100% 머묾 |
+- 닫힘은 열림보다 빠르다: 시트 300/200 · 확인 창 200/100 · 토스트 150/100(모두 SEED) · 화면 전환 250/200. 직접 두는 모션도 이 원칙을 지킨다.
+- SEED 가 자기 값을 가진 반복(Skeleton 빛 띠 1.5s · ProgressCircle 회전 1.2s)은 SEED 값 그대로이고(고치지 않는다), 앱이 직접 두는 반복(스캔선)은 ProgressCircle 과 같은 한 주기 1.2s 를 넘지 않는다(6-12).
+- **확인 창**: 창 열림 200 인데 어둠은 100(SEED)이라 어둠이 먼저 다 깔린다 — SEED 값이라 그대로 두고 결함으로 보지 않는다.
+
+### 6-2. 이징 (SEED 이징 토큰 — 설치본 값 확인)
+| 상황 | 토큰 | 값 |
+|---|---|---|
+| 들어옴 — 화면 · 겹침 · 목록 항목 · 토스트 · 쪽 | `--seed-timing-function-enter` | cubic-bezier(0, 0, .15, 1) 감속 |
+| 나감 — 돌아가기 · 닫힘 · 항목 접힘 · 하단 바 줄어듦 | `--seed-timing-function-exit` | cubic-bezier(.35, 0, 1, 1) 가속 |
+| 제자리 변화 — 색 · 크로스페이드 · 눌림 복귀 · 상단 바 교차 · 스캔선 왕복 | `--seed-timing-function-easing` | cubic-bezier(.35, 0, .35, 1) |
+| 로딩 → 결과 공유 요소 · SEED 시트 열림 | `--seed-timing-function-enter-expressive` | cubic-bezier(.03, .4, .1, 1) |
+| 진행 막대 차오름 | `--seed-timing-function-linear` | 직선 |
+| 눌림 크기 줄임(SEED 버튼 · 칩) | `--seed-timing-function-pressed-scale` | cubic-bezier(0, 0, .15, 1) — SEED 값 |
+- CSS 키워드(`ease`, `ease-in-out` 등)와 직접 쓴 cubic-bezier 는 쓰지 않는다 — 위 토큰만.
+
+### 6-3. 용도별 배정 (시간 · 이징 한 장)
+| 용도 | 시간 | 이징 | 비고 (SEED 값 표시) |
+|---|---|---|---|
+| **눌림** 바탕 켜짐 | d1 | `enter` | 눌린 순간(`:active` · `[data-active]`) 즉시 — 6-10 |
+| 눌림 복귀 | d3 | `easing` | SEED 값(`color-transition`) |
+| **작은 요소** — 크로스페이드 · 본문/사진 나타남 · 핀 커짐 · 바 제목 | d3 | `easing` (나타남은 `enter`) | 투명도 · 색 중심. 이동은 `--seed-dimension-x1`~`x2` 이하 |
+| **창 / 닫힘** — 돌아가기 · 목록 접힘 · 하단 바 높이 | d4 | `exit` | 열림은 같은 시간 `enter` |
+| 확인 창 | 열림 d4 · 닫힘 d2 · 어둠 d2 | `enter-expressive`(열림) · `exit` | SEED 값 |
+| **전환 / 시트** — 들어가기 | d5 | `enter` | 6-4 |
+| 시트 | 열림 d6 · 닫힘 d4 · 어둠 같은 시간 | `enter-expressive`(열림) · `exit` | SEED 값. 어둠 `enter` / `exit` |
+| **토스트** | 나타남 d3 · 사라짐 d2 | `enter` · `exit` | SEED 값 — 13-4(예전 d4 는 고쳤다: SEED 150 으로 통일) |
+
+### 6-4. 화면 전환 두 가지 (+ 바꿔치기)
+화면 id 가 바뀌는 이동은 **이력 동작이 종류를 정한다** — 이력에 새 칸이 쌓이면 들어가기, 이력을 뒤로 감으면 돌아가기, 칸을 바꿔 끼우면(replace) 바꿔치기. 그래서 화면 전환이 뒤로 가기가 가는 곳과 늘 맞는다.
+| 종류 | 언제 | 움직임 | 시간 · 이징 |
+|---|---|---|---|
+| ① 들어가기 | 이력이 쌓이는 이동 — 기록함 → 방문 상세 · 지도 · 검색 · 설정 · 근처 · 식당 상세 · 고치기 · 영수증 · 등록 확인 / 영수증 촬영 default → camera → camera-review | 새 화면이 오른쪽에서 밀려 들어오고, 앞 화면은 왼쪽으로 **화면 폭의 1/4** 밀리며 어두워진다(어둠 `--seed-color-bg-overlay-muted`, 같은 시간에 0 → 1) | **d5 250ms · `enter`** |
+| ② 돌아가기 | `<` · 브라우저/제스처 뒤로 · `camera-close` · `retake-photo` | ①의 정확한 반대 방향(앞 화면이 오른쪽으로 나가고 아래 화면이 왼쪽에서 제자리로 돌아오며 밝아진다) | **d4 200ms · `exit`** — 닫힘이 열림보다 빠르다 |
+| ③ 바꿔치기 | 같은 위계로 칸을 바꿔 끼움(replace) — 등록 확인 → 방문 상세(저장 뒤 도착) · 영수증 결과에서 방문 고르기/붙인 뒤 도착 · camera → camera-unavailable · 「이 사진 쓰기」 → loading | 이동 없이 새 화면이 투명도로 나타나며 앞 화면이 같은 시간에 사라짐(크로스페이드) | **d3 150ms · `easing`** |
+- **저장 뒤 도착**(영수증 결과 → 방문 상세, 등록 확인 → 방문 상세, 영수증 붙이기 뒤): 이력 동작을 따른다. 등록 확인은 방문 상세로 replace(Q-045) → 바꿔치기. 방문 상세에서 시작한 영수증(result-for-visit)이 붙인 뒤 방문 상세로 돌아오면 이력을 감으므로 돌아가기. 새 칸이 쌓이면 들어가기. 코드는 라우터 액션(PUSH · POP · REPLACE)을 `data-nav="push|pop|replace"` 로 전환 직전에 `<html>` 에 단다.
+- **영수증 촬영 단계**: default → camera → camera-review 는 들어가기, 되돌아오는 것(`<` · 닫기 · 다시 찍기)은 돌아가기, 실패한 camera 를 unavailable 로 replace 하는 것과 「이 사진 쓰기」 → loading 은 바꿔치기. 셔터 → camera-review 는 6-13 순서(번쩍임이 끝난 뒤 들어가기).
+- **구현 권장**: View Transition API(`document.startViewTransition`) — 전환 직전에 위 `data-nav` 값을 정하고 `::view-transition-old(root)` · `::view-transition-new(root)` 에 위 움직임을 건다. 상단 고정 바 · 하단 고정 바는 화면과 함께 움직이지 않는다(각자 같은 모양이라 바뀌지 않는 부분은 제자리 — `view-transition-name` 을 따로 준다).
+- **상단 바 이름(`vt-top-bar`)은 떠나는 바와 도착하는 바가 같은 종류일 때만 붙인다**(rv-r2-46). 종류는 상단 바 variant + 검색 칸 유무로 가른다. **검색 화면의 도착 바(검색 칸 바)는 제자리에 두지 않는다** — 기록함 바(로고 · 아이콘 줄)와 검색 칸 바는 종류가 달라 이름을 붙이지 않고, 본문과 함께 움직인다(들어가기 · 돌아가기 모두). 바 안 모양이 다른데 한 덩어리로 겹쳐 바뀌는 잔상(rv-r2-46)이 제자리 이득보다 크다. 설정 · 방문 상세 · 지도처럼 같은 종류 바끼리의 이동은 그대로 제자리다. 근거 usability:예측가능성 · rv-r2-29 · rv-r2-46
+- **지원하지 않는 브라우저**(`document.startViewTransition` 이 없음): 이동 없이 새 화면이 **d3 150ms `easing` 투명도**로 나타나는 한 가지로 대체한다(방향 신호는 잃어도 화면이 갑자기 갈아 그려지지 않는다). 기능은 막지 않는다. 움직임 줄이기 설정(6-14)도 같은 대체를 쓴다(d2).
+- **겹침 화면과 섞지 않는다**: 시트 · 확인 창 · 토스트는 6-5 이고 화면 전환 ①②③ 에 넣지 않는다.
+- **전환 중 데이터**: 응답은 전환이 도는 동안 도착하게 둔다(6-6) — 전환이 끝났는데 뼈대가 번쩍이는 일이 없게. 뒤로 가기(②)는 앞 화면을 다시 불러오지 않고 이전 값으로 그린 뒤 백그라운드에서 갱신한다(6-7).
+
+### 6-5. 겹침 화면 — 시트 · 확인 창 · 토스트 · 로그인
+| 대상 | 열림 | 닫힘 | 어둠 | 비고 |
+|---|---|---|---|---|
+| 바텀 시트(더 보기 · 고르기 · 올리기 · 로그인) | d6 · `enter-expressive` (SEED) | d4 · `exit` (SEED) | 같은 시간 · 상단 고정 바까지 덮음 | 아래에서 올라온다 |
+| **지도 핀 미리보기 시트** | d6 (SEED) | d4 (SEED) | **어둠 없음(비모달)** — `BottomSheetBackdrop` 을 그리지 않는다 | 고른 핀이 커지는 변화(d3 · `enter`)와 선택 그림자가 어둠에 묻히지 않게(Q2-013 · ref:naver · ref:walkon). 지도의 빈 곳이나 다른 핀을 누르면 시트가 닫히거나 바뀐다 |
+| 확인 창 | d4 · `enter-expressive` (SEED) | d2 · `exit` (SEED) | d2 (SEED) | 6-1 끝의 어둠 먼저 깔림은 SEED 값 |
+| 날짜 · 시각 시트(`date-sheet` · `time-sheet`, 고치기) | 바텀 시트와 같음 — d6 · `enter-expressive` | d4 · `exit` | 같은 시간 | 13-8. 확인 뒤 값 반영 → 닫힘 순서 |
+| 결과 토스트 | d3 · `enter` — 아래에서 `--seed-dimension-x2` 올라오며 (SEED 150) | d2 · `exit` 투명도 (SEED 100) | 없음 | 13-4 |
+- **로그인 시트는 화면 전환이 아니라 모달 라우트**: 주소가 바뀌어도 뒤 화면(설정)을 그대로 두고 시트만 올린다 — 뒤 설정은 **다시 불러오지도 다시 그리지도 않고** 상단 바(ScreenTopBar)가 그대로 서 있다. 닫기(닫기 · 어둠 누르기 · 끌기 · `Esc` · 브라우저 뒤로 가기)는 모두 같게 **시트 닫힘(d4)이 끝난 뒤** 주소 칸을 걷어 낸다. 시트 안 약관 링크의 문서 화면은 시트 위가 아니라 들어가기(①)로 그 위에 쌓이고, 뒤로 가면 시트가 열린 설정이 보인다. 근거: ref:seukku(ux-13) · Q2-003.
+- **겹침 화면 바꿔 띄우기**(더 보기 시트 → 지우기 확인 창): 앞 겹침이 반쯤 내려간 뒤(**d2 100ms** 지난 뒤) 다음 것을 띄운다. **어둠은 한 겹으로 이어 쓴다** — 시트의 어둠을 끄지 않고 새 창이 그 어둠을 이어받아(새 창의 어둠 나타남 모션을 건너뜀) 껐다 켜지 않는다. 내려가는 시트와 올라오는 창은 위아래로 동시에 움직이지 않는다. 근거: Q2-012.
+- **확인 창 위 토스트 층**: 13-4b.
+
+### 6-6. 로딩 표시 규칙
+| 규칙 | 값 |
+|---|---|
+| 뼈대를 보이기 전 기다림 | **200ms(d4)** — 응답이 이 안에 오면 뼈대를 보이지 않고 앞 화면(전환 중이면 도착 화면의 종이 바탕 + 상단 바 실물)을 유지한다. 처음 받는 본문은 뼈대를 보였든 아니든 **d3 150ms 투명도(`easing`)로 나타난다** — 200ms 안에 와서 뼈대가 한 번도 안 보인 경우도 같다(뒤로 가기 등 이미 있는 값으로 그리는 화면은 페이드 없이 바로, 6-7) |
+| 뼈대 최소 표시 | 한 번 보이면 **300ms(d6)** 이상 — 뼈대 깜빡임 방지 |
+| 뼈대 → 본문 | **d3 150ms 투명도(`easing`)** 로 바꾼다. 뼈대와 본문의 자리가 같아 밀림이 없다 |
+| 뼈대 모양 | 실제 행 · 구역과 **같은 열 폭 · 높이**. 화면 머리 · 상단 바 · 하단 바 · 고정 글은 로딩에도 실물(13-7 Skeleton 일치). 화면별 필수 칸은 13-7 |
+| 사진 · 그림 | 자리를 먼저 깐다: 그림 칸 바탕 `--seed-color-bg-neutral-weak` → 다 받아지면 **d3 150ms 투명도**로 나타남. 한 장씩 툭툭 나타나지 않게 한 줄의 썸네일은 같은 자리 바탕을 먼저 깔아 둔다 |
+| 첫 화면 | `html` · `body` 바탕을 `--seed-color-bg-layer-default`(종이)로 앱의 정적 CSS 맨 앞에서 건다 — 흰 → 종이색 번쩍임을 없앤다(JS 가 CSS 를 넣는 구성이면 `index.html` `<head>` 에서 브랜드 CSS 를 먼저 불러온다) |
+| 빈 화면 대기 | 검색처럼 아래가 빈 채 기다리지 않는다 — 앞 화면 유지 또는 같은 뼈대 |
+- 근거: ux-auditor M1-002 · M1-003 · M2-014 · usability:변화제시성 · Q2-001.
+
+### 6-7. 제자리 갱신 — 다시 불러오지 않고 바뀐 칸만
+1. **뼈대는 처음 불러올 때만** 보인다. 같은 화면에서 다시 받을 때(평가 · 식당 없이 두기 · 되돌리기 · 저장 뒤 갱신 · 뒤로 가기로 돌아옴)는 지금 화면을 그대로 두고(이전 값 유지 · 백그라운드 갱신) 바뀐 칸만 고친다. 상태를 `loading` 으로 되돌리지 않는다.
+2. **선택류**(평가 칩 등)는 누르는 즉시 반영하고(낙관적 갱신) 저장에 실패하면 이전 값으로 되돌리며 토스트로 알린다.
+3. 바뀐 덩어리만 **크로스페이드 d3 150ms · `easing`**. 하단 바 높이 변화는 **d4 200ms · `exit`** 로 접는다.
+4. **되돌리기**: 토스트를 먼저 내리고(d2 100ms) **그 뒤** 상태를 바꾼다 — 사라지는 토스트가 새로 생긴 버튼을 덮지 않게. 되돌린 결과가 화면에 보이면 「되돌렸어요」 토스트를 띄우지 않는 13-4 규칙은 그대로.
+5. 움직임 줄이기(6-14)에서도 **뼈대 깜빡임이 없어야 한다** — 이 규칙의 핵심은 움직임이 아니라 다시 불러오기 금지다.
+
+### 6-8. 목록 항목 들어옴 · 나감 (고치기의 메뉴 줄)
+| | 움직임 | 시간 · 이징 | 함께 할 일 |
+|---|---|---|---|
+| 들어옴(`edit-line-add`) | 투명도 + 높이 펼침 | **d4 200ms · `enter`** | 하단 바에 가려지지 않게 새 줄을 화면 안으로 스크롤(**d5 250ms**, 바 높이 + `--seed-dimension-x3` 위에서 멈춤) · **새 줄 이름 칸에 초점** |
+| 나감(`edit-line-delete`) | 투명도(**d2 100ms**) → 높이 접힘(**d4 200ms · `exit`**), 아래 줄은 접힘을 따라 올라온다 | `exit` | **접히는 동안(d4 + d1 = 250ms) 그 자리 누름을 받지 않는다** · 초점은 **다음 줄 이름 칸**(없으면 「메뉴 더하기」) · **되돌리기 토스트**(아래) |
+- **줄 지우기 되돌리기**: 줄을 지우면 결과 토스트(13-4, 되돌리기 있음 6초) 「메뉴 1줄을 지웠어요」 취지가 선다. 되돌리기를 누르면 토스트를 먼저 내리고(6-7 ④) 줄이 **같은 자리**로 펼쳐지며 돌아온다(들어옴과 같은 모션). 아직 저장 전 고치기라 기록 자체는 바뀌지 않는다. 겹침 토스트 id `edit-line-removed-toast`, 되돌리기 `result-toast-undo`, 문구 키 `screens.visit-detail.editing.edit-line-removed-toast` (ux-writer).
+- 누름 막기 · 초점 이동 · 되돌리기는 움직임이 아니라 **동작 보조**라 움직임 줄이기에서도 유지한다.
+
+### 6-9. 상단 바 전환 (Q2-007 — 13-14 의 「즉시」를 대신한다)
+- 상단 바의 바탕 · 구분선 · 제목은 스크롤 위치에 맞춰 바뀌며, 모두 이 절의 시간 · 이징을 따른다. 상태 정의는 13-14.
+| 바뀜 | 움직임 | 시간 · 이징 |
+|---|---|---|
+| 구분선(기록함 등 사진 없는 상단) | 스크롤 > 0 이 되면 선 색이 `--seed-color-bg-transparent` → `--seed-color-stroke-neutral-muted` (선 자리 1px 는 늘 있다) | **d2 100ms · `easing`** |
+| **사진 상세의 바탕 전환** (visit-detail · place-detail) | 사진 아랫면이 상단 아랫면에 닿기까지의 마지막 `--seed-dimension-x14` 구간(스크롤 연동)에서 종이 바탕 투명도 0 → 1 · 원형 바탕 1 → 0 · 아이콘이 가로로 `--seed-dimension-x2`(8) 옮겨 감(뒤로: 오른쪽 → 왼쪽, 더 보기: 왼쪽 → 오른쪽) | 스크롤 진행에 비례(시간 아님). 스크롤 연동이 어려우면 같은 세 변화를 **d3 150ms · `easing`** 교차 전환으로 대신하되 시작 시점은 같다(사진이 바 아래로 들어가기 **전**) |
+| **바 제목 나타남** (4번째 상태 · 설정 · 문서 화면) | 투명도 0 → 1 + 아래에서 `--seed-dimension-x1` 올라옴. 사라질 때는 반대 | **d3 150ms · `easing`** |
+- 시점은 **글이 투명 바 뒤로 비치기 전**이다 — 사진 상세는 사진이 바 아래로 들어가기 전에 바탕 전환이 끝난다. 바 제목은 아래 「감시 기준」 에서 정한 순간에 시작한다.
+- **감시 기준은 글자 요소다.** 큰 제목 · 식당 이름 줄을 감싼 div 의 아랫면이 아니라 **글자를 그리는 요소(Text)의 아랫면**을 `IntersectionObserver` 로 본다 — 큰 제목도 바 제목도 없는 구간이 생기지 않는다. 그 요소의 아랫면이 상단 아랫면에서 `--seed-dimension-x2` 아래에 닿는 순간 바 제목이 올라오기 시작한다(큰 제목이 아직 일부 보이는 동안 바 제목이 이어받는다).
+- 움직임 줄이기: 이동(아이콘 가로 이동 · 제목 올라옴) 없이 투명도만 **d2 100ms**. 구분선은 즉시.
+
+### 6-10. 눌림 시간표 (SEED 버튼 · 칩과 앱 클래스를 하나로)
+| 항목 | 규칙 |
+|---|---|
+| 눌린 순간 | 눌림 바탕이 **d1 50ms · `enter`** 로 켜진다(눌림 상태 `:active` · SEED 의 `[data-active]`). SEED 기본은 눌림에도 복귀와 같은 `color-transition`(d3)이라 느리게 켜진다 — 앱 CSS 에서 눌린 상태일 때만 `transition-duration` 을 `--seed-duration-d1` 로 덮는다 |
+| 뗀 뒤 복귀 | **d3 150ms · `easing`** (SEED 값 그대로) |
+| 종이 바탕 위 투명 부품(outline 칩 · 아이콘 버튼 · 텍스트 버튼 `ghost`) | 눌림 바탕 `--seed-color-bg-neutral-weak-pressed`(= `--op-paper-weak-pressed`, 종이 위에서 눈에 보이는 한 단계 진한 값). SEED 기본 `bg-transparent-pressed` 는 종이 위에서 안 보이므로 이 부품들은 앱 CSS 에서 이 토큰으로 덮는다 |
+| 크기 줄임 | **SEED 버튼 · 칩에만**(SEED 값 유지, `--seed-duration-pressed-scale` d3 · `pressed-scale`). 행 · 카드는 바탕만 바뀐다 |
+| 앱 클래스 | `.press` · `.row-press` · `.social-login` · `.notif-toggle` 도 위와 같은 시간표(켜짐 d1 · 복귀 d3 · `easing`) |
+| 누른 결과 | 시트 열기 등 누른 결과는 **다음 프레임에 바로 시작**한다(기록함 「올리기」가 눌린 뒤 100ms 넘게 변화가 없던 지연의 원인을 찾아 없앤다) |
+| 움직임 줄이기 | 바탕 색만, 즉시(전환 없음) |
+
+### 6-11. 순서 규칙 (한 동작에 움직이는 덩어리는 하나)
+1. **전환 → 내용 → 결과 토스트**: 화면을 옮긴 뒤 띄우는 결과 토스트는 도착 화면 본문이 그려진 다음(**전환 끝 + 약 100ms**, 뼈대가 있었다면 뼈대 → 본문 교체 뒤)에 나타난다. 도착 화면보다 먼저 뜨지 않는다.
+2. **하단 바 배치 → 토스트**: 토스트는 하단 바 배치가 끝난 다음 프레임에 띄운다. 토스트가 떠 있는 동안 스낵바 영역(`bottom`)에 전환을 걸지 않는다 — 바 높이 변화는 토스트가 없을 때만 따라간다. 자리 잡은 뒤 다시 움직이지 않는다.
+3. **토스트 내림 → 상태 교체**(되돌리기): 6-7 ④.
+4. **겹침 화면 교체**: 앞 겹침이 반쯤 내려간 뒤(d2) 다음 것, 어둠은 한 겹(6-5).
+5. **진행 100% 머묾 → 완료 화면**: 6-12.
+6. **도장 → 토스트**: 첫 기록 도장(d5)이 끝난 뒤 토스트(13-4c 354행 그대로). 토스트가 우선이면 도장은 정지 그림.
+7. 토스트는 방금 바뀐 내용을 덮지 않는다 — 덮을 자리면 바뀐 곳이 보이게 스크롤하거나(**d5 250ms**) 토스트를 낮춘다(13-4).
+8. **셔터 → 번쩍임 → 확인 화면**(6-13).
+
+### 6-12. 그림 파일 안 움직임 · 쪽 넘김 · 로딩 → 결과 · 진행 표시
+**그림 파일 안 움직임을 체계에 넣는다**(파일 안 CSS 는 `var(--seed-…)` 를 못 받으므로 시간은 같은 단계의 ms 값, 이징은 `ease-out` 이 아니라 같은 곡선 값을 쓴다 — 어느 단계인지 이 표가 정본):
+| 그림 | 움직임 | 단계 | 움직임 줄이기 |
+|---|---|---|---|
+| 첫 기록 도장 `visit-detail-first-saved-first-record-stamp.svg`(14-2 19행) | 위에서 `x2`(8) · 1.25배에서 찍힘 1회 | **d5 250ms · `enter`**(그림 안) | 찍힌 정지 그림 |
+| 스캔 완료 도장 `scan-done-book-stamped.svg`(5행) | 지연 **d4 200ms** 뒤 도장 **d5 250ms · `enter`** + 번짐 1회 | d4 + d5 | 찍힌 정지 그림 |
+| 위치 묻기 `nearby-ask-location-radar-bowl-pins.svg`(13행) | 동심원이 안에서 바깥으로 퍼짐 **1회**(겹마다 **d2 100ms** 간격, 겹당 **d6 300ms · `enter`**) 뒤 정지. **반복하지 않는다** — 반복은 기다리는 중(loading)에만 허용한다 | d6 | 정지(퍼진 모습) |
+| 스캔 읽는 중 `scan-loading-photo-scan.svg`(3행) | 스캔선이 위 → 아래로 지나가며 카드 한 장이 같이 넘어감 — **주기 1.2s 하나**로 통일(3.6s 주기는 쓰지 않는다), 반복 | 1.2s(ProgressCircle 주기와 같음) · `easing` | 정지(스캔선 중간 · 썸네일 1칸 찬 모습) |
+| 영수증 스캔선(CSS `.scanline`, receipt.loading) | 6% → 92% **왕복 1.2s**, 반복 | 1.2s · `easing`(키워드 `ease-in-out` 대신 토큰) | 6-14 |
+- **스캔선 모양(Q2-014)**: 선 `--seed-color-fg-neutral`(먹) 두께 `--seed-dimension-x1` 에 **바깥 `--seed-dimension-x0_5` 두께의 종이색 테두리**(`--seed-color-bg-layer-default`)를 더해 어두운 사진 위에서도 보이게 한다. 시간 · 이징은 위 값 그대로.
+- **쪽 넘김(온보딩 다음/이전)**: 새 쪽이 오른쪽에서 `--seed-dimension-x6`(24) 들어오며 투명도 0 → 1(**d5 250ms · `enter`**), 이전 쪽은 **d3 150ms** 투명도로 나간다. 다음 쪽 그림을 미리 받아 둔다(빈칸 · 반쪽 그리기 금지). 움직임 줄이기: 이동 없이 투명도 **d2**.
+- **그림 나타남**: 6-6 「사진 · 그림」. 알림 카드를 펼칠 때 처음 받는 아이콘(평가 버튼 아이콘)은 **접힌 상태에서 미리 받는다**. 알림 카드 펼침 자체는 **d4 200ms · `enter`**(지금 값 유지).
+- **로딩 → 결과(영수증 읽기)**: 읽는 중 사진이 결과의 썸네일 자리로 줄어들며 옮겨 간다(공유 요소 **d5 250ms · `enter-expressive`**), 이어서 결과 표가 투명도 0 → 1 + `--seed-dimension-x2` 위로 **d3 150ms · `enter`**. 공유 요소가 어려우면 결과 영역만 d3 투명도.
+- **진행 표시(사진 정리 진행 막대)**: 막대 폭 전환 시간을 **다시 받는 간격과 같게**(지금 700ms 간격이면 700ms) · `--seed-timing-function-linear` 로 해서 끊김 없이 차오르게 한다(0.2초 움직이고 0.5초 서는 걸음을 없앤다). 퍼센트 숫자도 같은 간격으로 건너뛰지 않고 막대와 함께 오른다. 완료 응답이 오면 막대를 100% 로 채우고 **d6 300ms 머문 뒤** 완료 화면으로 바꾼다(교체는 d3 투명도). 움직임 줄이기: 막대 폭 즉시 · 완료 교체 즉시(머묾은 유지).
+
+### 6-13. 영수증 촬영 화면 — 셔터 · 프레임 안내 (F-REC)
+| 움직임 | 규칙 | 시간 · 이징 |
+|---|---|---|
+| 셔터 눌림 | 안쪽 원이 `0.9` 배로 줄었다가 돌아온다(SEED 버튼 눌림 크기 줄임과 같은 문법) | 줄임 **d1**(`pressed-scale`) · 복귀 **d3**(`easing`) |
+| 찍힘 표시 | 영상이 그 프레임에서 멈추고(정지 프레임) 영상 위에 **종이색 면**(`--seed-color-bg-layer-default`)이 한 번 나타났다 사라진다 | 나타남 **d1 50ms** · 사라짐 **d3 150ms** · `easing` |
+| 확인 화면으로 | 번쩍임이 **끝난 뒤** camera-review 가 들어가기(①)로 들어온다. 번쩍임과 화면 전환이 동시에 돌지 않는다(한 동작에 움직이는 덩어리 하나, 6-11 ⑧) | 번쩍임 d1 + d3 뒤 d5 |
+| 프레임 브래킷 | 카메라가 켜질 때 네 모서리 브래킷이 프레임 바깥쪽 `--seed-dimension-x2` 에서 제자리로 **한 번** 조여든 뒤 정지한다. 반복하는 맥박 없음. 안내 한 줄(`camera-hint`)은 브래킷이 자리 잡은 **d2 뒤** 투명도로 나타남 | 브래킷 **d5 250ms · `enter`** · 안내 **d3 150ms** |
+| 영상 나타남 | 권한 확인이 끝나 영상이 나오면 영상이 투명도로 나타남(어두운 바탕 → 영상) | **d3 150ms · `easing`** |
+| 움직임 줄이기 | 브래킷 이동 · 셔터 크기 줄임 끔. 번쩍임 · 영상 · 안내는 투명도 **d2** | 6-14 |
+- 권한 확인을 기다리는 동안은 셔터가 눌리지 않고 안내 한 줄만 보인다(13-16).
+
+### 6-14. 움직임 줄이기 (`prefers-reduced-motion: reduce`)
+| 항목 | 규칙 |
+|---|---|
+| 이동 · 크기 변화 | **끈다** — 화면 이동 · 시트 이동 · 아이콘 이동 · 높이 펼침/접힘 · 눌림 크기 줄임 · 공유 요소 이동 · 쪽 넘김 이동 · 브래킷 조임 · 핀 커짐 · 토스트 올라옴 |
+| 투명도 변화 | **짧은 페이드는 남긴다: `--seed-duration-d2` 100ms** — 시트 · 어둠 · 토스트 · 화면 전환(③ 바꿔치기와 같은 모양) · 번쩍임 · 영상 · 안내. 전역 규칙이 페이드까지 0 으로 만들면 시트 · 토스트가 툭 나타나므로 **시간을 0.01ms 로 일괄 줄이는 전역 규칙을 쓰지 않는다**. 이동 · 크기만 끈다 |
+| 색 바뀜 | 칩 · 눌림 등 **즉시**(전환 없음) |
+| **반복 움직임** | `animation-iteration-count: 1 !important` 로 반복을 멈춘다(전역 규칙에 더한다). 부품별 정지 모습: **Skeleton** → 빛 띠를 숨긴 고정 바탕(`--seed-color-bg-neutral-weak` 면) · **ProgressCircle(회전)** → 회전 없는 고정 원호 + 곁의 「불러오는 중」 글(이미 있는 `loading-text`)이 대신 알린다 · **스캔선** → 선을 숨기고 사진 위 옅은 띠 한 장(`--seed-color-bg-neutral-weak-alpha`, 위치 이동 없음)이 d2 로 나타나 머문다(반복 맥박 없음 — 반복이라 쓰지 않는다) · **그림 파일 안 반복** → 6-12 의 정지 모습 |
+| 동작 보조 | **유지한다**: 접히는 동안 누름 막기 · 초점 이동 · 되돌리기 · 순서 규칙(6-11) · 로딩 지연/최소 표시(6-6) · 뼈대 깜빡임 금지(6-7 ⑤) |
+- 움직임이 아닌 것은 줄이지 않는다. 확인(캡처 비교본)에는 home.loading · nearby.loading · settings(진행 원) · scan.loading 을 더해 반복 움직임이 실제로 멈추는지 본다.
+
+## 7. 상태 표현
+- 모든 데이터 목록은 default · loading(Skeleton, 줄 구조 그대로) · empty(ContentPlaceholder + 사실 한 줄 + 다음 행동 한 줄 + 버튼 하나) · error(InlineBanner + 다시 시도) 를 계약대로 (screens.json). — ux-11 · ui-detail:E
+- 주 행동 우세: 상태의 주 행동이 single 이면 그 버튼이 화면에서 가장 크고 대비가 강하다. collection(목록)이면 카드가 주인공이고 올리기 같은 곁 버튼은 `neutralWeak` (ui-detail:F).
+- 앱이 정한 값은 「자동으로 정함」 Badge(`neutral`) + 곁에 「맞아요」 · 「바꾸기」 (prd 설계 원칙 4). 사진 없는 방문은 같은 크기의 빈 칸(PhotoSlot).
+- 확인 필요는 목록 위 안내 상자 한 곳에서만 알린다 (진행 바 · 탭 배지 금지 — ux-06). **상자 모양: 종이 톤 면(`Callout tone=neutral` · `--seed-color-bg-neutral-weak` = `--op-paper-weak`) + 먹 글씨(`--seed-color-fg-neutral`), 필요하면 작은 그릇/도장 모양 아이콘(먹 계열). 브랜드 색(구 인주 빨강) 면·글자·선을 쓰지 않는다** — 브랜드 색은 행동과 강조 점이고 독촉 색 금지 원칙과 맞춘다. 상자 안 행동 문구는 차분하게(「정하기」). (user-decision 2026-11-03)
+- **평가 칩(rating-chips) — SEED `Chip.Root`** (설치된 `@seed-design/react` 2.6.1 에서 확인: `Chip.Toggle` 은 없다. `ControlChip` 은 deprecated. 쓰는 것은 `Chip.Root` + `Chip.Label`). `variant=outlineStrong` · `size=medium`. 고른 상태는 칩에 `aria-pressed` 와 `data-checked` 를 함께 주고(라벨 `Chip.Label` 에도 `data-checked`) 아래 모양을 그린다. 고르기 전 칩 3개는 **모두 같은 모양으로 눌러 고를 수 있어 보이게**: 투명(종이) 바탕 + `--seed-color-stroke-neutral-muted` 선 + 글자 `--seed-color-fg-neutral`(먹, 흐리게 하지 않음). 고른 칩만 `--seed-color-bg-neutral-inverted`(먹) 면 + `--seed-color-fg-neutral-inverted` 글자. 고르지 않은 칩에 `--seed-color-bg-neutral-weak` 면 · `opacity` · `fg-neutral-muted` 글자를 쓰지 않는다(비활성처럼 보임, rv-14). 비활성(`disabled`)은 정말 못 누를 때만. 색만으로 구분하지 않고 글자(좋음 · 보통 · 별로)가 함께 있다. **이유 칩(`rating-reasons`)은 이 칩보다 한 단계 작고 가벼운 `Chip outlineWeak small` 이다 — 16절.**
+- **단독 주 행동 버튼 크기(rv-24)**: 상태의 `primaryAction` 이 `single` 이면 그 버튼은 `ActionButton size=large`(높이 `--seed-dimension-x13` = 52 · 글자 `t4Bold` 18px 계열 SEED 기본)로 **화면 맨 아래 하단 자리**(화면 아래 여백 `--seed-dimension-spacing-y-screen-bottom` 위, 전폭, 좌우 `--seed-dimension-spacing-x-global-gutter`)에 둔다. empty 상태 포함 — search.empty · register-confirm.find-place-empty 의 「검색어 지우기」도 같다. `size=medium` 이하·화면 중간 배치 금지. 면은 `brandSolid`. **예외 한 곳(Q2-031)**: `nearby.empty` 의 주 행동은 버튼이 아니라 **가장 가까운 가본 식당 한 줄**(`open-nearest-place`, 13-12 근처 행)이다 — 같은 일을 하는 버튼을 줄 아래에 또 두지 않는다(줄과 버튼이 같은 일을 하면 둘 중 하나는 군더더기). 줄이 이 화면의 유일한 눌리는 것이고 채운 버튼은 없다. (ui-detail:F · usability:일반화 가능성)
+- **같은 목적의 두 경로(F-REC, 사용자 결정 2026-11-08)**: 영수증 읽기를 시작하는 길이 둘(`take-receipt` 찍기 · `pick-receipt` 고르기 / camera-unavailable 에서는 `use-phone-camera` · `pick-receipt`)인 상태는 주 행동 정책이 collection 이다. 두 버튼은 **같은 폭 · 같은 높이로 나란히** 서고 왼쪽 = 테두리(`neutralOutline`), 오른쪽 = 채운 메인(`brandSolid`) — 채운 버튼은 화면에 하나(13-16). (ui-detail:F · usability:융통성)
+- 설정 내보내기 알림(export-toast)은 SEED `Snackbar`(면 `--seed-color-bg-neutral-inverted` = 먹, 글자 `--seed-color-fg-neutral-inverted`)로 한다. 성공 색 변형(`fg-positive` 등 초록)은 쓰지 않는다.
+- **확인 상자·알림 색은 A 팔레트 안에서만**: 모든 확인·안내 상자(예: revisit-notification.rated 의 「평가를 남겼어요」)는 `Callout tone=neutral`(종이 톤 면 `--seed-color-bg-neutral-weak` + 글자 `--seed-color-fg-neutral`)로 한다. `positive`(초록·민트) · `warning` · `critical` 면과 `informative` 는 쓰지 않는다(재배선하지 않은 SEED 색이 그대로 나옴, rv-11). 가능하면 고른 평가(좋음 등)를 함께 보인다. (이전 규칙 7의 확인 필요 상자와 같은 모양)
+- **도장 개수 — 목록·검색은 셀 기준**: 인주 도장(SealStamp)은 한 화면 1~2곳(4-1, 규칙 이미 분명). 목록형 화면(register-confirm.find-place · search.results · nearby · home 월 목록)에서는 **행/셀마다 도장을 붙이지 않는다**. 방문 수는 먹 글자(`--seed-color-fg-neutral-muted`) 「n번 방문」 텍스트로 쓰고, 도장은 화면 전체에서 가장 중요한 한 곳(예: 방문 행의 재방문 도장 최대 1~2개 또는 상세 머리)에만 쓴다. 같은 정보를 도장과 글자로 두 번 강조하지 않는다(rv-06). 도장 수는 행 수와 상관없이 화면당 2를 넘지 않는다.
+- **로그인 버튼 크기(quality-r1: 13-3 의 SocialLoginButton 세 개가 같은 크기)** — **백엔드 1단계로 대체됨(17-1: 카카오 버튼 하나 · 높이 `--seed-dimension-x13`)**: 옛 규칙 — 로그인 시트의 카카오 버튼(`KakaoLoginButton`)은 곁 버튼(Apple · Google `ActionButton`)보다 **작지 않다**. 세 버튼은 높이 `--seed-dimension-x12` · 글자 크기 같은 textStyle(`t4Bold` 등 하나)을 공유하고, 카카오가 주 행동이므로 곁 버튼의 높이·글자 크기를 카카오보다 크게 하지 않는다. 곁 버튼이 `ActionButton size=large`(높이 x13)로 더 커지면 곁 버튼을 같은 높이로 맞춘다(Custom 버튼이 작아지는 방향 금지). 카카오 면과 종이 바탕 대비가 낮으므로 시트 면과 맞닿는 곳에 `--seed-color-stroke-neutral-muted` 1px 선을 둘 수 있다 (rv-08).
+- 정보 태그(「n번째」)는 `Badge variant=weak` — 버튼처럼 보이지 않게 테두리·눌림 없음 (ui-detail:H).
+
+## 8. 주요 화면 구조 (A)
+- 기록함: 고정 상단(워드마크 x9 + 미식 지도 · 검색 · 설정, 13-14) → 이중 먹선 제목 줄(기록함 · 합계 먹색) → (확인 필요 있으면) 종이 톤 안내 상자(먹 글씨) → 근처에서 가본 곳 → 월 머리 + 방문 행(날짜 열 tabular · 타임라인 점 · 썸네일 x12 r1 · 상호 최대 2줄 · 요약 · 재방문은 인주 도장 SealStamp) → 하단 고정 「올리기」(브랜드 색 전폭 `brandSolid`, 4절).
+- 등록 확인: A 시안 그대로 — 인화 사진(테이프 · 흰 여백 · s3 그림자) + 일시·위치 원장 칸 + 후보 3줄(거리 열 x14 · 식당 최대 2줄 · 지난 방문 도장) + 「다른 식당 찾기」(neutralOutline). 후보 탭 1회가 확정, 별도 확인 버튼 없음.
+- 재방문 알림 · 보여주기 카드: 5. B 차용 규칙.
+
+## 9. Custom 사용 규칙
+- SEED 조합으로 되면 Custom 을 만들지 않는다. 등록부(`custom-registry.json`)에 없는 Custom 은 만들지 않는다 (16개 등록 — 백엔드 1단계에서 `SocialLoginButton` 을 폐지하고 `KakaoLoginButton` 을 다시 등록, 17-1. 그 밖 새 Custom 없음 — 17절의 띠 · 위험 창 틀 · 설정 줄 · 로그인 시트 상태는 모두 SEED 조합).
+- Custom 안 글자·간격은 visual-spec.json 의 hierarchy · spacing 값만, 토큰은 SEED 것만 쓴다.
+- 사진 에셋은 프로젝트가 공급한 것만(`public/assets/`). 생성·외부 URL 금지 — 없으면 PhotoSlot.
+
+## 10. A + B 순간 차용 규칙
+> 한 줄: **목록과 찾기는 기록장, 회상과 보여주기의 순간은 갤러리.** 색·글자·아이콘·도장은 항상 A 체계(종이·먹·인주, 얇은 선, 인주 도장). 다크 고정 금지.
+
+### 10-1. 화면별 어느 규칙을 따르나 (13개)
+| 화면 | 규칙 | 메모 |
+|---|---|---|
+| onboarding | A | 소개 3장 · 주 버튼 brandSolid |
+| scan | A | 진행 바 · 결과 요약 |
+| home | A | 시안 a 홈. 상호 최대 2줄 |
+| register-confirm | **B 순간 — 단 A 시안 유지** | 10-2 참조 |
+| visit-detail | A | 원장 · 영수증 표 |
+| receipt | A | |
+| search | A | 결과 행은 CandidateRow(원장 줄) |
+| place-detail | A + **보여주기 카드(share-fallback · ShareCard)만 B 순간** | 10-3 |
+| settings | A | |
+| map | A | 바탕 이름 있는 정적 지도 `/assets/2d-graphic/illustrations/map-default-static-seoul-jongno.svg`(390×900 · 지도 칸 전체를 채움 · SVG 안 글자 없음, 13-9) 위에 동네·큰길 이름 라벨과 핀(PinMarker)을 코드로 올림 (13-9, Q-014). 실제 지도 SDK 는 앱 출시 때 |
+| revisit-notification | **B 순간** | 10-3 |
+| nearby | A | PlaceRow 행 |
+| login | A | 로그인 버튼 셋 모두 준비중 한 모양(13-3) |
+| policy-document | A | 읽기 전용 문서 틀(13-10) |
+
+### 10-2. register-confirm — A 시안 유지 (B 차용 = 없음)
+- 결정: B 의 4:5 사진 + 아래 시트로 키우지 않고 A 시안(3:2 인화)을 그대로 둔다. 둘 다 근거가 있어 기본값(A 유지)을 택했다.
+- 근거: ① 이 화면의 주 행동은 후보 탭 1회(primaryAction single)라 후보 3줄이 첫 화면에 다 보여야 하는데, 4:5 로 키우면 시트가 사진 위로 겹쳐 올라와 거리 열 비교(ux-15)가 사진에 가려진다. ② A 시안이 이미 인화(테이프 · 흰 여백 · s3 그림자) + 「12번째 기록」 + 지난 방문 도장으로 피크엔드를 충족해 시안 검수를 통과했다(pv-03 해결). ③ 사진 없이 올리는 경우(스크린샷 등)는 큰 사진 칸이 빈 면이 된다.
+- 허용 범위: 사진을 키우는 변경은 「후보 3줄이 390×844 첫 화면에 모두 보임」이 지켜질 때만(이 시안은 이미 그 한계). 색은 A.
+
+### 10-3. place-detail 보여주기 카드 · revisit-notification
+- 사진을 카드 폭 가득 깔고(`--seed-radius-r4`), 아래쪽 스크림(4-1) 위에 글자를 얹는다. 큰 「n번째」(`t8Bold`~`t10Bold` 숫자 + 「번째」)는 이름 바로 위에 한 묶음(근접). 글자는 `--seed-color-fg-neutral-inverted`, 도장은 `--op-brand` + `--op-brand-weak-pressed`(Custom 부품 안에서 직접).
+- 사진이 없으면 같은 칸을 종이 면(`--seed-color-bg-layer-floating`) + 그릇 아이콘 + 인주 도장으로 — 사진 없는 방문이 빈 칸으로 보이지 않게(A 의 강점 유지). 카드 `--seed-shadow-s3`.
+- 잠금화면 알림은 **목업 틀**: 잠금화면 시계·날짜 + 배경 위에 알림 카드 1장(NotificationPreview). 카드 안은 B 순간 + A 색. (user-decision 2026-11-03)
+- 알림 화면의 평가 버튼 3개(좋음 · 보통 · 별로)는 알림을 펼친 뒤(notification-expand → notification-actions) 카드 아래에 보이며, `neutralWeak` 그대로(A). 주 행동 우세(F): 사진 카드가 주인공, 버튼은 곁.
+
+### 10-4. 사진 위 글자 · 카드 메타가 잘리지 않게 (pv-13)
+- 사진 카드 안의 메타·날짜 줄은 **잘려도 뜻이 남는 순서**로 쓴다: 뜻을 가르는 말(없음 · 못 찾음 · 별로)을 앞에, 날짜 · 부가 정보를 뒤에. 한 줄이 모자라면 줄이거나(「메뉴 없음」) 두 줄을 허용한다. 「메뉴 기록 …」 처럼 부정어가 잘려 반대 뜻으로 읽히는 구성 금지 (ui-detail:G).
+- 작은 카드 폭에서는 메타 줄을 날짜만 두고, 상태 말은 상호 줄 아래 따로 둔다.
+
+## 11. 시안과 다름 — 규칙 우선
+시안(`src/preview/`, 검수 PASS · 해시 sha256:b545d744…)은 고치지 않았다. 아래는 시안과 규칙이 다른 점이며 **규칙이 우선**한다 (P4 는 규칙을 따른다).
+| 항목 | 시안 | 규칙 |
+|---|---|---|
+| 확인 필요 상자(home) | 인주 연한 면(`informative-weak`) + 인주 강조 | 종이 톤 면(`--op-paper-weak`) + 먹 글씨. 인주 빨강 금지 (7 · 4-1) |
+| 상호 · 메뉴명 줄바꿈 | 낱말 가운데서 끊길 수 있음 (pv-15) | `word-break: keep-all` (3) |
+| 브랜드 변수 이름 | `--op-a-…`, `src/preview/brand.css`, `data-op-brand` 범위 | `--op-…`, `src/styles/brand.css`, `:root[data-seed-color-mode]` (4-1) |
+| 카카오 로그인 버튼 | 대표 화면 밖 — 시안 없음 | 로그인 버튼 셋 모두 `SocialLoginButton`(13-3). 카카오 노란 채움 폐지(4-2) |
+| 강조 글자(가장 가까운 거리 등) | 인주 빨강 글자 (`fg-informative`→`--op-brand`) | 먹 위계(`--seed-color-fg-neutral` 굵기·크기) + 「가장 가까워요」 표기. 인주는 도장에만 (4 · 4-1 · user-decision 2026-11-03) |
+| 도장(SealStamp)의 색 토큰 | `fg-informative` · `bg-informative-weak` 재배선 | `--op-brand` · `--op-brand-weak-pressed` 직접 사용 (4-1) |
+| 안내 Callout · 「자동으로 정함」 Badge(scan denied-note · place-detail fallback-note · auto-badge) | `tone: informative`(인주 연한 면) | `tone: neutral`(종이 톤 면 + 먹 글씨). informative 는 인주로 재배선하지 않는다 (4-1 · user-decision 2026-11-03) |
+| 지도 · 잠금화면 알림 | 대표 화면 밖 — 시안 없음 | 일러스트 지도 타일 · 잠금화면 목업 틀 (10-1 · 10-3) |
+| 등록 확인 후보의 지난 방문 0건 | 점선 도장 「처음」 | 도장 없이 글자 「지난 방문 없음」(`--seed-color-fg-neutral-muted`). 평가 칩 글자는 「좋음 · 보통 · 별로」 (user-decision 2026-11-03) |
+
+## 12. 웹 배포 라운드 추가 규칙 (G2 재승인 2026-11-03 반영 · 기존 규칙과 충돌하지 않게 덧붙임)
+> 새 Custom 부품 없음 — 모두 SEED 조합이다. 기존 규칙(도장 한 화면 ≤2 · 브랜드 색은 행동 · 도장 · 핀 · 그림 포인트에만 · 단독 주 행동 `large` · 위험 버튼 한 색 · 채운 버튼 화면당 하나)은 그대로이고, 아래는 그 안에서 새 요소의 모양만 정한다. 근거: `prd` · screens.json/flows.md 웹 배포 라운드 · ui-detail:F·G·H.
+
+### 12-1. 「앱 출시 준비중」 공통 dialog (`app-soon-dialog` · `app-soon-close`)
+- SEED `ContentDialog`(제목 + 설명 + 푸터). 바탕 `--seed-color-bg-layer-default` · 모서리 `--seed-radius-r4` · 뒤 `--seed-color-bg-overlay`. 모든 화면에서 같은 모양, 기능 이름만 문구 키로 바뀐다.
+- **아이콘 · 일러스트 없음.** 글자만(제목 `t5Bold` · 설명 `t4Regular` `--seed-color-fg-neutral-muted`). 안 되는 일을 장식으로 키우지 않고, 인주 · informative 색을 쓰지 않는다.
+- **제목은 공용 하나(`common.app-soon.title`)이되 로그인 창만 전용 제목**(`common.app-soon.title-login` 「로그인 준비중이에요」) — 소셜 로그인은 웹에서도 가능하고 서버 연결 전이라 막힌 것이므로 「앱 출시」 제목을 쓰지 않는다. 모양·설명·닫기는 공용 그대로(13-3 안내 창 행도 같다).
+- 버튼은 하나: `ActionButton variant=brandSolid size=large`(`--seed-dimension-x13`), 푸터 전폭, 닫기 한 가지(`app-soon-close`). 닫기 X(CloseButton) · 보조 버튼 없음 — 바깥 눌러 닫기와 Esc 는 SEED 기본.
+- 겹침 화면 안의 채운 버튼은 뒤 화면의 채운 버튼 수에 세지 않는다(뒤는 딤으로 가려진다 — 기존 delete-dialog 와 같음). login 시트 위에서 뜰 때도 시트가 아니라 한 겹 위 dialog 로 그린다.
+
+### 12-2. 「준비중」 배지 + 눌림 가능한 비활성 줄 (settings `notification-row` · `account-row` · scan `scan-all-button` · login)
+- 줄은 `ListItem`(행 높이 `--seed-dimension-x12` 이상, 줄 전체가 탭 영역 — 기존 2장 규칙). **`disabled` 속성 · 투명도(opacity) · `fg-disabled`/`bg-disabled` 를 쓰지 않는다** — 눌러서 안내가 떠야 하고 회색 palette 재배선 때문에 대비도 불안정하다. 눌림 피드백은 SEED 기본(`--seed-color-bg-neutral-weak-pressed`).
+- 「어두운 보조 색」 = 라벨 글자만 `--seed-color-fg-neutral-muted`(종이 위 5.7:1, 4.5:1 이상). 라벨 색만으로 뜻을 전하지 않는다 — 오른쪽 끝에 글자 배지 「준비중」이 함께 있다.
+- 배지: `Badge variant=outline tone=neutral size=medium`(글자 `--seed-color-fg-neutral-muted` · 테두리 `--seed-color-stroke-neutral-muted`). 한 줄, 줄 오른쪽 끝(gutter 안). 「n번째」 정보 태그(weak)·「자동으로 정함」(weak)과 모양이 달라 **상태 표시**임이 구분된다. 인주 · informative · warning 색 금지. 계정 줄도 같은 모양(눌리면 login 시트, 알림 줄은 dialog), 줄 끝에 화살표를 따로 달지 않는다(배지가 그 자리).
+- scan `scan-all-button`: 주 행동 「사진 고르기」(`brandSolid` large) **아래** 보조 줄로 같은 `ListItem` 모양. 위 `Divider`(`--seed-color-stroke-neutral-muted`)와 `--seed-dimension-x3` 간격. 주 행동보다 커지거나 채워지지 않는다(ui-detail:F).
+- login: **(quality-r1 로 대체 — 버튼마다 「준비중」 배지 + 같은 보조 색, 13-3)** 옛 규칙: 버튼마다 배지를 달지 않는다. 시트 머리 안내 한 줄 `login-note` = `Text t4Regular` · `--seed-color-fg-neutral-muted`, `sheet-title` 바로 아래 `--seed-dimension-x1`. 카카오 버튼은 공식 노랑(4-2)을 어둡게 하지 않고, Apple · Google 은 기존 `neutralOutline` 그대로(세 버튼 높이 `--seed-dimension-x12` 이상 같음, 로그인 버튼 크기 규칙 유지). 웹 login.default 는 primaryAction `none` 이라 우세 위계 충돌이 없다. **카탈로그 밖 결정으로 올림(visual-spec login.uncataloged · 사용자 승인 2026-11-03)**.
+
+### 12-3. 예시 모드 띠(`demo-banner` · `demo-exit-button`) · 끝내기 확인(`demo-exit-confirm`)
+- 띠: 화면 맨 위 고정, 높이는 안 내용(위아래 `--seed-dimension-x2`) + 아래 1px `--seed-color-stroke-neutral-muted`, 바탕 `--seed-color-bg-neutral-weak`, 모서리 없음. 왼쪽 `Text t3Regular` `--seed-color-fg-neutral`(「지금은 예시예요」 취지), 오른쪽 끝 버튼. 좌우 `--seed-dimension-spacing-x-global-gutter`. 앱 머리·화면 제목보다 위, 화면 콘텐츠를 밀어 내리며 겹치지 않는다. **화면 폭 가득 바탕 띠는 1장 「full-bleed 는 구분선만」 규칙의 예외** — visual-spec home.uncataloged(사용자 승인 2026-11-03).
+- `demo-exit-button`: `ActionButton variant=neutralOutline size=small`, 라벨 한 줄. **채운 버튼이 아니다** — 화면의 주 행동(브랜드 색 면 large)·방문 카드보다 약하다(ui-detail:F). 눌림 영역 `--seed-dimension-x12` 이상(13-6, 띠 위아래 여백 포함).
+- 확인 창(`demo-exit-dialog`): `ContentDialog`(12-1 과 같은 면·모서리). 버튼 둘, 같은 높이(`size=large`) 같은 너비로 나란히 `--seed-dimension-x2` 간격: 왼쪽 그만두기 `neutralOutline`(quality-r1 13-1) · 오른쪽 예시 끝내기 `brandSolid`. **`criticalSolid` 를 쓰지 않는다** — 지워지는 것은 방금 만든 예시이고 실제 기록은 그대로라서 위험 버튼(한 색, 실제 기록 삭제 전용)과 섞지 않는다(rv-18 유지).
+
+### 12-4. 안내 한 줄의 모양 (`first-save-note` · `export-from-note` · `local-storage-note` · `receipt-ocr-notice`)
+- 모두 7장의 안내 상자와 같은 모양: `Callout tone=neutral`(종이 톤 면 `--seed-color-bg-neutral-weak` + 먹 글씨 `--seed-color-fg-neutral`, 모서리 `--seed-radius-r3`). 같은 뜻의 안내는 같은 모양이다(일관성). 인주 · informative · warning 면·선·글자 금지, 아이콘 없음, 닫기 버튼 없음(화면을 떠나면 사라짐).
+- 글자 `t3Regular`~`t4Regular`, 한두 줄(`word-break: keep-all`, 말줄임으로 자르지 않음). 상자 위아래 간격은 앞뒤 요소와 `--seed-dimension-x3`.
+- **상자 안 짜임 (rv-q13 · 3라운드)**: 상자는 **왼쪽 장식 칸(도장 · 아이콘, 있을 때만, `flex: none`) + 오른쪽 글 칸**의 두 칸이다. SEED `Callout` 은 글 칸(`.seed-callout__content`)이 `margin-right: auto` 인 flex 아이템이라 내용 폭만 차지한다(first-saved · unmatched-first-saved 본문 폭이 149.8 이던 까닭). 앱 CSS 에서 `.seed-callout__root .seed-callout__content { flex: 1 1 0; min-width: 0; margin-right: 0 }`(클래스 둘) 로 글 칸이 **남은 폭 전부**를 쓰게 한다. 글 칸 안의 설명은 블록(13-7a). **링크**(`Callout.Link`)는 설명 아래 **새 줄** `display: block; width: fit-content; margin-top: var(--seed-dimension-x1)`, 좌우 안쪽 여백 · 좌우 음수 여백 없음 — 링크의 왼쪽 끝 = 글 칸의 왼쪽 끝 = 설명 첫 글자(링크 `x` = 글 `x`, 어긋남 0). 눌림 영역 `x12` 는 가상 요소로(13-3 「글 속 링크」). 저장 불가 상자(13-5 ①)도 같은 두 칸 · 같은 시작선이다. 검사: 같은 상자 안 설명 · 링크의 왼쪽 `x` 가 같고, 글 칸 폭 = 상자 폭 − 안쪽 좌우 여백 − 장식 칸 − 칸 사이 `gap`.
+- `first-save-note`: visit-detail(first-saved · unmatched-first-saved)은 화면 위쪽(이름 줄 아래, 다른 안내 `unmatched-note` 보다 위). scan.done-first-saved 는 결과 요약 아래·`go-home` 위. 예시 모드에서는 서지 않는다.
+- `export-from-note`: 같은 상자 안 `Callout.Link` 한 개(「기록 내보내기」 취지) — 별도 버튼이 아니어서 채운 버튼이 늘지 않는다. 눌림 영역은 `--seed-dimension-x12` 이상(13-6).
+- `local-storage-note`: settings 데이터 구역, 「기록 내보내기」(`export-data`) 위. 상시 안내이고 읽기만 한다. `receipt-ocr-notice`: **본문 안**(F-8 수정 라운드 2026-12-02 — 4문장으로 늘어 하단 바 안에서는 25% 상한을 넘겼다, 사용자 결정). receipt.default · camera-review · camera-unavailable* · camera-dismissed 는 본문의 안내 글 바로 아래(20-20), error-connection 은 오류 본문 아래(20-2) — 같은 상자 모양이다. 전송 전에 읽혀야 하므로 버튼을 누르기 전 첫 화면에 보인다(팝업·동의 체크 없음). 하단 바에는 버튼만 선다.
+
+### 12-5. 방문 상세 하단 고정 「기록함으로」(`visit-detail-done` · 행동 id `go-home-done`)
+- **서는 상태**: default · auto-decided · save-blocked · first-saved(주 행동 single `go-home-done`), unmatched · unmatched-first-saved(보조). **서지 않는 상태**: editing · editing-invalid · loading · empty(empty 는 기존 `go-home`이 주 행동). 시트 · 확인 창이 떠 있는 동안 바는 딤 뒤로 가려진다.
+- **주 행동일 때**: 1장 「하단 고정 영역」과 같은 바 — `ActionButton variant=brandSolid size=large`(`--seed-dimension-x13`) 전폭, 바 위 `--seed-color-stroke-neutral-muted` 1px, 안쪽 위 `--seed-dimension-x3`·아래 `--seed-dimension-x4`, 좌우 gutter. 이 화면의 채운 버튼은 이것 하나다.
+- **위계**: 「기록함으로」(채운 large) > 「영수증 추가」(`neutralWeak` medium) > 평가 칩(outlineStrong medium, 고른 칩만 먹 면 — 선택 상태이지 버튼이 아님) > 「맞아요」·「바꾸기」(작은 보조). 「영수증 추가」와 평가 칩은 **콘텐츠 안**에 두고 바에 합치지 않는다.
+- **영수증 추가 — 식당 빈 방문 포함 모든 상태에서 보인다 (rv-q24)**: 「식당을 정하면 영수증을 더할 수 있어요」 안내(`receipt-locked-note`)는 쓰지 않는다. `receipt-add` 는 어느 상태에서나 같은 모양 `ActionButton variant=neutralWeak size=medium`, 콘텐츠 안 메뉴 영역 아래(바에 합치지 않음), 채운 버튼이 아니다.
+  - unmatched · unmatched-first-saved: 바 안 「식당 정하기」(`brandSolid` large, 단독 주 행동) > 콘텐츠 안 「영수증 추가」(`neutralWeak` medium) > 바 안 보조 `ghost`(식당 없이 두기 · 기록함으로). 채운 버튼은 `set-place` 하나.
+  - unmatched-kept: 바 안 「기록함으로」(`brandSolid` large, 주 행동) > 콘텐츠 안 「식당 정하기」(`set-place`, `neutralOutline` medium) 위 · 「영수증 추가」(`neutralWeak` medium) 아래, 둘 사이 `--seed-dimension-x2`. 두 버튼 모두 보조이고 같은 크기이며 채운 버튼이 아니다. 순서는 식당을 정하는 길이 먼저(방문 정보를 완성하는 일), 영수증이 그다음.
+- **자리 겹침 방지**: 스크롤 영역 아래 여백 = 바 높이 + `--seed-dimension-spacing-y-screen-bottom`. 내용 마지막(같은 식당 방문 · 영수증 추가)이 바에 가려지지 않아야 한다. 바 안에는 이 버튼 하나뿐이다(unmatched 계열 제외).
+- **unmatched 계열(보조로 낮춤)**: 같은 바 안에 **위: 「식당 정하기」(`set-place`, `brandSolid` large 전폭 — 단독 주 행동 규칙 유지) · 아래: 「기록함으로」 `ActionButton variant=ghost size=medium`**, 둘 사이 `--seed-dimension-x2`. 채운 버튼은 `set-place` 하나. 바 높이가 늘어난 만큼 스크롤 아래 여백을 더한다.
+- 이동만 한다(값 확정 아님). 라벨은 이동을 말한다(ux-writer).
+
+### 12-6. 서비스 소개 다시 보기 줄 · 위치 권한 줄 (settings)
+- `replay-onboarding-row`: `ListItem` 일반 줄 — 라벨 `--seed-color-fg-neutral`(먹), 배지 없음, 「준비중」 아님. 12-2 의 어두운 줄과 한눈에 구분되게 라벨을 흐리게 하지 않는다. 행 높이 `--seed-dimension-x12`.
+- `location-permission-row`: 기존 permission-row 모양 — 라벨 먹 + 값 `Badge variant=weak tone=neutral`(허용됨 · 묻는 중 · 막힘, 글자로 구분 — 색 구분 없음). 준비중 배지 · dialog 없음. 막힘일 때만 줄 아래 한 줄 안내(`location-blocked-note` · `Text t3Regular` `--seed-color-fg-neutral-muted`, 줄과 `--seed-dimension-x1`). 사진 접근 권한 줄은 웹에서 두지 않는다.
+- settings 줄 순서(위→아래): 데이터 구역(`local-storage-note` → 내보내기 → 모두 지우기) · 권한 구역(위치 권한) · **서비스 구역**(머리 `service-section-title` → 서비스 소개 다시 보기 → 알림(준비중)) · 계정 구역(준비중). 준비중 줄은 동작하는 줄 뒤에 모아 둔다. (rv-34)
+- **서비스 구역 머리**: 다른 구역 머리와 같은 모양 — `Text t6Bold` `--seed-color-fg-neutral`, 앞 구역과 `--seed-dimension-x12`, 머리 아래 `--seed-dimension-x3`. 두 줄은 권한 구역 안에 들어가지 않고 이 머리 아래 붙는다. 머리 없는 줄을 구역 사이에 두지 않는다(근접: 구역 사이 간격 x12 는 머리가 있는 구역 사이에만 쓴다 · law:근접의 법칙). 문구 키 `screens.settings.default.service-title` — 신규, ux-writer 가 채운다.
+
+### 12-7. 사진 고르기 안내 한 줄 (`pick-hint`)
+- 대상: home.empty · onboarding.page-3 (scan.empty 의 같은 키는 별도 확인). `Text t3Regular` `--seed-color-fg-neutral-muted`, 한 줄·`word-break: keep-all`, 가운데 정렬. 박스·아이콘·배지 없음(12-4 의 상자와 구분되는 곁글).
+- 자리: 주 행동 「사진 고르기」(`start-photo-pick`) **바로 위**, 버튼과 `--seed-dimension-x2`. 버튼(브랜드 색 면 large)보다 항상 약하다 — 채운 면·눌림 모양 없음(ui-detail:F · H, writing:원칙8).
+- 눌리지 않는다(정보). 문구 키: `screens.home.empty.pick-hint` · `screens.onboarding.page-3.pick-hint`.
+- 장수에 따른 길(1장 → 식당 정하기 · 2장 이상 → 정리)은 flows 계약이다. 소개 page-3 의 「사진 고르기」는 flows F1 대로 1장이어도 scan 으로 간다 — 규칙 · seed-map 에서 바꿀 것 없음.
+
+## 13. 품질 보강 라운드(quality-r1) 규칙 — 2026-11-08 추가
+> 출시 수준 품질 보강으로 더한 규칙이다. 이 절은 앞 절을 보강하며, 앞 절과 다르게 말하는 곳은 앞 절을 같이 고쳐 두었다 (고친 곳은 15절 변경 기록). 새 Custom 은 `SocialLoginButton` 하나(`KakaoLoginButton` 을 대체)와 `SocialLoginButton` 이 쓰는 로고 에셋뿐이다. 값은 모두 SEED 토큰 이름이고 직접값(px · hex)은 쓰지 않는다. 지원 폭은 모바일 390(`mobile`) · 360(`mobile-min`)이다. 근거 태그는 이슈 번호(`Q-nnn`) + 원 태그.
+
+### 13-1. 확인 창 — 버튼 순서 · 배치 · 간격 한 규칙 (Q-007 · Q-034 · Q-041 · Q-029)
+앱의 모든 확인 창(`ContentDialog`)에 적용한다: 방문 지우기(`delete-confirm`) · 고치기 나가기(`leave-confirm`) · 기록 전체 지우기 두 장(`delete-all-confirm` · `delete-all-final`) · 예시 끝내기(`demo-exit-confirm`) · 영수증 바꾸기(`replace-confirm`) · 합계가 줄 합과 다를 때 저장 전 묻기(`total-mismatch-confirm`, 선택지 셋).
+| 항목 | 규칙 |
+|---|---|
+| 배치 | 선택지 둘이면 **가로 두 칸, 같은 너비**(`HStack`, 칸 사이 `--seed-dimension-x2`), 높이는 둘 다 `ActionButton size=large`(`--seed-dimension-x13`). 세로로 쌓지 않는다 |
+| 자리 고정 | **왼쪽 = 안전 행동**(취소 · 계속 고치기 · 계속 둘러보기 · 그만두기), **오른쪽 = 이 창이 묻는 행동**. 창마다 자리가 바뀌지 않는다 |
+| 왼쪽 모양 | `variant=neutralOutline`(선 `--seed-color-stroke-neutral-muted` 1px · 창 바탕 `--seed-color-bg-layer-default`). `neutralWeak` 는 창 바탕과 대비 1.11:1 이라 확인 창에서 쓰지 않는다 |
+| 오른쪽 모양 | **실제 기록을 지우는 창**(방문 지우기 · 기록 전체 지우기 두 장 · 식당 미정 방문 지우기)은 `criticalSolid`(한 색, 4-1). 그 밖(고치기 버리고 나가기 · 영수증 바꾸기 · 예시 끝내기)은 `brandSolid` — `criticalSolid` 는 실제 기록 삭제 전용(12-3 유지) |
+| 선택지 셋(`replace-confirm` · `total-mismatch-confirm` · `original-total-dialog`(20-7) 세 창만) | 세로로 쌓는다. **같은 순서 규칙**: 위 → 아래 = 「기록을 덜 바꾸는 실행」 `brandSolid` → 「기록을 더 바꾸는 실행」 `neutralOutline` → 「안전 행동(취소 · 계속 고치기)」 `ghost`(맨 아래, 끝자리). 칸 사이 `--seed-dimension-x2`, 칸 높이 `ActionButton size=large`(`--seed-dimension-x13`), 전폭, 라벨 한 줄(공백 제외 10자 이내). 이 세 창만 예외. 채운 버튼은 창 안에 하나(맨 위)뿐. 합계만 읽힌 영수증을 알리는 `total-only-dialog` 는 가로 두 칸 규칙을 따른다(20-7) |
+| 글자 | 제목 `t5Bold` `--seed-color-fg-neutral` · 설명 `t4Regular` `--seed-color-fg-neutral-muted`. 제목 ↔ 설명 `--seed-dimension-x2`, 설명 ↔ 푸터(첫 버튼 윗면) `--seed-dimension-x4` — Footer 위 여백 하나만 남기고 Header 아래 여백은 0 (구현 ③, rv-q15). 제목 · 설명 모두 `text-wrap: balance` + `word-break: keep-all` (한두 낱말만 다음 줄로 넘어가지 않게, 13-7) |
+| 버튼 라벨 | 한 줄. 가로 두 칸이므로 **한 칸에 7자 이내**(공백 제외)여야 360 에서 줄바꿈 없이 들어간다(창 폭 = 화면 − 좌우 `--seed-dimension-spacing-x-global-gutter`, 안쪽 여백 `--seed-dimension-x5`). 넘으면 세로로 쌓지 말고 문구를 줄인다(ux-writer) |
+| 보조 링크 | 기록 전체 지우기 두 장 · 설명 아래 `Callout tone=neutral` 한 줄 상자 안 `Callout.Link`(12-4 `export-from-note` 와 같은 모양) `export-before-delete`. 눌림 영역 `--seed-dimension-x12` 이상. 누르면 내보내기만 실행하고 창은 그대로. 채운 버튼이 늘지 않는다 |
+| 겹침 | 확인 창이 열리면 **이동 · 저장을 알리던** 결과 토스트(13-4) · 하단 고정 바는 딤 뒤로 가려지거나 닫힌다. 그런 토스트가 딤 위에 남지 않는다(Q-090). **예외(Q2-017)**: 창 안 동작의 결과(내보내기)를 알리는 토스트 하나는 창 위 토스트 층에 선다(13-4b) |
+- 예시 끝내기(12-3)의 왼쪽 「그만두기」는 `neutralWeak` 에서 `neutralOutline` 으로 바꾼다. 나머지는 12-3 대로.
+- 근거: Q-007 · usability:일관성 · law:야콥의 법칙.
+- **선택지 셋 순서 — 두 창이 같은 규칙(수정 라운드 2)**: 「기록을 덜 바꾸는 실행」이 맨 위 채운 버튼, 「더 바꾸는 실행」이 가운데 윤곽, 안전 행동이 맨 아래 `ghost`.
+  - `replace-confirm`: 「기존 메뉴에 더하기」`replace-confirm-add`(brandSolid) → 「영수증 내용으로 바꾸기」`replace-confirm-ok`(neutralOutline) → 「취소」`replace-confirm-cancel`(ghost).
+  - `total-mismatch-confirm`(visit-detail.editing-no-menu, 합계가 줄 합과 다를 때 저장 전 한 번): 「원래 합계 유지」`total-mismatch-keep`(brandSolid — 사용자가 적었던 값을 그대로 둔다) → 「줄 합으로 바꾸기」`total-mismatch-replace`(neutralOutline — 원래 합계를 지운다) → 「계속 고치기」`total-mismatch-continue`(ghost). 둘 다 `criticalSolid` 를 쓰지 않는다(실제 기록 삭제 전용이 아니다 — 원래 합계는 이 고치기에서 바뀔 뿐 방문은 남는다). 줄 합과 같으면 이 창은 뜨지 않는다. 창 제목 ↔ 설명 ↔ 푸터 간격은 위 표와 같다.
+- **구현 방법 (SEED 2.6.1 설치본에서 확인 · rv-q01)**
+  - 부품은 `ContentDialog.Root · Positioner · Backdrop · Content · Header · Title · Description · Footer` 와 `ActionButton`. `ContentDialog` 의 props 는 `size`(medium · large) 하나뿐이고 Footer 에는 방향 · 간격 props 나 slot 이 없다 — 가로 두 칸과 `--seed-radius-r1` 은 props 로 못 걸고 앱 CSS 로 건다.
+  - SEED 기본값(`@seed-design/css/recipes/content-dialog.css` · `action-button.css`): Footer = `display:flex; flex-direction:column; align-items:stretch; padding-inline:x6; padding-top:x4; padding-bottom:x6`. `ActionButton size=large` 모서리 `--seed-radius-r3`. Content 모서리 `--seed-radius-r5`. Title `t8` 굵게 · Description `t5`. Header gap `x1_5`.
+  - **원인**: 앱 규칙과 SEED 규칙이 모두 클래스 하나짜리라 선택 강도가 같고, 이길지는 CSS 가 놓인 순서로만 정해진다. 빌드 결과(`dist/assets/index-BwufOne3.css`)에서 앱의 `.confirm-dialog__footer`(위치 357573)가 SEED 의 `.seed-content-dialog__footer`(414960)보다 **앞**에 있어 SEED 가 이긴다. 측정(`VF-005`)에서 두 버튼이 세로로 쌓였고(y419 · y479), 간격 `x2` 는 앱 규칙이라 적용되지만 방향은 SEED `column` 이 이겼다 · 버튼 폭 303 은 Footer 안쪽 여백 `x6` 이 그대로임을 보인다.
+  - **구현 규칙 (순서에 기대지 않는다)**:
+    ① **배치는 SEED 부품으로 건다** — `ContentDialog.Footer` 안에 `HStack`(`gap="x2"`)을 하나 두고 그 안에 `ActionButton` 둘을 `flexGrow={1}` 로 놓는다(SEED `HStack` 은 `@seed-design/react` 가 내보낸다 — 설치본 `components/Stack` 확인. `ActionButton` 은 `flexGrow` 를 받는다). Footer 가 column · stretch 여도 자식 `HStack` 하나가 전폭으로 서서 안에서 가로 두 칸이 된다. 셋짜리 두 창은 `VStack`(`gap="x2"`)에 `ActionButton` 셋(각 전폭). 클래스 우선순위 싸움이 아니라 SEED 자신의 박스 변수라 순서와 상관없다.
+    ② **SEED 에 props 가 없는 값은 앱 CSS 를 선택자 클래스 둘 이상으로 쓴다**: 버튼 모서리(`.seed-content-dialog__content.confirm-dialog .seed-action-button { border-radius: var(--seed-radius-r1) }`) · Footer 안쪽 여백 `padding-inline x5` · 위 `x4` · Content 모서리 `--seed-radius-r4` · Title `t5Bold` · Description `t4Regular` · Header gap `x2` — 모두 `.seed-content-dialog__content.confirm-dialog …` 로 시작. (대안: `main.tsx` 가 `all.css` 대신 `all.layered.css`(`@layer seed-base` · `seed-components` 로 감싼 같은 CSS, 설치본에 있음)를 불러오면 층 밖 앱 CSS 가 항상 이긴다. 다만 모든 화면에 영향이 있어 전 화면을 다시 캡처해야 하므로 기본 구현은 ①②다.)
+    ③ **설명 ↔ 버튼 간격 = 16 으로 하나만 (rv-q15 · 3라운드)**: 지금 32 인 까닭은 SEED 기본이 Header `padding-bottom: x4`(`.seed-content-dialog__header`)와 Footer `padding-top: x4`(`.seed-content-dialog__footer`)를 **둘 다** 갖기 때문이다(설치본 `content-dialog.css` 확인). 앱 CSS 에서 `.seed-content-dialog__content.confirm-dialog .seed-content-dialog__header { padding-bottom: 0 }` 로 Header 아래 여백을 0 으로 덮는다(선택자 클래스 셋 — 규칙 ② 와 같은 방식, `padding-inline: x5` · `gap: x2` 는 그대로) 그리고 Footer 의 `padding-top: x4` 하나만 남긴다. 적용 범위는 `confirm-dialog` 클래스가 붙은 **모든 창**: 확인 창 · 준비중 창(`app-soon-dialog`) · 선택지 셋 창 · 크게 보기 창(13-15 — 사진이 Header 와 Footer 사이에 끼므로 제목 ↔ 사진 `x3` 는 사진 쪽 위 여백으로, 사진 ↔ 푸터는 Footer 위 `x4`) · 지도 위치 거부 창. 창마다 `ContentDialog.Description` 이 없는 경우(제목 + 푸터)에도 제목 ↔ 푸터는 `x4`. 확인: 모든 창에서 설명 아래 끝 ↔ 첫 버튼 윗면 = `--seed-dimension-x4`(16px) — measure.
+  - **확인**: 고친 뒤 `measure` 로 모든 확인 창에서 두 칸짜리는 두 버튼의 `y` · `width` 가 같고, 셋짜리는 `x` · `width` 가 같고 `y` 만 다르며, 채운 · 윤곽 버튼의 모서리가 `--seed-radius-r1` 인지 본다. `ActionButton` 에는 모서리 props 가 없다(`variant · size · layout · loading · color · fontWeight · flexGrow · bleed*`뿐). 새 Custom 부품은 만들지 않는다.
+
+### 13-2. 오류 · 위험 글자 색 — 한 토큰 (Q-008)
+- 오류 문구 · 위험 행동 글자 · 같은 항목의 아이콘은 **모두 `--seed-color-fg-critical`**. brand.css 가 이 토큰을 `--op-danger`(#BE123C)로 재배선한다(4-1 표에 추가). 종이(`--op-paper`) 위 6.18:1 · 종이 약한 면(`--op-paper-weak`) 위 5.57:1 로 본문 4.5:1 이상이다. 같은 이유로 `--seed-color-stroke-critical-solid`(오류 입력 칸 선)도 `--op-danger` 로 재배선한다.
+- 한 항목 안에서 글자와 아이콘의 색이 갈리지 않는다 — 더 보기 시트 「지우기」는 휴지통 아이콘도 `--seed-color-fg-critical`.
+- 위험 행동은 글자(`지우기`)가 함께 있다 — 색만으로 구분하지 않는다. 오류 문구는 `t3Regular` 이상, 칸 아래 `--seed-dimension-x1`.
+- 브랜드(`--op-brand`, 구 인주)와 위험(`--op-danger`)은 서로 다른 변수·색이다(ΔE 33.1). 오류 · 위험 자리에 브랜드 색을 쓰지 않고, 주 버튼에 위험 색을 쓰지 않는다. 근거: Q-008 · ds-spec(WCAG 대비).
+
+### 13-3. 「준비중」 요소 — 한 모양 (Q-023 · Q-024 · Q-053 · Q-059)
+앞 절(12-2 · 4-2)을 아래로 정리한다. 모든 화면의 「준비중」 요소는 같은 문법이다.
+> **백엔드 1단계(2026-11-21) 변경 — login 은 이 「준비중」 규칙(Q-023)에서 뺀다.** 로그인 시트와 settings 계정 줄(`account-row`)은 더 이상 준비중이 아니다: 「준비중」 배지 · 보조 색 라벨 · `app-soon-dialog`(로그인 전용 `title-login`) · `login-note`(준비중 안내 한 줄)를 쓰지 않는다. 아래 표의 「버튼형」 · 「로고」 행과 「로그인 시트 순서」 · 「소셜 로고 파일이 없을 때」 문단은 **옛 규칙이며 17-1 · 17-5 가 대신한다**(`SocialLoginButton` 폐지 → `KakaoLoginButton`, Apple · Google 버튼 없음, 4-2 재개). 「준비중」 규칙은 알림 줄(`notification-row`) · scan `scan-all-button` 에만 남는다. 「약관 안내」 · 「글 속 링크 눌림 영역」 · 「버튼 모서리 한 값」 문단은 그대로 유효하다(카카오 버튼의 모서리 `--seed-radius-r3` 는 공급자 규격이라 17-1 의 예외).
+| 구성 | 규칙 |
+|---|---|
+| 글자 | 라벨은 `--seed-color-fg-neutral-muted`(5.7:1). `disabled` · 투명도 · `fg-disabled` 금지 — 눌려서 안내가 떠야 한다 |
+| 배지 | 오른쪽 끝에 `Badge variant=outline tone=neutral size=medium` 「준비중」(`common.soon-badge`). 인주 · informative · warning 금지. 라벨 색만으로 뜻을 전하지 않는다 |
+| 눌림 | 줄은 `ListItem`(높이 `--seed-dimension-x12` 이상) 눌림 `--seed-color-bg-neutral-weak-pressed`. 누르면 `app-soon-dialog` 하나(계정 줄만 로그인 시트) |
+| 줄형 | settings `notification-row` · `account-row` · scan `scan-all-button`(주소 전용 상태). 줄 끝에 화살표 없음(배지가 그 자리) |
+| 버튼형 | login `login-kakao` · `login-apple` · `login-google` = Custom `SocialLoginButton`: 전폭, 높이 `--seed-dimension-x12`, 모서리 `--seed-radius-r1`, 바탕 `--seed-color-bg-layer-default` + 선 `--seed-color-stroke-neutral-muted` 1px(`neutralOutline` 모양). 왼쪽 로고 `--seed-dimension-x6`(24) → 라벨(`t4Bold`, `--seed-color-fg-neutral-muted`, 로고와 `--seed-dimension-x2`) → 오른쪽 끝 배지(안쪽 `--seed-dimension-x3`). 세 버튼 사이 `--seed-dimension-x2`. **카카오 노란 채움 · `--op-kakao-*` 는 쓰지 않는다**(4-2 폐지) |
+| 로고 | 공식 로고를 색 변경 없이 쓴다: Apple 검정 단색 · Google G 공식 4색 · 카카오 말풍선 심볼은 먹색(`--op-ink`) 단색. 셋 모두 같은 칸(24×24)에 같은 자리. 파일은 14절 17행 |
+| 안내 창 | `app-soon-dialog`(12-1, 제목은 공용 하나 — 로그인 창만 전용 `title-login`) 설명은 두 문장 이내: 앞 문장 = 안 되는 일, 뒤 문장 = **지금 되는 일**(예: 기록은 이 브라우저에 그대로 남아요). 시트 머리 · 배지와 같은 말을 되풀이하지 않는다. 닫기 하나만, 출시 소식 받기 같은 보조 행동 없음(12-1 유지). 설명 `text-wrap: balance`, 제목 ↔ 설명 `--seed-dimension-x2`, 설명 ↔ 버튼 `--seed-dimension-x4` |
+- **로그인 시트 순서**(Q-024): `sheet-title`(`t6Bold`) → `sheet-body`(가입하면 좋은 점, `t4Regular` `--seed-color-fg-neutral`, 제목과 `--seed-dimension-x1`) → `login-note`(준비중 안내 한 줄, `t3Regular` `--seed-color-fg-neutral-muted`, 본문과 `--seed-dimension-x1`) → 버튼 셋(위 `--seed-dimension-x5`) → `terms-note`(위 `--seed-dimension-x4`). 가치(sheet-body)가 준비중 안내보다 먼저 온다.
+- **약관 안내**(Q-012): `terms-note` 문장 안 「이용약관」 `terms-link` · 「개인정보 처리방침」 `privacy-link` 는 밑줄 링크(`t3Regular`, 글자 `--seed-color-fg-neutral` — 문장은 muted, 링크만 먹색 + 밑줄이라 색만으로 구분하지 않는다). 누르면 policy-document(13-10). 눌림 영역은 아래 「글 속 링크 눌림 영역」 규칙을 따른다.
+- **동의 문장 링크(pe-01 · 하나로 정함)**: `terms-note` 는 **한 덩어리 글로 둔다** — 링크를 문장 밖 버튼 줄로 빼지 않는다(문구 · 키 변경 없음). 두 링크(`terms-link` · `privacy-link`)는 문장 안 `inline` 밑줄 글자 그대로이고, 누름 높이 `--seed-dimension-x12` 는 **보이지 않는 가상 요소(`::after`)로만** 얻는다. 링크 요소에 `display: inline-block|flex` · 위아래 패딩 · `min-height` · `line-height` 를 주지 않는다(줄 높이가 부풀어 문장이 두 줄짜리처럼 벌어진 원인). 누름 영역은 줄 가운데에서 위아래로 `(x12 − 줄 높이) ÷ 2` 씩 뻗고 좌우는 글 폭 그대로. 두 링크가 서로 다른 줄에 걸리거나 위아래 이웃과 겹치면 **겹친 부분은 두 줄 사이 경계선까지만** 뻗는다(먼저 닿는 쪽 영역을 줄인다). 시트 안 다른 누름 요소(`login-kakao` 등)와도 겹치지 않는다. **측정 기준**: `terms-note` 높이 = 줄 수 × 줄 높이(`t3Regular`)로 같은 글을 링크 없이 그린 높이와 같다(pe-01 전 88 → 후 줄 수 × 줄 높이 = 36 안팎의 두 줄), 두 링크의 누름 영역 높이 ≥ `--seed-dimension-x12`, 두 영역 겹침 0.
+  - **예외 한 가지 (pe-06 · 이 문장 한정 — 위아래 두 줄에 링크가 하나씩 붙은 `terms-note`)**: 위 「줄 가운데에서 위아래로 `(x12 − 줄 높이) ÷ 2` 씩」만 따르면 두 링크가 x12 를 못 채우고 서로 부딪친다. 그래서 **줄 경계에서 한쪽으로만 뻗어 각 `--seed-dimension-x12` 를 채운다 — 앞 줄 링크(`terms-link`)는 위로, 뒷 줄 링크(`privacy-link`)는 아래로**(겹침 0 · 측정 기준은 위와 같다). 맨 아래 줄 링크의 누름 칸이 시트 바닥 여백(`--seed-dimension-spacing-y-screen-bottom`) 안에 다 들어가지 않으면 **문장 아래 여백을 모자란 만큼**(지금 `--seed-dimension-x3_5`) 더한다 — 보이는 문장 높이 · 글 시작선은 그대로이고, 시트가 그만큼(14) 높아지는 것은 허용한다(login.default · cancelled · error 공통, 시트 높이 306). 다른 화면 · 다른 문장에는 쓰지 않는다.
+- **글 속 링크 눌림 영역 (rv-q13 · 약관 · `Callout.Link` · `InlineBannerLink` · 문장 안 링크 공통)**: 눌림 영역 가로 · 세로 `--seed-dimension-x12` 는 **줄 높이와 글 위치를 바꾸지 않는 방식**으로 얻는다 — 링크 요소 자체에 위아래 패딩 · `min-height` · `line-height` 를 주지 않는다(주면 그 줄이 부풀어 상자가 커지고 줄 사이가 벌어진다). 링크를 `position: relative` 로 두고 가상 요소(`::after`)가 위아래(필요하면 좌우)로 `x12` 까지 뻗게 하거나, 같은 크기의 음수 여백과 패딩으로 상쇄한다. 링크 **좌우 안쪽 여백은 없다** — 글과 같은 줄에 붙고, 상자 · 배너 안 링크는 글 시작선(왼쪽)에 맞춘다(배너 글 시작선과 링크 시작선이 다르면 위반). 이웃 눌림 영역과 겹치지 않는다(겹치면 위쪽 요소의 눌림이 가려지지 않게 겹친 부분만 줄인다). **가로 틈 `--seed-dimension-x2` 규칙은 같은 줄에 링크 둘이 나란히 있을 때 그 둘 사이에만** 적용한다(링크와 문장 글자 사이에는 적용하지 않는다).
+- **소셜 로고 파일이 없을 때(17행 · 사용자가 공식 SVG 를 직접 넣는다)**: `SocialLoginButton` 은 로고 자리를 비워 두지 않는다 — 파일이 없으면 로고 칸(`--seed-dimension-x6`)과 로고 ↔ 라벨 간격(`--seed-dimension-x2`)을 함께 접고 **라벨 글자만 버튼 가운데에 맞춘다**(배지는 오른쪽 끝 그대로). 파일이 있으면 위 「버튼형」 모양. 한 시트 안에서 세 버튼이 섞이지 않게(어떤 것은 로고, 어떤 것은 글자만) 보이지 않도록, 세 파일 중 하나라도 없으면 **세 버튼 모두 글자만 가운데**로 그린다. 다른 이미지로 대신 채우지 않는다.
+- **버튼 모서리 한 값**(Q-059): 면 · 윤곽이 있는 모든 `ActionButton`(solid · weak · outline, 창 · 시트 · 하단 바 안 포함)은 `--seed-radius-r1`. 입력 칸 · 안내 상자 · 카드는 `--seed-radius-r3`(5절). `ghost` 는 면이 없어 해당 없음. `SocialLoginButton` 도 r1.
+- 브랜드 변수 정리: `--op-kakao-yellow` · `--op-kakao-label` 은 폐지(4-2) — brand.css · stack.json 에서 삭제한다. 앱 출시 때 login.default 를 single `login-kakao` 로 되돌리면 카카오 공식 색 규칙을 다시 연다(사용자 결정 필요 — 지금은 닫음).
+
+### 13-4. 결과 토스트 `result-toast` — 위치 · 위계 · 하단 바와의 관계 (Q-020 · Q-077 · Q-090)
+| 항목 | 규칙 |
+|---|---|
+| 부품 | SEED `Snackbar`(`variant=default`) 앱 전역 `SnackbarRegion` 하나. 기존 `export-toast` 도 같은 규칙으로 통일한다(`result-toast` 의 한 종류) |
+| 면 · 글자 | 면 `--seed-color-bg-neutral-inverted`(먹) · 결과 문장 `t4Regular` `--seed-color-fg-neutral-inverted`. 초록 등 성공 색 · 아이콘 없음(`SnackbarPrefixIcon` 쓰지 않음 — 그려지지 않는 문제도 같이 없앤다) |
+| 되돌리기 | `result-toast-undo`(`SnackbarActionButton`) 오른쪽 끝, 글자 `t4Bold` `--seed-color-fg-neutral-inverted`(종이색 — **브랜드 색이 아니다**), 눌림 영역 `--seed-dimension-x12` 이상. 되돌린 결과가 화면에 보이면 따로 토스트를 띄우지 않는다. 되돌릴 수 없는 `delete-all-done-toast` 는 되돌리기 없음 |
+| 구현 주의 — 브랜드 재배선 (rv-r2-04) | 규칙은 그대로다: 되돌리기 글자는 `--seed-color-fg-neutral-inverted`(종이색). SEED 브랜드 재배선(`--seed-color-*brand*` → `--op-brand*`, 4절)은 **`bg-brand-solid` 계열 면에만** 닿아야 하고 `SnackbarActionButton` 글자 색을 바꾸지 않는다. 재배선 범위를 `:root` 전체 의미 토큰이 아닌 brand 토큰 이름에 한정하고, 완료 뒤 측정으로 되돌리기 글자 색 = `fg-neutral-inverted`, 토스트 면 위 대비를 확인한다 |
+| 좌우 | `SnackbarRegion` 좌우를 `--seed-dimension-spacing-x-global-gutter` 로 둔다 — 띠 폭이 본문 폭과 같다(왼쪽 선이 본문과 맞는다) |
+| 세로 위치 | **화면 아래**. 하단 고정 바가 있는 화면은 **바 윗면 + `--seed-dimension-x3`** 위(`SnackbarAvoidOverlap` 로 바 높이를 피한다) — 주 행동 버튼을 가리지 않는다. 바가 없는 화면은 `--seed-dimension-spacing-y-screen-bottom` 위 |
+| 위계 | 토스트는 화면의 주 행동보다 약하다: 버튼처럼 채우지 않고(먹 면이지만 **가로 높이는 한두 줄**), 주 행동 버튼과 겹치지 않는다. 이동 · 저장을 알리는 일반 결과 토스트는 확인 창 · 시트 위에 서지 않는다(열리면 즉시 닫힘). 창 안 동작의 결과 토스트만 예외(13-4b). 한 번에 하나 — 새 토스트가 이전 것을 바꾼다 |
+| 시간 | 되돌리기 있음 6초 · 없음 4초(`llm-inferred`), 포인터가 올라가 있거나 포커스가 있으면 멈춘다 |
+| 접근성 | `role=status` · `aria-live=polite`. 되돌리기는 키보드로 닿는다 |
+| 모션 (Q2-004 · Q2-011 — 6절 체계와 하나) | 아래에서 `--seed-dimension-x2` 올라오며 나타남 **`--seed-duration-d3`(150ms, SEED 값) + `--seed-timing-function-enter`**, 사라짐 `--seed-duration-d2` + `--seed-timing-function-exit` 투명도(SEED 값). 예전의 d4(200ms)는 SEED 값과 달라 고쳤다 — 앱 규칙과 SEED 부품이 같은 시간이다. 움직임 줄이기 설정이면 이동 없이 `--seed-duration-d2` 투명도 |
+| 순서 · 자리 (Q2-004) | ① 도착 화면 본문이 그려진 뒤(전환 끝 + 약 100ms)에 나타난다 ② 하단 바 배치가 끝난 다음 프레임에 띄우고, 떠 있는 동안 스낵바 영역 `bottom` 에 전환을 걸지 않는다(자리 잡은 뒤 다시 움직이지 않는다) ③ 되돌리기: 토스트를 먼저 내린(d2) 뒤 상태를 바꾼다 ④ **방금 바뀐 내용을 덮지 않는다** — 붙인 영수증 표처럼 토스트 자리가 바뀐 곳과 겹치면 바뀐 곳이 토스트 윗선 위에 보이게 스크롤하거나(d5) 토스트를 낮춘다. 6-11 |
+| 종류(8 + 내보내기 + 줄 지움) | place-set · place-changed · left-unmatched · edit-saved · delete-done · keep-without-place · receipt-attached · delete-all-done (flows.md 「결과 토스트」 표) + 내보내기(`export-toast`, 성공 한 종류 · 실패 한 종류 — 13-4b) + 메뉴 줄 지움 `edit-line-removed-toast`(되돌리기 있음, 6-8). 문장은 모두 「~했어요」 결과 한 줄 |
+
+#### 13-4a. 한 줄 알림 `result-note` (「되돌렸어요」) (pc-44)
+되돌리기로 방문이 없어져 사진 고르기 전 화면(기록함 등)으로 돌아왔을 때 서는 알림. **토스트와 같은 부품 · 같은 자리 · 같은 면**(`Snackbar variant=default`, 13-4 전부 적용)이되 **되돌리기 버튼이 없다**(되돌리기의 되돌리기 없음). 문장 한 줄 `t4Regular`, 4초. 새 부품 · 새 색 없음 — 토스트의 「되돌리기 없음」 변형일 뿐이다. 문구 키 `common.toast-undone`.
+
+#### 13-4b. 내보내기 결과 토스트와 확인 창 위 토스트 층 (Q2-017 — 옛 pc-53 「링크 자리가 내보냈어요 줄로 바뀜」 폐지)
+**모든 「기록 내보내기」 링크는 어디서나 같은 일을 한다**: 설정으로 이동하지 않고 그 자리에서 바로 내려받고 결과 토스트(`export-toast`)를 띄운다. 자리: 설정 `export-button`(`export-data`) · 첫 기록 안내 `export-from-note`(visit-detail.first-saved · unmatched-first-saved · scan.done-first-saved) · 저장 불가 안내 `blocked-export-link`(visit-detail.save-blocked) · `error-export-link`(home.error) · 전체 지우기 확인 창 안 `export-before-delete`(settings.default).
+| 항목 | 규칙 |
+|---|---|
+| 부품 · 모양 | 13-4 와 같은 SEED `Snackbar variant=default`(먹 면 · `t4Regular` · 아이콘 없음). **문구는 한 종류**(`common.toast.exported`, 성공) + 실패 한 종류(`common.toast.export-failed`). 화면마다 따로 쓰지 않는다 |
+| 링크 모양 | 누른 뒤에도 링크는 그대로다(모양 변화 · 진행 원 · 「내보냈어요」 줄 바뀜 없음). 다시 누를 수 있고 새 토스트가 이전 것을 바꾼다 |
+| 실패 | 실패 토스트가 서고 링크는 그대로 남아 다시 누를 수 있다. 어느 경우에도 지우기 버튼은 막지 않는다(두 번 확인하는 사용자의 결정) |
+| 시간 | 성공 4초 · 실패 6초(읽을 시간, `llm-inferred`), 되돌리기 없음. 포인터/포커스가 있으면 멈춤(13-4) |
+| **확인 창 위 토스트 층** (`export-before-delete-toast`) | 확인 창이 열린 채 `export-before-delete` 를 누르면 토스트는 **창 위, 어둠(딤) 위**(쌓임 순서 `5`, 13-14) 화면 아래에 선다. 창과 겹치지 않는 자리(화면 아래 `--seed-dimension-spacing-y-screen-bottom` 위 — 하단 바는 딤 뒤로 가려져 피할 것이 없다)이고 창은 그대로 남는다. 토스트가 창의 포커스를 가져가지 않는다(포커스 가둠 유지). 알림 영역은 창과 같은 층(포털)에 두고 `role=status` · `aria-live=polite` 를 유지해 창 바깥 비활성화(inert)에 읽기가 막히지 않게 한다 — 구현 확인(prototype-builder) |
+- 이 토스트는 13-4 의 「확인 창 위에는 서지 않는다」 규칙의 **유일한 예외**다: 창 안 동작의 결과이므로 창과 함께 보여야 한다. 창을 닫으면 토스트는 자기 시간만큼 남는다.
+- 겹침 화면 6칸(contract): home.error `export-now-toast` · visit-detail.save-blocked `export-now-toast` · visit-detail.first-saved / unmatched-first-saved `export-note-toast` · scan.done-first-saved `export-note-toast` · settings.default `export-before-delete-toast`(+ 기존 `export-toast`) — 모두 `waitFor: export-toast`.
+- 실패 상태 캡처(pc-61): visit-detail.save-blocked-export-failed 의 겹침 `export-failed-toast`(여는 조작 = `blocked-export-link` 클릭, 내려받기 실패는 시나리오가 고정)가 실패 토스트 모양을 보인다. 여섯 자리 실패 모양은 같다(위 표). 실패 토스트 id `export-failed-toast`, 성공은 `export-toast`.
+- 문구 키는 한 종류로 모은다: `common.toast.exported` · `common.toast.export-failed`(새 키). `screens.settings.default.export-before-delete-done` · `-failed` · `-retry`(옛 줄 바뀜 키)는 쓰지 않는다.
+
+#### 13-4c. `first-save-note` 안내 줄과 결과 토스트가 같이 뜰 때 (pc-46)
+- 안내 줄(`first-save-note`)은 **화면 안(위쪽)에 남는 줄**이고 토스트는 **아래에 잠깐** 서는 것이라 자리가 겹치지 않는다: 안내 줄은 12-4 대로 이름 줄 아래, 토스트는 13-4 대로 하단 바 위. 서로 밀지 않고 한쪽이 다른 쪽을 가리지 않는다.
+- 첫 기록 토스트(`place-set-toast` 등)는 **한 줄 짧은 문장**(한 줄에 들어가도록 — 360 에서도 두 줄이 되지 않게)이고 안내 줄과 같은 말을 되풀이하지 않는다. 토스트가 사라진 뒤에도 저장 위치는 `first-save-note` 로 읽힌다.
+- 스크롤로 안내 줄이 보이지 않는 위치에서도 토스트는 항상 하단 바 위에 고정이다. 안내 줄이 토스트 아래로 내려가 가려지는 일이 없도록 안내 줄은 화면 위쪽(첫 화면 안)에 둔다.
+- 첫 기록 도장 모션(14절 19행)은 토스트와 동시에 시작하지 않는다 — 도장 모션이 먼저 끝난(`--seed-duration-d5`) 뒤 토스트가 나타나거나, 둘 중 토스트가 우선이면 도장은 정지 그림으로 둔다(6-11 ⑥).
+
+### 13-5. 저장 막힘 경고 · 안내 상자의 위계 (Q-006 · Q-065 · Q-030)
+안내는 세 단계로 구분하고, 한 화면에서 같은 단계를 둘 이상 쌓지 않는다.
+| 단계 | 모양 | 쓰는 곳 |
+|---|---|---|
+| ① 경고(데이터 손실) | `InlineBanner variant=neutralWeak`(종이 톤 면, 경고 면 색 금지 — 7절) + 경고 아이콘 하나(SEED 아이콘 중 경고 표시, 이름은 P4 가 설치된 아이콘 패키지에서 확인) + **글 칸(아이콘 오른쪽, 안의 모든 줄이 같은 시작선)**: ① 제목 `t4Bold` `--seed-color-fg-critical`(결과 중심 「기록을 저장하지 못하고 있어요」 — 원인을 단정하지 않는다) → ② 본문 `t3Regular` `--seed-color-fg-neutral`(잃는 것 + 할 일, 제목 아래 `--seed-dimension-x1`) → ③ 도움 줄 `t3Regular` `--seed-color-fg-neutral-muted`(원인 후보 + 해결 한 가지, 본문 아래 `--seed-dimension-x2`) → ④ `InlineBannerLink` 「지금 내보내기」(`t3Bold` + 밑줄 `--seed-color-fg-neutral`, 도움 줄 아래 `--seed-dimension-x2`, 새 줄, 눌림 `--seed-dimension-x12` 는 13-3 가상 요소 방식) | home.error · visit-detail.save-blocked 의 `blocked-banner` 만 |
+| ② 안내 상자 | `Callout tone=neutral`(12-4) | `first-save-note` · `export-from-note` · 확인 필요 묶음 · `local-storage-note` 등 |
+| ③ 곁글 | `Text t3Regular`~`t4Regular` `--seed-color-fg-neutral-muted`, 상자 없음 | `unmatched-note`(식당을 정하면 얻는 것) · `pick-hint` 등 |
+- ①의 자리: 안내 영역의 **맨 위**. home 은 제목 줄 아래 · 확인 필요 상자 위(경고가 있어도 확인 필요 상자는 띠 아래에 그대로 둔다). visit-detail 은 제목 묶음(배지 · 제목 · 일시) 바로 아래 — 다른 안내와 같은 자리이며 사진과 제목 사이에 서지 않는다. 구성은 위 ① 표의 네 줄(제목 · 본문 · 도움 줄 · 링크) 순서 그대로이고 문구는 content 키로만 둔다.
+- **저장 불가 안내의 위계 (3라운드)**: 한눈에 읽는 순서는 **제목(굵기 + 경고색 + 경고 아이콘) > 링크(굵은 밑줄 — 이 상자에서 유일하게 누르는 것) > 본문 > 도움 줄(가장 약한 muted)**. 경고색은 **제목과 경고 아이콘 하나뿐**이다(본문 · 도움 줄 · 링크는 먹 계열 — 한 상자에 경고색이 둘 이상 쌓이지 않는다). 채운 면 버튼은 두지 않는다(화면의 주 행동 우세 7절 유지: home 은 「올리기」, visit-detail 은 「기록함으로」). 링크는 글 칸 맨 아래라 도움 줄을 읽은 사람이 바로 행동할 수 있다. 같은 화면에 ② 안내 상자(`first-save-note` 등)가 있으면 그 상자가 아래, 이 경고가 위다(같은 단계 두 번 쌓지 않음).
+- **링크 동작 (사용자 결정 2026-11-08)**: 「지금 내보내기」는 설정으로 이동하지 않고 **그 자리에서 기록 파일을 바로 내려받는다**(링크 이름 = 동작). 내려받기를 시작하면 내보내기 토스트(`common.toast.exported` 한 종류, 13-4b)를 띄우고 링크는 그대로 둔다(다시 누를 수 있다). 실패하면 실패 토스트(`common.toast.export-failed`)가 서고 링크는 그대로다.
+- 식당 미정 방문(Q-065): `unmatched-note` 는 상자가 아니라 ③ 곁글로 제목 묶음 아래에 둔다(unmatched · unmatched-first-saved · unmatched-kept 공통). 그래서 unmatched-first-saved 의 상자는 `first-save-note` 하나뿐이다.
+- 같은 사실을 배지 · 제목 · 안내에서 되풀이하지 않는다(Q-030): 「확인 필요」 보기(`home.needs-check`)에는 행 배지를 달지 않는다 · 앱바 제목과 본문 제목이 같은 물음이 아니다(등록 확인 앱바 = 자리 이름) · 한 화면의 날짜는 한 곳 · 합계 「전체 n건」은 빈 기록함에서 숨긴다 · 메뉴 표 머리 첫 칸은 섹션 제목과 다른 낱말.
+
+### 13-6. 터치 영역 최소 44 (Q-016 · Q-036 · Q-038)
+- 누를 수 있는 모든 것의 **눌림 영역은 가로 · 세로 모두 `--seed-dimension-x12`(48) 이상**이다 (44 이상을 SEED 간격 토큰으로 충족 — `x11` 은 없고 `x10`=40 은 모자란다). 눈에 보이는 크기가 작아도(`size=small` · 아이콘 · 칩 ×) 투명 패딩으로 눌림 영역을 채운다.
+- 이웃한 눌림 영역은 겹치지 않고 사이를 `--seed-dimension-x1` 이상 둔다.
+- **눌림 영역을 채우느라 보이는 줄 높이 · 상자 크기 · 글 시작선을 바꾸지 않는다** — 링크 · 작은 아이콘은 가상 요소나 음수 여백으로 넓힌다(13-3 「글 속 링크 눌림 영역」, rv-q13). **예외 하나(pe-06)**: 로그인 시트 동의 문장(`terms-note`)만 맨 아래 링크의 누름 칸이 들어갈 자리로 문장 **아래 여백**(`--seed-dimension-x3_5`)을 더한다 — 보이는 줄 높이 · 글 시작선은 바꾸지 않고 시트 높이만 14 늘어난다(13-3 「동의 문장 링크」 예외, 17-1).
+- 대상: `Callout.Link` · `InlineBannerLink` · 약관 링크 · 칩 ×(`recent-delete`) · 입력 칸 지우기 ×(검색 · 식당 찾기) · 줄 지우기(`edit-line-delete`) · 더 보기 · 뒤로 가기 · 핀(`PinMarker`) · 알림 접기 · 페이지 점 · `demo-exit-button`(12-3 의 `x10` 을 `x12` 로 올린다) · `export-from-note` 링크(12-4).
+- **링크만으로 중요한 행동을 두지 않는다**: `nearby.no-location` 의 「위치 허용하기」는 글 속 링크가 아니라 안내 상자 아래 전폭 버튼(`ActionButton variant=neutralOutline size=medium`, 눌림 `--seed-dimension-x12`)이다. 링크가 글 폭을 좁히지 않도록 글은 상자 폭 전체를 쓴다.
+
+### 13-7. 360px 대응 (Q-029 · Q-037 · Q-051 · Q-028)
+기준 폭: 390(`mobile`), 최소 360(`mobile-min`). **전환 지점은 화면 폭 390 미만 하나**만 쓴다(한 진입이 폭에 따라 배치를 바꾸는 반응형). 360 에서도 가로 스크롤 · 글자 잘림이 없다.
+| 항목 | 규칙 |
+|---|---|
+| 줄바꿈 | **앱 전체 공통 처리 한 곳 — 13-7a**(글 요소는 블록 + `keep-all` + `balance`, 두 문장 안내는 문장마다 줄, 짧은 끝말은 앞 낱말과 묶음). 제목 · 설명 · 안내 · 확인 창 · 빈 상태 본문 모두 `word-break: keep-all` + `text-wrap: balance`(세 줄 이하), 긴 본문은 `text-wrap: pretty`. **마지막 줄에 한두 낱말만 남거나 「수 있어요」 「있어요」 「한 / 방문」처럼 구 가운데서 꺾이면 위반** — 문구를 줄이기 전에 폭 · 링크 위치를 먼저 고치고, 그래도 안 되면 ux-writer 에게 의미 단위로 끊어 달라고 돌려보낸다 |
+| 버튼 폭 | 하단 주 행동 · 곁 버튼은 전폭(좌우 `--seed-dimension-spacing-x-global-gutter`). 가로 두 칸 버튼(13-1)은 한 칸 라벨 7자 이내. 라벨은 한 줄, 글자가 버튼 양끝에 닿지 않게 안쪽 좌우 `--seed-dimension-x2` 이상 |
+| 안내 상자 | 상자 안 링크는 글 아래 줄로 내려 글이 상자 폭을 다 쓴다. **글 칸은 남은 폭 전부(`flex: 1 1 0; min-width: 0`)이고 링크 시작선 = 글 시작선**(12-4 「상자 안 짜임」, rv-q13). 상자 글은 `text-wrap: balance` |
+| 사진 비율 | 방문 상세 `visit-photo` 는 390 에서 4:3, **360(폭 390 미만)에서 16:10** — 사진 높이를 낮춰 합계 줄이 첫 화면 안에 들게 한다. 등록 확인 인화 · 식당 상세 사진도 같은 전환 지점을 쓴다 |
+| 하단 바 | 어느 상태에서도 **버튼 하나**(편집 중 「저장」만, 취소는 상단 뒤로 가기 + leave-confirm). 높이 = 버튼 `--seed-dimension-x13` + 위 `--seed-dimension-x3` + 아래 `--seed-dimension-x4` = 360 에서도 같다. unmatched 계열(12-5)만 보조 버튼이 하나 더 있어 두 줄 |
+| 바 윗경계 | 바 바로 위에 바탕색(`--seed-color-bg-layer-default`) → 투명 그라데이션 높이 `--seed-dimension-x5`. 스크롤되는 글자가 바 아래로 반쯤 잘려 보이지 않게 한다. 확인 창이 떠서 바가 숨겨질 때 본문 영역의 아래 잘림도 함께 푼다(조각이 남지 않게) |
+| 본문 아래 여백 | 하단 바가 있으면 `바 높이 + --seed-dimension-spacing-y-screen-bottom`(12-5) — 마지막 줄 · 입력 칸이 바에 가려지지 않는다. 오류 칸으로 스크롤할 때는 바 높이만큼 위에 멈춘다 |
+| 소개 3장 | 그림 자리(`intro-visual`) 높이는 세 장이 같다(`ImageFrame`, 폭 = 콘텐츠 폭, 비율 4:3, `--seed-radius-r4`). 제목은 세 장 모두 같은 y 에서 시작. 순서: 그림 → 제목 → 설명(무엇을 하나) → 안심 상자(`Callout tone=neutral`) → 페이지 점 → 주 행동 (Q-050 · Q-051) |
+| Skeleton 일치 | 로딩 뼈대는 실제 화면과 **같은 자리 · 같은 크기 · 같은 개수**다(Q-028): 앱 머리 · 제목 줄 · 월 머리 줄 · 타임라인 선과 점 · 하단 「올리기」 바 등 고정 요소는 로딩에도 실물로 자리를 지킨다. 방문 상세 뼈대는 사진 4:3(360 에서 16:10) → 배지 → 제목 → 일시 → 메뉴 표 3줄 순. 뼈대 위에 별도 글 줄을 두지 않는다(「불러오고 있어요」는 `aria-label` 로만). 등록 확인 로딩은 올린 사진과 촬영 일시 원장 칸을 그대로 보이고 후보 행 모양(거리 열 · 상호 두 줄 · 지난 방문 열)만 뼈대로 둔다. **화면별로 빠지기 쉬운 칸(Q2-001, 6-6)**: 기록함 = 「근처에서 가본 곳」 줄 자리 · 월 머리 · 타임라인 선과 점(360 에서 1·4·7행 시작선이 어긋나지 않게) / 근처 = 썸네일 `--seed-dimension-x14`(56, 48 아님) · 두 줄 글 · 거리 열 · 정렬 줄 실물, 행 간격은 실제 행과 같다 / 검색 = 날짜 열 · 월 머리 · 필터 자리 / 방문 상세 = 한 줄 평가 · 메뉴 표 머리 · 하단 바 자리 / 등록 확인 = 올린 사진 · 일시 원장 칸 · 질문 제목 실물 / 지도 로딩 = 안내 한 줄 / 로그인 시트 = 시트 높이가 기본 시트와 같고 핸들이 뼈대와 겹치지 않으며 버튼 셋 자리만 뼈대 |
+
+#### 13-7a. 줄바꿈 공통 처리 — 앱 전체 한 곳에서 (3라운드 · rv-q12 · q04 · q63 · q64 · q65)
+- **원인(설치본 확인)**: ① `text-wrap: balance` 는 **블록 요소**에서만 동작하는데 SEED `Text` 는 기본이 `span`(inline)이고 `Callout.Description` · `ContentDialog.Description` 도 inline 이라 `keep-all` + `balance` 클래스가 걸려도 먹지 않았다. ② `.seed-content-dialog__content` 는 `word-break: break-all` 을 직접 건다. ③ 준비중 창에만 문장 나눔이 들어가 다른 자리는 그대로였다. 화면마다 style 로 고치지 않고 **공통 클래스 · 공통 부품 한 곳**에서 처리한다(화면별 `keep-all` 인라인 금지).
+- **① 글 요소는 블록 + 공통 줄바꿈**: 앱의 모든 글(제목 · 설명 · 안내 · 빈 상태 본문 · 확인 창 설명 · Callout 글)은 한 공통 클래스(예: `.copy`) 또는 공통 부품 `Copy`(= SEED `Text` 에 `as="p"`) 를 거친다. 규칙: `display: block; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance`(한~세 줄 글) · 3줄 넘는 긴 본문(처리방침 문서 · 긴 설명)은 `text-wrap: pretty`. 글이 한 줄을 넘을 수 있는 자리에 인라인 `span` 을 쓰지 않는다. SEED 글 부품은 공통 CSS 한 블록에서 클래스 둘 이상 선택자로 한꺼번에 블록화한다: `.seed-callout__content :is(.seed-callout__title, .seed-callout__description)` · `.seed-content-dialog__content :is(.seed-content-dialog__title, .seed-content-dialog__description)` · `.seed-inline-banner__root :is([class*="__title"], [class*="__description"])` — 모두 `display: block` 과 위 줄바꿈 규칙. `Callout.Description` 의 SEED `::after` 공백 두 칸(`content: "  "`)은 블록에서 줄 끝 공백이라 영향이 없다.
+- **② 두 문장 이상 안내는 문장마다 줄**: 확인 창 설명 · 준비중 창 · Callout · 빈 상태 본문 · 안심 상자 · 설정 안내 상자 · 약관 안내는 문장 단위로 `display: block`(`.copy-sentence`)으로 나눈다. 나누는 일은 **공통 부품 `Sentences`(content 문자열을 마침표 · 물음표 · 느낌표 뒤 공백에서 나눠 `.copy-sentence` 로 그린다) 한 곳**에서 한다 — content.json 문구는 한 줄 그대로 두고, 문구 속에 줄바꿈 문자를 넣지 않는다. 각 문장은 자기 안에서 `balance`. 문단이 여럿인 문서 본문(처리방침)은 문단 단위 `pretty` 만.
+- **③ 짧은 끝말은 앞 낱말과 묶는다**: 마지막 줄에 한 낱말(「봅니다」 「있어요」)이나 구 가운데 꺾임(「쓸 수 / 있어요」)이 생기지 않게, `Sentences` 가 각 문장의 **끝에서부터 낱말을 모아 공백 제외 6자 이상이 되면 멈추고(최대 3낱말 · 10자), 그 묶음을 `white-space: nowrap` 인 `.nowrap` span 으로 감싼다**(예: 「쓸 수 있어요」 · 「동의한 것으로 봅니다」의 끝 「것으로 봅니다」). 문장이 한 낱말뿐이거나 묶음이 문장 전체면 묶지 않는다. 문장 끝이 링크(`terms-link` 등)이면 링크 자체가 끝 묶음이다. `&nbsp;` 를 content 에 넣지 않는다(문구는 content.json 그대로).
+- **④ 확인 창 · 시트의 `break-all` 덮기**: 기존 rv-10 블록(`.seed-content-dialog__content` · `.seed-bottom-sheet__content` …에 `word-break: keep-all`)을 유지한다.
+- **⑤ 예외**: 한 낱말이 폭보다 긴 경우(이메일 · 주소)만 `overflow-wrap: anywhere` 를 공통 클래스 `.copy--anywhere` 로 준다. 상호 · 메뉴명은 3절 규칙(`keep-all`, 최대 두 줄)이 우선.
+- **확인(measure)**: 고친 뒤 아래 자리를 390 · 360 으로 다시 캡처하고 줄 수(높이)와 마지막 줄을 본다 — scan.default 단계 2 · onboarding.page-3 · visit-detail.auto-decided · unmatched(360) · nearby.no-places · settings.app-soon-notification(360) · login 약관(390) · visit-detail.editing-no-menu(360) · settings.delete-all-confirm(390) · place-detail.share-fallback(390) · settings 안내 상자. 합격: 마지막 줄이 한 낱말이 아니고(낱말 2개 이상 또는 첫 줄 길이의 1/3 이상), 구(「수 있어요」 「것으로 봅니다」) 가운데서 줄이 꺾이지 않는다.
+
+### 13-8. 눌림 신호 · 정보 표시 구분 · 입력 칸 (Q-036 · Q-038 · Q-070 · Q-062)
+| 대상 | 규칙 |
+|---|---|
+| 눌러서 이동하는 줄 | 오른쪽 끝에 `›`(chevron, `--seed-color-fg-neutral-subtle`): 설정의 동작하는 줄(서비스 소개 다시 보기 · 처리방침 · 이용약관) · 검색의 식당 결과 줄 · 핀 시트의 방문 행 · 근처 행(거리 열 오른쪽) · 후보 행(등록 확인 · 식당 찾기). 「준비중」 줄은 배지가 그 자리라 `›` 없음(13-3). 읽기만 하는 줄(버전)은 `›` 도 눌림 면도 없다 |
+| 후보 행 누름 | 누른 행은 눌림 면 `--seed-color-bg-neutral-weak-pressed` + 행 오른쪽에 `ProgressCircle tone=neutral`(작게)로 진행 표시. 요청 중 다른 행 누름은 무시(`aria-disabled`, 모양은 바꾸지 않는다 — 투명도 금지) |
+| 정보 칩 | 눌리지 않는 메뉴 칩(식당 상세 `menu-chip`)은 `Badge variant=weak tone=neutral`(작은 면 · 테두리 없음 · 눌림 없음). `Chip` 은 눌러서 고르는 것(평가 · 최근 검색어)에만 (ui-detail:H) |
+| 날짜 · 시각 칸 (방문 고치기 `edit-date-field` · `edit-time-field`, 2026-11-08 SEED 교체) | SEED **`FieldButton`**(높이 `--seed-dimension-x12` · 모서리 `--seed-radius-r3` · 선 `--seed-color-stroke-neutral-muted`, 지금 TextField 모양과 같은 자리 · 크기)이다. 오른쪽 끝 달력 · 시계 아이콘(`--seed-color-fg-neutral-subtle`), 칸 전체가 눌림 영역, 글자는 값(날짜 · 시각)이고 비면 안내 글. **브라우저 기본 입력을 투명하게 덮는 방식(`.native-picker`)을 쓰지 않는다.** 누르면 `BottomSheet`(아래 표)가 열린다 — testid 칸 `edit-date-input` · `edit-time-input`, 겹침 id `date-sheet` · `time-sheet` |
+| 날짜 시트 `date-sheet` | `BottomSheet`(위 모서리 `--seed-radius-r6`, 핸들) → 제목 `t5Bold` → SEED **`DatePicker`**(한 달 · `selectionMode=single` · `locale=ko-KR` · `weekStartsOn=0` · `constraints=[dateOnOrBefore(오늘)]` 로 **오늘 이후 막기**) → 하단 「확인」(`ActionButton variant=brandSolid size=large` 전폭, 위 `--seed-dimension-x3` 아래 `--seed-dimension-x4`, testid `date-sheet-confirm`). 고른 날은 시트 안에서만 바뀌고 **확인을 눌러야 칸에 반영**된다. 닫기(`BottomSheetCloseButton`) · 어둠 누름 · Esc 는 값을 바꾸지 않는다. 시트 안 채운 버튼은 확인 하나(뒤 화면의 채운 버튼은 딤 뒤라 세지 않는다, 12-1). 열림 d6 · 닫힘 d4 는 SEED 값(6-5) |
+| 시각 시트 `time-sheet` | 같은 시트 틀. 제목 → SEED **`TimePicker`**(휠 3열: 오전·오후 / 시 / 분, `locale=ko-KR`, 값은 24시간 `{hour, minute}`) → 「확인」(`brandSolid large`, testid `time-sheet-confirm`). 반영·닫기 규칙은 날짜 시트와 같다 |
+| 피커 색 · 모양 (설치본 `css/recipes/date-picker.css` · `time-picker.css` · `wheel-picker-public.css` 확인) | **선택색은 브랜드 색이 아니라 SEED 레시피대로 먹이다**: 선택일 면 `--seed-color-bg-neutral-inverted` + 글자 `--seed-color-fg-neutral-inverted`(평가 칩의 선택 상태와 같은 규칙 — 선택은 먹, 브랜드 색은 행동·강조 점에만, 4절). **오늘** = 둥근 연한 바탕 `--seed-color-bg-neutral-weak`. **막힌 날짜**(오늘 이후) = 글자 `--seed-color-fg-disabled`, 눌러도 반응 없음(투명도 쓰지 않음). **요일 머리** = 한국어(일~토, `locale=ko-KR`) 글자 `--seed-color-fg-neutral-subtle`, 시트 면 `--seed-color-bg-layer-floating`. 시각 휠은 선택 띠 `--seed-color-bg-neutral-weak` · 선택 글자 `--seed-color-fg-neutral` · 나머지 `--seed-color-fg-disabled`. 눌림 바탕은 종이 위에서 보이게 `--seed-color-bg-neutral-weak-pressed`(6-10). 날짜 접근성 이름(`ariaLabels`)은 content 키 |
+| 지금보다 늦은 시각 막기 (rv-r2-07 · V5B-002, 수정 라운드 2) | **방문 일시는 지금보다 미래일 수 없다.** 날짜가 오늘이면 지금 이후 시각을 고를 수 없다. 설치본 `react-time-picker` d.ts 를 확인했다: `TimePicker` 에는 최소 · 최대 시각 제약 props 가 **없다**(`disabled` · `minuteStep` · `locale` · `value` 뿐) → 시트에서 막지 못하므로 **「확인」(시트 반영) · 「저장」 때 시각 칸 오류**로 막는다. ① 시각 시트에서 「확인」을 눌렀을 때 날짜가 오늘이고 고른 시각이 지금보다 늦으면 값은 칸에 반영되되 칸 아래에 Field 오류(`FieldButton` invalid · 13-2 오류 색 · 오류 문장 `t3Regular`, 칸과 `--seed-dimension-x1`)를 세우고 저장을 막는다(editing-invalid 상태, 12-1 저장 막힘 규칙과 같음) ② 시트 안에는 오늘일 때만 도움 글 한 줄(`time-sheet-future-note`, `t3Regular` `--seed-color-fg-neutral-muted`, 휠 아래 · 확인 위)로 미리 알린다 ③ 날짜를 바꿔 오늘이 아니게 되거나 시각을 지금 이전으로 고치면 오류가 **즉시 사라진다**(13-11) ④ 「오늘」과 「지금」은 **기기 현지 시간** 기준이다(UTC 로 자르지 않는다 — rv-r2-08, 날짜 시트의 `dateOnOrBefore(오늘)` 와 같은 현지 날짜 함수 하나를 공유한다). 문구 키 `screens.visit-detail.editing-invalid.error-time` · `screens.visit-detail.editing.time-sheet-future-note` | prd · usability:사전방지성 · usability:정확성 |
+| 입력 칸 지우기 | `TextField` 에 글자가 있으면 오른쪽 끝 `×`(`TextFieldSuffixIcon`, 눌림 `--seed-dimension-x12`). 누른 뒤 포커스는 칸에 남는다(바로 다시 입력). 검색 · 식당 찾기에 적용. 아래 「검색어 지우기」 큰 버튼은 빈 결과 상태의 주 행동으로 남는다 |
+| 최근 검색어 | 칩 오른쪽 `×`(`ChipSuffixIcon`, `recent-delete`) 하나 지우기, 머리 줄 오른쪽 `recent-clear-all` = `ActionButton variant=ghost size=small` 「모두 지우기」. 용어는 「지우기」로 통일. **보이는 알약은 SEED `Chip` medium 높이**이고 × 의 눌림 영역 `--seed-dimension-x12` 는 알약 밖으로 번지지 않는 투명 패딩이다(알약이 × 눌림 칸까지 커지지 않는다). 360 에서 칩 셋이 두 줄로 넘어가 「최근 기록」을 밀어내지 않게 칩 안 글자 ↔ × 사이를 줄인다 (Q2-024) |
+| 자동으로 정함 버튼 | `Callout tone=neutral`(`auto-note`) **안 아래쪽**에 「맞아요」 `confirm-auto` · 「다른 식당으로 바꾸기」 `change-button` 을 같은 모양(`neutralOutline size=medium`) · 같은 너비로 나란히(`--seed-dimension-x2` 틈). 안내 상자 밖으로 떨어뜨리지 않는다. 여전히 둘 다 채운 버튼이 아니다 |
+| 한 줄 평가 칩 위치 | 메뉴가 있는 방문에서도 평가 칩(`rating-chips`)은 **식당 이름 묶음 안**(배지 · 이름 · 일시 아래, 메뉴 표 위)에 서서 첫 화면에서 누른 결과가 보인다 (Q-092) |
+| 눌림 모션 (Q2-008) | 누르는 순간 `--seed-duration-d1` 로 눌림 바탕이 켜지고 뗀 뒤 `--seed-duration-d3` 로 돌아온다 — SEED 버튼 · 칩과 앱 `.press` · `.row-press` 가 같은 시간표(6-10). 종이 위 투명 부품은 눌림 바탕이 `--seed-color-bg-neutral-weak-pressed` |
+
+### 13-9. 정적 지도 바탕 (Q-014 · Q-079 · Q-080) — map 화면은 19절(카카오맵)이 대체한다 (2026-11-24)
+> 사용자 결정 2026-11-08: 이름 있는 **정적 지도**로 교체. 실제 지도 SDK 는 앱 출시 때.
+- `MapCanvas` 바탕은 `public/assets/2d-graphic/illustrations/map-default-static-seoul-jongno.svg`(14절 22행). 길 · 블록 · 하천 · 공원이 종이 톤으로 그려진 **글자 없는** 바탕 위에, 동네 · 큰길 이름은 **코드 레이어의 `Text`** 로 올린다 — 동네 `t2Bold` · 큰길 `t2Regular`, 색 `--seed-color-fg-neutral-muted`, `word-break: keep-all`, 라벨끼리 · 핀과 겹치지 않는다(핀이 위). 이름 글자는 content 키(`screens.map.default.map-label-*`)로 둔다. 핀 좌표는 라벨이 가리키는 실제 위치와 맞춘다.
+- **지도 크기 — 지도 칸 전체를 채운다 (rv-q07)**: 바탕 SVG 는 **viewBox 390×900 한 장**(세로로 더 긴 한 장. 같은 블록을 위아래로 이어 붙이는 반복은 쓰지 않는다 — 이음매가 보인다). 위 640 구간의 큰길 · 블록 · 하천 · 공원은 그대로 두고, 640~900 구간을 같은 문법(종이 톤 두 면, 큰길 굵기 · 블록 간격 · 하천 흐름 이어짐)으로 이어 그린다. 지도 칸은 상단 앱바 아래부터 하단 바 윗면까지이고 화면 높이 844 를 넘지 않으므로, 폭에 맞춰 늘린 그림 높이(= 칸 폭 × 900/390: 390 에서 900 · 360 에서 약 831)가 두 폭 모두 칸보다 크다.
+  - **배치**: `MapCanvas` 안에 「지도 판」 상자 하나 — 그림 · 라벨 레이어 · 핀 레이어를 모두 이 상자 안에 둔다. 상자는 `width: 100%` + 비율 390:900(`aspect-ratio`), 칸 **왼쪽 위**에 붙고(가운데 정렬 · `cover` 확대 금지), 칸은 넘친 아래를 잘라 낸다(스크롤 없음 — 정적). 그림은 상자를 꽉 채운다(`width:100%; height:100%`). 그림 아래 빈 종이 면이 보이면 위반(검사: 상자 아래 끝 ≥ 칸 아래 끝, 390 · 360 둘 다). 칸이 상자보다 높아지는 화면 크기가 생기면 SVG viewBox 높이를 늘린다(폭에 비율을 맞추므로 높이 쪽만 키운다). 불러오는 중(`map.loading`)도 같은 상자 안에서 그린다.
+  - **좌표 체계 (정본 = SVG 좌표 px 390×900)**: 라벨 중심 · 핀 위치는 모두 「지도 판」 안의 `(x/390, y/900)` 퍼센트로 둔다 — 상자가 폭에 따라 같은 비율로 커지므로 390 · 360 에서 그림과 라벨 · 핀의 상대 위치가 같다. 기존 높이 640 기준 y% 값(핀 mock · 라벨)은 `× 640/900` 으로 옮긴다(같은 자리). 640 위쪽 라벨의 px 는 그대로다. 현재 위치 버튼은 지도 판이 아니라 **칸** 오른쪽 아래(하단 바 위 `--seed-dimension-x3`) 기준이다.
+  - 라벨 좌표 표 (px 는 390×900 기준 라벨 중심, 새 y%): 삼청동 (250, 88) = 64% · 9.8% / 북촌 (330, 178) = 84.6% · 19.8% / 광화문 (82, 90) = 21% · 10% / 명동 (160, 560) = 41% · 62.2% / 종로 (82, 232) = 21% · 25.8% / 을지로 (336, 452) = 86% · 50.2%. 640~900 구간에 새 라벨은 두지 않는다(핀이 놓이면 그 위의 핀 이름 말풍선으로 충분).
+- **핀 둘레의 연분홍 사각 구역은 없앤다.** 구역 면은 `--op-paper-weak` 계열 두 톤뿐이고(공원 · 하천 · 블록), 이름이 필요한 구역은 이름 라벨을 단다. 인주 면 금지.
+- 확대 · 이동은 없다(정적). 지도 모서리에 현재 위치 버튼 자리는 두되 동작은 코드 몫(Q-013). 앱 출시 때 SDK 타일로 바뀌어도 `PinMarker` · 라벨 레이어는 그대로다.
+- 핀(Q-080): 지름이 방문 수 **네 단계** — 1회 `--seed-dimension-x6` · 2회 `--seed-dimension-x7` · 3회 `--seed-dimension-x8` · 4회 이상 `--seed-dimension-x10`. 크기 차이 하나로 구별하고 가운데 숫자(`t2Bold`, `--seed-color-fg-neutral-inverted`)는 그대로. 눌림 영역은 지름과 별개로 `--seed-dimension-x12`.
+- 핀 이름(Q-079): 선택된 핀과 방문 2회 이상 핀 위에 상호 말풍선(`Text t3Bold`, 면 `--seed-color-bg-layer-floating`, 선 `--seed-color-stroke-neutral-muted`, 모서리 `--seed-radius-r2`, 최대 6자 + 말줄임 — 지도 라벨은 말줄임 예외, 전체 이름은 핀 시트). 말풍선끼리 겹치면 방문 수가 많은 쪽만 보인다.
+- 핀 시트(`pin-sheet`)(D-008 · D-009): 시트 머리는 「n번 방문」 글자만, 행의 인주 도장은 뺀다(같은 정보 이중 강조 금지 · 7절). 방문 행 오른쪽 끝에 `›`, 「식당 상세 보기」는 보조 버튼으로 구분된다. **핀 미리보기 시트는 비모달 — 어둠이 없다**(`BottomSheetBackdrop` 을 그리지 않음, Q2-013): 고른 핀의 선택 표시(`--seed-shadow-s1` 그림자 + 커짐 `--seed-duration-d3`)가 지도 위에서 그대로 보여야 한다. 시트 열림 · 닫힘은 SEED 값(6-5). ref:naver · ref:walkon.
+
+### 13-10. 설정 「정보」 구역과 문서 화면 틀 (Q-012 · Q-076)
+- **settings 줄 순서**(위→아래, 12-6 확장): 데이터 구역 → 권한 구역(위치) → 서비스 구역 → 계정 구역(준비중) → **정보 구역**. 구역 머리(`info-section-title`)는 다른 구역과 같은 모양 `t6Bold` `--seed-color-fg-neutral`, 앞 구역과 `--seed-dimension-x12`, **머리 ↔ 첫 줄은 모든 구역에서 `--seed-dimension-x3`**(Q-076 — 권한 · 서비스 · 정보 구역 gap 동일).
+- 정보 구역 줄(`ListItem`, 높이 `--seed-dimension-x12`): `privacy-row` 개인정보 처리방침 · `terms-row` 이용약관(둘 다 `›`, 문서 화면으로) · `contact-row` 문의하기(오른쪽 끝에 외부 링크 아이콘 `--seed-color-fg-neutral-subtle` — 메일 앱을 연다는 신호) · `version-row` 앱 버전(라벨 `--seed-color-fg-neutral` + 값 `t4Regular` `--seed-color-fg-neutral-muted` tabular, **눌리지 않는 줄** — `›` · 눌림 면 없음). 라벨은 먹, 흐리게 하지 않는다(준비중 아님).
+- **문서 화면 틀**(`policy-document`, 처리방침 · 이용약관 공통): 상단 줄 = 뒤로 가기(`ActionButton ghost iconOnly`) **만**(맨 위). 본문에 큰 문서 제목이 있으므로 같은 글자를 바에 또 두지 않는다 — 큰 제목 글자 요소의 아랫면이 상단 아랫면 위로 올라가면 바에 같은 글자가 `t5Bold` 로 나타난다(설정과 같은 줄, 13-14 ③, 6-9. Q2-016). 본문은 읽기 전용 스크롤:
+  - 문서 제목 `t7Bold` `--seed-color-fg-neutral` → 시행일 한 줄 `t3Regular` `--seed-color-fg-neutral-muted`(제목과 `--seed-dimension-x1`) → `Divider`(`--seed-color-stroke-neutral-muted`)
+  - 조항 반복: 조항 제목 `t5Bold` → 본문 `t4Regular` `--seed-color-fg-neutral`(제목과 `--seed-dimension-x3`). 조항 사이 `--seed-dimension-x12`. 본문 안 목록은 항목 사이 `--seed-dimension-x2`.
+  - `word-break: keep-all` + `text-wrap: pretty`. 폭 = 콘텐츠 폭(좌우 `--seed-dimension-spacing-x-global-gutter`), 하단 바 없음, 아래 여백 `--seed-dimension-spacing-y-screen-bottom`.
+  - **목차 · 맨 위로 가기 (Q2-030)**: 시행일 줄 아래 `Divider` 앞에 **목차**를 둔다 — SEED `Accordion` 한 칸(머리 「목차」 `doc-toc-title` `t5Bold`, 처음엔 접힘 / SEED 접힘·펼침 모션 그대로). 펼치면 조항 제목을 줄마다 `ListItem`(높이 `--seed-dimension-x12`, 글자 `t4Regular` `--seed-color-fg-neutral`, 줄 사이 구분선 없음)로 보이고 누르면 그 조항 제목 위치로 이동한다(`scroll-margin-top` = 상단 높이, 13-14 ① 감시 줄 / 부드러운 이동, 움직임 줄이기에서는 즉시). 조항 제목 앞에는 번호가 붙는다(번호는 문구에 포함 — ux-writer). 문서 맨 끝, 마지막 조항 아래 `--seed-dimension-x12` 에 「맨 위로」(`doc-back-to-top`) `ActionButton variant=neutralOutline size=medium` 전폭 — 문서 화면의 주 행동은 없고(읽기 전용) 채운 버튼도 없다. 조항 제목 텍스트는 목차 항목과 같은 content 키(`doc-section-N-title`)를 쓴다(문구 두 벌 금지).
+  - 로그인 시트의 약관 링크로 열면 시트가 열린 설정 위에 이 화면이 올라오고 뒤로 가기로 돌아온다. 법률 검토는 별도(출시 전 검토 필요 — build-log).
+
+### 13-11. 고치기 · 영수증 표 — 줄 지우기 · 더하기 · 잠긴 합계 (Q-009 · Q-010 · Q-061 · Q-066 · Q-067 · Q-068)
+| 요소 | 규칙 |
+|---|---|
+| 줄 지우기 `edit-line-delete` | 메뉴 카드 오른쪽 위 `ActionButton variant=ghost size=small`(아이콘 + 라벨 「지우기」, 둘 다 `--seed-color-fg-neutral` 한 색 — 아직 저장 전이라 위험 색이 아니다), 눌림 영역 `--seed-dimension-x12`. **움직임 · 되돌리기(Q2-005)**: 지우면 카드가 투명해지며(d2) 높이가 접히고(d4) 아랫줄이 따라 올라온다, 접히는 동안 그 자리 누름을 받지 않는다(그 자리에 올라온 아랫줄 「지우기」가 연달아 눌려 지워지지 않게), 초점은 다음 줄 이름 칸으로, 결과 토스트 `edit-line-removed-toast`(되돌리기 있음)가 선다 — 6-8 |
+| 메뉴 더하기 `edit-line-add` | 메뉴 목록 아래 전폭 `ActionButton variant=neutralOutline size=medium`(앞 `+` 아이콘 · 라벨). 메뉴가 0줄이어도 **섹션 머리 · 이 버튼 · 합계 칸**이 보인다(`editing-no-menu`). 누르면 새 줄이 투명도 + 높이 펼침(d4)으로 들어오고 **하단 바에 가려지지 않게 화면 안으로 스크롤**하며 새 줄 이름 칸에 초점이 간다(6-8) |
+| 금액 칸 | 천 단위 쉼표 표시 + 칸 끝 접미 「원」(`TextFieldSuffixText`), 숫자 오른쪽 정렬 tabular, 숫자 자판. 읽기 화면(`15,000원`)과 꼴이 같다 |
+| **잠긴 합계 칸** `edit-total-field` | 메뉴 줄이 있으면 줄 합으로 자동 계산되고 입력할 수 없다: 면 `--seed-color-bg-neutral-weak`, 선 없음(입력 칸의 선 `--seed-color-stroke-neutral-muted` 를 빼서 입력 칸과 구분), 글자 `t4Bold` `--seed-color-fg-neutral` tabular, 오른쪽 끝에 자물쇠 아이콘 `--seed-color-fg-neutral-subtle`. 포커스 순서에서 빠진다(`aria-readonly`). 칸 아래 보조 줄 `edit-total-auto-note`(`t3Regular` `--seed-color-fg-neutral-muted`, `--seed-dimension-x1`)에 「메뉴 합으로 자동 계산돼요」 취지. 메뉴 0줄일 때만 일반 입력 칸(선 있음 · 직접 입력) |
+| 원래 합계 보조 줄 `edit-total-original-note` (rv-q40) | 합계만 있던 방문(메뉴 0줄)에 메뉴 줄을 더해 합계 칸이 줄 합으로 잠기면, 칸 아래 **자동 계산 보조 줄(`edit-total-auto-note`) 바로 아래** 한 줄을 더한다: 「원래 합계 15,000원」 취지(금액은 읽기 화면과 같은 쉼표 + 「원」 꼴, tabular). `Text t3Regular` `--seed-color-fg-neutral-muted`, 두 보조 줄 사이 `--seed-dimension-x1`. 줄은 눌리지 않고 취소선 · 색 강조 · 경고 아이콘 없음(오류가 아니라 사실 알림). **줄 합과 원래 합계가 같으면 줄을 숨기고**, 줄을 모두 지워 합계 칸이 다시 직접 입력 칸이 되면 줄도 사라진다. 저장할 때 둘이 다르면 `total-mismatch-confirm`(13-1)이 뜬다 |
+| 오류 | 칸 선 `--seed-color-stroke-critical-solid`, 오류 문구 `t3Regular` `--seed-color-fg-critical`(13-2). 오류가 둘 이상이면 머리 아래 요약 한 줄(`edit-error-summary`, `t3Bold` `--seed-color-fg-critical`) + 저장 시 첫 오류 칸으로 스크롤 · 포커스(바 높이만큼 위에서 멈춤). 수량 오류 문구는 수량 칸 바로 아래. **고치면 바로 사라진다(Q2-032)**: 값이 유효해지는 순간 그 칸의 오류 선 · 문구가 사라지고(투명도 `--seed-duration-d3`), 오류가 0개가 되면 요약 줄 `edit-error-summary` 도 사라진다 — 저장을 다시 누를 때까지 남아 있지 않는다 |
+| 합계 비움(pc-51) | 고치기에서 메뉴 줄을 모두 지우면 합계 칸은 **비어 있는** 일반 입력 칸이 된다(앞 줄 합을 옮겨 적지 않는다 — 총액을 지어내지 않음). 칸 안내 글자(placeholder)는 `--seed-color-fg-placeholder` |
+| 메뉴 표(읽기) | 이름 `t4Bold`(먼저 읽히는 것) · 수량 · 단가 `t4Regular`. 합계 줄만 `t5Bold`. 표 머리 첫 칸은 섹션 제목 「메뉴」와 다른 낱말(`menu-name-label`) (Q-061 · Q-030) |
+| 합계 정렬 | 합계 줄의 오른쪽 끝은 단가 열 오른쪽 끝과 같다. 줄 지우기 `×` 자리가 있는 표(영수증 결과 · 고치기)는 합계 줄에도 그 폭(`--seed-dimension-x12`)을 비운다 (Q-068) |
+| 흐린 줄 | 흐리게 읽힌 줄은 글자 배지 「흐림」(`Badge variant=weak`)을 달고, 누르면 수량 · 단가 입력으로 바뀐다(`ReceiptTable` edit 모드 재사용, `receipt.result-row-edit`). 색만으로 구분하지 않는다 (Q-067). **4단계 F(20-5): 흐림 이유가 셋이어도 모양은 이 배지 하나 · 모든 줄이 눌려서 고쳐진다(흐린 줄은 표시만 다름) · 고치는 줄에서 이름도 입력 칸이 된다(20-6)** |
+| 하단 바 | 편집 중 바는 「저장」 하나(13-7) |
+
+### 13-12. 시트 · 칩 · 빈 상태 · 그 밖의 규칙 묶음
+| 대상 | 규칙 | 근거 |
+|---|---|---|
+| 붙일 방문 고르기 시트 `visit-picker` | `BottomSheet`(위 모서리 `--seed-radius-r6`, 핸들). 제목 `t5Bold` → 방문 행 최대 4개(썸네일 `--seed-dimension-x12` · 식당 `t5Bold` · 날짜 `t3Regular` muted · `›` 없음, 줄 높이 `--seed-dimension-x14`) → 마지막 줄 「새 방문 만들기」(앞 `+`). 영수증 날짜에 가장 가까운 방문이 **맨 위**이고 줄 안 글자 「가까운 날짜」(`Badge variant=weak`)로 구분(색 아님). 행 탭 = 선택(시트에 별도 채운 버튼 없음) | Q-002 |
+| 붙일 방문을 고르는 주 버튼 `attach-receipt` (receipt.result) | 기록함에서 연 영수증은 붙일 방문이 정해지지 않았으므로 **결과 위에 방문 줄(`attach-target`)을 두지 않는다**(rv-q23). 결과 맨 위는 영수증 사진 · 메뉴 표다. 단독 주 행동은 하단 바 `ActionButton variant=brandSolid size=large` 전폭 하나, 라벨 「붙일 방문 고르기」(`screens.receipt.result.attach-receipt`) — 이름이 이동(고르기)을 말하고 붙이지는 않는다. 누르면 `visit-picker` 시트가 올라오고, 시트의 행을 탭하는 것이 붙이기다(메뉴가 이미 있는 방문이면 `replace-confirm`). 채운 버튼은 이 하나 | Q-002 · rv-q23 |
+| 붙일 방문 줄 `attach-target` + 라벨 `attach-target-label` (receipt.result-for-visit 만) | 방문이 정해진 길(방문 상세 「영수증 추가」)만 결과 맨 위에 두 줄 묶음: **라벨 「붙일 방문」**(`Text t3Regular` `--seed-color-fg-neutral-muted`) → 아래 `--seed-dimension-x1` → **읽기 줄**(`ListItem` 한 줄: 식당 `t4Bold` `--seed-color-fg-neutral` + 날짜 `t3Regular` muted). 읽기 줄은 눌리지 않는다 — `›` · 눌림 면 · 테두리 · 면 색 · 포커스 없음(버튼처럼 보이지 않게, ui-detail:H). 묶음 아래 다음 요소(사진)와 `--seed-dimension-x4`. 시트 없이 하단 주 행동 `attach-receipt`(`brandSolid` large, 이동 아닌 붙이기 이름 「영수증 붙이기」 계열 — 메뉴가 있으면 동작에 맞춘 이름)가 바로 붙인다. 라벨은 읽기 줄보다 약하다(3순위 글자) | Q-002 · rv-q23 |
+| 식당 미정 · 두기 `unmatched-kept` | 제목 「식당 미정」(`t7Bold`), 「확인 필요」 배지 없음. 기록함 카드 요약 줄에 글자로 「식당 미정」(muted)을 쓰고 확인 필요 묶음에서 제외. `set-place` 는 `neutralOutline size=medium` 보조, 주 행동은 하단 「기록함으로」(`brandSolid`) | Q-005 |
+| 식당 없이 두기 `keep-without-place-button` | unmatched · unmatched-first-saved 의 `set-place`(주) 아래 `ActionButton variant=ghost size=medium`. 채운 버튼은 `set-place` 하나(12-5) | Q-005 |
+| 사진첩 정리 완료 띠 | scan.done · done-first-saved: `result-summary`(`t7Bold`) 아래 찾은 방문 썸네일 최대 4장 한 줄(`PhotoSlot` `--seed-dimension-x14` · 모서리 `--seed-radius-r2` · 사이 `--seed-dimension-x2` · 왼쪽 시작 = 콘텐츠 왼쪽 선, 가로 스크롤 없음). 사진 없는 방문은 그릇 칸. 띠 아래 `--seed-dimension-x3` 에 사실 한 줄 `needs-check-line`(`t4Regular` `--seed-color-fg-neutral-muted`, 확인 필요 n건 · 독촉 문구 없음). 점선 칸 · 도장 없음 | Q-042 |
+| 단독 주 행동 자리 | `primaryAction=single` 인 모든 상태(빈 · 오류 화면 포함)의 주 버튼은 **같은 하단 고정 바**(1절 하단 고정 영역 + 윗선)에 선다 — 화면마다 y 가 달라지지 않는다. **예외 두 곳**: ① settings 는 구역 목록 화면이라 `export-data` 를 「내 데이터」 구역 안(`local-storage-note` 아래)에 두고 하단 바를 쓰지 않는다. 형태는 `brandSolid` large 그대로 ② `nearby.empty` 는 주 행동이 가장 가까운 가본 식당 **한 줄**(`open-nearest-place`, 아래 근처 행)이라 하단 바 버튼이 없다(Q2-031). 영수증 `default` · `camera-unavailable` 은 단독이 아니라 같은 목적의 두 경로(collection)라 하단 바에 같은 폭 두 버튼이 선다(13-16) | Q-040 · Q2-031 |
+| 빈 · 오류 상태 짜임 | 한 짜임으로 통일: `ContentPlaceholder` 가운데 세로 정렬 = 그림(14절) → 제목 `t5Bold` `--seed-color-fg-neutral` → 본문 `t4Regular` `--seed-color-fg-neutral-muted`(문장마다 한 줄 · balance) → 하단 바 주 행동. 오류도 같은 짜임(왼쪽 정렬 전폭 상자 금지). 목록이 화면에 남는 부분 오류(`home.error`)만 위 띠(13-5 ①)로 알린다 | Q-033 |
+| 근처 행 | 모든 상태 같은 줄 형식: 식당명 `t5Bold` / 지난 메뉴 `t3Regular` muted / 「n번 방문」 + 평가 `Badge variant=weak`(평가 없으면 글자 「평가 없음」 muted로 줄 높이 고정) / 오른쪽 거리 + `›`. 목록 위 구분선은 다른 선과 같은 `--seed-color-stroke-neutral-muted` 1px. **`nearby.empty` 의 한 줄(Q2-031)**: 안내 본문 아래 `PlaceRow` 한 줄이 그대로 주 행동이다 — 같은 줄 형식(썸네일 · 식당명 · 지난 메뉴 · 방문/평가 · 거리 + `›`)에 위 구분선, 줄 전체가 눌림 영역(높이 `--seed-dimension-x16` 이상, 눌림 바탕 `--seed-color-bg-neutral-weak-pressed`)이며 testid `open-nearest-place` 를 줄에 단다. 별도 채운 버튼 · 「가장 가까운 곳 보기」 버튼을 줄 아래에 두지 않는다. **이유가 있는 방문이면 셋째 줄 평가 Badge 오른쪽에 읽기 전용 이유 글자(16-6)가 선다** | Q-047 · Q-086 · Q2-031 |
+| 구분선 | 모든 구분선은 `--seed-color-stroke-neutral-muted` 1px 한 가지. 먹색 이중선은 기록함 제목 줄 전용(1절) | Q-086 |
+| 검색 둘째 줄 | 방문 행의 둘째 줄은 **메뉴로 고정**, 메뉴가 없을 때만 「메뉴 기록 없음」(muted). 금액을 둘째 줄에 섞지 않는다. 결과 구역 머리 「식당」 · 「방문」(`t6Bold`)을 둔다 | Q-072 · Q-071 |
+| 식당 상세 메타 | 이름 `t7Bold` → 메타 줄 `t4Regular` muted 「분류 · n번 방문 · 마지막 방문 …」 한 줄(길면 balance 두 줄) → 위치 있으면 `see-on-map` = `ActionButton variant=ghost size=medium`(지도 아이콘, 눌림 `--seed-dimension-x12`). 눌림 상자 패딩은 구역 사이 간격에 **더하지 않는다** — 아래 구역과의 간격은 `--seed-dimension-x12` 한 번(눌림 x12 는 투명 패딩이므로 음수 여백으로 상쇄, Q2-029) | Q-074 · Q2-029 |
+| 사진 없는 칸 | `PhotoSlot` empty: **점선 · 선 테두리 없음**. 면 `--seed-color-bg-neutral-weak` + 칸 폭의 60% 그릇 그림(분류별 4종, 14절 16행). 업로드 칸처럼 보이는 모양 금지 | Q-027 |
+| 영수증 고르기 칸 | `receipt.default` 의 `pick-area` 는 점선 없는 안내 그림 자리(눌리지 않음, 면 `--seed-color-bg-neutral-weak` · 모서리 `--seed-radius-r3`)이고 누르는 것은 하단 두 버튼(`take-receipt` 메인 · `pick-receipt`, 13-16)뿐 | Q-027 · F-REC |
+| 첫 기록 순간 | 첫 저장 안내 상자(`first-save-note`) 왼쪽에 「첫 기록」 인주 도장(`SealStamp` 변형, 크기 `--seed-dimension-x12`, 14절 19행). 도장은 화면 합계 2 이하(그림 속 인주 포함). 안내 상자 모양(12-4)은 그대로 | Q-043 |
+| 재방문 알림 곁글 | 접힌 알림 카드 아래 곁글 `Text t3Regular` muted(펼치는 방법)와 `mock-note`(목업 안내)를 **접힌 상태에도 같은 자리**에 둔다. 펼친 뒤 접기 버튼은 눌림 · 포커스 면이 남지 않고(`:focus-visible` 에서만) 카드 모서리에서 `--seed-dimension-x2` 안쪽에 둔다 | Q-084 · Q-085 |
+| 평가 아이콘 | 알림 평가 버튼 3개는 라벨 앞에 선 아이콘(웃는 그릇 · 그릇 · 엎은 그릇, 14절 20행) — 색으로 좋고 나쁨을 가르지 않는다(`neutralWeak` 유지) | Q-116 |
+| 평가 완료 | `rated-note` 상자 왼쪽 인주 도장형 체크(14절 21행) + 고른 평가 글자. 화면 도장 합계 2 이하 | Q-117 |
+| 권한 거부 보조 | `open-photo-settings` = `ActionButton variant=ghost size=medium`(눌림 `--seed-dimension-x12`), 주 행동 아래 `--seed-dimension-x2` (앱 기준 · 웹에서 닿지 않음) | Q-052 |
+| 최근 기록 새 방문 표시 | (Q-042 기록함 표시는 이번 라운드에서 만들지 않는다 — 결과 화면의 썸네일 띠와 토스트로 대신) | Q-042 |
+
+### 13-13. 이 라운드의 간격 리듬 요약 (visual-spec 과 같음)
+섹션 ↔ 섹션 `--seed-dimension-x12` · 섹션 머리 ↔ 내용 `--seed-dimension-x3` · 제목 묶음 안 `--seed-dimension-x1`~`x2` · 단독 주 버튼 바 안쪽 위 `--seed-dimension-x3` 아래 `--seed-dimension-x4`. 일시 줄 ↔ 「메뉴」 섹션(방문 상세)은 `--seed-dimension-x8`(x12 에서 줄임 — 첫 화면에 합계가 들어오게, Q-037, 카탈로그 밖 결정 → visual-spec uncataloged).
+
+### 13-14. 상단 영역(GNB) 고정 — 스크롤 화면 전부 (3라운드, 사용자 결정 2026-11-08)
+> 스크롤이 있는 화면은 상단 영역을 화면 위에 고정한다. 대상: 기록함(home 전 상태) · visit-detail · place-detail · search · nearby · settings · policy-document · receipt · register-confirm. **제외**: map.default · map.loading · map.locate-*(스크롤하지 않는 화면 — 지금 모양 그대로) · onboarding · login · 영수증 camera / camera-review(촬영 화면은 13-16 의 자기 모양). scan 5상태와 map.empty · map.error 는 고정이 필요한 긴 화면은 아니지만 **상단 모양은 그 밖 화면과 같은 ScreenTopBar 형**이다(Q2-016 — 옛 `TopBar` 를 쓰지 않는다: 뒤로 아이콘 = 본문 왼쪽 선, 제목 = 뒤로 오른쪽 `--seed-dimension-x1`). 상단 바뀜의 시간 · 이징은 **6-9 모션 체계가 정한다**(예전의 「즉시」를 대신한다). 값은 모두 SEED 토큰이다.
+
+**① 부품과 고정 방식**
+| 항목 | 규칙 |
+|---|---|
+| 부품 | Custom `ScreenTopBar`(custom-registry). SEED 에는 쓸 수 있는 고정 상단 바가 없다 — `@seed-design/css` 에 `app-bar` 레시피는 있으나 stackflow 전용이고 `@seed-design/react` 2.6.1 은 AppBar 를 내보내지 않는다(설치본 확인). 안에서는 SEED `ActionButton` · `Text` · `HStack` · `ImageFrame` 만 쓴다. 지금의 `TopBar`(src/ui/Frame.tsx)를 이것으로 바꾼다 |
+| 고정 방식 | `position: sticky; top: 0` — 화면 틀(`.app-frame`)의 스크롤 영역 안에서, 하단 `.bottom-bar` 와 같은 방식(`position: fixed` 는 쓰지 않는다: 폭 360~480 유동 틀을 따라가야 한다). 윗부분은 `padding-top: var(--seed-safe-area-top)` |
+| 쌓임 순서(z-index) | 본문 `0` < 상단 영역 · 하단 고정 바 · 예시 띠 `1` < 시트 · 확인 창 · 딤(SEED 기본 `2`) < 결과 토스트 `5`. 본문 안 요소는 `z-index` 1 이상을 쓰지 않는다(필요하면 그 부분을 `isolation: isolate` 로 가둔다). 시트 · 확인 창의 딤은 상단 영역까지 덮는다 |
+| 예시 띠와 함께 | 예시 모드 띠(12-3)가 서는 화면은 띠(위) + 상단(바로 아래)을 **한 고정 묶음**(같은 sticky 컨테이너)으로 둔다. 따로 `top` 값을 어림하지 않는다 |
+| 높이 | 줄 높이 = 폭 390 이상 `--seed-dimension-x14`(56) · 390 미만(360) `--seed-dimension-x12`(48) — 13-7 의 단일 전환 지점. 맨 위에 안전 영역 `--seed-safe-area-top` 을 더한다. **360×800 합산**: 상단 48 + 하단 고정 바 80(버튼 `x13` 52 + 위 `x3` 12 + 아래 `x4` 16) = 128 = 화면 16%. 390×844: 56 + 80 = 136 = 16.1%. 두 크기 모두 본문이 83% 이상 |
+| 검색 칸이 같이 고정되는 화면 | search · register-confirm.find-place · find-place-empty 는 칸이 화면의 주인공이라 칸까지 같은 고정 묶음에 둔다: 줄 아래 칸(`--seed-dimension-x12`) + 칸 아래 `--seed-dimension-x2`. 합산(360): 줄 48 + 칸 줄 62 = 110(find-place-empty 는 하단 바 80 포함 190 = 화면 23.8%, 25% 이하). 구분선은 묶음의 맨 아래에 선다 |
+| 위아래 감시 | 맨 위인지(스크롤 중인지)는 본문 첫 줄 앞에 둔 1px 감시 요소를 `IntersectionObserver` 로 본다(스크롤 이벤트로 계산하지 않는다). 상단 바가 가리는 높이만큼 본문 안 앵커 이동은 `scroll-margin-top` 을 상단 높이로 둔다 — 오류 칸으로 스크롤할 때도 칸이 상단 아래에 멈춘다(13-7 하단 바 규칙과 쌍) |
+| 시트 · 확인 창 | 열리면 상단은 딤 뒤로 가려진다. 상단 버튼은 창이 열린 동안 포커스가 가지 않는다(SEED 포커스 가둠) |
+
+**② 상단 상태 — 사진 없는 상단 (기록함 · 그 밖 화면)**
+| 상태 | 바탕 | 아래 경계 | 비고 |
+|---|---|---|---|
+| 맨 위(스크롤 0) | `--seed-color-bg-layer-default`(종이) | **없음** — 1px 자리는 남기고 색만 `--seed-color-bg-transparent`(높이가 흔들리지 않는다) | 경계도 그림자도 없다 |
+| 스크롤 중(스크롤 > 0) | 같음 | 1px `--seed-color-stroke-neutral-muted` **구분선** (색이 투명 → 선 색으로 `--seed-duration-d2` + `--seed-timing-function-easing`, 6-9) | 13-12 「구분선은 한 가지」를 따른다. 그림자(`--seed-shadow-*`)는 쓰지 않는다 — 종이 톤 위 그림자는 탁하고 앱의 다른 선과 종류가 갈린다 |
+- 기록함은 이중 먹선 제목 줄(1절)이 본문에 남고 스크롤과 함께 올라간다. 고정되는 것은 로고 줄뿐이다.
+
+**③ 화면별 구성**
+| 화면 | 고정 구성 |
+|---|---|
+| 기록함(home 전 상태: default · needs-check · loading · empty · error · demo-edited) | 왼쪽 로고 lockup(`ImageFrame` 높이 `--seed-dimension-x9`, 왼쪽 끝 = 본문 왼쪽 선) · 오른쪽 **미식 지도 · 검색 · 설정**(`map-button` · `search-button` · `settings-button`). 버튼은 아이콘(`--seed-dimension-x5`) 위 + 짧은 글자(`t1Regular`) 아래의 지금 모양(rv-02)이고 각 눌림 영역 가로 · 세로 `--seed-dimension-x12`. 세 버튼 폭 합 144 + 로고(약 130) + 좌우 여백 = 360 안에 들어간다. 로딩에서도 실물로 서 있다(13-7 Skeleton 일치). **목록이 보이는 모든 상태에서 같다(needs-check 포함 · Q2-016)** — needs-check 도 왼쪽이 뒤로가 아니라 로고이고, 되돌아가는 길은 본문 제목 줄 오른쪽의 보조 「전체 보기」(`back-to-all`, `ActionButton variant=ghost size=small`, 눌림 `--seed-dimension-x12`)다. 빈 기록함(empty)은 로고 + 설정 하나(지도 · 검색은 기록이 생긴 뒤) |
+| 그 밖 화면(nearby · register-confirm 전 상태 · receipt 전 상태(default · loading · result 계열 · error · camera-unavailable · camera-review) · scan 5상태 · map.empty · map.error · visit-detail.editing 계열 · place-detail.share-fallback) | **뒤로 + 제목**. 뒤로 = `ActionButton variant=ghost size=small layout=iconOnly`, 눌림 `--seed-dimension-x12`, 아이콘 왼쪽 끝 = 본문 왼쪽 선(첫 버튼 `margin-inline-start: calc(var(--seed-dimension-x3) * -1)`). 제목 = `Text t5Bold` `--seed-color-fg-neutral` 한 줄, 뒤로 버튼 오른쪽 `--seed-dimension-x1`, 말줄임 없이 들어가는 짧은 자리 이름이다(13-5: 앱바 제목 ≠ 본문 제목) |
+| 큰 제목이 본문에 있는 화면(settings · **policy-document 의 처리방침 · 이용약관**, Q2-016) | 맨 위에는 **뒤로만**(큰 제목 `screen-title` `t8Bold` / 문서 제목 `doc-title` `t7Bold` 가 본문에 보이므로 같은 글자를 바에 두지 않는다 — 문서 화면에서 바 제목 아래 같은 제목이 또 서지 않는다). **큰 제목 글자 요소(`Text`)의 아랫면**이 상단 아랫면에서 `--seed-dimension-x2` 아래에 닿는 순간 바에 같은 글자가 `t5Bold` 로 나타난다(`--seed-duration-d3` + `easing` + `--seed-dimension-x1` 올라옴, 6-9). 글자를 감싼 div 가 아니라 글자 요소를 감시해 큰 제목도 바 제목도 없는 구간이 생기지 않는다(Q2-007). 구분선은 스크롤 중(②) |
+| 제목 없는 그 밖 화면(visit-detail.empty · place-detail.empty) | 뒤로만. 제목 칸은 비워 둔다(본문 `empty-title` 이 말한다) |
+| 검색 계열(search · find-place · find-place-empty) | 뒤로(+ find-place 계열은 제목 `nav-title`) 줄 + 검색 칸(위 ① 표) |
+
+**④ 사진으로 시작하는 상세 (visit-detail 읽기 상태 · place-detail)** — 4단계 (Q2-007, 사용자 결정 2026-11-08)
+visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocked · first-saved · unmatched-first-saved · unmatched-kept · loading. place-detail = default · loading. 사진이 비어 있어도(`PhotoSlot` 그릇 칸 · 사진 불러오기 실패) 같은 사진 칸으로 본다. 고정되는 것은 visit-detail = 뒤로 · 더 보기, place-detail = 뒤로. (visit-detail.save-blocked 는 지금도 더 보기가 없다 — 있는 것만 둔다.) 사진 칸이 **화면 맨 위(안전 영역 포함)에서 시작**하고 상단은 그 위에 겹쳐 선다(상단 아래 여백을 상단 높이만큼 음수로 둔다 — 사진 비율 390 4:3 · 360 16:10 은 13-7 그대로).
+| 상태 | 상단 바탕 · 경계 | 버튼 | 제목 |
+|---|---|---|---|
+| ① 맨 위 | 투명(`--seed-color-bg-transparent`), 경계 없음 | **사진 위 원형 바탕** 위의 아이콘 | 없음 |
+| ② 스크롤 중(사진이 지나가는 동안) | ①과 같음. 사진 아랫면이 상단 아랫면에 닿기 **전 마지막 `--seed-dimension-x14` 구간**에서만 ③ 으로 바뀌는 중(스크롤 연동, 6-9) | 구간 안에서 아이콘이 가로 `--seed-dimension-x2` 옮겨 간다 | 없음 |
+| ③ 사진이 지난 뒤 | 종이 `--seed-color-bg-layer-default` + 1px `--seed-color-stroke-neutral-muted` 구분선 | 원형 바탕 사라짐. **버튼 자리가 다른 종이 바탕 화면과 같다**: 뒤로 아이콘 왼쪽 끝 = 본문 왼쪽 선(측정 아이콘 x17), 더 보기 아이콘 오른쪽 끝 = 본문 오른쪽 선 | 없음(식당 이름 줄이 아직 본문에 보인다) |
+| ④ 본문 식당 이름 줄이 지난 뒤 | ③ 과 같음 | ③ 과 같음 | 식당 이름 `t5Bold`, 뒤로 버튼 오른쪽 `--seed-dimension-x1`(측정 제목 x57 — 다른 화면과 같다) |
+- **「사진을 지났다」(② → ③) 기준점**: 사진 칸의 **아랫면이 상단 영역 아랫면(= 상단 높이 + 안전 영역)에 닿는 순간 전환이 끝나야** 한다 — 같은 말로 `scrollTop ≥ 사진 칸 높이 − 상단 높이`에서 ③ 완성, 그보다 `--seed-dimension-x14` 앞에서 시작(투명 바 뒤로 본문 글이 비치기 전). 진행은 스크롤 연동(`animation-timeline: scroll()` 등 CSS 스크롤 연동, 또는 passive `scroll` + `requestAnimationFrame` 이 CSS 변수에 쓰는 것)을 권한다. 연동이 어려우면 사진 칸 `IntersectionObserver`(rootMargin 위쪽 = 음수 (상단 높이 + `--seed-dimension-x14`))로 바뀌는 시점을 잡아 같은 세 변화를 `--seed-duration-d3` 로 교차시킨다.
+- **④ 제목이 나타나는 시점 (이중 표기 없음)**: 본문 **식당 이름 줄 글자 요소의 아랫면**이 상단 아랫면에서 `--seed-dimension-x2` 아래에 닿는 순간 제목이 올라오기 시작한다(`IntersectionObserver` 가 이름 `Text` 를 본다 — 이름을 감싼 div 가 아니다). 제목이 나타났을 때 본문 이름 줄은 이미 상단 아래로 지나갔거나 지나가는 중이라 같은 이름이 바와 본문에 위아래로 나란히 서지 않는다. **360 에서 스크롤 끝까지 가도 이름 줄이 지나가지 않으면 제목은 나타나지 않는다**(③ 상태로 끝 — 바 제목과 본문 이름이 붙은 채 멈추는 일이 없다). 식당이 비어 있는 방문은 그 상태의 `place-name` 글자를 제목으로 쓴다.
+- **원형 바탕(① ② 에서만)**: 지름 `--seed-dimension-x10`(40), `--seed-radius-full`, 눌림 영역은 지름과 별개로 `--seed-dimension-x12`(투명 패딩, 13-6). 면 `--seed-color-bg-layer-default`(종이) · **투명도 없음**(불투명 — 투명하면 사진 밝기에 따라 아이콘 대비가 흔들린다. ② 구간에서 사라질 때만 투명도가 움직인다) · 아이콘 `--seed-color-fg-neutral`(먹) `--seed-dimension-x6`. 아이콘 ↔ 면 대비 ≈ 15:1(먹 `#22201C` ↔ 종이 `#FFFDF8`, 3:1 이상 — measure 로 확인). 사진과 면을 가르는 것은 선이 아니라 `--seed-shadow-s1`(떠 있는 버튼 규칙, 5절). 눌림 면 `--seed-color-bg-layer-default-pressed`. ① 에서 원의 바깥 끝 = 본문 왼쪽(오른쪽) 선(`--seed-dimension-spacing-x-global-gutter`).
+- **③ 에서 원형 바탕은 사라진다**: 면 `--seed-color-bg-transparent` · 그림자 없음(바탕이 이미 종이라 종이 원이 보이지 않는다). 아이콘 크기는 그대로, **자리는 ① 의 원 가운데에서 ③ 의 「그 밖 화면」 값으로 `--seed-dimension-x2` 옮겨 선다**(옛 규칙 「버튼이 움직이지 않는다」는 사용자 결정으로 바뀌었다 — 바뀐 뒤 같은 종이 바탕 화면과 8 어긋나던 것을 없앤다). 이동은 ② 구간의 스크롤 연동 안에서 일어나 순간 이동이 없다.
+- **제목(④ 에서만)**: 식당 이름 `Text t5Bold` `--seed-color-fg-neutral` **한 줄**(`white-space: nowrap`). 칸 = 뒤로 · 더 보기 사이 남은 폭(360: 약 224). 넘치면 **끝 낱말을 지키고 앞을 말줄임**한다(같은 이름 지점을 가르는 끝말 보존, pv-14): 이름의 **마지막 낱말(공백 뒤, 공백 제외 8자 이내)** 은 `flex: none` 으로 먼저 자리를 차지하고, 그 앞부분이 `overflow: hidden; text-overflow: ellipsis` 로 줄어든다. 낱말이 하나뿐이면 끝에서 말줄임. 전체 이름은 본문 이름 줄(최대 두 줄)에 있다. 제목이 없는 ①②③ 에서는 요소를 그리지 않는다(`display: none`, 읽어 주지 않는다).
+- 편집 중(editing · editing-invalid · editing-no-menu)은 사진이 없으므로 「그 밖 화면」(뒤로 + `nav-title`)을 따른다. loading 은 사진 뼈대가 그 자리이므로 ①(제목 없음)만. empty 는 사진이 없는 「제목 없는 그 밖 화면」.
+
+**⑤ 확인(measure)**: ⓐ 대상 화면에서 스크롤한 뒤에도 상단 윗면 y = 0(안전 영역 밖에서) ⓑ 맨 위 경계 없음 · 스크롤 후 1px 선 ⓒ 높이 390 = 56 · 360 = 48 ⓓ 원형 바탕 아이콘 ↔ 면 ≥ 3:1 ⓔ ③ 에서 제목 한 줄(높이 = 한 줄) · 끝 낱말 보존 ⓕ 시트를 연 상태 스크린샷에서 상단이 딤에 덮임 ⓖ 360×800 에서 상단 + 하단 바 ≤ 화면 17%(검색 계열 25%, **하단 바가 두 줄인 화면은 25% — 아래 예외**) ⓗ(Q2-007) 사진 상세를 스크롤하는 동안 ③ 으로 바뀌는 구간에서 투명 바 뒤로 본문 글이 비치지 않음 · ④ 제목이 나타난 프레임에 본문 이름 줄이 상단 아래로 지나가 있음 · ③ 의 뒤로 아이콘 x와 제목 x 가 그 밖 화면(nearby · settings)과 같음 ⓘ(Q2-007) 설정 · 문서 화면 스크롤 전 구간에서 큰 제목이나 바 제목 중 하나는 늘 보임.
+
+**⑥ 고정 영역 상한의 예외 — 하단 바가 두 줄인 화면 · 안내 한 줄 + 버튼 바 · 예시 띠 화면 (Q2-018, 사용자 결정 2026-11-08 · 범위 확정)**: 하단 바에 **버튼이 위아래 두 줄**인 화면(visit-detail.unmatched · unmatched-first-saved 의 「식당 정하기」 + 「기록함으로」, receipt.result · result-for-visit · result-row-edit 의 주 버튼 + 「다른 사진 고르기」)은 상단 + 하단 고정 영역의 상한을 **화면의 25%** 로 둔다(본문이 기준 화면 390×844 · 360×800 에서 스크롤 없이 들어가고, 560 높이 같은 작은 창에서 본문이 줄어드는 것은 허용). 화면은 그대로 둔다. 예외의 범위는 셋이다: ① 버튼이 위아래 두 줄인 바 ② 안내 한 줄 위에 버튼 줄이 있는 바(**receipt 의 `receipt-ocr-notice` 는 F-8 수정 라운드 2026-12-02 에 본문으로 옮겨 이 예외에서 빠졌다** — 20-20) ③ **예시 모드 띠가 서는 화면**(home.demo-edited 등 — 띠 + 상단 + 하단 바). 이 세 경우는 25%, 17% 상한은 그 밖 화면에 그대로다. 버튼 하나 바 높이는 계산식 그대로(버튼 `--seed-dimension-x13` + 위 `--seed-dimension-x3` + 아래 `--seed-dimension-x4` = 80, 윗선 1px 별도) — 예시 띠 화면에서 84 로 재졌다면 바 안에 계산식 밖 여백이 더해진 것이므로 코드를 계산식에 맞춘다.
+
+### 13-15. 3라운드 요소 규칙 — 영수증 크게 보기 · 지금 식당 줄 · 지도 위치 안내 (rv-q28 · rv-q76 · rv-q77 · rv-q75)
+**영수증 썸네일 「누를 수 있음」 표시 · 크게 보기 창 (receipt.result · result-for-visit · result-row-edit 만 — loading 은 누를 수 없다)**
+| 항목 | 규칙 |
+|---|---|
+| 확대 표시 | 썸네일 **오른쪽 아래 모서리 안쪽** `--seed-dimension-x1` 에 확대 아이콘 원: 지름 `--seed-dimension-x6`(24), `--seed-radius-full`, 면 `--seed-color-bg-neutral-inverted`(먹) · 아이콘 `--seed-color-fg-neutral-inverted`(종이) `--seed-dimension-x4`. 아이콘 이름은 P4 가 설치된 아이콘 패키지에서 확인(돋보기 + 또는 확대 표시, 추측 금지). 보이기만 하는 표시이고(읽어 주지 않는다 `aria-hidden`) 눌림은 썸네일 전체가 받는다. 눌림 영역 가로 · 세로 `--seed-dimension-x12` 이상(썸네일이 그보다 작으면 투명 패딩, 13-6). 썸네일 모서리 `--seed-radius-r2` 그대로. 점선 · 테두리 · 그림자 없음 |
+| 누르면 | `thumb-zoom-dialog`: `ContentDialog` + `confirm-dialog` 클래스(13-1 모양 · 모서리 `--seed-radius-r4`). 제목 = **대상 이름** `thumb-zoom-title` 「영수증 사진」(`t5Bold`) — 행동 이름(`thumb-zoom` = 썸네일의 접근성 이름 「영수증 사진 크게 보기」)과 다른 글자. 사진 `ImageFrame`(폭 100%, `object-fit: contain`, 높이 최대 `60dvh`, 모서리 `--seed-radius-r2`, 창 안 좌우 `--seed-dimension-x5`), 제목 ↔ 사진 `--seed-dimension-x3`. 푸터는 닫기 하나 `ActionButton variant=neutralOutline size=large`(`--seed-dimension-x13`) 전폭 `thumb-zoom-close`(「사진 닫기」), 사진 ↔ 푸터 `--seed-dimension-x4`(13-1 ③ 와 같은 Footer 위 여백 하나). 닫기 X · 보조 버튼 없음, 바깥 눌러 닫기 · Esc 는 SEED 기본 |
+| 열려 있는 동안 | 결과 토스트는 닫힌다(13-4) |
+
+**식당 바꾸기 길의 지금 식당 줄 `current-place-row` (register-confirm.default · 주소에 방문 id 가 있고 식당이 이미 있는 진입만)**
+| 항목 | 규칙 |
+|---|---|
+| 머리 제목 | 이 길에서만 `nav-title` 대신 `change-place-title` 「식당 바꾸기」(`t5Bold`, 상단 고정 제목 13-14). 식당 정하기(빈 방문) 길은 지금 그대로 |
+| 자리 | `question` 아래 · 후보 목록 위. 위 `--seed-dimension-x3` · 아래 `--seed-dimension-x3` 뒤 구분선(`--seed-color-stroke-neutral-muted` 1px) 하나로 후보 목록과 갈린다 |
+| 모양 | **읽기 줄** — 눌리지 않는다(`›` · 눌림 면 · 테두리 · 면 색 · 포커스 없음, 후보 행과 한눈에 달라야 한다: ui-detail:H). `HStack` 한 줄 높이 `--seed-dimension-x12` 이상: 왼쪽 식당 이름 `Text t5Bold` `--seed-color-fg-neutral`(최대 두 줄, `keep-all`), 오른쪽 `Badge variant=weak tone=neutral size=medium` 「지금 식당」(`current-place-badge`, 13-8 정보 칩과 같은 계열 · 한 줄). 거리 · 지난 방문 열은 두지 않는다 |
+| 위계 | 후보 행(눌러서 고르는 주인공)보다 약하다 — 이름은 후보 행 식당명과 같은 `t5Bold` 이지만 배지 · 구분선으로 「읽기」임이 드러나고, 도장 · 인주 없음(7절 도장 개수) |
+| 후보 목록에서 지금 식당을 뺀다 (Q2-019) | 이 길의 후보 목록에는 **지금 식당을 넣지 않는다**(바로 위 읽기 줄이 이미 말해 준다). 「가장 가까워요」는 남은 후보 중 가장 가까운 곳에 붙는다. 같은 식당이 후보로 남는 길이 생기면 그 줄은 고르는 줄이 아니라 `current-place-badge` 달린 읽기 줄 모양(`›` 없음)이어야 한다 |
+| 같은 식당을 고르면 | 바꾸지 않고(기록 변경 없음) 「바꿨어요」 토스트도 없이 방문 상세로 돌아간다 — 화면 모양 변화 없음(코드 몫) |
+
+**지도 현재 위치 버튼의 결과 셋 (map.locate-denied · map.locate-unsupported · map.locate-out-of-range — pc-59: map.default 에서 상태로 옮김, 모양은 그대로)**
+| 결과 | 모양 |
+|---|---|
+| 거부(`location-denied-dialog`) | `ContentDialog` + `confirm-dialog`(13-1 한 규칙). 제목 `location-denied-title` · 설명 `location-denied-body`. 가로 두 칸: 왼쪽 「닫기」`location-denied-close`(`neutralOutline`) · 오른쪽 「다시 시도」`location-denied-allow`(`brandSolid` — 지우는 창이 아니므로 `criticalSolid` 아님). **브라우저가 다시 묻지 않는 거부(권한이 `denied` 로 굳음)이면 「다시 시도」를 두지 않고** 12-1 의 한 버튼 창(`brandSolid large` 전폭 닫기 하나)으로 그리며 설명은 설정에서 허용하는 방법을 말한다(rv-q75 · 문구 ux-writer) |
+| 미지원(`location-unsupported-toast`) · 범위 밖(`location-out-of-range-toast`) | 13-4 결과 토스트 한 종류(`Snackbar` · 먹 면 · 되돌리기 없음 · 4초). 지도 화면의 토스트는 **현재 위치 버튼 윗면 + `--seed-dimension-x3`** 위에 서서 버튼을 가리지 않는다(`SnackbarAvoidOverlap` 로 버튼 높이를 피한다). 한 번에 하나 — 셋이 같은 버튼에서 갈리므로 창과 토스트가 동시에 뜨지 않는다 |
+
+### 13-16. 영수증 촬영 — 두 경로 버튼 · 촬영 화면 · 확인 · 카메라를 쓸 수 없음 (F-REC · pc-54~58, 사용자 결정 2026-11-08)
+> 앱 안에서 영수증을 찍는다(PRD SCR-06 · UF-03 · F2). 상태: default · **camera-starting**(권한 대기) · **camera**(영상) · **camera-dismissed**(묻기 창을 닫음) · **camera-unavailable**(막아 둠) · **camera-unavailable-no-device** · **camera-unavailable-unsupported** · **camera-review**(찍은 사진 확인) · loading · result 계열 · error. 새 Custom 은 `CameraViewfinder`(영상 칸 + 가이드 프레임) · `ShutterButton`(셔터) 둘이다(등록부). 나머지는 SEED 조합. 근거: ref:payhere · ref:sato(analysis ux-12 · vis-03 · vis-09) · prd.
+
+**① 하단 바 — 같은 폭 두 버튼 (나란히)**
+| 상태 | 왼쪽 (테두리 `neutralOutline`) | 오른쪽 (채움 `brandSolid` · 메인) | 고지(본문 안 — 20-20) |
+|---|---|---|---|
+| default | 「사진에서 고르기」 `pick-receipt` | 「영수증 찍기」 `take-receipt` | `receipt-ocr-notice` |
+| camera-review | 「다시 찍기」 `retake-photo` | 「이 사진 쓰기」 `use-photo` | `receipt-ocr-notice` |
+| camera-unavailable · camera-unavailable-unsupported | 「사진에서 고르기」 `pick-receipt` | 「휴대폰 카메라로 찍기」 `use-phone-camera` | `receipt-ocr-notice` |
+| camera-dismissed | 「사진에서 고르기」 `pick-receipt` | 「다시 시도」 취지 `retry-camera`(→ camera-starting. 설정 안내 없음) | `receipt-ocr-notice` |
+| **camera-unavailable-no-device** | **「사진에서 고르기」 `pick-receipt` 하나 — `brandSolid large` 전폭, single**(「휴대폰 카메라로 찍기」는 없다 — 기기에 카메라가 없다) | — | `receipt-ocr-notice` |
+- 배치는 13-1 확인 창과 같은 방식: 하단 바 안 `HStack`(`gap="x2"`)에 `ActionButton size=large`(`--seed-dimension-x13`) 둘을 `flexGrow={1}` 로 놓아 **같은 폭 · 같은 높이**. 채운 버튼은 화면에 하나. 한 칸 라벨은 공백 제외 **7자 이내 · 한 줄**(360 에서 줄바꿈 없이, 13-1 · 13-7) — 「휴대폰 카메라로 찍기」(9자)는 넘으므로 ux-writer 가 「휴대폰으로 찍기」(7자)처럼 줄인다.
+- `receipt-ocr-notice`(12-4 `Callout tone=neutral`)는 사진이 글자 읽기 서비스로 나가기 전인 모든 상태에 둔다(camera 영상 중에는 아직 나가지 않으므로 없음). **자리는 본문이다**(F-8 수정 라운드 · 20-20) — 하단 바는 **버튼 한 줄만**이라 13-14 ⑥ 의 25% 예외 ②(안내 줄 + 버튼 줄 바)에 더는 해당하지 않고 일반 상한(17%)을 따른다.
+- 주 행동 정책은 두 버튼이면 collection(「같은 목적의 두 경로」, 7절), no-device 는 single. 오류(error)는 위 버튼 `retake-receipt`(「다시 찍기」 → camera, `brandSolid large` 전폭) 아래 `pick-receipt` 「사진에서 고르기」(`neutralOutline medium`, 앞 이미지 아이콘, 간격 `--seed-dimension-x2`)를 곁에 둔다. 결과 3상태(result · result-for-visit · result-row-edit)의 하단 바도 같은 짜임으로 위 `attach-receipt`(`brandSolid large`) 아래 `pick-other`(`neutralOutline medium`)다.
+
+**② camera-starting · camera — 촬영 화면 (앱에서 유일한 어두운 화면)**
+| 요소 | 규칙 |
+|---|---|
+| 화면 바탕 | `--seed-color-bg-neutral-inverted`(먹)로 안전 영역까지 채운다. 글자 · 아이콘 `--seed-color-fg-neutral-inverted`(종이, 먹 위 약 15:1). 다크 모드 도입이 아니라 촬영 화면 한 곳의 바탕이며 4-1 의 B 팔레트를 옮기지 않는다 |
+| 위 줄 | `ScreenTopBar` 를 쓰지 않는다 — 바탕 · 경계 · 제목이 없는 닫기 줄(높이 390↑ `--seed-dimension-x14` · 360 `--seed-dimension-x12` + 안전 영역). 닫기 `camera-close` = `ActionButton variant=ghost size=small layout=iconOnly`, 아이콘 종이색, 눌림 `--seed-dimension-x12`, 아이콘 왼쪽 끝 = 본문 왼쪽 선 |
+| 영상 칸 `camera-viewfinder` | 콘텐츠 폭(좌우 `--seed-dimension-spacing-x-global-gutter`), 모서리 `--seed-radius-r4`, 닫기 줄 아래부터 안내 줄 위까지 남은 높이를 채운다(`flex: 1 1 0; min-height: 0`), 영상은 `object-fit: cover`. 영상이 나오기 전에는 칸이 화면 바탕과 같은 먹이다 |
+| 가이드 프레임 `camera-guide-frame` | 영상 칸 안쪽 사방 `--seed-dimension-x4` 안에 **모서리 브래킷 4개**: 한 변 길이 `--seed-dimension-x6`(24), 두께 `--seed-dimension-x1`, 끝 모서리 `--seed-radius-r1`, 색 `--seed-color-fg-neutral-inverted`(영상 위 종이색). 프레임 밖 띠(칸 가장자리 ~ 브래킷 안쪽 선)는 `--seed-color-bg-overlay` 로 덮어 프레임 안이 밝게 보이게 한다. 프레임은 눌리지 않는다(`aria-hidden`) |
+| 안내 줄 `camera-hint` | 영상 칸 아래 `--seed-dimension-x3`, `Text t4Regular` `--seed-color-fg-neutral-inverted`, 가운데, 한 줄(길면 balance 두 줄, `keep-all`). 어떻게 찍을지 한 문장(ux-writer). camera-starting 에서는 같은 자리에 「카메라 확인 중」 취지 한 줄 |
+| 셔터 `camera-shutter` (`ShutterButton`) | 바깥 링 지름 `--seed-dimension-x16`(64), 링 선 두께 `--seed-dimension-x0_5` 색 `--seed-color-fg-neutral-inverted` · 안쪽 원 지름 `--seed-dimension-x13`(52) 면 `--seed-color-bg-layer-default`(종이). 눌림 영역 = 링 전체(64 ≥ 48). 이 화면의 주 행동이고 채운 면은 이것 하나다. 접근성 이름은 행동(「촬영」) |
+| 셔터 막힘 (camera-starting · 영상 전) | 링 선 · 안쪽 원을 `--seed-color-fg-neutral-muted` 로 바꾼다(투명도 금지) · `aria-disabled` · 눌러도 아무 일 없음. 안내 줄만 읽힌다 |
+| 아래 줄 | 안내 줄 아래 `--seed-dimension-x4` 에 세 칸 줄: 왼쪽 `camera-pick-instead` 「사진에서 고르기」(`ActionButton variant=ghost size=medium`, 글자 종이색, 눌림 `--seed-dimension-x12`) · 가운데 셔터(정확히 가운데) · 오른쪽 같은 폭의 빈 칸. 아래 여백 `--seed-dimension-spacing-y-screen-bottom` + 안전 영역 |
+| 모션 | 셔터 눌림 · 찍힘 번쩍임 · 브래킷 조임 · 영상 나타남은 6-13 |
+
+**③ camera-review — 찍은 사진 확인 (밝은 화면)**
+`ScreenTopBar`(뒤로 + 제목, 뒤로 = 「다시 찍기」와 같다) 아래 사진 `camera-review-photo` — SEED `ImageFrame`(`object-fit: contain`), 칸 폭 = 콘텐츠 폭, 높이 = 상단과 하단 바 사이 남은 높이, 칸 면 `--seed-color-bg-neutral-inverted`(먹 — 흰 영수증이 종이 바탕 위에서 묻히지 않게), 모서리 `--seed-radius-r4`. 하단 바는 ① 표. 채운 버튼은 「이 사진 쓰기」 하나.
+
+**④ camera-dismissed · camera-unavailable · camera-unavailable-no-device · camera-unavailable-unsupported — 카메라를 쓸 수 없음 (밝은 화면)**
+`ScreenTopBar`(뒤로 + 제목) 아래 `ContentPlaceholder` 가운데 정렬: 그림 `illustrations/receipt-a.svg`(default 의 `pick-area` 와 같은 그림 재사용 — 새 그림 없음) → 안내 한 줄 `camera-unavailable-note`(`Text t4Regular` **`--seed-color-fg-neutral`**(먹 — 이 화면의 핵심 안내라 보조색으로 약하게 두지 않는다, 3절), 길면 balance, `keep-all`). 이유 4가지는 **같은 짜임 · 같은 자리**에서 문구만 다르다(ux-writer — 두 버튼이 실제로 하는 일과 어긋나지 않게: 「막아 둠」은 설정에서 허용하는 방법, 「묻기 창을 닫음」은 「다시 누르면 다시 물어요」, 「카메라 없음」은 「휴대폰으로 열면 바로 찍을 수 있어요」, 「미지원」은 이 브라우저가 지원하지 않음). 이 자리에서 권한을 다시 묻는 단추는 camera-dismissed 의 `retry-camera` 하나뿐이다. 하단 바는 ① 표.
+
+**⑤ 초점 · 접근성**: 촬영 화면이 열리면 초점은 닫기(`camera-close`)에 두고 영상이 나와도 셔터로 옮기지 않는다. camera-review 로 들어오면 초점은 `use-photo`. 카메라를 쓸 수 없는 상태로 바뀔 때 안내 줄은 `role=status` · `aria-live=polite` 로 한 번 읽힌다.
+
+**⑥ 지금 식당만 남은 바꾸기 길 — `register-confirm.change-no-others` (pc-54)**
+13-15 의 지금 식당 줄(`current-place-row`) 아래에 안내 한 줄 `change-no-others-note`(`Text t4Regular` `--seed-color-fg-neutral`, 위 `--seed-dimension-x3`, 「근처에 다른 식당이 없어요」 취지, `keep-all` balance)을 두고 후보 목록은 없다. 주 행동은 single `search-place`(「다른 식당 찾기」) 하나 — 하단 바 `brandSolid large` 전폭(7절). 안내는 막다른 길이 아니라 찾기 길을 알리는 한 줄이다.
+
+**조금 먼 곳까지 보이는 바꾸기 길과 목록 맨 아래 「이름으로 찾기」 줄 (register-confirm.default · rv-r2-34 · pc-54 갱신, 수정 라운드 2)**
+| 항목 | 규칙 |
+|---|---|
+| 후보 | 50m 안에 다른 후보가 없으면 지금 식당을 뺀 근처 후보를 거리순으로 조금 먼 곳까지 같은 후보 행(`candidate-row`)으로 보인다. 행 모양 · 높이 · `›` 는 그대로, **거리는 줄마다 유지**(Q2-020 · pc-62 와 같은 규칙 — 거리 열 `--seed-dimension-x14`, `tabular-nums`). 「가장 가까워요」(`candidate-nearest`)는 **50m 안 후보가 있을 때만**, 그중 가장 가까운 한 곳에 붙인다. 후보가 정말 0곳이면 `change-no-others`(⑥) |
+| 찾기 줄 | 목록(후보 행) **맨 아래**에 기존 `find-other-button`(진입 testid 그대로 — 새 testid 없음, 누르면 find-place)을 둔다. 새 부품 없음: `ActionButton variant=neutralOutline size=medium`, 폭 100%, 왼쪽에 돋보기 아이콘(`--seed-color-fg-neutral-subtle`, `--seed-dimension-x4`), 글자 `t4Bold` 「이름으로 찾기」. 마지막 후보 행과 `--seed-dimension-x3`, 아래는 화면 하단 여백 `--seed-dimension-x4`. 후보 행과 한눈에 달라야 한다(ui-detail:H): 거리 · `›` · 도장이 없고 테두리 있는 버튼 모양이다 |
+| 위계 | 채운 버튼이 아니다(주 행동은 후보 탭 1회, 12-1). 목록이 길어도 찾기 줄은 목록 끝 스크롤 안에 선다(고정하지 않는다) |
+| 문구 키 | 이 길(먼 후보를 보일 때)의 찾기 줄 글자 `screens.register-confirm.default.find-by-name`. 50m 안 후보만 있는 일반 길의 `find-other-button`(「다른 식당 찾기」)은 그대로 |
+
+## 14. 그래픽 스타일 기준과 제작 표 (quality-r1)
+> 대상: graphic-plan.md 표 2 의 22자리. 만드는 쪽: 2D = Claude(SVG), 공식 에셋(17행)은 받아서 배치. 이번 계획에 3D 는 없다. 이 표만 보고 같은 품질로 그릴 수 있어야 한다.
+
+### 14-1. 스타일 기준 (모든 그림 공통)
+| 항목 | 기준 |
+|---|---|
+| 체계 | **A 「기록장」 — 종이 · 먹 · 인주.** 종이 면에 먹색 윤곽, 인주는 도장 한 점 |
+| 선 | 윤곽 3(`--op-ink`) · 안쪽 디테일 2.5(`--op-ink`) · 종이 줄 · 보조선 2(`--op-line`) · 작은 아이콘(24 기준) 1.8. 선 끝 · 모서리 모두 round. 윤곽은 닫힌 도형으로 |
+| 면 | 종이 `--op-paper` · 약한 면 `--op-paper-weak` · 바닥 그림자 타원 `--op-paper-weak-pressed`(cx 중앙, cy 162, rx 86~88, ry 8) |
+| 색 | 위 `--op-*` 변수의 값을 SVG 속성에 그대로 쓴다(SVG 는 `<img>` 로 불러 CSS 변수를 못 받으므로 brand.css 4-1 값표와 같은 6자리 hex. 새 색 금지). **브랜드 색 통합(2026-11-08)**: 옛 인주 `#C8402E` · `#A93322` · `#F6DCD5` 는 쓰지 않는다 — 포인트 `--op-brand` `#B93901`, 눌림/짙은 선 `--op-brand-pressed` `#962D00`, 연한 바탕 `--op-brand-weak-pressed` `#F6DACD`. 생성기 색 상수와 해당 SVG 를 모두 교체 · 재생성한다(15-4) |
+| 브랜드 색 포인트 `--op-brand`(구 인주) | **한 그림에 한 점**(도장 또는 핀 하나). 그 점도 화면의 도장 한도(화면당 2)에 센다. 종이 위 5.66:1(그래픽 3:1 이상). 오류 · 경고 · 비어 있음 · 확인 필요 그림에는 쓰지 않는다. 위험 `--op-danger` 는 그림에 쓰지 않는다 |
+| **점선 금지** | `stroke-dasharray` 로 그린 선은 쓰지 않는다 — 업로드 칸으로 읽힌다(Q-027). 빈 자리 · 액자 · 반경 · 끊긴 신호는 옅은 실선(`--op-line` 2) 또는 면으로 그리고, 끊김은 선을 따로 나눈 짧은 호로 표현. (예외: 기존 도장 `seal-a.svg` 안쪽 질감 링 하나) |
+| ✕ 금지 | 위치 안내 · 빈 지도 그림에 ✕ 표시를 쓰지 않는다 — 실패로 읽힌다 |
+| 반짝이 금지 | 빈 · 오류 그림에 반짝이(별 모양)를 쓰지 않는다 |
+| 크기 | 상태 그림(큰 것)은 viewBox `0 0 240 180`(4:3), 화면 표시 폭 `--seed-dimension-x16`×3.5 = 224 (가로 중앙). 소개 3장 그림은 `ImageFrame` 폭 가득 4:3. 아이콘은 24×24 또는 48×48 |
+| 구도 | 물체는 바닥 그림자 타원 **안쪽**에 선다(젓가락 · 책 모서리가 그림자 밖으로 나가지 않는다). 안전 여백 viewBox 가장자리에서 12 |
+| 모션 | 쓰는 곳은 3 · 5 · 13 · 15a(loading) · 19행뿐. **시간 · 이징은 6-12 표가 정한다**(체계 — 파일 안 CSS 는 토큰을 못 받아 같은 단계의 ms · cubic-bezier 값을 쓴다). 반복은 기다리는 중(loading 류)만, 한 주기 1.2초 이내. 파일 안에 `@media (prefers-reduced-motion: reduce)` 로 움직임을 끄고 **끝 장면 정지 그림**을 보인다. 눈에 띄는 깜빡임 금지 |
+| 접근성 | `<title>` + `role="img"` + `aria-label`(뜻은 content 가 아니라 파일 안에 두되 한글 한 문장). 장식이면 `alt=""` 로 불러도 되도록 뜻이 본문과 겹치면 `aria-hidden` |
+| 준비중 창 | 「앱 출시 준비중」 창에는 그림을 두지 않는다 (12-1) |
+
+### 14-2. 22자리 제작 표
+위치: 큰 그림 `public/assets/2d-graphic/illustrations/` · 작은 아이콘 `.../icons/` · 공식 로고 `.../logo/`. 이름 규칙 `{화면}-{용도}-{설명}.svg` (공유 그림은 첫 화면 이름).
+| # | 자리(화면.상태) | 파일 | 크기(viewBox) | 선 굵기 | 색 토큰 | 브랜드 점(구 인주) | 그림 내용 | 모션 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | onboarding.page-3 | `illustrations/onboarding-page3-picked-photos-scanline.svg` | 400×300 (ImageFrame 4:3 에 cover) | 3 / 2.5 / 2 | `--op-paper-weak`(바탕) · `--op-paper` · `--op-ink` · `--op-line` | 없음 | 1 · 2장과 같은 액자 크기. 사진 카드 3장이 부채꼴로 겹침(종이 테두리 흰 여백, 안은 `--op-paper-weak` 면 + 그릇 선 그림), 맨 위 카드 위로 먹색 스캔선 1줄. 고른 사진만 읽는다는 약속 | 없음 |
+| 2 | onboarding.permission-denied | `illustrations/onboarding-denied-photo-into-book.svg` | 240×180 | 3 / 2.5 / 2 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | 사진 모서리에 도장 한 점 | 열린 기록장(가운데 제본) 틈으로 **기울어진 사진 한 장이 반쯤 들어가는 장면** + 움직임 선 3개(손 없음 — 손이 깔때기로 읽힌다, graphics-r1). 자물쇠 없음(막힘이 아니라 대안을 보임) | 없음 |
+| 3 | scan.loading | `illustrations/scan-loading-photo-scan.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | 없음 | 사진 카드 한 장 위로 먹색 스캔선(굵기 3)이 위아래로 지나가고, 카드 뒤에 다음 사진 카드 2장이 쌓여 대기. 하단에 찾은 방문 썸네일 3칸이 하나씩 차오름(칸 `--op-paper-weak`) | 스캔선 위→아래 + 카드 한 장 넘김을 **주기 1.2초 하나**로 반복(3.6초 주기는 쓰지 않는다, 6-12). 정지 시: 스캔선 중간 · 썸네일 1칸 찬 장면 |
+| 4 | scan.empty | `illustrations/scan-empty-empty-frame-bowl.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-line` | 없음 | 비어 있는 사진 액자(**실선 테두리**) 옆에 빈 그릇 하나, 김 없음, 반짝이 없음. 차분 | 없음 |
+| 5 | scan.done | `illustrations/scan-done-book-stamped.svg` | 240×180 | 3 / 2.5 / 2 | `--op-ink` · `--op-paper` · `--op-line` · `--op-brand` · `--op-brand-weak-pressed` | **도장 한 점**(방문 수) | 펼친 기록장 오른쪽 쪽에 인주 도장이 찍혀 있고 왼쪽 쪽에 글자 줄(`--op-line`) 3줄. 성공의 끝 장면(피크엔드) | 도장이 위에서 눌려 찍히며 살짝 번짐 — 지연 `--seed-duration-d4` 뒤 `--seed-duration-d5` 1회(6-12). 정지 시 찍힌 상태 |
+| 6 | home.empty | `illustrations/home-empty-photo-to-card-stamp.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` · `--op-brand` · `--op-brand-weak-pressed` | **「3번째」 도장 한 점**(앱의 약속) | 왼쪽 음식 사진 한 장 → 가운데 화살표 → 오른쪽 기록장 카드(사진 칸 + 글자 줄) 모서리에 「3번째」 인주 도장. 숫자는 그림 안 글자가 아니라 도장 모양 + 숫자 패스 | 없음 |
+| 7 | visit-detail.empty | `illustrations/visit-detail-empty-blank-page.svg` | 240×180 | 3 / 2 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | 없음 | **사진을 떼어 낸 빈 자리**(옅은 실선 `--op-line` 2 테두리, 점선 아님) + 그 모서리의 **테이프 두 조각**. 젓가락은 쓰지 않는다(두 줄 막대가 지우개 · 반창고로 읽혀 뜻이 모호, graphics-r1). 물체는 그림자 타원 **안쪽** | 없음 |
+| 8 | place-detail.empty | `illustrations/place-detail-empty-plate-receipt-scrap.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | 없음 | 빈 접시(윤곽 + 안쪽 원) 옆에 윗부분이 찢긴 영수증 조각(물결 찢긴 가장자리 + 글자 줄 2줄) | 없음 |
+| 9 | search.empty · register-confirm.find-place-empty | `illustrations/search-empty-magnifier-blank-note.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | 없음 | 비어 있는 수첩(글자 줄 없음) 위에 돋보기가 놓임. ✕ 없음. 두 화면이 한 벌 공유 | 없음 |
+| 10 | nearby.no-places | `illustrations/nearby-no-places-pinless-radius.svg` | 240×180 | 3 / 2 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | 없음 | 내 위치 점(`--op-ink`) 둘레 동심원 2겹(실선 `--op-line`)이 **비어 있음**(핀 없음). 13 · 14행과 한 벌 | 없음 |
+| 11 | map.empty | `illustrations/map-empty-empty-pin-spot.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | **핀 한 점**(작은 그릇 핀) | 펼친 지도 위 비어 있는 핀 자리(옅은 실선 원)와 그 위 **공중에 떠 있는** 작은 그릇 핀 하나 — **꽂히지 않았다**(핀 끝이 지도에 닿지 않음, 지도 위 꽂힌 핀 금지 — 「이미 있다」로 읽힌다). ✕ 없음. 뜻은 14-3 | 없음 |
+| 12 | map.error (home 전체 오류 화면이 있으면 공유) | `illustrations/map-error-torn-map.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | **없음**(오류) | **두 벌(md-11)**: ① `map-error-torn-map.svg` = 반쯤 접힌 지도의 한쪽 끝이 찢겨 떨어진 그림**만**(신호 호 없음) — 원인 모름 · 키 없음 갈래 · home 오류(원인을 가르지 않는 오류) ② `illustrations/map-error-torn-map-signal.svg` = ①과 같은 구도 + 오른쪽 위 끊긴 신호 호 3개(따로 나눈 짧은 실선 호) — offline · 시간 초과 갈래만. 오류 그림 한 벌(15행 error 와 같은 문법). 뜻은 14-3 | 없음 |
+| 13 | nearby.ask-location | `illustrations/nearby-ask-location-radar-bowl-pins.svg` | 240×180 | 3 / 2 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` · `--op-brand` | **핀 한 점**(가장 가까운 그릇 핀) | 내 위치 점 둘레로 퍼지는 동심원 3겹(`--op-line`) 안에 그릇 핀 2~3개. ✕ 없음 | 동심원이 안에서 바깥으로 **1회** 퍼진 뒤 정지(겹당 `--seed-duration-d6`, 겹 사이 `--seed-duration-d2`) — 반복 없음(6-12). 정지 시 퍼진 모습 |
+| 14 | nearby.empty | `illustrations/nearby-empty-radius-far-pin.svg` | 240×180 | 3 / 2 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` · `--op-brand` | **핀 한 점**(원 밖 먼 그릇 핀) | 내 위치 점과 반경 원(**실선** `--op-line`)은 비어 있고, 원 밖 멀리 그릇 핀 하나 — 아래 「가장 가까운 가본 식당」 행과 시선이 이어짐 | 없음 |
+| 15a | receipt.loading | `illustrations/receipt-loading-scan-line.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-line` | 없음 | **고른 영수증 사진이 있으면 그 사진이 우선**(실제 사진 위에 스캔선 레이어만 겹침), 없을 때만 이 그림: 영수증 위로 먹색 스캔선이 위아래 | 스캔선 6%→92% 왕복 1.2초 `--seed-timing-function-easing` 반복, 선에 종이색 테두리(6-12). 움직임 줄이기: 선 숨김 + 옅은 띠(6-14) |
+| 15b | receipt.error | `illustrations/receipt-error-crumpled-receipt.svg` | 240×180 | 3 / 2.5 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | **없음**(오류) | 글자 줄이 번지고(굵기 다른 줄) 구겨진 영수증 옆에 작은 물음표(윤곽 3) | 없음 |
+| 16 | PhotoSlot empty (home.default · search.results · nearby 등) | `icons/photoslot-empty-bowl-default.svg` · `-noodle.svg` · `-soup.svg` · `-meat.svg` | 48×48 (칸에 60% 로 채움) | 1.8 | `--op-ink` · `--op-ink-subtle`(보조) · 칸 바탕은 코드가 `--seed-color-bg-neutral-weak` | 없음 | 점선 없이 종이 톤 칸 위 그릇 선 그림. 분류 4종: 기본 그릇(기존 `bowl-a.svg` 정리) · 면(젓가락 + 면발) · 국(김 + 국자) · 고기(불판 + 고기). 분류 매핑은 코드(분류 문자열 → 4종, 없으면 기본) | 없음 |
+| 17 | login.default 카카오 로그인 심볼 (1차 — 카카오만) | `logo/login-social-kakao-mark.svg` (Apple · Google 파일은 추후 공급자를 더할 때) | 원본 비율 22:21 유지 — 버튼 높이 52 기준 약 16×15.3 (24×24 칸 아님) | 공식 | 카카오 공식 리소스 원본 그대로 `#191919` 단색 (노랑 면은 버튼이 그린다 — 17-1) | 없음 | **그리지 않고 공식 에셋을 그대로 쓴다.** 심볼 파일은 이미 `public/assets/2d-graphic/logo/login-social-kakao-mark.svg` 에 있다(원본: `design/assets-src/Kakao Login/symbol/`). 앱 폴더로 복사하는 일은 구현 몫이다. 출처 · 라이선스 확인은 prototype-builder 가 build-log 에 남긴다. 버튼은 항상 심볼과 함께 서고, **글자만 가운데 버튼은 파일을 못 읽었을 때(`<img onError>`)의 예비로만 둔다(17-1 「심볼 파일」)** | 없음 |
+| 18 | login.migrate 시트 머리 | `illustrations/login-migrate-browser-to-account.svg` | 160×100 (작게) | 2.5 / 2 | `--op-ink` · `--op-paper` · `--op-paper-weak` · `--op-line` | 없음 | 브라우저 창(윤곽 안 기록 카드) → 화살표 → 계정 원형 얼굴(단순 원 2개). 최소안은 default 시트와 같은 `logo/mark-a.svg` | 없음 |
+| 19 | visit-detail.first-saved · scan.done-first-saved | `icons/visit-detail-first-saved-first-record-stamp.svg` | 48×48 | 2.5 / 1 | `--op-brand` · `--op-brand-weak-pressed` · `--op-paper` | **도장 한 점**(이 도장이 곧 그 화면 인주) | 기존 `seal-a.svg` 와 같은 인주 이중 링 질감, 가운데 「첫」 글자 패스(글자 없이 숫자 1 모양 허용). 기울기 −6° 는 `SealStamp` 와 같음 | 방문 상세에서만 1회: 위에서 눌려 찍힘 `--seed-duration-d5`. 정지 시 찍힌 상태 |
+| 20 | revisit-notification.default 평가 버튼 | `icons/revisit-notification-rating-good-bowl-smile.svg` · `-so-so-bowl.svg` · `-bad-bowl-upside.svg` | 24×24 | 1.8 | `--op-ink` | 없음 | 웃는 그릇(그릇 + 웃는 입) · 그릇 · 엎은 그릇. 색으로 좋고 나쁨을 가르지 않는다(셋 모두 먹) | 없음 |
+| 21 | revisit-notification.rated | `icons/revisit-notification-rated-seal-check.svg` | 32×32 | 2.5 | `--op-brand` · `--op-brand-weak-pressed` · `--op-paper` | **도장 한 점** | `SealStamp` 축소판, 가운데 체크 | 없음 |
+| 22 | map.default 지도 바탕 | `illustrations/map-default-static-seoul-jongno.svg` | 390×900 (13-9 — 지도 칸 전체를 채움) | 도로 6~12(`--op-paper` 면) · 하천/공원 면 · 윤곽 선 1 | `--op-paper-weak`(바탕) · `--op-paper`(블록/도로) · `--op-line`(하천 · 공원 윤곽) · `--op-paper-weak-pressed`(공원/하천 면) | 없음(구역 면에 인주 금지) | **글자 없는** 정적 지도: 종로 · 을지로 · 삼청 일대의 큰길(굵은 도로)과 블록, 청계천(곡선 하천), 공원 면 둘. 이름은 코드 레이어(13-9). 연분홍 사각 구역 없음. `<text>` 를 SVG 안에 넣지 않는다. 위 640 구간은 기존 그림 그대로, **640~900 구간은 같은 문법으로 이어 그린다**(블록 반복 금지) | 없음 |
+- 17행은 공식 에셋을 받아 쓰는 자리라 위 스타일 기준(선 굵기 · 색)은 적용하지 않는다. 세 로고는 크기와 위치만 맞춘다.
+- 22행 지도 바탕은 PinMarker 좌표 기준(범위: 핀이 모이는 한 동네 범위)이다. 라벨 목록(최소): 동네 `삼청동` · `북촌` · `광화문` · `명동` · `을지로`, 큰길 `종로` · `을지로` · `세종대로` · `청계천`. 최종 목록은 핀 mock 데이터 좌표에 맞춰 ux-writer 가 content 에 적는다.
+- 파일 수: 22자리 → 큰 그림 17 + 작은 아이콘 12 + 로고 3 (공유 · 변형 포함). E 묶음(14-3)으로 큰 그림 3개가 더해진다(신호 있는 오류 1 · 등록 확인 2) → 큰 그림 20.
+
+### 14-3. 상태별 그림 뜻 (E 묶음 · rv-r2-39 · md-11 · rules-builder 2026-11-24)
+> 원칙: **그림은 그 상태의 뜻을 말한다 — 다른 상태의 그림을 빌려 쓰지 않는다.** 만드는 쪽 2D = Claude(SVG, 14-1 스타일 · 색 · 선 · 점선 금지 · ✕ 금지 · 브랜드 점 한 점 한도 그대로). 위치 `public/assets/2d-graphic/illustrations/`, viewBox 240×180, 이름 `{화면}-{용도}-{설명}.svg`. 근거 usability:이해가능성 · law:멘탈 모델.
+| 상태 | 그림이 말할 뜻 | 파일 | 그림 내용 | 브랜드 점 | 쓰지 않는 것 |
+|---|---|---|---|---|---|
+| map.error — 원인 모름 · 키 없음 · home 오류 | 지도가 안 불러와졌다(**원인은 모름**) | `map-error-torn-map.svg` (기존 파일에서 신호 호를 **뺀다**) | 반쯤 접힌 지도 + 찢겨 떨어진 한쪽 끝 | 없음 | 신호 호 · 물결(연결 탓으로 읽힘) |
+| map.error — offline · 시간 초과 | 지도가 안 불러와졌다(**연결 · 응답이 끊김**) | `map-error-torn-map-signal.svg` (신설, 기존 그림 그대로 + 신호 호 3) | 위와 같은 지도 + 오른쪽 위 끊긴 신호 호 3개 | 없음 | 온전한 물결(끊김이 아니라 정상으로 읽힘) |
+| map.empty | 지도에 **아직 표시된 식당이 없다**(곧 생긴다) | `map-empty-empty-pin-spot.svg` (수정) | 펼친 지도 + 비어 있는 핀 자리(옅은 실선 원) + 그 위 공중의 핀 하나(꽂히지 않음) | 핀 한 점 | 지도에 꽂힌 핀(「이미 있다」) |
+| search.empty · register-confirm.find-place-empty — **찾았지만 맞는 것이 없다** | 검색어와 맞는 식당 없음 | `search-empty-magnifier-blank-note.svg` (기존 그대로, 이 두 상태 전용) | 글자 줄 없는 수첩 + 돋보기 | 없음 | — |
+| register-confirm.empty — **아직 찾지 않았다 · 직접 찾아야 한다** | 위치 단서가 없어 식당을 고르는 단계부터 시작 | `register-confirm-empty-pin-spot-magnifier.svg` (신설) | 펼친 지도 조각 + 비어 있는 핀 자리(옅은 실선 원) 위에 돋보기를 댐. 수첩 없음 | 없음 | 수첩 + 돋보기(「찾았는데 없다」로 읽힘) |
+| register-confirm.no-candidates — **가까운 곳에 후보가 없다** | 이 근처에 맞는 식당 후보가 없음 | `register-confirm-no-candidates-pinless-radius.svg` (신설) | 내 위치 점 둘레 동심원 2겹(옅은 실선, 핀 없음 — nearby.no-places 와 같은 문법) 안에 작은 돋보기 하나 | 없음 | 수첩 · 지도 조각(다른 두 상태와 갈림) |
+- 한 화면 안에서 위 여섯 그림은 **서로 다른 파일**이다 — 같은 파일을 두 뜻에 쓰지 않는다(search.empty ↔ find-place-empty 는 같은 뜻이라 한 벌 공유).
+- 코드의 `image` 값을 위 파일로 바꾼다(map · home 오류 · register-confirm.empty · register-confirm.no-candidates). 오류 그림 선택은 19-9 ⑤ 의 갈래 값으로 정한다.
+- 새 파일 접근성은 14-1 그대로(`<title>` · `role="img"` · `aria-label` 한글 한 문장). 움직임 없음.
+
+## 15. 변경 기록 — quality-r1 (rules-builder, 2026-11-08)
+`status: confirmed` 는 그대로 두었다. 이 절은 앞 절에서 **고친 곳**과 새로 더한 곳의 목록이다. 라운드 끝 재승인(G3)이 필요하다.
+| 위치 | 바뀐 내용 | Q |
+|---|---|---|
+| 4 위험 | 오류 · 위험 글자는 `--seed-color-fg-critical` 한 토큰, 13-2 참조 | Q-008 |
+| 4-1 재배선 표 | `fg-critical` · `stroke-critical-solid` → `--op-danger` 행 추가 | Q-008 |
+| 4-2 | 카카오 노란 채움 폐지 (13-3) | Q-023 |
+| 5 모서리 | 채운 · 윤곽 버튼 모서리 `--seed-radius-r1` 한 값 | Q-059 |
+| 6 모션 | 움직임 줄이기 설정은 14-1 모션 규칙과 함께 | Q-026 |
+| 9 Custom | `KakaoLoginButton` → `SocialLoginButton` 대체 | Q-023 · Q-053 |
+| 10-1 map | 일러스트 타일 → 이름 있는 정적 지도 | Q-014 |
+| 12-2 login | 「버튼마다 배지 없음」을 「버튼마다 배지 + 같은 보조 색」으로 | Q-023 |
+| 12-3 | 왼쪽 「그만두기」 `neutralOutline`, 눌림 영역 `x12` | Q-007 · Q-016 |
+| 12-4 | `export-from-note` 눌림 영역 `x12` | Q-016 |
+| 13 신설 | 13-1 확인 창 · 13-2 오류색 · 13-3 준비중 · 13-4 토스트 · 13-5 저장 막힘 · 13-6 터치 · 13-7 360 · 13-8 눌림 신호 · 13-9 정적 지도 · 13-10 정보 구역 · 13-11 고치기 · 13-12 묶음 · 13-13 리듬 | 여러 건 |
+| 14 신설 | 그래픽 스타일 기준과 22자리 표 | Q-026 등 |
+
+### 15-2. 수정 라운드 2 (quality-r1 최종 검수 1라운드 FAIL 반영)
+| 위치 | 바뀐 내용 | 근거 |
+|---|---|---|
+| 13-1 | 선택지 셋 두 창(`replace-confirm` · `total-mismatch-confirm`)을 같은 순서 규칙으로 묶음. 「구현 방법」 신설(HStack/VStack + 두 클래스 선택자, 원인 기록) | rv-q01 · rv-q40 |
+| 13-3 · 13-6 | 글 속 링크 눌림 영역은 줄 높이를 키우지 않는 방식(가상 요소 · 음수 여백), 링크 좌우 여백 없음, 가로 틈 x2 는 나란한 링크 둘 사이에만. 소셜 로고 파일 없을 때 글자만 가운데 | rv-q13 |
+| 13-9 · 10-1 · 14-2 22행 | 지도 그림 390×900 한 장, 「지도 판」 상자, 좌표 체계 (x/390, y/900) | rv-q07 |
+| 13-11 | 원래 합계 보조 줄 `edit-total-original-note` | rv-q40 |
+| 13-12 | `receipt.result` 주 버튼 「붙일 방문 고르기」 · `result-for-visit` 라벨 줄 | rv-q23 |
+| 12-5 | 식당 빈 방문 계열의 「영수증 추가」 위계 | rv-q24 |
+| 4-1 · 4-2 · 11 | 카카오 변수 두 개와 `KakaoLoginButton` 폐지 표기 정리 (표 · stack.json 목록에서 뺌) | 1차 이월 |
+| 14-2 2 · 7 · 17행 | 그림과 표를 맞춤: 기울어진 사진이 기록장 틈으로 / 사진을 뗀 빈 자리 + 테이프 두 조각 / 로고 직접 입력 | graphics-r1 |
+
+### 15-3. 3라운드 설계 묶음 (quality-r1 최종 검수 2라운드 FAIL 반영, rules-builder 2026-11-08)
+`status: confirmed` 는 그대로 두었다. 설계 파일이 바뀌었으므로 묶음 끝 재승인(G3)이 필요하다. 자세한 목록: `quality-r1-changes.md` 「3라운드 설계 묶음」.
+| 위치 | 바뀐 내용 | 근거 |
+|---|---|---|
+| 1 레이아웃 · 8 기록함 | 앱 머리를 고정 상단(13-14)으로 | 사용자 결정 |
+| 12-4 | 상자 안 짜임(글 칸 남은 폭 · 링크 시작선) | rv-q13 |
+| 13-1 | 설명 ↔ 버튼 간격 구현 ③(Header 아래 여백 0) | rv-q15 |
+| 13-5 | 저장 불가 ① 구성 4줄 · 위계 · 링크 동작 | 사용자 결정 · rv-q13 |
+| 13-7 · 13-7a | 줄바꿈 앱 공통 처리(블록 · 문장 줄 · 끝말 묶음) | rv-q12 · q04 · q63 · q64 · q65 |
+| 13-14 신설 | 상단 영역 고정 · 상태 · 사진 위 원형 바탕 · 기준점 | 사용자 결정 |
+| 13-15 신설 | 영수증 확대 표시 · 크게 보기 창 · 지금 식당 줄 · 지도 위치 안내 셋 | rv-q28 · q77 · q76 · q75 |
+| 7 (확인만) | 「검색어 지우기」 = `brandSolid large` 그대로 — seed-map 이 어긋나 있던 것을 맞춤 | rv-q62 |
+
+### 15-4. quality-r2 설계 수정 묶음 (rules-builder 2026-11-08)
+`status: confirmed` 는 그대로 두었다. 설계 파일이 바뀌었으므로 묶음 끝 재승인(G2 → G3)이 필요하다. 자세한 목록: `quality-r2-changes.md`.
+| 위치 | 바뀐 내용 | Q |
+|---|---|---|
+| 4 · 4-1 · 5 · 7 · 12 · 13 | **브랜드 메인 컬러 `#B93901`**: 채운 주 버튼 `neutralSolid`(먹) → `brandSolid`, 인주 `#C8402E` 통합(`--op-seal*` → `--op-brand*`), 위험 `#CA1D13` → `#BE123C`(브랜드와 ΔE 14.5 → 33.1), SEED brand 의미 토큰 재배선, 글자 · 아이콘은 먹 유지 | 사용자 결정 2026-11-08 |
+| 6 신설(전면 교체) | 모션 체계 6-1~6-14: 시간 단계 · 이징 · 용도별 배정 · 화면 전환(들어가기 / 돌아가기 / 바꿔치기) · 겹침 · 로딩 · 제자리 갱신 · 목록 들어옴/나감 · 상단 바 · 눌림 · 순서 · 그림 안 움직임 · 촬영 · 움직임 줄이기 | Q2-001 ~ 006 · 008 ~ 012 · 014 |
+| 7 | nearby.empty 주 행동 = 근처 행 한 줄 예외 / 같은 목적의 두 경로 | Q2-031 · F-REC |
+| 13-1 · 13-4 · 13-4b | 토스트 d3 150(SEED 로 통일) · 순서/자리 · 내보내기 토스트 한 종류 + 확인 창 위 토스트 층 · 실패 토스트 | Q2-004 · Q2-011 · Q2-017 |
+| 13-7 · 13-8 · 13-9 · 13-10 · 13-11 · 13-12 | 뼈대 일치 목록 · 눌림 · 핀 시트 비모달 · 문서 목차 / 맨 위로 · 줄 지우기 되돌리기 · 오류 즉시 해소 · 근처 행 한 줄 | Q2-001 · 008 · 013 · 030 · 005 · 032 · 031 |
+| 13-14 | 「전환은 즉시」 삭제(6-9) · ③④ 교체(버튼 17 · 제목 57, 본문 이름 줄 지난 뒤) · 기록함 needs-check / empty · 문서 화면 · scan / map 상단 · ⑥ 두 줄 하단 바 25% 예외 | Q2-007 · 016 · 018 |
+| 13-15 | 후보 목록에서 지금 식당 제외 / 위치 결과 3상태 이동 | Q2-019 · pc-59 |
+| 13-16 신설 | 영수증 촬영: 같은 폭 두 버튼 · 촬영 화면 · 확인 · 카메라를 쓸 수 없음(4상태) · 바꾸기 길 후보 0곳 | F-REC · pc-54 ~ 58 |
+| 14-1 · 14-2 | 그림 안 모션을 체계에 편입(동심원 1회, 3.6s 폐지) · 색 통합 | Q2-011 · 브랜드 |
+| 13-8 날짜 · 시각 칸 | 브라우저 기본 입력 덮개 → SEED FieldButton + BottomSheet(DatePicker · TimePicker), 확인으로 반영, 선택색은 SEED 레시피의 먹 | 사용자 결정 2026-11-08 |
+
+## 16. quality-r3 평가 이유 칩 규칙 (rules-builder 2026-11-20 · 사용자 결정 2026-11-20 · decisions.md)
+> 대표 2안은 만들지 않는다 — 기존 방향 A 안에서 요소 하나를 더한다. 값은 모두 SEED 토큰 · SEED 설치본(`@seed-design/react` 2.6.1 · `@seed-design/css` `recipes/chip.css`)에서 확인한 것이다. 근거: prd(§4 SCR-05 · §5) · usability:recognition-over-recall · law:Hick(평가마다 3~5개) · law:Fitts(칩 터치 44) · ui-detail:F · H.
+> `status` 는 건드리지 않았다. 설계 파일이 바뀌었으므로 G2 · G3 재승인이 필요하다.
+
+### 16-1. 컴포넌트 · 위계 · 색 (평가 칩과 구분)
+| 항목 | 평가 칩 `rating-chips` (기존 7절) | 이유 칩 `rating-reasons` (신규) | 근거 |
+|---|---|---|---|
+| SEED 부품 | `Chip.Root` `variant=outlineStrong` `size=medium` | **`Chip.Root` `variant=outlineWeak` `size=small`** + `Chip.Label` (설치본 `chip.d.ts` 에서 확인: `outlineWeak` = 「Selection 사용 시 주목도가 낮은 스타일로 권장」. `Chip.Toggle` 은 없고 `ControlChip` 은 deprecated) | ds-spec |
+| 보이는 높이 | 48(`min-height --seed-dimension-x12`, 이미 구현) | **32**(SEED `size=small` 값 그대로) | ui-detail:F |
+| 켜짐 | 먹 면 `--seed-color-bg-neutral-inverted` + 흰 글자 | **한 단계 진한 따뜻한 중성 면 `--op-paper-strong`(#E2DDD1) + 진한 선 `--seed-color-stroke-neutral-contrast` + 글자 앞 체크 아이콘**(`Chip.PrefixIcon`, 아래). 글자는 그대로 `--seed-color-fg-neutral`. rv-r3-01: 지금까지의 옅은 면 `bg-neutral-weak` 는 종이 바탕과 1.11:1 이라 면이 구분에 기여하지 않았다. 앱 CSS 가 켜짐 면 `background` 를 `bg-neutral-weak`(SEED 기본)에서 `var(--op-paper-strong)` 으로 덮는다(켜짐 · 켜짐+눌림 같은 값, 16-3) | ui-detail:F · H · usability:변화제시성 |
+| 꺼짐 | 투명 + `--seed-color-stroke-neutral-muted` 선 + 글자 `--seed-color-fg-neutral` | 같음(평가 칩 꺼짐과 한 문법) — 글자를 흐리게 하지 않는다(rv-14) | ds-spec |
+| 글자 | `t4`(SEED 칩 라벨) | `t4`(SEED small 라벨, 한 줄 `white-space: nowrap`, 말줄임 · 줄바꿈 없음 — 칩 라벨은 한 줄, 3절) | ui-detail:G |
+- **브랜드 색(`--op-brand` `#B93901`)은 쓰지 않는다.** 브랜드 색은 행동(채운 주 버튼)과 강조 점에만 쓴다는 4절 규칙 그대로다 — 이유 칩은 선택 입력(보조)이라 켜짐을 먹 · 종이 계열로 그리고, 날짜 피커 선택색(13-8)과 같은 「선택은 중성색」 문법이다. 켜짐을 평가 칩처럼 먹 면으로 채우면 평가 3개와 이유 최대 5개가 같은 무게가 되어 위계가 깨지므로(ui-detail:F 주 행동 우세 · 보조는 곁) 옅은 면 + 진한 선으로 한 단계 낮춘다. 켜짐 · 꺼짐은 색만이 아니라 **면 · 선의 진하기 · 체크 아이콘** 세 신호로 갈리고(rv-r3-01 — 선 하나에만 기대지 않는다), 상태는 `aria-pressed` 로 알린다.
+- **켜짐 면 수치(rv-r3-01 → rv-r3-08, 계산값)**: `--op-paper-strong` = `#E2DDD1`(종이 계열 `#F4F1EA` · `#EBE7DE` 와 같은 누런 회색, 한 단계 더 진함). 종이 바탕 `#FFFDF8` 과 면 대비 **1.33:1**(조건 1.3 이상 · 처음 안 `palette-gray-400` `#dcdee3` 1.32:1 과 같은 밝기, 지금 `bg-neutral-weak` 1.11:1) · 글자 `--seed-color-fg-neutral`(`#22201C`) 대비 **12.00:1**(4.5:1 이상) · 눌림 값 `#EBE7DE`(`--op-paper-weak-pressed`)와 1.10:1 로 한 단계 진하게 갈린다(눌림 값을 칩 켜짐 면으로 쓰지 않는다 — 1.21:1 로 차이가 작음). 켜짐 선 `--seed-color-stroke-neutral-contrast` · 체크 아이콘은 그대로. 먹 면(`bg-neutral-inverted`, 평가 칩 켜짐)보다 약한 위계는 유지하고 브랜드 색은 쓰지 않는다. **구현 방식**: `palette-gray-400` 을 brand.css 에서 다시 꽂지 않는다 — 설치본 SEED CSS 에서 이 토큰이 `stroke-neutral-weak`(구분선) · BottomSheet 손잡이 · Slider 트랙 · ContentPlaceholder 색으로도 쓰여 앱 전체 톤이 바뀌는 부작용이 있다(rv-r3-08 확인). 그래서 `--op-paper-strong` 을 새 원시값으로 두고 이유 칩 켜짐 면에서만 `var(--op-paper-strong)` 으로 쓴다. brand.css 에 넣을 줄: `--op-paper-strong: #E2DDD1;`(`--op-paper-weak-pressed` 아래), stack.json projectVars 에 `"--op-paper-strong": "src/styles/brand.css"` 추가.
+- **체크 아이콘(rv-r3-01 a)**: SEED 칩의 앞 아이콘 슬롯 `Chip.PrefixIcon`(설치본 `@seed-design/react` 2.6.1 `chip/Chip.d.ts` 의 `ChipPrefixIcon` · `@seed-design/css` `recipes/chip.css` 의 `.seed-chip__prefixIcon`)을 쓴다. 아이콘은 프로젝트 아이콘 세트(`src/ui/icons.tsx` 의 `svgs.check` — 선형 체크 · `Ico`/`Icon` 으로 그림)이고 크기는 `size=small` 칩의 값 그대로 **`--seed-dimension-x3_5`(14)**(`--seed-icon-size`), 색은 슬롯 기본 `--seed-color-fg-neutral`(글자와 같음). 14 크기에서 선 굵기 1.25 는 약 0.73px 로 가늘어 앱 CSS 로 이 칩 안 `svg` 의 `stroke-width` 를 2 로 올린다. 아이콘은 장식이라 `aria-hidden`(상태는 `aria-pressed` 가 알린다).
+- 이유 칩은 평가 칩 **아래** 한 묶음(이유 제목 줄 + 칩 줄)으로 선다. 위계: 「기록함으로」(채운 large) > 「영수증 추가」(`neutralWeak` medium) > 평가 칩(medium 48) > **이유 칩(small 32)** > 「맞아요」 · 「바꾸기」(12-5 위계에 한 칸 끼운다). 이유 칩은 chip 크기라 하단 주 행동보다 항상 낮다.
+- **Custom 등록 없음** — SEED `Chip` 하나로 되어 `custom-registry.json` 에 새 컴포넌트를 더하지 않는다(기존 `PlaceRow` 셋째 줄에만 이유 글자 추가, 16-6).
+
+### 16-2. 배치 · 수치 (visit-detail `rated` · `rated-with-reasons`)
+| 자리 | 값 (SEED 토큰) | 근거 |
+|---|---|---|
+| 위치 | 평가 칩 줄 **바로 아래**, 식당 이름 묶음 안(평가 칩 → 이유 → 메뉴 표 위). 평가가 없으면 DOM 에 없다 | prd · screens.json |
+| 평가 칩 줄 ↔ 이유 제목 줄 | `--seed-dimension-x4` | ui-detail:C |
+| 이유 머리말 | 한 줄 이름표 하나: `Text t3Regular` `--seed-color-fg-neutral-muted`(content `reasons-title` = 「이유」, 확정). **묻는 꼴이 아니고 굵지 않다** — 평가 제목(`t4Bold`)보다 두 단계 낮은 이름표다. 별도 안내 글(`reasons-note`)은 없다(「남기지 않아도 돼요」는 바로 위 평가 줄 `rating-note` 가 이미 맡는다 — 반복하지 않는다). 독촉 · 압박 문구 없음 | ui-detail:A · usability:오류회복성 · prd |
+| 제목 줄 ↔ 칩 | `--seed-dimension-x2` | ui-detail:B |
+| 칩 사이 가로 | `--seed-dimension-spacing-x-between-chips` | 2절 |
+| 칩 줄 사이 세로 | `--seed-dimension-x4` (카탈로그 밖 — visual-spec `uncataloged` 에 올림: 눌림 영역 채우기 때문) | 13-6 |
+| 마지막 칩 줄 ↔ 다음 요소(메뉴 표 등) | **`--seed-dimension-x8`** (rv-r3-02: 구현값이며 평가 칩 → 메뉴 구역 등 기존 구역 리듬과 같다. 이유: 마지막 줄 아래 「영수증 추가」 눌림 영역과 겹치지 않게) | ui-detail:C |
+| 시작선 · 정렬 | 왼쪽 시작선 = `--seed-dimension-spacing-x-global-gutter`, **왼쪽 정렬**(평가 칩처럼 늘려 채우지 않는다 — 칩은 글자 폭 + 안쪽 좌우 `--seed-dimension-x1_5`, SEED small 값) | ui-detail:D |
+| **눌림 영역 44 × 44 보장** | 보이는 높이 32 는 그대로 두고 칩에 **투명 `::after`(위 · 아래 각 `--seed-dimension-x1_5` = 6)** 를 더해 눌림 높이 **44**. 가로는 가장 짧은 문구(「기다렸어요」 5자)에서도 칩 폭 약 82 라 44 를 넘는다. 줄 사이 `--seed-dimension-x4`(16)이므로 위아래 눌림 영역 사이 4(`--seed-dimension-x1`) 이상이 남아 겹치지 않는다. 평가 칩 줄과는 제목 줄 간격 `--seed-dimension-x4` 안에서 떨어진다. **13-6 의 `x12`(48) 와의 차이**: 13-6 은 「44 이상」을 `x12` 로 충족한다고 적었지만 이 칩은 계약(screens.json · law:Fitts)의 44×44 를 정본으로 삼아 44 로 한다(48 이면 줄 사이가 20 이상 필요해 칩 줄이 성기다) | law:Fitts · 13-6 |
+| 줄바꿈 | `flex-wrap: wrap`, 칩은 줄어들지 않는다(`flex: 0 0 auto`), 가로 스크롤 없음. 문구는 칩 안에서 줄바꿈 · 말줄임 없음 | ui-detail:G · 13-7 |
+| **360 폭 배치** | 콘텐츠 폭 328(= 360 − 좌우 `--seed-dimension-x4` 둘). **실측 기준**(quality-r3 구현 측정 `design/04-build/evidence/r3-reasons--*`): 꺼진 칩 폭 **94~127**, 좋음 5개는 **390 에서 2줄 · 360 에서 3줄(2+2+1)**(앞의 어림 「360 2줄」은 틀렸다). **켜진 칩은 체크 아이콘이 붙어 폭이 늘어난다**: 앞 아이콘 슬롯 = 안쪽 여백 `--seed-dimension-x1_5`(6) + 아이콘 `--seed-dimension-x3_5`(14) = **+20**(꺼진 칩 폭은 그대로) → 켜진 칩 폭 **114~147**. 가장 넓은 두 켜진 칩(147 + 147)과 칩 사이 가로 간격을 더해도 328 안이라 **한 줄에 항상 2개 이상** 들어가므로 좋음 5개(최대)는 켜짐 개수와 관계없이 **최대 3줄**(2+2+1)을 넘지 않는다. 그래서 아이콘 크기 · 간격은 SEED small 값(14 · 6) 그대로 두고 더 줄이지 않는다. 켜고 끌 때 그 칩 폭이 변해 뒤 칩이 줄을 옮길 수 있지만 줄 수는 3줄 안이다. **「최대 4줄 허용」으로 바꾸지 않는다**(글자 크기 설정을 키우면 4줄이 될 수 있으나 이 규칙의 대상이 아니다 — measure 는 기본 글자 크기). 별로 4개 · 보통 3개도 같은 방식(최대 3줄). 높이 합 = 32 × 줄 수 + `--seed-dimension-x4` × (줄 수 − 1)(3줄 = 128) | ui-detail:G |
+| **메뉴 표 첫 화면 밖 허용**(rv-r3-03) | 평가한 방문(이유 줄이 서는 `rated` · `rated-with-reasons` · `first-saved`)에서는 이유 줄이 서서 **메뉴 표가 첫 화면 아래로 밀리는 것을 받아들인다**(실측: 390 표 윗면 745(켜진 칩 폭 +20 반영 뒤 · 이전 697) · 바 763, 360 677.8 · 719 — 머리 줄만 보이고 스크롤하면 바로 나오며 과업은 막지 않는다). 평가가 없는 `default` 는 지금처럼 표가 첫 화면에 두 줄 이상 보인다. **사진 높이는 그대로 두고**(ui-detail:A) 칩 줄 사이도 줄이지 않는다(눌림 영역 44 보장). 「메뉴 표는 평가한 방문에서 첫 화면 밖이어도 된다」가 규칙이다 | ui-detail:A · prd |
+| 스크롤 | 평가를 눌러 이유 줄이 서서 마지막 칩 줄이 하단 고정 바(「기록함으로」) 뒤로 가려지면 바 높이 + `--seed-dimension-x3` 위에서 멈추게 스크롤한다(6-8 새 줄 스크롤과 같은 방식 · d5, 펼침이 끝난 뒤). 가려지지 않으면 스크롤하지 않는다. 초점은 **평가 칩에 그대로 둔다**(이유 줄로 옮기지 않는다 — 안 골라도 되는 보조 입력) | usability:error-prevention |
+
+### 16-3. 상태 표현 (이유 칩 하나)
+| 상태 | 모양 | 비고 |
+|---|---|---|
+| 꺼짐 | 투명 + `--seed-color-stroke-neutral-muted` 선 + 글자 `--seed-color-fg-neutral` | `aria-pressed="false"` |
+| 켜짐 | **`--op-paper-strong` 면 + `--seed-color-stroke-neutral-contrast` 선 + 글자 앞 체크 아이콘**(`Chip.PrefixIcon` · `svgs.check` · `--seed-dimension-x3_5` · `--seed-color-fg-neutral`) + 글자 `--seed-color-fg-neutral`(굵기 · 크기 그대로). 켜진 칩만 폭이 +20 느는 것은 16-2 가 받는다(rv-r3-01) | `aria-pressed="true"` + `data-checked`(칩 · 라벨 · 아이콘 슬롯 모두, 7절과 같은 방식) |
+| 눌림 | 바탕 `--seed-color-bg-neutral-weak-pressed`(6-10 — 종이 위 투명 부품은 SEED 기본 `bg-transparent-pressed` 가 안 보이므로 앱 CSS 로 덮는다). 켜짐 + 눌림은 켜짐 면 그대로(`--op-paper-strong` — 이보다 한 단계 더 진한 중성 면 토큰을 쓰면 글자 · 선 대비가 흐려져, 눌림은 SEED 크기 줄임으로만 알린다) | 켜짐 d1 · 복귀 d3 · 크기 줄임은 SEED 값 유지 |
+| 초점(키보드) | SEED 기본 초점 링 | |
+| 비활성 | **쓰지 않는다** — 낙관적 갱신이라 저장 중에도 누를 수 있다(6-7 ②) | |
+- `rated`(이유 0개): 이유 줄은 서 있고 칩이 **모두 꺼짐 = 이 앱에서 가장 낮은 강조**(SEED 칩의 가장 약한 `outlineWeak` · 투명 바탕 · 옅은 선, 채움 · 진한 선 없음). 아래를 두지 않는다: 점 · 개수 · 배지 · 「0」 · 비어 있다는 표시 · 재촉 문구 · 「왜 좋았나요?」 같은 묻는 머리말. 머리말은 묻지 않는 이름표 「이유」(16-2) 하나뿐이다. 빈 줄이 「아직 덜 채웠다」로 읽히지 않게 한다(UF-06 독촉 금지). 켜짐이 하나도 없는 것이 정상 모양이다. `rated-with-reasons`: 고른 칩만 켜짐(16-1) — 두 상태의 차이는 켜진 칩뿐이고 줄 높이 · 머리말 · 배치는 같다.
+- 누르면 즉시 반영하고 저장하며 실패하면 그 칩을 이전 상태로 되돌리고 토스트로 알린다(6-7 ②, 평가 칩과 같은 방식). 켜고 끄는 것에 확인 창 · 결과 토스트를 쓰지 않는다(켜짐이 화면에 바로 보인다).
+- 읽기 화면과 방문 상세가 한 화면이라 읽기 전용 문장을 따로 두지 않는다 — 켜진 칩이 곧 읽는 모양이다(screens.json).
+
+### 16-4. 모션 (6절 기존 토큰만 · 새 시간 단계 없음)
+| 동작 | 움직임 | 시간 · 이징 |
+|---|---|---|
+| 평가를 눌러 이유 줄이 **나타남** | 투명도 0 → 1 + 높이 펼침(아래 요소는 펼침을 따라 내려간다 — 화면이 튀지 않는다) | **d4 200ms · `--seed-timing-function-enter`** (6-8 들어옴과 같은 값) |
+| 평가를 풀어 이유 줄이 **사라짐** | 투명도 → 높이 접힘 | 투명도 **d2 100ms**, 이어서 높이 **d4 200ms · `--seed-timing-function-exit`** (6-8 나감과 같은 값 — 닫힘이 열림보다 빠르다) · 접히는 동안(d4 + d1) 그 자리 누름 받지 않음 |
+| 평가를 **다른 값으로 바꿈**(좋음 → 별로) 또는 **되돌아옴**(별로 → 좋음) | 이유 줄은 서 있고 칩 묶음만 교체: 옛 칩이 투명도로 사라지고 새 칩이 나타난다(되돌아오면 16-5 의 기억대로 켜진 채로 나타난다). 칩 줄 수가 달라지면 높이가 따라간다 | 크로스페이드 **d3 150ms · `--seed-timing-function-easing`**(6-7 ③) · 높이 **d4 200ms**(커지면 `enter` · 줄면 `exit`) |
+| 칩 켜고 끔 | 색 바뀜 · 눌림 | SEED `color-transition` d3 · `easing` · 눌림 d1(6-10) |
+| 켜질 때 체크 아이콘이 나타남(rv-r3-01) | 아이콘 슬롯을 **꺼진 칩에도 DOM 에 두고**(폭 0 · 투명 · `aria-hidden`) 켜지면 슬롯 폭 0 → `--seed-dimension-x1_5` + `--seed-dimension-x3_5`(20) · 투명도 0 → 1, 꺼지면 반대. 켜진 칩 폭이 서서히 늘어 뒤 칩이 튀지 않고 이유 줄 높이는 칩이 줄을 옮길 때만 따라간다 | **d3 150ms · `--seed-timing-function-easing`**(칩 색 바뀜과 같은 값 — 새 시간 단계 없음). 움직임 줄이기: 폭 · 투명도 모두 즉시 |
+- 한 동작에 움직이는 덩어리는 하나다(6-11): 이유 줄 높이 변화 중에 하단 바 · 다른 요소를 따로 움직이지 않는다. 스크롤(16-2)은 펼침이 **끝난 뒤** d5 로 한다.
+- **움직임 줄이기(6-14)**: 높이 펼침 · 접힘 · 칩 눌림 크기 줄임을 끄고(이유 줄은 즉시 자리를 잡는다), 투명도만 **d2 100ms** 로 남긴다. 칩 색 바뀜은 즉시. 누름 막기 · 초점 유지는 동작 보조라 유지.
+
+### 16-5. 평가를 바꾸거나 풀었을 때 이유 처리 (계약 보완 · 코디네이터 결정 pc-63)
+1. **저장되는 값**: `rating_reasons` 는 항상 **지금 켜진 평가의 이유만**이다. 평가를 바꾸면 새 평가의 이유 목록이 **모두 꺼진 칩**(`rated` 모양)으로 서고, 평가를 풀면 이유 줄을 접고 저장값은 빈 배열이다. 평가 변경 · 이유 값은 **한 번의 저장**이다.
+2. **기억**: 같은 화면에 있는 동안은 **평가별로 고른 이유를 화면 상태에 기억**해 둔다(예: 좋음에서 고른 둘 → 별로로 바꿈 → 다시 좋음을 누르면 그 둘이 다시 켜져 나타난다. 풀었다가 같은 평가를 다시 눌러도 같다). 기억은 **저장되지 않고** 화면을 떠나면 사라진다. 기억에서 되살린 이유는 평가와 함께 한 번에 저장한다.
+3. **알림 없음**: 비움 · 되살림 모두 토스트 · 확인 창 · 되돌리기 버튼 · 안내 글을 두지 않는다(조용한 톤). 되살린 칩이 켜진 채로 나타나는 것이 곧 알림이다.
+4. 저장이 실패하면 평가 · 이유를 둘 다 이전 값으로 되돌리고 실패 토스트로 알린다(6-7 ②). 기억은 실패 전 상태로 되돌린다.
+5. 화면 읽기 도구에는 「평가 이유 고르기」 이름(content `reasons-chips`)의 묶음(`role="group"`)만 있고 별도 안내 문장은 만들지 않는다.
+6. 모션은 16-4 의 「바꿈 · 되돌아옴」 행(크로스페이드 d3 · `easing`)을 그대로 쓴다 — 되살리는 데 새 모션을 더하지 않는다.
+
+### 16-6. 「근처에서 가본 곳」 줄(nearby) — 이유 글자 (계약 보완 · pc-67: 「+n」 없음)
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 자리 | `PlaceRow` 셋째 줄(`n번 방문` · 평가 `Badge`) 맨 끝 — **평가 Badge 오른쪽, 한 줄**. 이유가 없으면 평가만, 평가가 없으면(「평가 없음」) 지금과 같다(줄 높이 변함 없음) | Q-047 |
+| 스타일 | **읽기 전용 글자**: `Text t3Regular` `--seed-color-fg-neutral-muted`. 칩 · Badge · 테두리 · 면 · 눌림 없음(줄 전체가 이동 눌림이라 안에 또 눌리는 모양을 두지 않는다, ui-detail:H). 평가 Badge 보다 약하다 | ui-detail:H · F |
+| 문구 | 목록용 짧은 이름 `reason-short-{id}`(확정, 최장 「입맛 안 맞음」 · 「오래 기다림」 · 「응대 아쉬움」 6자 이내) | ux-writer |
+| 간격 | Badge → 첫 이유 `--seed-dimension-x2`. 이유 사이는 가운데 점(지름 `--seed-dimension-x0_5` 원 · `--seed-color-fg-neutral-subtle`)을 CSS 로 그리고 좌우 `--seed-dimension-x1_5`(문자 「·」 를 코드에 쓰지 않는다) | ui-detail:B |
+| **보이는 최대 개수 N** | **390 이상 2개 · 390 미만(360) 1개**(전환 지점은 13-7 의 390 미만 하나). 순서는 이유 목록의 정해진 순서(고른 순서 아님). 어림(짧은 이름 한 글자 약 13): 390 에서 글 칸 약 206 − 「n번 방문」 50 − Badge 36 − 사이 16 ≈ 104 → 짧은 이름 둘(예: 「맛」 + 「가성비」) 또는 긴 것 하나, 360 에서는 ≈ 74 → 6자 이름 하나가 간신히 든다 | law:선택적 주의 · 13-7 |
+| **말줄임 앞 틈(rv-r3-04)** | 말줄임 「…」 앞에 이유 사이와 같은 띄움 `--seed-dimension-x1_5` 를 둔다(낱말이 잘린 모양과 구분 — 「무난 · 값 애매…」가 잘린 낱말로 읽히지 않게). 구현 힌트: ① N 개 초과 때 `::after` 「…」 는 `margin-inline-start: var(--seed-dimension-x1_5)`. ② 폭이 모자라 글자 칸이 잘릴 때는 `text-overflow: ellipsis` 의 기본 「…」에 틈을 줄 수 없으므로, 글자 칸을 `overflow: hidden; text-overflow: clip` 안쪽 요소로 두고 잘림(`scrollWidth > clientWidth`)을 재서 바깥 줄의 `::after` 「…」(`flex: 0 0 auto; margin-inline-start: var(--seed-dimension-x1_5)`)를 켠다. 「+n」 없음(pc-67)은 그대로 | ui-detail:G · usability:이해가능성 |
+| **「+n」 없음 · 말줄임만** | 개수를 약속하지 않는다. 이유가 N 개를 넘으면 앞의 N 개만 그리고 **끝에 말줄임 표시**를 CSS 로 붙인다(`::after` 의 「…」 — 코드에 한글 · 문자를 쓰지 않는다. 숫자 · 배지 없음). N 개 안에서도 폭이 모자라면 이유 글자 칸 끝을 `text-overflow: ellipsis` 로 말줄임한다. **줄바꿈 없음**(`white-space: nowrap`) | pc-67 · ui-detail:G |
+| **360 폭 줄이기 우선순위** | ① 「n번 방문」 · 평가 Badge · 이름 · 거리 · 지난 메뉴는 줄이지 않는다(`flex: 0 0 auto`) — **이유가 가장 먼저 줄어든다**(`flex: 0 1 auto; min-width: 0; overflow: hidden`) ② 이유 글자 칸 폭이 `--seed-dimension-x12`(48) 보다 좁으면 이유 글자를 통째로 숨기고 평가만 둔다(이유가 있다는 표시를 따로 남기지 않는다). 셋째 줄은 두 줄로 꺾이지 않고 거리 열 · `›` 를 밀지 않는다 | ui-detail:G · 13-7 |
+| 접근성 | 줄 전체 이름에 **모든 이유**를 넣는다(`reasons-label` = 「평가 이유 {reasons}」) — 보이는 N 개가 전부가 아니다 | usability:recognition-over-recall |
+| `nearby.empty` 의 한 줄 | 같은 줄(`PlaceRow`)이므로 위 규칙 전부 같다(글자 키는 `nearby.default` 의 것을 같이 쓴다) | Q2-031 · pc-67 |
+- 식당 상세 방문 이력 줄에는 이유를 넣지 않는다(screens.json — 범위 밖).
+- 캡처 픽스처 확인: default · no-location 첫 화면 안의 ⓐ 이유가 N 개를 넘는 줄 ⓑ 평가만 있고 이유 없는 줄 ⓒ 가장 긴 이름(6자)이 든 줄(360 포함)에서 말줄임 · 줄 높이를 본다.
+
+### 16-7. 확인(measure) 항목
+ⓐ 이유 칩 보이는 높이 32 · 눌림 영역 높이 ≥ 44 · 가로 ≥ 44 · 위아래 눌림 영역 사이 ≥ 4 ⓑ 360 에서 좋음 5개(켜진 개수 0 · 5 모두) ≤ 3줄 · 가로 스크롤 없음 · 칩 안 줄바꿈 없음 · 켜진 칩 폭 = 꺼진 폭 + 20 ⓒ 켜짐 칩 선 ↔ 바탕 대비 3:1 이상 · 켜짐 면 ↔ 종이 바탕 ≥ 1.3:1 · 글자 4.5:1 · 켜진 칩에만 체크 아이콘(14)이 있음 ⓓ 평가 칩 줄 ↔ 이유 제목 줄 간격 = `x4` ⓔ nearby 360 에서 「n번 방문」 · Badge 가 잘리지 않고 이유만 줄어들며 셋째 줄이 한 줄(줄 높이가 행마다 같음) ⓕ 이유 줄 나타남이 d4 안에 끝나고 아래 요소가 튀지 않음 ⓖ `rated` 에서 점 · 개수 · 배지 · 재촉 글이 없고 꺼진 칩만 있음 ⓗ 평가를 좋음(이유 2 켬) → 별로 → 좋음으로 바꿔 두 이유가 다시 켜져 있고 토스트 · 창이 뜨지 않음.
+
+### 16-8. 변경 기록 (quality-r3, rules-builder 2026-11-20)
+| 위치 | 바뀐 내용 |
+|---|---|
+| 16 최종 검수 Minor 반영(2026-11-20, rv-r3-01~04) | 16-1 · 16-3 켜짐 = `--op-paper-strong` 따뜻한 중성 면(#E2DDD1 · 1.33:1, rv-r3-08) + 체크 아이콘(`Chip.PrefixIcon` · `svgs.check` · x3_5) · 16-4 체크 아이콘 나타남(d3 · easing) · 16-2 마지막 칩 줄 → 다음 요소 x4 → x8 · 메뉴 표 첫 화면 밖 허용 · 360 배치를 실측(94~127 · 390 2줄 · 360 3줄 · 켜진 칩 +20)으로 · 16-6 말줄임 앞 틈 x1_5 · 16-7 ⓑ ⓒ 보강 |
+| 7 · 13-12 | 각각 16절을 가리키는 한 문장 추가 |
+| 16 신설 | 이유 칩 컴포넌트 · 위계 · 색 · 수치 · 상태 · 모션 · 평가 바꿈 처리 · nearby 이유 글자 |
+| 16 보완(같은 날, 계약 보완 반영) | 16-5 를 「비움」에서 「평가별 기억 · 되살림 · 알림 없음」으로 교체 · 16-6 「+n」 삭제(N 개 + 말줄임) · 16-3 `rated` 최저 강조 · 16-2 머리말을 묻지 않는 이름표(`reasons-note` 삭제) · 16-2 360 배치를 확정 문구로 다시 어림 |
+| seed-map.json | visit-detail `rated` · `rated-with-reasons` 상태 신설(`rating-reasons-title` · `rating-reasons` = `Chip outlineWeak small`) · nearby.default · no-location 에 `place-row-reasons` |
+| visual-spec.json | visit-detail rhythm 에 이유 칩 수치 · nearby rhythm 에 이유 글자 수치 · uncataloged 1건(칩 줄 사이 x4) |
+| custom-registry.json | 새 Custom 없음 · `PlaceRow` 구조 · props · tokens 에 이유 글자 반영 |
+
+## 17. 백엔드 1단계 「계정 · 카카오 로그인」 규칙 (rules-builder 2026-11-21 · decisions.md 「1단계 계정」 · 혼동 방지 7가지 · G2 승인 2026-11-21)
+> 대표 2안은 만들지 않는다 — 기존 방향 A 안에서 화면 요소와 상태만 더한다. 값은 모두 SEED 토큰 이름이고(`@seed-design/react` 2.6.1 · `@seed-design/css` 2.9.2 설치본에서 확인 — `InlineBanner` 는 deprecated(`PageBanner` 가 대체) · `AlertDialog` 는 없고 확인 창은 13-1 의 `ContentDialog`), 새 색 면이 필요하면 SEED 기본 팔레트가 아니라 프로젝트 원시값(`--op-*`)에서 고른다(`--op-paper-weak` · `--op-paper-strong` 등 — 지난 라운드 교훈). 카카오 노랑만 4-2 의 공급자 예외다. 근거 태그: `prd` · `usability:*` · `law:*` · `ui-detail:룰ID` · 결정 번호 `pc-NN`(screens.json 계약).
+> `status` 는 건드리지 않았다. 설계 파일이 바뀌었으므로 G3 재승인이 필요하다.
+> 한눈 요약: ① 카카오 버튼 = Custom 1개(17-1) ② 띠 4종 = `Callout tone=neutral` 한 문법(17-2) ③ 위험 창 4종 = 같은 틀 `risk-frame`(17-3) ④ 설정 = 요약 상자 · 계정 구역 · 위험 구역(17-4) ⑤ 로그인 시트 8상태(17-5) ⑥ 다른 기기 사진 설명(17-6) ⑦ 확인 항목(17-7).
+
+### 17-1. 카카오 로그인 버튼 — Custom `KakaoLoginButton` (login `default` · `cancelled`)
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 왜 Custom 인가 | SEED `ActionButton` 은 면 색을 임의로 못 받고(variant 7종 고정), 공급자 규격(노랑 면 · 심볼 · 85% 검정 글자 · 반경 12)을 지켜야 한다. 등록부에 `KakaoLoginButton` 으로 등록하고 `SocialLoginButton` 은 폐지한다 | 원칙 4 · 카카오 디자인 가이드(공식 가이드 확인 필요) |
+| 면 · 글자 | 면 `--op-kakao-yellow`(눌림 `--op-kakao-yellow-pressed`) · 라벨 `--op-kakao-label`(= **검정 #000000 85% 불투명** — 공식 가이드 확인됨 2026-11-22. 노랑 면 위 합성값이 `#262200` 이라 같은 값) `Text t4Bold` · **서체는 OS 기본 시스템 서체**(가이드 규정 — Pretendard 를 쓰지 않는다: 이 버튼 안에서만 `font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif`) · **자간 · 글자 크기를 바꾸지 않는다**(가이드 금지) · 심볼 **공식 리소스 원본 그대로 `#191919`**(형태 · 비율 · 색 변경 금지 — 가이드 문서의 `#000000` 과 다른 값이라는 메모만 남기고 원본을 따른다). **심볼 크기는 원본 비율(viewBox 22×21) 유지, 버튼 높이 52 기준 높이 약 15 · 폭 약 16**(리소스의 높이 46 버튼에서 심볼 높이 약 13 → 52 에서 약 15 — 파생값). 메모: 공식 리소스 SVG 는 버튼 모서리 8 · 글자 `#191919` 인데 가이드 문서 값(모서리 12 · 글자 검정 85%)과 다르다 — 둘 다 카카오 출처라 **이 규칙은 위 확정값(모서리 12 · 검정 85%)을 유지하고 바꾸지 않는다**(사용자 확인 사항 아님). 카카오 노랑은 이 버튼 안에서만(4절 예외 행) | 4-2 |
+| 크기 · 모서리 | 전폭(좌우 `--seed-dimension-spacing-x-global-gutter`), 높이 **`--seed-dimension-x13`**(52 — 단독 주 행동 `large` 와 같은 크기, 7절 rv-24; 눌림 영역 48 이상 충족. 가이드에 권장 높이 수치는 없고 「레이블 세로 길이가 컨테이너 세로의 1/3 을 넘지 않음」 규정만 있다 — 글 줄 높이 24 ≤ 52/3 ≈ 17 은 **글 높이(글자 면 ≈ 14)로 충족**, 측정은 17-7. 가로로 늘어나도 심볼 · 레이블 영역은 그대로 두고 좌우 같은 폭으로만 늘린다), 모서리 **`--seed-radius-r3`**(12 — 공급자 규격. Q-059 「버튼 모서리 r1」의 **유일한 예외**) | rv-24 · 4-2 |
+| 테두리 · 그림자 | **없다**(가이드가 막음 — 공식 가이드 확인 필요). 노랑 면 ↔ 시트 면(종이)의 면 대비는 1.26:1 로 낮지만(공식 규격이라 유지 — 사용자 확인 2026-11-22) 면 구분용이고 버튼은 라벨(12.5:1)과 심볼로 알아볼 수 있다(WCAG 1.4.11 은 글자 · 아이콘이 있는 컴포넌트의 경계 대비를 요구하지 않는다). 사용자 확인 항목 | usability:접근성 |
+| 심볼 · 라벨 배치 | 심볼은 버튼 왼쪽 안쪽 `--seed-dimension-x4` 에 붙이고 라벨은 **버튼 전체 가운데**(심볼 자리를 빼지 않는다 — 가이드: 심볼은 좌측 정렬 또는 레이블과 함께 가운데 정렬. 폭이 좁아 한 줄이 안 들어가는 자리는 축약형 「로그인」을 쓴다 — 문구는 ux-writer). 라벨 안쪽 좌우 `--seed-dimension-x12` 는 비워 심볼과 겹치지 않는다. 라벨은 한 줄 `white-space: nowrap`(3절). **공식 가이드 확인 필요** | 4-2 |
+| 심볼 파일 | **공식 리소스 원본에서 심볼만 그대로 꺼낸 `design/assets-src/Kakao Login/symbol/login-social-kakao-mark.svg`(viewBox 13 14 22 21 · `#191919` · 모양 · 비율 · 색 변경 없음)를 `public/assets/2d-graphic/logo/login-social-kakao-mark.svg` 로 복사해 쓴다(복사는 구현 몫) · 직접 그리지 않는다**(`.png` 도 허용 · 공식 리소스는 [도구] > [리소스 다운로드] > [카카오 로그인]의 PNG · PSD zip 으로만 제공 — SVG · 심볼 단독 파일이 없다. 그래서 PSD 에서 뽑은 **원본 그대로의 심볼**을 `login-social-kakao-mark.png` 로 두어도 된다 · 확장자 svg · png 모두 허용, 모양 · 비율 · 색을 바꾸지 않는다). **노랑 면 대비 1.26:1 은 카카오 공식 규격이라 그대로 둔다**(사용자 확인 2026-11-22). **공식 가이드 대조 완료(2026-11-22)**: 가이드에 높이 · 심볼 크기 · 위치 수치는 없다. **「심볼 없이 카카오 로그인 버튼을 구성할 수 없다」** — 심볼 없는 글자만 버튼은 가이드 위반이다. 이제 공식 심볼 파일이 있으므로 버튼은 항상 심볼과 함께 선다. 글자만 버튼은 **파일이 없을 때의 대비책**으로만 남는다(로컬 한정 — 배포(버셀) 전 파일 존재 필수, 코디네이터 확인). 대비 모양: 심볼 칸과 안쪽 `--seed-dimension-x4` 를 함께 접고 라벨을 버튼 가운데에 둔다(다른 이미지로 채우지 않는다). 파일이 생기면 코드 변경 없이 심볼이 나타나게 존재 여부로 갈린다(`<img onError>` 로 접는다) | 14절 17행 · asset-sourcing-policy |
+| 상태 | default · pressed(면 `--op-kakao-yellow-pressed`, 켜짐 d1 · 복귀 d3 · `--seed-timing-function-easing`, 6-10 앱 클래스와 같은 시간표 — 크기 줄임 없음) · focus(SEED 초점 링 `--seed-color-stroke-focus-ring` 2px = `--seed-dimension-x0_5`, 바깥 `--seed-dimension-x0_5`) · **눌러 나가는 중**(`navigating`): 누른 직후 브라우저가 카카오로 떠나므로 면은 눌림 색 그대로 두고 다시 눌러도 무시(`aria-busy="true"` · `aria-disabled`, 투명도 · 진행 원 없음 — 곧 화면이 바뀐다) | ds-spec · 6-10 |
+| 시트 안 자리 | `sheet-title`(`t6Bold`) → `sheet-body`(`t4Regular` `--seed-color-fg-neutral`, 제목 아래 `--seed-dimension-x1`) → **`login-kakao`(본문 아래 `--seed-dimension-x5`)** → `login-scope-note`(「카카오에서 닉네임만 받아요」 취지 · `t3Regular` `--seed-color-fg-neutral-muted` · 버튼 아래 `--seed-dimension-x2` · 왼쪽 정렬 · 최대 두 줄 — 요소 이름은 이 규칙이 새로 정한다, 문구는 ux-writer) → `terms-note`(위 `--seed-dimension-x4`, 13-3 「약관 안내」 그대로). 시트 바닥 여백 `--seed-dimension-spacing-y-screen-bottom`(**단, `terms-note` 아래에는 맨 아래 링크 누름 칸 자리로 `--seed-dimension-x3_5` 가 먼저 더해진다 — 13-3 「동의 문장 링크」 예외 · pe-06 · 시트가 14 높아지는 것은 허용**). **`login-note`(준비중 안내) · 배지 · Apple · Google 버튼은 없다** | 13-3 순서 대체 · ui-detail:A·C |
+| 위계 | login.default 의 주 행동은 `login-kakao` 하나(single). 닫기 · 약관 링크는 보조라 훨씬 약하다. 이 시트 화면에 채운 `brandSolid` 를 함께 두지 않는다(채운 버튼 하나 — 4절 예외 행). 약관 링크 눌림 영역은 13-3 「글 속 링크」 그대로 | ui-detail:F |
+| cancelled | default 와 같은 모양에서 `sheet-body` 자리를 안내 한 줄(17-5)로 바꾼 것 — 버튼 · 간격 · 시트 높이는 같다 | 17-5 |
+- **공급자를 더할 때(추후)**: 구글 · 애플은 각자 가이드대로 별도 Custom 을 등록한다 — `KakaoLoginButton` 에 `provider` prop 을 늘려 노랑 규칙을 섞지 않는다. 버튼 사이 `--seed-dimension-x2`, 카카오가 위(1차 주 행동).
+- **구현자 메모 (서체 · 심볼 확장자)**: `KakaoLoginButton` 라벨은 앱 기본 서체(Pretendard)가 아니라 OS 기본 시스템 서체를 쓴다(가이드) — 버튼 안 라벨에만 `font-family` 를 덮고 자간 · 크기는 그대로 둔다. 심볼 이미지는 `login-social-kakao-mark.svg` 를 먼저, 없으면 `.png` 를 찾는다.
+- **구현자 메모 (stack.json · brand.css)**: `src/styles/brand.css` 에 `--op-kakao-yellow: #FEE500;` · `--op-kakao-yellow-pressed: #F0D800;` · `--op-kakao-label: #262200;` · `--op-kakao-symbol: #000000;` 네 줄을 더하고 `design/stack.json` `projectVars` 에 같은 네 이름을 `"src/styles/brand.css"` 로 등록한다. 이 변수는 `src/components/custom/KakaoLoginButton/` 안에서만 쓴다(다른 곳에서 쓰면 4절 위반). `src/components/custom/SocialLoginButton/` 은 지운다. 로그인 시트의 `AppSoonDialog feature="login"` 호출 · `common.app-soon.title-login` 은 쓰지 않는다.
+
+### 17-2. 기록함 보조 띠 4종 (home — 한 문법)
+> 대상: `login-nudge-banner`(권유) · `logged-out-band`(로그아웃 안내, 목록이 있을 때) · `upload-late-band`(올리지 못한 기록) · `account-deleted-band`(계정 지워짐). 빈 화면 안의 `empty-kept-note` · `logged-out-faint-note` 도 같은 모양을 쓴다(아래 끝). 근거: usability:서비스 주도권 · law:선택적 주의 · law:몰입 · 기존 확인 필요 묶음(7절) · 예시 띠(12-3)와 같은 일관성.
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 부품 | SEED **`Callout tone=neutral`**(확인 필요 묶음과 같은 부품 — 종이 톤 면 `--seed-color-bg-neutral-weak` = `--op-paper-weak`, 모서리 `--seed-radius-r3`, 좌우 `--seed-dimension-spacing-x-global-gutter` 안쪽). `InlineBanner` 는 deprecated 라 쓰지 않는다. **새 Custom 없음.** 12-4 의 「닫기 버튼 없음」은 안내 상자 규칙이고, 띠는 사용자가 닫을 수 있어야 하므로(`Callout.CloseButton`) 이 절이 그 예외다 | 7절 · 12-4 |
+| 짜임 | `Callout.Root`(눌림 없음 · div) 안에 ① **열기 버튼**(글 칸 전체 · 남은 폭 전부 `flex: 1 1 0; min-width: 0` · 높이 = 띠 높이) ② **닫기 `Callout.CloseButton`**(오른쪽 끝). 띠 전체를 눌러 연다 = 닫기 말고 모두 열기 버튼이다(중첩 버튼 없음). 글은 `Callout.Description` 하나(제목 없음 · 한~두 문장). 문장 끝 행동 말(예: 「로그인」)은 밑줄 글자(`Callout.Link` 모양, `--seed-color-fg-neutral`)로 단서만 주고 눌림은 열기 버튼이 받는다. 띠 4종은 행동 말을 문장과 **별도 키**(`…-band-action` 등)로 갖고, 문장과 행동 말을 한 줄에 이어 그리며 둘 사이 「 · 」는 글자 키가 아니라 코드 장식이다(content.json 메모와 같음). **빈 화면 한 줄의 행동 말**(`logged-out-faint-note` 「로그인하기」 · `empty-kept-note` 「계정으로 옮기기」)도 같다: 색은 줄 본문과 같은 `--seed-color-fg-neutral-muted`(색을 바꾸지 않는다) · **밑줄만** 단서 · 눌림 영역 `--seed-dimension-x12` 이상(aa-08, ui-detail:H · law:유사의 법칙) | 13-3 링크 모양 |
+| 글자 | `t3Regular` · `--seed-color-fg-neutral-muted`(종이 약한 면 위 5.1:1) — 확인 필요 묶음(제목 `t4Bold` + 본문 `t4Regular` 먹)보다 한 단계 약하다. 건수 숫자는 굵게 하지 않고 `font-variant-numeric: tabular-nums` 만. `keep-all` · `balance` · 최대 **두 줄**(세 줄이 되는 문구는 ux-writer 가 줄인다) | 3절 · ui-detail:A·G |
+| 높이 | 한 줄 `--seed-dimension-x12`(48) · 두 줄 52(= 위아래 `--seed-dimension-x2` + 글 2줄 36). 앱 CSS 로 Callout 안쪽 위아래 `--seed-dimension-x3_5` → `--seed-dimension-x2`, 왼쪽 `--seed-dimension-x3_5`, 오른쪽 0(닫기 영역이 끝까지) 으로 덮는다(클래스 둘 이상 선택자) | 13-6 |
+| 닫기 | 보이는 X 16(`--seed-dimension-x4`) `--seed-color-fg-neutral-muted`, **눌림 영역 48×48(`--seed-dimension-x12`)** — SEED 기본 40×40 · 음수 여백을 앱 CSS 로 48 로 키운다. 눌림 바탕 지름 `--seed-dimension-x9` 원 `--seed-color-bg-neutral-weak-pressed`(d1 켜짐 · d3 복귀, 6-10). 열기 버튼과 눌림 영역이 겹치지 않는다. **눌림 원 x9 는 띠 다섯(기존 넷 + 21-1 변경 안내 띠) 모두 같다** — 어느 띠도 닫기 눌림이 `transparent`(표시 없음)이면 안 된다. 보이는 X 자리는 닫기 영역 가운데 = 띠 오른쪽 끝에서 24 · 보이는 X 16 (21-1 과 같음) | 13-6 |
+| 위계 · 독촉 금지 | **가장 약한 보조 요소**: 브랜드 색 · 위험 색 · 채운 버튼 · 배지 · 아이콘 · 점 · 굵은 글 · 깜빡임 · 흔들림 없음. 「n건」 숫자에 색 강조 금지. 손실을 앞세운 말은 ux-writer 가 가라앉힌다 | 4절 금지 · law:몰입 |
+| 눌림 | 띠 전체의 눌림 바탕 `--seed-color-bg-neutral-weak-pressed`(열기 버튼이 눌리는 동안 Root 에 `data-pressed`, d1 · 복귀 d3 · `easing`) | 6-10 |
+| 자리 | 본문 보조 요소 순서 ①예시 띠 ②확인 필요 묶음 ③근처 진입 ④**보조 띠** ⑤방문 카드 목록(screens 계약). 띠 위 간격 앞 요소와 `--seed-dimension-x3`, 아래는 목록의 기존 위 여백 `--seed-dimension-x5` 그대로. 띠 자리는 하나(`band-slot`) | screens.json |
+| **한 번에 하나 · 우선순위** | 계정 지워짐 > 올리지 못한 기록 > 로그아웃 안내 > 권유 띠. 한 함수(`pickBand`)가 조건을 이 순서로 보고 **하나만** 그린다. 띠를 닫거나 누른 **같은 화면에서는 다른 띠가 이어 서지 않는다**(다음에 기록함을 열 때 다시 계산) — 닫자마자 다른 띠가 올라오는 독촉 방지 | usability:서비스 주도권 |
+| 나타남 · 사라짐 | 기록함이 그려진 **뒤**(목록 본문이 자리 잡은 다음 프레임) 서고 목록 위치를 **밀어내지 않게** 자리를 처음부터 잡는다(데이터가 늦게 와서 띠가 뒤늦게 서면 목록이 튀므로 띠 조건은 목록과 같은 응답에서 정한다). 닫기 · 열기 뒤 사라질 때: 투명도 **d2 100ms · `--seed-timing-function-exit`** → 높이 접힘 **d4 200ms · `exit`**(6-8 나감과 같은 값), 접히는 동안 누름 안 받음. 처음 나타날 때는 모션 없이 첫 그림에 포함(깜빡임 금지). 움직임 줄이기: 높이 접힘 즉시 · 투명도 d2 | 6-3 · 6-7 · 6-14 |
+| **360×800 접는 규칙(pc-79)** | 첫 방문 카드의 **아랫면이 하단 「올리기」 바 윗면 위**(= 화면 높이 800 − 바 높이 80 = **y 720 이하**)에 들어와야 한다. 바 높이 = `--seed-dimension-x13`(52) + 위 `--seed-dimension-x3`(12) + 아래 `--seed-dimension-x4`(16) = 80. 띠가 서면 한 줄 48 / 두 줄 52 에 위 간격 12 를 합쳐 **60 / 64** 를 쓰므로 예시 띠(48) · 확인 필요 묶음 · 근처 진입(48) · 띠가 함께 서서 아랫면이 720 을 넘으면 **띠만** 접는다(`display: none` — 높이 0 으로). 판단은 첫 그림 전에 한다(`useLayoutEffect` — 보였다 사라지는 깜빡임 없음 · 모션 없음), 목록 데이터가 도착한 뒤 · 창 크기가 바뀐 뒤에도 같은 식으로 다시 본다(이때는 d4 접힘). **접힘은 닫은 것으로 세지 않는다**(「봤다」 표시를 남기지 않는다 — 다음에 여유가 있으면 다시 선다). 접어도 우선순위가 낮은 다른 띠가 대신 서지 않는다(자리 전체를 접는다). 같은 식을 390×844 에도 쓴다(바 윗면 764) | pc-79 · law:선택적 주의 |
+| **빈 화면 안 두 줄** | `empty-kept-note`(「이 기기에 옮기지 않은 기록이 n건 있어요」 + 행동 말 「계정으로 옮기기」 → `migrate-later-link`) · `logged-out-faint-note`(「가려 둔 계정 기록이 있어요 · 로그인」 → `login-open`)는 같은 `Callout tone=neutral` 한 줄이되 **닫기 없음**(글 칸이 전폭) · 높이 `--seed-dimension-x12` 이상 · 한~두 줄. 자리: `empty-body` 아래 `--seed-dimension-x4`, `pick-hint` · `start-photo-pick` 위. 주 행동 `start-photo-pick`(채운 `brandSolid` large 하단 고정)이 항상 우세하다 — 이 줄은 접지 않는다(기록이 사라진 것으로 읽히지 않게 하는 것이 목적). 360×800 어림: 상단 48 + 제목 줄 ≈ 76 + 일러스트 168 + 간격 · 글 ≈ 120 + 줄 52 + 바 · pick-hint ≈ 106 → 첫 화면 안. 실측은 17-7 | pc-88 · law:멘탈 모델 |
+- 큰 안내 `logged-out-notice`(home.logged-out): 빈 화면 본문에 서는 **상태 안내**라 띠가 아니라 `empty-body` 자리의 글이다 — `empty-title`(`t6Bold`) 「로그아웃했어요」 + `empty-body`(`t4Regular` muted) 취지로 쓰고, 보조 `login-open` 은 `ActionButton variant=neutralOutline size=medium`(전폭 아님 · 글 아래 `--seed-dimension-x4` · 눌림 `--seed-dimension-x12`), 닫기 `logged-out-dismiss` 는 `ghost small` 글자 버튼(눌림 48). 주 행동 `start-photo-pick` 은 하단 고정 `brandSolid large`(7절)로 이 둘보다 항상 강하다.
+
+### 17-3. 위험 행동 창의 공통 틀 `risk-frame` (로그아웃 · 기록 전체 삭제 · 계정 지우기 · 이 기기에서 지우기, pc-77 · pc-93 · 혼동 방지 2)
+> 대상 창: `logout-dialog` · `delete-all-dialog`(로그인 전 · 로그인 중) · `delete-account-dialog` · `delete-account-final-dialog` · `erase-deleted-dialog` · `erase-deleted-final-dialog` · `delete-all-final-dialog`. 부품은 13-1 의 `ContentDialog`(설치본에 `AlertDialog` 는 없다) — 확인 창 한 규칙(버튼 순서 · 모서리 · 제목 ↔ 설명 `--seed-dimension-x2` · 설명 ↔ 푸터 `--seed-dimension-x4`)을 그대로 따르고 아래만 더한다.
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 구조 | `ContentDialog.Header`(Title `t5Bold`) 고정 → **`ContentDialog.Body`(스크롤)** → `ContentDialog.Footer`(버튼 줄) 고정. 틀 · 한 줄 더 · 체크 · 경고는 모두 Body 안이다(`Description` 에 넣지 않는다 — 설치본 Body 가 `overflow-y: auto` · 넘치면 `data-overflow`(아래 x12 흐림 마스크) · 스크롤하면 `data-scrolled`(위 1px 선)를 이미 가진다) | ds-spec |
+| **세 줄 틀** | 줄 셋 · **순서 고정**: 「지워지는 것」 → 「남는 것」 → 「되돌릴 수 있나」. 한 줄 = **이름표(위) + 값(아래)**. 이름표 `Text t3Bold` `--seed-color-fg-neutral-muted`(세 줄 모두 같은 색 — 위험 색을 이름표에 쓰지 않는다) · 값 `Text t4Regular` `--seed-color-fg-neutral`. 이름표 ↔ 값 `--seed-dimension-x1` · 줄 ↔ 줄 `--seed-dimension-x3` · **값 최대 세 줄**(`keep-all` · `balance`, 넘으면 ux-writer 가 줄인다 · 말줄임 없음). 해당 없음은 값 「없음」(줄을 빼지 않는다). 세 줄은 창마다 같은 순서 · 같은 모양이라 읽는 방식이 같다. **세 줄 틀은 첫째 창(`…-confirm`)에만 선다 — 둘째(final) 창은 한 문장 본문(`…-final-body`) + 확정 버튼이다**(되돌릴 수 없음만 한 번 더, 틀 · 이름표 없음). 요소 · content 키 이름은 줄마다 `{창}-gone` · `{창}-kept` · `{창}-undo`(로그아웃 경고는 `logout-erase-gone` · `-kept` · `-undo`). 로그인 전 기록 전체 삭제 첫 창은 `delete-all-confirm-body` + `delete-all-confirm-undo` 이고, **로그아웃해 둔(가려 둔) 계정의 기록이 있을 때만** 둘 사이에 「남는 것」 줄 `delete-all-confirm-kept-hidden` 이 선다 — 「로그아웃해 둔 계정의 기록은 남아요」는 아래 따로 한 줄(`risk-note`)이 아니라 이 줄의 값 안이다(없으면 줄을 두지 않는다 · aa-15, 결정 2026-11-22) | law:근접 · usability:예측가능성 |
+| 한 줄 더 `risk-note` | 틀 아래 `--seed-dimension-x3`, `t3Regular` `--seed-color-fg-neutral-muted`, 최대 **두 줄** · 최대 **두 개**(예: 로그아웃의 「로그인 전 기록이 보여요」 · 올리지 못한 n건 · 옮기지 않은 기록 안내). 문장 사이 `--seed-dimension-x2` | ui-detail:B |
+| 보조 행동 | 「먼저 기록 내보내기」 · 「지금 올리기」 는 13-1 「보조 링크」 그대로 — `Callout tone=neutral` 한 줄 상자 안 `Callout.Link`(눌림 `--seed-dimension-x12`, 12-4 두 칸 짜임 · 시작선 일치). 한 창에 상자는 **최대 둘**(`sync-now` · `export-before-*`)이고 서로 `--seed-dimension-x2` | 13-1 |
+| 단계 · 확정 버튼 | 로그아웃 **한 단계** · 나머지 **두 단계**(첫 창 → `…-next` → 둘째 창 → 확정). 가로 두 칸(왼쪽 안전 `neutralOutline` · 오른쪽 이 창이 묻는 행동, 13-1). **오른쪽 면 색: 지우는 행동만 `criticalSolid`** — 기록 지우기 · 계정 지우기 · 이 기기에서 지우기 · **「지우고 로그아웃」**. **기본 「로그아웃」은 `brandSolid`**(지우지 않음 — 위험 색 아님, 12-3 의 지우지 않는 창과 같다). 첫 창의 `…-next` 도 지우는 흐름이라 `criticalSolid`(기존 `delete-all-next` 와 같다) | 13-1 · 13-2 · usability:오류회복성 |
+| 라벨 길이 | 한 칸 7자 이내(13-1). 예외는 「지우고 로그아웃」(8자) 하나 — **이 창만 버튼 폭을 2 : 3**(`flexGrow` 취소 2 · 확정 3 · `flex-basis: 0` · `min-width: 0`)으로 둔다(360 에서 창 안쪽 288 − 간격 8 → 취소 112 · 확정 168, 라벨 약 144 + 안쪽 `--seed-dimension-x2` 둘이 든다). **측정에서 라벨이 줄바꿈 · 넘침이면**(17-7) 두 칸을 세로로 쌓는다(위 확정 · 아래 `neutralOutline` 취소, 칸 사이 `--seed-dimension-x2`, 둘 다 `large` 전폭) | 13-1 · 13-7 |
+| 처리 중 | 서버를 거치는 확정(계정 지우기 · 로그인 중 기록 지우기 · 이 기기에서 지우기는 기기 안이라 짧다)을 누르면 **확정 버튼 `ActionButton loading`**(SEED `loading` — 표시 200ms 뒤 · 한 번 보이면 300ms 이상, 6-6), 취소는 눌림을 무시(`aria-disabled` · 투명도 금지), Esc · 바깥 누름은 막는다. 실패하면 창이 그대로 남고 실패 토스트(13-4b 층) | 6-6 · usability:오류회복성 |
+
+#### 17-3a. 로그아웃 창의 「이 기기에서 기록도 지우기」(`logout-erase-option` · `logout-erase-warning`, pc-87)
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 체크 줄 | SEED **`Checkbox.Root`**(`variant=square` `tone=neutral` `size=medium` — 켜짐 면은 먹 `--seed-color-bg-neutral-inverted`; 기본 tone 은 브랜드 색(주황)이라 쓰지 않고 위험 색도 쓰지 않는다) + `Checkbox.Control` + `Checkbox.Label`. `Checkbox.Root` 는 `label` 이라 **줄 전체가 눌림 영역**이다. 줄 높이 `--seed-dimension-x12`(48) 이상 · 전폭(Body 안쪽 너비) · 체크 상자 ↔ 글 `--seed-dimension-x3` · 글 `t4Regular` `--seed-color-fg-neutral`(안내가 아니라 고르는 것이라 먹) · 눌림 바탕 `--seed-color-bg-neutral-weak-pressed`(줄 전체, 모서리 `--seed-radius-r2`, d1 · 복귀 d3). 줄 위에 구분선 `--seed-color-stroke-neutral-muted` 1px + 위 여백 `--seed-dimension-x3` 로 「이 창의 보조 선택」을 틀 · 한 줄 더와 가른다 | 13-6 · ui-detail:H |
+| **버튼 줄과 떨어진 자리** | 체크 줄은 Body 의 **끝**(경고가 서면 그 위)에 두고, 체크 줄 눌림 영역 아랫면 ↔ 확정 버튼 윗면 **≥ `--seed-dimension-x6`**(24 = Body 아래 `--seed-dimension-x2` + Footer 위 `--seed-dimension-x4`) — 로그아웃 창만 13-1 의 「x4」를 이 값으로 늘린다(눌림 영역끼리 겹치지 않고 손이 버튼을 향할 때 체크를 건드리지 않게). 가로로도 버튼과 같은 줄에 나란히 두지 않는다 | pc-87 · law:피츠 |
+| 기본 | **창을 열 때마다 꺼진 채**로 시작(상태를 창 안에서만 둔다 — 닫았다 다시 열어도 켜져 있지 않다) | pc-87 |
+| 켜면 | 체크 줄 **아래**에 경고 `logout-erase-warning` 이 같은 창 안에서 펼쳐진다: `Callout tone=neutral`(종이 톤 면 · 모서리 `--seed-radius-r3`, 12-4) 안에 **같은 세 줄 틀**(이름표 `t3Bold` muted · 값 `t4Regular` 먹, 줄 사이 `--seed-dimension-x2`, 값 최대 두 줄) + 맨 아래 `Callout.Link` 「먼저 기록 내보내기」(`export-before-logout`). 「되돌릴 수 있나」 값만 `t4Bold`(먹 — 색은 바꾸지 않는다: 위험 색은 지우는 행동에만). 올리지 못한 기록이 있으면 「지워지는 것」 값에 그 n건이 영영 사라진다는 것이 든다. 체크 줄 ↔ 경고 `--seed-dimension-x2` | 혼동 방지 7 |
+| 확정 버튼 바뀜 | 켜면 오른쪽이 `brandSolid` 「로그아웃」 → `criticalSolid` 「지우고 로그아웃」(라벨은 즉시, 면 색은 SEED `color-transition` d3 · `easing`). 끄면 되돌아온다. 같은 자리 · 같은 칸 | 13-1 |
+| **펼침 모션** | 경고가 **나타남**: 투명도 0 → 1 + 높이 0 → 자동 **d4 200ms · `--seed-timing-function-enter`**(6-8 들어옴과 같은 값). **사라짐**: 투명도 **d2 100ms** → 높이 **d4 200ms · `exit`**, 접히는 동안 그 자리 누름 안 받음. Body 스크롤이 있으면 펼침이 **끝난 뒤** 경고 아랫면이 보이게 **d5 250ms** 로 스크롤한다(6-8 · 16-2 와 같은 방식). 초점은 체크 줄에 남는다. 경고는 `aria-live="polite"` · 체크에 `aria-controls`. 움직임 줄이기: 높이 펼침 · 접힘 즉시, 투명도 d2 | 6-3 · 6-8 · 6-11 · 6-14 |
+| 360×800 | SEED 확인 창은 최대 높이가 `min(0.8 × 화면 높이, 100%)` = **640**(설치본). Header(제목) · Footer(위 `--seed-dimension-x4` + 버튼 `--seed-dimension-x13` + 아래 `--seed-dimension-x6` = 92)는 고정이고 **Body 만 스크롤**한다 — 가장 무거운 모양(`logout-erase-warning-sync-pending`)은 Body 내용이 약 560 이라 스크롤이 생기며(`data-overflow` 아래 흐림이 단서) 버튼 줄은 창 안 아래에 그대로 남는다. 창 높이를 덮어 키우지 않는다 | pc-87 |
+
+### 17-4. 설정 (settings — 로그인 상태 여섯)
+| 자리 | 규칙 | 근거 |
+|---|---|---|
+| **계정 구역**(머리 `account-title` `t6Bold`, 12-6 구역 규칙: 앞 구역과 `--seed-dimension-x12` · 머리 아래 `--seed-dimension-x3`) | 로그인 전: `account-row` `ListItem`(높이 `--seed-dimension-x12` · 라벨 `--seed-color-fg-neutral` 먹 · 오른쪽 `›`(13-8) · **「준비중」 배지 · 보조 색 없음**). 로그인 후: ① `account-name` `ListItem` — 닉네임 한 줄 `t4Bold` 먹, **읽기 줄(눌림 면 · `›` 없음 — version-row 와 같은 모양, 13-8)** ② `logout-button` `ListItem` — 라벨 먹 · `›` 없음 · 눌림 바탕 `--seed-color-bg-neutral-weak-pressed` · 누르면 로그아웃 창. 만료(`signed-in-expired`)면 ② 아래 `relogin-row`(`ListItem` 먹 라벨 · `›` · 누르면 로그인 시트 — 위험 색 · 카카오 노랑 · 배지 없음). 줄 사이 간격은 `ListItem` 그대로(경계선 없음) | 12-6 · 13-8 · ui-detail:H |
+| **저장 안내 요약 `storage-summary`** | 데이터 구역 맨 위, `export-data` 위. 부품은 로그인 전 `local-storage-note` 와 **같은 `Callout tone=neutral`**(12-4 — 같은 뜻 같은 모양)을 **줄 여러 개를 담는 상자**로 쓴다: 안쪽 위아래 `--seed-dimension-x2` · 좌우 `--seed-dimension-x3_5` · 줄 사이 0(줄 자체 높이로 가른다). 줄은 **설명 문단이 아니라 한 줄씩**(혼동 방지 3): 글 줄 높이 `--seed-dimension-x9`(36) 이상 · 행동이 있는 줄 `--seed-dimension-x12`(48) 이상. 해당하는 줄만 선다 | 혼동 방지 3 · law:청킹 |
+| 줄 순서 | (만료면 `summary-expired` 맨 위) → `summary-account`(「계정에 n건 보관」) → `summary-photos`(「사진은 이 기기에만 있어요」) → `summary-unsent`(+ `sync-now`) → `summary-local-kept`(+ `migrate-later-row` 「계정으로 옮기기」) → (있으면 구분선 아래) `summary-account-deleted` | screens.json |
+| 글 · **건수 강조** | 줄 글 `t4Regular` `--seed-color-fg-neutral`, `summary-photos` 는 늘 있는 사실이라 `--seed-color-fg-neutral-muted`. **건수 숫자만 `t4Bold` + tabular**(색 · 배지 · 점 없음 — 브랜드 색 · 위험 색 금지, 17-2 와 같은 독촉 금지). `keep-all` · 최대 두 줄 | ui-detail:A·I |
+| 보조 행동 모양 | `sync-now` · `migrate-later-row` 는 줄 오른쪽 끝 `ActionButton variant=neutralOutline size=small`(**채운 버튼 아님** — 주 행동 `export-data` 가 이 화면 우세). 눌림 영역 `--seed-dimension-x12` 는 가상 요소로(보이는 높이는 SEED small 그대로, 13-6). 글 칸 `flex: 1 1 0; min-width: 0` ↔ 버튼 `flex: none` 사이 `--seed-dimension-x2`. 라벨 한 줄(「계정으로 옮기기」 7자) · 360 에서 글이 세 줄이 되면 버튼을 글 아래 줄로 내린다(`flex-wrap`). `sync-now` 누르는 중은 버튼 `loading`(6-6 지연 200 · 최소 300ms) · 결과는 `result-toast` — 못 올리면 건수가 그대로 | 13-6 · 6-6 |
+| `export-scope-note` | `export-data` 줄 **아래** `--seed-dimension-x1`, `Text t3Regular` `--seed-color-fg-neutral-muted`, 한~두 줄(곁글 — 13-5 ③). 지워진 계정 전용 `export-deleted-scope-note` 도 같은 모양 | 13-5 |
+| **만료 `summary-expired`** | 요약 상자 맨 위 한 줄(글만 · 행동 없음 — 행동은 계정 구역 `relogin-row`). 위험 색 · 경고 아이콘 없음(기록은 그대로라는 안심 문구가 함께 — ux-writer). 세션 만료는 로그아웃이 아니므로 로그아웃 모양(로그인 전 요약)으로 바꾸지 않는다 | pc-72 |
+| **계정 지워짐 `summary-account-deleted`** | 요약 상자 **안 마지막 줄**, 위에 구분선 `--seed-color-stroke-neutral-muted` 1px · 위 `--seed-dimension-x2` — 다른 묶음이라는 것을 가른다(일반 요약 줄 · 일반 `export-data` 와 섞여 읽히지 않게). 구조(위→아래): 글(「이 계정은 지워졌어요 · 이 기기에 남은 기록 n건」, 건수 `t4Bold`) → `export-deleted-scope-note`(`t3Regular` muted, 위 `--seed-dimension-x1` — 「지워진 계정의 기록을 담아요」 취지) → 보조 둘 한 줄(`HStack` 간격 `--seed-dimension-x2`, 위 `--seed-dimension-x2`): `export-deleted` = `neutralOutline small`, `erase-deleted-button` = `ghost small` 글자 `--seed-color-fg-critical`(기존 `delete-all-button` 과 같은 위험 행동 글자 모양 — 지우는 행동에만 위험 색). 둘 다 눌림 `--seed-dimension-x12`. 일반 `export-data` · `export-scope-note` 는 이 상자 밖(아래)이라 두 줄을 섞어 읽지 않는다 | pc-86 · pc-92 |
+| **위험 구역 `delete-account-button`** | 로그인 후에만. **맨 아래**: 정보 구역 · 앱 버전 줄 뒤 `--seed-dimension-x12` → 전폭 구분선(`Divider` `--seed-color-stroke-neutral-muted`, full-bleed 허용 — 1장 예외) → 아래 `--seed-dimension-x3` → `ActionButton variant=ghost size=medium`(왼쪽 정렬 · 글자 `--seed-color-fg-critical` · 높이 `--seed-dimension-x12` 이상 — 데이터 구역 `delete-all-button` 과 같은 모양). 구역 머리는 두지 않는다(마지막 한 줄이라 12-6 「머리 없는 줄을 구역 사이에 두지 않는다」에 해당하지 않음). 화면 아래 여백 `--seed-dimension-spacing-y-screen-bottom`. 접근은 멀리(되돌릴 수 없음), 로그아웃은 가까이(계정 구역) | usability:사전방지성 |
+| 구역 순서(위→아래) | 데이터 구역(요약 상자 → 내보내기 → `export-scope-note` → 모두 지우기) · 권한 구역 · 서비스 구역 · **계정 구역** · 정보 구역 · **위험 구역** | 12-6 |
+| 로그인 전 `default` · `account-deleted` | 요약 상자는 `local-storage-note` 한 줄 그대로(account-deleted 면 그 아래 구분선 + 위 지워짐 줄). `account-row` 는 위 표. 위험 구역 · 올리지 못한 줄 없음. `account-deleted` 에는 `relogin-row` 를 두지 않는다(`account-row` 「로그인하기」가 그 일을 한다 — 계약 확인 항목) | screens.json |
+| `signed-in-delete-failed` | 모양은 `signed-in` 과 같다 — 다른 것은 계정 지우기 둘째 창의 확정이 서버에 닿지 못할 때 창을 닫지 않고 실패 토스트(13-4b 층 · 4~6초)를 띄우는 동작뿐(17-3 처리 중). 새 모양 없음 | pc-89 |
+
+### 17-5. 로그인 시트 상태들 (login — 8상태)
+> 공통: `BottomSheet`(위 모서리 `--seed-radius-r6` · 핸들 · 뒤 어둠 `--seed-color-bg-overlay`, 6-5 모달 라우트 그대로). 안쪽 좌우 `--seed-dimension-spacing-x-global-gutter`. 세로 리듬: 제목(`sheet-title` `t6Bold`) 아래 `--seed-dimension-x1` → 본문 블록 → 버튼 위 `--seed-dimension-x5` → 시트 바닥 `--seed-dimension-spacing-y-screen-bottom`(`terms-note` 가 서는 상태는 그 문장 아래 `--seed-dimension-x3_5` 가 먼저 더해진다 — 13-3 예외, pe-06). 채운 버튼은 상태마다 하나 — 17-1 의 카카오 노랑 또는 `brandSolid`.
+| 상태 | 구성 (위→아래) | 규칙 |
+|---|---|---|
+| `default` | 17-1 | 주 행동 `login-kakao` |
+| **`loading`** | 제목 · 본문은 default 와 같고, 버튼 · 약관 자리 전체를 **처리 중 블록**으로 바꾼다: `ProgressCircle tone=neutral size=40`(가운데) + 아래 `--seed-dimension-x3` 한 줄 `loading-text`(`t4Regular` muted, 가운데) | **높이는 default 와 같다**(블록 `min-height` 로 맞춘다 — 측정: default 시트 높이 = loading 시트 높이, 13-7). **지연 규칙(6-6)**: 진행 원 · 글은 시작 후 **200ms(d4) 뒤에** 투명도 d3 로 나타나고(그 안에 끝나면 보이지 않은 채 다음 상태로), 한 번 보이면 **300ms(d6) 이상** 남는다. 그 사이 블록 자리는 비어 있다(버튼 · 링크 없음 — 눌릴 것이 없다). 움직임 줄이기: 회전 없는 고정 호 + 글(6-14) |
+| **처리 중 닫을 수 없음(loading · migrating)** | 시각 단서 셋: ① **핸들 · 닫기 X 를 숨긴다**(`visibility: hidden` — 자리는 유지해 시트가 흔들리지 않는다) ② 진행 표시 · 글이 시트의 유일한 움직이는 것 ③ 어둠 누르기 · 아래로 끌기 · Esc 는 아무 일 없다(바운스 · 흔들림 없음). 처리가 끝나면 X · 핸들이 d3 로 돌아온다 | usability:예측가능성 |
+| **`cancelled`** | 제목 → **`login-result-note`**(`sheet-body` 자리를 바꿈: 「로그인하지 않았어요. 기록은 그대로예요」 취지 · `t4Regular` `--seed-color-fg-neutral` — 오류가 아니라 사용자가 정한 일이라 위험 색 · 아이콘 없음) → `login-kakao`(17-1, 노랑 · single) → `login-scope-note` → `terms-note` | 비난 없는 한 줄 |
+| **`error`** | 제목 → `login-result-note`(오류 문구 `t4Regular` **`--seed-color-fg-critical`**, 13-2 오류 글자 한 토큰 — 무엇이 잘못됐고 무엇을 하면 되는지만 · 사과 없음) → **`retry-login` = `ActionButton variant=brandSolid size=large`**(전폭, 노랑 아님 — 실패한 자리에 공급자 면을 다시 세우지 않고 「다시 시도」 행동으로 말한다) → `terms-note`. 네트워크 · 서버 문구는 같은 자리에서 문구만 갈린다 | 13-2 · 사용자 확인 항목 |
+| **`migrate`** | 제목 → **`migrate-count`**(`t4Bold` 먹 tabular, 아래 `--seed-dimension-x2`) → **`migrate-recent-list`**(상자: 면 `--seed-color-bg-neutral-weak` · 모서리 `--seed-radius-r3` · 안쪽 위아래 `--seed-dimension-x2` · 좌우 `--seed-dimension-x3_5`, 위 `--seed-dimension-x2`; **최대 3줄**(기록 2~3건), 줄 높이 `--seed-dimension-x9` 이상 · 줄 안: 식당 이름 `t4Regular` 먹 `keep-all` 최대 두 줄(3절) ↔ 날짜 `t3Regular` muted tabular nowrap 오른쪽 · 식당이 비면 날짜만 왼쪽 `t4Regular`. **눌리지 않는 정보라 눌림 면 · `›` 없음**, ui-detail:H) → (`relogin-new`) `migrate-old-note`(「이 기기에 옮기지 않은 기록 m건은 설정에서 따로 옮길 수 있어요」(전에 옮기지 않고 남은 기록 = 「옮기지 않은 기록」, 지금 옮길 새 기록 = 「로그인 전 기록」 — 두 말을 섞지 않는다) `t3Regular` muted, 위 `--seed-dimension-x2`) → (계정에 기록이 있으면) **`migrate-merge-preview`**(`t3Regular` 먹 — 미리 알림이라 muted 로 낮추지 않는다, 위 `--seed-dimension-x2`) → **`migrate-skip-note`**(`t3Regular` muted, 위 `--seed-dimension-x2`, `from-settings` 에서는 두지 않는다 — 이미 옮기지 않은 상태라 바뀌는 것이 없다) → 버튼 둘 세로(위 `--seed-dimension-x5`): **`migrate-records` `brandSolid large`**(주 행동) → **`skip-migrate` `ghost medium`**(간격 `--seed-dimension-x2` · 눌림 `--seed-dimension-x12` · 「옮기지 않기」 / `from-settings` 에서는 「나중에」). 일러스트 없음(정보가 많아 첫 화면에 주 버튼이 들게 — 이전 `migrate-illustration` 은 뺀다). 360×800 어림 ≈ 470 | 혼동 방지 4 · usability:사전방지성 |
+| **`migrating`** | 제목 → `migrating-count`(`t4Bold` tabular 「n건 중 m건」 취지, 아래 `--seed-dimension-x2`) → 기존 Custom **`ProgressBar`**(위 `--seed-dimension-x3`, 트랙 `--seed-color-bg-neutral-weak` · 채움 `--seed-color-bg-neutral-solid`, 높이 `--seed-dimension-x2`, `role=progressbar`). 막대 폭 전환은 갱신 간격과 같은 시간 · `--seed-timing-function-linear`(6-12). 100% 가 되면 **d6 300ms 머문 뒤** 다음 상태로(교체 d3 투명도). 시작 즉시 보인다(방금 누른 결과라 지연 없음). 시트 높이 = migrate 시트 높이로 고정(튀지 않게). 누를 것 없음 · 닫기 숨김 | 6-12 · 6-6 |
+| **`migrate-error`** | 제목 → **`migrate-partial-count`**(`t4Bold` tabular 「n건 중 m건 옮겼어요」, 먹 — 위험 색 아님: 지운 것이 없다) → 안내 한 줄(두 묶음 행방 + 로그인은 끝났다, `t3Regular` 먹, 위 `--seed-dimension-x2`, 최대 세 줄) → **`retry-migrate` `brandSolid large`**(위 `--seed-dimension-x5`) → **`skip-migrate` `ghost medium`**(「옮기지 않고 계속」, 간격 `--seed-dimension-x2`). X · 핸들은 보인다(처리 중이 아니다) | pc-73 |
+| **`migrate-done`** | 제목 → 조건부 줄(있는 것만, 줄 사이 `--seed-dimension-x3`): (가) `migrate-done-count` `t4Bold` 먹 → (나) `migrate-merged-note` `t3Regular` 먹(최대 세 줄 — 사라진 것이 없다는 안심 + 고른 값 규칙) → (다) **`storage-split-note` = `Callout tone=neutral` 한 상자**(12-4 모양 · 아이콘 · 닫기 없음 · `t4Regular` 먹 한~두 줄 — 이 상태의 핵심 한 줄이라 이것만 상자로 세운다, 혼동 방지 5) → 버튼(위 `--seed-dimension-x5`): **`finish-migrate` `brandSolid large`**. 옮길 것이 없던 첫 로그인은 (가)(나) 없이 (다)만 | 혼동 방지 5 |
+- **모션**: 시트 열림 · 닫힘은 6-5(SEED 값). 시트 안에서 상태가 바뀔 때(loading → migrate 등)는 **본문 블록만 크로스페이드 d3 150ms · `--seed-timing-function-easing`**, 높이가 달라지면 높이는 d4(커짐 `enter` · 줄어듦 `exit`)로 따라간다 — 시트를 닫았다 다시 열지 않는다. 한 동작에 움직이는 덩어리는 하나(6-11). 움직임 줄이기: 높이 즉시 · 투명도 d2.
+- **캡처 픽스처**(flows 표): `migrate` 넷(첫 로그인 · `from-settings` · `opened-from-home` · `relogin-new`) · `migrate-done` 둘(옮긴 것만 · `merged-menu`)은 위 규칙의 조건부 줄만 다르다.
+
+### 17-6. 방문 상세 — 다른 기기 사진 자리 설명 (`photo-elsewhere-note`, visit-detail `photo-unavailable`, pc-75)
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 바탕 | 기존 사진 없음 모양(`PhotoSlot` `empty` — 면 `--seed-color-bg-neutral-weak` + 그릇 그림, 390 에서 4:3 · 360 에서 16:10)을 **그대로** 쓴다. 칸 크기 · 자리는 같아 레이아웃이 밀리지 않는다 | 13-7 |
+| 설명 글 | 칸 **안 아래쪽**에 얹는다: `Text t3Regular` `--seed-color-fg-neutral`(먹 — 읽혀야 하는 설명이라 muted 로 낮추지 않는다) · 가운데 정렬 · 최대 두 줄 · `keep-all` · `balance` · 칸 아래에서 `--seed-dimension-x4` · 좌우 `--seed-dimension-x4`. **사진 위 글이 아니라 면 위 글**이라 스크림 · 종이색 글자 없음. 눌리지 않는 정보(눌림 · 밑줄 없음) | ui-detail:H · 10-4 |
+| 그림과 겹침 방지 | 설명이 서면 칸 안을 **세로 두 영역**으로 나눈다: 위 = 그릇 그림(남는 높이 안에서 `contain`, 가운데) · 아래 = 설명 글 영역(높이 `--seed-dimension-x12` 고정 — 두 줄 36 + 여백). 그림이 설명과 겹치지 않고 360(칸 높이가 가장 낮음)에서도 잘리지 않는다 | 13-7 |
+| 진짜 오류와 구별 | **설명 글이 있는 것 = 다른 기기에서 본 사진(고장 아님)**, 설명 글이 **없는 같은 모양 = 이 기기의 사진 파일이 사라짐(진짜 오류, 「이 기기에서 기록도 지우기」로 지운 것 포함)**. 두 모양의 차이는 설명 글 하나뿐이다(새 아이콘 · 새 색 · 경고색을 쓰지 않는다 — 「고장처럼 보이지 않게」). 위험 색을 쓰지 않는다. 화면 읽기 도구에는 설명 글이 사진 칸의 이름으로 읽힌다(`aria-label`) | pc-75 · usability:이해가능성 |
+| 범위 | 이 한 곳에서만 「새 모양 금지」를 푼다 — 목록 카드 · 식당 상세 · 근처 목록은 설명 없는 기존 모양(계약) | screens.json |
+
+### 17-7. 확인(measure) 항목
+ⓐ 카카오 버튼: 높이 52 · 모서리 12 · 면 `#FEE500` · 라벨 대비 ≥ 4.5:1 · 심볼 파일 없을 때 라벨이 가운데이고 빈 칸이 없음 · 다른 곳에 노랑이 없음 ⓑ 띠: 한 줄 48 / 두 줄 52 · 닫기 눌림 48×48 · 열기와 겹침 없음 · 네 띠 중 동시에 하나만 · 360×800 에서 첫 방문 카드 아랫면 ≤ 720(확인 필요 + 근처 진입 + 띠가 함께 서는 픽스처) · 접힌 뒤 「닫음」 표시가 남지 않음 ⓒ 위험 창 네 종 모두 세 줄 순서 · 값 ≤ 3줄 · 확정 색(로그아웃 `brandSolid` · 지우고 로그아웃 `criticalSolid`) · 가장 무거운 `logout-erase-warning-sync-pending` 360×800 에서 버튼 줄이 창 안 · Body 스크롤 · 체크 줄 ↔ 버튼 윗면 ≥ 24 · 창을 열 때마다 체크 꺼짐 · 「지우고 로그아웃」 라벨 한 줄 ⓓ 경고 펼침이 d4 안에 끝나고 확정 버튼이 튀지 않음 ⓔ 설정 360×800 `signed-in-sync-pending`: 요약 줄 높이 · 보조 버튼 눌림 48 · 겹침 없음 ⓕ 로그인 시트 loading 높이 = default 높이 · 처리 중 X · 핸들 숨김 · 200ms 지연 ⓖ photo-unavailable 설명 글 · 그림 비겹침(360 포함) · 설명 글 외에는 진짜 오류 모양과 동일.
+
+### 17-8. 변경 기록 (rules-builder 2026-11-21)
+| 위치 | 바뀐 내용 |
+|---|---|
+| 4 · 4-2 | 카카오 노랑 예외 행 신설 · 4-2 「폐지」를 「재개」로(원시값 4개) |
+| 7 · 9 · 13-3 | 옛 로그인 버튼 규칙에 「17-1 대체」 표시 · login 을 「준비중」 규칙에서 뺌 · Custom 16개 |
+| 17 신설 | 카카오 버튼 · 띠 4종 · 위험 창 틀 · 설정 · 로그인 시트 8상태 · 다른 기기 사진 설명 |
+| seed-map.json | login 8상태 · settings 5상태(+default 갱신) · home 5상태 · visit-detail.photo-unavailable |
+| custom-registry.json | `SocialLoginButton` 폐지 → `KakaoLoginButton` 등록 · brandTokens 카카오 4개 · `ProgressBar` 사용처 |
+| visual-spec.json | login · settings · home · visit-detail 수치 · uncataloged |
+
+#### 17-9. 후속 조정 (content 확정 반영, 2026-11-21)
+- seed-map 의 요소 이름 · contentKey 를 content.json 의 실제 키(`notes` 의 `seed-map.map.*` 대응표)에 맞췄다: 위험 창 세 줄 틀은 `{창}-gone`·`-kept`·`-undo` 세 요소, 둘째 창은 `…-final-body` 한 요소. `settings.signed-in-sync-pending` · `signed-in-expired` · `signed-in-delete-failed` 는 `signed-in` 키를 물려 쓰고 전용 줄만 자기 상태 키(`content-key-inheritance` 메모).
+- visit-detail 방문 지우기 확인 창(`default` · `unmatched` · `unmatched-first-saved` · `unmatched-kept`)에 **로그인 상태에서만** 서는 한 줄 `delete-confirm-other-device`(「다른 기기에서도 사라져요」)를 더한다: `delete-confirm-body` 바로 아래, `Text t4Regular` `--seed-color-fg-neutral-muted`, 본문과 `--seed-dimension-x2`, 한 줄(`keep-all`). 새 부품 · 새 색 없음.
+
+## 18. 2단계 C 「장소 검색」 규칙 (rules-builder 2026-11-23 · 계획 `design/00-prd/backend/stage2-local-plan.md` · G2 승인 2026-11-23T22:21 · 문구 C-2 완료 · 방향 A 확정이라 시안 없음, 기존 화면 확장)
+> 대상: register-confirm(새 상태 `empty-recent` · `locate-denied` · `error` · `find-place-loading` · `find-place-error` + 기존 상태에 더하는 줄) · place-detail 주소 줄. 새 Custom 없음(`CandidateRow` 에 주소 칸만 더함). 새 SEED 토큰 없음 — 아래 값은 모두 `seed-inventory.md` 에 있는 이름이다. 근거: prd · law:선택적 주의 · usability:오류회복성 · usability:예측가능성 · ui-detail:A·F·G·H.
+
+### 18-1. 시간 · 횟수 값 (계약이 /rules 로 넘긴 것 · 구현은 이 값을 상수 한 곳에 둔다)
+| 이름 | 값 | 어디서 | 근거 · 메모 |
+|---|---|---|---|
+| 이름 검색 입력 멈춤 대기 | **350ms** | find-place 입력 → 검색 호출 | 계획 제안 채택 · 보통 타자 간격(200~300ms)보다 길고 눈에 띄는 지연(500ms~)보다 짧다 · `llm-inferred` |
+| 검색 최소 글자 | **2자**(앞뒤 공백 뺀 길이, 글자 조합(IME) 중인 글자는 조합이 끝난 뒤 센다) | find-place | 계약 pc-102 · 1자 이하면 호출하지 않고 입력 전 목록 유지 · `prd` |
+| 키보드 검색 · 엔터 | 대기 없이 **즉시 1회**(2자 이상일 때) | find-place | 계약 pc-102 |
+| 위치 허용 물음 무응답 | **15초**(누른 순간부터, 앱 타이머 — 브라우저 `timeout` 은 허용 뒤부터만 센다) | `use-current-location` → loading → 넘으면 locate-denied `timeout` | **계획 제안 10초에서 조정**: 사람이 묻기 창을 읽고 누르는 시간을 남긴다(10초면 읽는 중에 실패로 넘어갈 수 있다) · 넘어도 「다시 시도」로 잃는 것 없음 · `llm-inferred` · 사용자 결정 2026-11-23 확정 |
+| 위치 얻기 시간 초과 | **10초**(허용된 뒤 위치를 받을 때까지) · `getCurrentPosition` 옵션 `timeout 10000` · `enableHighAccuracy false` · `maximumAge 60000`(60초) | 같은 loading → 넘으면 locate-denied `timeout` | 10초는 지금 앱의 nearby · 설정 위치 코드(`timeout: 10000`)와 같다. `maximumAge` 만 다르다 — nearby 는 600000(10분)이지만 식당 찾기는 지금 서 있는 곳이 중요해 60초 · `llm-inferred` |
+| 최악의 기다림 | 15초 + 10초 = **25초 안에 반드시 끝난다** | loading | 계약 pc-100 「끝나지 않는 loading 없음」 |
+| 후보 · 검색 응답 대기 상한 | **8초**(넘으면 error 의 `server` 모양) | loading · find-place-loading | 계약에 값이 없던 것 — 응답이 안 오는 채 도는 loading 방지 · `llm-inferred` · 사용자 결정 2026-11-23 확정 |
+| 요청 수 제한 | **한 기기 60초에 30회**(서버 함수 쪽 값, 앱은 이 값을 모른 채 응답만 따른다) | 서버 함수 `place-search` | 계획 제안 채택 · 입력 대기 350ms 라 글자를 계속 쳐도 분당 약 10회 안팎 → 보통 쓰임은 닿지 않는다 · `prd` |
+| 서버가 기다릴 시간을 안 줄 때 기본 대기 | **30초** | error · find-place-error 의 rate-limited | 계획 제안 채택 · 제한 창(60초) 절반 · `llm-inferred` |
+| 「방금 찍은 사진」 | `takenAt` 이 화면을 연 순간의 기기 시각부터 거꾸로 **2시간 이내**(2시간 정각 포함), 찍은 시각이 없거나 지금보다 뒤면 방금이 아님 | empty-recent / empty 갈림 | **사용자 결정 2026-11-23**(같은 방문 묶음 기준과 같음) · `prd` |
+| 사진 위치 후보 검색 반경 | **500m**(후보 **3곳**) · 식당 바꾸기 길 **1000m** | register-confirm 사진 위치 길 · 바꾸기 길 | 계약이 정한 것은 후보 3개 · 50m(「가장 가까워요」)뿐이라 반경 값이 없었다 — 구현(라운드 8)이 정한 값을 **확정**(실서버 시험 통과 2026-11-23, `design/04-build/checks/c6/`) · `llm-inferred` |
+| 입력 전 찾기 목록 | 반경 **2000m** · **15곳** | find-place 입력 비었을 때(위치 있음) | 같은 확정 · 서버 함수 상한(반경 20000m · 15곳) 안 |
+- 남은 시간 표시는 **초 단위 올림**(60초 넘으면 분 올림), 매초 줄어드는 카운트다운은 하지 않는다 — 안내 줄은 상태에 들어올 때와 「다시 시도」를 눌러 받아들여질 때만 값을 새로 쓴다(움직이는 숫자 피로 · 화면 읽기 프로그램의 반복 낭독 방지, usability:예측가능성). 기다림이 끝나도 자동으로 다시 부르지 않는다(사용자 주도권) — 누를 때 실제로 부른다.
+
+### 18-2. 위치를 얻는 동안의 loading — 사진 위치 길과 지금 위치 길은 **한 모양**
+- 같은 틀: 올린 사진 + 원장(촬영 일시) 유지(13-7) · 고지 줄(`location-send-notice`) · `Skeleton` 후보 행 3줄 · 그 아래 `loading-text`. 뼈대 지연 d4 · 최소 d6 · 뼈대→본문 d3(6-6 그대로). 위치 허용 물음이 뜨는 동안과 후보를 받는 동안은 **같은 loading 한 칸**이다(계약) — 새 진행 표시(ProgressCircle)를 더하지 않는다.
+- 뼈대 행은 실제 후보 행과 같은 높이: 주소 줄을 가진 행(이름 · 분류 · 주소 세 줄) 모양이다(18-3 ⑤).
+- 달라지는 곳은 둘: ① **하단 바** — 지금 위치 길만 보조 `search-place`(`neutralOutline large` 전폭, 주 행동 없음이라 낮추지 않는다)가 서고 사진 위치 길은 바가 없다. ② **고지 줄 모양** — 지금 위치 길은 기준 줄 아래 「줄형」(18-3 ②)과 같은 자리 · 같은 모양이고 기준 줄 자리에는 글자 높이만큼의 뼈대 한 줄이 선다(`current-location-basis` 가 loading → default 에서 그 자리에서 글자로 바뀐다 — 밀림 없음). 사진 위치 길도 같은 「줄형」(18-3 ②, fix 라운드 2026-11-24 — 상자형은 empty-recent 에만). 사진 위치 길은 기준 줄이 없어 줄형이 원장 아래 · 뼈대 위 같은 자리에 선다.
+- 움직임 줄이기: 뼈대 빛 띠는 멈춘 고정 바탕(6-14). 기다림을 알리는 글은 `loading-text` 가 대신한다.
+
+### 18-3. 새 요소 모양
+**① `current-location-basis`(지금 위치 길 default · 후보 목록 머리 기준 줄)** — `Text t4Bold` `--seed-color-fg-neutral`, 한 줄, 왼쪽 `--seed-dimension-spacing-x-global-gutter`. 위 `--seed-dimension-x3`, 아래 고지 줄과 `--seed-dimension-x1`. **읽기 줄**: `›` · 눌림 면 · 테두리 · 포커스 없음(ui-detail:H — 후보 행과 한눈에 달라야 한다). 「가장 가까워요」 · 「이 사진은 …에서」 요약은 두지 않는다(계약 pc-97).
+
+**② `location-send-notice` — 두 모양 · 한 문구 · 한 testid** (contentKey `screens.register-confirm.default.location-send-notice` 를 모든 상태가 공유)
+| 모양 | 어디 | 규칙 |
+|---|---|---|
+| 상자형 | **`empty-recent` 에만**(누르기 전에 읽어야 하는 칸 · 12-4 `Callout tone=neutral` 와 같은 모양: 면 `--seed-color-bg-neutral-weak` · 글자 `--seed-color-fg-neutral` · 모서리 `--seed-radius-r3` · 아이콘 · 닫기 없음) | 글자 `t3Regular`, 한두 줄(`keep-all` · `balance`). 위아래 `--seed-dimension-x3`. 자리: 본문 맨 아래(아래 설명) |
+| 줄형 | **그 밖 모든 칸** — 지금 위치 길 default · loading, 사진 위치 길 default · loading · `no-candidates` · `error`, `change-no-others`, 위치 있는 find-place 계열(`find-place` · `find-place-empty` · `find-place-loading` · `find-place-error`) (`location-send-notice-line`) | 면 · 모서리 · 아이콘 없는 `Text t3Regular` `--seed-color-fg-neutral-muted`(종이 위 5.7:1), 왼쪽 `--seed-dimension-spacing-x-global-gutter`. **자리**: 지금 위치 길 default · loading 은 기준 줄 바로 아래 `--seed-dimension-x1`, 목록과 `--seed-dimension-x3`. 그 밖은 옛 상자와 같은 자리에서 면만 뺀다(flows 주소 절: 입력칸이 있으면 그 아래, 없으면 원장 · 목록 · 안내 위, 바꾸기 길은 지금 식당 줄 아래) — 위아래 `--seed-dimension-x3`. 기준 줄은 `t4Bold` · 먹 / 이 줄은 `t3Regular` · 흐린 먹이라 크기 · 굵기 · 색 셋이 달라 같은 회색 줄 둘이 묻히지 않는다(pc-106) |
+- **줄 나눔(pl-02)**: 줄형도 상자형처럼 **문장 단위로 줄을 나눈다**(`Sentences` 와 같은 처리 — 한 덩어리 `Text` 로 그려 구 가운데서 꺾이지 않게 한다). 각 문장은 `keep-all`, 360 폭에서 문장 하나가 한 줄에 안 들어가도 두 줄 이하. 문구 자체는 ux-writer 몫(content.json 키 그대로).
+- **위계(pl-04)**: 줄형은 어느 칸에서도 그 칸의 주 안내보다 약해야 한다 — 글자 단계(`t3Regular`)가 `error-body` · `leave-keeps-note` · `empty-body`(`t4Regular`)보다 작고, 색은 그 글자들보다 진하지 않다(같은 `fg-neutral-muted` 이하). `error` · `find-place-error` 에서는 줄형이 `error-title` 위에 서도 크기 · 색이 둘 다 오류 설명 이하라 실패 이유보다 세게 읽히지 않는다(옛 상자: 면 있는 `fg-neutral` 먹색이 오류 설명보다 진했던 것을 없앤다).
+- 높이: 줄형은 문장 줄 수 × `t3` 줄 높이 + 위아래 `--seed-dimension-x3` 라 옛 상자(높이 약 66)보다 낮아 후보 목록 · 안내가 첫 화면에서 덜 내려간다. 근거: law:선택적 주의 · ui-detail:F(주 행동 우세) · prd.
+- **empty-recent 에서는 하단 바 안이 아니라 본문 맨 아래, 바 바로 위(`--seed-dimension-x3`)** 에 상자형을 둔다 — **이 칸에만**(`margin-top: auto` 로 바에 붙는다). receipt 의 바 안 고지(12-4)와 다른 이유: 바 안에 고지 + 버튼 둘이 들어가면 상단 + 바가 화면의 약 28%라 13-14 ⑥ 의 25% 상한을 넘는다. 이 자리에서도 단추를 누르기 전에 읽히고(본문이 짧아 스크롤 없이 보임), 바 높이는 두 버튼 바와 같아 25% 안에 든다. 팝업 · 동의 체크 없음.
+- 「위치를 보내지 않는 칸」(empty · 위치 없는 find-place · locate-denied)에는 두지 않는다. 로그인 · 비로그인 모양이 같다.
+
+**③ `find-place-hint`(find-place · 입력 비고 · 위치 없고 이 기기 기록 0건)** — 목록 자리 맨 위 `--seed-dimension-x6` 아래에 `Text t4Regular` `--seed-color-fg-neutral-muted` 한 줄(길면 두 줄 `balance`), 왼쪽 gutter. 읽기 글이다: 줄 · 단추 · 도장 없음, `clear-query` 없음(지울 글자가 없다). 상태는 find-place 그대로(고를 줄 0, collection).
+
+**④ `leave-keeps-note`(error · find-place-error)** — `error-body` 아래 `--seed-dimension-x3`, `Text t4Regular` `--seed-color-fg-neutral-muted`, 안내 블록과 같은 정렬, 두 줄 이하 `balance`. find-place-empty 의 `leave-note` 와 같은 사실 한 줄이라 같은 모양이다(일관성). **`find-place-error` 도 같은 줄을 `error` 와 같은 자리 · 같은 크기로 둔다**(pl-03, fix 라운드 2026-11-24): 입력칸 → 줄형 고지 → `error-title` → `error-body` → `leave-keeps-note`. 나가기 안내가 오류 제목 위로 올라가 오류가 세 번째 덩어리가 되지 않게, 오류 설명 아래 `--seed-dimension-x3` · `t4Regular`(옛 구현 13px 는 14px 로)에 둔다. contentKey 는 `error` 와 같은 사실 한 줄이라 `screens.register-confirm.error.leave-keeps-note` 를 그대로 쓴다(content.json 에 같은 문장 존재 — 구현이 지금 쓰는 `find-place.leave-note` 와 글자가 같다). 새 문구를 만들지 않는다 — 키를 `find-place-error` 아래로 따로 두는 정리가 필요하면 ux-writer. 새 색 · 새 부품 없음.
+
+**⑤ `place-address` 줄 — 한 규칙, 네 곳(후보 줄 · 찾기 결과 줄 · `current-place-row` · place-detail)**
+| 항목 | 규칙 |
+|---|---|
+| 글자 | 후보 · 찾기 줄 · 지금 식당 줄: `Text t3Regular` `--seed-color-fg-neutral-muted`. place-detail: `Text t4Regular` `--seed-color-fg-neutral-muted`(같은 화면의 `place-meta` 와 같은 묶음) · **한 줄 말줄임**(`overflow: hidden` · `text-overflow: ellipsis` · `white-space: nowrap`). 도로명 우선 · 없으면 지번. 값 자체는 데이터라 `content.json` 키가 아니다(보이는 글자 = 주소, 화면 읽기 이름표만 `place-address-label`) |
+| 후보 · 찾기 줄 안 자리 | `CandidateRow` 의 이름 열 안 **셋째 줄**: 이름(`t5Bold`, 최대 두 줄) → 분류(`t3Regular`) → 주소. 줄 사이 `--seed-dimension-x1`(`nameToCategory` 와 같은 값). 주소 줄은 **이름 열 시작선에서 시작해 `›` 앞까지 가로를 다 쓴다**(거리 · 방문 열 아래로 뻗는다 — 말줄임이 걸려도 같은 이름 분점을 가르는 번지 쪽이 잘리지 않도록 폭을 최대로) |
+| 거리 · 방문 열 | 이름 첫 줄과 윗선을 맞춘다. 줄이 늘어도 거리 열 폭 `--seed-dimension-x14` · `tabular-nums` · 같은 `x` 그대로(열 정렬 어긋남 0) |
+| 줄 높이 | 최소 `--seed-dimension-x16` 그대로, 주소 줄이 있으면 내용만큼 늘어난다(주소 한 줄 + `--seed-dimension-x1` 만큼 더). **주소가 없으면 줄 자체를 내지 않는다** — 빈 자리 · 「-」 · 값 없음 표시 없음. 주소 있는 줄과 없는 줄이 섞여도 차이는 정확히 그 한 줄이다 |
+| 지금 식당 줄 | 이름 아래 `--seed-dimension-x1`, 왼쪽 칸 안(「지금 식당」 Badge 는 윗줄 오른쪽 그대로). 줄 높이 `--seed-dimension-x12` 이상 · 읽기 줄 성격 그대로 |
+| place-detail | `place-meta` 줄 아래 `--seed-dimension-x1`. 이름 · 분류 · 방문 · 주소가 한 블록이라 이름 위계(`t7Bold` > 둘째 줄 `t4Regular`)는 바뀌지 않는다. 지도에서 보기 · 거리 · 방문 이력은 그대로 |
+| 안 더하는 곳 | 기록함 카드 · 방문 상세 · 검색 결과 · nearby 의 식당 줄(줄 밀도 · 360 폭 — 이름이 먼저, 계약) |
+- 뼈대(Skeleton)는 주소 줄을 가진 행의 높이로 만든다(18-2).
+
+**⑥ `use-current-location`(empty-recent)** — 단독 주 행동: `ActionButton variant=brandSolid size=large` 전폭, 하단 바(7절). 아이콘 없음. 글자 한 줄. 곁 보조 `search-place` 는 바 안 그 아래 `neutralOutline medium` 전폭(`--seed-dimension-x2` 간격 — receipt.error 의 `retake-receipt` + `pick-receipt` 와 같은 짜임). 채운 버튼은 화면에 하나.
+
+**⑦ `retry-locate`(locate-denied 의 `dismissed` · `timeout` 만)** — 주 행동 `search-place`(`brandSolid large` 전폭)는 그대로이고, 바 안 그 아래 `neutralOutline medium` 전폭 · `--seed-dimension-x2`. `blocked` · `blocked-known` · `unsupported` 에는 두지 않는다(다시 해도 같다, pc-101). 누르면 loading 으로 가며(18-1 의 25초 한도가 처음부터 다시 센다) 막히지 않는다.
+
+**⑧ `retry-place-search`(error · find-place-error)** — 단독 주 행동 `brandSolid large` 전폭 하단 바(find-place-empty 의 `clear-query` 와 같은 자리 · 키보드가 올라와 있어도 같다). 요청 수 제한 중에도 **절대 `disabled` 로 만들지 않는다**(막으면 이 칸에 남는 길이 없다 — 계약 pc-107).
+
+**⑨ 요청 수 제한 안내 줄의 「다시 강조」(pc-107 — error · find-place-error 의 rate-limited 만)**
+| 항목 | 규칙 |
+|---|---|
+| 대상 | `error-body`(rate-limited 문구) 한 줄 블록. 안쪽 여백 위아래 `--seed-dimension-x1` 좌우 `--seed-dimension-x2` 를 **평소에도 항상** 잡아 두고(강조해도 줄이 밀리지 않음) 모서리 `--seed-radius-r1` |
+| 모양 | 한 번 반짝임: 바탕이 투명 → `--seed-color-bg-neutral-weak-pressed` → 투명. 올라감 `--seed-duration-d2`(`--seed-timing-function-enter`), 내려감 `--seed-duration-d5`(`--seed-timing-function-easing`). 글자 색 · 굵기 · 크기는 바뀌지 않는다(줄바꿈 변화 없음). 브랜드 색 · 위험 색 · 흔들기 없음 |
+| 때 | 기다리는 동안 `retry-place-search` 를 누를 때마다 처음부터 한 번(연타하면 그때마다 다시). 서버는 부르지 않는다. 같은 때 남은 시간 글자를 지금 값으로 새로 쓴다 |
+| 움직임 줄이기 | 반짝임을 **끈다**(6-14 의 「색 바뀜 즉시」보다 더 줄여 아예 없음) — 값 갱신만 남는다(계약) |
+| 화면 읽기 | 안내 블록은 `role="status"`(`aria-live="polite"`)로 두고 누를 때마다 블록의 글자를 새로 써서 다시 읽게 한다(값이 같아도 다시 읽히게 한다) |
+| 근거 | usability:사용자 주도권 · usability:시스템 상태 가시성 — 눌렀는데 아무 일도 없는 것처럼 보이는 길을 없앤다 |
+
+**⑩ empty-recent · no-candidates 그림 크기 · 간격 (`EmptyState compact`, 구현 라운드 8 값 확정 · no-candidates 는 fix 라운드 2026-11-24 에 더함)** — 그림 폭 `--seed-dimension-x16` × 2.5(기존 `empty` 는 × 3.5), 그림 위아래 여백 `--seed-dimension-x3`(기존 x12), 그림 ↔ `empty-title` 간격 `--seed-dimension-x4`(기존 x6). 이유: 줄이지 않으면 390×844 에서 본문이 화면보다 길어 스크롤이 생겨 고지 줄이 하단 바에 가려진다 — ②의 「스크롤 없이 보임」(18-5 첫 줄)을 지키려는 값이다. 측정(구현 기록): 390×844 · 360×800 모두 스크롤 높이 = 화면 높이, 고지 아랫면 ↔ 바 윗면 12px(= x3), 상단 + 바 21.9% · 22.1%. **`no-candidates` 도 같은 compact 값을 쓴다**(pl-01, 사진 위치 · 지금 위치 두 갈래 모두 — 그림 `search-empty-magnifier-blank-note.svg` 는 그대로, 크기 · 간격만): 옛 크기에서는 고지 상자가 들어온 뒤 0곳 이유 제목 · 설명이 첫 화면에서 하단 「이름으로 찾기」 밑에 깔렸다(390 제목 y 771 · 버튼 y 776 / 360 제목 y 730.5 · 버튼 y 732). 고지는 위 ②에 따라 줄형으로 낮아지고 그림은 줄어, 제목 · 설명이 바 위에 다 선다. **확인 기준(18-5)**: 360×800 과 390×844 에서 `empty-body` 아랫면 < 하단 바 윗면 − `--seed-dimension-x3`(두 갈래 · 지금 위치 길 제목이 두 줄이어도), 본문 스크롤 높이 = 화면 높이(스크롤 없음). 이 두 칸 말고 다른 상태(`empty` · `find-place-empty` 등)의 그림 크기는 바뀌지 않는다.
+
+**⑪ 원장 위치 칸 글자(사진 위치 길)** — 서버가 준 동네 이름(가장 가까운 곳 주소의 앞 세 칸)을 그대로 보인다. 근처 0곳이라 동네 이름이 없으면 **좌표 숫자**(위도 · 경도, 소수 4자리)를 보인다. 모양은 원장의 기존 위치 칸과 같다(새 글자 단계 · 색 없음). 값 자체는 데이터라 `content.json` 키가 아니다.
+
+### 18-4. 새 · 바뀐 상태 구성 (seed-map 과 같음)
+| 상태 | 본문 (위 → 아래) | 하단 바 | 메모 |
+|---|---|---|---|
+| `empty-recent` | 올린 사진 · 원장 → `empty-title` `t5Bold` → `empty-body` `t4Regular` muted(그림 `no-location-a.svg` 유지, `empty` 와 같은 짜임) → **상자형 고지(본문 맨 아래)** | `use-current-location`(`brandSolid large`) + `search-place`(`neutralOutline medium`) | 25% 상한 안 |
+| `locate-denied` | 올린 사진 · 원장 → `denied-title` `t5Bold` → `denied-body` `t4Regular` muted (이유 4가지는 픽스처: 문구만 갈림, 그림 없음) | `search-place`(`brandSolid large`) · `dismissed` · `timeout` 만 `retry-locate`(`neutralOutline medium`) | 위치를 보내지 않았으므로 고지 없음 · `blocked` 는 설정 방법 한 줄이 `denied-body` 안 |
+| `error` | 올린 사진 · 원장 → **줄형 고지** → `error-title` `t5Bold` → `error-body` `t4Regular` muted(rate-limited 는 ⑨) → `leave-keeps-note`(④) | `retry-place-search`(`brandSolid large`) | 그림 없음 — 새 일러스트를 만들지 않는다(14-2 제작 표 변경 없음, 사용자 결정 2026-11-23 확정) · 오류는 위험 색 · 아이콘 없이 글로 말한다 |
+| `find-place-loading` | 입력칸(고정 묶음 그대로, 글자 유지) → 고지(위치 있을 때 줄형) → Skeleton 후보 행 4줄 → `loading-text` | 없음 | 입력칸 · 고정 자리 크기가 loading ↔ 결과에서 같아 밀리지 않음(6-6) |
+| `find-place-error` | 입력칸(글자 유지) → **줄형 고지**(위치 있을 때) → `error-title` → `error-body`(⑨) → `leave-keeps-note`(④, pl-03) | `retry-place-search` | `error` 와 같은 문구 분기 · 같은 순서 · 같은 모양(나가기 안내 `t4Regular`) |
+| `no-candidates` | 올린 사진 · 원장 → **줄형 고지** → 그림(**compact**, ⑩) → `empty-title` → `empty-body` | `search-place`(기존) | pl-01 — 제목 · 설명이 첫 화면에서 바 위에 다 보인다 |
+| `loading` · `change-no-others` · `find-place-empty` · `default` · `find-place` | 기존 구성 + **줄형** `location-send-notice`(②) · `place-address`(⑤) · 지금 위치 default 는 `current-location-basis`(①) · find-place 는 `find-place-hint`(③) | 기존 + `loading` 의 지금 위치 길만 보조 `search-place` | 위치를 보낸 칸에만 고지 · 상자형은 `empty-recent` 에만(pl-04) |
+- 모든 새 상태의 위쪽(`screen-top-bar` · `nav-title` · `back-button`)은 register-confirm 의 다른 상태와 같다(13-14 고정).
+
+### 18-5. 확인(measure) 항목 (구현 뒤 `design/04-build/evidence/`)
+- empty-recent: 고지 상자 아래 ↔ 하단 바 윗선 `--seed-dimension-x3`, 상단 + 바 합계 ≤ 25% (390×844 · 360×800), 본문이 스크롤 없이 보임.
+- 지금 위치 default: 기준 줄 글자 크기 > 고지 줄 크기이고 색이 다름, 360 에서 고지 줄이 두 줄 이하이며 후보 첫 줄 윗면이 밀리지 않음, loading → default 에서 기준 줄 자리 `y` 같음.
+- 주소 줄: 주소 있는 줄 − 없는 줄 높이 = 주소 줄 높이 + `--seed-dimension-x1`, 거리 열 `x` 같음, 360 에서 가로 스크롤 · 줄 겹침 없음.
+- rate-limited 강조: 누를 때 `error-body` 높이 · 줄바꿈 변화 0, 움직임 줄이기에서 바탕 변화 0.
+- no-candidates(pl-01): 두 크기(360×800 · 390×844) × 두 갈래(사진 위치 · 지금 위치)에서 `empty-body` 아랫면 < 하단 바 윗면 − `--seed-dimension-x3`, 본문 스크롤 높이 = 화면 높이, 그림 폭 = `--seed-dimension-x16` × 2.5.
+- 줄형 고지(pl-04 · pl-02): 상자형 요소(`Callout`)는 `empty-recent` 에만 있고 나머지 칸에는 면 · 모서리 없음(배경 투명), 글자 `t3Regular` · `fg-neutral-muted`. error · find-place-error 에서 고지 글자 크기 < `error-body` 글자 크기, 고지 색 ≤ 오류 설명 색(더 진하지 않음). 360 에서 줄 끝 낱말이 문장 끝(「…보내요.」 · 「…않아요」)이고 줄 수 ≤ 2.
+- find-place-error(pl-03): `error` 와 같은 순서(입력칸 → 고지 → 제목 → 설명 → 나가기 안내), 나가기 안내 글자 크기 = `error` 의 나가기 안내(`t4Regular`), `error-body` 아랫면 ↔ 나가기 안내 윗면 = `--seed-dimension-x3`.
+- 글자 대비: `fg-neutral-muted` t3Regular 4.5:1 이상(종이 위 5.7:1 · 종이 약한 면 위 5.1:1 — 어느 쪽이든 넘는지 실측).
+
+### 18-6. 변경 기록 (rules-builder 2026-11-23)
+| 위치 | 바뀐 내용 |
+|---|---|
+| 18 신설 | 시간 · 횟수 값 · 위치 loading · 새 요소 모양 · 상태 구성 · 확인 항목 |
+| seed-map.json | register-confirm 새 상태 5개(empty-recent · locate-denied · error · find-place-loading · find-place-error) · 기존 상태 줄 추가 · place-detail.default `place-address` |
+| custom-registry.json | `CandidateRow` 에 주소 칸(`address`) · 주소 있음/없음 상태 · 사용처 |
+| visual-spec.json | register-confirm · place-detail 수치 · 최상위 `timing`(18-1) · motion `rateLimitEmphasis` · uncataloged 4건(사용자 결정 2026-11-23 으로 모두 confirmed) |
+| 18-1 · 18-3 ⑩ ⑪ · 18-7 (C-7, 2026-11-23) | 구현이 값 없이 스스로 정한 것을 기록: 검색 반경 · 개수, empty-recent 그림 크기 · 간격, 원장 위치 칸 글자, 서버 함수 설정. 확정 근거 = 실서버 시험 통과(`design/04-build/checks/c6/`). 다른 값은 바꾸지 않음 · `status` 그대로 |
+| 18-3 ② ④ ⑩ · 18-2 · 18-4 · 18-5 (fix 라운드, place-c 1회차 FAIL · 사용자 결정 2026-11-24) | pl-01: no-candidates 도 compact 그림(⑩) + 확인 기준 · pl-04: 상자형은 empty-recent 에만, 그 밖 칸은 줄형 + 위계 기준 · pl-03: find-place-error 에 나가기 안내(④) 구성 추가 · pl-02: 줄형 고지 문장 단위 줄 나눔. seed-map(register-confirm 고지 요소 · find-place-error · no-candidates) · visual-spec 갱신. 다른 값은 바꾸지 않음 · `status` 그대로 |
+
+### 18-7. 서버 함수 `place-search` 설정 (화면 규칙이 아니라 동작 값 — 구현 `supabase/functions/place-search/`)
+| 항목 | 값 | 이유 |
+|---|---|---|
+| 로그인 검사(`verify_jwt`) | **false** (`supabase/config.toml`) | 이 프로젝트의 공개 키가 새 형식(`sb_publishable_…`)이라 JWT 가 아니다 — true 면 게이트웨이가 401 로 막는다. 앱은 로그인 없이도 쓰므로 로그인 검사 대신 아래 허용 주소 · 요청 수 제한으로 남용을 막는다 |
+| 허용 주소(CORS) | **2곳**: `https://refeat-xi.vercel.app` · `http://localhost:5279` | 그 밖 주소는 403 `forbidden` |
+| 요청 수 제한 | 한 기기 **60초 30회** + 같은 IP **60초 300회**(기기 상한의 10배) | 기기 표지는 앱이 만든 무작위 값이라 바꿀 수 있어 IP 상한을 함께 건다. 메모리 기반이라 인스턴스마다 따로 센다(한계는 서버 파일 머리 주석) |
+| 카카오 응답 대기 | **6초**(넘으면 error 의 `offline`) | 앱의 응답 대기 상한 8초(18-1)보다 짧게 두어 서버가 먼저 끝내고 앱이 그 응답을 받는다 |
+- 근거: `prd` · `llm-inferred`(수치 선택은 구현 라운드 8, 실서버 시험 통과 2026-11-23 으로 확정). 앱 화면 · 문구에는 영향 없음.
+
+## 19. 3단계 D 「카카오맵 지도」 규칙 (rules-builder 2026-11-24 · 계획 `design/00-prd/backend/stage3-map-plan.md` · G2 승인 2026-11-24T20:38:01 · 방향 A 확정이라 시안 없음, 기존 화면 확장)
+> 대상: map(새 상태 `all-unplaced` + 기존 상태에 더하는 요소) · nearby(새 상태 `no-coords` · 기준 줄 · 안내 줄) · place-detail `no-coords` · pl-06(`no-taken-at`: 방문 상세 · 기록함 카드 · 등록 확인 원장). 새 Custom 셋: `ClusterPin` · `LocationDot` · `MapListRow`, 바뀐 Custom 둘: `MapCanvas` · `PinMarker`. 새 SEED 토큰 없음 — 아래 값은 모두 `seed-inventory.md` 에 있는 이름이다(`--seed-dimension` 은 `x16` 까지만 있다 — `x20` 같은 이름 금지). 근거: prd(§4 SCR-10 · SCR-12) · usability:정확성 · usability:오류회복성 · usability:예측가능성 · law:선택적 주의 · ui-detail:F·G·H.
+> **13-9(정적 지도 바탕)의 대체 범위**: map 의 default · locate-* · all-unplaced · loading 에서는 정적 바탕 SVG · 동네/큰길 라벨 레이어(`map-label-*`)를 쓰지 않는다 — 글자는 카카오맵이 그린다. 13-9 의 핀 방문 수 크기 · 말풍선 6자 · 현재 위치 버튼 자리 규칙은 19-3 · 19-2 가 이어받는다. `map-error-torn-map.svg` · empty 그림 등 14절 그림은 그대로다.
+
+### 19-1. 값 (계약이 /rules 로 넘긴 것 · 구현은 상수 한 곳에 둔다)
+| 이름 | 값 | 어디서 | 근거 · 메모 |
+|---|---|---|---|
+| 지도 SDK 불러오기 시간 초과 | **10초**(스크립트를 부르기 시작한 순간부터 지도 객체를 만들 수 있을 때까지) | map loading → 넘으면 error `sdk-timeout`(네트워크 문구) | 계획 제안 채택 · 18-1 의 서버 함수 응답 대기 8초보다 길다 — 지도 스크립트는 큰 파일이라 휴대폰 회선에서 더 걸린다 · `llm-inferred`. 지도 타일이 늦게 채워지는 것은 시간 초과가 아니다(핀은 먼저 보이고 바탕이 늦게 채워질 뿐) |
+| 첫 범위 맞춤 여백 | 위 `--seed-dimension-x16`(핀 반지름 + 말풍선) · 왼쪽 `--seed-dimension-x12` · 오른쪽 `--seed-dimension-x16` · 아래 `--seed-dimension-x16` | 핀이 있는 식당 모두 보이게 맞출 때(`setBounds` 여백) | 오른쪽 · 아래를 키운 까닭: 현재 위치 버튼(19-2) 눌림 영역과 핀이 겹치지 않게. 구현이 측정해 겹치면 오른쪽 · 아래를 각각 `--seed-dimension-x2` 씩 올리고 값을 build-log 에 적는다 · `llm-inferred` |
+| 식당이 하나이거나 모두 같은 자리일 때 | 그 점을 가운데에 두고 **지도 수준 3** | 첫 범위 | 한 점은 범위가 0 이라 맞출 수 없다 · `llm-inferred` |
+| 첫 범위가 들어가는 가장 가까운 수준 | **수준 3** — 맞춘 결과가 이보다 확대됐으면 3 으로 되돌린다 | 첫 범위 · 식당 둘이 몇 m 차이일 때 | 길 이름이 읽히는 정도에서 시작 · `llm-inferred` |
+| 최대 확대 수준 | **수준 1**(SDK 에서 가장 확대된 수준 — 숫자가 작을수록 확대) | 묶음 눌러 확대 · 「지도에서 보기」 낱개 찾기 | 계약 pc-110 의 「최대 확대」 · SDK 수준 표는 구현이 실측 확인(19-13 #1 · D-4 실측) |
+| 풀리지 않는 묶음 기준 | **수준 1 에서 재합침 거리 안** — 수준 1 로 확대했을 때 묶음 안 모든 식당 쌍의 화면 거리가 `--seed-dimension-x14`(묶음 중심끼리 재합침 거리, 19-1 격자 줄) 보다 가깝다(실측으로 약 13.9m — 이 미터 값은 참고일 뿐 기준은 화면 거리). 또는 이미 수준 1 인데도 묶음이면 거리와 관계없이 | 묶음을 누를 때 확대할지 목록 시트를 바로 열지 가름 | 미터가 아니라 격자 규칙의 값 한 곳(x14)을 따라 움직인다 — 서로 10~14m 인 쌍이 최대 확대에서도 묶음으로 남는데 첫 눌림이 확대만 하고 둘째 눌림에야 시트가 열리던 문제(md-04)를 없앤다. 구현은 수준 1 에서의 m/px 로 환산한 값을 상수 한 곳에 둔다(build-log 실측 1px ≈ 0.249m → x14 ≈ 13.9m) · usability:단축성 · usability:예측가능성 · law:피츠의 법칙 |
+| 묶음 격자 한 칸 | 화면에서 **`--seed-dimension-x16`** 정사각 — 같은 칸 안의 핀은 한 묶음. 묶은 뒤 묶음 중심끼리 `--seed-dimension-x14` 보다 가까우면 한 번 더 합친다(최대 2회) | 지도 수준이 바뀔 때마다 다시 계산 | 격자(x16)가 가장 큰 묶음 지름(x14)보다 크고, 재합침으로 인접 칸의 겹침을 없앤다 → 핀 눌림 영역끼리 · 묶음끼리 겹침 0 · `llm-inferred` |
+| 현재 위치 얻기 | 지도를 **기다리지 않고** 그린다(위치 때문에 loading 을 늘리지 않는다). 위치는 `getCurrentPosition` `timeout 10000` · `enableHighAccuracy false` · `maximumAge 60000`(18-1 과 같은 값). 허용이 이미 된 것을 알 때만 시도(pc-114) | all-unplaced · 현재 위치 버튼 | 계약 pc-114: 도착이 늦으면 서울 시청 그대로, 사용자가 지도를 이미 움직였으면 옮기지 않음, 움직이지 않았으면 도착 뒤 옮김(`panTo`, 움직임 줄이기에서는 `setCenter`). 첫 대기 시간을 따로 두지 않는 까닭: 대기 상한을 두면 그 시간 동안 빈 지도를 보게 된다 · `llm-inferred` |
+| 한국 안 판정 | 위도 **33 이상 39 이하** 그리고 경도 **124 이상 132 이하**(둘 다 맞아야 안, 경계 포함) | 현재 위치 버튼 결과 | 계획 제안 채택(근사 사각형). 한계: 대마도 · 중국 해안 일부가 사각형 안에 들 수 있다 — 결과는 지도를 그곳으로 옮기는 것뿐이라 해가 작다 · `llm-inferred` |
+| 서울 시청 좌표 | **위도 37.5663 · 경도 126.9779**, 수준 **4** | 좌표 있는 식당이 없고 위치도 못 쓸 때(all-unplaced) | 좌표는 계획 결정 · 수준 4 = 도심 여러 동네가 보이는 정도(구현 실측으로 확인 — 19-13 #1 · D-4 실측) · `prd` · `llm-inferred` |
+| 현재 위치로 옮길 때 수준 | **수준 3** | 위치 허용 성공 · all-unplaced 의 현재 위치 | 첫 범위의 단일 점과 같은 값 · `llm-inferred` |
+| 핀을 시트 위에 두는 자리 | 핀 중심이 시트 윗면에서 `--seed-dimension-x12` 이상 위, 지도 칸 윗면에서 `--seed-dimension-x16` 이상 아래에 오도록 지도를 옮긴다(`panBy`) | 「지도에서 보기」로 열린 `pin-sheet` · 핀을 눌러 연 `pin-sheet` | 핀이 시트에 가려지지 않는다(계약) · 말풍선 높이 포함 · `llm-inferred` |
+- 값을 바꾸고 싶으면 이 표를 먼저 고치고 구현의 상수 한 곳을 따른다(18-1 과 같은 방식). 위치는 기기 안에서만 쓰고 카카오 · 서버로 보내지 않는다(19-5).
+
+### 19-2. 지도 칸 · 하단 줄 · 카카오 표시 지키기
+| 항목 | 규칙 |
+|---|---|
+| 칸 구성(위 → 아래) | 상단 바(13-14, 고정) → **지도 칸**(상단 바 아래부터 하단 줄 윗면까지, 남는 높이 전부) → **하단 줄** `unplaced-bar`(좌표 없는 식당 n≥1 일 때만). n=0 이면 줄이 없고 지도 칸이 화면 아래(`--seed-dimension-spacing-y-screen-bottom` 안전 영역 위)까지 간다 |
+| 하단 줄이 지도를 가리지 않는다 | 하단 줄은 지도 **위에 올라타지 않고 지도 칸 아래에 따로 선다**. 7절의 하단 바 페이드(`bottom-bar-fade`)도 지도 화면에는 쓰지 않는다 — 페이드가 지도 아래 끝(카카오 로고 · 저작권)을 덮기 때문이다 |
+| 카카오 로고 · 저작권 | SDK 가 그린 자리 · 크기 · 색 · 투명도 그대로. 앱 CSS 가 그 요소를 숨기거나(`display` · `visibility` · `opacity`) 옮기거나 크기를 바꾸지 않고, 앱 요소(버튼 · 토스트 · 줄 · 핀 말풍선)가 눌림 영역으로 덮지 않는다. 지도 칸 아래 끝에서 `--seed-dimension-x8` 이내 띠는 **앱 요소를 두지 않는 띠**다(핀은 첫 범위 여백이 막는다 · 사용자가 끌어 핀이 그 띠에 걸리는 것은 막지 않는다) |
+| `current-location-button` 자리 | 지도 칸 오른쪽 아래 — 오른쪽은 `--seed-dimension-spacing-x-global-gutter`, **지도 칸 아래 끝에서 `--seed-dimension-x10` 위**(옛 규칙 「하단 바 위 `--seed-dimension-x3`」를 대신한다 — 로고 · 저작권 띠 `x8` 위로 올린다). 모양 · 눌림 `--seed-dimension-x12` 은 그대로(`ActionButton neutralWeak iconOnly small`) |
+| 확대 · 축소 버튼 | 두지 않는다(두 손가락 · 더블 탭 · 휠은 SDK 기본 조작). 사용자 확정(19-13 #4) |
+| 지도 위 겹침 순서(아래 → 위) | 카카오 지도 → 현재 위치 점 → 핀(방문 수 큰 쪽이 위) → 묶음 핀 → 선택된 핀 · 선택된 묶음 · 대상 말풍선 → 현재 위치 버튼 → 시트 · 토스트 · 창 |
+| 지도 칸 크기 | 지도가 그려지기 **전에** 하단 줄 유무(n)가 정해진다(핀 · 식당 자료가 지도보다 먼저 온다) — 지도를 그린 뒤 크기가 바뀌는 일은 「좌표 없는 식당을 옮겨 n 이 0 이 될 때」뿐이다. 그때는 지도 칸이 줄 높이만큼 늘어나되 **중심 · 수준을 유지**한다(구현이 크기 변화를 SDK 에 알린다) |
+| 시트가 떠 있는 동안 | `pin-sheet`(비모달) · `unplaced-sheet` · `cluster-sheet`(모달, 6-5)가 지도 아래쪽을 덮는다 — 카카오 표시도 함께 가려진다. 사용자 확정(19-13 #5 · 카카오 정책 확인은 출시 전 확인 목록) |
+
+### 19-3. 핀 `PinMarker` — 실제 지도 위 (CustomOverlay)
+| 항목 | 규칙 |
+|---|---|
+| 방문 수 크기 | **바뀌지 않는다**: 1회 `--seed-dimension-x6` · 2회 x7 · 3회 x8 · 4회 이상 x10, 눌림 `--seed-dimension-x12`, 면 `--seed-color-bg-brand-solid` · 숫자 `--seed-color-palette-static-white` (Q-080 · 13-9). 크기는 **화면 px 고정** — 지도를 확대 · 축소해도 커지거나 작아지지 않는다 |
+| 닻 | 핀 **원의 중심이 식당 좌표**(눈물 모양 핀이 아니라 원이라 중심 맞춤) |
+| 지도 위 가장자리 | 실제 지도 타일은 종이 위보다 복잡하다 — 핀 둘레에 종이색 고리 두께 `--seed-dimension-x0_5`(`--seed-color-bg-layer-default`) + 그림자 `--seed-shadow-s1`. 선택된 핀은 그림자 `--seed-shadow-s3`(13-9 의 선택 그림자) |
+| 말풍선 | 13-9 그대로(`t3Bold` · 면 `--seed-color-bg-layer-floating` · 선 `--seed-color-stroke-neutral-muted` · `--seed-radius-r2` · 6자 말줄임). 핀 위 `--seed-dimension-x1`. **겹치면**(말풍선끼리 면이 닿을 때) 방문 수가 많은 쪽을 남기고 나머지는 숨긴다 — 선택된 핀 · 대상(아래) 말풍선은 항상 보인다. 묶음 핀은 말풍선이 없다 |
+| 눌림 | 핀 → `pin-sheet`(비모달, 6-5 · 13-9). 지도의 빈 곳이나 다른 핀을 누르면 시트가 닫히거나 바뀐다. 선택된 핀은 한 단계 커진다(`--seed-duration-d3` · `--seed-timing-function-enter`, 6절 그대로) |
+| 나타남 | 첫 범위 · 다시 계산 때 핀이 나타나는 모션은 **없다**(즉시) — 지도 이동이 이미 움직임이라 겹치면 어지럽다 |
+| 대상 말풍선 | 「식당 바꾸기」로 돌아온 지도(pc-113)에서 옮겨진 식당 핀은 방문이 1회여도 **말풍선을 보인다** — 다음에 지도를 끌거나 누를 때까지(토스트가 사라져도 유지). 핀 시트는 열지 않는다 |
+| 대상 말풍선 기준점 · 간격 | 말풍선은 **자기 핀에 붙는다**: 말풍선 가로 가운데 = 자기 핀 중심, 말풍선 아랫면과 자기 핀 **눈에 보이는 원** 윗면(종이색 고리 포함) 사이 `--seed-dimension-x1` 이내(눌림 영역 `--seed-dimension-x12` 의 빈 여백은 간격에 세지 않는다). 말풍선 면이 이웃 핀의 눈에 보이는 원이나 눌림 영역과 닿으면 위치를 바꾼다 — 위(기본) → 닿으면 **핀 아래**(같은 x1) → 아래도 닿으면 위에 두되 x1 그대로(이웃 위로 겹치는 것을 받아들인다. 대상 말풍선은 위층이다, 19-2 겹침 순서). 어느 경우에도 **말풍선과 자기 핀 사이 거리 < 말풍선과 어떤 이웃 핀 사이 거리**여야 한다(자기 핀 말풍선이 이웃 핀 이름처럼 읽히지 않게 · law:근접의 법칙). 이웃 핀 쪽 말풍선(방문 수 많은 쪽 우선 규칙)은 대상 말풍선과 면이 닿으면 숨긴다 |
+| 눌림 영역 | 핀끼리 · 묶음끼리 눌림 영역이 겹치지 않는다(19-1 격자 + 재합침으로 보장) |
+
+### 19-4. 묶음 핀 `ClusterPin` — `map-cluster` · `map-cluster-same` (Custom, 새)
+방문 수 크기 규칙(핀)과 **한눈에 다르게** 보여야 한다 — 핀 숫자는 방문 수, 묶음 숫자는 식당 수(pc-111)라 같은 모양이면 거짓으로 읽힌다.
+| 항목 | 규칙 |
+|---|---|
+| 면 · 글자 | 면 **먹** `--seed-color-bg-neutral-solid` · 숫자 `--seed-color-fg-neutral-inverted` `t3Bold`(`tabular-nums`) — 핀(브랜드 색 면)과 색이 다르다. 브랜드 색은 행동 · 핀에만(4절) |
+| 가장자리 | 종이색 고리 `--seed-dimension-x0_5`(`--seed-color-bg-layer-default`) + 그림자 `--seed-shadow-s1`(핀과 같은 처리) |
+| 크기 단계(식당 수) | 2~4곳 `--seed-dimension-x10` · 5~9곳 `--seed-dimension-x12` · 10곳 이상 `--seed-dimension-x14`. 눌림 영역은 지름과 같되 최소 `--seed-dimension-x12` |
+| 숫자 글자 | 숫자 = 식당 수. 100 이상이면 「99+」로 줄인다(원 안에서 숫자가 지름을 넘지 않게). 방문 수 합계를 쓰지 않는다 |
+| `map-cluster-same`(풀리지 않는 묶음) | 위 모양 **+ 바깥에 먹 고리 한 겹 더**: 지도가 비치는 틈 `--seed-dimension-x0_5` 바깥에 두께 `--seed-dimension-x0_5` 선 `--seed-color-stroke-neutral-contrast`. 겹겹 모양으로 「확대로 풀리지 않는다」를 말한다(색이 아니라 모양 차이). 누르면 확대하지 않고 `cluster-sheet` 가 열리는 동작과 맞다. 크기 단계는 위와 같다 |
+| 선택(`selected`) · 「지도에서 보기」 대상 | 묶음이 선택되면 바깥에 **브랜드 고리** `--seed-color-stroke-brand-solid` 두께 `--seed-dimension-x0_5` + 그림자 `--seed-shadow-s3`. 최대 확대에서도 안 풀려 묶음 핀이 강조된 채 그 식당의 `pin-sheet` 가 열릴 때(pc-111) 쓴다 — 풀리는 묶음에는 쓰지 않는다(그 경우는 낱개가 보일 때까지 확대하므로 선택된 것은 낱개 핀이다) |
+| 눌림 동작 | **풀리는 묶음**: 누르면 그 묶음이 한 번에 보이게 확대(첫 범위와 같은 여백, 19-1 · 수준 1 까지만) — 시트를 열지 않는다. **풀리지 않는 묶음**(19-1 기준 — 수준 1 에서 재합침 거리 x14 안 — 또는 이미 수준 1): 확대하지 않고 곧바로 `cluster-sheet`. **섞인 묶음**: 첫 눌림은 확대, 확대 뒤 남은 풀리지 않는 묶음만 시트 |
+| 화면 읽기 | 이름표 = 「식당 n곳」 취지(`map-cluster-label`, 문구는 ux-writer). 풀리지 않는 묶음은 「같은 자리 식당 n곳」 취지로 갈린다(`map-cluster-same-label`) |
+| 움직임 | 확대는 SDK 동작 그대로. 묶음 → 낱개 바뀜에 앱 모션을 더하지 않는다 · 움직임 줄이기에서도 같다 |
+
+### 19-5. 현재 위치 점 `LocationDot` (Custom, 새)
+- 한 번 구한 위치에 점 하나: 지름 `--seed-dimension-x4`, 면 `--seed-color-bg-informative-solid`, 둘레 종이색 고리 `--seed-dimension-x0_5`(`--seed-color-bg-layer-default`) + `--seed-shadow-s1`, 모서리 `--seed-radius-full`. 눌리지 않는다(읽는 표시 — 눌림 면 · 포커스 · 테두리 없음, ui-detail:H).
+- **따라가지 않는다**(감시하지 않음 — 위치를 한 번 구한 값으로 찍는다). 「현재 위치」 버튼을 다시 누르면 새로 구한다.
+- 색을 브랜드 색 · 먹 · 위험 색과 다르게 둔 까닭: 핀(브랜드) · 묶음(먹)과 헷갈리지 않게. 이 한 곳이 색 체계의 지도 위 예외다(사용자 확정, 19-13 #2). 화면 읽기: 장식(`aria-hidden`) — 위치를 읽어 주는 것은 `current-location-button` 이름표다.
+- 위치는 **기기 안에서만** 쓴다. 지도 타일 요청이 받는 것은 지도 범위뿐이다(계약 ⑦). 점 · 위치 값을 서버 · 카카오로 보내지 않는다.
+- 한국 밖(19-1)이면 점을 찍지 않고 지도도 옮기지 않는다(`location-out-of-range-toast` 만). 거절 · 미지원도 같다.
+
+### 19-6. 하단 줄 `unplaced-line` (default · locate-* · all-unplaced)
+| 상태 | 모양 | 자리 |
+|---|---|---|
+| default · locate-denied · locate-unsupported · locate-out-of-range (주 행동 = 핀, collection) | `ActionButton variant=neutralWeak size=large` 전폭(`--seed-dimension-x13`, 모서리 `--seed-radius-r1`) · 글자 `t4Bold` `--seed-color-fg-neutral` · 오른쪽 `›`. 한 줄 — 360 에서도 두 줄로 꺾이지 않도록 문구는 ux-writer 가 한 줄 길이로 맞춘다 | `unplaced-bar`: 면 `--seed-color-bg-layer-default` · 윗선 `--seed-color-stroke-neutral-muted` 1px · 위 `--seed-dimension-x3` · 아래 `--seed-dimension-x4`(안전 영역 별도) · 좌우 `--seed-dimension-spacing-x-global-gutter` |
+| all-unplaced (주 행동 = 이 줄, single) | **`ActionButton variant=brandSolid size=large`** 전폭 · 같은 줄(`open-unplaced`) — 채운 버튼은 화면에서 이 하나(ui-detail:F). 지도에는 핀이 없고 이 버튼이 가장 크고 대비가 센 조작이다 | 같은 `unplaced-bar` 자리(13-12 「단독 주 행동 자리」) |
+- **`all-unplaced-reason`(all-unplaced 한정, 새)** — 핀 없는 지도가 왜 비었는지 + 다음 행동을 알리는 이유 한 줄. 자리: `unplaced-bar` **안, 채운 버튼 바로 위**(버튼과 `--seed-dimension-x2` · 바 윗선 아래 `--seed-dimension-x3`). 모양: `Text t4Regular` `--seed-color-fg-neutral`, 왼쪽 정렬 · 좌우 `--seed-dimension-spacing-x-global-gutter` · 두 줄 이하 `keep-all`(360 에서도). 읽는 글 — `›` · 면 · 테두리 · 눌림 없음(ui-detail:H). 취지: 「식당 위치를 몰라 지도에 핀을 꽂지 못했어요」(문구 · 다음 행동 말은 ux-writer). 위계(ui-detail:F): **읽는 순서는 이유 줄이 먼저, 버튼이 다음**이고, 화면에서 가장 세게 눌리는 것은 여전히 채운 버튼 하나다(이유 줄은 채운 면 · 굵은 글자 없음). 하단 줄은 지도 칸 아래에 따로 서므로 카카오 로고 띠(19-2) · `current-location-button` 눌림 영역과 겹치지 않는다. 새 상태는 아니다(`all-unplaced` 안의 요소). default · locate-* 에는 두지 않는다(핀이 있어 지도가 이유를 말한다). 근거: usability:이해가능성 · usability:정확성 · law:멘탈 모델 · writing:원칙1 · prd(md-02)
+- 줄(바)은 n≥1 일 때만 있다. n 이 0 이 되면 줄이 사라지고 지도 칸이 늘어난다(19-2). 줄 눌림 → `unplaced-sheet`.
+- 같은 정보를 두 번 강조하지 않는다(ui-detail:H): 좌표 없는 식당 n 은 이 줄에만 있고 지도 위에 따로 글자 · 배지를 올리지 않는다.
+
+### 19-7. 시트 둘 — `unplaced-sheet` · `cluster-sheet` + `MapListRow`
+공통: SEED `BottomSheet`(모달 · 어둠 있음 · 위 모서리 `--seed-radius-r6` · 핸들, 6-5 의 바텀 시트 시간 d6 열림 · d4 닫힘). **읽는 곳이라 닫기만 있다**(주 행동 policy 는 지도 그대로): 머리 오른쪽 `BottomSheet.CloseButton`(× · 눌림 `--seed-dimension-x12`, 앱의 `SheetClose` 와 같은 모양). 머리 제목 `t5Bold` `--seed-color-fg-neutral`(「지도에 없는 식당 n곳」 · 「같은 자리 식당 n곳」 취지 — 문구는 ux-writer). **`unplaced-sheet` 에만** 제목 아래 안내 한 줄 `unplaced-sheet-note`(`Text t3Regular` `--seed-color-fg-neutral-muted`, 제목과 `--seed-dimension-x1`, 두 줄 이하 `keep-all`, 읽는 글 — `›` · 면 · 테두리 없음, 머리와 함께 고정): 「위치를 고르면 지도에 올라가요」 취지(문구는 ux-writer) — 줄 오른쪽 `change-place-from-map` 이 다른 식당으로 바꾸라는 말로 읽혀 기록이 바뀔까 망설이게 하는 문제(md-02)를 푼다. 같은 정보를 `all-unplaced-reason`(19-6)과 두 번 세게 말하지 않도록 글자는 한 단계 낮다. **버튼 이름**: 뜻은 「이 식당의 실제 장소 고르기」이므로 「식당 바꾸기」보다 「위치 고르기」 쪽 취지가 맞다 — 이름을 바꿀지는 ux-writer 가 정한다(이 규칙은 모양 · 자리만 정하고 이름은 정하지 않는다. 눌림 `--seed-dimension-x12` · 모양은 그대로). `cluster-sheet` 에는 안내 줄이 없다. 본문은 줄 목록이고 높이가 화면의 60dvh 를 넘으면 본문만 스크롤한다(`overscroll-behavior: contain`, 머리는 고정). 닫으면 지도 상태 그대로(범위 · 수준 유지).
+| 항목 | `unplaced-row` (unplaced-sheet) | `cluster-row` (cluster-sheet) |
+|---|---|---|
+| 부품 | `MapListRow` `trailing=action` | `MapListRow` `trailing=chevron` |
+| 줄 높이 | 최소 `--seed-dimension-x16`, 위아래 안쪽 `--seed-dimension-x3`, 좌우 gutter | 같음 |
+| 첫째 줄 | 식당 이름 `t5Bold` `--seed-color-fg-neutral` · 한 줄 말줄임(`overflow: hidden` · `text-overflow: ellipsis` · `white-space: nowrap` — 360 에서 이름이 길어도 오른쪽 열을 밀지 않는다) | 같음 |
+| 둘째 줄 | 「n번 방문」 `t3Regular` `--seed-color-fg-neutral-muted`, 이름 아래 `--seed-dimension-x1` | 같음 |
+| 오른쪽 | `change-place-from-map` = `ActionButton variant=neutralOutline size=small`(눌림 `--seed-dimension-x12` · 이름 열과 `--seed-dimension-x3` 띄움). **줄 전체는 눌리지 않는다**(눌리는 것은 이 버튼 하나) | `›`(`--seed-color-fg-neutral-subtle`). **줄 전체가 눌림 영역**(눌림 바탕 `--seed-color-bg-neutral-weak-pressed`) — 누르면 식당 상세 |
+| 방문 둘 이상 | 줄 아래 `unplaced-move-note`(`t3Regular` `--seed-color-fg-neutral-muted`, 이름 열 시작선에서 시작해 오른쪽 끝까지, 위 `--seed-dimension-x2`, 두 줄 이하 `keep-all`). 읽는 글 — `›` · 면 · 테두리 없음(ui-detail:H). 방문 1건 식당에는 줄 자체가 없다(빈 자리 · 값 없음 표시 없음) | 없음 |
+| 줄 사이 | `Divider` `--seed-color-stroke-neutral-muted` 1px | 같음 |
+- 안내 줄이 있는 `unplaced-row` 만 더 높고 나머지는 같다(안내 줄 높이 = `t3` 줄 높이 × 줄 수 + `--seed-dimension-x2`). 이 높이 차이를 규칙으로 인정한다(안내 없는 줄에 빈 칸을 두지 않는다).
+- `cluster-sheet` 줄 수 = 묶음 숫자(식당 수, pc-111). 같은 이름 식당이 있어도 줄은 식당마다 하나다.
+- 「식당 바꾸기」 길로 간 뒤 고르지 않고 돌아오면 `unplaced-sheet` 가 열린 채다(계약) — 시트가 다시 오르는 모션은 6-5 열림(d6) 그대로.
+
+### 19-8. 토스트 — `place-moved-toast` · 위치 토스트 둘 (map 한정 자리)
+- `place-moved-toast`: 13-4 `result-toast` 한 종류(Snackbar · 먹 면 · 되돌리기 `result-toast-undo` · 6초). 문구는 「방문 n건」 취지와 「함께 되돌림」 — ux-writer. 지도로 돌아와 **그 핀이 보인 뒤**에 선다(Q2-004 순서). 되돌리기는 토스트를 먼저 내린 뒤 핀을 지우고 줄의 n 을 되돌린다(시트는 닫힌 채).
+- **자리 예외(map 한정)**: 13-4 의 「바 윗면 + `--seed-dimension-x3`」 대신 **지도 칸 아래 끝 + `--seed-dimension-x8`**(카카오 로고 · 저작권 띠 위). 하단 줄이 있으면 줄 윗면이 곧 지도 칸 아래 끝이다. `location-unsupported-toast` · `location-out-of-range-toast` 도 같은 자리 · 같은 모양이다. 이 셋이 떠 있는 동안 `current-location-button` 을 토스트가 덮을 수 있다(토스트는 위층) — 사용자 확정(19-13 #3).
+- 로고 · 저작권 띠(19-2)를 토스트 아래쪽으로 비워 두므로 토스트가 카카오 표시를 가리지 않는다.
+
+### 19-9. map 상태 구성 (seed-map 과 같음)
+| 상태 | 지도 칸 | 하단 | 메모 |
+|---|---|---|---|
+| `default` | 카카오맵 + 핀(19-3) + 묶음(19-4) · 첫 범위(19-1) · `current-location-button` | `unplaced-line`(n≥1, 19-6 `neutralWeak`) | 겹침 넷: `pin-sheet` · `unplaced-sheet` · `cluster-sheet` · `place-moved-toast` |
+| `locate-denied` · `locate-unsupported` · `locate-out-of-range` | default 와 같은 지도(핀 · 묶음 · 줄) | default 와 같음 | 창 · 토스트가 지도 · 로고를 가리지 않고 `current-location-button` 이 로고와 겹치지 않는다. 한국 밖이면 지도를 옮기지 않는다(19-5) |
+| `all-unplaced` | 핀 없는 카카오맵 · 범위 = 현재 위치(허용 확인된 때, 수준 3) 아니면 서울 시청(수준 4) · `current-location-button` | `unplaced-line` = **`brandSolid large`**(19-6) | 위치 물음을 띄우지 않는다 · 토스트 없음 · 늦게 온 위치는 사용자가 움직였으면 무시(19-1) |
+| `loading` | 지도 칸 크기와 같은 면 `--seed-color-bg-neutral-weak` + 가운데 `ProgressCircle`(6-6 그대로 · 지연 d4 · 최소 d6) | 없음 | 지도를 그리기 전이라 하단 줄도 없다 — 줄 유무는 지도가 그려질 때 정해진다. 10초가 넘으면 error(19-1) |
+| `empty` | 지도를 불러오지 않는다(안내만) | `go-home`(기존) | 카카오 호출을 아낀다 |
+| `error` | 기존 짜임(그림 → 제목 → 본문 → 하단 `retry-map` `brandSolid large`) | 그대로 | 원인별 문구는 ux-writer. **실제 브라우저의 한계(md-05)**: 카카오 서버의 실패 응답은 브라우저가 읽지 못한다(CORS) — 그래서 실제로 가를 수 있는 원인은 **키 없음**(우리 쪽 설정 값이 빔)과 **10초 시간 초과**(19-1) 둘뿐이다. **도메인 미등록 · 키 틀림 · 사용량 한도 · 네트워크 끊김 · 그 밖은 구분되지 않고 「원인 모름」 한 갈래**다. 규칙: ① 원인 모름 문구는 **연결 탓으로 단정하지 않는다**(「인터넷 연결을 확인」 같은 할 일을 주지 않는다 — 설정 문제일 수 있다). 「지도를 불러오지 못했어요. 잠시 뒤 다시 해 주세요」 취지의 중립 말을 쓰고, 연결이 끊긴 것이 확실할 때(`navigator.onLine` 이 거짓)만 연결 문구를 쓴다(문구는 ux-writer). ② 원인 모름 · 시간 초과 · 연결 끊김에서 `retry-map` 은 **실제로 다시 부른다**(요청 되풀이, 비용 없음). ③ **키 없음**은 다시 눌러도 같으므로 요청을 되풀이하지 않고 안내 줄(`error-body`)이 **18-3 ⑨ 와 같은 모양으로 한 번 다시 강조**된다(바탕 반짝 · 높이 · 줄바꿈 변화 0 · 움직임 줄이기에서 끔 · `role=status`). ④ 도메인 · 키 틀림 · 한도 갈래(원인별 문구와 「안내만 다시 강조」)는 **개발용으로만** 남는다 — msw 시나리오가 원인을 흉내 낼 때만 열리고 실제 배포 주소에서는 열리지 않는 길이다(시험 · 캡처에서만 확인되며 실제 동작 증거가 아니다). `retry-map` 은 절대 `disabled` 로 만들지 않는다(pc-107 · pc-112) ⑤ **그림도 같은 갈래로 가른다(md-11)** — **원인 모름 갈래는 신호 물결이 없는 그림**(찢어진 지도만, 14-3 `map-error-torn-map.svg`)을 쓰고, **연결 끊김(offline) · 시간 초과 갈래에만** 끊긴 신호 호가 있는 그림(14-3 `map-error-torn-map-signal.svg`)을 쓴다. 글이 원인을 정하지 않으니 그림이 원인을 정해 주면 안 된다. 키 없음 갈래는 원인 모름과 같은 그림. 두 그림은 같은 크기 · 같은 자리 · 같은 구도(물결 유무만 다름)라 갈래가 바뀌어도 줄바꿈 · 높이 변화 0 |
+
+### 19-10. nearby — 실제 위치
+| 요소 | 규칙 |
+|---|---|
+| `nearby-basis`(**default 만**의 목록 위 기준 한 줄, 새 이름) | 옛 `basis-note`(동네 이름 기준)를 **대신한다** — 같은 자리 · 같은 글자: `Text t3Regular` `--seed-color-fg-neutral-muted`, 한 줄 `keep-all`, 왼쪽 gutter. 문구는 「지금 위치에서 가까운 순」 취지의 **고정 문구**(동네 이름 없음 · 숫자 없음). 읽는 글(`›` · 면 · 테두리 없음) |
+| 거리 열 | 형식은 기존 거리 열 그대로(`tabular-nums` · 열 정렬 · 13-12). 값만 실제 직선 거리로 바뀐다 |
+| `nearby-unplaced-note`(default · empty, n≥1 일 때만) | 목록 **맨 아래** 읽기 줄: 마지막 줄 아래 `--seed-dimension-x4` · `Text t3Regular` `--seed-color-fg-neutral-muted` · 왼쪽 gutter · 360 에서 두 줄 이하 `keep-all` · 위 구분선 없음. 누르는 곳이 아니다(`›` · 면 · 테두리 · 포커스 없음, ui-detail:H). 아래 여백 `--seed-dimension-spacing-y-screen-bottom` + `--seed-dimension-x4` — 화면 아래에 가려지지 않는다 |
+| `no-coords`(새 상태) | `no-location` 과 **같은 짜임**: 상단 바 → 이유 상자 `no-coords-note`(`Callout tone=neutral`, 면 `--seed-color-bg-neutral-weak` · `--seed-radius-r3` · 글자 `--seed-color-fg-neutral` — `no-location-note` 와 같은 모양) → 자주 간 곳 순 `PlaceRow` 목록(거리 칸 없음 · 값 없음 표시 없음 — 칸이 빠진 만큼 이름 열이 넓어진다). 이유 글은 「위치를 못 구해서」가 아니라 「식당 위치를 몰라 거리를 못 재서」 취지. **위치 다시 허용 줄 · 버튼 없음**(고치는 길은 지도의 「지도에 없는 식당」이고 이 화면에서 새 길을 만들지 않는다). 기준 줄 `nearby-basis` 는 두지 않는다(기준이 거짓이므로) · `nearby-unplaced-note` 도 두지 않는다(이유 상자와 같은 말) |
+| `empty` 의 기준 줄 | **두지 않는다**(md-07) — empty 는 제목 「1km 안에는 …」과 가장 가까운 줄의 거리(예: 5.3km)가 이미 기준을 말해 기준 줄이 같은 말을 두 번 하게 된다(ui-detail:H · usability:예측가능성). 규칙과 화면을 맞췄다(`nearby-unplaced-note` 는 empty 에도 그대로, n≥1 일 때) |
+| `empty` 의 가장 가까운 줄 | 좌표 있는 식당 중에서만 고른다. 줄 모양 · `open-nearest-place` 그대로(13-12) |
+| `place-detail.no-coords` | `see-on-map` 을 **내지 않는다** — 빈 자리 · 점선 · 값 없음 표시 없음. 메타 줄 아래 간격은 아래 구역과의 `--seed-dimension-x12` 한 번만 — 버튼이 있을 때보다 짧아지는 것이 맞다 |
+
+### 19-11. pl-06 — 찍은 시각을 믿을 수 없는 방문의 일시 (visit-detail · home 카드 · register-confirm 원장)
+| 항목 | 규칙 |
+|---|---|
+| 보이는 것 | **날짜만**. 시 · 분 없음 · 「촬영」 없음 · 「-」 · 「시각 모름」 같은 값 없음 표시 없음. 시각을 아는 방문은 지금처럼 날짜 + 시 · 분 |
+| 세 곳 | ① `visit-detail` 일시 줄(`visit-datetime`, 제목 묶음 안) ② `home` 방문 카드(`visit-card`)의 일시 ③ `register-confirm` 원장의 `photo-meta` — 같은 규칙. 날짜 표기는 각 자리의 기존 날짜 표기에서 시 · 분 부분만 뺀다(요일 · 연도 규칙은 그대로) |
+| 글자 · 줄 | 글자 단계 · 색 · 줄 높이는 시각을 아는 방문과 **같다**(한 줄 · 목록 줄 높이 차이 0) — 짧아지는 것은 가로 길이뿐이고 빈 자리를 채우지 않는다 |
+| 「촬영」 | 시각을 아는 방문의 「촬영」 표시는 그대로이고, 시각을 모르는 방문에서만 뺀다(날짜가 촬영 시각처럼 읽히지 않게) |
+| 고치기(`editing`) | 시각 칸은 비어 있는 입력 칸(13-8) — 값 없음 표시를 쓰지 않는다. 시각을 넣어 저장하면 그때부터 시 · 분이 보이고 표시는 풀린다. 칸 안내 글은 ux-writer |
+| 칸 안내 글 길이 (md-10) | 시각 칸 안내 글(`time-placeholder`)은 **한 줄에 말줄임 없이 다 보여야 한다** — 360 · 390 에서 「…」로 잘리지 않는다. 칸 폭은 늘리지 않고(날짜 칸과의 짝 · 줄 높이 유지) **글을 줄인다**: 안내 글 최대 **한글 4자**(공백 제외 — 칸 안쪽 폭 = 칸 − 시계 아이콘 − 좌우 안쪽 여백 안에 `t3Regular` 로 들어가는 길이). 칸 위 라벨(「시각」)과 같은 낱말로 시작하지 않는다(라벨과 값이 갈리게). 안내 글 색은 흐린 먹(13-8 입력 칸 안내 글과 같음). 4자로도 잘리면 글을 더 줄이지, 글자 크기를 낮추지 않는다. 문구는 ux-writer · 근거 ui-detail:G · writing:원칙8 |
+| 근거 | usability:정확성 · pc-115 · prd |
+
+### 19-12. 확인(measure) 항목 (구현 뒤 `design/04-build/evidence/`)
+- map.default: 360×800 · 390×844 에서 첫 화면에 모든 핀 · 묶음의 눌림 영역이 보이고 서로 · `current-location-button` 눌림 영역과 겹치지 않음. 핀 지름이 방문 수 단계(x6 · x7 · x8 · x10)이고 묶음 지름이 식당 수 단계(x10 · x12 · x14).
+- 카카오 로고 · 저작권 요소(SDK 가 그린 요소)의 영역과 앱 요소(`current-location-button` · `unplaced-bar` · 토스트 · 말풍선) 영역의 겹침 0 — 시트가 닫힌 상태 기준. `current-location-button` 아래 끝 = 지도 칸 아래 끝 − `--seed-dimension-x10`.
+- 하단 줄: 줄 윗면 = 지도 칸 아래 끝(줄이 지도 위에 올라타지 않음), 줄 안 버튼 높이 `--seed-dimension-x13`, 360 에서 글자가 한 줄. all-unplaced 의 채운 버튼은 이 하나.
+- 시트: unplaced-sheet · cluster-sheet 에서 이름이 말줄임이어도 오른쪽 `change-place-from-map` · `›` 의 `x` 가 줄마다 같고 눌림 영역 `--seed-dimension-x12` 이상, 방문 1건 줄에는 `unplaced-move-note` 없음, 시트 줄 수 = 묶음 숫자.
+- 토스트: 세 토스트의 아래 끝 = 지도 칸 아래 끝 + `--seed-dimension-x8`, 로고 띠와 겹침 0.
+- 첫 범위: 위 · 왼쪽 · 오른쪽 · 아래 여백(19-1)이 핀 눌림 영역 밖에서 지켜짐. 식당 1곳 · 모두 같은 자리면 수준 3.
+- 묶음: 눌러 확대 뒤 낱개가 보임(시트 안 열림) · 풀리지 않는 묶음은 확대 없이 시트(수준 1 에서 재합침 거리 x14 안의 쌍 — 12m 쌍 포함 — 은 첫 눌림에 시트).
+- all-unplaced: `all-unplaced-reason` 이 채운 버튼 바로 위(간격 `--seed-dimension-x2`)에 있고 360 에서 두 줄 이하, 로고 띠 · `current-location-button` 과 겹침 0, 채운 버튼은 이 화면에서 하나. `unplaced-sheet-note` 가 제목 아래 x1, 두 줄 이하.
+- 대상 말풍선: 아랫면과 자기 핀 눈에 보이는 원 윗면 사이 `--seed-dimension-x1` 이내, 자기 핀과의 거리 < 어떤 이웃 핀과의 거리(19-3).
+- nearby: `nearby-basis` 글자 크기 = 옛 기준 줄과 같고 동네 이름 없음 · `nearby-unplaced-note` 아래가 화면 아래에 가려지지 않음 · no-coords 에서 거리 칸 · 위치 다시 허용 줄 없음.
+- visit-detail.editing(시각을 모르는 방문): `time-placeholder` 가 360 · 390 에서 한 줄 · `scrollWidth ≤ clientWidth`(말줄임 없음) · 한글 4자 이내(md-10).
+- map.error: 원인 모름 · 키 없음 갈래의 그림에 신호 호 요소 없음, offline · 시간 초과 갈래만 있음(md-11). 두 그림 높이 · 자리 같음.
+- pl-06: 시각 모르는 방문의 일시 글자에 시 · 분 · 「촬영」 없음, 줄 높이가 시각 아는 방문과 같음(세 곳).
+- 글자 대비: `fg-neutral-muted` `t3Regular` 4.5:1 이상(종이 위 5.7:1) — 시트 · 읽기 줄.
+
+### 19-13. 사용자 확인이 필요한 값 · 변경 기록 (rules-builder 2026-11-24)
+**결정 완료 (사용자 결정 2026-11-24, stage3-map-plan.md 끝 줄)** — visual-spec `uncataloged` 의 같은 5건은 `approved` · `approvedBy: user-decision` · `approvedAt: 2026-11-24`
+| # | 내용 | 결정 | 비고 |
+|---|---|---|---|
+| 1 | SDK 수준 숫자(최대 확대 수준 1 · 서울 시청 수준 4 · 단일 점 수준 3) · 풀리지 않는 묶음 기준 환산(처음 「약 10m」 → fix 라운드에서 「수준 1 재합침 거리 x14 ≈ 13.9m」로 바뀜) | D-4 구현 실측으로 확정(사용자 결정) | 구현이 실측값(수준 1 에서 두 핀 눌림 영역 x12 가 겹치는 거리 · 수준별 보이는 범위)을 build-log 에 적는다. 어긋나면 19-1 표를 고친다 |
+| 2 | 현재 위치 점에 SEED `informative`(파랑) 면 사용 | 확정 | 앱 색 체계의 지도 위 예외 한 곳 |
+| 3 | 지도 위 토스트 세 개가 떠 있는 동안 `current-location-button` 을 덮음 | 확정 | 토스트 4~6초 |
+| 4 | 확대 · 축소 버튼을 두지 않음 | 확정 | 데스크톱은 휠 · 더블 클릭 |
+| 5 | 시트가 떠 있는 동안 카카오 로고 · 저작권 가려짐 | 확정 | 카카오 정책 확인은 출시 전 확인 목록으로 둔다 |
+
+**변경 기록**
+| 위치 | 바뀐 내용 |
+|---|---|
+| 19 신설 | 값 · 지도 칸 구성 · 핀 · 묶음 핀 · 현재 위치 점 · 하단 줄 · 시트 · 토스트 자리 · 상태 구성 · nearby · pl-06 · 확인 항목 |
+| seed-map.json | map(default · locate-* · loading 수정 · all-unplaced 신설, `map-label-*` 삭제) · nearby(default · empty · no-coords 신설) · place-detail.default · visit-detail.default · home.default · register-confirm.default |
+| custom-registry.json | MapCanvas · PinMarker 수정 / ClusterPin · LocationDot · MapListRow 신설 |
+| visual-spec.json | map · nearby · place-detail · visit-detail · home · register-confirm rhythm · uncataloged pending |
+| 13-9 머리 | 「map 화면은 19절이 대체」 한 줄 표시, 본문은 이력으로 그대로 |
+| seed-map 정리 (ux-writer D-3 지적, 2026-11-24) | ① nearby.default 의 `sort-note` 요소를 뺐다 — `nearby-basis`(19-10) 하나만 기준 줄이다. ② 요소 추가(기존 규칙 재사용, 새 모양 없음): register-confirm(default · change-no-others · find-place · find-place-empty)의 `move-all-note`(18-3 ② 줄형 고지와 같은 `t3Regular` · 흐린 먹), visit-detail 고치기 세 상태의 `time-placeholder`(19-11 칸 안내 글), map.default 의 `sheet-close`(두 시트 공유 닫기). ③ 지도의 옛 `map-label-*` 키와 nearby.default 의 옛 `basis-note` 는 seed-map 에서 빠졌으므로 규칙상 더 쓰지 않는다(13-9 이력 · quality-r1 문서의 언급은 이력). 다른 값은 바꾸지 않음 · `status` 그대로 |
+| fix 라운드 map-d 1회차 (rules-builder 2026-11-24, review.json md-02~md-07) | ① md-02: 19-6 `all-unplaced-reason`(새 요소, all-unplaced · 하단 줄 안 채운 버튼 바로 위) · 19-7 `unplaced-sheet-note`(시트 머리 안내, 버튼 이름 변경 여부는 ux-writer). ② md-04: 19-1 · 19-4 풀리지 않는 묶음 기준을 10m 에서 「수준 1 재합침 거리 x14 안」으로. ③ md-05: 19-9 error 에 브라우저 한계(가를 수 있는 원인은 키 없음 · 10초 초과뿐, 나머지는 원인 모름 한 갈래 · 연결 탓 단정 금지 · 원인별 갈래는 개발용). ④ md-07: 19-10 `nearby-basis` 를 default 만으로, empty 는 기준 줄 없음(근거 적음). ⑤ md-03: 19-3 대상 말풍선 기준점 · 간격(자기 핀 x1 이내 · 이웃보다 가깝게 · 닿으면 아래로). seed-map: map.default · map.all-unplaced 에 `unplaced-sheet-note`, map.all-unplaced 에 `all-unplaced-reason` 추가(둘 다 SEED `Text`, 새 Custom 없음). md-06(문구)은 ux-writer. 다른 값은 바꾸지 않음 · `status: draft` 그대로(G3 재승인 필요) |
+| E 묶음 규칙 몫 (rules-builder 2026-11-24, review.json rv-r2-29 · md-10 · md-11 · rv-r2-39 · rv-r2-62) | ① rv-r2-29: 6-4 에 「상단 바 이름은 같은 종류일 때만 · 검색 도착 바는 제자리에 두지 않음」 한 줄(구현이 이미 그렇게 해서 규칙을 맞춤). ② md-10: 19-11 고치기 줄에 시각 칸 안내 글 길이(한 줄 · 말줄임 없음 · 한글 4자 이하 · 칸 폭은 늘리지 않음) + 19-12 확인 항목. 문구는 ux-writer. ③ md-11: 19-9 error ⑤ 원인 모름은 신호 없는 그림 · offline · 시간 초과만 신호 있는 그림, 14-2 12행 두 벌. ④ rv-r2-39: 14-2 11행 수정 + 14-3 신설(상태별 그림 뜻 여섯 · 신설 파일 3 · prototype-builder 가 2D 로 그림). ⑤ rv-r2-62(소개 쪽 넘김 d5): 규칙 6-12 그대로 — 구현을 규칙에 맞춘다. 다른 값은 바꾸지 않음 · `status` 는 건드리지 않음(현재 confirmed — 설계 파일 변경이라 G3 재승인 필요) |
+| E-2 규칙 몫 (rules-builder 2026-11-25, review.json pe-01 · pe-02) | ① pe-02: 6-6 첫 행을 지금 구현에 맞춤 — 처음 받는 본문은 뼈대 유무와 관계없이 d3 페이드(코디네이터 결정, 코드 변경 위험이 더 작음). ② pe-01: 13-3 에 「동의 문장 링크」 한 규칙 — `terms-note` 한 덩어리 유지 · 링크 누름 높이 x12 는 가상 요소로만 · 링크에 높이 · 패딩 · inline-block 금지 · 겹침은 줄 경계까지 · 측정 기준(문장 높이 = 줄 수 × 줄 높이). 링크를 버튼 줄로 빼지 않아 문구 · content.json 변경 없음. seed-map: login 세 상태의 `terms-link` · `privacy-link` note 만 갱신(요소 · 토큰 그대로). 다른 값은 바꾸지 않음 · `status` 그대로 |
+
+## 20. 4단계 F 묶음 「영수증 글자 읽기」 규칙 (rules-builder 2026-11-26 · 계획 `design/00-prd/backend/stage4-ocr-plan.md` · G2 승인 2026-11-26T14:13:47 · 방향 A 확정이라 시안 없음, 기존 화면 확장)
+> 대상: receipt(새 상태 `error-connection` · `limit-reached` · `login-required` · loading `slow` · 결과 안 흐린 줄 · `no-rows-note` · `total-check-note` · `original-total-note` · 알림 창 둘 `total-only-dialog` · `original-total-dialog` · 이름 입력 `row-edit-name` · default `for-visit-hidden-note`) + login(`finish-migrate-receipt` · 겹침 `login-sheet`). 새 색 · 새 시간 단계 · 새 SEED 토큰 없음 — 모두 `seed-inventory.md` 에 있는 이름이고 기존 규칙(7 · 12-4 · 13-1 · 13-2 · 13-11 · 13-12 · 13-16 · 14-3 · 17-5)을 **참조로 다시 쓴다**. 새 Custom 은 없다(상태 그림 3개만 새 파일). 근거 태그: `prd`(stage4-ocr-plan) · `usability:오류회복성` · `usability:예측가능성` · `usability:사용자 주도권` · `usability:정확성` · `law:손실 회피` · `ui-detail:A·C·F·G·H·I` · 계약 번호 `pc-119 ~ pc-129`.
+> **F-8 묶음 덧붙임(2026-12-01 · 영수증 속 식당 후보 · 결제 시각 · 사용자 결정 「둘 다 묶어서 너의 제안대로」 · 계약 pc-130 ~ pc-136)**: 20-1 에 값 네 줄을 더하고, 20-13 ~ 20-19 를 새로 둔다(판정 · 사진 줄이기 · 후보 칸 · 자리와 모션 · 일시 줄 라벨 · 확인 · 문구 제약 · 변경 기록). 기존 20-2 ~ 20-12 는 바꾸지 않는다. 방향 A 확정 · 시안 없음 · 새 색 · 새 시간 단계 · 새 SEED 토큰 없음.
+> 한눈 요약: ① 값(20-1) ② 세 상태 한 짜임(20-2) ③ 상태 그림 셋(20-3) ④ 느린 읽기 안내(20-4) ⑤ 결과 안 모양 — 흐린 줄 · 합계 · 합계만 · 원래 합계(20-5) ⑥ 이름 입력 · 오류(20-6) ⑦ 알림 창 둘(20-7) ⑧ 겹침 둘 · 로그인 돌아옴(20-8) ⑨ 모션(20-9) ⑩ 확인 항목(20-10) ⑪ ux-writer 에게 넘길 제약(20-11) ⑫ 사용자 확인 값 · 변경 기록(20-12).
+
+### 20-1. 값 (계약이 /rules 로 넘긴 것 · 구현은 이 값을 상수 한 곳에 둔다)
+| 이름 | 값 | 어디서 | 근거 · 메모 |
+|---|---|---|---|
+| 흐린 줄 확신도 기준 | **0.8 미만**(이름 · 수량 · 단가 · 가격 중 하나라도 `confidenceScore` 가 이보다 낮으면 흐린 줄) | 서버 함수 `receipt-ocr` 가 줄마다 `low` 로 판정해 내려준다 — **앱은 판정하지 않고 받은 값만 따른다**(기준이 두 곳에 있지 않게) | `llm-inferred` · 시험(F-6 · 영수증 10장 안팎) 뒤 조정 가능 — 사용자 확인 항목(20-12 ①). 흐림 판정은 이 기준 외에 「글자(text)와 정리된 값(formatted)이 다름」 · 「수량 × 단가 ≠ 가격」 둘이 더 있다(계약) — 셋 모두 같은 `low` 하나로 모인다 |
+| 느린 읽기 안내가 나타나는 때 | 읽기를 시작하고 **6초** 뒤 | loading → `loading-slow-note` | `llm-inferred` · 사진 한 장 읽기는 보통 2~4초 안팎이라 6초를 넘으면 평소보다 길다 · 한 번 나타나면 끝까지 남는다(깜빡이며 사라지지 않음) |
+| 읽기 기다림 상한 | **25초**(넘으면 error-connection `timeout`) · 서버 함수가 CLOVA 를 기다리는 시간은 **20초** | loading | `llm-inferred` · 끝나지 않는 loading 없음(pc-100 과 같은 취지). 앱 25초 = 서버 20초 + 전송 여유 5초 |
+| 한 기기 요청 수 제한 | **60초에 5회**(서버 함수 쪽 값 · 앱은 모른 채 응답만 따른다) | `receipt-ocr` | `llm-inferred` · 영수증 한 장에 한 번이라 보통 쓰임은 닿지 않는다 · 한도 300건을 한 기기가 한꺼번에 쓰지 못하게 하는 장치(돈이 새지 않게, stage4-ocr-plan) |
+| 서버가 기다릴 시간을 안 줄 때 기본 대기 | **30초** | error-connection `rate-limited` | 18-1 과 같은 값 |
+| 남은 시간 표시 | **초 단위 올림**(60초 넘으면 분 올림) · 매초 줄어드는 카운트다운 없음 · 안내 줄은 상태에 들어올 때와 「다시 읽기」를 눌러 받아들여질 때만 값을 새로 쓴다 | rate-limited | 18-1 끝 규칙 그대로(usability:예측가능성) |
+| 한도 기억 만료 | **다음 달 1일 0시(한국 시각)** | `service-limit` 응답을 받은 기기 → receipt 를 열 때 limit-reached | 계약 pc-123 · 다음 달이 되면 기억을 버린다 · 앱은 건수를 세지 않고 남은 건수 · 가까움 표시도 없다 |
+| 새 방문 줄의 일시 | **지금 시각**(날짜 · 시각) | limit-reached · login-required 의 붙일 방문 시트 `visit-picker-new` | 계약 pc-124 · 영수증 날짜가 없다 · 시각 출처 `manual`(20-17) |
+| **`receipt-candidate-wait-limit`** 후보 검색 기다림 상한 (F-8 · pc-134) | **5초(5,000ms)** — **후보 검색을 시작한 순간부터** 센다(식당 정하기를 연 순간부터가 아니다 · 검색 두 번까지 합쳐서). 넘으면 결과를 버리고 조용히 find-place | find-place-receipt-loading → find-place | `llm-inferred` · 후보는 덤이라 식당 찾기(8초, 18-1)보다 짧게, 서버 함수의 카카오 대기 6초(18-7)보다 앞에서 앱이 먼저 포기한다. 보통 카카오 응답은 1초 안팎이라 5초를 넘으면 평소보다 길다 — 사용자 확인 항목(20-19 ①) |
+| 후보 검색 횟수 · 판정 수 (F-8) | 검색 **최대 2회**(① 정리한 식당 이름 그대로 → 주소가 맞는 곳이 0곳이면 ② 지점명을 뺀 이름으로 한 번 더) · **주소가 맞는 곳이 정확히 1곳일 때만** 후보. 0곳 · 2곳 이상 · 검색 실패 · 상한 초과는 모두 후보 없음 | 후보 검색 | 판정 방법은 20-13. 2곳 이상은 체인 지점을 가릴 수 없는 경우라 하나를 골라 내지 않는다(flows F3-j) · `llm-inferred` |
+| **긴 영수증 사진 줄이는 기준** (F-8 · 지금 `OCR_SIDE` 1600 긴 변 기준을 바꾼다) | **짧은 변 하한 1000px · 긴 변 상한 3200px**(원본이 이보다 작으면 줄이지 않고 **늘리지도 않는다**) · 극단적으로 긴 사진은 긴 변 **6000px** 에서 멈춘다 · JPEG 품질 0.85 · 인코딩한 결과가 **6,000,000자(base64) 를 넘으면** 품질 0.7 → 그래도 넘으면 0.8배 축소를 **최대 2번** 다시 시도한다 | `ocrImageOf`(앱) | 20-14 에서 이유 · 계산. 서버 요청 상한 `MAX_IMAGE_CHARS` 9,000,000자의 **2/3** 를 앱 쪽 목표로 두어 늘 상한 밑에 든다 · `llm-inferred` — 사용자 확인 항목(20-19 ②) |
+| **결제 시각 읽기** (F-8 · pc-130) | CLOVA `paymentInfo.time` 의 정리된 값(`formatted` 의 시 `hour` · 분 `minute`)을 **영수증 날짜와 합쳐** 한국 시각 `YYYY-MM-DDTHH:mm`(`at`). **시와 분이 모두 있고 0~23 · 0~59 의 정수이며 두 값 각각 확신도가 0.8 이상**일 때만 「읽음」. 아니면 「못 읽음」 — 서버가 `at` 을 보내지 않고 날짜만(`date`) 보낸다 | 서버 함수 `receipt-ocr` → 앱 | 확신도 기준 **0.8 은 흐린 줄 기준과 같은 상수 한 곳**(위 첫 행) · `llm-inferred`. 시각에는 「글자 ≠ 정리된 값」 판정을 쓰지 않는다(「오후 6:45」 → 18:45 처럼 읽는 글과 정리된 값이 원래 다르다). **영수증 날짜가 없으면 시각만 읽혀도 쓰지 않는다**(flows 네 경우 표) |
+
+### 20-2. 세 상태 한 짜임 — `error-connection` · `limit-reached` · `login-required`
+세 상태는 **한 짜임**이다(13-12 「빈 · 오류 상태 짜임」 = 영수증 `error` 와 같은 틀): 상단 바(뒤로 + `nav-title`, 13-14) → `ContentPlaceholder` 가운데 세로 정렬 = **그림**(20-3) → **제목**(핵심 안내 한 문구) `Text t5Bold` `--seed-color-fg-neutral` → **본문** `Text t4Regular` `--seed-color-fg-neutral-muted`(문장마다 한 줄 · `text-wrap: balance` · `word-break: keep-all`, 말줄임 없음 · 3절 — **`error-connection` · `limit-reached` 만, `login-required` 는 제목 한 문구뿐**) → 하단 바. 그림 ↔ 제목 · 제목 ↔ 본문 간격은 `error` 와 같다(새 값 없음). 달라지는 것은 **그림 · 문구 · 하단 바**뿐이고 목적(무엇이 됐는지 → 지금 할 일)이 한눈에 읽힌다.
+| 상태 | 제목 · 본문 (문구는 ux-writer) | 하단 바 | 주/보조 |
+|---|---|---|---|
+| **`error-connection`** | 제목 = 읽지 못했다 + **사진은 그대로**(사진 탓이 아님) · 본문 = 이유별 키 `error-body-offline` · `error-body-server` · `error-body-timeout` · `error-body-rate-limited`(모두 「사진은 그대로예요.」로 시작, 제목은 기존 키 `error-title` 「영수증을 읽지 못했어요」 하나 — 같은 자리에서 문구만 갈린다, 13-16 ④ 와 같은 방식). `rate-limited` 는 본문에 남은 시간(20-1 표시 규칙) | 고지 `receipt-ocr-notice`(12-4 `Callout tone=neutral` · 글자 보조색(20-20 ①), **본문 `error-body` 아래 `--seed-dimension-x3` · 하단 바 밖** — **사진이 다시 나가므로** 단추를 누르기 전에 읽히는 본문에 둔다 · F-8 수정 라운드에서 다른 상태도 이 모양으로 맞춤, 20-20) → **`retry-read` = `ActionButton variant=brandSolid size=large`** 전폭(`--seed-dimension-x13`) · **보조 버튼 없음**(「다시 찍기」 · 「사진에서 고르기」를 두지 않는다 — 사진을 다시 고르지 않는 길이고, `error` 와 단추가 갈려야 사진 탓으로 읽히지 않는다) | single · 채운 버튼 하나. rate-limited 에서도 **막지 않는다**(`disabled` 없음 — 눌러도 서버를 부르지 않고 남은 시간만 새로 보인다, pc-107) |
+| **`limit-reached`** | 제목 `limit-reached-note` = 무엇이 됐는지(이번 달 읽기를 다 썼다 · **서비스 전체 몫이라 사용자 탓이 아니다**) · 본문 `limit-reached-reset` = 언제 다시 되는지(다음 달 1일부터) + 지금 할 일(메뉴는 직접 적을 수 있다). 남은 건수 · 게이지 · 「n/300」 · 진행 막대를 **두지 않는다** | **`add-menu-by-hand` = `brandSolid large`** 전폭 하나. **다시 시도 단추 없음 · 고지 줄 없음**(사진이 나가지 않는다) · 「사진에서 고르기」 없음 | single. 막다른 길 없음: 방문 상세에서 온 길이면 그 방문 고치기, 기록함에서 온 길이면 붙일 방문 시트(20-8) |
+| **`login-required`** | 제목 `login-required-note` = 영수증 읽기는 로그인하면 쓸 수 있다 · **본문 줄은 없다**(한 문구가 전부 — 지금 되는 일은 아래 보조 단추 「메뉴 직접 적기」가 말한다 · 새 키를 만들지 않는다). 읽는 도중 로그인이 풀린 갈래(픽스처 `session-expired`)는 제목 자리가 `login-required-expired-note` 로 갈린다(**같은 짜임 · 같은 자리**, 사진을 다시 골라야 함을 함께 말함 · pc-126) | 위 **`login-for-receipt` = `brandSolid large`** 전폭(주) · 아래 **`add-menu-by-hand` = `neutralOutline medium`**(간격 `--seed-dimension-x2` — 13-16 ① 의 error 두 줄 바와 같은 짜임). **찍기 · 고르기 버튼이 서지 않는다**(사진을 고른 뒤 막히지 않게). 두 줄 바이므로 13-14 ⑥ 25% 상한을 따른다 | single(주 `login-for-receipt`). `login-for-receipt` 는 **카카오 노랑이 아니라 `brandSolid`** — 카카오 심볼 없는 카카오색 버튼은 공급자 가이드 위반이라 노랑 · 심볼을 쓰지 않는다. 공식 카카오 버튼은 누르면 열리는 로그인 시트(17-1)가 가진다 |
+- 하단 바 위치 · 높이 · 윗선 · 아래 여백은 모든 단독 주 행동과 같은 자리(13-12 「단독 주 행동 자리」 · 7절 rv-24). 채운 버튼은 상태마다 하나(7절).
+- **`default` 에 더하는 줄 `for-visit-hidden-note`**(방문 상세 길에서 로그인했고 그 방문이 지금 보관함에 없을 때만, pc-120): `Callout tone=neutral`(12-4 모양 · 아이콘 · 닫기 없음), **본문 맨 위**(상단 바 아래 `--seed-dimension-x3`, `pick-area` 위, 아래와 `--seed-dimension-x3`)에 `t3Regular` `--seed-color-fg-neutral` 한두 줄. 하단 두 버튼 · `receipt-ocr-notice` 는 그대로(13-16 ①). 이때는 `attach-target` 줄이 없다.
+- **세 상태 공통**: 초점은 제목이 아니라 주 행동 버튼에 둔다(사진 고르기 전이라 읽을 것이 이 한 장뿐). 상태가 바뀔 때 제목 · 본문은 `role=status` · `aria-live=polite` 로 한 번 읽힌다(13-16 ⑤). 뒤로 가기는 계약대로(receipt.default 또는 진입 지점).
+
+### 20-3. 상태 그림 셋 — 기존 receipt 그림 체계와 같은 결 (14-1 스타일 · 14-3 「뜻이 다르면 다른 파일」)
+> 만드는 쪽 2D = Claude(SVG). 위치 `public/assets/2d-graphic/illustrations/`, viewBox `0 0 240 180`, 이름 `{화면}-{용도}-{설명}.svg`. 선 윤곽 3(`--op-ink`) · 안쪽 2.5 · 보조 2(`--op-line`), 면 `--op-paper` · `--op-paper-weak`, 바닥 그림자 타원(14-1), 점선 · ✕ · 반짝이 · 자물쇠 금지, 브랜드 점은 **세 그림 모두 없음**(오류 · 막힘 · 안내 그림 — 14-1). 접근성은 14-1 그대로(`<title>` · `role="img"` · `aria-label` 한글 한 문장), 움직임 없음. 기존 영수증 그림(`receipt-a.svg` · `receipt-loading-scan-line.svg` · `receipt-error-crumpled-receipt.svg`)과 **같은 영수증 도형**(윗부분 톱니 · 글자 줄 `--op-line`)을 쓴다.
+| 상태 | 그림이 말할 뜻 | 파일 | 그림 내용 | 쓰지 않는 것 |
+|---|---|---|---|---|
+| `error-connection` | 영수증(사진)은 **멀쩡한데** 읽는 길이 끊겼다 | `receipt-error-connection-receipt-signal.svg` (신설) | **구겨지지 않은** 온전한 영수증 한 장 + 오른쪽 위 끊긴 신호 호 3개(따로 나눈 짧은 실선 호 — `map-error-torn-map-signal.svg` 와 같은 문법) | 구겨진 영수증 · 번진 글자 줄 · 물음표(그건 `error` 「못 읽음 · 사진 탓」 그림 15b 의 뜻) · ✕ |
+| `limit-reached` | 이번 달 몫을 **다 썼다**(막힘이 아니라 다음 달에 다시) | `receipt-limit-reached-spool-calendar.svg` (신설) | 끝까지 풀려 **빈 심지만 남은 영수증 두루마리** 옆에 달력 한 장(위 고리 둘 · 칸 선은 옅은 실선, **글자 · 숫자 없음**), 달력 모서리가 살짝 넘어가려는 장면 | 자물쇠 · 게이지 · 숫자 · 「0」 · 경고 삼각형(막힘 · 내 탓으로 읽힘, 남은 건수 표시 금지와 같은 이유) |
+| `login-required` | 로그인하면 쓸 수 있다(**지금 막힌 것이 아니라 열쇠가 계정에 있다**) | `receipt-login-required-receipt-account.svg` (신설) | 영수증 한 장 옆에 계정 얼굴(단순 원 2개 — `login-migrate-browser-to-account.svg` 와 같은 문법)이 서고 둘 사이 짧은 실선 화살표 하나 | 자물쇠 · 열쇠 · 카카오 심볼 · 노랑(공급자 자산은 로그인 시트만) |
+- 세 그림은 서로 · `error`(15b) · `default` 의 `receipt-a.svg` 와 **다른 파일**이다. 코드의 `image` 값을 위 파일로 바꾼다. 그림 표시 폭 `--seed-dimension-x16` × 3.5(14-1) · 가운데. 한 화면의 도장 한도(화면당 2)는 그림에 점이 없어 영향 없다.
+
+### 20-4. 읽는 중이 길어질 때 — `loading-slow-note` (같은 상태, 새 상태 아님)
+- **자리**: loading 의 세로 쌓임(사진 + 스캔선 → `loading-text` → `leave-button` 「그만두기」) 중 **`loading-text` 바로 아래 `--seed-dimension-x2`**, `leave-button` 위. `Text t3Regular` `--seed-color-fg-neutral-muted` 가운데 · 한두 줄(`balance` · `keep-all`) · 눌리지 않는 정보라 밑줄 · 눌림 면 없음(ui-detail:H). `role=status` · `aria-live=polite` 로 나타날 때 한 번 읽힌다.
+- **밀림 없음(ui-detail:G · I)**: 안내 자리(두 줄 높이)를 **처음부터 비워 둔다**(`visibility: hidden` 이 아니라 높이만 확보한 빈 칸) — 6초에 나타나도 사진 · 진행 선 · `loading-text` · `leave-button` 의 `y` 가 바뀌지 않는다. 나타남은 투명도 0 → 1 `--seed-duration-d3` · `--seed-timing-function-easing`(6-3), 움직임 줄이기에서는 즉시(6-14).
+- **「그만두기」는 그대로**(`ActionButton variant=ghost size=medium`, 눌림 `--seed-dimension-x12`) — 안내가 나타나도 주 행동이 생기지 않는다(주 행동 없음 상태). 진행 표시 · 단추를 더하지 않는다. 25초가 넘으면 error-connection(`timeout`)으로 바꿔치기(6-4 ③ d3 크로스페이드).
+
+### 20-5. 결과 안 모양 — 흐린 줄 · 합계 · 합계만 · 원래 합계 (result · result-for-visit · result-row-edit)
+> 새 상태는 없다. 아래는 모두 기존 모양(13-11 표 · 12-4 안내 상자 · Badge)의 재사용이다.
+| 요소 | 규칙 | 근거 |
+|---|---|---|
+| **흐린 줄** (`low`) | 13-11 「흐린 줄」 그대로: 이름 아래 글자 배지 `low-confidence-badge`(SEED `Badge variant=weak tone=neutral size=medium` 「흐림」). **이유(확신도 낮음 · 글자와 값이 다름 · 수량 × 단가 ≠ 가격)가 달라도 모양은 하나** — 이유별 색 · 아이콘 · 배지를 나누지 않는다(사용자가 알아야 할 것은 「이 줄을 보고 고치세요」 하나). **색만으로 구분하지 않는다**(글자 배지가 항상 있다 — 위험 · 경고 색 면 없음, 13-2 · 7절 `Callout` 규칙과 같은 팔레트). 보이는 값은 **정리된 값**이고 앱이 값을 맞게 추정해 바꾸지 않는다 | Q-067 · usability:정확성 · pc-125 |
+| 흐린 줄 · 흐리지 않은 줄을 누를 때 | **모든 줄이 눌려서 고쳐진다**(줄 전체가 눌림 영역 높이 `--seed-dimension-x12` 이상, 눌림 신호는 13-8 줄 눌림과 같다). **흐린 줄은 표시(배지)만 다르다** — 누르는 방식 · 고치기 짜임은 같다. 흐리지 않은 줄에 배지를 달지 않는다 | pc-125 · usability:일관성 |
+| 줄 위 요약 | `low-confidence-summary`(`t4Bold` 먹) + 힌트(`low-confidence-hint` · `row-edit-hint` `t3Regular` muted)는 지금 그대로. 흐린 줄이 0이면 두지 않는다 | Q-067 |
+| **`no-rows-note`** (메뉴 0줄 · 합계만) | 줄 자리에 `Callout tone=neutral`(12-4) 한 상자 `t3Regular`~`t4Regular` 한두 줄 — **표 머리 · 빈 줄을 그리지 않는다**(빈 표 머리만 남지 않음). 그 아래 합계만 보이고(합계 줄 `t5Bold`, 13-11) 하단 주 행동은 그대로 `attach-receipt`. 안내가 「합계만 붙고 메뉴는 방문 상세에서 적는다」 취지를 말한다 | pc-121 · F5-f |
+| **`total-check-note`** (줄 합 ≠ 영수증 합계) | 합계 줄에 **흐림 배지**(`low-confidence-badge` 같은 모양)를 달고 줄 **바로 아래 `--seed-dimension-x3`** 에 `Callout tone=neutral` 안내 한 상자(`t3Regular` `--seed-color-fg-neutral`, 최대 **세 줄**). 영수증 합계 · 줄 합 · 「붙이면 메뉴 합이 저장돼요」 **세 가지를 함께** 말하고 어느 쪽도 숨기지 않는다. 금액은 읽기 화면과 같은 쉼표 + 「원」 꼴, `tabular-nums` · 한 금액이 줄 끝에서 둘로 쪼개지지 않게 `white-space: nowrap`(G). 합계 줄 오른쪽 끝 = 단가 열 오른쪽 끝(13-11 「합계 정렬」, × 자리 `--seed-dimension-x12` 비움) | pc-121 · usability:정확성 · ui-detail:I |
+| **`original-total-note`** (붙인 뒤 방문 상세 · 메뉴 0줄 방문에 붙였을 때) | **13-11 「원래 합계 보조 줄」(rv-q40 `edit-total-original-note`)과 같은 모양 · 같은 자리**: 합계 칸 아래 `Text t3Regular` `--seed-color-fg-neutral-muted` 한 줄 「원래 합계 18,000원」 취지(쉼표 + 「원」 · tabular), 취소선 · 색 강조 · 경고 아이콘 없음. 같으면 두지 않고, 원래 합계가 없으면 보조 줄도 확인 창도 없다. 되돌리기(13-4)는 원래 합계도 함께 되돌린다 | pc-129 · rv-q40 |
+| 날짜 줄 | 읽은 날짜가 있을 때만 보인다. 못 읽으면 줄 자체가 없다 — 빈 자리 · 값 없음 표시 · 빈 칸 높이를 두지 않는다 | F3-h 5 · 3절 |
+
+### 20-6. 이름 입력 `row-edit-name` · 오류 `row-edit-name-error` (result-row-edit — 방문 상세 `editing-invalid` 와 같게)
+| 항목 | 규칙 |
+|---|---|
+| 자리 · 짜임 | 고치는 줄(`ReceiptTable` edit 모드 · 13-11)에서 이름이 **읽기 글자 `t4Bold` 에서 입력 칸으로 바뀐다** — 칸 모양은 방문 상세 고치기의 메뉴 이름 칸과 같다(`TextField` 높이 `--seed-dimension-x12` · 모서리 `--seed-radius-r3` · 선 `--seed-color-stroke-neutral-muted` · 글자 `t4Regular` `--seed-color-fg-neutral`, 13-8 입력 칸). 줄 안 순서: **이름 칸이 맨 위 한 줄 전폭**, 그 아래 한 줄에 수량 · 단가 칸(기존 열 폭 그대로) — **360 에서 한 줄에 셋을 욱여넣지 않아** 칸이 밀리거나 잘리지 않는다(13-7). 줄 지우기 `×`(눌림 `--seed-dimension-x12`)는 **고치는 중인 줄에는 흐림과 관계없이** 선다(이름을 비운 줄도 지울 길이 있어야 한다 — 계약 pc-122 「줄 지우기는 그대로」). 이름 칸 접근성 이름은 `row-edit-name-label` |
+| 오류 (이름이 빔) | 13-11 「오류」와 **같은 모양**: 칸 선 `--seed-color-stroke-critical-solid`(13-2) + 칸 아래 `--seed-dimension-x1` 에 `row-edit-name-error` `t3Regular` `--seed-color-fg-critical`. **붙이기(`attach-receipt`)를 누를 때** 보이고(입력 중에는 보이지 않는다) 그 줄로 스크롤 · 초점이 옮겨 간다(하단 바 높이만큼 위에서 멈춤, 13-7). 붙지 않는다. 오류 줄이 둘 이상이어도 새 요약 줄을 만들지 않는다 — 첫 오류 줄로만 옮겨 간다(영수증 표는 방문 상세 고치기와 달리 줄 수가 적다) |
+| 고치면 사라짐 | 이름에 글자가 들어오는 순간 오류 선 · 문구가 사라진다(투명도 `--seed-duration-d3`, 13-11 Q2-032 와 같다) — 붙이기를 다시 누를 때까지 남아 있지 않는다 |
+| 접근성 | 오류 문구는 칸과 `aria-describedby` 로 묶이고 칸은 `aria-invalid`. 색 하나로만 알리지 않는다(문구가 함께 있다 — 13-2) |
+
+### 20-7. 알림 창 둘 — `total-only-dialog` · `original-total-dialog` (13-1 확인 창 한 규칙)
+> 둘 다 `ContentDialog` + `confirm-dialog` 클래스(13-1 구현 방법 ①②③ 그대로), 제목 `t5Bold` · 설명 `t4Regular` muted, 제목 ↔ 설명 `--seed-dimension-x2` · 설명 ↔ 첫 버튼 `--seed-dimension-x4`, `text-wrap: balance` · `keep-all`. 닫기 · 어둠 누르기 · `Esc` = 닫기(붙이지 않는다). 겹침 id 는 `total-only-dialog` · `original-total-dialog`.
+| 창 | 선택지 · 모양 | 규칙 |
+|---|---|---|
+| **`total-only-dialog`** (합계만 읽힌 영수증을 메뉴 줄이 있는 방문에 붙이려 할 때) | **선택지 둘 · 가로 두 칸 같은 너비**(13-1 「배치」): **왼쪽 안전 = `total-only-cancel` `neutralOutline large`**(닫기) · **오른쪽 = 이 창이 묻는 행동 `total-only-edit` `brandSolid large`**(메뉴 직접 적기 — 그 방문의 고치기, 주 갈래). `criticalSolid` 를 쓰지 않는다(기록을 지우지 않는다). 제목 `total-only-title` · 설명 `total-only-body`(합계는 메뉴 줄이 있어 쓰지 않는다는 취지) | 한 칸 라벨 **공백 제외 7자 이내**(13-1) |
+| **`original-total-dialog`** (붙일 방문이 메뉴 0줄 · 원래 합계만 있고 저장값이 원래 합계와 다를 때) | **선택지 셋 · 세로**(13-1 「선택지 셋」 — `replace-confirm` · `total-mismatch-confirm` 에 이어 **세 번째 창**): 위 → 아래 = 「기록을 덜 바꾸는 실행」 **`original-total-keep` `brandSolid`**(원래 합계 유지하고 붙이기 — 메뉴 줄만 붙고 합계는 원래 값) → 「더 바꾸는 실행」 **`original-total-replace` `neutralOutline`**(합계를 바꾸고 붙이기) → 「안전 행동」 **`original-total-cancel` `ghost`**(닫기, 맨 아래). 칸 사이 `--seed-dimension-x2` · 칸 높이 `large`(`--seed-dimension-x13`) · 전폭 · 채운 버튼은 창 안에 하나(맨 위). `criticalSolid` 없음(원래 합계는 바뀌어도 방문은 남고, 되돌리기가 있다) | 라벨 한 줄 **공백 제외 10자 이내** · 같으면 이 창은 뜨지 않는다(13-11 `total-mismatch-confirm` 과 같은 순서 규칙) |
+- 두 창은 열린 동안 결과 토스트 · 하단 바가 딤 뒤로 가려지는 13-1 「겹침」 규칙 그대로다.
+
+### 20-8. 겹침 둘 · 로그인 돌아옴
+- **`visit-picker`**(limit-reached · login-required 의 `add-menu-by-hand` → 붙일 방문 시트): 13-12 「붙일 방문 고르기 시트」 **그대로**(`BottomSheet`, 방문 행 최대 4개 · 끝 「새 방문 만들기」 `visit-picker-new`). **다른 점 하나**: 영수증 날짜를 모르므로 맨 위 기본 후보 표시 `visit-picker-nearest`(「가까운 날짜」 배지)가 **없다**. **시트 제목**: 영수증을 읽지 않은 길이라 기존 `visit-picker-title`(「어느 방문에 붙일까요」) 대신 `visit-picker-title-manual`(「메뉴를 적을 방문을 골라 주세요」, receipt.limit-reached · receipt.login-required 아래 키)을 쓴다(f5-03). 새 방문 줄로 만드는 방문의 일시는 지금 시각(20-1) · 방문은 고치기를 저장할 때 만들어지고 아무것도 적지 않고 나가면 남지 않는다(확인 창 없음 — 13-1 의 「leave-confirm」을 쓰지 않는 예외, pc-124).
+- **`login-sheet`**(login-required → `login-for-receipt`): 17-5 의 로그인 시트(`BottomSheet`)가 receipt `login-required` **위에** 올라온다(모달 라우트 — 뒤 영수증 화면을 다시 불러오지 않고 상단 바가 그대로 선다, 6-5). 시트 모양 · 상태 8개는 17-5 그대로이고 **영수증이라서 달라지는 것은 하나뿐**: `migrate-done` 의 주 행동 `finish-migrate` 이름이 `finish-migrate-receipt`(「영수증 계속」 취지) 로 바뀌고 그 버튼 한 개만 영수증으로 간다. 시트 높이 · 간격 · 약관 문장(13-3 pe-01)은 바뀌지 않는다. 시트를 닫으면(취소 · 오류 포함) login-required 로 돌아온다.
+- **로그인이 끝난 뒤**: 영수증은 default(또는 한도를 기억 중이면 limit-reached)로 **replace**(6-4 ③ d3 크로스페이드)되어 뒤로 가기가 login-required 로 가지 않는다(pc-119 · pc-128).
+
+### 20-9. 모션 (6절 기존 토큰만 · 새 시간 단계 없음)
+| 동작 | 값 | 근거 |
+|---|---|---|
+| loading ↔ error-connection · limit-reached · login-required (서로 바꿔치기) | d3 150ms · `easing` 크로스페이드 | 6-4 ③ |
+| `loading-slow-note` 나타남 | 투명도 d3 · `easing` · 다른 요소 이동 없음 | 20-4 · 6-3 |
+| `for-visit-hidden-note` · 안내 상자 나타남 | 화면 첫 그림에 함께(별도 모션 없음) | 12-4 |
+| 알림 창 둘 · 시트 둘 · 로그인 시트 | 6-5 표 그대로(확인 창 열림 d4 · 닫힘 d2 / 시트 열림 d6 · 닫힘 d4) | 6-5 |
+| 이름 오류 선 · 문구 사라짐 | 투명도 d3 | 13-11 Q2-032 |
+| 새로 쓰는 그림 셋 | 움직임 없음(정지 그림) | 14-1 |
+- 움직임 줄이기(6-14)는 위 모두 투명도 d2 또는 즉시.
+
+### 20-10. 확인(measure) 항목 (구현 뒤 `design/04-build/evidence/` · 390 · 360 둘 다)
+ⓐ 세 상태: 하단 단독 주 행동 높이 `--seed-dimension-x13`(52) · 채운 버튼 하나 · `error-connection` 에 보조 버튼 0 · `limit-reached` 에 다시 시도 · 남은 건수 표시 0 · `login-required` 에 찍기 · 고르기 버튼 0 · 보조 `add-menu-by-hand` 눌림 높이 ≥ 48 · 그림 폭 224 · 제목 · 본문 줄 끝 한 낱말 아님 · 가로 스크롤 0. ⓑ `loading-slow-note`: 나타나기 전 · 후 사진 · `loading-text` · `leave-button` 의 `y` 변화 0 · `leave-button` 눌림 ≥ 48 · 두 줄 높이 자리 확보. ⓒ 흐린 줄 세 가지(확신도 · 글자≠값 · 수량×단가≠가격) 모두 같은 배지 모양 · 흐린 줄 · 흐리지 않은 줄 눌림 높이 ≥ 48 · 360 에서 줄 밀림 0. ⓓ `total-check-note` 세 줄 이내 · 두 금액이 줄 끝에서 쪼개지지 않음 · 합계 오른쪽 끝 = 단가 열 오른쪽 끝. ⓔ `row-edit-name`: 이름 칸 높이 ≥ 48 · 360 에서 칸 폭 안 · 수량 · 단가 칸과 겹침 0 · `edit-name-empty` 에서 오류 선 색 = `--seed-color-stroke-critical-solid` · 오류 문구 대비 ≥ 4.5:1 · 그 줄로 스크롤. ⓕ 알림 창 둘: `total-only-dialog` 두 버튼 `y` · `width` 같음 · `original-total-dialog` 세 버튼 `x` · `width` 같고 `y` 만 다름 · 모서리 `--seed-radius-r1` · 설명 아래 ↔ 첫 버튼 윗면 16. ⓖ `for-visit-hidden-note` 가 서면 `attach-target` 가 없고 두 버튼은 그대로. ⓗ 시트 둘: `visit-picker-nearest` 0 · 새 방문 줄 있음.
+
+### 20-11. ux-writer 에게 넘길 문구 제약 (글자 수는 공백 제외 · 한 줄 = 390 기준)
+| 키 | 제약 |
+|---|---|
+| `error-connection` 제목(`error-title`) · 본문(`error-body-offline` · `-server` · `-timeout` · `-rate-limited`) | 제목 한 줄 · 본문 첫 문장은 「사진은 그대로예요.」(사진 탓이 아님) · 본문 한 문장 더 · rate-limited 는 **남은 시간 값** 자리(`{wait}` 초/분) · 사과 문구 없음 · 이유별 4갈래 문구만 다르다 |
+| `retry-read` | **7자 이내**(「다시 읽기」) · 한 줄 |
+| `limit-reached-note` | 한 문구 · 두 줄 이내 · **서비스 전체 몫 · 사용자 탓 아님** · 「n건」 · 「0」 · 남은 건수 숫자 금지 |
+| `limit-reached-reset` | 한 문장 · 「다음 달 1일부터」 취지 + 「메뉴는 직접 적을 수 있어요」 취지 |
+| `add-menu-by-hand` | **7자 이내**(「메뉴 직접 적기」 6자) · 한 줄 · 두 상태(limit-reached · login-required)에서 같은 이름 |
+| `login-required-note` · `login-required-expired-note` | 제목 **한 문장 · 두 줄 이내**(이것 한 문구가 전부 — 본문 줄 없음 · 「영수증 읽기는 로그인하면 쓸 수 있어요」 취지: 로그인해야 쓸 수 있는 것은 영수증 읽기뿐이고 직접 적기는 보조 단추가 말한다) · expired 는 **다시 로그인한 뒤 사진을 다시 골라야 한다**까지 말한다 |
+| `login-for-receipt` | **10자 이내** · 「카카오」 단어는 써도 되나 노랑 · 심볼 버튼처럼 읽히지 않게(채운 `brandSolid`) |
+| `loading-slow-note` | 한두 줄 · 「조금 더 걸려요」 취지 · 사진이 나갔다는 말 반복 없음 |
+| `for-visit-hidden-note` | 두 줄 이내 · 「그 방문은 로그인 전 기록에 있어요」 취지 + 붙일 방문을 고른다는 한 마디 |
+| `no-rows-note` | 두 줄 이내 · 합계만 붙고 메뉴는 방문 상세에서 적는다 |
+| `total-check-note` | **세 줄 이내(360)** · 영수증 합계 `{receipt}` · 메뉴 합 `{sum}` · 「붙이면 메뉴 합이 저장돼요」 세 가지가 모두 들어간다 · 어느 쪽이 맞다고 단정하지 않는다 |
+| `row-edit-name-label` · `row-edit-name-error` | 라벨 한 줄 · 오류 한 줄(「메뉴 이름을 적어 주세요」 취지 · 방문 상세 editing-invalid 의 이름 오류 문구와 **같은 말**을 쓴다) |
+| `total-only-title` · `total-only-body` | 제목 두 줄 이내 · 설명 두 문장 이내(합계는 메뉴 줄이 있어 쓰지 않는다 → 메뉴를 직접 적을 수 있다) |
+| `total-only-edit` · `total-only-cancel` | 각 **7자 이내**(가로 두 칸) · 「닫기」 |
+| `original-total-title` · `original-total-body` | 제목 두 줄 이내 · 설명 **원래 합계 `{original}` · 영수증으로 저장될 값 `{saved}`** 가 함께 보이게 · 두 문장 이내 |
+| `original-total-keep` · `original-total-replace` · `original-total-cancel` | 각 **10자 이내**(세로 세 버튼) · 한 줄 · keep(가장 위, 합계가 안 바뀜) · replace · 「닫기」 취지 |
+| `original-total-note` | 한 줄 · 「원래 합계 `{amount}`」 취지(13-11 `edit-total-original-note` 와 같은 말) |
+| `finish-migrate-receipt` | **10자 이내**(「영수증 계속」 취지) |
+- 공통: 해요체 · 쉬운 말 · 숫자는 쉼표 + 「원」 · 사과 · 느낌표 · 이모지 없음. 문구는 모두 content 키로만 쓴다.
+
+### 20-12. 사용자 확인이 필요한 값 · 변경 기록 (rules-builder 2026-11-26)
+| # | 내용 | 메모 |
+|---|---|---|
+| ① | 흐림 확신도 기준 **0.8** · 느린 안내 **6초** · 읽기 기다림 **25초**(서버 20초) · 한 기기 요청 수 **60초 5회** | 모두 `llm-inferred` — 실제 영수증 10장 시험(F-6)에서 조정해도 이 표의 한 곳만 고친다 |
+| ② | 새 상태 그림 셋(20-3) 제작 | 파일은 아직 없다 — 그림 담당이 14-1 기준으로 만든다(규칙 파일에서는 만들지 않는다) |
+
+**변경 기록**
+| 위치 | 바뀐 내용 |
+|---|---|
+| 20 신설 | 값 · 세 상태 짜임 · 그림 셋 · 느린 읽기 안내 · 결과 안 모양 · 이름 입력 · 알림 창 둘 · 겹침 · 모션 · 확인 · 문구 제약 |
+| 13-1 | 선택지 셋 창이 셋(`original-total-dialog` 추가) · 알림 창 `total-only-dialog` 두 칸(20-7) 참조 한 줄 |
+| 13-3 · 13-6 · 17-1 (pe-06) | 동의 문장 링크 누름 칸 예외 한 줄씩(규칙 글 정리 — 화면 변경 없음) |
+| 13-11 | 「흐린 줄」 행에 20-5 참조(모든 줄이 눌려 고쳐진다 · 흐림 이유는 한 모양) |
+| seed-map.json | receipt `error-connection` · `limit-reached` · `login-required` 신설 · `loading` · `default` · `result` · `result-for-visit` · `result-row-edit` 요소 추가 · login `migrate-done` 에 `finish-migrate-receipt` · 흐림 배지 tone `neutral` 로 정정 |
+| custom-registry.json | `ReceiptTable` 에 이름 입력(edit) · 모든 줄 눌림 · usedIn 보강 (새 Custom 없음) |
+| visual-spec.json | receipt rhythm · uncataloged 추가 · login rhythm 한 줄 |
+
+### 20-13. F-8 영수증 속 식당 → 식당 후보 — 검색어 · 주소 판정 규칙 (구현은 이 규칙을 **한 함수 한 곳**에 둔다 · 앱 · 가짜 응답이 같은 함수를 쓴다)
+> 목적: 영수증에서 읽은 식당 이름 + 주소로 카카오 장소 검색(기존 `place-search` · 음식점 + 카페)을 해 **주소가 맞는 한 곳**만 후보로 낸다. 틀린 후보를 내는 것이 후보를 못 내는 것보다 나쁘다(사용자가 눌러 확인해도 체인 지점이 섞이면 틀린 식당이 기록된다) — 그래서 **애매하면 후보 없음**이다. 근거: usability:정확성 · usability:사용자 주도권 · `prd`(stage4-ocr-plan F-8) · `llm-inferred`(정규화 세부).
+> 개인정보: 식당 이름 · 주소는 **검색 요청에만** 쓰고 저장 · 로그 · 서버 보관을 하지 않는다. 전화번호 · 사업자번호 · 카드 · 적립 번호는 검색어 · 판정 어디에도 쓰지 않는다. 식당이 이미 정해진 방문에는 검색하지 않는다(flows F3-j 범위 규칙).
+
+**① 검색어(식당 이름) 정리 — 앞에서부터 차례로**
+| 순서 | 하는 일 | 예 |
+|---|---|---|
+| 1 | 앞뒤 공백 제거 · 전각 → 반각 · 연속 공백 한 칸 | 「　스타벅스  천호점 」 → 「스타벅스 천호점」 |
+| 2 | **괄호와 그 안의 글자 제거** — `( )` · `[ ]` · `< >` | 「홍길동식당(본점)」 → 「홍길동식당」 |
+| 3 | **법인 표기 제거** — `(주)` · `㈜` · `주식회사` · `(유)` · `유한회사` · `(사)` · `(합)` | 「(주)커피빈코리아 천호점」 → 「커피빈코리아 천호점」 |
+| 4 | 장식 · 기호 제거 — `* # ★ ☆ ● ■ ~ _` · 맨 앞뒤의 `. - ·` | 「★맛있는집★」 → 「맛있는집」 |
+| 5 | 전화번호 · 긴 숫자 꼴(숫자 4자 이상 연속 또는 `숫자-숫자-숫자`) 제거 | 「오공김밥 02-123-4567」 → 「오공김밥」 |
+| 6 | 정리한 길이가 **2자 미만이면 검색하지 않는다**(후보 없음) · **30자를 넘으면** 앞 30자만 쓴다 | 18-1 의 최소 글자와 같은 취지 |
+- 이렇게 얻은 것이 **1차 검색어**다.
+- **2차 검색어**(1차에서 주소가 맞는 곳이 **0곳**일 때만): 1차 검색어의 **마지막 낱말이 지점명**(낱말 끝이 `점` · `지점` · `역점`이고 앞에 낱말이 하나 이상 남음)이면 그 낱말을 뺀 것. 남은 글자가 2자 미만이거나 1차와 같으면 2차는 없다. 예: 「스타벅스 천호점」 → 「스타벅스」. 2차는 지점을 가리는 힘이 약하므로 **주소 판정이 그 몫을 한다**(아래 ②).
+- 검색 호출 시 `place-search` 의 이름 검색 모드와 같은 요청을 쓴다(음식점 + 카페). 반경 · 좌표를 붙이지 않는다(영수증 속 식당는 지금 서 있는 곳과 관계없다).
+
+**② 주소 일치 판정 — 영수증 주소 `R` 과 카카오 결과 `K` 를 아래 한 방법으로 비교한다**
+| 단계 | 규칙 |
+|---|---|
+| R 정리 | 전각 → 반각 · `~ – —` → `-` · **괄호와 그 안의 글자 제거**(「(방이동)」) · **층 · 호 · 동 꼬리 제거**(`지하?\d*층` · `B\d+` · `\d+호` · 건물번호 뒤의 `\d+동`) · 도로명과 번호 사이 공백 제거 · 「`로`/`길` 뒤에 붙은 `숫자번길` · `숫자길`」은 도로명의 일부로 붙여 쓴다(「올림픽로 34길 12」 → 도로명 `올림픽로34길`, 번호 `12`) |
+| **도로명 키** | R 정리본에서 첫 번째 `{도로명}{번호}` 를 뽑는다: 도로명 = 끝이 `로` · `길` 인 낱말(숫자길 포함), 번호 = `본번` 또는 `본번-부번`. 예: 「서울 천호대로 549」 → (`천호대로`, `549`) · 시 · 구가 없어도 된다(약식이 흔하다) |
+| K 의 키 | K 의 **`road_address_name`**(도로명 주소)에서 같은 방법으로 뽑는다. `road_address_name` 이 비어 있으면 K 는 도로명 비교를 **통과하지 못한다**(지번을 도로명으로 바꿔 짐작하지 않는다) |
+| **일치** | 도로명이 **글자 그대로 같고** 번호가 **본번 · 부번까지 그대로 같을 때** — 549 와 549-1 은 **다르다** · 앞부분 일치(prefix)로 보지 않는다 |
+| 시 · 구 확인 | R 에 시 · 군 · 구 낱말(`…시` `…군` `…구`)이 **있으면** K 의 주소에 같은 낱말이 있어야 한다(없으면 불일치). 시 · 도 이름(`서울` · `서울특별시` · `경기` 등)이 R 에 있으면 **앞 두 글자**로 비교한다. R 에 이 낱말이 없으면 비교하지 않는다 |
+| **지번 대체** | R 에서 도로명 키를 못 뽑았을 때만: R 의 `{동·리·가}{번지}`(예: 「천호동 123-4」) 를 K 의 **`address_name`**(지번 주소)과 비교 — 동 · 리 · 가 이름 같고 번지(본번-부번)가 그대로 같을 때 일치. 도로명 키가 R 에 있는데 K 쪽이 없으면 지번으로 되돌려 비교하지 않는다 |
+| 둘 다 못 뽑음 | R 에서 도로명 키도 지번 키도 못 뽑으면 **후보 없음**(검색도 하지 않는다 — 판정할 수 없는 후보는 만들지 않는다) |
+- **세는 법**: 한 번의 검색 결과(최대 15곳)를 **카카오 장소 번호가 같은 것끼리 한 곳으로** 묶은 뒤 일치하는 곳 수 `N` 을 센다. `N = 1` → **후보**(그 한 곳). `N = 0` → 2차 검색어가 있으면 그것으로 한 번 더(같은 방법), 없으면 후보 없음. `N ≥ 2` → **후보 없음**(2차 검색을 하지 않는다 — 이미 가릴 수 없다). 이름이 얼마나 닮았는지는 점수로 쓰지 않는다(검색이 이름으로 이미 좁혔고, 틀림은 주소가 거른다).
+- 영수증 주소가 없거나 읽지 못했으면 검색하지 않는다(후보 없음 · flows F3-j 첫 갈래).
+- 후보 없음이 되는 모든 갈래는 **새 상태 · 안내 · 토스트 없이** find-place 그대로다(flows F3-j). 실패(연결 · 서버 · 요청 수 제한 · 5초 상한)도 같다 — 후보 검색 실패는 find-place 자체의 실패(`find-place-error`)와 **섞지 않는다**.
+
+### 20-14. F-8 긴 영수증 사진 줄이기 · 결제 시각 읽기 (구현 `ocrImageOf` · 서버 함수 `receipt-ocr`)
+**① 사진 줄이기 — 긴 변이 아니라 짧은 변을 지킨다**
+| 항목 | 규칙 |
+|---|---|
+| 왜 바꾸나 | 지금은 **긴 변 1600px** 에 맞춘다. 전자영수증 캡처처럼 **세로로 아주 긴 사진**(1026×2976)은 551×1600 으로 줄어 가로 글자 크기가 **약 54%** 로 작아진다 — 글씨는 짧은 변 방향(글자 높이 · 줄 폭)이 읽는 해상도를 정하는데 짧은 변이 절반으로 줄었다. F-6 시험 1번에서 깨끗한 줄이 「흐림」으로 나온 원인 후보다 |
+| 크기 결정 | `배율 = min(1, max(3200 ÷ 긴 변, 1000 ÷ 짧은 변))` 로 정하고, 그래도 줄인 긴 변이 6000 을 넘으면 `6000 ÷ 긴 변` 으로 다시 정한다. **늘리지 않는다**(배율 ≤ 1). 풀어 쓰면: 사진이 보통 크기면 긴 변 3200 까지만 줄이고, 줄이다 짧은 변이 1000 아래로 내려가려 하면 그만큼 덜 줄인다 |
+| 예 | 1026×2976 전자영수증 → **줄이지 않음**(1026×2976) · 3000×4000 휴대폰 사진 → 2400×3200 · 6000×8000 → 2400×3200 · 1080×4000 → 1000×3704 · 700×6000 → 줄이지 않음(700×6000) |
+| 크기 안전 | 인코딩(JPEG 0.85) 결과가 **6,000,000자(base64)** 를 넘으면 품질 0.7 → 그래도 넘으면 가로 세로 0.8배로 줄여 다시 인코딩, **최대 2번**. 그래도 넘으면 마지막 시도 결과를 그대로 보낸다(서버가 9,000,000자 상한으로 막으면 기존 `read-failed` 길). 어림: 전자영수증 한 장은 약 1M 자 안팎 · 휴대폰 사진 2400×3200 은 3~5M 자 안팎이라 보통은 첫 시도로 끝난다(`llm-inferred`) |
+| 지키는 것 | 서버 요청 상한 `MAX_IMAGE_CHARS` 9,000,000자 · 서버 함수 읽기 대기 20초(20-1) · 사진을 저장하지 않는다는 약속은 그대로. **CLOVA 쪽 이미지 한도(파일 크기 · 해상도 · 권장 범위)는 이 규칙이 확인한 값이 아니다** — 구현이 F-6 이어서 시험(긴 전자영수증 · 보통 휴대폰 사진 각 1장 이상)으로 통과와 읽기 시간(20초 안)을 확인하고, 막히면 위 숫자 **이 표 한 곳**만 낮춘다(20-19 ②) |
+| 손대지 않는 것 | 사진 확인 화면 · 기록에 남기는 작은 사진(따로 만드는 것) · 흐림 판정 기준(20-1) |
+
+**② 결제 시각 읽기** (값은 20-1 의 「결제 시각 읽기」 행)
+- 서버 함수는 영수증 날짜를 읽었고 **시각도 읽음 조건을 채웠을 때만** 응답에 `at`(`YYYY-MM-DDTHH:mm` · 한국 시각 · 시 · 분은 두 자리로 0 채움)을 담는다. 날짜만 읽었으면 `date` 만 담는다(지금과 같다). 앱은 `at` 이 오면 시각 출처 `receipt`, `date` 만 오면 그 날짜의 12:00(정렬에만 쓰는 값) + 시각 출처 `unknown`, 둘 다 없으면 영수증 사진 파일의 시각 규칙(flows 네 경우 표)을 쓴다. **앱이 `date` 에 정오를 붙여 `at` 처럼 보이게 하지 않는다**(지금 구현이 정오를 시각처럼 저장하던 문제 — F-6 시험 1번).
+- 시각은 영수증이 찍힌 나라(한국) 시각이라 시간대 변환을 하지 않는다. 자정을 넘긴 결제(00:30)는 영수증 날짜 그대로다.
+- 시각을 읽은 방문에 12:00 처럼 지어낸 시각이 섞이지 않는지는 20-18 확인 항목이 본다.
+
+### 20-15. F-8 후보 칸 — `receipt-place-label` + `receipt-place-candidate` (register-confirm `find-place-receipt` · `find-place-receipt-loading`)
+> 대상: 식당 빈 방문의 find-place 에 후보가 있을 때(어느 길로 열어도 같다 — flows F3-j). 새 SEED 토큰 · 새 색 없음. 후보 줄은 기존 Custom **`CandidateRow` 의 `receipt` 변형**(등록부)이다 — 거리 · 분류 · 방문 열이 없는 줄. 근거: usability:사용자 주도권 · usability:일관성 · law:선택적 주의 · ui-detail:A·B·F·H·I.
+
+**① 짜임 (위 → 아래, 목록 맨 위 · `location-send-notice-line` · `move-all-note` 아래)** — 한 묶음 `receipt-place-slot`(구현용 새 testid — 후보 칸 전체를 감싸는 자리)
+| 순서 | 요소 | 규칙 |
+|---|---|---|
+| ㉠ | 위 간격 | **글자 박스 윗면 ↔ 바로 앞 요소(고정 입력 묶음 · 위치 고지 줄) 아랫면 = 15**(= `--seed-dimension-x3` + 글자 줄 위 여백 3) — 기존 「자주 간 곳」 제목의 위 간격과 **같은 값**(f8-04). 앞 요소가 이미 아래로 주는 여백만큼 슬롯 위 안쪽 여백을 줄여 합이 `--seed-dimension-x3` 가 되게 한다: 고정 입력 묶음 아래 `--seed-dimension-x2` 가 있으면 슬롯 위 여백 `--seed-dimension-x1`, 위치 고지 줄(아래 `--seed-dimension-x3`)이 앞이면 0 |
+| ㉡ | **`receipt-place-label`** | `Text t3Bold` `--seed-color-fg-neutral-muted`, 한 줄, 왼쪽 `--seed-dimension-spacing-x-global-gutter`. **읽기 줄**: `›` · 눌림 면 · 밑줄 없음(ui-detail:H — 눌리는 후보 줄과 한눈에 달라야 한다). 후보 칸의 제목 한 줄이다(그 아래 목록의 제목 `list-title-frequent` 는 슬롯 밖 — 아래 표 끝 줄) |
+| ㉢ | 라벨 ↔ 후보 줄 | **`--seed-dimension-x3`**(글자 박스 아랫면 ↔ 후보 줄 윗면 = 13 — 「자주 간 곳」 제목 아래 간격과 같다 · 옛 `--seed-dimension-x1` 에서 고침, f8-04) |
+| ㉣ | **`receipt-place-candidate`**(후보 줄) | 아래 ② |
+| ㉤ | 아래 간격 | `--seed-dimension-x3` — 슬롯 아랫선 ↔ 아래 목록 제목 「자주 간 곳」 글자 윗면 = 15 로 **라벨 위 간격과 같다**(두 목록 제목 모두 위 15 · 아래 13, 같은 리듬) |
+| (슬롯 밖) | **`list-title-frequent`**(「자주 간 곳」 — find-place 에 이미 있는 목록 제목, 코드 `list-title-frequent`) | **슬롯의 일부가 아니다.** 아래 목록의 제목이라 find-place 와 똑같이 **자주 간 곳 줄이 있으면 늘 보이고**(후보 칸이 있든 없든 · 접혀도 사라지지 않는다 · 후보와 같은 장소 번호 줄을 뺀 뒤 줄이 남을 때) 모양 · 자리도 find-place 의 것 그대로다(`Text t3Bold` `--seed-color-fg-neutral-muted` · 새 값 없음). 슬롯 ㉤ 아래에 서고, 슬롯이 접히면 목록과 함께 위로 올라올 뿐 제목은 그대로다. 후보를 빼서 목록이 비게 되면 제목을 두지 않는다. 같은 줄을 `find-place-receipt-loading` 에도 같은 자리에 둔다(후보가 와도 제목이 끼어들지 않는다) |
+- 후보 칸은 **입력칸이 비어 있는 동안만** 선다. 글자를 입력하면 접히고 검색 결과가 온다(20-16 ③), 입력을 다 지우면 다시 펼쳐진다.
+- 후보는 **자동으로 정해지지 않는다** — 눌러야 정해진다(기존 행동 `pick-place`, 새 행동 id 없음). 줄에 `pick-place` 말고 「확인」 · 「이 식당이 맞아요」 같은 별도 버튼 · 배지 · 체크를 두지 않는다(채운 버튼 0 · 후보 줄은 다른 줄과 같은 한 번 누름 — usability:일관성).
+
+**② 후보 줄 `receipt-place-candidate` (`CandidateRow` receipt 변형)**
+| 항목 | 규칙 |
+|---|---|
+| 이름 | `Text t5Bold` `--seed-color-fg-neutral`, **한 줄 말줄임**(`overflow: hidden` · `text-overflow: ellipsis` · `white-space: nowrap`). 다른 후보 줄(최대 두 줄)과 달리 한 줄 — 후보 줄 높이를 늘 같게 해 자리를 미리 잡기 위해서다(20-16 ①) |
+| 주소 | `Text t3Regular` `--seed-color-fg-neutral-muted`, **한 줄 말줄임**, 이름 아래 `--seed-dimension-x1`. 도로명 우선 · 없으면 지번(18-3 ⑤ 와 같은 값 · 같은 모양). 주소가 비어 있으면 후보로 쓰지 않는다(20-13 — 주소가 맞아야 후보이므로 항상 있다) |
+| 열 · 끝 | 이름 · 주소가 **줄 전폭**(`›` 앞까지) — 거리 열 · 방문 수 · 분류 · 도장 없음(후보는 지금 있는 곳이 아니라 영수증 속 곳이다). 오른쪽 `›` 는 다른 줄과 같다(`--seed-color-fg-neutral-subtle`, 13-8) |
+| 높이 · 눌림 | 줄 높이 최소 `--seed-dimension-x16`(다른 후보 줄과 같음) · 눌림 영역은 줄 전체 · 눌림 바탕 `--seed-color-bg-neutral-weak-pressed`(6-10 `.row-press`) · 아래 구분선 `--seed-color-stroke-neutral-muted`(Divider) |
+| 말줄임 | 이름 · 주소는 **각자 한 줄이고 둘 다 `›` 앞까지 폭을 전부 쓴다**(서로 폭을 나누지 않는다). 360 에서 넘치면 그 줄만 끝이 `…` 로 줄어들 뿐 줄이 두 줄로 늘거나 다음 줄로 밀리지 않는다 |
+| 접근성 | 줄은 버튼 역할이고 접근성 이름은 `receipt-place-candidate-a11y`(`{name}` · `{address}` — 화면 글자와 같은 값을 문장으로 묶은 것). 라벨은 슬롯 묶음의 이름(`role="group"` · `aria-labelledby`). 늦게 도착해도 소리로 알리지 않는다(`aria-live` 없음 — 입력 중인 사용자를 끊지 않는다 · 후보는 덤) |
+
+**③ 후보를 찾는 중 — 스켈레톤** (`find-place-receipt-loading`)
+| 항목 | 규칙 |
+|---|---|
+| 무엇을 보이나 | SEED `Skeleton`(면 `--seed-color-bg-neutral-weak` · 모서리 `--seed-radius-r2` · 빛 띠는 SEED 값 그대로 1.5s) 막대 **셋**: ㉡ 라벨 자리 막대(폭 `--seed-dimension-x16` × 1.5 · 높이 = 라벨 글자 줄 높이) · ㉣ 이름 막대(후보 줄 폭의 60% · 높이 = `t5` 줄 높이) · 주소 막대(폭의 80% · 높이 = `t3` 줄 높이 · 이름 막대와 `--seed-dimension-x1`). `›` 는 그리지 않는다 |
+| **라벨 글자를 미리 쓰지 않는다** | 후보가 없을 수도 있는데 「영수증 속 식당」 글자를 먼저 보이면 있다고 약속한 뒤 거두는 것이 된다(usability:예측가능성). 글자는 후보가 도착한 뒤에 스켈레톤을 바꿔 쓴다 |
+| 자리 · 높이 | 스켈레톤 슬롯의 **㉠ ~ ㉤ 구조 · 줄 높이는 후보가 있을 때와 같다**(㉣ 최소 `--seed-dimension-x16` · ㉡ 한 줄) — 후보가 와도 아래 줄이 **밀리지 않고** 그 자리를 채운다(후보가 오는 것이 가장 흔한 결과 — flows F3-j 계약) |
+| 소리 · 초점 | 스켈레톤은 `aria-hidden`, 슬롯 묶음에 `aria-busy="true"`. 입력칸 · 목록은 기다리는 동안에도 그대로 쓸 수 있다 — 초점 · 입력을 빼앗지 않는다 |
+| `loading-text`(보이지 않는 글) | 문구 키 `screens.register-confirm.find-place-receipt-loading.loading-text`(「영수증 속 식당을 찾고 있어요」 취지)는 **화면에 그리지 않는 글**(`VisuallyHidden`)로 슬롯 묶음 안에 두어 화면 읽기 프로그램이 슬롯 이름으로 읽게 한다. 눈에 보이는 「찾는 중」 줄을 더하면 슬롯 높이가 후보 칸 높이와 달라져 밀림이 생긴다(`find-place-loading` 의 보이는 `loading-text` 와 다름 — 그쪽은 사용자가 시작한 검색이다). 소리로 끼어들지 않는다(`aria-live` 없음) |
+| 움직임 줄이기 | 빛 띠를 숨긴 고정 바탕(6-14 Skeleton) |
+
+### 20-16. F-8 후보 칸의 자리 · 나타남 · 접힘 · 「만지는 중엔 바꾸지 않음」 (구현 규칙 · 6절 기존 시간 · 이징만)
+**① 자리를 처음부터 잡는다**
+- 검색이 아직 끝나지 않았는데 식당 정하기가 열리면 슬롯을 **후보 칸 높이 그대로**(20-15 ① ㉠~㉤ + ㉣ `--seed-dimension-x16` — 목록 제목은 슬롯 밖) 처음부터 잡는다. 그동안 보이는 것은 아래 둘 중 하나:
+  - **슬롯이 열린 순간부터 `--seed-duration-d4`(200ms) 안**: 빈 자리(투명 · 종이 바탕) — 응답이 이 안에 오면 스켈레톤을 한 번도 보이지 않고 곧장 후보로 나타난다(6-6 「뼈대를 보이기 전 기다림」).
+  - **200ms 뒤에도 기다리는 중**: ③ 의 스켈레톤. 한 번 보이면 **`--seed-duration-d6`(300ms) 이상** 보인다(6-6 뼈대 최소 표시 — 깜빡임 방지).
+- 검색이 이미 끝나 후보가 **있는** 채로 열리면 슬롯 없이 곧장 후보 칸이 그려진다(스켈레톤 · 나타남 모션 없음 — 이미 있는 값으로 그리는 화면은 페이드 없이 바로, 6-6). 이미 끝나 후보가 **없는** 채로 열리면 슬롯 자체가 없다(find-place 그대로).
+
+**② 나타남 · 접힘**
+| 일 | 움직임 | 시간 · 이징 |
+|---|---|---|
+| 후보 도착(스켈레톤 · 빈 자리 → 후보) | 같은 높이 안에서 **투명도 0 → 1**(스켈레톤은 같은 시간에 사라짐 · 크로스페이드). **이동 · 높이 변화 없음** | `--seed-duration-d3`(150ms) · `--seed-timing-function-easing`(6-6 뼈대 → 본문과 같음) |
+| 후보 없음 · 상한 5초 초과로 **자리를 접음** | ① 내용(스켈레톤 · 빈 자리)이 투명도 → 0 ② 이어서 **높이 접힘** — 아래 줄이 접힘을 따라 한 번에 올라온다 | ① `--seed-duration-d2` · ② `--seed-duration-d4` · `--seed-timing-function-exit`(6-8 「나감」과 같은 두 단 — 투명도 → 높이) |
+| 입력으로 접힘(사용자가 글자를 입력) | 위와 같은 두 단 | 같음 — 입력은 사용자가 **스스로 한 변화**라 20-16 ③ 의 「기다림」을 받지 않는다 |
+| 입력을 다 지워 다시 펼쳐짐 | 투명도 + 높이 펼침 | `--seed-duration-d4` · `--seed-timing-function-enter`(6-8 「들어옴」) |
+- 움직임 줄이기(6-14): 높이 접힘 · 펼침은 **끄고**(바로 바뀜) 투명도만 `--seed-duration-d2`. 스켈레톤 빛 띠는 멈춘 고정 바탕.
+- 접힐 때 **접히는 동안(d2 + d4)** 그 자리 눌림을 받지 않는다(6-8 나감과 같음 — 사라지는 줄이 눌리지 않게). 초점이 슬롯 안에 있으면 목록 첫 줄로 옮긴다.
+
+**③ 「만지는 중엔 바꾸지 않음」 — 구현 규칙** (flows F3-j 계약 · usability:사전방지성 · usability:반응성 · law:선택적 주의)
+| 항목 | 규칙 |
+|---|---|
+| **만지는 중이란** | 아래 **셋 중 하나**가 참인 동안: ㉮ 목록이 **스크롤 중**(마지막 스크롤 이벤트 뒤 `--seed-duration-d3`(150ms) 동안 새 스크롤이 없을 때까지 — 관성 포함) ㉯ 목록의 줄 · 후보 줄을 **누르고 있는 중**(`pointerdown` 부터 `pointerup` · `pointercancel` 까지) ㉰ **입력칸에 초점이 있음**(`focus` 부터 `blur` 까지 — 글자가 비어 있어도) |
+| **기다리는 변화** | **시스템이 일으킨** 변화만: ㉠ 후보 도착 반영(스켈레톤 → 후보) ㉡ 후보 없음 · 상한 초과로 **자리 접기** ㉢ 후보와 같은 장소 번호의 줄을 **자주 간 곳에서 빼기**. 이 셋은 만지기가 **모두 끝난 순간**(위 셋이 모두 거짓이 된 첫 순간)에 **한 번에 같이** 일어난다 — 하나씩 따로 움직이지 않는다 |
+| 기다리는 동안 보이는 것 | 자리(높이)를 그대로 둔다. **단, 5초 상한이 지나면** 스켈레톤은 만지는 중이어도 투명도로 걷어 **빈 자리**로 바꾼다(높이는 그대로 · d3 `easing`) — 끝없이 도는 스켈레톤을 두지 않는다(pc-134). 높이 접힘만 만지기가 끝난 뒤로 미룬다 |
+| 상한 판정 | 5초는 **도착 시각**으로 판정한다 — 5초 안에 도착한 후보는 만지는 중에 기다렸다가 만지기가 끝난 뒤 보인다. 5초가 지난 뒤 도착한 결과는 **버린다**(이미 접히기로 정해졌다 · 늦은 후보가 아래 줄을 밀지 않게) |
+| 스스로 한 변화는 기다리지 않음 | 사용자가 글자를 입력해 접히는 것 · 입력을 지워 펼쳐지는 것 · 줄을 눌러 식당을 정하는 것은 사용자의 일이라 즉시 일어난다. 식당을 **이미 정한 뒤** 도착한 후보는 버린다 |
+| 한 번만 | 접힘 · 반영은 한 방문에 대해 **한 번씩만** 일어난다. 자리를 접은 뒤 다시 후보가 와도 되살리지 않는다 |
+| 초점 · 스크롤 위치 | 반영 · 접힘이 사용자의 초점 · 스크롤 위치를 바꾸지 않는다. 접혀 위쪽 높이가 줄어들면 스크롤 위치가 **보던 줄을 그대로 둔 채**(스크롤 앵커링 유지) 변한다 |
+
+**④ 같은 곳 한 번만** — 후보와 카카오 장소 번호가 같은 줄은 자주 간 곳 · 입력 전 찾기 목록에서 **뺀다**(두 번 나오지 않는다). 빼는 때는 ㉢ 의 한 순간이다. 식당이 정해지면 후보는 세션 안에서 버리지 않고 두며, 식당 바꾸기 목록에는 후보 칸을 두지 않는다(flows F3-j).
+
+### 20-17. F-8 방문 일시 줄 — 시각 출처(`timeSource`)별 라벨 (visit-detail · home 카드 시각이 보이는 칸 · register-confirm 원장)
+> 계약: flows F3-j 「시각 출처 값」 · pc-131 · pc-136. 표기 규칙(자리 · 크기 · 줄 높이)이 이 절의 몫이다. 근거: usability:정확성 · usability:일반화 가능성 · ui-detail:A·G·H · pl-06(19-11).
+
+| `timeSource` | 일시 줄에 보이는 것 | 라벨 |
+|---|---|---|
+| `photo` | 날짜 + 시 · 분 | **지금 그대로**(이 절이 바꾸지 않는다). 원장 `photo-meta` 의 끝 「촬영」은 그대로 있고, 방문 상세 · 기록함 카드에 지금 없는 「촬영」을 **새로 붙이지 않는다** — 구현 확인 항목(20-19 ③) |
+| **`receipt`** | 날짜 + 시 · 분 | **`label-datetime-receipt`** — 시각 뒤 같은 줄(아래) |
+| `unknown` | **날짜만**(19-11 pl-06 그대로 — 시 · 분 · 「촬영」 · 영수증 라벨 · 값 없음 표시 없음) | 없음 |
+| **`manual`** | 날짜 + 시 · 분 | **없음** — 「촬영」도 영수증 라벨도 붙지 않는다(고친 시각 옆에 사실과 다른 출처를 말하지 않는다) |
+- **라벨 자리**: 시 · 분 **바로 뒤, 같은 줄, 공백 한 칸**. 별도 배지 · 괄호 · 구분점 · 아이콘 없이 **일시와 같은 한 덩어리 글자**다 — 글자 단계 · 굵기 · 색 · 줄 높이가 일시 글자와 **같다**(라벨이 일시보다 눈에 띄거나 일시와 다른 줄이 되면 출처 신호가 정보 이상으로 읽힌다 — ui-detail:H · 같은 칸 위계 한 단). 지금 원장의 「… 촬영」 끝말이 서 있는 모양과 같다.
+- **줄 바꿈(G)**: 「시 · 분 + 라벨」은 한 덩어리(`white-space: nowrap`)로 묶어 **라벨이 혼자 다음 줄로 떨어지지 않게** 한다. 한 줄이 기본이고 360 에서도 한 줄(`receipt` 의 가장 긴 모양 — 연도 · 요일 · 오전 오후 포함 — 이 들어가야 한다). 들어가지 않으면 날짜 쪽을 줄이는 것이 아니라 라벨 글자를 줄인다(20-19 문구 제약: 공백 제외 **3자 이내**).
+- **줄 높이 차이 0**: 네 값 `photo` · `receipt` · `unknown` · `manual` 의 일시 줄 높이가 같다(목록 · 상세에서 출처마다 줄이 흔들리지 않는다). 라벨이 없는 값이 짧아질 뿐 빈 자리를 채우지 않는다(19-11 같은 규칙).
+- **세 곳 · 같은 규칙**: ① `visit-detail` 일시 줄(`visit-datetime`, 제목 묶음 안) ② `register-confirm` 원장의 `photo-meta`(방문 id 로 열린 원장도 그 방문의 출처로 가른다) ③ `home` 카드 — **시 · 분이 보이는 칸이 있을 때만**(지금은 needs-check 의 `unmatched-clue` 한 곳). 카드가 날짜만 보이는 칸이면 시 · 분이 없으므로 라벨도 없다(`unknown` 과 같아 보인다 — 정확성 손실 아님). 시각 + 라벨은 말줄임 앞쪽에 두어 **끝말이 잘리지 않게** 한다.
+- **고치기 뒤**: 날짜나 시각을 바꿔 저장하면 출처가 `manual` 이 되어 라벨이 사라진다(저장 뒤 갱신 = 6-7 제자리 갱신 · 바뀐 덩어리 크로스페이드 `--seed-duration-d3`). 다른 칸만 고쳐 저장하면 라벨 그대로.
+- **접근성**: 라벨은 일시 글자의 일부로 읽힌다(별도 이름표 없음). 값이 `manual` 일 때 「촬영」 · 「영수증」 소리가 나지 않아야 한다.
+- 값이 없는 예전 기록은 `takenAtKnown` 으로 `photo` / `unknown` 을 정한다(flows) — 화면에서는 위 표 그대로다.
+
+### 20-18. F-8 확인(measure) 항목 (구현 뒤 `design/04-build/evidence/` · 390 · 360 둘 다)
+ⓐ **자리 일치**: `find-place-receipt-loading` 의 슬롯 높이 = `find-place-receipt` 의 슬롯 높이(오차 0), 후보 도착 전후 슬롯 **아래 첫 줄의 문서 `y` 변화 0**. ⓑ **후보 줄**: 이름 · 주소 각각 한 줄(`white-space: nowrap`) · 360 에서 가로 스크롤 0 · 줄 높이 ≥ `--seed-dimension-x16` · 눌림 영역 높이 ≥ 48 · `receipt-place-candidate` 와 다른 후보 줄의 `›` `x` 같음 · 거리 · 방문 · 분류 · 도장 요소 0. ⓒ **라벨**: 눌림 영역 0(읽기 줄) · `t3Bold` · 대비 ≥ 4.5:1(`fg-neutral-muted` 종이 위 5.7:1) · 라벨 ↔ 후보 줄 간격 13(= `--seed-dimension-x3` + 줄 여백) · 라벨 위 15 · 라벨 아래 13 = 「자주 간 곳」 제목의 위 15 · 아래 13(두 목록 제목 같은 리듬 · f8-04 · 슬롯 아랫선 ↔ 「자주 간 곳」 15 도 같은 값) · 슬롯 높이는 후보 도착 전후 · loading 이 같다(고정 입력 묶음 바로 아래 길에서 118 유지 — 위 여백 `--seed-dimension-x3` → `--seed-dimension-x1` 로 줄고 라벨 아래가 `--seed-dimension-x1` → `--seed-dimension-x3` 로 늘어 합이 같다). ⓓ **접힘**: 후보 없음에서 접힌 뒤 슬롯 높이 0 · 위 두 단(투명도 d2 → 높이 d4) 순서 · 움직임 줄이기에서 높이 변화가 즉시. ⓔ **만지는 중**: 스크롤 중 · 줄 누르는 중 · 입력칸 초점 중에 후보 도착 · 접힘 · 중복 줄 빼기가 **일어나지 않고**(슬롯 아래 줄 `y` 변화 0), 만지기가 끝난 뒤 한 번에 같이 일어난다 · 5초가 지나면 스켈레톤이 만지는 중이어도 걷히지만 높이는 그대로. ⓕ **상한**: 검색 시작 후 5초(5,000ms)에 슬롯이 접히고 그 뒤 도착한 결과는 반영되지 않는다. ⓖ **중복 제거**: 후보와 같은 장소 번호의 줄이 자주 간 곳 · 입력 전 목록에 0. ⓗ **판정**(단위 시험으로 확인, 증거 파일은 build-log): 20-13 ② 의 예 — 「서울 천호대로 549」 ↔ 도로명 `천호대로 549` 일치 · `천호대로 549-1` 불일치 · 다른 구 불일치 · N=2 후보 없음 · 지번 대체 · 도로명 못 뽑음 후보 없음 · 이름 정리(괄호 · 법인 · 지점명) 예. ⓘ **사진 줄이기**(단위 시험): 1026×2976 → 1026×2976 · 3000×4000 → 2400×3200 · 1080×4000 → 1000×3704 · 700×6000 → 그대로 · 인코딩 결과 ≤ 6,000,000자 또는 최대 2번 재시도. ⓙ **결제 시각**: 시각 확신도 0.79 → 못 읽음(날짜만 · 출처 `unknown`) / 0.8 → 읽음(출처 `receipt`) · `at` 이 `…T18:45` 처럼 영수증 시각 그대로(12:00 아님). ⓚ **일시 줄**: 네 값의 줄 높이 같음 · 360 한 줄 · `receipt` 의 라벨 글자 단계 · 색 = 일시 글자와 같음 · `manual` 에 「촬영」 · 영수증 라벨 0 · `unknown` 에 시 · 분 · 라벨 0. ⓛ **고지(본문 · 20-20)**: receipt.default · camera-review · camera-unavailable* · camera-dismissed 에서 `receipt-ocr-notice` 가 본문 안에 있고 하단 바 안에는 없다 · 하단 바 안 요소는 버튼만 · 상단 + 하단 고정 영역 ≤ 17%(360×800 129 · 390×844 137) · 390×844 · 360×800 에서 스크롤 없이 상자 전체가 첫 화면에 보임 · 맨 끝 스크롤에서 상자 아랫면 ↔ 하단 바 윗선 ≥ `--seed-dimension-x3`(잘림 · 겹침 0) · 상자 모양이 `error-connection` 상자와 같음(면 · 모서리 · `t3Regular` · gutter · 글자색 `--seed-color-fg-neutral-muted`, 면 위 대비 ≥ 4.5:1 · 사용법 안내 글과 같은 색) · 상자 위 간격(안내 글 · 사진 · 오류 본문과) `--seed-dimension-x3` · `camera-review` 사진이 상자 · 바를 밀어 내리지 않음(사진 아랫면 ↔ 상자 윗면 `--seed-dimension-x3`) · 상자 눌림 영역 0.
+
+### 20-19. F-8 ux-writer 와 맞출 점 · 사용자 확인이 필요한 값 · 변경 기록 (rules-builder 2026-12-01)
+**ux-writer 에게 넘길 문구 제약** (글자 수는 공백 제외 · 한 줄 = 390 기준 · 문구 자체는 이 파일에 쓰지 않는다)
+| 키 | 제약 |
+|---|---|
+| `receipt-place-label` (register-confirm 후보 칸 제목 · `find-place-receipt` 아래) | **확정 「영수증 속 식당」**(6자 · ux-writer 용어 사전상 「식당」 금지) · 한 줄 · 공백 제외 8자 이내 · 읽기 줄(눌리지 않음) · 360 에서 줄바꿈 없음 |
+| `receipt-place-candidate-a11y` (후보 줄 접근성 이름) | **확정 「영수증 속 식당 {name}, 주소 {address}」** — 이름 · 주소를 모두 담는다. 「누르면 정해진다」 취지는 줄이 버튼 역할이라 따로 말하지 않는다. 화면 글자(이름 · 주소)는 데이터라 content 키가 아니다 |
+| `label-datetime-receipt` (방문 상세 · 원장 · 카드 일시 줄 라벨) | **확정 「결제」**(2자 · 꼬리말 — 「촬영」 자리와 같은 성격 · 3자 이내 제약 충족) · 시각 뒤 공백 한 칸 + 낱말 · 360 한 줄 안 · 한 키를 세 곳이 공유 |
+| `receipt-ocr-notice` (기존 키 값 갱신 — 사진 · 식당 이름 · 주소가 어디로 가는지 모두 말함) | **확정 4문장 그대로**(약 4줄) · 12-4 `Callout` 한 상자 · 해요체 · 사과 · 느낌표 없음. **자리는 본문**(20-20, 2026-12-02 사용자 결정) — 하단 바 높이 제약이 없어졌고 글을 줄일 필요도 없다. 문장은 「무엇이 → 어디로 → 저장하지 않음」 순서이고 식당이 이미 정해진 방문에는 식당 이름 · 주소를 보내지 않는다는 사실과 어긋나지 않는다 |
+- **고지 높이 → 해결**: 확정 4문장이 하단 바 안에서 31.4% · 30.7% 로 25% 를 넘어(구현 실측 `f8-notice--*`) 사용자가 **고지를 본문으로 옮기기**로 결정했다(2026-12-02). 규칙은 20-20 이다. 25% 판정은 하단 바(버튼만) 기준 17% 로 다시 썼다.
+
+**사용자 확인이 필요한 값** (모두 `llm-inferred`, 구현 · 시험 뒤 이 표의 한 곳만 고친다)
+| # | 내용 | 메모 |
+|---|---|---|
+| ① | 후보 검색 기다림 상한 **5초**(검색 시작부터) · 검색 최대 2회(지점명 뺀 재검색 한 번) | 짧으면 후보를 놓치고 길면 식당 정하기 직전 빈 자리가 길다. 실서버 시험에서 응답 시간을 보고 조정 |
+| ② | 사진 줄이기 **짧은 변 하한 1000 · 긴 변 상한 3200 · 극단 6000 · 인코딩 6,000,000자 목표**. CLOVA 쪽 한도는 이 규칙이 **확인하지 못했다** | F-6 이어서 시험(긴 전자영수증 + 보통 사진)으로 통과 · 읽기 시간 20초 안 · 흐림 줄이 줄었는지 확인 |
+| ③ | `photo` 출처 표시 — **결정(사용자 위임 2026-12-01)** | **`photo` = 현행 표시(꼬리말 없음), `receipt` 만 「결제」 꼬리말 — 의도로 확정.** 계약의 「`photo` → 지금의 라벨 `label-datetime`(촬영)」 표현은 현행과 어긋나므로(방문 상세에 「촬영」 없음 · `label-datetime` 값은 「일시」 · 원장 시계 아이콘의 접근성 이름) 이 규칙(20-17)이 우선한다. 원장 `photo-meta` 의 끝 「촬영」은 지금 그대로 |
+| ④ | `receipt-ocr-notice` 자리 | **결정 완료**(사용자 2026-12-02): 본문으로 이동 — 20-20 |
+
+**변경 기록**
+| 위치 | 바뀐 내용 |
+|---|---|
+| 20 머리 · 20-1 | F-8 덧붙임 한 줄 + 값 네 줄(`receipt-candidate-wait-limit` 5초 · 후보 검색 횟수 · 판정 수 · 사진 줄이기 기준 · 결제 시각 읽기) · 새 방문 줄 일시 행에 출처 `manual` 한 마디 |
+| 20-13 ~ 20-19 신설 | 식당 이름 · 주소 판정 규칙 · 사진 줄이기와 결제 시각 · 후보 칸 모양 · 자리 · 모션 · 만지는 중 규칙 · 일시 줄 라벨 · 확인 항목 · ux-writer 제약 · 사용자 확인 값 |
+| seed-map.json | register-confirm `find-place-receipt` · `find-place-receipt-loading` 신설 · visit-detail.default `visit-datetime` 에 출처별 라벨 note 와 `visit-datetime-label` 요소 · register-confirm.default `photo-meta` note · home.default `visit-card` note(시각이 보이는 칸이 있을 때만) |
+| custom-registry.json | `CandidateRow` 에 `receipt` 변형 · `VisitCard` 에 시각 출처 라벨 한 문장 (새 Custom 없음) |
+| visual-spec.json | register-confirm rhythm 에 후보 칸 값 · 모션 · 만지는 중 규칙 · components 에 `Skeleton` 이미 있음 · visit-detail rhythm 에 일시 라벨 · 최상위 `timing` 에 후보 상한 · 사진 줄이기 · 결제 시각 · uncataloged 에 확인 필요 항목 `pending` |
+| 20-20 신설 · 12-4 · 13-14 ⑥ ② · 13-16 ① · 20-2 · 20-18 ⓛ · 20-19 (F-8 수정 라운드 2026-12-02) | `receipt-ocr-notice` 를 하단 바 안에서 본문으로 옮김(default · camera-review · camera-unavailable* · camera-dismissed — error-connection 은 이미 본문) · 하단 바는 버튼만 · 25% 판정을 17%(버튼 바)로 다시 씀 · 넘칠 때 스크롤 · 상자가 버튼 뒤로 숨지 않음 · 문구 그대로 · seed-map(receipt 위 상태 요소 순서 · note) · visual-spec(receipt rhythm) |
+| 다른 값 | 바꾸지 않음 · `status` 줄은 건드리지 않음(설계 파일 변경이라 G3 재승인 필요 — 사용자가 한다) |
+
+### 20-20. F-8 수정 라운드 — `receipt-ocr-notice` 를 본문으로 (rules-builder 2026-12-02 · 사용자 결정 2026-12-02 「③ 고지를 본문으로 옮긴다」)
+> 계기: 구현 실측에서 확정 4문장 고지가 하단 바 안에서 상단 + 하단 고정 영역 **31.4%(360×800) · 30.7%(390×844)** 로 25% 상한을 넘었다(`design/04-build/evidence/f8-notice--*`). 문구 4문장은 그대로이고 **자리만** 바뀐다. 근거: usability:사전방지성 · law:선택적 주의 · ui-detail:F·G · 선례 18-3 ② `empty-recent`(상자를 본문에 둠) · `error-connection`(이미 본문 상자).
+
+**① 대상과 자리** (고지 상자 = 12-4 `Callout tone=neutral` · 면 `--seed-color-bg-neutral-weak` · 모서리 `--seed-radius-r3` · 글자 **`--seed-color-fg-neutral-muted`**(보조 글자색 — 바로 위 사용법 안내와 같은 단계) `t3Regular` · 문장 단위 줄 나눔(`Sentences`) · 아이콘 · 닫기 없음 · 좌우 `--seed-dimension-spacing-x-global-gutter` — **`error-connection` 의 상자와 같은 모양 · 같은 값**)
+| 상태 | 고지 상자의 자리 (위 → 아래, 본문 안) | 하단 바 |
+|---|---|---|
+| `default` | … → 안내 글(`guide` · `guide-detail` 「영수증이 가득 나오게…」) → **고지 상자**(`guide-detail` 아래 `--seed-dimension-x3`) → (`for-visit-hidden-note` 가 있으면 본문 맨 위에 그대로 — 20-2) | `pick-receipt` · `take-receipt` 두 버튼만 |
+| `camera-unavailable` · `-unsupported` · `-no-device` · `camera-dismissed` | 이유 안내(`camera-unavailable-note`) → **고지 상자**(그 아래 `--seed-dimension-x3`) | 두 버튼만(`no-device` 는 `pick-receipt` 하나) |
+| `camera-review` | 확인 사진(`camera-review-photo`) → **고지 상자**(사진 아래 `--seed-dimension-x3`) | `retake-photo` · `use-photo` 두 버튼만 |
+| `error-connection` | 이미 본문 상자 — 오류 본문 아래 `--seed-dimension-x3`(20-2 · 변경 없음) | `retry-read` 하나 |
+- 고지가 선 상태 모두에서 **하단 바에는 버튼만** 선다(고지 줄 없음 · 바 안 간격은 버튼 바 계산식 그대로: 위 `--seed-dimension-x3` + 버튼 `--seed-dimension-x13` + 아래 `--seed-dimension-x4`, 13-14 ⑥).
+- **고지 글자색 · 위계 (f8-05, 코디네이터 결정 2026-12-02)**: 상자 글자는 먹색(`--seed-color-fg-neutral`, 대비 14.42)이 아니라 **`--seed-color-fg-neutral-muted`** 이다. 면(`--seed-color-bg-neutral-weak`)이 이미 고지를 구분하므로 글까지 먹색이면 눈이 사용법 안내보다 상자에 먼저 간다 — 위계는 **화면 제목 > 사용법 안내 ≈ 고지**. 면 위 대비는 **4.5:1 이상**이어야 하고(종이 약한 면 위 5.1:1 어림) 측정으로 확인한다. `default` · 카메라 계열 · `error-connection` 모두 같은 값이다(12-4 의 먹 글씨 규칙에 대한 이 상자 한정 예외 · `for-visit-hidden-note`(20-2)는 행동 안내라 그대로).
+- 자리 근거: 보내기 전에 읽혀야 하는 글이라 **누르는 버튼보다 위 · 첫 화면 안**이다(팝업 · 동의 체크 없음). 상자는 **눌리지 않는다**(읽기 글 — `›` · 눌림 면 없음, ui-detail:H).
+
+**② 넘칠 때 · 숨지 않음 (360×800 · 560 높이 작은 창)**
+- 본문이 화면보다 길면 **본문이 스크롤된다**(상단 · 하단 바는 고정 13-14). 본문 아래 안쪽 여백 = **하단 바 높이 + `--seed-dimension-x3`** — 맨 끝까지 스크롤하면 **상자 아랫면 ↔ 하단 바 윗선 ≥ `--seed-dimension-x3`** 이고 상자는 **버튼 뒤로 숨지 않는다**(잘림 0 · 겹침 0, 13-7 의 하단 바 높이만큼 여백과 같은 규칙).
+- **390×844 · 360×800 에서는 스크롤 없이 상자 전체가 첫 화면에 보인다**(사진 보내기 전 고지가 접힌 곳에 있지 않게). 이를 위해 `camera-review` 는 확인 사진 칸이 **상자 · 바 · 상단을 뺀 남은 높이 안**에서 줄어든다(`object-fit: contain` · 사진은 잘리지 않고 작아진다 — 사진 칸 최대 높이 = 본문 높이 − 상자 높이 − 위아래 `--seed-dimension-x3` × 2). `default` 의 `pick-area` · `camera-unavailable*` 의 그림도 같은 방식으로 남은 높이 안에서 줄어든다(그림이 상자를 밀어 내리지 않는다).
+- 작은 창(560 높이 등)에서만 스크롤을 허용하고 그때도 위 바닥 여백 규칙이 지켜진다.
+
+**③ 25% 판정 — 하단 바(버튼만) 기준으로 다시 적는다**
+- 위 상태들의 **상단 + 하단 고정 영역**은 버튼 한 줄 바(81 = 계산식 80 + 윗선 1) 기준으로 360×800 에서 `48 + 81 = 129`(16.1%) · 390×844 에서 `56 + 81 = 137`(16.2%) 이다. 따라서 13-14 ⑥ 의 **25% 예외 ②(안내 줄 + 버튼 줄 바)는 receipt 의 이 상태들에 더는 해당하지 않고** 일반 상한(17%)을 따른다. 고지 상자의 높이는 고정 영역에 포함되지 않는다(본문 안).
+- 고지 상자가 4문장이라 360 에서 높이가 커도(실측 118) **문구는 줄이지 않는다**(문구 4문장 확정). 상자 높이를 줄이기 위해 글자 단계를 `t4Regular` 로 키우지도 않는다(`t3Regular` 유지).
+
+**변경 기록 (F-8 최종 검수 2라운드, rules-builder 2026-12-02)**
+| 위치 | 바뀐 내용 |
+|---|---|
+| 20-15 ① ㉠ ㉢ ㉤ · 20-18 ⓐ ⓒ · 20-20 ① (F-8 최종 검수 2라운드 2026-12-02) | f8-04: 후보 칸 라벨의 간격을 「자주 간 곳」 제목과 같은 리듬(위 15 · 아래 13)으로 — 라벨 아래 `--seed-dimension-x1` → `--seed-dimension-x3`, 슬롯 위 여백은 앞 요소가 주는 여백을 뺀 값(입력 묶음 아래 `--seed-dimension-x1`), 슬롯 높이 118 유지 · f8-05: 고지 상자 글자 먹색 → `--seed-color-fg-neutral-muted`(대비 4.5 이상 실측) · seed-map · visual-spec 갱신 · 다른 값 그대로 · `status` 그대로 |
+
+## 21. f8-07 「처리방침 변경 안내」 규칙 (rules-builder 2026-12-02 · 계획 `design/00-prd/policy-notice-plan.md` · flows F21 · F22 · G2 승인 2026-12-02T11:53:12 · 방향 A 확정이라 기존 화면 확장)
+> 대상: home `policy-notice` · `policy-notice-empty` · settings `policy-notice` · policy-document `notice`(`terms-notice` 는 `required: false` 라 칸 없음 — 약관 건이 생기면 같은 틀로 연다, F22). **새 Custom 없음 · 새 SEED 토큰 없음 · 새 시간 단계 없음** — 기존 부품 · 값만 쓴다. 근거: usability:정확성 · usability:서비스 주도권 · law:선택적 주의 · law:유사의 법칙 · usability:일관성 · pyramid-3 · ui-detail:A·B·C·F·G·H · prd(f8-07).
+> **시안 생략 이유**: 이번 범위는 새 방향(배치 · 흐름)이 없고 기존 보조 띠(17-2) · 안내 상자(12-4 · 20-20) · 설정 줄(13-10)의 부품과 값을 그대로 재사용한다. 방향은 A 확정(direction.md)이라 둘을 견줄 대상이 없다(선례 18 ~ 20절). 모양은 구현 뒤 캡처 · measure 로 확인한다(21-8). `src/preview/` 는 건드리지 않는다(시안 해시 불변).
+
+### 21-1. 기록함 변경 안내 띠 `policy-notice-band` — 17-2 의 같은 문법 · 구분되는 정도
+> 한 문장 요약: **17-2 보조 띠와 같은 부품 · 같은 짜임 · 같은 높이이고, 글이 한 단계 진하고(muted → 먹), 가는 테두리 1줄이 있고, 오른쪽 끝에 「보기」가 보인다.** 이 셋이 「공지(날짜가 있는 알림)」와 「권유 · 안내」를 가른다. 색(인주 · informative · warning · critical)은 더하지 않는다.
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 부품 | SEED `Callout tone=neutral`(`Callout.Root` · `Callout.Description` · `Callout.CloseButton`). 면 `--seed-color-bg-neutral-weak`(= 종이 약한 면) · 모서리 `--seed-radius-r3` · 좌우 `--seed-dimension-spacing-x-global-gutter` 안쪽 — 17-2 와 같다. 짜임은 17-2 의 「① 열기 버튼 ② 닫기」와 같다: ① **열기 버튼**(글 칸 + 「보기」를 한 덩어리로 · `flex: 1 1 0; min-width: 0` · 높이 = 띠 높이 · 중첩 버튼 없음) ② 닫기 `Callout.CloseButton`. 띠 전체(닫기 뺀 나머지)를 눌러 연다 — 「보기」는 **별도 버튼이 아니라 열기 버튼 안의 행동 말**이다(행동이 둘이 되지 않게) | 17-2 · usability:일관성 |
+| **구분 ① 테두리** | 면 위에 **1px 안쪽 선** `--seed-color-stroke-neutral-muted`(`box-shadow: inset 0 0 0 1px` — 높이를 키우지 않는다). 기존 띠 넷은 선이 없으므로 한눈에 갈린다. 눌려도 선은 그대로(눌림은 면만) | law:유사의 법칙(다른 뜻은 다르게) |
+| **구분 ② 글자** | 문장 `Callout.Description` `t3Regular` **`--seed-color-fg-neutral`**(먹, 종이 약한 면 위 14.4:1 — 17-2 의 muted 5.1:1 보다 한 단계 진하다). 굵게 하지 않는다. 위계: 방문 카드 이름(`t4Bold` 먹) > **변경 안내 띠(`t3Regular` 먹)** > 기존 보조 띠(`t3Regular` muted). 띠가 방문 목록보다 강해지지 않는다(굵기 · 크기 · 면 모두 아래) | usability:서비스 주도권 · ui-detail:F |
+| **구분 ③ 「보기」** | 문장 오른쪽 끝에 행동 말 「보기」(**문장과 별도 키** `policy-notice-open` — 문구는 ux-writer). 모양은 17-2 의 행동 말과 같다: `t3Regular` `--seed-color-fg-neutral` **밑줄만**(`Callout.Link` 의 SEED 기본 밑줄 · 굵기 변화 없음). 문장과 「보기」 사이 `--seed-dimension-x3`, 「보기」는 `flex: none` · 한 줄 · 줄바꿈 없음(`white-space: nowrap`), 세로 가운데. 글 칸(`flex: 1 1 0`)이 남은 폭을 쓰므로 문장이 두 줄이어도 「보기」는 같은 오른쪽 자리 | 17-2 · law:피츠의 법칙 |
+| 색 | 인주 `#B93901`(`--op-brand` 류) · informative · warning · critical · 채운 버튼 · 배지 · 아이콘 · 점 · 굵은 글 · 깜빡임 **없음**. 브랜드색은 도장 · 주 버튼 몫이고 공지에 쓰지 않는다. 위험색 아님 | 4절 금지 · 4-1 |
+| 높이 | 한 줄 `--seed-dimension-x12`(48) · 두 줄 52(위아래 `--seed-dimension-x2` + 글 2줄 36) — 17-2 와 같은 값. 최대 **두 줄**(세 줄이 되는 문구는 ux-writer 가 줄인다). 앱 CSS 로 Callout 안쪽 위아래 `--seed-dimension-x3_5` → `--seed-dimension-x2`, 왼쪽 `--seed-dimension-x3_5`, 오른쪽 0(닫기 영역이 끝까지). 360 에서 띠 328 − 왼쪽 14 − 간격 12 − 「보기」 약 26 − 닫기 48 = **글 칸 약 228** → 문장은 대개 두 줄(52). 줄바꿈 `keep-all` + `balance` | 17-2 · ui-detail:G |
+| 글 칸 · 「보기」 · 닫기 줄맞춤 | 글 칸 첫 글자의 왼쪽 `x` = 띠 왼쪽 + `--seed-dimension-x3_5`(기존 띠와 같은 시작선). 「보기」 · 닫기 영역은 띠 세로 가운데. 닫기의 보이는 X 의 가운데 `x` = 닫기 영역 가운데 | ui-detail:D |
+| 닫기 | 17-2 와 같다: 보이는 X 16(`--seed-dimension-x4`) `--seed-color-fg-neutral-muted` · **눌림 영역 48×48**(`--seed-dimension-x12` — SEED 기본 40 을 앱 CSS 로 키움) · 눌림 바탕 지름 `--seed-dimension-x9` 원 `--seed-color-bg-neutral-weak-pressed`(d1 켜짐 · d3 복귀) — **기존 띠 넷도 같은 원을 갖는다(17-2)**. 열기 버튼과 눌림 영역이 **겹치지 않는다**. 닫기 영역 가운데가 띠 오른쪽 끝에서 24 · 보이는 X 16(17-2 와 같음) | 13-6 · law:피츠의 법칙 |
+| 눌림 | 열기 버튼이 눌리는 동안 Root 에 `data-pressed` → 띠 면 `--seed-color-bg-neutral-weak-pressed`(d1 켜짐 · 복귀 d3 · `easing`, 6-10) — 문장과 「보기」가 같이 눌린 모습이다. 테두리 · 글색은 그대로. 키보드 초점은 열기 버튼 → 닫기 순서(SEED 기본 초점 모양) | 6-10 |
+| 접근성 | 열기 버튼에는 `aria-label` 을 따로 두지 않는다 — 문장 + 「보기」 글자가 이어 읽힌다(문장만 읽히고 행동이 없는 일 없음 · `policy-notice-open-label` 키는 쓰지 않는다). 닫기의 이름은 ux-writer 키. 띠는 `role=region` 이 아니라 일반 영역(소리 알림 · 자동 읽기 없음 — 열릴 때 끼어들지 않는다) | usability:접근성 |
+
+### 21-2. 자리 · 간격 · 함께 설 때 (④ 보조 띠 묶음의 맨 위쪽 — pc-137)
+| 항목 | 규칙 |
+|---|---|
+| 순서 | 본문 ①예시 띠 ②확인 필요 묶음 ③근처 진입 ④보조 띠 묶음 ⑤방문 목록. ④ 안에서 위 → 아래 **계정 지워짐 한 줄 > 변경 안내 띠 > 나머지 기존 띠 하나**(17-2 의 우선순위 함수 `pickBand` 가 정한 하나). 확인 필요 묶음보다 위로 올리지 않는다. **17-2 「한 번에 하나」의 고침**: 기존 넷 중 하나 + 변경 안내 띠(따로 한 줄)가 함께 설 수 있다. 변경 안내 띠는 `pickBand` 의 후보가 아니라 **따로 판단하는 자리**(`policy-notice-slot`)다 |
+| 간격 | ④ 묶음 위(앞 요소와) `--seed-dimension-x3`, 묶음 아래(방문 목록 앞)는 목록의 기존 위 여백 `--seed-dimension-x5` 그대로. **묶음 안 띠와 띠 사이 `--seed-dimension-x2`**(같은 묶음임을 보이는 좁은 간격 · 띠 두 개가 하나의 덩어리로 읽힌다). 띠 단독이면 위 x3 · 아래 x5 |
+| 리듬 확인 | 띠 높이(48/52) · 사이 8 · 위 12 · 아래 20 은 모두 4의 배수 — 앞뒤 요소와 같은 4px 격자. 닫아서 사라질 때 아래 요소가 올라오는 거리 = 띠 높이 + 위 간격(그 사이 간격은 함께 접힌다 — 간격이 남지 않는다) |
+| 서는 곳 | 목록이 보이는 전체 보기(home.policy-notice) · 빈 기록함 `empty`(home.policy-notice-empty) · `account-deleted-empty` · `logged-out-faint` — 빈 계열은 띠가 **화면 머리 줄 바로 아래 · 빈 그림과 안내 묶음 위**에 서고, 주 행동 `start-photo-pick` 은 그대로다. **빈 계열 폭 맞춤(pn-04)**: 띠와 빈 그림 아래 안내 한 줄 상자(`logged-out-faint-note` · `empty-kept-note` · 계정 지워짐 한 줄)는 **둘 다 x = `--seed-dimension-spacing-x-global-gutter`(360 에서 17) · 폭 = 화면 − 34**로 같다(17-2 「좌우 gutter 안쪽」 · 하단 「올리기」와 같은 선). 띠의 값(17 · 326)이 맞고 안내 상자의 x 20 · 폭 320 은 빈 그림 묶음 안쪽 여백이 더해진 어긋남이라 상자를 띠에 맞춘다. 안쪽 글 시작 = 상자 왼쪽 + 14. **서지 않는 곳**: 큰 로그아웃 안내 `logged-out` · 확인 필요 보기(`?view=needs-check`) · 예시 모드(`?demo=1`) · loading · error(저장 불가 안내가 더 급함) · 설정 · 다른 화면 |
+| 가림 금지 | 띠가 서도 **주 행동은 띠가 없을 때와 같은 자리 · 같은 크기**다(하단 고정 바 `upload-button` / `start-photo-pick` 은 안 움직이고, 띠는 본문 안이라 바를 가리지 않는다) |
+
+### 21-3. 접기 값 — 360×800 · 390×844 (pc-138 · pc-79 의 확장)
+| 항목 | 값 |
+|---|---|
+| 한 식 | **첫 방문 카드 아랫면 ≤ 화면 높이 − 하단 바 80** — 360×800 에서 **y ≤ 720**, 390×844 에서 **y ≤ 764**(바 80 = `--seed-dimension-x13` 52 + 위 `--seed-dimension-x3` 12 + 아래 `--seed-dimension-x4` 16, 17-2 와 같음). 변경 안내 띠가 서면 **52 + 위 간격 12 = 64**(한 줄이면 60)를 식에 더한다(띠 사이 8 포함) |
+| 접는 순서 | ① 기존 보조 띠를 **권유 띠 > 로그아웃 안내 > 올리지 못한 기록** 순(약한 것부터)으로 접는다 · **계정 지워짐 한 줄 · 변경 안내 띠는 접지 않는다**. ② 접을 기존 띠가 없는데도 식이 깨지면 **③ 근처 진입을 그 열기에서 접는다**(`display: none` — 닫은 것으로 세지 않는다 · 다음에 여유가 있으면 다시 선다) ③ 그래도 깨지면 **받아들인다** — 더 접지 않고 스크롤 한 번으로 첫 카드가 닿게 하며 측정한 높이를 build-log 에 적는다 |
+| 판단 시점 | 첫 그림 전 `useLayoutEffect` — 보였다 사라지는 깜빡임 없음 · 모션 없음. 목록이 도착한 뒤 · 창 크기가 바뀐 뒤 같은 식으로 다시 본다(이때 접히는 것은 d4 `exit`). 접힘은 「봤다」 표시를 남기지 않는다 |
+| 빈 계열 | `policy-notice-empty` · `account-deleted-empty` · `logged-out-faint` 에서는 **360×800 첫 화면 안에 `start-photo-pick` 전체가 있다**(아랫면 ≤ 800). 띠 + 다른 요소 때문에 밀리면 ③ 근처 진입(있다면) → 빈 그림 높이가 남은 높이 안에서 줄어든다(그림 `object-fit: contain`). 주 행동 버튼과 띠를 줄이지는 않는다 |
+
+### 21-4. 등장 · 닫힘 모션 (6절 기존 토큰만 · 새 시간 단계 없음)
+| 동작 | 값 | 근거 |
+|---|---|---|
+| 처음 나타남 | **모션 없음** — 기록함이 그려진 첫 그림에 이미 서 있다(자리 `policy-notice-slot` 을 처음부터 잡아 목록이 밀리지 않는다 · 목록 응답과 같은 시점에 판단). 깜빡임 · 뒤늦게 올라옴 금지 | 17-2 · 6-7 ⑤ |
+| 닫기 | 투명도 **d2 100ms · `--seed-timing-function-exit`** → 높이(위 간격 · 아래 8 간격 포함) 접힘 **d4 200ms · `exit`**, 접히는 동안 누름을 받지 않는다. 목록이 같은 d4 로 올라온다(한 동작에 움직이는 덩어리는 이 접힘 하나 — 6-11). 초점은 접힌 자리 다음 요소(화면 제목 줄)로 옮긴다 | 6-3 · 6-8 · 6-11 |
+| 「보기」(열기) | 읽은 것으로 **저장만** 하고 화면 상태는 바꾸지 않는다(떠나는 화면이 움직이지 않는다) — 화면 전환(들어가기 d5)이 덮는다. 돌아온 기록함은 **첫 그림부터 띠가 없다**(모션 없음) | 6-4 · 6-7 |
+| 기간 끝 · 시각 경과 | 열려 있는 동안 날짜가 바뀌어도 그 자리에서 사라지지 않는다(다음에 기록함을 열 때 다시 계산 — 목록이 갑자기 올라오지 않는다) | usability:예측가능성 |
+| **움직임 줄이기** (`prefers-reduced-motion: reduce`) | 높이 접힘은 **즉시**(크기 변화를 끈다), 투명도 d2 페이드는 남긴다. 눌림 바탕 색은 즉시 | 6-14 |
+| 저장 실패 | 닫아도 저장이 안 되면 오류 안내 없이 **그 열기 동안만** 접혀 있다(F21-c). 모션 · 문구 모두 평소 닫기와 같다 | F21-c |
+
+### 21-5. 설정 처리방침 줄 보조 문구 `policy-notice-hint` (settings.policy-notice)
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 부품 | 기존 `privacy-row`(SEED `ListItem` — `ListContent` 안 `ListTitle` + **`ListDetail`**) 한 줄 안에 둔다 — **줄 밖 별도 요소가 아니다**(눌림이 라벨과 보조 문구에 함께 걸린다). 약관 건이 생기면 `terms-row` 에 같은 모양(F22) | 13-10 · law:유사의 법칙 |
+| 글자 · 색 | 라벨 `t4Regular` `--seed-color-fg-neutral`(기존 그대로 · 흐리게 하지 않는다) → 보조 문구 `t3Regular` **`--seed-color-fg-neutral-muted`**(`ListDetail`) — 라벨 · 보조 문구 모두 먹 위계 아래 한 단계. 대비 **4.5:1 이상**(페이지 면 위 muted — measure 로 확인, 17-2 와 같은 색) · 색 강조 · 굵게 · 배지 · 점 없음. 날짜 숫자는 `font-variant-numeric: tabular-nums` | ui-detail:A · usability:접근성 |
+| 간격 · 높이 | 라벨 ↔ 보조 문구 **정확히 `--seed-dimension-x1`(4)**(SEED `ListDetail` 기본 여백에 앱 CSS 여백을 더하지 않는다 — 둘 중 하나만 · 실측 6 은 어긋남 pn-02, 줄 높이 약 68). 줄 높이 = 내용 + 위아래 `--seed-dimension-x3`(12), **최소 `--seed-dimension-x14`**(56 — 기존 줄 48 에 한 줄(18) + 4 를 더해도 4의 배수로 맞춤). 보조 문구는 **한 줄**(`white-space: nowrap`이 아니라 한 줄에 들어가는 문구를 ux-writer 가 쓴다 — 360 에서 글 칸 ≈ 360 − 32 − 오른쪽 `›` 영역). 줄 사이 구분선 · 앞 구역과 간격은 정보 구역의 기존 값(13-10)을 그대로 | 13-10 · ui-detail:B·C |
+| 줄맞춤 | 라벨 · 보조 문구의 왼쪽 `x` 가 같고(= `--seed-dimension-spacing-x-global-gutter`), 오른쪽 `›`(`--seed-color-fg-neutral-subtle`)는 줄 세로 가운데 · 기존 줄과 같은 `x`. 보조 문구가 있어도 `›` 가 위로 쏠리지 않는다 | ui-detail:D |
+| 눌림 | 줄 전체가 하나로 눌린다 — 기존 `ListItem` 눌림(6-10)을 그대로(보조 문구만 따로 눌리지 않는다). 높이 56 이 모두 눌림 영역 | ui-detail:H |
+| 다른 줄과의 구분 | 보조 문구가 있는 줄은 이 줄 하나뿐이라 줄 높이가 달라진다 — **의도된 차이**(날짜 알림). 기간 밖에는 보조 문구가 없고 줄은 기존 48 이다. 정보 구역의 다른 줄(`terms-row` · `contact-row` · `version-row`)은 그대로 | usability:일관성 |
+
+### 21-6. 처리방침 「바뀌는 점」 요약 상자 `policy-change-summary` (policy-document.notice — 20-20 · 12-4 와 같은 상자)
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 자리 | 문서 제목(`t7Bold`) → 시행일 줄(`t3Regular` muted, 제목과 `--seed-dimension-x1`) → **요약 상자**(시행일 줄 아래 `--seed-dimension-x3`) → `Divider`(상자 아래 `--seed-dimension-x3`) → 목차 Accordion. **순서: 요약 → 구분선 → 목차**(기간 밖 default 의 제목 → 시행일 → 구분선 → 목차 골격과 같고 상자만 시행일 줄과 구분선 사이에 낀다). 기간 밖에는 상자가 없고 위 순서가 기존 그대로다 | 13-10 |
+| 부품 | SEED `Callout tone=neutral` — 면 `--seed-color-bg-neutral-weak` · 모서리 `--seed-radius-r3` · 좌우 `--seed-dimension-spacing-x-global-gutter` · **아이콘 없음 · 닫기 없음 · 눌리지 않음**(읽기 글 — `›` · 눌림 면 없음) = 20-20 의 상자와 **같은 모양 · 같은 값**. 띠(21-1)와 달리 테두리를 두지 않는다(상자는 읽을 글이고 띠는 알림이다) | 12-4 · 20-20 · ui-detail:H |
+| 짜임 · 글자 (위계 제목 > lead > 항목 > 끝 안내) | ① **제목** `Callout.Title` **`t4Bold`** `--seed-color-fg-neutral`(문구는 「바뀌는 점」 취지) → ② 아래 `--seed-dimension-x1`(4) **lead 줄**(`policy-change-lead-*` 「{date}부터 이렇게 바뀌어요」 — 제목에 붙는 보조 줄) `t3Regular` **`--seed-color-fg-neutral-muted`**(종이 약한 면 위 5.1:1 ≥ 4.5) → ③ lead 아래 **`--seed-dimension-x3`(12)** 띄우고 **변경 항목들** `t3Regular` `--seed-color-fg-neutral`(먹) — 항목은 **왼쪽 `--seed-dimension-x3`(12) 들여쓴다**(제목 · lead 의 시작선보다 12 안쪽 · 점 · 번호 없음), **항목 사이 `--seed-dimension-x2`**(13-10 목록 간격과 같음) → ④ **끝 안내**(바뀌기 전 처리방침은 문의처로 요청 · 「그날 전까지는 지금 처리방침이 적용돼요」) 위 `--seed-dimension-x3` 띄우고 `--seed-color-fg-neutral-muted`, **들여쓰기 없음**(제목 시작선). 한눈에 갈림: 제목 · lead 는 4 간격으로 한 묶음, 항목은 12 떨어져 들여써서 따로 선 목록, 끝 안내는 12 떨어진 약한 글. lead 가 항목 사이 8 간격이 아니라 4 · 12 라 첫 항목으로 읽히지 않는다. 글은 20-20 의 muted 가 아니라 먹이다(항목) — 요약은 이 화면의 **읽을 내용**이고 본문(`t4Regular` 먹)보다 한 단계 작은 `t3` 로 위계를 낮춘다. 문장 단위 줄(`Sentences` 20-20) 또는 짧은 목록 | 20-20 · ui-detail:A·G · law:근접의 법칙 |
+| 줄 · 폭 | `keep-all` + `pretty`(13-10), 최대 항목 한 개 두 줄 · 상자 전체 360×800 에서 **첫 화면 안에 목차 머리까지 보이게**(높이 숫자 목표 대신 아래 조건으로 판정: ⓐ 목차 머리(윗면)가 360×800 · 390×844 첫 화면 안 ⓑ 항목은 각 최대 두 줄 ⓒ 끝 안내 두 줄 이내 ⓓ 문장 가운데 꺾임 피함 — 문구 몫(ux-writer). 근거 실측: 360 은 시행 전 상자 217 · 목차 윗면 367, 390 은 목차 윗면 375 — 모두 첫 화면 안. 조건을 넘으면 ux-writer 가 줄인다) | pyramid-3 |
+| 시행 전 · 뒤 | 같은 상자 · 같은 값이고 말만 다르다(시행 전 「○월 ○일부터 이렇게 바뀌어요」 · 시행 뒤 「바뀌었어요」 — F21-b · pc-141). 상자 높이가 달라져도 요소 · 간격은 그대로 | F21 |
+
+### 21-7. 변경 건 데이터 · 시행일 한 곳 · 보이는 기간 (구현은 한 파일 · 한 함수 — 앱 · 가짜 응답 · 문서가 같은 값을 읽는다)
+**변경 건 한 건의 구조** (코드 한 곳, 제안 파일 `src/lib/policy-notices.ts` — 이름은 구현이 정한다):
+| 칸 | 값 | 설명 |
+|---|---|---|
+| `id` | 문자열(예 `privacy-2026-12`) | 변경 건 하나의 이름. **새 건은 새 id** — 앞 건을 닫은 브라우저에도 띠가 다시 선다. 닫음 저장 키 = `policy-notice-seen:` + id(브라우저 설정값 · 기록이 아니라 삭제가 지우지 않는다 · F21 규칙) |
+| `document` | `privacy` \| `terms` | 대상 문서. 띠 「보기」 · 설정 줄 · 요약 상자가 이 값을 따라 문서를 고른다 |
+| `effectiveDate` | `YYYY-MM-DD`(한국 날짜) | **시행일 — 이 한 칸이 날짜의 유일한 출처다.** 처리방침 문서의 시행일 줄 · 띠 · 설정 보조 문구 · 요약 · build-log 배포 전 확인이 모두 여기서 나온다(문서 본문에 날짜를 따로 적지 않는다). 시행일 = **띠 배포일 + 7일**(pc-142) — 배포가 미뤄지면 이 한 칸만 고친다(공지 시작일도 함께 밀림) |
+| `noticeDays` | `7` \| `30` | 공지 일수(불리한 변경은 30 · 법률 판단은 범위 밖 — 이번 건 7) |
+| `copyKey` | content.json 키 묶음 이름 | 띠 · 보조 문구 · 요약의 문구 키(문구 자체는 content.json — ux-writer) |
+**날짜 값 (모두 한국 시각 Asia/Seoul 의 달력 날짜 — 기기 시간대와 무관)**
+| 값 | 식 |
+|---|---|
+| 오늘 | `nowKst()` 한 함수 — `Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' })` 로 `YYYY-MM-DD` 를 만든다. 캡처 픽스처의 고정 시계(`before-effective` · `after-effective`)도 이 함수 하나만 바꾼다 |
+| 공지 시작일 | `effectiveDate − noticeDays`(날짜 계산 — 시각을 섞지 않는다) |
+| 보이는 기간 끝 | `effectiveDate + 7`(상수 `NOTICE_AFTER_DAYS = 7` 한 곳 · **포함**) |
+| 단계 | 오늘 < 공지 시작일 → **없음** · 공지 시작일 ≤ 오늘 < `effectiveDate` → **`before-effective`** · `effectiveDate` ≤ 오늘 ≤ 보이는 기간 끝 → **`after-effective`** · 오늘 > 보이는 기간 끝 → **없음**(닫지 않았어도 띠 · 보조 문구 · 요약이 모두 사라진다 — 한국 시각 0시에 맞춰 다음에 화면을 열 때) |
+| 대상 건 고르기(pc-140) | 띠: **접지 않은** 건 중 아직 시행되지 않은 건의 시행일이 가장 이른 건 → 없으면 시행된 건 중 시행일이 가장 늦은 건. 설정 보조 문구 · 문서 요약: 같은 문서의 건 중 같은 규칙의 한 건(접음과 무관) |
+| 화면에 쓰는 날짜 말 | 「○월 ○일」 — `effectiveDate` 의 월 · 일만(연도 생략 · 앞 0 없음) · 코드에서 문구 키에 값으로 채운다(`{date}`). 한글 · 통화 · 퍼센트를 코드에 직접 쓰지 않는다(`lint-code-copy`) |
+**배포 전 확인(코디네이터 · 배포 허락 직전)**: 배포 예정일(한국 시각)로 `effectiveDate ≥ 배포일 + 7` 인지 데이터 한 칸을 대조하고 다르면 그 한 칸만 고친다.
+
+### 21-8. 상태 구성 (seed-map 과 같음) · 확인(measure) 항목
+| 화면 · 상태 | 새로 서는 요소 | 바탕 |
+|---|---|---|
+| home.`policy-notice` | `policy-notice-band` · `policy-notice-open` · `policy-notice-dismiss` (21-1 ~ 21-4) | home.default 와 같고 위에 띠 |
+| home.`policy-notice-empty` | 같은 세 요소 | home.empty 와 같고 위에 띠 |
+| settings.`policy-notice` | `policy-notice-hint`(`privacy-row` 안 `ListDetail`) | settings.default |
+| policy-document.`notice` | `policy-change-summary` · `policy-change-title` · `policy-change-item` · `policy-change-footnote` | policy-document.default |
+- **문구 키 연결 (seed-map contentKey · ux-writer 실제 키 기준, 2026-12-02)**: 화면 공통 요소(지도 · 검색 · 설정 · 월 머리 · 올리기 · 계정 지워짐 띠 · 설정 줄 · 문서 목차 · 조항)는 바탕 상태(home.default · home.empty · settings.default · policy-document.default)의 키를 가리킨다. 새 요소만 자기 상태 키: 띠 문장 `policy-notice-text-before/-after/-terms-before/-terms-after` · `policy-notice-open`(열기 버튼 `aria-label` 없음 — 문장 + 「보기」 이어 읽기 · `-open-label` 키는 지운다) · `policy-notice-dismiss` · 설정 `policy-notice-hint-before/-after` · 요약 `policy-change-lead-before/-after`(머리 아래 한 줄) · `policy-change-item-1~3` · `policy-change-current-before` · `policy-change-request-before/-after`. 날짜 값은 `common.format.date-full`.
+- **확인(measure)** (구현 뒤 `design/04-build/evidence/` · 360×800 · 390×844 둘 다 · 픽스처 `before-effective` · `after-effective`): ⓐ 띠 높이 48/52 · 위 간격 12 · 띠 사이 8 · 아래 20(목록 앞) ⓑ 띠 글 대비 ≥ 4.5(먹 14.4 어림) · 설정 보조 문구 대비 ≥ 4.5 · 닫기 X 대비 ≥ 3 ⓒ 열기 · 닫기 눌림 영역 ≥ 48×48 이고 서로 겹치지 않음 ⓓ 「보기」 오른쪽 끝 x 와 닫기 영역 왼쪽 끝 x 사이 간격 = 0(닫기 영역 가운데가 끝에서 24 · 보이는 X 16) · 글 첫 글자 x = 띠 왼쪽 + 14 ⓔ 360 조합 `before-effective-stack` · `before-effective-no-fold` · 빈 계열 3종에서 첫 방문 카드 아랫면 ≤ 720 (또는 접는 순서 ③ 의 측정 높이를 build-log 에) · `start-photo-pick` 전체가 첫 화면 안 ⓕ 설정 줄 높이 ≥ 56 · 라벨 · 보조 문구 왼쪽 x 같음 · `›` 가 줄 세로 가운데 ⓖ 요약 상자: 목차 머리 윗면 y < 첫 화면 높이(800 · 844) · 항목 줄 수 ≤ 2 · 끝 안내 줄 수 ≤ 2 · 위 · 아래(구분선) 간격 12 · 제목 → lead 4 · lead → 첫 항목 12 · 항목 들여쓰기 12 · 항목 사이 8 · 끝 안내 위 12 · lead 대비 ≥ 4.5 · 상자 안 좌우 안쪽 여백이 12-4 상자와 같음 ⓗ 움직임 줄이기에서 띠 닫기 접힘이 즉시 · 페이드만 남음 ⓘ 띠 · 보조 문구 · 요약의 날짜가 `effectiveDate` 와 모두 같음.
+
+### 21-9. 사용자 확인이 필요한 값 · 변경 기록 (rules-builder 2026-12-02)
+- 확인 요청(visual-spec `uncataloged` 에 pending 으로 올림): ① 변경 안내 띠의 구분 셋(테두리 1px · 글 먹 · 「보기」 밑줄) ② 설정 줄 최소 높이 56 ③ 요약 상자 글 먹(20-20 의 muted 와 다름 — 읽을 내용이라서).
+- 변경: 17-2 「한 번에 하나」는 「기존 넷 중 하나 + 변경 안내 띠」로 읽는다(21-2). 다른 절의 값은 바꾸지 않았다. `src/preview/` · `status` 변경 없음(draft/confirmed 표시는 사용자 몫 — 이 절을 더한 뒤 G3 재승인이 필요하다).

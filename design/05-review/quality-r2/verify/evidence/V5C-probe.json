@@ -1,0 +1,1487 @@
+{
+ "mobile": {
+  "placeDetailName0": {
+   "x": 17,
+   "y": 311,
+   "w": 356,
+   "h": 27,
+   "bottom": 338
+  },
+  "placeDetail": [
+   {
+    "y": 0,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   },
+   {
+    "y": 150,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   },
+   {
+    "y": 200,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   },
+   {
+    "y": 230,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   },
+   {
+    "y": 260,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   },
+   {
+    "y": 290,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   },
+   {
+    "y": 320,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   },
+   {
+    "y": 400,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 25,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 311,
+     "w": 356,
+     "h": 27,
+     "bottom": 338
+    }
+   }
+  ],
+  "placeDetailEnd": {
+   "past": "false",
+   "scrolled": "false",
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 56,
+    "right": 389
+   },
+   "icon": {
+    "x": 25,
+    "y": 16,
+    "w": 24,
+    "h": 24,
+    "right": 49
+   },
+   "lastIcon": null,
+   "title": null,
+   "bgOpacity": "0",
+   "circleBg": "rgb(255, 253, 248)",
+   "scrollY": 0,
+   "maxScroll": 0
+  },
+  "placeDetailEndName": {
+   "x": 17,
+   "y": 311,
+   "w": 356,
+   "h": 27,
+   "bottom": 338
+  },
+  "placeDetailErrs": [],
+  "policy-default": {
+   "top": {
+    "past": "false",
+    "scrolled": "false",
+    "bar": {
+     "x": 1,
+     "y": 0,
+     "w": 388,
+     "h": 56,
+     "right": 389
+    },
+    "icon": {
+     "x": 17,
+     "y": 16,
+     "w": 24,
+     "h": 24,
+     "right": 41
+    },
+    "lastIcon": null,
+    "title": null,
+    "bgOpacity": null,
+    "circleBg": "rgba(0, 0, 0, 0)",
+    "scrollY": 0,
+    "maxScroll": 2647
+   },
+   "punctLineStarts": [
+    {
+     "ch": "·",
+     "ctx": "그인 제공자(카카오·Apple·Goo"
+    }
+   ],
+   "tocItems": 12,
+   "afterToc5": {
+    "sec": {
+     "x": 17,
+     "y": 64,
+     "w": 356,
+     "h": 258,
+     "bottom": 322
+    },
+    "tb": {
+     "past": "false",
+     "scrolled": "true",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 17,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 41
+     },
+     "lastIcon": null,
+     "title": {
+      "x": 57,
+      "y": 17,
+      "w": 133.6,
+      "h": 22,
+      "right": 190.6,
+      "text": "개인정보 처리방침",
+      "opacity": "1"
+     },
+     "bgOpacity": null,
+     "circleBg": "rgba(0, 0, 0, 0)",
+     "scrollY": 2103,
+     "maxScroll": 3223
+    }
+   },
+   "scroll": [
+    {
+     "y": 0,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 68,
+      "bottom": 95
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 20,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 48,
+      "bottom": 75
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 40,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 28,
+      "bottom": 55
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 60,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 8,
+      "bottom": 35
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 80,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -12,
+      "bottom": 15
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 120,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -52,
+      "bottom": -25
+     },
+     "barBottom": 56
+    }
+   ],
+   "afterBackToTop": 0,
+   "errs": []
+  },
+  "policy-terms": {
+   "top": {
+    "past": "false",
+    "scrolled": "false",
+    "bar": {
+     "x": 1,
+     "y": 0,
+     "w": 388,
+     "h": 56,
+     "right": 389
+    },
+    "icon": {
+     "x": 17,
+     "y": 16,
+     "w": 24,
+     "h": 24,
+     "right": 41
+    },
+    "lastIcon": null,
+    "title": null,
+    "bgOpacity": null,
+    "circleBg": "rgba(0, 0, 0, 0)",
+    "scrollY": 0,
+    "maxScroll": 1781
+   },
+   "punctLineStarts": [],
+   "tocItems": 10,
+   "afterToc5": {
+    "sec": {
+     "x": 17,
+     "y": 64,
+     "w": 356,
+     "h": 230,
+     "bottom": 294
+    },
+    "tb": {
+     "past": "false",
+     "scrolled": "true",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 388,
+      "h": 56,
+      "right": 389
+     },
+     "icon": {
+      "x": 17,
+      "y": 16,
+      "w": 24,
+      "h": 24,
+      "right": 41
+     },
+     "lastIcon": null,
+     "title": {
+      "x": 57,
+      "y": 17,
+      "w": 64,
+      "h": 22,
+      "right": 121,
+      "text": "이용약관",
+      "opacity": "1"
+     },
+     "bgOpacity": null,
+     "circleBg": "rgba(0, 0, 0, 0)",
+     "scrollY": 1649,
+     "maxScroll": 2261
+    }
+   },
+   "scroll": [
+    {
+     "y": 0,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 68,
+      "bottom": 95
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 20,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 48,
+      "bottom": 75
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 40,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 28,
+      "bottom": 55
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 60,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 8,
+      "bottom": 35
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 80,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -12,
+      "bottom": 15
+     },
+     "barBottom": 56
+    },
+    {
+     "y": 120,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -52,
+      "bottom": -25
+     },
+     "barBottom": 56
+    }
+   ],
+   "afterBackToTop": 0,
+   "errs": []
+  },
+  "search-default": {
+   "viewportH": 480,
+   "field0": {
+    "x": 63,
+    "y": 56,
+    "w": 310,
+    "h": 52,
+    "bottom": 108
+   },
+   "fieldAfterScroll300": {
+    "x": 63,
+    "y": 56,
+    "w": 310,
+    "h": 52,
+    "bottom": 108
+   },
+   "scrollY": 67,
+   "maxScroll": 67,
+   "barRect": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 116,
+    "right": 389
+   },
+   "scrolled": "true"
+  },
+  "search-results": {
+   "viewportH": 480,
+   "field0": {
+    "x": 63,
+    "y": 56,
+    "w": 310,
+    "h": 52,
+    "bottom": 108
+   },
+   "fieldAfterScroll300": {
+    "x": 63,
+    "y": 56,
+    "w": 310,
+    "h": 52,
+    "bottom": 108
+   },
+   "scrollY": 258,
+   "maxScroll": 258,
+   "barRect": {
+    "x": 1,
+    "y": 0,
+    "w": 388,
+    "h": 116,
+    "right": 389
+   },
+   "scrolled": "true"
+  },
+  "settingsScroll": [
+   {
+    "y": 0,
+    "actualY": 0,
+    "past": "false",
+    "title": null,
+    "opacity": null,
+    "barBottom": 56
+   },
+   {
+    "y": 20,
+    "actualY": 20,
+    "past": "false",
+    "title": null,
+    "opacity": null,
+    "barBottom": 56
+   },
+   {
+    "y": 40,
+    "actualY": 40,
+    "past": "false",
+    "title": "설정",
+    "opacity": "1",
+    "barBottom": 56
+   },
+   {
+    "y": 60,
+    "actualY": 60,
+    "past": "false",
+    "title": "설정",
+    "opacity": "1",
+    "barBottom": 56
+   },
+   {
+    "y": 80,
+    "actualY": 80,
+    "past": "false",
+    "title": "설정",
+    "opacity": "1",
+    "barBottom": 56
+   }
+  ],
+  "login": {
+   "url": "http://localhost:5279/login",
+   "settingsExportButtons": 1,
+   "topbar": {
+    "past": "false",
+    "scrolled": "false",
+    "bar": {
+     "x": 1,
+     "y": 0,
+     "w": 388,
+     "h": 56,
+     "right": 389
+    },
+    "icon": {
+     "x": 17,
+     "y": 16,
+     "w": 24,
+     "h": 24,
+     "right": 41
+    },
+    "lastIcon": null,
+    "title": null,
+    "bgOpacity": null,
+    "circleBg": "rgba(0, 0, 0, 0)",
+    "scrollY": 0,
+    "maxScroll": 359
+   }
+  },
+  "loginClosed": {
+   "url": "http://localhost:5279/settings?state=default",
+   "settingsExportButtons": 1
+  },
+  "exportFail": {
+   "toast": "내보내지 못했어요. 다시 시도해 주세요",
+   "rect": {
+    "x": 16,
+    "y": 744,
+    "w": 358,
+    "h": 44,
+    "bottom": 788
+   }
+  },
+  "settingsErrs": []
+ },
+ "mobile-min": {
+  "placeDetailName0": {
+   "x": 17,
+   "y": 243.8,
+   "w": 326,
+   "h": 27,
+   "bottom": 270.8
+  },
+  "placeDetail": [
+   {
+    "y": 0,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   },
+   {
+    "y": 150,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   },
+   {
+    "y": 200,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   },
+   {
+    "y": 230,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   },
+   {
+    "y": 260,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   },
+   {
+    "y": 290,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   },
+   {
+    "y": 320,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   },
+   {
+    "y": 400,
+    "actualY": 0,
+    "tb": {
+     "past": "false",
+     "scrolled": "false",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 25,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 49
+     },
+     "lastIcon": null,
+     "title": null,
+     "bgOpacity": "0",
+     "circleBg": "rgb(255, 253, 248)",
+     "scrollY": 0,
+     "maxScroll": 0
+    },
+    "name": {
+     "x": 17,
+     "y": 243.8,
+     "w": 326,
+     "h": 27,
+     "bottom": 270.8
+    }
+   }
+  ],
+  "placeDetailEnd": {
+   "past": "false",
+   "scrolled": "false",
+   "bar": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 48,
+    "right": 359
+   },
+   "icon": {
+    "x": 25,
+    "y": 12,
+    "w": 24,
+    "h": 24,
+    "right": 49
+   },
+   "lastIcon": null,
+   "title": null,
+   "bgOpacity": "0",
+   "circleBg": "rgb(255, 253, 248)",
+   "scrollY": 0,
+   "maxScroll": 0
+  },
+  "placeDetailEndName": {
+   "x": 17,
+   "y": 243.8,
+   "w": 326,
+   "h": 27,
+   "bottom": 270.8
+  },
+  "placeDetailErrs": [],
+  "policy-default": {
+   "top": {
+    "past": "false",
+    "scrolled": "false",
+    "bar": {
+     "x": 1,
+     "y": 0,
+     "w": 358,
+     "h": 48,
+     "right": 359
+    },
+    "icon": {
+     "x": 17,
+     "y": 12,
+     "w": 24,
+     "h": 24,
+     "right": 41
+    },
+    "lastIcon": null,
+    "title": null,
+    "bgOpacity": null,
+    "circleBg": "rgba(0, 0, 0, 0)",
+    "scrollY": 0,
+    "maxScroll": 2835
+   },
+   "punctLineStarts": [],
+   "tocItems": 12,
+   "afterToc5": {
+    "sec": {
+     "x": 17,
+     "y": 64,
+     "w": 326,
+     "h": 277,
+     "bottom": 341
+    },
+    "tb": {
+     "past": "false",
+     "scrolled": "true",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 17,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 41
+     },
+     "lastIcon": null,
+     "title": {
+      "x": 57,
+      "y": 13,
+      "w": 133.6,
+      "h": 22,
+      "right": 190.6,
+      "text": "개인정보 처리방침",
+      "opacity": "1"
+     },
+     "bgOpacity": null,
+     "circleBg": "rgba(0, 0, 0, 0)",
+     "scrollY": 2171,
+     "maxScroll": 3411
+    }
+   },
+   "scroll": [
+    {
+     "y": 0,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 60,
+      "bottom": 87
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 20,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 40,
+      "bottom": 67
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 40,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 20,
+      "bottom": 47
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 60,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 0,
+      "bottom": 27
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 80,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -20,
+      "bottom": 7
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 120,
+     "past": "false",
+     "title": "개인정보 처리방침",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -60,
+      "bottom": -33
+     },
+     "barBottom": 48
+    }
+   ],
+   "afterBackToTop": 0,
+   "errs": []
+  },
+  "policy-terms": {
+   "top": {
+    "past": "false",
+    "scrolled": "false",
+    "bar": {
+     "x": 1,
+     "y": 0,
+     "w": 358,
+     "h": 48,
+     "right": 359
+    },
+    "icon": {
+     "x": 17,
+     "y": 12,
+     "w": 24,
+     "h": 24,
+     "right": 41
+    },
+    "lastIcon": null,
+    "title": null,
+    "bgOpacity": null,
+    "circleBg": "rgba(0, 0, 0, 0)",
+    "scrollY": 0,
+    "maxScroll": 1912
+   },
+   "punctLineStarts": [],
+   "tocItems": 10,
+   "afterToc5": {
+    "sec": {
+     "x": 17,
+     "y": 64,
+     "w": 326,
+     "h": 230,
+     "bottom": 294
+    },
+    "tb": {
+     "past": "false",
+     "scrolled": "true",
+     "bar": {
+      "x": 1,
+      "y": 0,
+      "w": 358,
+      "h": 48,
+      "right": 359
+     },
+     "icon": {
+      "x": 17,
+      "y": 12,
+      "w": 24,
+      "h": 24,
+      "right": 41
+     },
+     "lastIcon": null,
+     "title": {
+      "x": 57,
+      "y": 13,
+      "w": 64,
+      "h": 22,
+      "right": 121,
+      "text": "이용약관",
+      "opacity": "1"
+     },
+     "bgOpacity": null,
+     "circleBg": "rgba(0, 0, 0, 0)",
+     "scrollY": 1679,
+     "maxScroll": 2392
+    }
+   },
+   "scroll": [
+    {
+     "y": 0,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 60,
+      "bottom": 87
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 20,
+     "past": "false",
+     "title": null,
+     "titleOpacity": null,
+     "docTitle": {
+      "top": 40,
+      "bottom": 67
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 40,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 20,
+      "bottom": 47
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 60,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": 0,
+      "bottom": 27
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 80,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -20,
+      "bottom": 7
+     },
+     "barBottom": 48
+    },
+    {
+     "y": 120,
+     "past": "false",
+     "title": "이용약관",
+     "titleOpacity": "1",
+     "docTitle": {
+      "top": -60,
+      "bottom": -33
+     },
+     "barBottom": 48
+    }
+   ],
+   "afterBackToTop": 0,
+   "errs": []
+  },
+  "search-default": {
+   "viewportH": 480,
+   "field0": {
+    "x": 63,
+    "y": 48,
+    "w": 280,
+    "h": 52,
+    "bottom": 100
+   },
+   "fieldAfterScroll300": {
+    "x": 63,
+    "y": 48,
+    "w": 280,
+    "h": 52,
+    "bottom": 100
+   },
+   "scrollY": 59,
+   "maxScroll": 59,
+   "barRect": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 108,
+    "right": 359
+   },
+   "scrolled": "true"
+  },
+  "search-results": {
+   "viewportH": 480,
+   "field0": {
+    "x": 63,
+    "y": 48,
+    "w": 280,
+    "h": 52,
+    "bottom": 100
+   },
+   "fieldAfterScroll300": {
+    "x": 63,
+    "y": 48,
+    "w": 280,
+    "h": 52,
+    "bottom": 100
+   },
+   "scrollY": 250,
+   "maxScroll": 250,
+   "barRect": {
+    "x": 1,
+    "y": 0,
+    "w": 358,
+    "h": 108,
+    "right": 359
+   },
+   "scrolled": "true"
+  },
+  "settingsScroll": [
+   {
+    "y": 0,
+    "actualY": 0,
+    "past": "false",
+    "title": null,
+    "opacity": null,
+    "barBottom": 48
+   },
+   {
+    "y": 20,
+    "actualY": 20,
+    "past": "false",
+    "title": null,
+    "opacity": null,
+    "barBottom": 48
+   },
+   {
+    "y": 40,
+    "actualY": 40,
+    "past": "false",
+    "title": "설정",
+    "opacity": "1",
+    "barBottom": 48
+   },
+   {
+    "y": 60,
+    "actualY": 60,
+    "past": "false",
+    "title": "설정",
+    "opacity": "1",
+    "barBottom": 48
+   },
+   {
+    "y": 80,
+    "actualY": 80,
+    "past": "false",
+    "title": "설정",
+    "opacity": "1",
+    "barBottom": 48
+   }
+  ],
+  "login": {
+   "url": "http://localhost:5279/login",
+   "settingsExportButtons": 1,
+   "topbar": {
+    "past": "false",
+    "scrolled": "false",
+    "bar": {
+     "x": 1,
+     "y": 0,
+     "w": 358,
+     "h": 48,
+     "right": 359
+    },
+    "icon": {
+     "x": 17,
+     "y": 12,
+     "w": 24,
+     "h": 24,
+     "right": 41
+    },
+    "lastIcon": null,
+    "title": null,
+    "bgOpacity": null,
+    "circleBg": "rgba(0, 0, 0, 0)",
+    "scrollY": 0,
+    "maxScroll": 395
+   }
+  },
+  "loginClosed": {
+   "url": "http://localhost:5279/settings?state=default",
+   "settingsExportButtons": 1
+  },
+  "exportFail": {
+   "toast": "내보내지 못했어요. 다시 시도해 주세요",
+   "rect": {
+    "x": 16,
+    "y": 700,
+    "w": 328,
+    "h": 44,
+    "bottom": 744
+   }
+  },
+  "settingsErrs": []
+ }
+}
