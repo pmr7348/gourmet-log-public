@@ -1053,3 +1053,94 @@ html[data-modal-clip] #root {
   /* 면(bg-neutral-weak)이 고지를 구분하므로 글은 한 단 낮춘다 — 규칙 20-20 · f8-05 (면 위 대비 4.5:1 이상) */
   color: var(--seed-color-fg-neutral-muted);
 }
+
+/* ── 방문 상세 · 사진 자리 접기 · 「사진 추가」(design-rules 17-6) ─────────────────
+   사진 칸(photo-area) 하나가 접힌 자리(photo-fold)와 큰 사진(photo-area__photo)을 같은 자리에 둔다.
+   접힌 자리는 상단 바 아랫면 바로 아래 첫 요소 — 바가 본문 위에 겹쳐 서므로 바 높이만큼 윗 여백을 갖는다. 사진이 펼쳐질 자리와 같아 위치가 어긋나지 않는다 */
+.photo-area {
+  position: relative;
+  flex: none; /* 본문 틀이 세로 flex 라 overflow 를 켜면 칸이 0 으로 줄어든다 */
+}
+/* 접힌 자리 보이는 마지막 요소(눌림 상자) 아랫면 → 식당 이름 묶음 x3 — 제목 묶음 윗 여백 x5 에서 x2 를 덜어 낸다. 사진이 펼쳐지는 동안 이 간격도 같이 0 으로 간다 */
+.photo-area[data-gap="fold"] {
+  margin-bottom: calc(var(--seed-dimension-x2) * -1);
+}
+.photo-area[data-animating] {
+  overflow: hidden;
+}
+.photo-area [data-abs] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.photo-fold {
+  position: relative;
+  z-index: 1; /* 아래 제목 묶음(윗 여백이 눌림 상자 아래쪽과 겹친다) 위에 서서 눌림 영역 48 이 온전히 눌린다 — 바 자리(윗 여백)는 눌림을 통과시킨다 */
+  pointer-events: none;
+  box-sizing: border-box;
+  padding-top: calc(var(--seed-dimension-x14) + var(--seed-safe-area-top, 0px));
+}
+@media (max-width: 389px) {
+  .photo-fold {
+    padding-top: calc(var(--seed-dimension-x12) + var(--seed-safe-area-top, 0px));
+  }
+}
+.photo-fold__body {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: var(--seed-dimension-x1) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+.photo-fold__body .photo-fold__detail {
+  /* SEED 의 .seed-text { margin: 0 } 가 한 클래스 선택자라 뒤에 불려 이겼다 — 한 단계 올려 글 ↔ 글 x1 을 지킨다 (17-6 ③ · ④) */
+  margin-top: var(--seed-dimension-x1);
+}
+/* 글 ↔ 버튼 눌림 상자 사이 x2 · 버튼은 보이는 높이 36 이 눌림 상자 48 의 가운데에 선다 */
+.photo-fold__action {
+  display: flex;
+  align-items: center;
+  min-height: var(--seed-dimension-x12);
+}
+.photo-fold__action[data-after-text] {
+  margin-top: var(--seed-dimension-x2);
+}
+.photo-fold__btn {
+  position: relative;
+  flex: none;
+  white-space: nowrap;
+}
+.photo-fold__btn::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x1_5) * -1) 0;
+}
+.photo-fold__enter {
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-fold__enter {
+    animation-duration: var(--seed-duration-d2);
+  }
+}
+
+/* 숨은 파일 입력 · 캡처 전용 사진 고르기 단추 — 화면 모서리 안쪽 1px · 투명. display:none · visibility:hidden 이 아니라 캡처의 click 이 닿는다 (17-6 ⑧) */
+.photo-file-input,
+.photo-sample-pick {
+  position: fixed;
+  inset-inline-end: var(--seed-dimension-x1);
+  inset-block-end: var(--seed-dimension-x1);
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  z-index: 6;
+}
+.photo-file-input {
+  pointer-events: none;
+}

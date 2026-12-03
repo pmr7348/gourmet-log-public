@@ -24,8 +24,6 @@ type Props = {
   responsive?: boolean;
   testId?: string;
   style?: CSSProperties;
-  /** 사진이 없는 칸 안 아래쪽 설명 — 다른 기기에서 본 사진이라 이 기기에는 없다는 한 곳에서만 (17-6). 없으면 진짜 오류와 같은 모양 */
-  note?: string;
 };
 
 const RATIO = { "1/1": 1, "4/3": 4 / 3, "3/2": 3 / 2, "4/5": 4 / 5 } as const;
@@ -47,29 +45,7 @@ function Bowl({ category, size }: { category?: string; size: string }) {
   return <img src={srcs[step]} alt={""} onError={() => setStep(step + 1)} className={size === "fill" ? "bowl-fill" : undefined} style={size === "fill" ? { display: "block", height: "auto" } : { display: "block", width: size, height: "auto" }} />;
 }
 
-function Empty({ ratio, radius, width, reason, category, responsive, note }: { ratio: keyof typeof RATIO; radius: keyof typeof RADIUS; width?: string; reason?: boolean; category?: string; responsive?: boolean; note?: string }) {
-  if (note) {
-    // 칸 안을 세로 두 영역으로 — 위 = 그릇 그림(남는 높이 안에서 contain) · 아래 = 설명 글(높이 x12 고정). 그림이 설명과 겹치지 않는다
-    return (
-      <Box
-        flexShrink={0}
-        background="bg.neutralWeak"
-        data-photo-slot="empty"
-        data-photo-note=""
-        role="img"
-        aria-label={note}
-        className={responsive ? "photo-responsive" : undefined}
-        style={{ width: width ?? "calc(100%)", aspectRatio: ratio.replace("/", " / "), borderRadius: RADIUS[radius], boxSizing: "border-box", overflow: "hidden" }}
-      >
-        <div className="photo-note__bowl">
-          <Bowl category={category} size="contain" />
-        </div>
-        <Text textStyle="t3Regular" color="fg.neutral" className="copy photo-note__text" data-testid="photo-elsewhere-note">
-          {note}
-        </Text>
-      </Box>
-    );
-  }
+function Empty({ ratio, radius, width, reason, category, responsive }: { ratio: keyof typeof RATIO; radius: keyof typeof RADIUS; width?: string; reason?: boolean; category?: string; responsive?: boolean }) {
   return (
     <Box
       flexShrink={0}
@@ -93,7 +69,7 @@ function Empty({ ratio, radius, width, reason, category, responsive, note }: { r
   );
 }
 
-export function PhotoSlot({ src, alt = "", ratio = "1/1", width, radius = "r1", frame = "none", showReason = false, caption, category, responsive = false, testId, style, note }: Props) {
+export function PhotoSlot({ src, alt = "", ratio = "1/1", width, radius = "r1", frame = "none", showReason = false, caption, category, responsive = false, testId, style }: Props) {
   const [failed, setFailed] = useState(false);
   const inner =
     src && !failed ? (
@@ -103,7 +79,7 @@ export function PhotoSlot({ src, alt = "", ratio = "1/1", width, radius = "r1", 
         </div>
       </Box>
     ) : (
-      <Empty ratio={ratio} radius={radius} width={width} reason={Boolean(src) && showReason} category={category} responsive={responsive} note={note} />
+      <Empty ratio={ratio} radius={radius} width={width} reason={Boolean(src) && showReason} category={category} responsive={responsive} />
     );
 
   if (frame === "none") return <div data-testid={testId} style={{ display: "contents" }}>{inner}</div>;

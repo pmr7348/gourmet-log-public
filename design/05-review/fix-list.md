@@ -1,3 +1,13 @@
+해결됨 — 라운드 photo-add 2 PASS (방문 상세 사진 추가 2회차 · 2026-12-04 · 코드 해시 sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e · pa-01 ~ pa-03 해소 · 새 Minor pa-04 는 review.json 에만)
+
+해결됨 — 라운드 photo-add 1 PASS (방문 상세 사진 추가(이 기기에만) 1회차 · 2026-12-03 · 코드 해시 sha256:9f10b8c2c80869d4579efe38d2c4e6e8540a22aae66c04f95ed332c890944549 · 새 Minor pa-01 ~ pa-03 은 review.json 에만)
+
+해결됨 — 라운드 revisit-past 2 PASS (재방문 알림 지난 평가 보이기 2회차 · 2026-12-03 · 코드 해시 sha256:8966b95a07d935bb0e43dc7e3e3509bb266554c60f640742bcb3993e470b4b35 · rn-01 ~ rn-05 해소 · 새 Minor rn-06 · rn-07 은 review.json 에만)
+
+해결됨 — 라운드 revisit-past 1 PASS (재방문 알림 지난 평가 보이기 1회차 · 2026-12-03 · 코드 해시 sha256:d3f971d11dde6ebcf43d63653221d7ccf3652f9a3c85b4172a1fa690a1742707 · pg-03 · pg-04 해소 · 새 Minor rn-01 ~ rn-05 는 review.json 에만)
+
+해결됨 — 라운드 polish-h 1 PASS (작은 정리 H 묶음 1회차 · 2026-12-03 · 코드 해시 sha256:3b0cedc0b227b21988c356e3566051928500e00983ea5328be8c6495cc40036f · h-01 새 지적 0 · 남은 Minor pg-03 · pg-04 는 review.json 에만)
+
 해결됨 — 라운드 polish-g 2 PASS (작은 지적 정리 G 묶음 2회차 · 2026-12-02 · 코드 해시 sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee · pg-01 · pg-02 해소 · 남은 Minor pg-03(일부) · 새 Minor pg-04 는 review.json 에만)
 
 해결됨 — 라운드 polish-g 1 PASS (작은 지적 정리 G 묶음 1회차 · 2026-12-02 · 코드 해시 sha256:96fd8f92c799009aacc0b3c869d80ea7787727c39c663b5f297634fb9ad463f5 · pn-10 · pn-11 · pn-12 · pn-13 · pe-06 · f5-05 · f5-06 해소 · 새 Minor pg-01 ~ pg-03 은 review.json 에만)

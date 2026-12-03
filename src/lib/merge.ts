@@ -5,7 +5,7 @@
 //  - 식당: 비어 있지 않은 쪽, 둘 다 있고 다르면 더 최근에 고친 쪽
 //  - 날짜 시각: 날짜 시각 묶음을 더 최근에 고친 쪽
 //  - 합계: 합친 줄에서 파생(줄이 없으면 비어 있지 않은 쪽 — 둘 다 있으면 메뉴 줄을 더 최근에 고친 쪽)
-//  - 사진: 이 기기(들어오는 쪽)의 것
+//  - 사진: 이 기기(들어오는 쪽)의 것 · 사진 표시(hasPhoto)는 한쪽이라도 참이면 참
 // 「고친 때」는 기록 단위가 아니라 값 묶음 단위(BundleKey)다. 고친 때가 없으면 0(가장 오래됨), 같으면 계정 쪽(base)이 이긴다.
 import type { Bundle, BundleKey, VisitRec } from "../mocks/data/db.ts";
 import type { MenuLine } from "./types.ts";
@@ -37,10 +37,14 @@ export function bundleHashes(r: VisitRec): Record<BundleKey, string> {
   };
 }
 
+// 사진 표시(hasPhoto)는 묶음이 아니라 「한쪽이라도 참이면 참」 하나다(F23 · pc-149). 참일 때만 지문 끝에 붙여, 표시가 없던 옛 기록의 지문은 그대로다
 export const contentHash = (r: VisitRec): string => {
   const h = bundleHashes(r);
-  return `${h.rating}.${h.lines}.${h.place}.${h.when}`;
+  return `${h.rating}.${h.lines}.${h.place}.${h.when}${r.hasPhoto ? ".p" : ""}`;
 };
+
+/** 사진 표시 합치기 — 한쪽이라도 참이면 참, 아니면 한쪽이라도 거짓이면 거짓, 둘 다 값 없음이면 값 없음 */
+export const orPhoto = (a?: boolean, b?: boolean): boolean | undefined => (a || b ? true : a === false || b === false ? false : undefined);
 
 const KEYS: BundleKey[] = ["rating", "lines", "place", "when"];
 
@@ -97,6 +101,7 @@ export function mergeRecords(base: VisitRec, inc: VisitRec): { rec: VisitRec; no
     placeId: placeWin.placeId,
     at: whenWin.at,
     ...(inc.photo || base.photo ? { photo: inc.photo ?? base.photo } : {}),
+    ...(orPhoto(base.hasPhoto, inc.hasPhoto) !== undefined ? { hasPhoto: orPhoto(base.hasPhoto, inc.hasPhoto) } : {}),
     lines,
     total,
     ...(ratingWin.rating ? { rating: ratingWin.rating, ratingReasons: cleanReasons(ratingWin.rating, ratingWin.ratingReasons) } : {}),

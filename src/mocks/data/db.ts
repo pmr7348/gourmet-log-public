@@ -8,7 +8,7 @@ export type PlaceRec = { id: string; name: string; category: string; x: number; 
 /** 값 묶음(평가+이유 · 메뉴 줄 · 식당 · 날짜 시각)마다 "내용 지문(h)"과 "고친 때(at, epoch ms)"를 따로 둔다 — 합치기가 묶음 단위로 최근 쪽을 고른다 (flows pc-96) */
 export type BundleKey = "rating" | "lines" | "place" | "when";
 export type Bundle = { h: string; at: number };
-export type VisitRec = { b?: Partial<Record<BundleKey, Bundle>>; /** 마지막으로 계정에 올린 내용 지문 — 지금 지문과 다르면 올리지 못한 기록 */ sync?: string; /** 올리지 못한 채가 된 때(epoch ms) */ dirtySince?: number; /** 다른 기기에서 온 기록 — 이 기기에 사진 원본이 없다 */ elsewhere?: boolean; loc?: { x: number; y: number }; /** 사진 속 실제 위치(있을 때) — 이 기기 안에서만 쓴다(식당 바꾸기 후보). 서버에 올리지 않는다 */ gps?: { lat: number; lng: number }; id: string; placeId: string | null; at: string; photo?: string; lines: MenuLine[]; total: number | null; rating?: Rating; ratingReasons?: ReasonId[]; auto?: boolean; timeUncertain?: boolean; /** 시각 출처(F-8) — 없으면 timeUncertain 으로 photo / unknown */ timeSource?: TimeSource; kept?: boolean; noLocation?: boolean };
+export type VisitRec = { /** 사진을 넣은 적이 있다는 표시(F23 · pc-149) — 사진 파일은 이 기기에만 있고 서버에는 이 표시 하나만 올라간다. 참 · 거짓 · 값 없음(옛 기록 = 거짓으로 읽음) */ hasPhoto?: boolean; b?: Partial<Record<BundleKey, Bundle>>; /** 마지막으로 계정에 올린 내용 지문 — 지금 지문과 다르면 올리지 못한 기록 */ sync?: string; /** 올리지 못한 채가 된 때(epoch ms) */ dirtySince?: number; /** 다른 기기에서 온 기록 — 이 기기에 사진 원본이 없다 */ elsewhere?: boolean; loc?: { x: number; y: number }; /** 사진 속 실제 위치(있을 때) — 이 기기 안에서만 쓴다(식당 바꾸기 후보). 서버에 올리지 않는다 */ gps?: { lat: number; lng: number }; id: string; placeId: string | null; at: string; photo?: string; lines: MenuLine[]; total: number | null; rating?: Rating; ratingReasons?: ReasonId[]; auto?: boolean; timeUncertain?: boolean; /** 시각 출처(F-8) — 없으면 timeUncertain 으로 photo / unknown */ timeSource?: TimeSource; kept?: boolean; noLocation?: boolean };
 
 // 식당: 긴 이름(본점 별관) · 방문 없는 식당(카페)을 섞는다 (PRD §8)
 // 핀 좌표 표 — 정본. 지도 판(390×900) % 좌표이고 모두 그 동네의 길 아닌 블록 안이다 (rv-q34 · rv-q61).
@@ -137,7 +137,12 @@ const clearDemoMark = () => {
   }
 };
 
+/** 마지막 저장이 되지 않은 이유 — 저장소를 못 쓰면 blocked · 공간이 모자라면 full (사진 넣기가 실패 이유로 읽는다 · F23) */
+export const saveState: { failure?: "blocked" | "full" } = {};
+const isQuota = (e: unknown) => e instanceof DOMException && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
+
 function save() {
+  saveState.failure = undefined;
   if (db.mode === "fixture") {
     memVaults[db.slot] = { visits: db.visits, tombs: db.tombs, nextId: db.nextId };
     return;
@@ -145,6 +150,7 @@ function save() {
   const st = area(db.mode);
   if (!st) {
     db.blocked = true;
+    saveState.failure = "blocked";
     return;
   }
   try {
@@ -154,11 +160,33 @@ function save() {
     }
     const body: Persisted = { visits: db.visits, nextId: db.nextId, ...(db.mode === "demo" ? { edited: db.demoEdited } : {}) };
     st.setItem(db.mode === "real" ? REAL_KEY : DEMO_KEY, JSON.stringify(body));
-  } catch {
+  } catch (e) {
     // 저장 공간이 없다 — 메모리에만 남고 새로고침하면 사라진다
     db.blocked = true;
+    saveState.failure = isQuota(e) ? "full" : "blocked";
   }
 }
+
+/** 「이 기기에만 저장돼요」 안내를 본 적이 있는가 — 「사진 고르기」를 눌렀을 때만 본 것으로 남는다(F23 · pc-152). 실제 기록은 이 기기 저장소에, 캡처 · 예시는 메모리에만 */
+const NOTE_KEY = "gl.photo-note.v1";
+let noteSeenMem = false;
+export const photoNoteSeen = (): boolean => {
+  if (noteSeenMem) return true;
+  const st = area(db.mode);
+  try {
+    return st?.getItem(NOTE_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+export const markPhotoNoteSeen = () => {
+  noteSeenMem = true;
+  try {
+    area(db.mode)?.setItem(NOTE_KEY, "1");
+  } catch {
+    /* 못 남기면 이번 화면 동안만 본 것으로 둔다 */
+  }
+};
 
 /** 이유가 생기기 전에 저장된 기록(필드 없음)은 빈 배열로 읽고, 지금 평가에 없는 이유는 걸러 낸다 (옮김 처리) */
 const migrateReasons = (v: VisitRec): VisitRec => ({ ...v, ratingReasons: cleanReasons(v.rating, v.ratingReasons) });
@@ -439,7 +467,7 @@ export function toView(v: VisitRec, all: VisitRec[] = db.visits): VisitView {
 }
 
 export function toDetail(v: VisitRec, all: VisitRec[] = db.visits): VisitDetail {
-  return { ...toView(v, all), menuLines: v.lines, timeUncertain: sourceOf(v) === "unknown" ? true : undefined, ...(v.noLocation ? { noLocation: true } : {}), ...(v.elsewhere && !v.photo ? { photoElsewhere: true } : {}) };
+  return { ...toView(v, all), menuLines: v.lines, timeUncertain: sourceOf(v) === "unknown" ? true : undefined, ...(v.noLocation ? { noLocation: true } : {}), ...(v.hasPhoto ? { hasPhoto: true } : {}) };
 }
 
 export const sortedViews = (all: VisitRec[] = db.visits) => [...all].sort((a, b) => (a.at < b.at ? 1 : -1)).map((v) => toView(v, all));

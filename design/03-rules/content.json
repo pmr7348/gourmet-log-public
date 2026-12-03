@@ -703,7 +703,22 @@
         "reason-unkind-staff": "응대가 아쉬웠어요"
       },
       "photo-unavailable": {
-        "photo-elsewhere-note": "사진은 찍은 기기에만 있어요"
+        "photo-unavailable-note": "이 기기에는 사진이 없어요",
+        "photo-unavailable-detail": "다른 기기에서 넣었거나 지워졌을 수 있어요",
+        "add-photo-row": "이 기기에 넣기",
+        "add-photo-row-label": "이 기기에 사진 넣기"
+      },
+      "no-photo": {
+        "add-photo-row": "사진 추가",
+        "add-photo-row-label": "이 방문에 사진 추가"
+      },
+      "photo-add-failed": {
+        "photo-add-failed-not-image": "사진 파일이 아니라서 넣지 못했어요",
+        "photo-add-failed-unreadable": "파일을 읽지 못해 사진을 넣지 못했어요",
+        "photo-add-failed-blocked": "브라우저가 저장을 막아 사진을 넣지 못했어요. 사이트 데이터 저장을 허용해 주세요",
+        "photo-add-failed-full": "저장 공간이 부족해 사진을 넣지 못했어요. 공간을 비운 뒤 다시 넣어 주세요",
+        "photo-add-retry": "다시 고르기",
+        "photo-add-retry-label": "사진 다시 고르기"
       }
     },
     "receipt": {
@@ -1191,16 +1206,24 @@
     "revisit-notification": {
       "default": {
         "app-name": "먹었지",
-        "notification-body": "지난번엔 들기름막국수를 드셨어요",
+        "mock-note": "알림이 왔을 때 보이는 모습의 예시예요",
+        "rated-sentence": "지난번엔 {menu} · {rating} · {reason}",
+        "rated-sentence-no-reason": "지난번엔 {menu} · {rating}",
+        "rated-sentence-no-menu": "지난 {date} 방문은 · {rating} · {reason}",
+        "rated-sentence-no-menu-no-reason": "지난 {date} 방문은 · {rating}"
+      },
+      "unrated": {
+        "app-name": "먹었지",
+        "rate-prompt": "지난번 방문은 어땠어요",
         "rate-good": "좋음",
         "rate-so-so": "보통",
         "rate-bad": "별로",
-        "mock-note": "알림이 왔을 때 보이는 모습의 예시예요",
         "expand-hint": "길게 누르거나 펼침 단추를 눌러 바로 평가해요"
       },
       "rated": {
         "app-name": "먹었지",
-        "rated-note": "{rating} 평가를 남겼어요",
+        "rated-note": "지난번 {menu}에 {rating} 평가를 남겼어요",
+        "rated-note-no-menu": "지난 {date} 방문에 {rating} 평가를 남겼어요",
         "rated-view-record": "기록 보기",
         "rated-change": "바꾸기"
       }
@@ -1555,7 +1578,12 @@
     "save-blocked-help": "시크릿 모드이거나 사이트 데이터 저장을 막아 두었다면 일반 창에서 다시 열어 주세요",
     "save-blocked-export": "지금 내보내기",
     "photo": {
-      "unreadable": "사진을 불러올 수 없어요"
+      "unreadable": "사진을 불러올 수 없어요",
+      "device-only-title": "사진은 이 기기에만 저장돼요",
+      "device-only-body": "다른 기기와 계정에는 사진이 올라가지 않아요",
+      "device-only-pick": "사진 고르기",
+      "device-only-close": "닫기",
+      "added-toast": "사진을 넣었어요"
     },
     "not-found": {
       "title": "이 방문을 찾을 수 없어요",
@@ -1627,7 +1655,6 @@
     "home.needs-check.needs-check-bundle": "writing:원칙6 · 「확인 필요」는 제목 한 곳만, 안내 상자 머리는 이유를 맡되 호칭은 용어 사전 「식당을 아직 정하지 못한 방문」으로 통일",
     "home.needs-check.needs-check-bundle-body": "Q-058 · 「한 건을 열어」 가 한 건만으로 읽히던 것을 누를 대상으로 바꿈",
     "common.notification.repeat": "prd · SCR-11 첫 마디에 지난 메뉴 · 방문 순번은 알림 카드 큰 숫자가 맡음 (r3 rv-25)",
-    "revisit-notification.default.notification-body": "prd · UF-04 문구 규칙 첫 행 (마침표만 뺌, 존칭 -시 유지: 원본 알림 규칙)",
     "revisit-notification.default.mock-note": "llm-inferred",
     "settings.default.service-title": "writing:원칙3 · design-rules 12-6 서비스 구역 머리 · 다른 구역 머리(권한·계정)와 같은 명사형 한 단어, 마침표 없음",
     "settings.default.storage-note": "user-decision 웹 안내 · 기존 값 변경 (옛 「다른 곳으로 보내지 않아요」는 영수증 OCR 전송과 어긋남) · local-storage-note 와 같은 문구",
@@ -1655,9 +1682,9 @@
     "common.format.date-time": "llm-inferred · date-short 나 date 와 time 을 잇는 꼴",
     "common.format.weekday-short": "llm-inferred · 한 글자 요일 (수) 자리표시자",
     "common.format.date-short": "llm-inferred · 요일 없는 날짜",
-    "common.notification.once": "prd · UF-04 둘째 행",
-    "common.notification.no-menu": "prd · UF-04 셋째 행",
-    "common.notification.bad": "prd · UF-04 넷째 행",
+    "common.notification.once": "prd · UF-04 둘째 행 · 지금 화면 미사용 · PRD UF-04 문구 규칙 보관",
+    "common.notification.no-menu": "prd · UF-04 셋째 행 · 지금 화면 미사용 · PRD UF-04 문구 규칙 보관",
+    "common.notification.bad": "prd · UF-04 넷째 행 · 지금 화면 미사용 · PRD UF-04 문구 규칙 보관",
     "common.soon-badge": "user-decision 2026-11-03 · 준비중 요소 배지",
     "common.app-soon.title": "user-decision · 앱 출시 준비중 안내 · writing:원칙2 해요체 무마침표",
     "common.app-soon.close": "user-decision · 닫기",
@@ -1782,7 +1809,6 @@
     "map.empty.go-home": "Q-082 · 정할 방문이 없을 때 버튼 · 정할 방문이 있으면 go-set-place(식당 정하러 가기) · 코드가 고름",
     "map.error.error-body": "기존 값 변경(md-05): 옛 「인터넷 연결을 확인하고」는 원인 모름(키 · 도메인 · 한도 · 연결 · 그 밖)을 연결 탓으로 단정 — 중립 말로 · 제목이 이미 「불러오지 못했어요」라 되풀이하지 않고 할 일 + 대안 길만 · 사과 없음 · usability:정확성 · usability:오류회복성 · writing:원칙9 · 19-9 ①",
     "map.error.retry-map": "Q-083 · 제목의 「불러오지 못했어요」와 맞는 말 · 옛 「다시 시도」 대신",
-    "revisit-notification.default.expand-hint": "Q-084 · 접힌 카드의 펼치는 방법 · 접힌 상태에도 mock-note 와 같은 자리",
     "revisit-notification.rated.rated-view-record": "Q-015 · 방문 기록으로 가는 조용한 링크 · seed-map 에 없는 추가 키",
     "nearby.default.basis-note": "Q-087 · 기준 위치를 보임 · {area} 는 코드가 채움 · 옛 sort-note 도 같은 값(둘 중 하나만 보임)",
     "nearby.ask-location.ask-title": "Q-033 · 제목 + 본문 두 단 · 위치를 어디에 쓰는지 · seed-map 에 없는 추가 키",
@@ -1823,7 +1849,15 @@
     "receipt.result-for-visit.thumb-zoom-close": "rv-q28 · 크게 본 사진 닫기 버튼",
     "receipt.result-row-edit.thumb-zoom": "rv-q28 · 썸네일 접근 이름(aria-label) · 코드",
     "receipt.result-row-edit.thumb-zoom-close": "rv-q28 · 크게 본 사진 닫기 버튼",
-    "revisit-notification.rated.rated-note": "rv-q35 · writing:원칙5 · rated-choice 와 합쳐 한 문장 · 「평가」 한 번 · 조사 없이 {rating}(좋음/보통/별로) · 예시 안내는 default.mock-note 를 코드가 같이 씀",
+    "revisit-notification.rated.rated-note": "pc-147 · writing:원칙8 · 저장 대상이 오늘이 아니라 지난 방문임을 메뉴로 밝힘 · writing:원칙5 · 「평가」 한 번 · 조사 없이 {rating}(좋음/보통/별로) · 「에」는 받침 무관 · 예시 안내는 default.mock-note 를 코드가 같이 씀",
+    "revisit-notification.rated.rated-note-no-menu": "pc-147 · writing:원칙8 · 지난 방문에 메뉴 기록이 없을 때만 날짜로 대신 밝힘 · {date} = 「11월 19일」 꼴(날짜만, 요일 없음) · 용어 사전 「방문」",
+    "revisit-notification.default.rated-sentence": "prd · F6 ② 지난 평가 보이기(2026-12-03) · writing:원칙9 사용자 이익 정보를 한 줄에 · 말투는 명사형 나열(알림 본문 예외 표 · 수치·기준 표시) · 가운뎃점 ` · `(값 안에 구분자 없음) · {rating}=visit-detail 평가 글자 · {reason}=SCR-12 줄임 표기(nearby.reason-short-*) · 넘치면 이유부터 줄임은 코드 몫",
+    "revisit-notification.default.rated-sentence-no-reason": "writing:원칙6 · rated-sentence 에서 이유만 뺀 같은 꼴 · 이유를 고르지 않은 방문용",
+    "revisit-notification.unrated.rate-prompt": "pc-147 · writing:원칙8 · 평가가 「지난 방문」 것임을 펼친 영역에서 밝힘 · 질문형 제목은 물음표 없음(프로젝트 말투 예외) · 용어 「방문」 · 접힌 상태에서는 expand-hint 가 같은 자리",
+    "revisit-notification.unrated.rate-good": "writing:원칙6 · default.rate-good 와 같은 글자(상태를 unrated 로 옮김)",
+    "revisit-notification.unrated.rate-so-so": "writing:원칙6 · default.rate-so-so 와 같은 글자",
+    "revisit-notification.unrated.rate-bad": "writing:원칙6 · default.rate-bad 와 같은 글자",
+    "revisit-notification.unrated.expand-hint": "Q-084 · default.expand-hint 와 같은 글자(계약상 default 에서 빠지고 unrated 에만 남음)",
     "visit-detail.first-saved.time-note": "rv-q39 · writing:원칙6 · 식당을 정한 뒤에도 같은 사실(찍은 시각 없음) · 네 상태 같은 말 · 「파일 시각」을 쓰지 않음(prd AC-F1-10) · pl-06 변경: 일시 줄이 날짜만 보이므로 「올린 시각」이 아니라 「올린 날짜」(말과 화면이 맞게) · 네 상태 같은 말 · f8-01: 출처(사진 · 영수증 · 고침)를 말하지 않는 한 문장으로 바꿈(옛 「사진에 찍은 시각이 없어 올린 날짜로 적었어요」는 영수증 날짜 방문에 틀림) · usability:정확성",
     "visit-detail.unmatched-first-saved.time-note": "Q-063 · 이유 + 고칠 길(time-note-link) · rv-q39: 다른 상태와 같은 말 · pl-06 변경: 일시 줄이 날짜만 보이므로 「올린 시각」이 아니라 「올린 날짜」(말과 화면이 맞게) · 네 상태 같은 말 · f8-01: 출처(사진 · 영수증 · 고침)를 말하지 않는 한 문장으로 바꿈(옛 「사진에 찍은 시각이 없어 올린 날짜로 적었어요」는 영수증 날짜 방문에 틀림) · usability:정확성",
     "visit-detail.editing-no-menu.total-mismatch-confirm-title": "수정 라운드2 · 두 선택지를 함께 묻는 제목 · 13-1 셋짜리 · 물음표 유지",
@@ -2112,6 +2146,25 @@
     "policy-document.notice.policy-change-lead-before": "prd · pc-141 · 시행 전 본문은 새 판, 「이전」 표현은 시행 뒤부터만 · 자리표시자 {date}는 short 형식(12월 10일)",
     "policy-document.notice.policy-change-current-before": "usability:정확성 · 시행 전까지 적용되는 판을 밝힘 · 「그날」은 바로 위 lead 의 날짜를 가리킴",
     "policy-document.notice.policy-change-item-3": "prd · 처리방침 1·2·4·5·6·10절 · 두 사실을 한 문장에(쉼표로 나눔, 끝엔 마침표 없음 · pn-08 360 문장 가운데 꺾임 해소) · 서버 앞에 「먹었지」로 범위를 밝힘(위치 전송 고지와 같은 규칙)",
-    "policy-document.notice.policy-change-request-before": "prd · pc-141 · 앱에 지금 판이 없어 문의처로 요청 · 앞 줄에서 「바뀌기 전 처리방침」으로 이름을 밝히고 이 줄은 「그」로 받음(pn-10 · 360 끝 안내 2줄) · 같은 판을 다른 이름으로 부르지 않는 이름 통일 원칙은 유지(「이전」·「지금 적용 중인」 안 씀) · writing:원칙7"
+    "policy-document.notice.policy-change-request-before": "prd · pc-141 · 앱에 지금 판이 없어 문의처로 요청 · 앞 줄에서 「바뀌기 전 처리방침」으로 이름을 밝히고 이 줄은 「그」로 받음(pn-10 · 360 끝 안내 2줄) · 같은 판을 다른 이름으로 부르지 않는 이름 통일 원칙은 유지(「이전」·「지금 적용 중인」 안 씀) · writing:원칙7",
+    "revisit-notification.default.rated-sentence-no-menu": "prd · F6 ② · design-rules 22-7 · writing:원칙9 날짜가 메뉴 자리를 대신하는 같은 한 줄 꼴 · 말투는 명사형 나열(rated-sentence 와 같음) · 가운뎃점 ` · `(값 안에 구분자 없음) · {date}=「11월 19일」 꼴(날짜만 · 요일 없음, rated-note-no-menu 와 같음) · {rating}=visit-detail 평가 글자 · {reason}=SCR-12 줄임 표기(nearby.reason-short-*) · 「방문은 ·」 은 「지난번엔 {menu} ·」 와 같은 짧은 주제 표시라 그대로 둠 · 줄 머리 점 방지는 코드",
+    "revisit-notification.default.rated-sentence-no-menu-no-reason": "writing:원칙6 · rated-sentence-no-menu 에서 이유만 뺀 같은 꼴 · 이유를 고르지 않은 방문용",
+    "visit-detail.photo-unavailable.photo-unavailable-note": "writing:원칙9 · 고장이 아님을 사실로 먼저 말함 · 해요체 · 마침표 없음 · F23-b",
+    "visit-detail.photo-unavailable.photo-unavailable-detail": "writing:원칙8 · 다른 기기에서 넣었거나 지워졌을 수 있다는 가능성만, 원인 단정 금지 · F23-b",
+    "visit-detail.photo-unavailable.add-photo-row": "writing:원칙2 · 눌러서 일어나는 일 = 이 기기에 사진 넣기, 명사형 줄임 · 용어 「이 기기」 · F23-b",
+    "visit-detail.photo-unavailable.add-photo-row-label": "접근성 이름 · 화면 글자 「이 기기에 넣기」 에 목적어를 보태 풀어 씀",
+    "visit-detail.no-photo.add-photo-row": "writing:원칙2 · 보조 행동이라 짧은 명사형 · 설명 글 없음(사진이 원래 없어 다른 기기 안내 안 함) · F23-a",
+    "visit-detail.no-photo.add-photo-row-label": "접근성 이름 · 화면 글자 「사진 추가」 에 무엇에 넣는지 보탬",
+    "visit-detail.photo-add-failed.photo-add-failed-not-image": "writing:원칙9 · 파일 문제(not-image) 사실 한 줄 · 회복은 photo-add-retry 단추가 말함 · 사용자를 탓하지 않음",
+    "visit-detail.photo-add-failed.photo-add-failed-unreadable": "writing:원칙9 · 파일 문제(unreadable) 사실 한 줄 · 회복은 photo-add-retry",
+    "visit-detail.photo-add-failed.photo-add-failed-blocked": "writing:원칙9 · 저장 문제(blocked) 사실 + 할 일(사이트 데이터 저장 허용) · 다시 고르기 없음 · common.save-blocked-help 와 같은 낱말",
+    "visit-detail.photo-add-failed.photo-add-failed-full": "writing:원칙9 · 저장 문제(full) 사실 + 할 일(공간 비우기) · 다시 고르기 없음, 행동은 평소 add-photo-row(① 사진 추가 · ② 이 기기에 넣기) 문구를 no-photo · photo-unavailable 키에서 읽음",
+    "visit-detail.photo-add-failed.photo-add-retry": "writing:원칙2 · 같은 사진을 다시 읽는 게 아니라 다른 파일을 고르는 일이라 「다시 고르기」 · 파일 문제일 때만 add-photo-row 자리를 대신함",
+    "visit-detail.photo-add-failed.photo-add-retry-label": "접근성 이름 · 화면 글자 「다시 고르기」 에 목적어를 보탬",
+    "common.photo.device-only-title": "writing:원칙8 · 사실 한 줄 · 사진 안내 두 곳 규칙(사진은 이 기기에만)과 같은 낱말 · photo-device-only-sheet 제목 · F23-a",
+    "common.photo.device-only-body": "writing:원칙8 · 다른 기기 · 계정에 안 간다는 사실만 · 처리방침의 사진 미수집과 같은 말 · no-photo · photo-unavailable 두 상태 시트가 함께 읽음",
+    "common.photo.device-only-pick": "용어 사전 「사진 고르기」 · 시트 주 행동 · 누르면 사진 창이 열림",
+    "common.photo.device-only-close": "writing:원칙2 · 닫기만 하면 다음에도 안내가 섬(F23 규칙)",
+    "common.photo.added-toast": "결과 토스트 규칙 「~했어요」 + 오른쪽 common.toast-undo · 되돌린 뒤 방문은 그대로라 토스트 한 줄만 · F23-d"
   }
 }

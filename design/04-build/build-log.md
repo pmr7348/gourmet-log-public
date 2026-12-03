@@ -1218,3 +1218,125 @@
 - 자체 확인(참고): 캡처를 직접 봄 — 입력 칸 선이 카드 · 구분선(옅은 베이지)보다 진해 칸이 먼저 읽힘. 방문 상세 고치기(칸 7개 모인 화면)도 무겁지 않고 둥근 모서리와 어울림. 체크박스는 안 켜짐 빈 테두리 회갈색 / 켜짐 먹 면 + 체크로 구분됨
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS(9/9 · 382장 · 코드 해시 sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee)
 - 재작업: 0
+
+## 라운드 · 2026-12-03 · 작은 정리 H 묶음 h-01 (범위 한정 수정)
+- 화면: 변경 없음 · 화면×필수 상태 382칸 그대로 · Custom 0개 구현 · 화면 문구 변경 없음
+- 설치: 없음
+- 바꾼 파일: `src/styles/brand.css` 한 곳 — 위험 색 재배선 블록(라이트 · 다크 선택자 둘 다 덮는 `:root[data-seed-color-mode], :root[data-seed-color-mode][data-seed-user-color-scheme]`)에 `--seed-color-stroke-neutral-contrast: var(--op-ink);` 한 줄. app.css · ClusterPin 은 토큰 이름 그대로라 고치지 않음
+- 증거: `design/04-build/evidence/h-01--stroke-contrast--before.json` · `--after.json` (measure 가 초점 · 가상요소 선을 못 재서 Playwright 보조 스크립트로 계산 스타일을 잼 · 스크립트는 scratchpad) · measure 쪽 `h-01--receipt--result-row-edit@mobile--before/after.json` · `h-01--map--default--cluster-sheet@mobile--before/after.json` · `h-01--visit-detail--editing@mobile--after.json`(before 는 칩 선택자가 이 상태에 없어 기록 안 됨)
+  - 토큰 값: `#1a1c20` → `#22201C`
+  - 방문 상세 고치기 TextField 초점 안쪽 선(::after 2px): rgb(26,28,32) → rgb(34,32,28)
+  - 영수증 줄 고치기 `.cell-input` 초점 선(border · inset 1px): rgb(26,28,32) → rgb(34,32,28)
+  - 이유 칩(`rated-with-reasons`) 켜짐 선(inset 1px): rgb(26,28,32) → rgb(34,32,28)
+  - 지도 같은 자리 묶음 핀 고리(`map-cluster-same` 안쪽 요소 outline 2px solid): rgb(26,28,32) → rgb(34,32,28)
+  - 회귀 없음(바뀌지 않음): TextField 평상시 선 rgb(140,133,122) 1px · `.cell-input` 평상시 rgb(140,133,122) 1px · 이유 칩 평상시 선 rgb(216,208,195) 1px · 초점 선 굵기 2px(TextField) · 1px(cell-input) 그대로
+- 같은 원인: 이 라운드는 fix-list 가 아니라 토큰 재배선이라 해당 없음 (`src/` 에서 `stroke-neutral-contrast` 사용처는 app.css:959-960 · ClusterPin:49 둘뿐, 모두 위 증거로 확인)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 다크 모드는 같은 블록의 두 번째 선택자가 덮음(코드로 확인, 다크 화면 별도 측정은 안 함)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (382/382장 · 코드 해시 sha256:3b0cedc0b227b21988c356e3566051928500e00983ea5328be8c6495cc40036f)
+- 재작업: 0
+
+## 라운드 · 2026-12-03 · 재방문 알림 지난 평가 보이기 (revisit-notification 범위 · G3 2026-12-03T13:19:06)
+- 화면: 14개 · 화면×필수 상태 112칸(revisit-notification 3칸: default · unrated · rated) · Custom 0개 새로 구현(NotificationPreview 고침)
+- 설치: 없음
+- 바꾼 파일: `src/components/custom/NotificationPreview/index.tsx`(지난 평가 문장 조각 · 펼침 단추 여부) · `src/screens/revisit-notification/index.tsx`(default / unrated / rated 세 모양 · 저장 확인 메뉴 12자 분기) · `src/mocks/handlers.ts`(`/api/notification` 이 그 식당 가장 최근 방문의 메뉴 · 평가 · 첫째 이유 · 날짜를 줌) · `src/mocks/scenarios.ts`(default · unrated · rated 시나리오 + 시험용 fx) · `design/04-build/routes.json`(겹침 notification-actions 를 default → unrated 줄로 옮김 · 112줄)
+- 구현 요약:
+  - default = 문장 하나(`rated-sentence` / `rated-sentence-no-reason`) · 평가 낱말만 t4Bold nowrap · maxLines 2(끝에서부터 줄임) · 문구의 ` · ` 앞 공백을 줄 안 끊김 공백으로 바꿔 점이 줄 머리에 오지 않게 · 카드 이름(aria-label)은 자르지 않은 전체 문장 · 펼침 단추 · expand-hint · 평가 버튼 없음(위줄 높이 x12 유지) · mock-note 만 · 카드 탭 → 방문 상세
+  - unrated = 기존 문장 + 펼침 단추 · 접힘 `unrated.expand-hint` / 펼침 `unrated.rate-prompt` + 평가 버튼 3(`unrated.rate-*`) · 겹침 notification-actions 는 이 상태로 옮김
+  - rated = `rated-note`(메뉴 12자 이하) / `rated-note-no-menu`(메뉴 없음 · 12자 초과 · `{date}` = 그 방문 날짜 「7월 14일」 꼴)
+  - 화면은 응답만 본다: 평가 저장됨(rated) > 지난 방문 평가 있음(past) > 없음(unrated). 상태 이름 분기 없음
+  - 시나리오(캡처 픽스처): default = 지난 방문(v6)을 평가 별로 + 이유 둘(입맛 안 맞음 · 오래 기다림 — 첫째가 가장 긴 문구) + 메뉴 길게 「들기름막국수 곱빼기와 감자전 점심 특선 세트 두 사람 한 상 차림」(360 에서 이유 말줄임이 실제로 보임. 메뉴 10자 정도로는 두 줄 안에 이유까지 들어가 말줄임이 안 생겨 길이를 늘림) · unrated = 평가 없음(메뉴 들기름막국수) · rated = 좋음. 같은 알림 화면에서만 v6 을 바꾼다(다른 화면 데이터 변경 없음 — ?state= 주소마다 새로 열림). 시험용 fx: no-reason · short-menu · no-photo · long-menu(rated) — 측정 전용
+- fix-list: 해당 없음(요청 기준 구현)
+- 증거(measure · 390 mobile · 360 mobile-min · design/04-build/evidence/n22-*): 
+  - ⓐ 문장 높이 42 = 2줄(default 이유 있음 · 이유 없음 · 긴 메뉴) / 23 = 1줄(짧은 메뉴 · unrated) — `n22-default--…--after.json` · `n22-default-noreason--…` · `n22-default-short--…`. 평가 낱말 16×28 한 줄 안(nowrap) · 구분점 x 좌표 181 · 222(줄 머리 0 아님 · 보조 스크립트 확인). 360 에서 이유 말줄임 보임(캡처 `revisit-notification--default@mobile-min.png`)
+  - ⓒ 카드 위줄 높이 default 48 = unrated 48(= x12) · default 의 `notification-expand` · `expand-hint` · `rate-*` · `notification-actions` · `rate-prompt` 0개(보조 스크립트)
+  - ⓓ unrated 겹침: `n22-unrated--unrated--notification-actions@mobile(-min)--after.json` · rate-prompt 높이 19 = 1줄(360 도) · 질문 → 버튼 줄 간격 12(= x3) · 평가 버튼 3 눌림 영역 113.3×48 (390) · 103.3×48 (360) · 접힌 expand-hint 는 펼치면 사라지고 질문이 대신 섬(한 번에 하나)
+  - ⓔ rated: `n22-rated--…` 확인 상자 66 높이(두 줄) 360 · 390 · 긴 메뉴(24자) 시험은 날짜 문장 「지난 7월 14일 방문에 좋음 평가를 남겼어요」 `n22-rated-longmenu--…` · 기록 보기 · 바꾸기 눌림 영역 174×48(390) · 159×48(360)
+  - ⓑ 글자 ↔ 스크림 대비 — measure 의 픽셀 값은 한 점 표본이라 글자 영역 전체를 보조 스크립트(Playwright · 글자를 숨기고 영역 픽셀 전수)로 다시 잼(참고): 사진 있음 default 390 최저 4.74 · p5 7.11 · 평균 14.35 / **360 최저 4.41(한 픽셀 · 영역 평균 13.85 · p5 6.78)** · unrated 390 최저 6.74 · 360 6.44 · 사진 없음 default · unrated 모두 16.0 (글자 rgb(34,32,28) / 종이 rgb(255,253,248)). 굵은 평가 낱말은 같은 줄이라 같은 영역에 든다. 4.5 미만은 360 default 의 사진 밝은 한 곳(그릇 테두리) 하나이며 스크림 토큰은 design-rules 4-1 값이라 바꾸지 않음 → 판단은 ux-auditor
+  - ⓕ 인주 도장 합계: 사진 없음 카드의 도장 1개 + 앱 이름 줄 마크(기존) — 캡처로 확인 · 새 도장 없음
+- 같은 원인: fix-list 가 아니라 해당 없음
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음(필요한 content 키 모두 있음). 단 아래 「코드에서 더 안 쓰는 옛 content 키」는 ux-writer 가 정리
+  - 안 쓰는 키(지우지 않음 · 목록만): `screens.revisit-notification.default.notification-body` · `default.rate-good` · `default.rate-so-so` · `default.rate-bad` · `default.expand-hint` (이 화면은 `unrated.*` 사용) · 그 밖 이전부터 안 쓰는 `common.notification.once` · `common.notification.no-menu` · `common.notification.bad`
+- 자체 확인(참고): 캡처를 직접 봄 — default 는 사진 위 문장 두 줄에서 「별로」만 굵고 「·」가 줄 머리에 없음 · 이유가 「입맛 안…」으로 줄어듦. unrated 펼침은 질문 → 버튼 3 → 곁글 순서가 가운데 정렬로 정돈. rated 는 도장 체크 상자가 두 줄로 안 잘림
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(112/112칸) · capture PASS (9/9 · 384장 · 코드 해시 sha256:d3f971d11dde6ebcf43d63653221d7ccf3652f9a3c85b4172a1fa690a1742707)
+- 재작업: 0
+
+## 라운드 · 2026-12-03 · fix-list 재방문 알림 rn-01 · rn-02 · rn-03 (review.json · G3 2026-12-03T13:54:17 sha256:9b587b10…)
+- 화면: 14개 · 화면×필수 상태 112칸 · Custom 0개 새로 구현 (revisit-notification 만 수정)
+- 설치: 없음
+- fix-list: rn-01 → 수정 · rn-02 → 수정 · rn-03 → 수정 (규칙 22-7 · content 키 `rated-sentence-no-menu` · `rated-sentence-no-menu-no-reason` 이미 있음 — 반송 없음)
+- 바꾼 파일: `src/mocks/scenarios.ts`(긴 메뉴 치환을 `seedNotification` 인자 `longMenu` 로 — default 만 true · fx `no-menu` 추가) · `src/screens/revisit-notification/index.tsx`(펼침 처음 값 · 메뉴 없음 갈래 · 날짜 NBSP) · `design/04-build/build-log.md`
+- 처리:
+  - rn-01: unrated · rated 는 v6 원래 메뉴(들기름막국수) 그대로 — 카드 문장 · 방문 상세 · 확인 문장이 같은 메뉴. rated 확인 문장 「지난번 들기름막국수에 좋음 평가를 남겼어요」 (기존 fx `long-menu` 는 rated 에서 그대로 유지)
+  - rn-02: `expanded` 를 사용자가 누르기 전에는 응답(kind === "rated")이 정한다(`openedByUser ?? kind === "rated"`). 눌러 바꾼 뒤에는 누른 값. 화면 코드에 상태 이름 분기 없음
+  - rn-03: `n.menu` 를 trim 해 비면 `rated-sentence-no-menu` / `-no-menu-no-reason` (`{date}` = rated-note-no-menu 와 같은 `fmtMonthDay(n.visitAt)` · 날짜 안 공백 U+00A0 · 평가만 t4Bold(기존 조각) · aria-label 은 자르지 않은 문장). 확인 상자도 같은 trim 값으로 12자 판정
+- 증거(measure · 390 mobile · 360 mobile-min):
+  - rn-02: `evidence/rn-02--revisit-notification--rated@mobile--before.json` → `--after.json` · `@mobile-min--before.json` → `--after.json`. 카드 높이 390: 356 → 445(4:5) · 360: 326 → 407.5(4:5) · 펼침 단추 48×48 · 확인 상자 66 그대로 (compare 의 rect.height · pixel.surface 가 바뀜)
+  - rn-01: `evidence/rn-01--revisit-notification--rated@mobile(-min)--after.json` 확인 상자 문구 「지난번 들기름막국수에 좋음 평가를 남겼어요」 높이 66
+  - rn-03: `evidence/rn-03-nomenu--revisit-notification--default@mobile(-min)--after.json` · `rn-03-nomenu-noreason--…` (fx `no-menu` · `no-menu,no-reason` 을 routes.json 주소에 잠시 붙여 쟀고 측정 뒤 원래대로 되돌림). 문장 「지난 7월 14일 방문은 · 별로 · 입맛 안 맞음」 높이 23 = 1줄(390 · 360) · 「지난 7월 14일 방문은 · 별로」 23 = 1줄 · 줄 머리 점 없음(한 줄) · 평가 「별로」 28×16 한 줄 안
+- 같은 원인:
+  - rn-01: 시나리오의 긴 메뉴 치환이 rated=false 전체에 걸린 것 → default 로 좁힘 · `src/mocks/scenarios.ts` 에서 `NOTIFICATION_LONG_MENU` 사용처 전수 확인(Grep) — 다른 곳 없음
+  - rn-02: 접힘 초기값을 응답과 무관하게 false 로 둔 것 → 같은 `useState(false)` 처럼 응답이 처음 모양을 정하는 화면은 `src/screens/` 에서 revisit-notification 만 펼침 단추 보유(Grep `aria-expanded`/`expanded` 확인) — 다른 곳 없음
+  - rn-03: 메뉴를 빈 글자로 채우던 `n.menu ?? ""` — 같은 코드 모양은 이 화면뿐 (`common.notification.no-menu` 등 안 쓰는 키는 건드리지 않음)
+- 코드가 읽지 않는 옛 content 키 확인: `default.notification-body` · `default.rate-*` · `default.expand-hint` 는 src 에서 0건(Grep). 코드는 `unrated.*` 만 읽음. 키 정리는 ux-writer 몫
+- F8-e: flows.md 에 이미 있는 이름이라 맞출 빌더 범위 문서 없음 (routes.json 에는 흐름 이름이 없음)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 없음 (수치는 위 measure 증거)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (9/9 · 384장 · 코드 해시 "sha256:8966b95a07d935bb0e43dc7e3e3509bb266554c60f640742bcb3993e470b4b35")
+- 재작업: 0
+
+## 라운드 · 2026-12-03 · 방문 상세 사진 추가(이 기기에만) 처음 구현 (G2 2026-12-03T22:04:51 · G3 2026-12-03T22:18:50 · design-rules 17-6 ①~⑩ · flows F23-a~d)
+- 화면: 14개 · 화면×필수 상태 114칸(visit-detail 에 no-photo · photo-add-failed 2칸 더함 · photo-unavailable 재정의) · 겹침 화면 172개 캡처(새 겹침: no-photo · photo-unavailable 의 photo-device-only-sheet · photo-added-toast 각 2) · Custom 0개 새로 구현(PhotoSlot `note` 폐지 · ScreenTopBar `folded` 더함)
+- 설치: 없음
+- 바꾼 파일:
+  - 새 파일: `src/screens/visit-detail/PhotoArea.tsx`(사진 자리 한 덩어리 — 큰 사진 ↔ 접힌 자리 · 안내 시트 · 숨은 파일 입력 · 캡처 전용 단추 · 펼침/접힘 순서 · 실패 줄) · `src/lib/addPhoto.ts`(파일 읽기 · 저장 · 되돌리기) · `src/lib/tokenMs.ts`(SEED 시간 토큰 값을 읽어 전환 사이를 잇는다 — 숫자를 코드에 적지 않음)
+  - 고친 파일: `Reader.tsx`(사진 자리를 PhotoArea 로 · 상단 바 `folded`) · `ScreenTopBar/index.tsx`(`folded` · 접힘 ↔ 펼침 d3 교차 · 맨 위 경계 없음/스크롤 뒤 1px 선) · `PhotoSlot/index.tsx`(`note` · `photo-elsewhere-note` 폐지) · `src/lib/types.ts`(`photoElsewhere` → `hasPhoto`) · `src/lib/merge.ts`(사진 표시는 한쪽이라도 참이면 참 · 지문은 참일 때만 `.p` 를 붙여 옛 기록 지문 그대로) · `src/lib/auth/types.ts`(RemoteRecord.hasPhoto — 참일 때만 올림) · `src/mocks/data/{db,vault,fixtures}.ts` · `src/mocks/{handlers,scenarios}.ts` · `src/lib/upload.ts`(thumbnail 내보냄) · `src/styles/{app,topbar,account}.css` · `design/04-build/routes.json`(112 → 114줄 · 겹침 반영)
+- 구현 요약:
+  - 가르기(pc-149): 응답의 `photo` 있음 → 큰 사진(실제 기록이면 GET 이 표시를 참으로 고쳐 올림) · `hasPhoto` 참인데 사진 없음 → photo-unavailable · 그 밖(거짓 · 값 없음) → no-photo. 영수증으로 만든 방문 · 사진 없는 새 방문은 만들 때 거짓, 사진으로 만든 방문은 참
+  - 사진 넣기: input type=file accept=image/* 한 장 → 기존 방식(긴 쪽 640 JPEG 그림)으로 이 브라우저 저장소의 그 방문 `photo` 에 저장 → 저장이 된 뒤에만 `hasPhoto` 참 → 식당 · 날짜 · 시각 · timeSource 는 안 건드림. 서버로는 `hasPhoto: true` 하나만(사진 · 파일 이름 · 기기 정보 안 감). 되돌리기는 파일 삭제 + 표시를 「넣기 직전 갈래」로(none → 거짓 · unavailable → 참 그대로)
+  - 실패: 파일 문제(not-image · unreadable)는 클라이언트에서 가려 `photo-add-retry` 가 버튼 자리를 대신 · 저장 문제는 서버가 507(full) · 403(blocked)로 답해 평소 버튼 + 이유 한 줄. 실패 줄은 `role=alert` · 실패 뒤 초점은 같은 자리 버튼 · 높이가 달라질 때 d4 enter/exit · 글만 바뀌면 크로스페이드 d3
+  - 안내 시트: 「사진 고르기」를 눌렀을 때만 본 것(서버 `POST /api/visits/photo-note-seen` → 실제 기록은 기기 저장소 · 캡처는 메모리) · 같은 누름 안에서 `input.click()` · 닫기 · Esc · 어둠 누르기는 본 것이 아님
+  - 펼침 17-6 ⑤: 접힌 줄 투명도 d2 exit → 높이 d5 enter · 사진 투명도 d3 · 상단 바 ③→① d3 easing(같은 시작) · 맨 위가 아니면 즉시 맨 위 → 토스트(끝 + d2). 되돌리기: 토스트 내림 → 사진 높이 d4 exit · 투명도 d2 · 바 ①→③ d3 → 접힌 줄 d3. 움직임 줄이기는 높이 · 아이콘 이동 없이 투명도 d2 만
+  - 캡처 전용 `photo-sample-pick`: 시나리오 응답(`photoSample` 주소)이 있을 때만 DOM · `position:fixed` 1px · `opacity:0` · z-index 6 · `aria-hidden` · `data-capture-only` · display:none 아님. 같은 저장 길을 지남
+  - msw 시나리오: `visit-detail.no-photo`(v7 · hasPhoto 거짓 · fx `hasphoto-absent` = 값 없음) · `photo-unavailable`(v1 · 서버에서 내려온 기록 hasPhoto 참) · `photo-add-failed`(fx 없음 = unreadable · `storage-full` · `from-unavailable`(not-image) · `from-unavailable-blocked`) · `unmatched` fx `no-photo`. 화면에는 상태 이름 분기 없음(응답 `photoFailed` · `photoSample` · `photo` · `hasPhoto` 만 봄)
+  - 기록함 카드 · 재방문 알림 카드: 방문의 `photo` 를 그대로 읽음 · 알림은 그 식당 지난 방문의 사진(방문이 없는 예시 알림만 고정 사진)으로 바꿈
+  - 로그인 길: 사진 표시를 올린 직후 되돌리기 토스트가 서 있는 동안(6.5초)은 계정에 올리지 않는다(`holdPhotoSync`) — 올라간 참은 합칠 때 이겨 되돌릴 수 없어서
+- 증거(measure · `design/04-build/evidence/pa*--after.json` 24개 · 390 mobile · 360 mobile-min · 코드 마지막 수정 뒤 다시 잼):
+  - ⓐ 큰 칸 · PhotoSlot 없음 — `pa--visit-detail--no-photo@mobile(-min)` photo-fold 높이 108(390) · 100(360) = 바 높이(56 · 48) + x1 4 + 눌림 상자 48(칸 아래 간격 −x2 는 제목 묶음 윗 여백 x5 를 x3 으로 만드는 값). 버튼 윗면 y 66(390) = 바 아랫면 56 + 눌림 상자 윗 6 + 4. 눌림 상자 아랫면 → 제목 묶음 첫 요소(배지) 12 = x3. **`place-name` 윗면 − 바 아랫면 = 92(390 · 360 같음) — 규칙 ⓐ 의 「≈ 4 + 48 + 12 = 64」와 28 다름**: 제목 묶음 맨 위에 배지(높이 20 + 간격 x2 8)가 있기 때문. 이름이 배지 위로 오게 하면 모든 읽기 상태의 순서가 바뀌므로 만들지 않았다 → 판단은 rules-builder · ux-auditor(「이름 위 접힌 자리 마지막 요소 → 제목 묶음 x3」은 지켜짐)
+  - ⓑ `add-photo-row` · `photo-add-retry` 보이는 높이 36 · 채운 면 없음(바탕 rgb(255,253,248) = 종이). 눌림 영역 48: 버튼 중심 세로 스캔 y 62~106 모두 버튼(58 · 110 은 밖) = 60~108 = 48
+  - ⓒ 보이는 높이 `add-photo-row` 36 < `receipt-add` 48 < `visit-detail-done` 52, 채운 버튼 하나(unmatched fx no-photo: `set-place` 52 > `add-photo-row` 36)
+  - ⓓ 대비: photo-unavailable-note 먹 ↔ 종이 16:1 · detail muted ↔ 종이 5.68:1 · 실패 글 rgb(190,18,60) ↔ 종이 6.18:1
+  - ⓔ 360: note 한 줄 19(폭 168.8) · detail 한 줄 18(폭 256.9, 본문 폭 326 안) · 실패 글 not-image · unreadable 한 줄 19 · blocked · full 두 줄 38(마지막 줄 한 낱말 아님) · 토스트 「사진을 넣었어요」 한 줄(높이 68 · 되돌리기 68×48)
+  - ⓕ 상단 바: 높이 56(390) · 48(360) · 접힌 모양에서 원형 바탕 display:none · 맨 위 선 rgba(0,0,0,0) · 스크롤 40 뒤 선 rgb(216,208,195) 1px · 뒤로 아이콘 왼쪽 17 · 더 보기 오른쪽 끝 373(390) · 343(360) = 본문 오른쪽 선 (보조 스크립트 · 참고)
+  - ⓖ 한 줄에 행동 하나 — 갈래 4종 증거: `pa-default`(retry · 실패 글, add 없음) · `pa-storage-full`(add · 실패 글, retry 없음) · `pa-from-unavailable`(retry · 실패 글, note 없음) · `pa-from-unavailable-blocked`(add · 실패 글, note 없음). `pa-absent`(hasphoto-absent)는 no-photo 와 같음 · `pa-unmatched`(식당 없음 + 사진 없음)
+  - ⓗ 펼침 순서(보조 스크립트 프레임 기록 · 참고): 퇴장 시작 → +114~125ms 펼침 시작(접힌 줄 opacity 0 이 된 뒤) → 높이 108 → 291(390 · 4:3 = 388×291) · 360 은 358×223.75(16:10 = 1.6) → 토스트는 펼침 끝 + 약 100ms · 눌렀을 때 scrollTop 40 → 0
+  - ⓘ 되돌리기: 넣은 뒤 눌러 접히면 no-photo 는 note 없음 · photo-unavailable 은 note 포함(보조 스크립트 확인). 데모 모드에서 실제 저장 길로 확인: 사진 넣기 → `hasPhoto: true` · 사진 72KB 가 이 탭 저장소에 저장
+  - ⓙ 안내 시트: 높이 233(390 · 360×800 에서 29%) · 채운 버튼 하나 52 · 닫기 눌림 48 · 어둠이 상단 바까지 · 닫기만 하면 다시 섬 · 「사진 고르기」 뒤에는 서지 않음 — `pa--visit-detail--no-photo--photo-device-only-sheet@…`
+  - ⓚ 캡처 단추: 실제 서비스(시나리오 응답 없음)에는 없음 · capture 와 measure 의 click 이 통과(겹침 photo-added-toast 캡처 성공) · 1×1 opacity 0 · `aria-hidden`
+  - ⓛ 움직임 줄이기(보조 스크립트): 아이콘 이동 없음 · 투명도만 · 순서 유지
+- 같은 원인: fix-list 가 아니라 해당 없음
+- 검사 때문에 바꾼 값: `PhotoArea.tsx` 시간 토큰을 `var(--seed-duration-${…})` 로 이어 붙이던 두 줄 → 삼항으로 `var(--seed-duration-d2)` · `var(--seed-duration-d3)` 를 각각 적음 · lint-tokens 「var(--…) 참조가 토큰 목록에 있음」(동적 이름을 목록과 대조하지 못함) — 값은 그대로. 캡처 단추 위치: 규칙 예시 `inset 0`(모서리 맞닿음) → `--seed-dimension-x1` 안쪽 · 이유: 모서리에 딱 붙은 1px 은 Playwright 가 누를 점(elementFromPoint)이 null 이라 click 이 안 닿음(실측) — 「모서리 안쪽 1px」 그대로
+- 반송·질문: 없음(필요한 content 키 모두 있음). 질문 하나 — 위 ⓐ 의 28(배지) 차이
+  - 안 쓰는 content 키(지우지 않음 · 목록만): `screens.visit-detail.photo-unavailable.photo-elsewhere-note`(옛 · 코드가 더는 안 읽음) · 그 밖 이전부터 있던 것은 앞 라운드 목록 그대로
+  - 운영 반영 필요(하지 않음): 수퍼베이스 `visits.body`(jsonb) 안에 `hasPhoto` 가 들어가므로 표 · 열 변경은 없다. 다만 운영 DB 에 이미 올라간 기록에는 값이 없어 모두 「거짓으로 읽기」라 새 기기에서 열면 no-photo 로 읽힌다(사진 있던 방문도 그 기기에 파일이 없으면 no-photo) — 필요하면 이 기기에서 한 번 열어 올리는 길(GET 이 참으로 고쳐 올림)이 있음. 처리방침 문서의 「사진을 넣었다는 표시만 남겨요」 한 줄은 F21 몫
+  - 미정리: `VisitRec.elsewhere`(다른 기기에서 온 기록 표시)는 이제 화면이 읽지 않는다(저장 값만 남음)
+- 자체 확인(참고): 캡처 `visit-detail--photo-unavailable--photo-added-toast@mobile-min` 을 눈으로 봄 — 큰 사진이 맨 위에서 시작하고 원형 바탕 뒤로 · 더 보기가 사진 위에 섬, 토스트는 한 줄. 보조 스크립트로 no-photo → 넣기 → 되돌리기 한 바퀴 · 불러올 수 없는 파일 · 저장 공간 부족(저장소 setItem 막음) · 같은 파일 다시 고르기를 데모 모드에서 확인
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(114/114칸 · 겹침 86/86) · capture PASS (400/400장 · 겹침 172/172 · 코드 해시 sha256:9f10b8c2c80869d4579efe38d2c4e6e8540a22aae66c04f95ed332c890944549)
+- 재작업: 1(캡처 단추 위치 · lint-tokens 시간 토큰 표기)
+
+## 라운드 · 2026-12-03 · fix-list pa-01 (이어서 마무리)
+- 중단 · 재개: 직전 /build 배정이 사용자 중단으로 중간에 멈춰 captures/index.json 이 지워져 있었다. git diff 로 src 변경(app.css 의 `.photo-fold__body .photo-fold__detail` 등)이 이미 들어간 것을 확인하고 이어서 마무리, 캡처를 처음부터 다시 돌려 index.json 을 새로 만들었다
+- 화면: visit-detail · 화면×필수 상태 114칸 · Custom 변경 없음
+- 설치: 없음
+- fix-list: pa-01 → 수정 (photo-unavailable 안내 글 두 줄 사이 간격 0 → 4)
+- 원인: SEED 의 `.seed-text { margin: 0 }` 가 한 클래스 선택자라 CSS 뒤쪽 순서에서 `.photo-fold__detail { margin-top: x1 }` 를 덮었다 → 선택자를 `.photo-fold__body .photo-fold__detail` 로 한 단계 올려 이기게 함 (src/styles/app.css)
+- 증거: evidence/pa-01--visit-detail--photo-unavailable@mobile--before.json → --after.json · note 아랫면 79 → detail 윗면 79(간격 0) → 83(간격 4) · @mobile-min--before/after 도 71 → 75 (note 아랫면 71, 간격 0 → 4)
+- 같은 원인: 함께 고침 없음 · 확인: photo-add-failed 의 실패 글 → 버튼 사이는 글 요소가 아닌 `div.photo-fold__action` 에 margin-top x2 가 있어 덮이지 않음(evidence/pa-01-same--visit-detail--photo-add-failed@mobile · mobile-min--after.json · 글 아랫면 79 → 버튼 윗면 93 = 눌림 상자 x2 + 중앙 정렬 6). no-photo 는 안내 글 없음(버튼만). `photo-elsewhere-note` 는 코드 어디서도 읽지 않음(grep 0건) · content.json 에서도 삭제됨
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(114/114) · capture PASS (400/400장 · 코드 해시 sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e)
+- 재작업: 0

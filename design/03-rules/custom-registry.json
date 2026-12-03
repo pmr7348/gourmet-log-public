@@ -4,7 +4,7 @@
       "name": "PhotoSlot",
       "reason": "사진이 없는 방문에서도 같은 크기·같은 자리를 유지하는 빈 사진 칸이 SEED 에 없다. ImageFrame 은 src 가 있어야 서고 fallback 만으로는 비율·아이콘 규격을 통일할 수 없다 (PRD 품질 기준 「그림 없음 상태」 · cmp-11)",
       "spec": {
-        "structure": "비율 고정 칸(약한 배경) 가운데 그릇 그림(분류별 4종, 칸 폭 60%). 점선·테두리 없음(Q-027). 사진이 있으면 같은 칸을 ImageFrame 이 채운다",
+        "structure": "비율 고정 칸(약한 배경) 가운데 그릇 그림(분류별 4종, 칸 폭 60%). 점선·테두리 없음(Q-027). 사진이 있으면 같은 칸을 ImageFrame 이 채운다 · [2026-12-03 F23] 방문 상세(visit-detail)에서는 `empty` 를 더 쓰지 않는다 — 보여 줄 사진이 없으면 칸 없이 접고(design-rules 17-6) 칸은 사진이 있을 때(`photo`)만 선다. 목록 카드 · 식당 상세 · 근처 · 스캔 등은 기존 `empty` 그대로",
         "props": {
           "ratio": "1/1 | 4/3",
           "width": "SEED 간격 토큰",
@@ -14,7 +14,7 @@
         },
         "states": [
           "photo",
-          "empty"
+          "empty (방문 상세 제외 — 17-6)"
         ]
       },
       "tokens": [
@@ -342,13 +342,18 @@
       "name": "NotificationPreview",
       "reason": "잠금화면 알림 미리보기(목업)는 OS 알림 모양을 흉내 낸 것이라 SEED 에 없다 (ux-18 · SCR-11) · B 순간 규칙으로 사진 비중이 큰 모양",
       "spec": {
-        "structure": "목업 틀: 잠금화면(시계 · 날짜 + 배경) 위에 알림 카드 1장. 카드 안은 B 순간(지난 식사 사진을 카드 폭 가득, 아래 스크림 위에 큰 n번째 · 식당 이름 · 첫 마디에 지난 메뉴를 넣은 한 문장 t4Bold) + 색은 A(종이 · 먹 · 인주 도장). 사진 없으면 종이 면 + 그릇 아이콘 + 인주 도장. 잠금화면 배경은 palette-static-black-alpha 계열 면",
+        "structure": "목업 틀: 잠금화면(시계 · 날짜 + 배경) 위에 알림 카드 1장. 카드 안은 B 순간(지난 식사 사진을 카드 폭 가득, 아래 스크림 위에 큰 n번째 · 식당 이름 · 첫 마디에 지난 메뉴를 넣은 한 문장 t4Bold) + 색은 A(종이 · 먹 · 인주 도장). 사진 없으면 종이 면 + 그릇 아이콘 + 인주 도장. 잠금화면 배경은 palette-static-black-alpha 계열 면 지난 평가 문장(default): 문장 한 줄기 안에 메뉴(t4Regular) · 평가(t4Bold, 한 낱말 nowrap) · 이유 최대 1개(t4Regular)를 문구의 ` · ` 로 이어 최대 2줄 · 끝에서부터 줄임. 평가를 Badge 로 넣지 않는다(눌리는 조각으로 오해 · 사진 위 대비). 펼침 단추는 unrated 에서만.",
         "props": {
           "sentence": "string",
-          "place": "string"
+          "place": "string",
+          "sentenceKind": "repeat | past-rating (default 만 past-rating)",
+          "ratingText": "string — past-rating 일 때 평가 글자",
+          "reasonText": "string | undefined — 첫째 이유 짧은 이름(없으면 조각 빠짐)",
+          "expandable": "boolean — default 는 false (펼침 단추 · expand-hint 없음)"
         },
         "states": [
           "default",
+          "unrated",
           "rated"
         ]
       },
@@ -356,10 +361,14 @@
         "--seed-color-bg-layer-floating",
         "--seed-color-fg-neutral",
         "--seed-color-fg-neutral-muted",
-        "--seed-radius-r4"
+        "--seed-radius-r4",
+        "--seed-color-fg-neutral-inverted",
+        "--seed-color-palette-static-black-alpha-900",
+        "--seed-color-palette-static-black-alpha-300"
       ],
       "usedIn": [
         "revisit-notification.default",
+        "revisit-notification.unrated",
         "revisit-notification.rated"
       ]
     },
@@ -425,7 +434,7 @@
           "left": "back-button | app-wordmark",
           "right": "more-button | map/search/settings 버튼",
           "titleFrom": "photo-detail: place-name 글자 요소(이름 Text) — 본문 이름 줄 글자 요소의 아랫면이 바 아랫면 + x2 에 닿으면 제목 나타남(④). plain-title-on-scroll: 큰 제목 글자 요소(settings screen-title · 문서 doc-title)",
-          "photoElement": "photo-detail: 사진 칸 요소 — 아랫면이 바 아랫면에 닿기 전 x14 구간에서 종이 바탕·원형 바탕 교차(스크롤 연동), 아이콘 가로 x2 이동",
+          "photoElement": "photo-detail: 사진 칸 요소 — 아랫면이 바 아랫면에 닿기 전 x14 구간에서 종이 바탕·원형 바탕 교차(스크롤 연동), 아이콘 가로 x2 이동 · 사진이 없는 방문(visit-detail no-photo · photo-unavailable · photo-add-failed)은 `photoElement` 가 없다 — 처음부터 past-photo(③) 모양, 원형 바탕 · 스크롤 연동 교차 없음, 맨 위 경계 없음 · 스크롤 뒤 1px 선(17-6 ②). 사진이 펼쳐지면(⑤) 같은 바가 ③ → ① 로 d3 교차한다",
           "searchField": "plain-search: 같은 고정 묶음에 둘 검색 칸 요소"
         },
         "states": [
@@ -433,7 +442,8 @@
           "scrolled (스크롤 중: 1px 구분선, d2 투명→선 색)",
           "transitioning (photo-detail 만: 사진 아랫면 앞 x14 구간 — 스크롤 연동)",
           "past-photo (photo-detail 만: 종이 바탕 + 구분선 + 버튼 자리 17, 제목 없음)",
-          "title-shown (photo-detail 만: 본문 이름 줄이 지난 뒤 제목 · settings/문서: 큰 제목이 지난 뒤 제목)"
+          "title-shown (photo-detail 만: 본문 이름 줄이 지난 뒤 제목 · settings/문서: 큰 제목이 지난 뒤 제목)",
+          "no-photo-start (photo-detail 만: 사진이 없는 방문 — ③ 모양 + 맨 위 경계 없음 · 사진이 펼쳐지면 ① 로 d3 교차)"
         ]
       },
       "tokens": [
@@ -517,7 +527,10 @@
         "home.policy-notice",
         "home.policy-notice-empty",
         "settings.policy-notice",
-        "policy-document.notice"
+        "policy-document.notice",
+        "visit-detail.no-photo",
+        "visit-detail.photo-unavailable",
+        "visit-detail.photo-add-failed"
       ]
     },
     {
@@ -1046,5 +1059,6 @@
     ],
     "kakaoNote": "앱 이름은 접두 a 없는 --op-kakao-* (4-2). stack.json projectVars 에 네 이름 등록(구현자). SEED 의미 토큰 재배선 없음 — KakaoLoginButton 안에서만 사용."
   },
-  "notes_r3": "quality-r3: 평가 이유 칩은 SEED Chip(outlineWeak small)으로 되어 Custom 신규 등록 없음. 기존 PlaceRow 의 셋째 줄만 이유 글자를 더한다(새 컴포넌트 아님)."
+  "notes_r3": "quality-r3: 평가 이유 칩은 SEED Chip(outlineWeak small)으로 되어 Custom 신규 등록 없음. 기존 PlaceRow 의 셋째 줄만 이유 글자를 더한다(새 컴포넌트 아님).",
+  "notes_f23": "F23(2026-12-03): 새 Custom 없음. 사진 자리 접힘은 SEED Box · Text · ActionButton · PrefixIcon · BottomSheet · Snackbar 와 기존 ScreenTopBar 로 만든다(design-rules 17-6)."
 }

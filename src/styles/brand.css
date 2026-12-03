@@ -56,6 +56,8 @@
   /* 오류 · 위험 글자 / 아이콘 / 오류 입력 선은 한 토큰 (design-rules 13-2 · Q-008) */
   --seed-color-fg-critical: var(--op-danger);
   --seed-color-stroke-critical-solid: var(--op-danger);
+  /* 초점 · 켜짐 · 강조 선 전용 — SEED 기본(palette-gray-1000 차가운 검정)을 앱 먹으로 (h-01 · design-rules 4-1). 라이트 · 다크 선택자 둘 다 이 블록 */
+  --seed-color-stroke-neutral-contrast: var(--op-ink);
 }
 
 /* SEED brand 의미 토큰 7개 재배선 — 라이트 · 다크 선택자 둘 다 (design-rules 4-1 · quality-r2) */

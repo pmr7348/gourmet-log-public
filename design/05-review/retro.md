@@ -462,3 +462,66 @@
 
 - G 묶음 끝: 규칙 글 정정 G3 2026-12-02T19:23:22+09:00 (sha256:e2863abc…) · check-review PASS 유지(코드 변경 없음 · 재배포 불필요). 다음 묶음 후보: stroke-neutral-contrast → op-ink 재배선(눈으로 구분 불가) · 922 · 952행 「먹」 서술.
 - 회고 메모(G 묶음): 문구 범위 엄수 지시 + 코디네이터 키 대조로 범위 밖 변경 0. 검수 1회 = 새 Minor 3 → 2라운드로 이어짐(엄격 점검이 새 지적을 계속 만듦 — 규칙 글 정정은 코드 무관이라 G5 뒤 G3 만으로 닫음).
+
+### 작은 정리 H 묶음 (h-01 stroke-neutral-contrast → op-ink) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| rules-builder | /rules H (4-1 재배선 한 줄 · 서술 정리) | 2026-12-03T00:07:58+09:00 | 2026-12-03T00:09:30+09:00 | 2 | check-rules PASS · lint-copy PASS · 바뀐 파일 design-rules.md · visual-spec.json (범위 안) |
+| prototype-builder | /build H (brand.css 재배선 한 줄 · 측정 · 캡처) | 2026-12-03T00:23:44+09:00 | 2026-12-03T00:34:10+09:00 | 10 | capture PASS 382/382 · lint-tokens · lint-code-copy · check-coverage PASS (G3 00:23:42 sha256:711d5499…) |
+| ux-auditor | /audit final H (h-01) | 2026-12-03T00:34:21+09:00 | 2026-12-03T00:37:13+09:00 | 3 | check-audit-output-final PASS · check-review PASS · 검수 PASS (새 지적 0) |
+
+- H 묶음 끝: G3 2026-12-03T00:23:42 (sha256:711d5499…) · /build 10분 · 검수 1회 PASS(새 지적 0) · G5 2026-12-03T00:45:06+09:00 (sha256:5b1ad37a…). 게이트 첫 통과 모두 예 · 재작업 0. 배포는 사용자 결정 대기.
+
+### 재방문 알림 지난 평가 보이기 (revisit-notification · F8) — 에이전트 실행 기록
+사용자 지적(2026-12-03): 「재방문 알림은 이전에 평가까지 했던 데이터까지 알려주는 거 아니야? 왜 메뉴만 알려주고 다시 평가를 해야 해?」 → 제안 방향 승인(평가 있으면 메뉴+평가+이유 1개 · 평가 없을 때만 액션 3종). 웹에서 닿지 않는 앱 목업이라 운영 중 서비스 영향 없음.
+
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (default=평가 있음 · 새 unrated · F8/F8-c) | 미측정 — 코디네이터가 배정 직전 시각을 재지 못함 | 2026-12-03T12:53:23+09:00 | - | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 23) | 2026-12-03T12:53:29+09:00 | 2026-12-03T12:55:43+09:00 | 2 | check-audit-output-precheck PASS · 검수 PASS (새 Minor 4: pc-144~147) |
+| structure-builder | /structure (pc-144~147) | 2026-12-03T12:55:47+09:00 | 2026-12-03T12:56:19+09:00 | 1 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 24) | 2026-12-03T12:56:19+09:00 | 2026-12-03T12:57:42+09:00 | 1 | check-audit-output-precheck PASS · 검수 PASS (4건 해소 · 새 Minor 1: pc-148) |
+| structure-builder | /structure (pc-148) | 2026-12-03T12:57:42+09:00 (직전 확인 명령 시각) | 2026-12-03T12:58:14+09:00 | 1 | check-contract PASS 9/9 (중간 FAIL 1회 — 상태 칸 두 id → 줄 분리로 해소) |
+| ux-auditor | /audit precheck (회차 25) | 2026-12-03T12:58:14+09:00 | 2026-12-03T12:59:12+09:00 | 1 | check-audit-output-precheck PASS · 검수 PASS (pc-148 해소 · 새 지적 0) |
+| ux-writer | /write-copy (revisit-notification 3상태) | 2026-12-03T13:09:29+09:00 | 2026-12-03T13:15:15+09:00 | 6 | lint-copy PASS 6/6 · 키 추가 10 · 기존 값 변경 1 (rated.rated-note) — rules-builder 와 동시 배정 |
+| rules-builder | /rules (22절 재방문 알림 · seed-map · visual-spec · custom-registry) | 2026-12-03T13:09:29+09:00 | 2026-12-03T13:15:15+09:00 | 6 | check-rules --draft PASS · lint-copy PASS (둘 다 끝난 뒤 코디네이터 재실행) |
+
+- G2 재승인 2026-12-03T13:09:25+09:00 (sha256:ba58b814…).
+| prototype-builder | /build (NotificationPreview 3상태 · msw 가장 최근 방문 · 픽스처) | 2026-12-03T13:19:09+09:00 | 2026-12-03T13:42:04+09:00 | 23 | capture PASS (384장 · sha256:d3f971d1…) · lint-tokens · lint-code-copy · check-coverage PASS (G3 13:19:06 sha256:8791460b…) |
+| ux-auditor | /audit final (revisit-past 1) | 2026-12-03T13:42:07+09:00 | 2026-12-03T13:49:22+09:00 | 7 | check-audit-output-final PASS · check-review PASS 11/11 · 검수 PASS (새 Minor 5: rn-01~05 · pg-03/04 resolved) |
+| structure-builder | /structure (rn-05 새 흐름 F8-c → F8-e) | 2026-12-03T13:49:26+09:00 | 2026-12-03T13:51:07+09:00 | 2 | check-contract PASS 9/9 — rules-builder 와 동시 배정 |
+| rules-builder | /rules (rn-03 메뉴 없는 방문 22-7) | 2026-12-03T13:49:26+09:00 | 2026-12-03T13:51:07+09:00 | 2 | check-rules --draft FAIL 11/12 · lint-copy FAIL 5/6 — 둘 다 G2 승인 뒤 flows.md 변경(예상 · 재승인 대기) |
+| ux-writer | /write-copy (rn-03 키 2 추가 · rn-04 키 5 삭제) | 2026-12-03T13:51:07+09:00 | 2026-12-03T13:51:52+09:00 | 1 | lint-copy FAIL 5/6 (같은 G2 항목만) · 기존 값 변경 0 |
+| prototype-builder | /build (fix: rn-01 · rn-02 · rn-03) | 2026-12-03T13:54:17+09:00 | 2026-12-03T14:06:19+09:00 | 12 | capture PASS (384장 · sha256:8966b95a…) · lint-tokens · lint-code-copy · check-coverage PASS (G2 재승인 sha256:2c338b0b… · G3 재승인 13:54:17 sha256:9b587b10…) |
+| ux-auditor | /audit final (revisit-past 2) | 2026-12-03T14:06:20+09:00 | 2026-12-03T14:09:34+09:00 | 3 | check-audit-output-final PASS · check-review PASS 11/11 · 검수 PASS (rn-01~05 해소 · 새 Minor 2: rn-06 문구 설명 · rn-07 precheck 기록 이름) |
+
+- 재방문 알림 묶음 끝: G2 13:09:25 → 재승인 13:53 (sha256:2c338b0b…) · G3 13:19:06 → 재승인 13:54:17 (sha256:9b587b10…) · 검수 2라운드(1회차 PASS + Minor 5 → 같은 라운드에서 고침 → 2회차 PASS) · G5 2026-12-03T14:16:22+09:00 (sha256:94da676b…). 게이트 첫 통과: 구조 점검 3회(매회 PASS · Minor 이어짐) · 빌드 게이트 모두 첫 통과 · 재작업 1회(rn-01~05). 남은 Minor: rn-06(문구 notes) · rn-07(precheck 기록 이름). 운영 서비스 영향 없음(웹에서 닿지 않는 앱 목업). 배포는 사용자 결정 대기.
+- 회고 메모: 사용자가 영상 시청 중 설계 빈틈(지난 평가 미표시)을 찾음 — 목업 화면도 「사용자가 기대하는 회상 내용」 기준으로 precheck 할 것.
+
+### 방문 상세 사진 추가 (이 기기에만 · visit-detail) — 에이전트 실행 기록
+사용자 질문(2026-12-03): 실제 웹 영수증 방문 상세의 큰 회색 칸 「사진은 찍은 기기에만 있어요」 → 「이미지를 바꾸려면?」. 선택지 1(이 기기에만 저장하는 사진 추가) 결정 · 2(서버 저장)는 보류(한도 임박 알림 + 다 차면 기능 제한 방향 메모).
+
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (no-photo 접힘 · photo-unavailable 재정의 · photo-add-failed · F23) | 2026-12-03T20:54:43+09:00 | 2026-12-03T20:57:48+09:00 | 3 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 26) | 2026-12-03T20:57:58+09:00 | 2026-12-03T21:02:25+09:00 | 4 | check-audit-output-precheck PASS · 검수 PASS (새 Major 1 pc-149 · Minor 3 pc-150~152 · rn-07 정리) |
+| structure-builder | /structure (pc-149~152 · hasPhoto · photoDevices · 실패 이유별) | 2026-12-03T21:02:25+09:00 | 2026-12-03T21:06:31+09:00 | 4 | check-contract PASS 9/9 (중간 FAIL 1회 — 상태 칸 두 id) |
+| structure-builder | /structure (단순화 — photoDevices 제거 · hasPhoto 하나) | 2026-12-03T21:06:31+09:00 | 2026-12-03T21:08:34+09:00 | 2 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 27) | 2026-12-03T21:08:34+09:00 | 2026-12-03T21:12:17+09:00 | 4 | check-audit-output-precheck PASS · 검수 PASS (pc-149~152 해소 · 새 Minor 3: pc-153~155) |
+| structure-builder | /structure (pc-153~155) | 2026-12-03T21:12:17+09:00 | 2026-12-03T21:13:49+09:00 | 2 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 28) | 2026-12-03T21:13:49+09:00 | 2026-12-03T21:16:12+09:00 | 2 | check-audit-output-precheck PASS · 검수 PASS (pc-153~155 해소 · 새 Minor 2: pc-156 · pc-157) |
+| structure-builder | /structure (pc-156 · pc-157 — 값 없음은 모두 no-photo · 되돌리기 갈래 기준) | 2026-12-03T21:16:12+09:00 | 2026-12-03T21:17:47+09:00 | 2 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 29) | 2026-12-03T21:17:47+09:00 | 2026-12-03T21:19:30+09:00 | 2 | check-audit-output-precheck PASS · 검수 PASS (pc-156 · 157 해소 · 새 지적 0) |
+| ux-writer | /write-copy (사진 자리 키 20 추가 · 기존 값 변경 0) | 2026-12-03T22:04:52+09:00 | 2026-12-03T22:18:11+09:00 | 13 | lint-copy PASS 6/6 — rules-builder 와 동시 배정 |
+| rules-builder | /rules (17-6 사진 자리 재작성 · seed-map · visual-spec · custom-registry) | 2026-12-03T22:04:52+09:00 | 2026-12-03T22:18:11+09:00 | 13 | check-rules --draft PASS · lint-copy PASS (둘 다 끝난 뒤 코디네이터 재실행) |
+
+- G2 2026-12-03T22:04:51+09:00 (sha256:353855ca…) — 구조 점검 4회차(26~29) · 지적 9건(pc-149 Major 포함) 모두 해소. 중간에 코디네이터가 photoDevices(기기 식별값) 제거로 단순화(개인정보 · 처리방침 재변경 회피).
+| prototype-builder | /build (사진 추가 · PhotoArea · addPhoto · hasPhoto · 픽스처) | 2026-12-03T22:18:50+09:00 | 2026-12-03T22:53:39+09:00 | 35 | capture PASS 400장 (sha256:9f10b8c2…) · lint-tokens · lint-code-copy · check-coverage PASS (G3 22:18:50 sha256:26c4d49c…) |
+| ux-auditor | /audit final (photo-add 1) | 2026-12-03T22:53:39+09:00 | 2026-12-03T22:59:19+09:00 | 6 | check-audit-output-final PASS · check-review PASS 11/11 · 검수 PASS (새 Minor 3: pa-01 간격 0 · pa-02 규칙 글 · pa-03 옛 키) |
+| rules-builder | /rules (pa-02 규칙 글 정정) | 2026-12-03T22:59:20+09:00 | 2026-12-03T23:00:38+09:00 | 1 | check-rules --draft PASS · lint-copy PASS — ux-writer 와 동시 배정 |
+| ux-writer | /write-copy (pa-03 옛 키 삭제) | 2026-12-03T22:59:20+09:00 | 2026-12-03T23:00:38+09:00 | 1 | lint-copy PASS 6/6 · 키 삭제 1 (+ notes 1) |
+| prototype-builder | /build (pa-01 · 첫 배정 23:43:44 사용자 중단 → 재배정) | 2026-12-03T23:49:51+09:00 | 2026-12-04T00:00:19+09:00 | 10 | capture PASS 400장 (sha256:915b6fcb…) · lint-tokens · lint-code-copy · check-coverage PASS (G3 재승인 23:43:44 sha256:812acca9…) |
+| ux-auditor | /audit final (photo-add 2) | 2026-12-04T00:00:19+09:00 | 2026-12-04T00:03:43+09:00 | 3 | check-audit-output-final PASS · check-review PASS 11/11 · 검수 PASS (pa-01~03 해소 · 새 Minor 1: pa-04 규칙 글 숫자 137→141) |
+
+- 사진 추가 묶음 끝: G2 22:04:51 (sha256:353855ca…) · G3 22:18:50 → 재승인 23:43:44 (sha256:812acca9…) · 검수 2라운드(1회차 PASS + Minor 3 → 같은 라운드에서 고침 → 2회차 PASS) · G5 2026-12-04T00:13:34+09:00 (sha256:1bf6ea8e…). 구조 점검 4회차(26~29) · 지적 9건 해소. /build 1회 사용자 중단(다른 작업 메시지 오발송) → 재배정. 남은 Minor: pa-04(규칙 글 137→141) · rn-06 · rn-07. 운영 DB 변경 없음(hasPhoto 는 jsonb 안 · 옛 기록은 no-photo). 배포는 사용자 결정 대기.
+- 회고 메모: 구조 점검이 회차마다 Minor 를 새로 만들어 4회차까지 감 — 코디네이터가 규칙을 가장 단순한 형태로 정리하고 「실제로 잘못 안내되거나 막히는 경우만」 지적하라고 범위를 좁히자 0건으로 수렴.

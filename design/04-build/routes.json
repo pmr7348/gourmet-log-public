@@ -567,6 +567,102 @@
       "state": "photo-unavailable",
       "url": "/visit-detail?state=photo-unavailable",
       "scenario": "visit-detail.photo-unavailable",
+      "overlays": [
+        {
+          "id": "more-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              }
+            ],
+            "waitFor": "more-sheet"
+          }
+        },
+        {
+          "id": "photo-device-only-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-photo-row"
+              }
+            ],
+            "waitFor": "photo-device-only-sheet"
+          }
+        },
+        {
+          "id": "photo-added-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "photo-sample-pick"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "no-photo",
+      "url": "/visit-detail?state=no-photo",
+      "scenario": "visit-detail.no-photo",
+      "overlays": [
+        {
+          "id": "more-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              }
+            ],
+            "waitFor": "more-sheet"
+          }
+        },
+        {
+          "id": "photo-device-only-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "add-photo-row"
+              }
+            ],
+            "waitFor": "photo-device-only-sheet"
+          }
+        },
+        {
+          "id": "photo-added-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "photo-sample-pick"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "photo-add-failed",
+      "url": "/visit-detail?state=photo-add-failed",
+      "scenario": "visit-detail.photo-add-failed",
       "viewport": [
         "mobile",
         "mobile-min"
@@ -2061,6 +2157,16 @@
       "state": "default",
       "url": "/revisit-notification?state=default",
       "scenario": "revisit-notification.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "revisit-notification",
+      "state": "unrated",
+      "url": "/revisit-notification?state=unrated",
+      "scenario": "revisit-notification.unrated",
       "overlays": [
         {
           "id": "notification-actions",

@@ -10372,9 +10372,9 @@
               "more-button"
             ],
             "titleFrom": "place-name",
-            "photoElement": "visit-photo",
-            "thresholdBar": "photo-bottom - x14 → photo-bottom (스크롤 연동 ②→③, 6-9)",
-            "titleAppears": "name-text-bottom <= bar-bottom + x2 (④, 본문 이름 줄이 지난 뒤)"
+            "photoElement": null,
+            "start": "past-photo (③) — 사진이 없어 원형 바탕 · 그림자 · ①② 구간 없음, 맨 위 경계 없음 · 스크롤 뒤 1px 선",
+            "titleAppears": "name-text-bottom <= bar-bottom + x2 (④)"
           },
           "tokens": [
             "--seed-color-bg-layer-default",
@@ -10384,14 +10384,10 @@
             "--seed-dimension-x14",
             "--seed-safe-area-top",
             "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x10",
             "--seed-dimension-x6",
-            "--seed-radius-full",
-            "--seed-shadow-s1",
-            "--seed-color-bg-layer-default-pressed",
             "--seed-color-fg-neutral"
           ],
-          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9). 사진 시작 상세 4단계(13-14 ④): 맨 위·스크롤 = 투명 + 원형 바탕, 사진 아랫면 앞 x14 구간에서 종이 바탕으로 교차(아이콘 가로 x2 이동), 사진 지난 뒤 = 종이 + 구분선 + 버튼 자리 17, 본문 이름 줄이 지난 뒤 = 식당 이름 제목(제목 57)."
+          "note": "design-rules 17-6 ② — 사진이 없는 방문의 상단: ③ 모양으로 처음부터(종이 · 원형 바탕 없음 · 뒤로 x17 · 더 보기 오른쪽 끝 = 본문 오른쪽 선). 본문 위에 겹쳐 서고 접힌 자리 컨테이너가 바 높이만큼 윗 여백을 가진다(펼칠 때 바 자리가 밀리지 않게). 사진이 펼쳐지면 ① 모양으로 d3 교차(17-6 ⑤)."
         },
         {
           "element": "back-button",
@@ -10409,15 +10405,74 @@
           "inTopBar": true
         },
         {
-          "element": "visit-photo",
-          "kind": "custom",
-          "component": "PhotoSlot",
+          "element": "photo-fold",
+          "kind": "seed",
+          "component": "Box",
           "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-color-fg-neutral-subtle",
-            "--seed-radius-r2"
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2",
+            "--seed-dimension-x3",
+            "--seed-dimension-x12"
           ],
-          "note": "390 4:3 · 폭 390 미만 16:10 (13-7) · photo-unavailable: 기존 사진 없음 모양 그대로 + 설명 글(photo-elsewhere-note) — 17-6"
+          "note": "photo-unavailable 의 접힌 자리 — 글(위, 전폭) → 버튼(아래, 왼쪽). 글 사이 x1 · 글 ↔ 버튼 x2. 위험 색 · 경고 아이콘 없음(고장이 아님)"
+        },
+        {
+          "element": "photo-unavailable-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.photo-unavailable.photo-unavailable-note",
+          "note": "사실만 · 먹(읽혀야 하는 설명이라 muted 로 낮추지 않음) · 눌리지 않는 정보 · 한 줄(360 포함) · 옛 photo-elsewhere-note 를 대신함"
+        },
+        {
+          "element": "photo-unavailable-detail",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.visit-detail.photo-unavailable.photo-unavailable-detail",
+          "note": "원인을 단정하지 않는 가능성만 · note 아래 x1 · 눌리지 않는 정보"
+        },
+        {
+          "element": "add-photo-row",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "small",
+            "layout": "withText"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x9",
+            "--seed-dimension-x12",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.photo-unavailable.add-photo-row",
+          "note": "접힌 자리의 보조 행동(17-6 ③): neutralOutline small · 보이는 높이 x9(36, SEED) · 눌림 영역 x12(48, 투명 패딩) · 왼쪽 선에서 시작 · 앞 아이콘 svgs.image(PrefixIcon) · 채운 면 없음 — 주 행동 go-home-done(brandSolid large)보다 약함(F) · 접근성 이름 photo-unavailable.add-photo-row-label"
+        },
+        {
+          "element": "add-photo-icon",
+          "kind": "seed",
+          "component": "PrefixIcon",
+          "tokens": [
+            "--seed-dimension-x3_5",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "add-photo-row · photo-add-retry 의 앞 아이콘 — 기록장 선 아이콘 svgs.image (SEED 기본 크기). 이름은 이 요소의 접근성에 쓰지 않는다(버튼 aria-label)"
         },
         {
           "element": "place-name",
@@ -10430,6 +10485,32 @@
             "--seed-color-fg-neutral"
           ],
           "contentKey": "screens.visit-detail.default.place-name"
+        },
+        {
+          "element": "visit-datetime",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.visit-datetime",
+          "note": "일시 줄 — 찍은 시각을 믿을 수 없는 방문(takenAtKnown 거짓)은 날짜만 · 시 · 분 · 「촬영」 · 값 없음 표시 없음 · 줄 높이 같음 (19-11) · F-8(20-17): timeSource 별 — photo 지금 그대로 · receipt 시각 뒤 같은 줄에 label-datetime-receipt · unknown 날짜만 · manual 라벨 없이 날짜 · 시 · 분"
+        },
+        {
+          "element": "visit-datetime-label",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.label-datetime-receipt",
+          "note": "20-17 — timeSource receipt 일 때만 · 시 · 분 바로 뒤 공백 한 칸 · 일시와 한 덩어리(nowrap) · 일시 글자와 같은 단계 · 색 · 줄 높이 · 배지 아님"
         },
         {
           "element": "nth-badge",
@@ -10606,6 +10687,20 @@
           "note": "확인 창 한 규칙(13-1): 가로 두 칸 · 왼쪽 안전(neutralOutline) · 오른쪽 이 창이 묻는 행동(criticalSolid). 설명 키 screens.visit-detail.default.delete-confirm-body · 구현(13-1 「구현 방법」): ContentDialog.Footer 안에 HStack gap=x2 + 버튼 둘 flexGrow=1, 버튼 모서리 r1 · 창 모서리 r4 · 글자 크기는 .seed-content-dialog__content.confirm-dialog 두 클래스 선택자"
         },
         {
+          "element": "delete-confirm-other-device",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-other-device",
+          "note": "로그인 상태일 때만 서는 한 줄 — delete-confirm-body 아래 · 본문과 같은 muted 한 줄 (17-3)"
+        },
+        {
           "element": "delete-confirm-cancel",
           "kind": "seed",
           "component": "ActionButton",
@@ -10691,6 +10786,106 @@
           "note": "testid result-toast-undo · 눌림 영역 x12"
         },
         {
+          "element": "photo-device-only-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-spacing-y-screen-bottom"
+          ],
+          "contentKey": "common.photo.device-only-title",
+          "note": "처음 한 번 안내 시트(17-6 ⑥) — 17-5 migrate 와 한 문법. 핸들 · X 없음. 어둠 · 닫힘 모두 닫기이며 「사진 고르기」를 눌렀을 때만 본 것으로 남는다"
+        },
+        {
+          "element": "photo-device-only-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "common.photo.device-only-title"
+        },
+        {
+          "element": "photo-device-only-body",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x5"
+          ],
+          "contentKey": "common.photo.device-only-body",
+          "note": "문장마다 줄(13-7a Sentences) · 최대 세 줄 · 눌리지 않는 정보"
+        },
+        {
+          "element": "photo-device-only-ok",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white",
+            "--seed-dimension-x13",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo.device-only-pick",
+          "note": "주 행동 — 채운 버튼은 이것 하나(17-6 ⑥). 누름 안에서 파일 입력 click() 을 바로 연다(시트 닫힘 d4 를 기다리지 않음) · 누를 때만 본 것으로 기기에 남김"
+        },
+        {
+          "element": "photo-device-only-close",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.photo.device-only-close",
+          "note": "보조 — 주 버튼 아래 · 간격 x2 · 닫기만 하면 본 것으로 치지 않아 다음에도 선다"
+        },
+        {
+          "element": "photo-added-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.added-toast",
+          "note": "결과 토스트(13-4) 한 종류 · 되돌리기 있음 6초 · 펼침 끝 + 약 100ms 뒤(6-11) · testid result-toast"
+        },
+        {
+          "element": "photo-added-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12 · 토스트를 먼저 내린 뒤 접힘(6-7 ④)"
+        },
+        {
           "element": "bottom-bar-fade",
           "kind": "seed",
           "component": "Box",
@@ -10699,21 +10894,1058 @@
             "--seed-dimension-x5"
           ],
           "note": "바 윗경계 그라데이션 (13-7) — 글자 없음"
+        }
+      ],
+      "no-photo": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "photo-detail",
+            "left": "back-button",
+            "right": [
+              "more-button"
+            ],
+            "titleFrom": "place-name",
+            "photoElement": null,
+            "start": "past-photo (③) — 사진이 없어 원형 바탕 · 그림자 · ①② 구간 없음, 맨 위 경계 없음 · 스크롤 뒤 1px 선",
+            "titleAppears": "name-text-bottom <= bar-bottom + x2 (④)"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x6",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "design-rules 17-6 ② — 사진이 없는 방문의 상단: ③ 모양으로 처음부터(종이 · 원형 바탕 없음 · 뒤로 x17 · 더 보기 오른쪽 끝 = 본문 오른쪽 선). 본문 위에 겹쳐 서고 접힌 자리 컨테이너가 바 높이만큼 윗 여백을 가진다(펼칠 때 바 자리가 밀리지 않게). 사진이 펼쳐지면 ① 모양으로 d3 교차(17-6 ⑤)."
         },
         {
-          "element": "photo-elsewhere-note",
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.back-button",
+          "inTopBar": true
+        },
+        {
+          "element": "photo-fold",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2",
+            "--seed-dimension-x3",
+            "--seed-dimension-x12"
+          ],
+          "note": "no-photo 의 접힌 자리 — 큰 사진 칸 없음 · 설명 글 없음 · 사진 추가 버튼 하나. 바 아랫면 → 첫 요소 x1 · 마지막 요소 → place-name x3 (17-6 ③ ④)"
+        },
+        {
+          "element": "add-photo-row",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "small",
+            "layout": "withText"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x9",
+            "--seed-dimension-x12",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.no-photo.add-photo-row",
+          "note": "접힌 자리의 보조 행동(17-6 ③): neutralOutline small · 보이는 높이 x9(36, SEED) · 눌림 영역 x12(48, 투명 패딩) · 왼쪽 선에서 시작 · 앞 아이콘 svgs.image(PrefixIcon) · 채운 면 없음 — 주 행동 go-home-done(brandSolid large)보다 약함(F) · 접근성 이름 no-photo.add-photo-row-label"
+        },
+        {
+          "element": "add-photo-icon",
+          "kind": "seed",
+          "component": "PrefixIcon",
+          "tokens": [
+            "--seed-dimension-x3_5",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "add-photo-row · photo-add-retry 의 앞 아이콘 — 기록장 선 아이콘 svgs.image (SEED 기본 크기). 이름은 이 요소의 접근성에 쓰지 않는다(버튼 aria-label)"
+        },
+        {
+          "element": "place-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t7Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.place-name"
+        },
+        {
+          "element": "visit-datetime",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.visit-datetime",
+          "note": "일시 줄 — 찍은 시각을 믿을 수 없는 방문(takenAtKnown 거짓)은 날짜만 · 시 · 분 · 「촬영」 · 값 없음 표시 없음 · 줄 높이 같음 (19-11) · F-8(20-17): timeSource 별 — photo 지금 그대로 · receipt 시각 뒤 같은 줄에 label-datetime-receipt · unknown 날짜만 · manual 라벨 없이 날짜 · 시 · 분"
+        },
+        {
+          "element": "visit-datetime-label",
           "kind": "seed",
           "component": "Text",
           "props": {
             "textStyle": "t3Regular"
           },
           "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.label-datetime-receipt",
+          "note": "20-17 — timeSource receipt 일 때만 · 시 · 분 바로 뒤 공백 한 칸 · 일시와 한 덩어리(nowrap) · 일시 글자와 같은 단계 · 색 · 줄 높이 · 배지 아님"
+        },
+        {
+          "element": "nth-badge",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.nth-badge"
+        },
+        {
+          "element": "menu-table",
+          "kind": "custom",
+          "component": "ReceiptTable",
+          "tokens": [
             "--seed-color-fg-neutral",
-            "--seed-dimension-x4",
+            "--seed-color-fg-neutral-muted",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "이름 t4Bold · 수량/단가 t4Regular · 합계 줄 t5Bold, 표 머리 첫 칸 「이름」 (Q-061)"
+        },
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.section-title"
+        },
+        {
+          "element": "rating-chips",
+          "kind": "seed",
+          "component": "Chip",
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "props": {
+            "part": "Root",
+            "variant": "outlineStrong",
+            "size": "medium"
+          },
+          "note": "식당 이름 묶음 안(배지·이름·일시 아래, 메뉴 표 위) — 첫 화면에서 누른 결과가 보인다 (Q-092)",
+          "contentKey": "screens.visit-detail.default.rating-chips"
+        },
+        {
+          "element": "same-place-visit",
+          "kind": "custom",
+          "component": "VisitCard",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3",
+            "--seed-radius-r1"
+          ]
+        },
+        {
+          "element": "receipt-add",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.receipt-add"
+        },
+        {
+          "element": "more-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.more-button",
+          "inTopBar": true
+        },
+        {
+          "element": "go-home-done",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white",
+            "--seed-dimension-x13",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x3",
+            "--seed-dimension-x4"
+          ],
+          "note": "하단 고정 「기록함으로」(testid visit-detail-done) 전폭 (design-rules 12-5) · 문구 키: common.go-home-done (화면별 go-home-done 키가 있으면 그것)",
+          "contentKey": "screens.visit-detail.default.go-home-done"
+        },
+        {
+          "element": "more-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.visit-detail.default.more-sheet-title",
+          "note": "더 보기 시트. 제목(이 방문) 두기 · 핸들"
+        },
+        {
+          "element": "edit-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
             "--seed-dimension-x12"
           ],
-          "contentKey": "screens.visit-detail.photo-unavailable.photo-elsewhere-note",
-          "note": "사진 칸 안 아래 · 면 위 글(스크림 없음) · 가운데 · 최대 두 줄 · 설명이 있으면 다른 기기 사진, 없으면 진짜 오류 (17-6)"
+          "contentKey": "screens.visit-detail.default.edit-menu-item",
+          "note": "고치기"
+        },
+        {
+          "element": "delete-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-critical",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-menu-item",
+          "note": "지우기 — 글자와 휴지통 아이콘 모두 fg-critical (13-2)"
+        },
+        {
+          "element": "change-place-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.change-place-menu-item",
+          "note": "식당 바꾸기 (Q-004)"
+        },
+        {
+          "element": "delete-confirm",
+          "kind": "seed",
+          "component": "ContentDialog",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r4",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-title",
+          "note": "확인 창 한 규칙(13-1): 가로 두 칸 · 왼쪽 안전(neutralOutline) · 오른쪽 이 창이 묻는 행동(criticalSolid). 설명 키 screens.visit-detail.default.delete-confirm-body · 구현(13-1 「구현 방법」): ContentDialog.Footer 안에 HStack gap=x2 + 버튼 둘 flexGrow=1, 버튼 모서리 r1 · 창 모서리 r4 · 글자 크기는 .seed-content-dialog__content.confirm-dialog 두 클래스 선택자"
+        },
+        {
+          "element": "delete-confirm-other-device",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-other-device",
+          "note": "로그인 상태일 때만 서는 한 줄 — delete-confirm-body 아래 · 본문과 같은 muted 한 줄 (17-3)"
+        },
+        {
+          "element": "delete-confirm-cancel",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x13"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-cancel",
+          "note": "왼쪽 칸 · 7자 이내"
+        },
+        {
+          "element": "delete-confirm-ok",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "criticalSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-radius-r1",
+            "--seed-dimension-x13"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-ok",
+          "note": "오른쪽 칸 · 7자 이내"
+        },
+        {
+          "element": "delete-done-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-done-toast",
+          "note": "결과 토스트(13-4) — 도착 화면 하단에 선다. testid result-toast"
+        },
+        {
+          "element": "delete-done-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12"
+        },
+        {
+          "element": "place-changed-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.visit-detail.default.place-changed-toast",
+          "note": "결과 토스트(13-4) — 도착 화면 하단에 선다. testid result-toast"
+        },
+        {
+          "element": "place-changed-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12"
+        },
+        {
+          "element": "photo-device-only-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-spacing-y-screen-bottom"
+          ],
+          "contentKey": "common.photo.device-only-title",
+          "note": "처음 한 번 안내 시트(17-6 ⑥) — 17-5 migrate 와 한 문법. 핸들 · X 없음. 어둠 · 닫힘 모두 닫기이며 「사진 고르기」를 눌렀을 때만 본 것으로 남는다"
+        },
+        {
+          "element": "photo-device-only-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "common.photo.device-only-title"
+        },
+        {
+          "element": "photo-device-only-body",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x5"
+          ],
+          "contentKey": "common.photo.device-only-body",
+          "note": "문장마다 줄(13-7a Sentences) · 최대 세 줄 · 눌리지 않는 정보"
+        },
+        {
+          "element": "photo-device-only-ok",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white",
+            "--seed-dimension-x13",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo.device-only-pick",
+          "note": "주 행동 — 채운 버튼은 이것 하나(17-6 ⑥). 누름 안에서 파일 입력 click() 을 바로 연다(시트 닫힘 d4 를 기다리지 않음) · 누를 때만 본 것으로 기기에 남김"
+        },
+        {
+          "element": "photo-device-only-close",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.photo.device-only-close",
+          "note": "보조 — 주 버튼 아래 · 간격 x2 · 닫기만 하면 본 것으로 치지 않아 다음에도 선다"
+        },
+        {
+          "element": "photo-added-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.added-toast",
+          "note": "결과 토스트(13-4) 한 종류 · 되돌리기 있음 6초 · 펼침 끝 + 약 100ms 뒤(6-11) · testid result-toast"
+        },
+        {
+          "element": "photo-added-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12 · 토스트를 먼저 내린 뒤 접힘(6-7 ④)"
+        },
+        {
+          "element": "bottom-bar-fade",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-dimension-x5"
+          ],
+          "note": "바 윗경계 그라데이션 (13-7) — 글자 없음"
+        }
+      ],
+      "photo-add-failed": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "photo-detail",
+            "left": "back-button",
+            "right": [
+              "more-button"
+            ],
+            "titleFrom": "place-name",
+            "photoElement": null,
+            "start": "past-photo (③) — 사진이 없어 원형 바탕 · 그림자 · ①② 구간 없음, 맨 위 경계 없음 · 스크롤 뒤 1px 선",
+            "titleAppears": "name-text-bottom <= bar-bottom + x2 (④)"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x6",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "design-rules 17-6 ② — 사진이 없는 방문의 상단: ③ 모양으로 처음부터(종이 · 원형 바탕 없음 · 뒤로 x17 · 더 보기 오른쪽 끝 = 본문 오른쪽 선). 본문 위에 겹쳐 서고 접힌 자리 컨테이너가 바 높이만큼 윗 여백을 가진다(펼칠 때 바 자리가 밀리지 않게). 사진이 펼쳐지면 ① 모양으로 d3 교차(17-6 ⑤)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.back-button",
+          "inTopBar": true
+        },
+        {
+          "element": "photo-fold",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2",
+            "--seed-dimension-x3",
+            "--seed-dimension-x12"
+          ],
+          "note": "photo-add-failed 의 접힌 자리 — 실패 글(위, 전폭, 최대 두 줄) → 행동 하나(아래, 왼쪽). 설명 줄(photo-unavailable-note · detail)은 실패 글이 대신해 서지 않는다. 높이 변화는 d4 enter/exit(6-8 문법)"
+        },
+        {
+          "element": "photo-add-failed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-critical",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.visit-detail.photo-add-failed.photo-add-failed-not-image",
+          "note": "이유 하나만 선다: not-image · unreadable · blocked · full → 키 screens.visit-detail.photo-add-failed.photo-add-failed-{not-image|unreadable|blocked|full}. 진짜 실패라 13-2 의 오류 글자 한 토큰 · 아이콘 · 사과 없음 · role=alert · 글자만 바뀌면 크로스페이드 d3"
+        },
+        {
+          "element": "photo-add-retry",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "small",
+            "layout": "withText"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x9",
+            "--seed-dimension-x12",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.photo-add-failed.photo-add-retry",
+          "note": "파일 문제(not-image · unreadable)일 때만 add-photo-row 자리를 대신한다(함께 서지 않음). 같은 neutralOutline small · 접근성 이름 photo-add-retry-label"
+        },
+        {
+          "element": "add-photo-row",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "small",
+            "layout": "withText"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x9",
+            "--seed-dimension-x12",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.no-photo.add-photo-row",
+          "note": "저장 문제(blocked · full)일 때만 서는 평소 행동 — 출발이 no-photo 면 screens.visit-detail.no-photo.add-photo-row(「사진 추가」) · photo-unavailable 이면 screens.visit-detail.photo-unavailable.add-photo-row(「이 기기에 넣기」). photo-add-retry 와 함께 서지 않는다"
+        },
+        {
+          "element": "add-photo-icon",
+          "kind": "seed",
+          "component": "PrefixIcon",
+          "tokens": [
+            "--seed-dimension-x3_5",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "add-photo-row · photo-add-retry 의 앞 아이콘 — 기록장 선 아이콘 svgs.image (SEED 기본 크기). 이름은 이 요소의 접근성에 쓰지 않는다(버튼 aria-label)"
+        },
+        {
+          "element": "place-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t7Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.place-name"
+        },
+        {
+          "element": "visit-datetime",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.visit-datetime",
+          "note": "일시 줄 — 찍은 시각을 믿을 수 없는 방문(takenAtKnown 거짓)은 날짜만 · 시 · 분 · 「촬영」 · 값 없음 표시 없음 · 줄 높이 같음 (19-11) · F-8(20-17): timeSource 별 — photo 지금 그대로 · receipt 시각 뒤 같은 줄에 label-datetime-receipt · unknown 날짜만 · manual 라벨 없이 날짜 · 시 · 분"
+        },
+        {
+          "element": "visit-datetime-label",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.label-datetime-receipt",
+          "note": "20-17 — timeSource receipt 일 때만 · 시 · 분 바로 뒤 공백 한 칸 · 일시와 한 덩어리(nowrap) · 일시 글자와 같은 단계 · 색 · 줄 높이 · 배지 아님"
+        },
+        {
+          "element": "nth-badge",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.nth-badge"
+        },
+        {
+          "element": "menu-table",
+          "kind": "custom",
+          "component": "ReceiptTable",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "이름 t4Bold · 수량/단가 t4Regular · 합계 줄 t5Bold, 표 머리 첫 칸 「이름」 (Q-061)"
+        },
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.section-title"
+        },
+        {
+          "element": "rating-chips",
+          "kind": "seed",
+          "component": "Chip",
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "props": {
+            "part": "Root",
+            "variant": "outlineStrong",
+            "size": "medium"
+          },
+          "note": "식당 이름 묶음 안(배지·이름·일시 아래, 메뉴 표 위) — 첫 화면에서 누른 결과가 보인다 (Q-092)",
+          "contentKey": "screens.visit-detail.default.rating-chips"
+        },
+        {
+          "element": "same-place-visit",
+          "kind": "custom",
+          "component": "VisitCard",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3",
+            "--seed-radius-r1"
+          ]
+        },
+        {
+          "element": "receipt-add",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.receipt-add"
+        },
+        {
+          "element": "more-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.more-button",
+          "inTopBar": true
+        },
+        {
+          "element": "go-home-done",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white",
+            "--seed-dimension-x13",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x3",
+            "--seed-dimension-x4"
+          ],
+          "note": "하단 고정 「기록함으로」(testid visit-detail-done) 전폭 (design-rules 12-5) · 문구 키: common.go-home-done (화면별 go-home-done 키가 있으면 그것)",
+          "contentKey": "screens.visit-detail.default.go-home-done"
+        },
+        {
+          "element": "more-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.visit-detail.default.more-sheet-title",
+          "note": "더 보기 시트. 제목(이 방문) 두기 · 핸들"
+        },
+        {
+          "element": "edit-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.edit-menu-item",
+          "note": "고치기"
+        },
+        {
+          "element": "delete-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-critical",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-menu-item",
+          "note": "지우기 — 글자와 휴지통 아이콘 모두 fg-critical (13-2)"
+        },
+        {
+          "element": "change-place-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.change-place-menu-item",
+          "note": "식당 바꾸기 (Q-004)"
+        },
+        {
+          "element": "delete-confirm",
+          "kind": "seed",
+          "component": "ContentDialog",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r4",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-title",
+          "note": "확인 창 한 규칙(13-1): 가로 두 칸 · 왼쪽 안전(neutralOutline) · 오른쪽 이 창이 묻는 행동(criticalSolid). 설명 키 screens.visit-detail.default.delete-confirm-body · 구현(13-1 「구현 방법」): ContentDialog.Footer 안에 HStack gap=x2 + 버튼 둘 flexGrow=1, 버튼 모서리 r1 · 창 모서리 r4 · 글자 크기는 .seed-content-dialog__content.confirm-dialog 두 클래스 선택자"
+        },
+        {
+          "element": "delete-confirm-other-device",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-other-device",
+          "note": "로그인 상태일 때만 서는 한 줄 — delete-confirm-body 아래 · 본문과 같은 muted 한 줄 (17-3)"
+        },
+        {
+          "element": "delete-confirm-cancel",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x13"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-cancel",
+          "note": "왼쪽 칸 · 7자 이내"
+        },
+        {
+          "element": "delete-confirm-ok",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "criticalSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-radius-r1",
+            "--seed-dimension-x13"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-ok",
+          "note": "오른쪽 칸 · 7자 이내"
+        },
+        {
+          "element": "delete-done-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-done-toast",
+          "note": "결과 토스트(13-4) — 도착 화면 하단에 선다. testid result-toast"
+        },
+        {
+          "element": "delete-done-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12"
+        },
+        {
+          "element": "place-changed-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.visit-detail.default.place-changed-toast",
+          "note": "결과 토스트(13-4) — 도착 화면 하단에 선다. testid result-toast"
+        },
+        {
+          "element": "place-changed-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12"
+        },
+        {
+          "element": "photo-device-only-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-spacing-y-screen-bottom"
+          ],
+          "contentKey": "common.photo.device-only-title",
+          "note": "처음 한 번 안내 시트(17-6 ⑥) — 17-5 migrate 와 한 문법. 핸들 · X 없음. 어둠 · 닫힘 모두 닫기이며 「사진 고르기」를 눌렀을 때만 본 것으로 남는다"
+        },
+        {
+          "element": "photo-device-only-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "common.photo.device-only-title"
+        },
+        {
+          "element": "photo-device-only-body",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x5"
+          ],
+          "contentKey": "common.photo.device-only-body",
+          "note": "문장마다 줄(13-7a Sentences) · 최대 세 줄 · 눌리지 않는 정보"
+        },
+        {
+          "element": "photo-device-only-ok",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white",
+            "--seed-dimension-x13",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo.device-only-pick",
+          "note": "주 행동 — 채운 버튼은 이것 하나(17-6 ⑥). 누름 안에서 파일 입력 click() 을 바로 연다(시트 닫힘 d4 를 기다리지 않음) · 누를 때만 본 것으로 기기에 남김"
+        },
+        {
+          "element": "photo-device-only-close",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.photo.device-only-close",
+          "note": "보조 — 주 버튼 아래 · 간격 x2 · 닫기만 하면 본 것으로 치지 않아 다음에도 선다"
+        },
+        {
+          "element": "photo-added-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.added-toast",
+          "note": "결과 토스트(13-4) 한 종류 · 되돌리기 있음 6초 · 펼침 끝 + 약 100ms 뒤(6-11) · testid result-toast"
+        },
+        {
+          "element": "photo-added-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12 · 토스트를 먼저 내린 뒤 접힘(6-7 ④)"
+        },
+        {
+          "element": "bottom-bar-fade",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-dimension-x5"
+          ],
+          "note": "바 윗경계 그라데이션 (13-7) — 글자 없음"
         }
       ]
     },
@@ -21348,7 +22580,144 @@
             "--seed-color-palette-static-black-alpha-300",
             "--seed-dimension-x0_5"
           ],
-          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계"
+          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계 · expand 단추 없음 · 카드 위줄 높이 --seed-dimension-x12 유지 (design-rules 22-1)"
+        },
+        {
+          "element": "past-rating-sentence",
+          "kind": "custom",
+          "component": "NotificationPreview",
+          "props": {
+            "sentenceKind": "past-rating",
+            "maxLines": 2,
+            "ratingTextStyle": "t4Bold",
+            "otherTextStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-palette-static-black-alpha-900",
+            "--seed-color-palette-static-black-alpha-300"
+          ],
+          "note": "한 문장 · 최대 2줄 · 끝에서부터 줄임(이유 → 평가 → 메뉴) · 평가는 글자(Badge 아님) t4Bold · 이유 최대 1개(SCR-12 첫째) (design-rules 22-2 · pc-145 · pc-146)",
+          "contentKey": "screens.revisit-notification.default.rated-sentence"
+        },
+        {
+          "element": "past-rating-sentence-no-reason",
+          "kind": "custom",
+          "component": "NotificationPreview",
+          "props": {
+            "sentenceKind": "past-rating",
+            "maxLines": 2,
+            "ratingTextStyle": "t4Bold",
+            "otherTextStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-palette-static-black-alpha-900",
+            "--seed-color-palette-static-black-alpha-300"
+          ],
+          "note": "이유를 고르지 않은 방문 — 같은 모양에서 이유 조각만 빠짐",
+          "contentKey": "screens.revisit-notification.default.rated-sentence-no-reason"
+        },
+        {
+          "element": "past-rating-sentence-no-menu",
+          "kind": "custom",
+          "component": "NotificationPreview",
+          "props": {
+            "sentenceKind": "past-rating",
+            "maxLines": 2,
+            "ratingTextStyle": "t4Bold",
+            "otherTextStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-palette-static-black-alpha-900",
+            "--seed-color-palette-static-black-alpha-300"
+          ],
+          "note": "지난 방문에 메뉴 기록이 없을 때 — 메뉴 자리에 방문 날짜(「지난 {date} 방문은 · {rating} · {reason}」) · 날짜 한 덩어리 · 줄임 이유 → 평가 → 날짜 (design-rules 22-2 · 22-7 · rn-03)",
+          "contentKey": "screens.revisit-notification.default.rated-sentence-no-menu"
+        },
+        {
+          "element": "past-rating-sentence-no-menu-no-reason",
+          "kind": "custom",
+          "component": "NotificationPreview",
+          "props": {
+            "sentenceKind": "past-rating",
+            "maxLines": 2,
+            "ratingTextStyle": "t4Bold",
+            "otherTextStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-palette-static-black-alpha-900",
+            "--seed-color-palette-static-black-alpha-300"
+          ],
+          "note": "메뉴 기록 없음 + 이유 없음 — 「지난 {date} 방문은 · {rating}」",
+          "contentKey": "screens.revisit-notification.default.rated-sentence-no-menu-no-reason"
+        },
+        {
+          "element": "mock-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "접힌 상태에도 보인다 (Q-084) · unrated · rated 와 같은 키를 같이 쓴다",
+          "contentKey": "screens.revisit-notification.default.mock-note"
+        }
+      ],
+      "unrated": [
+        {
+          "element": "lock-notification",
+          "kind": "custom",
+          "component": "NotificationPreview",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-radius-r4",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-palette-static-black-alpha-900",
+            "--seed-color-palette-static-black-alpha-700",
+            "--seed-color-palette-static-black-alpha-300",
+            "--seed-dimension-x0_5"
+          ],
+          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계 · 펼침 단추 있음 (design-rules 22-1)"
+        },
+        {
+          "element": "notification-sentence",
+          "kind": "custom",
+          "component": "NotificationPreview",
+          "props": {
+            "sentenceKind": "repeat"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-palette-static-black-alpha-900",
+            "--seed-color-palette-static-black-alpha-300"
+          ],
+          "note": "지금까지의 알림 한 문장(지난 메뉴) — 평가 없음",
+          "contentKey": "common.notification.repeat"
+        },
+        {
+          "element": "rate-prompt",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "note": "펼쳤을 때만 · 평가 버튼 바로 위 가운데 · 접히면 같은 자리를 expand-hint 가 씀(한 번에 하나) · 평가가 「지난 방문」 것임을 밝힘 (design-rules 22-3 · pc-147)",
+          "contentKey": "screens.revisit-notification.unrated.rate-prompt"
         },
         {
           "element": "rate-good",
@@ -21364,7 +22733,7 @@
           ],
           "graphic": "revisit-notification-rating-good-bowl-smile.svg",
           "note": "라벨 앞 선 아이콘, 색으로 좋고 나쁨을 가르지 않음 (Q-116)",
-          "contentKey": "screens.revisit-notification.default.rate-good"
+          "contentKey": "screens.revisit-notification.unrated.rate-good"
         },
         {
           "element": "rate-so-so",
@@ -21380,7 +22749,7 @@
           ],
           "graphic": "revisit-notification-rating-so-so-bowl.svg",
           "note": "라벨 앞 선 아이콘, 색으로 좋고 나쁨을 가르지 않음 (Q-116)",
-          "contentKey": "screens.revisit-notification.default.rate-so-so"
+          "contentKey": "screens.revisit-notification.unrated.rate-so-so"
         },
         {
           "element": "rate-bad",
@@ -21396,7 +22765,7 @@
           ],
           "graphic": "revisit-notification-rating-bad-bowl-upside.svg",
           "note": "라벨 앞 선 아이콘, 색으로 좋고 나쁨을 가르지 않음 (Q-116)",
-          "contentKey": "screens.revisit-notification.default.rate-bad"
+          "contentKey": "screens.revisit-notification.unrated.rate-bad"
         },
         {
           "element": "mock-note",
@@ -21408,7 +22777,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "접힌 상태에도 보인다 (Q-084)",
+          "note": "접힌 상태에도 보인다 (Q-084) · 키는 default.mock-note 를 같이 씀",
           "contentKey": "screens.revisit-notification.default.mock-note"
         },
         {
@@ -21421,7 +22790,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.revisit-notification.default.expand-hint",
+          "contentKey": "screens.revisit-notification.unrated.expand-hint",
           "note": "접힌 카드 아래 곁글(펼치는 방법) — 접힌 상태에도 같은 자리 (Q-084)"
         }
       ],
@@ -21441,14 +22810,14 @@
             "--seed-color-palette-static-black-alpha-300",
             "--seed-dimension-x0_5"
           ],
-          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계"
+          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계 · unrated 와 같은 카드(문장 common.notification.repeat)"
         },
         {
           "element": "rated-note",
           "kind": "seed",
           "component": "Callout",
           "props": {
-            "tone": "positive"
+            "tone": "neutral"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
@@ -21456,8 +22825,67 @@
             "--seed-color-fg-neutral"
           ],
           "graphic": "revisit-notification-rated-seal-check.svg",
-          "note": "왼쪽 인주 도장형 체크 + 고른 평가 글자 (Q-117)",
+          "note": "왼쪽 인주 도장형 체크 + 저장 대상(지난 방문의 메뉴, 메뉴 기록이 없거나 12자 초과면 날짜) + 고른 평가 글자 (Q-117 · pc-147 · design-rules 22-4) · tone 은 규칙 7절대로 neutral(옛 positive 정정)",
           "contentKey": "screens.revisit-notification.rated.rated-note"
+        },
+        {
+          "element": "rated-note-no-menu",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral"
+          ],
+          "graphic": "revisit-notification-rated-seal-check.svg",
+          "note": "rated-note 의 대체 문장 — 메뉴 기록이 없거나 12자를 넘을 때만(같은 자리 · 같은 상자)",
+          "contentKey": "screens.revisit-notification.rated.rated-note-no-menu"
+        },
+        {
+          "element": "rated-view-record",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "확인 상자 아래 · 바꾸기와 같은 폭",
+          "contentKey": "screens.revisit-notification.rated.rated-view-record"
+        },
+        {
+          "element": "rated-change",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "누르면 unrated 의 펼친 모양(평가 버튼 3)으로 돌아감",
+          "contentKey": "screens.revisit-notification.rated.rated-change"
+        },
+        {
+          "element": "mock-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "키는 default.mock-note 를 같이 씀",
+          "contentKey": "screens.revisit-notification.default.mock-note"
         }
       ]
     },

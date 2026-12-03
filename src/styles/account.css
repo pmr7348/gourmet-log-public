@@ -447,24 +447,3 @@
   color: var(--seed-color-fg-neutral-muted);
 }
 
-/* ── 방문 상세 · 다른 기기 사진 자리 설명 (17-6) ─────────────── */
-/* 사진 없음 모양 그대로(면 + 그릇) — 설명이 서면 칸 안을 세로 두 영역으로: 위 = 그릇(남는 높이 안 contain) · 아래 = 설명(높이 x12 고정) */
-[data-photo-note].photo-responsive,
-[data-photo-note] {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) var(--seed-dimension-x12);
-}
-[data-photo-note] .photo-note__bowl {
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: var(--seed-dimension-x2);
-}
-[data-photo-note] .photo-note__text {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-inline: var(--seed-dimension-x4);
-  text-align: center;
-}

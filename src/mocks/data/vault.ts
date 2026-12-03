@@ -6,7 +6,7 @@
 import type { AccountStatus, MigrateDone, MigrateInfo } from "../../lib/accountTypes.ts";
 import { AuthError, auth, remote } from "../../lib/auth/index.ts";
 import type { RemotePlace, RemoteRecord, Session } from "../../lib/auth/types.ts";
-import { contentHash, mergeInto, stamp } from "../../lib/merge.ts";
+import { contentHash, mergeInto, orPhoto, stamp } from "../../lib/merge.ts";
 import type { MergeNotes } from "../../lib/merge.ts";
 import { setRecentScope } from "../../lib/recentWords.ts";
 import { ACCT_KEY, SESSION_KEY, activate, db, dropVault, findPlace, hooks, memVaults, peekVault, rememberRemotePlaces, storedAccountSlots, touch, writeVault } from "./db.ts";
@@ -185,6 +185,7 @@ export function toRemote(r: VisitRec): RemoteRecord {
     ...(r.timeUncertain ? { timeUncertain: true } : {}),
     ...(r.timeSource ? { timeSource: r.timeSource } : {}),
     ...(r.noLocation ? { noLocation: true } : {}),
+    ...(r.hasPhoto ? { hasPhoto: true } : {}),
     b: { rating: r.b?.rating?.at, lines: r.b?.lines?.at, place: r.b?.place?.at, when: r.b?.when?.at },
   };
 }
@@ -198,7 +199,7 @@ export function placesOf(records: { placeId: string | null }[]): RemotePlace[] {
   return [...out.values()];
 }
 function fromRemote(rr: RemoteRecord): VisitRec {
-  const rec: VisitRec = { id: rr.id, placeId: rr.placeId, at: rr.at, lines: rr.lines, total: rr.total, ...(rr.rating ? { rating: rr.rating, ratingReasons: rr.ratingReasons } : {}), ...(rr.kept ? { kept: true } : {}), ...(rr.auto ? { auto: true } : {}), ...(rr.timeUncertain ? { timeUncertain: true } : {}), ...(rr.timeSource ? { timeSource: rr.timeSource } : {}), ...(rr.noLocation ? { noLocation: true } : {}), elsewhere: true };
+  const rec: VisitRec = { id: rr.id, placeId: rr.placeId, at: rr.at, lines: rr.lines, total: rr.total, ...(rr.rating ? { rating: rr.rating, ratingReasons: rr.ratingReasons } : {}), ...(rr.kept ? { kept: true } : {}), ...(rr.auto ? { auto: true } : {}), ...(rr.timeUncertain ? { timeUncertain: true } : {}), ...(rr.timeSource ? { timeSource: rr.timeSource } : {}), ...(rr.noLocation ? { noLocation: true } : {}), ...(rr.hasPhoto ? { hasPhoto: true } : {}), elsewhere: true };
   stamp(rec, 0);
   for (const k of ["rating", "lines", "place", "when"] as const) if (rr.b?.[k] !== undefined) rec.b![k]!.at = rr.b[k]!;
   rec.sync = contentHash(rec);
@@ -244,11 +245,21 @@ export function syncNow(): Promise<SyncResult> {
   return run;
 }
 
+/** 사진을 넣은 직후 되돌리기 토스트가 서 있는 동안은 그 방문의 사진 표시를 계정에 올리지 않는다 — 올라간 참을 되돌려도 합칠 때 참이 이겨 남는 일이 없게(F23 · pc-149) */
+const photoHold = new Map<string, number>();
+export function holdPhotoSync(id: string, ms: number) {
+  photoHold.set(id, Date.now() + ms);
+  window.setTimeout(() => scheduleSync(0), ms + 50);
+}
+export function releasePhotoHold(id: string) {
+  photoHold.delete(id);
+}
+
 async function pushDirty(): Promise<SyncResult> {
   const s = acc.session;
   if (!s || db.slot === "pre" || db.mode === "demo") return { ok: false, sent: 0, reason: "offline" };
   if (s.status === "expired") return { ok: false, sent: 0, reason: "expired" };
-  const dirty = db.visits.filter((r) => r.sync !== contentHash(r));
+  const dirty = db.visits.filter((r) => r.sync !== contentHash(r) && !((photoHold.get(r.id) ?? 0) > Date.now()));
   const tombs = db.tombs.filter((t) => !t.sync);
   if (!dirty.length && !tombs.length) return { ok: true, sent: 0 };
   // 올리는 동안 또 고친 기록이 「올렸다」로 찍히지 않게 — 보낸 시점의 지문을 기억해 두었다가 그것만 표시한다
@@ -313,7 +324,7 @@ export async function reconcile(): Promise<"ok" | "expired" | "deleted" | "offli
     }
     const remoteRec = fromRemote(rr);
     if (local.sync === contentHash(local)) {
-      if (contentHash(remoteRec) !== local.sync) visits = visits.map((r) => (r.id === rr.id ? { ...remoteRec, photo: local.photo, loc: local.loc, elsewhere: local.elsewhere } : r));
+      if (contentHash(remoteRec) !== local.sync) visits = visits.map((r) => (r.id === rr.id ? { ...remoteRec, photo: local.photo, loc: local.loc, elsewhere: local.elsewhere, ...(orPhoto(remoteRec.hasPhoto, local.hasPhoto) ? { hasPhoto: true } : {}) } : r));
     } else {
       const m = mergeInto([remoteRec], [local]);
       visits = visits.map((r) => (r.id === rr.id ? { ...m.records[0], sync: undefined } : r));

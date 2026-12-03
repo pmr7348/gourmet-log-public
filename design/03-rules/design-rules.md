@@ -116,6 +116,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | `--seed-color-fg-neutral-muted` · `--seed-color-fg-neutral-subtle` | `--op-ink-muted` · `--op-ink-subtle` | 보조 글자 · 아이콘 |
 | `--seed-color-stroke-neutral-muted` · `--seed-color-stroke-neutral-subtle` | `--op-line` | 선 |
 | `--seed-color-stroke-neutral-weak` (pg-01, 2026-12-02 · **사용자 결정**) | `--op-ink-subtle` | **입력 칸 · 체크박스 평상시 테두리 전용** 재배선 한 줄. 설치본에서 이 토큰을 쓰는 SEED 부품을 확인했고(아래 「stroke-neutral-weak 영향 부품」) 앱이 쓰는 곳은 `TextField` · `Checkbox` · `FieldButton` 셋뿐이라 부품 범위를 따로 지정하지 않는다(`Accordion` 은 `separated` 만 이 토큰을 쓰는데 앱이 쓰지 않는다). **카드 · 구분선 · 그 밖의 선은 `--op-line` 그대로**(`stroke-neutral-muted` · `-subtle` 행, 위 117). 선 대비: 종이 `#FFFDF8` 위 3.59:1 · 약한 면 `#F4F1EA` 위 3.24:1 = 3:1 충족. **rv-r3-08 의 `palette-gray-400` 결정에는 닿지 않는다** — `stroke` 의미 토큰 하나만 바꾼다. 앞으로 앱에 `separated` Accordion · Radio · SelectBox 등을 더하면 이 토큰을 따라 테두리가 진해지므로 그때 이 줄을 다시 본다 |
+| `--seed-color-stroke-neutral-contrast` (h-01, 2026-12-03) | `--op-ink` (#22201C) | **초점 · 켜짐 · 강조 선 전용** 재배선 한 줄. SEED 기본은 `palette-gray-1000`(`rgb(26,28,32)`, 차가운 검정)이라 눈으로는 앱 먹색과 구분되지 않지만 토큰 체계가 어긋나 `--op-ink` 로 맞춘다(review G 묶음 제안 ③). 설치본 `@seed-design/css` 2.9.2 확인 — 이 토큰을 쓰는 레시피: `text-input.css`(outline 초점 안쪽 2px · underline 초점 아래 2px) · `chip.css`(`outlineWeak` 켜짐 안쪽 1px) · `select-box.css`(켜짐 2px 테두리), `base.css` 에서 `palette-gray-1000` 을 가리키는 정의 둘(라이트·다크)이 값을 정한다. 앱 사용처: `src/styles/app.css` `.cell-input` 초점 선 · `TextField` 초점 선 · `ClusterPin` 같은 자리 묶음 바깥 고리 · 이유 칩(`Chip` `outlineWeak`) 켜짐 선. `SelectBox` 는 앱이 쓰지 않는다. 대비(계산): 종이 `#FFFDF8` 위 **16.00:1** · 약한 면 `#F4F1EA` 위 **14.42:1**(SEED 기본 16.78 · 15.12 에서 약 0.7 내림, 둘 다 3:1 을 크게 넘는다). 라이트·다크 선택자 둘 다 같은 값(위험 색 재배선과 같은 방식). 앱 CSS 는 `--op-ink` 를 직접 쓰지 않고 이 SEED 토큰만 쓴다 |
 | `--seed-color-bg-neutral-inverted` · `…-pressed` | `--op-ink` | 먹 면(토스트 · 촬영 화면 바탕 · 확대 표시 원). 채운 주 버튼 면이 아니다 |
 | `--seed-color-fg-neutral-inverted` | `--op-paper` | 먹 면 위 글자 · 사진 위 글자(종이색) |
 | `--seed-color-bg-brand-solid` · `--seed-color-bg-brand-solid-pressed` | `--op-brand` · `--op-brand-pressed` | **brandSolid 면**(주 버튼, 2026-11-08). 설치본 기본은 carrot-600/700(주황)이라 재배선한다 |
@@ -129,7 +130,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | `--seed-color-fg-critical` · `--seed-color-stroke-critical-solid` | `--op-danger` | 오류 · 위험 글자 · 아이콘 · 오류 칸 선 한 색 (13-2, Q-008) |
 | `--seed-color-palette-gray-200` | `--op-paper-weak-pressed` | 로딩 면: Skeleton 바탕 · ProgressCircle 트랙 (종이 톤, rv-13) |
 | `--seed-color-palette-gray-500` | `--op-ink-subtle` | ProgressCircle 도는 호 (rv-13) |
-- **`stroke-neutral-weak` 영향 부품 · 선 대비 (pg-01 — 설치본 `@seed-design/css` 2026-12-02 확인: `recipes/text-input.css` · `checkmark.css` · `radiomark.css` · `select-box.css` · `select-trigger.css` · `input-button.css`(SEED `FieldButton` 의 레시피) · `quantity-picker.css` · `attachment-input-*.css` · `accordion.css`(variant `separated` 만))**: 앱이 실제로 쓰는 것은 셋 — ① `TextField`(outline 칸 테두리 1px: 방문 상세 고치기 · 영수증 줄 고치기 이름 칸 · 검색 · 식당 찾기 `ClearableField`) ② `Checkbox`(안 켜진 테두리 1px: `RiskDialog` 의 「기기에서도 지우기」 확인 칸) ③ `FieldButton`(`input-button` 레시피 · 방문 상세 고치기 날짜 `edit-date-input` · 시각 `edit-time-input` 칸 — `src/screens/visit-detail/Editor.tsx`, 평상시 1px 안쪽 선이 이 토큰이라 `TextField` 와 같은 `--op-ink-subtle`; 초점은 SEED 기본 `outline` 2px `--seed-color-stroke-focus-ring` 이고 안쪽 먹 선이 아니다). `Accordion` 은 기본 variant 라 해당 없음(`separated` 를 쓰지 않는다). 나머지(Radio · SelectBox · Select · QuantityPicker · AttachmentInput)는 앱이 쓰지 않으며, 쓰게 되면 같은 선 색이 된다. 평상시 선 색은 `--op-ink-subtle` `#8C857A`(4-1 재배선, 사용자 결정 2026-12-02) — 대비(계산 · WCAG 상대 휘도): 종이 `#FFFDF8` 위 **3.59:1** · 약한 면 `#F4F1EA` 위 **3.24:1** 로 WCAG 1.4.11 비텍스트 3:1 **충족**(이전 `--op-line` 1.50 · 1.36 에서 올림). 선 굵기는 1px 그대로. 초점 · 오류는 그대로다: `TextField` · `.cell-input` 초점 **안쪽 2px 먹 선**(`--seed-color-stroke-neutral-contrast` — `brand.css` 에 재배선이 없어 SEED 기본 `rgb(26,28,32)` 그대로, `--op-ink` `#22201C` 와 눈으로 구분되지 않음 · 종이 위 약 16:1) · 오류 안쪽 2px 위험색. 평상시(1px · 3.59:1 회색 갈색)와 초점(2px · 16:1 먹)은 굵기가 2배이고 대비가 4배 넘게 달라 고르는 순간 선이 뚜렷이 바뀐다. Checkbox 는 켜지면 면이 먹 `--seed-color-bg-neutral-solid` 로 채워진다. 카드 · 구분선 · 버튼 테두리(`neutralOutline`)는 `--op-line` 이라 입력 칸 · 체크박스보다 옅다 — 칸이 장식 선보다 먼저 눈에 들어오게 하는 의도이다.
+- **`stroke-neutral-weak` 영향 부품 · 선 대비 (pg-01 — 설치본 `@seed-design/css` 2026-12-02 확인: `recipes/text-input.css` · `checkmark.css` · `radiomark.css` · `select-box.css` · `select-trigger.css` · `input-button.css`(SEED `FieldButton` 의 레시피) · `quantity-picker.css` · `attachment-input-*.css` · `accordion.css`(variant `separated` 만))**: 앱이 실제로 쓰는 것은 셋 — ① `TextField`(outline 칸 테두리 1px: 방문 상세 고치기 · 영수증 줄 고치기 이름 칸 · 검색 · 식당 찾기 `ClearableField`) ② `Checkbox`(안 켜진 테두리 1px: `RiskDialog` 의 「기기에서도 지우기」 확인 칸) ③ `FieldButton`(`input-button` 레시피 · 방문 상세 고치기 날짜 `edit-date-input` · 시각 `edit-time-input` 칸 — `src/screens/visit-detail/Editor.tsx`, 평상시 1px 안쪽 선이 이 토큰이라 `TextField` 와 같은 `--op-ink-subtle`; 초점은 SEED 기본 `outline` 2px `--seed-color-stroke-focus-ring` 이고 안쪽 먹 선이 아니다). `Accordion` 은 기본 variant 라 해당 없음(`separated` 를 쓰지 않는다). 나머지(Radio · SelectBox · Select · QuantityPicker · AttachmentInput)는 앱이 쓰지 않으며, 쓰게 되면 같은 선 색이 된다. 평상시 선 색은 `--op-ink-subtle` `#8C857A`(4-1 재배선, 사용자 결정 2026-12-02) — 대비(계산 · WCAG 상대 휘도): 종이 `#FFFDF8` 위 **3.59:1** · 약한 면 `#F4F1EA` 위 **3.24:1** 로 WCAG 1.4.11 비텍스트 3:1 **충족**(이전 `--op-line` 1.50 · 1.36 에서 올림). 선 굵기는 1px 그대로. 초점 · 오류는 그대로다(초점 선 색만 위 재배선으로 SEED 기본에서 `--op-ink` 로 바뀐다): `TextField` · `.cell-input` 초점 **안쪽 2px 먹 선**(`--seed-color-stroke-neutral-contrast` — 4-1 재배선 `--op-ink` `#22201C`(h-01, 2026-12-03), 종이 `#FFFDF8` 위 16.00:1 · 약한 면 `#F4F1EA` 위 14.42:1) · 오류 안쪽 2px 위험색. 평상시(1px · 3.59:1 회색 갈색)와 초점(2px · 16:1 먹)은 굵기가 2배이고 대비가 4배 넘게(3.59 → 16.00) 달라 고르는 순간 선이 뚜렷이 바뀐다. Checkbox 는 켜지면 면이 먹 `--seed-color-bg-neutral-solid` 로 채워진다. 카드 · 구분선 · 버튼 테두리(`neutralOutline`)는 `--op-line` 이라 입력 칸 · 체크박스보다 옅다 — 칸이 장식 선보다 먼저 눈에 들어오게 하는 의도이다.
 - **위험 버튼 색 규칙(rv-18)**: `criticalSolid` 는 한 색이다. brand.css 가 위 두 행(`--seed-color-bg-critical-solid` · `-pressed`)을 `:root[data-seed-color-mode]` 로 재배선하고, 라이트·다크 모드 규칙 모두에서 같은 값을 준다(SEED 기본은 모드·눌림에 따라 red-600 `rgb(250,52,44)` / red-700 `rgb(202,29,19)` 로 갈려 3.76:1 이 나온다). 화면 쪽에서 `style` 로 색을 덮지 않는다. 글자는 `fg-critical-contrast`(흰) 그대로.
 - **위험 버튼 상호작용(rv-18)**: `criticalSolid` 는 hover 에서 면 색을 바꾸지 않고 `--op-danger` 를 유지한다. `:active`(눌리는 동안)에만 `--op-danger-pressed` 로 바뀐다. (구현 src/styles/app.css 에 이미 있는 처리)
 - 로딩 표현은 **Skeleton(`tone=neutral`) · ProgressCircle(`tone=neutral`)** 만 쓴다. `LoadingIndicator` 는 쓰지 않는다(seed-map 은 ProgressCircle). `tone=brand`·`magic`은 푸른/주황 계열이라 쓰지 않는다. 회색 palette 토큰 재배선은 brand.css 한 곳에서만 하고, 같은 palette 를 쓰는 비활성 면(`bg-disabled` 등)도 종이 톤이 되는 것은 의도한 결과다. 물결(shimmer)은 SEED 기본 흰색 반투명을 그대로 둔다.
@@ -194,6 +195,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | **전환 / 시트** — 들어가기 | d5 | `enter` | 6-4 |
 | 시트 | 열림 d6 · 닫힘 d4 · 어둠 같은 시간 | `enter-expressive`(열림) · `exit` | SEED 값. 어둠 `enter` / `exit` |
 | **토스트** | 나타남 d3 · 사라짐 d2 | `enter` · `exit` | SEED 값 — 13-4(예전 d4 는 고쳤다: SEED 150 으로 통일) |
+| **사진 자리 펼침 · 접힘** (visit-detail, 17-6 ⑤) | 펼침: 접힌 줄 투명도 d2 → 높이 d5 · 사진 투명도 d3 · 상단 바 ③→① d3 / 접힘: 사진 투명도 d2 + 높이 d4 → 접힌 줄 d3 | `exit` → `enter` / `exit` → `easing` | 한 동작에 움직이는 덩어리는 사진 높이 하나. 합계 350ms(펼침) · 토스트는 끝 + 약 100ms |
 
 ### 6-4. 화면 전환 두 가지 (+ 바꿔치기)
 화면 id 가 바뀌는 이동은 **이력 동작이 종류를 정한다** — 이력에 새 칸이 쌓이면 들어가기, 이력을 뒤로 감으면 돌아가기, 칸을 바꿔 끼우면(replace) 바꿔치기. 그래서 화면 전환이 뒤로 가기가 가는 곳과 늘 맞는다.
@@ -280,6 +282,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 6. **도장 → 토스트**: 첫 기록 도장(d5)이 끝난 뒤 토스트(13-4c 354행 그대로). 토스트가 우선이면 도장은 정지 그림.
 7. 토스트는 방금 바뀐 내용을 덮지 않는다 — 덮을 자리면 바뀐 곳이 보이게 스크롤하거나(**d5 250ms**) 토스트를 낮춘다(13-4).
 8. **셔터 → 번쩍임 → 확인 화면**(6-13).
+9. **접힌 줄 퇴장 → 사진 펼침 → 결과 토스트**(사진을 넣은 직후, 17-6 ⑤): 글이 먼저 사라진 뒤(d2) 사진이 펼쳐지고(d5), 토스트는 펼침 끝 + 약 100ms 에. 되돌리기는 토스트 내림(d2) → 접힘(d4) → 접힌 줄 나타남(d3).
 
 ### 6-12. 그림 파일 안 움직임 · 쪽 넘김 · 로딩 → 결과 · 진행 표시
 **그림 파일 안 움직임을 체계에 넣는다**(파일 안 CSS 는 `var(--seed-…)` 를 못 받으므로 시간은 같은 단계의 ms 값, 이징은 `ease-out` 이 아니라 같은 곡선 값을 쓴다 — 어느 단계인지 이 표가 정본):
@@ -314,13 +317,14 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | 투명도 변화 | **짧은 페이드는 남긴다: `--seed-duration-d2` 100ms** — 시트 · 어둠 · 토스트 · 화면 전환(③ 바꿔치기와 같은 모양) · 번쩍임 · 영상 · 안내. 전역 규칙이 페이드까지 0 으로 만들면 시트 · 토스트가 툭 나타나므로 **시간을 0.01ms 로 일괄 줄이는 전역 규칙을 쓰지 않는다**. 이동 · 크기만 끈다 |
 | 색 바뀜 | 칩 · 눌림 등 **즉시**(전환 없음) |
 | **반복 움직임** | `animation-iteration-count: 1 !important` 로 반복을 멈춘다(전역 규칙에 더한다). 부품별 정지 모습: **Skeleton** → 빛 띠를 숨긴 고정 바탕(`--seed-color-bg-neutral-weak` 면) · **ProgressCircle(회전)** → 회전 없는 고정 원호 + 곁의 「불러오는 중」 글(이미 있는 `loading-text`)이 대신 알린다 · **스캔선** → 선을 숨기고 사진 위 옅은 띠 한 장(`--seed-color-bg-neutral-weak-alpha`, 위치 이동 없음)이 d2 로 나타나 머문다(반복 맥박 없음 — 반복이라 쓰지 않는다) · **그림 파일 안 반복** → 6-12 의 정지 모습 |
+| 사진 자리 펼침 · 접힘 (17-6 ⑤) | 높이 · 상단 바 아이콘 이동 · 토스트 올라옴을 끄고 **투명도만 d2**. 접힌 줄 사라짐 → 사진 나타남 순서는 유지 |
 | 동작 보조 | **유지한다**: 접히는 동안 누름 막기 · 초점 이동 · 되돌리기 · 순서 규칙(6-11) · 로딩 지연/최소 표시(6-6) · 뼈대 깜빡임 금지(6-7 ⑤) |
 - 움직임이 아닌 것은 줄이지 않는다. 확인(캡처 비교본)에는 home.loading · nearby.loading · settings(진행 원) · scan.loading 을 더해 반복 움직임이 실제로 멈추는지 본다.
 
 ## 7. 상태 표현
 - 모든 데이터 목록은 default · loading(Skeleton, 줄 구조 그대로) · empty(ContentPlaceholder + 사실 한 줄 + 다음 행동 한 줄 + 버튼 하나) · error(InlineBanner + 다시 시도) 를 계약대로 (screens.json). — ux-11 · ui-detail:E
 - 주 행동 우세: 상태의 주 행동이 single 이면 그 버튼이 화면에서 가장 크고 대비가 강하다. collection(목록)이면 카드가 주인공이고 올리기 같은 곁 버튼은 `neutralWeak` (ui-detail:F).
-- 앱이 정한 값은 「자동으로 정함」 Badge(`neutral`) + 곁에 「맞아요」 · 「바꾸기」 (prd 설계 원칙 4). 사진 없는 방문은 같은 크기의 빈 칸(PhotoSlot).
+- 앱이 정한 값은 「자동으로 정함」 Badge(`neutral`) + 곁에 「맞아요」 · 「바꾸기」 (prd 설계 원칙 4). 사진 없는 방문은 목록 카드에서는 같은 크기의 빈 칸(PhotoSlot)이고, **방문 상세에서는 큰 칸 없이 접는다**(17-6).
 - 확인 필요는 목록 위 안내 상자 한 곳에서만 알린다 (진행 바 · 탭 배지 금지 — ux-06). **상자 모양: 종이 톤 면(`Callout tone=neutral` · `--seed-color-bg-neutral-weak` = `--op-paper-weak`) + 먹 글씨(`--seed-color-fg-neutral`), 필요하면 작은 그릇/도장 모양 아이콘(먹 계열). 브랜드 색(구 인주 빨강) 면·글자·선을 쓰지 않는다** — 브랜드 색은 행동과 강조 점이고 독촉 색 금지 원칙과 맞춘다. 상자 안 행동 문구는 차분하게(「정하기」). (user-decision 2026-11-03)
 - **평가 칩(rating-chips) — SEED `Chip.Root`** (설치된 `@seed-design/react` 2.6.1 에서 확인: `Chip.Toggle` 은 없다. `ControlChip` 은 deprecated. 쓰는 것은 `Chip.Root` + `Chip.Label`). `variant=outlineStrong` · `size=medium`. 고른 상태는 칩에 `aria-pressed` 와 `data-checked` 를 함께 주고(라벨 `Chip.Label` 에도 `data-checked`) 아래 모양을 그린다. 고르기 전 칩 3개는 **모두 같은 모양으로 눌러 고를 수 있어 보이게**: 투명(종이) 바탕 + `--seed-color-stroke-neutral-muted` 선 + 글자 `--seed-color-fg-neutral`(먹, 흐리게 하지 않음). 고른 칩만 `--seed-color-bg-neutral-inverted`(먹) 면 + `--seed-color-fg-neutral-inverted` 글자. 고르지 않은 칩에 `--seed-color-bg-neutral-weak` 면 · `opacity` · `fg-neutral-muted` 글자를 쓰지 않는다(비활성처럼 보임, rv-14). 비활성(`disabled`)은 정말 못 누를 때만. 색만으로 구분하지 않고 글자(좋음 · 보통 · 별로)가 함께 있다. **이유 칩(`rating-reasons`)은 이 칩보다 한 단계 작고 가벼운 `Chip outlineWeak small` 이다 — 16절.**
 - **단독 주 행동 버튼 크기(rv-24)**: 상태의 `primaryAction` 이 `single` 이면 그 버튼은 `ActionButton size=large`(높이 `--seed-dimension-x13` = 52 · 글자 `t4Bold` 18px 계열 SEED 기본)로 **화면 맨 아래 하단 자리**(화면 아래 여백 `--seed-dimension-spacing-y-screen-bottom` 위, 전폭, 좌우 `--seed-dimension-spacing-x-global-gutter`)에 둔다. empty 상태 포함 — search.empty · register-confirm.find-place-empty 의 「검색어 지우기」도 같다. `size=medium` 이하·화면 중간 배치 금지. 면은 `brandSolid`. **예외 한 곳(Q2-031)**: `nearby.empty` 의 주 행동은 버튼이 아니라 **가장 가까운 가본 식당 한 줄**(`open-nearest-place`, 13-12 근처 행)이다 — 같은 일을 하는 버튼을 줄 아래에 또 두지 않는다(줄과 버튼이 같은 일을 하면 둘 중 하나는 군더더기). 줄이 이 화면의 유일한 눌리는 것이고 채운 버튼은 없다. (ui-detail:F · usability:일반화 가능성)
@@ -339,7 +343,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 ## 9. Custom 사용 규칙
 - SEED 조합으로 되면 Custom 을 만들지 않는다. 등록부(`custom-registry.json`)에 없는 Custom 은 만들지 않는다 (16개 등록 — 백엔드 1단계에서 `SocialLoginButton` 을 폐지하고 `KakaoLoginButton` 을 다시 등록, 17-1. 그 밖 새 Custom 없음 — 17절의 띠 · 위험 창 틀 · 설정 줄 · 로그인 시트 상태는 모두 SEED 조합).
 - Custom 안 글자·간격은 visual-spec.json 의 hierarchy · spacing 값만, 토큰은 SEED 것만 쓴다.
-- 사진 에셋은 프로젝트가 공급한 것만(`public/assets/`). 생성·외부 URL 금지 — 없으면 PhotoSlot.
+- 사진 에셋은 프로젝트가 공급한 것만(`public/assets/`). 생성·외부 URL 금지 — 없으면 PhotoSlot(방문 상세는 칸 없이 접는다 — 17-6).
 
 ## 10. A + B 순간 차용 규칙
 > 한 줄: **목록과 찾기는 기록장, 회상과 보여주기의 순간은 갤러리.** 색·글자·아이콘·도장은 항상 A 체계(종이·먹·인주, 얇은 선, 인주 도장). 다크 고정 금지.
@@ -371,7 +375,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 - 사진을 카드 폭 가득 깔고(`--seed-radius-r4`), 아래쪽 스크림(4-1) 위에 글자를 얹는다. 큰 「n번째」(`t8Bold`~`t10Bold` 숫자 + 「번째」)는 이름 바로 위에 한 묶음(근접). 글자는 `--seed-color-fg-neutral-inverted`, 도장은 `--op-brand` + `--op-brand-weak-pressed`(Custom 부품 안에서 직접).
 - 사진이 없으면 같은 칸을 종이 면(`--seed-color-bg-layer-floating`) + 그릇 아이콘 + 인주 도장으로 — 사진 없는 방문이 빈 칸으로 보이지 않게(A 의 강점 유지). 카드 `--seed-shadow-s3`.
 - 잠금화면 알림은 **목업 틀**: 잠금화면 시계·날짜 + 배경 위에 알림 카드 1장(NotificationPreview). 카드 안은 B 순간 + A 색. (user-decision 2026-11-03)
-- 알림 화면의 평가 버튼 3개(좋음 · 보통 · 별로)는 알림을 펼친 뒤(notification-expand → notification-actions) 카드 아래에 보이며, `neutralWeak` 그대로(A). 주 행동 우세(F): 사진 카드가 주인공, 버튼은 곁.
+- 알림 화면의 평가 버튼 3개(좋음 · 보통 · 별로)는 **`unrated` 에서만**, 알림을 펼친 뒤(notification-expand → notification-actions) 카드 아래에 보이며, `neutralWeak` 그대로(A). 주 행동 우세(F): 사진 카드가 주인공, 버튼은 곁. 지난 평가가 있는 `default` 는 버튼 · 펼침 단추가 없고 카드 문장이 지난 평가를 말한다 — 22절.
 
 ### 10-4. 사진 위 글자 · 카드 메타가 잘리지 않게 (pv-13)
 - 사진 카드 안의 메타·날짜 줄은 **잘려도 뜻이 남는 순서**로 쓴다: 뜻을 가르는 말(없음 · 못 찾음 · 별로)을 앞에, 날짜 · 부가 정보를 뒤에. 한 줄이 모자라면 줄이거나(「메뉴 없음」) 두 줄을 허용한다. 「메뉴 기록 …」 처럼 부정어가 잘려 반대 뜻으로 읽히는 구성 금지 (ui-detail:G).
@@ -422,9 +426,9 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 - `local-storage-note`: settings 데이터 구역, 「기록 내보내기」(`export-data`) 위. 상시 안내이고 읽기만 한다. `receipt-ocr-notice`: **본문 안**(F-8 수정 라운드 2026-12-02 — 4문장으로 늘어 하단 바 안에서는 25% 상한을 넘겼다, 사용자 결정). receipt.default · camera-review · camera-unavailable* · camera-dismissed 는 본문의 안내 글 바로 아래(20-20), error-connection 은 오류 본문 아래(20-2) — 같은 상자 모양이다. 전송 전에 읽혀야 하므로 버튼을 누르기 전 첫 화면에 보인다(팝업·동의 체크 없음). 하단 바에는 버튼만 선다.
 
 ### 12-5. 방문 상세 하단 고정 「기록함으로」(`visit-detail-done` · 행동 id `go-home-done`)
-- **서는 상태**: default · auto-decided · save-blocked · first-saved(주 행동 single `go-home-done`), unmatched · unmatched-first-saved(보조). **서지 않는 상태**: editing · editing-invalid · loading · empty(empty 는 기존 `go-home`이 주 행동). 시트 · 확인 창이 떠 있는 동안 바는 딤 뒤로 가려진다.
+- **서는 상태**: default · auto-decided · save-blocked · first-saved · no-photo · photo-unavailable · photo-add-failed(주 행동 single `go-home-done`), unmatched · unmatched-first-saved(보조). **서지 않는 상태**: editing · editing-invalid · loading · empty(empty 는 기존 `go-home`이 주 행동). 시트 · 확인 창이 떠 있는 동안 바는 딤 뒤로 가려진다.
 - **주 행동일 때**: 1장 「하단 고정 영역」과 같은 바 — `ActionButton variant=brandSolid size=large`(`--seed-dimension-x13`) 전폭, 바 위 `--seed-color-stroke-neutral-muted` 1px, 안쪽 위 `--seed-dimension-x3`·아래 `--seed-dimension-x4`, 좌우 gutter. 이 화면의 채운 버튼은 이것 하나다.
-- **위계**: 「기록함으로」(채운 large) > 「영수증 추가」(`neutralWeak` medium) > 평가 칩(outlineStrong medium, 고른 칩만 먹 면 — 선택 상태이지 버튼이 아님) > 「맞아요」·「바꾸기」(작은 보조). 「영수증 추가」와 평가 칩은 **콘텐츠 안**에 두고 바에 합치지 않는다.
+- **위계**: 「기록함으로」(채운 large) > 「영수증 추가」(`neutralWeak` medium) > 평가 칩(outlineStrong medium, 고른 칩만 먹 면 — 선택 상태이지 버튼이 아님) > 「맞아요」·「바꾸기」·「사진 추가」(`add-photo-row` — `neutralOutline` small, 사진이 없는 방문의 접힌 자리, 17-6)(작은 보조). 「영수증 추가」와 평가 칩은 **콘텐츠 안**에 두고 바에 합치지 않는다.
 - **영수증 추가 — 식당 빈 방문 포함 모든 상태에서 보인다 (rv-q24)**: 「식당을 정하면 영수증을 더할 수 있어요」 안내(`receipt-locked-note`)는 쓰지 않는다. `receipt-add` 는 어느 상태에서나 같은 모양 `ActionButton variant=neutralWeak size=medium`, 콘텐츠 안 메뉴 영역 아래(바에 합치지 않음), 채운 버튼이 아니다.
   - unmatched · unmatched-first-saved: 바 안 「식당 정하기」(`brandSolid` large, 단독 주 행동) > 콘텐츠 안 「영수증 추가」(`neutralWeak` medium) > 바 안 보조 `ghost`(식당 없이 두기 · 기록함으로). 채운 버튼은 `set-place` 하나.
   - unmatched-kept: 바 안 「기록함으로」(`brandSolid` large, 주 행동) > 콘텐츠 안 「식당 정하기」(`set-place`, `neutralOutline` medium) 위 · 「영수증 추가」(`neutralWeak` medium) 아래, 둘 사이 `--seed-dimension-x2`. 두 버튼 모두 보조이고 같은 크기이며 채운 버튼이 아니다. 순서는 식당을 정하는 길이 먼저(방문 정보를 완성하는 일), 영수증이 그다음.
@@ -632,7 +636,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | 금액 칸 | 천 단위 쉼표 표시 + 칸 끝 접미 「원」(`TextFieldSuffixText`), 숫자 오른쪽 정렬 tabular, 숫자 자판. 읽기 화면(`15,000원`)과 꼴이 같다 |
 | **잠긴 합계 칸** `edit-total-field` | 메뉴 줄이 있으면 줄 합으로 자동 계산되고 입력할 수 없다: 면 `--seed-color-bg-neutral-weak`, 선 없음(입력 칸의 선 `--seed-color-stroke-neutral-weak` 를 빼서 입력 칸과 구분), 글자 `t4Bold` `--seed-color-fg-neutral` tabular, 오른쪽 끝에 자물쇠 아이콘 `--seed-color-fg-neutral-subtle`. 포커스 순서에서 빠진다(`aria-readonly`). 칸 아래 보조 줄 `edit-total-auto-note`(`t3Regular` `--seed-color-fg-neutral-muted`, `--seed-dimension-x1`)에 「메뉴 합으로 자동 계산돼요」 취지. 메뉴 0줄일 때만 일반 입력 칸(선 있음 · 직접 입력) |
 | 원래 합계 보조 줄 `edit-total-original-note` (rv-q40) | 합계만 있던 방문(메뉴 0줄)에 메뉴 줄을 더해 합계 칸이 줄 합으로 잠기면, 칸 아래 **자동 계산 보조 줄(`edit-total-auto-note`) 바로 아래** 한 줄을 더한다: 「원래 합계 15,000원」 취지(금액은 읽기 화면과 같은 쉼표 + 「원」 꼴, tabular). `Text t3Regular` `--seed-color-fg-neutral-muted`, 두 보조 줄 사이 `--seed-dimension-x1`. 줄은 눌리지 않고 취소선 · 색 강조 · 경고 아이콘 없음(오류가 아니라 사실 알림). **줄 합과 원래 합계가 같으면 줄을 숨기고**, 줄을 모두 지워 합계 칸이 다시 직접 입력 칸이 되면 줄도 사라진다. 저장할 때 둘이 다르면 `total-mismatch-confirm`(13-1)이 뜬다 |
-| 입력 칸 선 굵기 (f5-06 · 방문 상세 `TextField` = SEED `text-input` outline 과 한 기준 — 방문 상세 · 영수증 줄 고치기 `.cell-input`(이름 · 수량 · 단가) 모두) | 평상시 안쪽 1px 선: 방문 상세 SEED `TextField` 는 `--seed-color-stroke-neutral-weak`(4-1 재배선으로 `--op-ink-subtle`), 영수증 줄 고치기 `.cell-input` 도 **같은 토큰 `--seed-color-stroke-neutral-weak`**(사용자 결정 2026-12-02 · 이전 `stroke-neutral-muted` = `--op-line` 에서 바꿈) — **같은 토큰이라 두 곳이 같은 선 색 `--op-ink-subtle`** 이다(pg-01 · 선 대비 종이 위 3.59:1 · 약한 면 위 3.24:1 충족 · 평상시 1px 와 초점 2px 먹의 구분은 4-1). **초점 · 오류일 때는 칸 안쪽에 겹친 2px 선**(SEED 의 `::after` `border-width: 2px`)으로 바뀐다 — 초점 `--seed-color-stroke-neutral-contrast`(먹) · 오류 `--seed-color-stroke-critical-solid`(오류 + 초점도 위험색 그대로). 칸 크기 · 글 시작선은 바뀌지 않는다(바깥으로 굵어지지 않고 안쪽 덧선 · `box-shadow inset` 또는 가상 요소). 선 색 전환 `--seed-duration-d2`(0.1s · SEED text-input 과 같음 · d1 은 50ms 라 쓰지 않는다). 브라우저 기본 초점 윤곽은 끄고 이 선으로 대신한다. 측정: 초점 · 오류 칸 선 굵기 = 2 · 평상시 1. **위 초점 · 오류 안쪽 2px 먹 선 서술은 `TextField` · `.cell-input` 기준이다.** `FieldButton`(날짜 · 시각 칸)의 초점은 SEED 기본 outline 2px `--seed-color-stroke-focus-ring` 을 그대로 쓴다 |
+| 입력 칸 선 굵기 (f5-06 · 방문 상세 `TextField` = SEED `text-input` outline 과 한 기준 — 방문 상세 · 영수증 줄 고치기 `.cell-input`(이름 · 수량 · 단가) 모두) | 평상시 안쪽 1px 선: 방문 상세 SEED `TextField` 는 `--seed-color-stroke-neutral-weak`(4-1 재배선으로 `--op-ink-subtle`), 영수증 줄 고치기 `.cell-input` 도 **같은 토큰 `--seed-color-stroke-neutral-weak`**(사용자 결정 2026-12-02 · 이전 `stroke-neutral-muted` = `--op-line` 에서 바꿈) — **같은 토큰이라 두 곳이 같은 선 색 `--op-ink-subtle`** 이다(pg-01 · 선 대비 종이 위 3.59:1 · 약한 면 위 3.24:1 충족 · 평상시 1px 와 초점 2px 먹의 구분은 4-1). **초점 · 오류일 때는 칸 안쪽에 겹친 2px 선**(SEED 의 `::after` `border-width: 2px`)으로 바뀐다 — 초점 `--seed-color-stroke-neutral-contrast`(4-1 재배선 `--op-ink` 먹) · 오류 `--seed-color-stroke-critical-solid`(오류 + 초점도 위험색 그대로). 칸 크기 · 글 시작선은 바뀌지 않는다(바깥으로 굵어지지 않고 안쪽 덧선 · `box-shadow inset` 또는 가상 요소). 선 색 전환 `--seed-duration-d2`(0.1s · SEED text-input 과 같음 · d1 은 50ms 라 쓰지 않는다). 브라우저 기본 초점 윤곽은 끄고 이 선으로 대신한다. 측정: 초점 · 오류 칸 선 굵기 = 2 · 평상시 1. **위 초점 · 오류 안쪽 2px 먹 선 서술은 `TextField` · `.cell-input` 기준이다.** `FieldButton`(날짜 · 시각 칸)의 초점은 SEED 기본 outline 2px `--seed-color-stroke-focus-ring` 을 그대로 쓴다 |
 | 오류 | 칸 선 `--seed-color-stroke-critical-solid`, 오류 문구 `t3Regular` `--seed-color-fg-critical`(13-2). 오류가 둘 이상이면 머리 아래 요약 한 줄(`edit-error-summary`, `t3Bold` `--seed-color-fg-critical`) + 저장 시 첫 오류 칸으로 스크롤 · 포커스(바 높이만큼 위에서 멈춤). 수량 오류 문구는 수량 칸 바로 아래. **고치면 바로 사라진다(Q2-032)**: 값이 유효해지는 순간 그 칸의 오류 선 · 문구가 사라지고(문구 · 요약 줄은 투명도 `--seed-duration-d3`, 오류 선 색은 위 「입력 칸 선 굵기」 행의 d2 로 평상시 선 색에 돌아온다), 오류가 0개가 되면 요약 줄 `edit-error-summary` 도 사라진다 — 저장을 다시 누를 때까지 남아 있지 않는다 |
 | 합계 비움(pc-51) | 고치기에서 메뉴 줄을 모두 지우면 합계 칸은 **비어 있는** 일반 입력 칸이 된다(앞 줄 합을 옮겨 적지 않는다 — 총액을 지어내지 않음). 칸 안내 글자(placeholder)는 `--seed-color-fg-placeholder` |
 | 메뉴 표(읽기) | 이름 `t4Bold`(먼저 읽히는 것) · 수량 · 단가 `t4Regular`. 합계 줄만 `t5Bold`. 표 머리 첫 칸은 섹션 제목 「메뉴」와 다른 낱말(`menu-name-label`) (Q-061 · Q-030) |
@@ -655,12 +659,12 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | 구분선 | 모든 구분선은 `--seed-color-stroke-neutral-muted` 1px 한 가지. 먹색 이중선은 기록함 제목 줄 전용(1절) | Q-086 |
 | 검색 둘째 줄 | 방문 행의 둘째 줄은 **메뉴로 고정**, 메뉴가 없을 때만 「메뉴 기록 없음」(muted). 금액을 둘째 줄에 섞지 않는다. 결과 구역 머리 「식당」 · 「방문」(`t6Bold`)을 둔다 | Q-072 · Q-071 |
 | 식당 상세 메타 | 이름 `t7Bold` → 메타 줄 `t4Regular` muted 「분류 · n번 방문 · 마지막 방문 …」 한 줄(길면 balance 두 줄) → 위치 있으면 `see-on-map` = `ActionButton variant=ghost size=medium`(지도 아이콘, 눌림 `--seed-dimension-x12`). 눌림 상자 패딩은 구역 사이 간격에 **더하지 않는다** — 아래 구역과의 간격은 `--seed-dimension-x12` 한 번(눌림 x12 는 투명 패딩이므로 음수 여백으로 상쇄, Q2-029) | Q-074 · Q2-029 |
-| 사진 없는 칸 | `PhotoSlot` empty: **점선 · 선 테두리 없음**. 면 `--seed-color-bg-neutral-weak` + 칸 폭의 60% 그릇 그림(분류별 4종, 14절 16행). 업로드 칸처럼 보이는 모양 금지 | Q-027 |
+| 사진 없는 칸 | `PhotoSlot` empty: **점선 · 선 테두리 없음**. 면 `--seed-color-bg-neutral-weak` + 칸 폭의 60% 그릇 그림(분류별 4종, 14절 16행). 업로드 칸처럼 보이는 모양 금지. **방문 상세에서는 이 칸을 쓰지 않는다** — 사진이 없으면 접는다(17-6) | Q-027 |
 | 영수증 고르기 칸 | `receipt.default` 의 `pick-area` 는 점선 없는 안내 그림 자리(눌리지 않음, 면 `--seed-color-bg-neutral-weak` · 모서리 `--seed-radius-r3`)이고 누르는 것은 하단 두 버튼(`take-receipt` 메인 · `pick-receipt`, 13-16)뿐 | Q-027 · F-REC |
 | 첫 기록 순간 | 첫 저장 안내 상자(`first-save-note`) 왼쪽에 「첫 기록」 인주 도장(`SealStamp` 변형, 크기 `--seed-dimension-x12`, 14절 19행). 도장은 화면 합계 2 이하(그림 속 인주 포함). 안내 상자 모양(12-4)은 그대로 | Q-043 |
-| 재방문 알림 곁글 | 접힌 알림 카드 아래 곁글 `Text t3Regular` muted(펼치는 방법)와 `mock-note`(목업 안내)를 **접힌 상태에도 같은 자리**에 둔다. 펼친 뒤 접기 버튼은 눌림 · 포커스 면이 남지 않고(`:focus-visible` 에서만) 카드 모서리에서 `--seed-dimension-x2` 안쪽에 둔다 | Q-084 · Q-085 |
+| 재방문 알림 곁글 | (`unrated` 한정 — `default` 는 펼침이 없어 `expand-hint` 가 없다, 22절) 접힌 알림 카드 아래 곁글 `Text t3Regular` muted(펼치는 방법)와 `mock-note`(목업 안내)를 **접힌 상태에도 같은 자리**에 둔다. 펼친 뒤 접기 버튼은 눌림 · 포커스 면이 남지 않고(`:focus-visible` 에서만) 카드 모서리에서 `--seed-dimension-x2` 안쪽에 둔다 | Q-084 · Q-085 |
 | 평가 아이콘 | 알림 평가 버튼 3개는 라벨 앞에 선 아이콘(웃는 그릇 · 그릇 · 엎은 그릇, 14절 20행) — 색으로 좋고 나쁨을 가르지 않는다(`neutralWeak` 유지) | Q-116 |
-| 평가 완료 | `rated-note` 상자 왼쪽 인주 도장형 체크(14절 21행) + 고른 평가 글자. 화면 도장 합계 2 이하 | Q-117 |
+| 평가 완료 | `rated-note` 상자 왼쪽 인주 도장형 체크(14절 21행) + 고른 평가 글자 + **저장된 대상(지난 방문의 메뉴 또는 날짜, 22-4)**. 화면 도장 합계 2 이하 | Q-117 · pc-147 |
 | 권한 거부 보조 | `open-photo-settings` = `ActionButton variant=ghost size=medium`(눌림 `--seed-dimension-x12`), 주 행동 아래 `--seed-dimension-x2` (앱 기준 · 웹에서 닿지 않음) | Q-052 |
 | 최근 기록 새 방문 표시 | (Q-042 기록함 표시는 이번 라운드에서 만들지 않는다 — 결과 화면의 썸네일 띠와 토스트로 대신) | Q-042 |
 
@@ -699,7 +703,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | 검색 계열(search · find-place · find-place-empty) | 뒤로(+ find-place 계열은 제목 `nav-title`) 줄 + 검색 칸(위 ① 표) |
 
 **④ 사진으로 시작하는 상세 (visit-detail 읽기 상태 · place-detail)** — 4단계 (Q2-007, 사용자 결정 2026-11-08)
-visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocked · first-saved · unmatched-first-saved · unmatched-kept · loading. place-detail = default · loading. 사진이 비어 있어도(`PhotoSlot` 그릇 칸 · 사진 불러오기 실패) 같은 사진 칸으로 본다. 고정되는 것은 visit-detail = 뒤로 · 더 보기, place-detail = 뒤로. (visit-detail.save-blocked 는 지금도 더 보기가 없다 — 있는 것만 둔다.) 사진 칸이 **화면 맨 위(안전 영역 포함)에서 시작**하고 상단은 그 위에 겹쳐 선다(상단 아래 여백을 상단 높이만큼 음수로 둔다 — 사진 비율 390 4:3 · 360 16:10 은 13-7 그대로).
+visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocked · first-saved · unmatched-first-saved · unmatched-kept · loading. place-detail = default · loading. 사진 불러오기에 실패한 칸은 같은 사진 칸으로 본다. **이 기기에 보여 줄 사진이 없는 방문(no-photo · photo-unavailable · photo-add-failed)은 사진 칸이 없다 — 상단 바는 ③ 모양으로 처음부터 서고 맨 위 경계는 없다(17-6 ②).** 고정되는 것은 visit-detail = 뒤로 · 더 보기, place-detail = 뒤로. (visit-detail.save-blocked 는 지금도 더 보기가 없다 — 있는 것만 둔다.) 사진 칸이 **화면 맨 위(안전 영역 포함)에서 시작**하고 상단은 그 위에 겹쳐 선다(상단 아래 여백을 상단 높이만큼 음수로 둔다 — 사진 비율 390 4:3 · 360 16:10 은 13-7 그대로).
 | 상태 | 상단 바탕 · 경계 | 버튼 | 제목 |
 |---|---|---|---|
 | ① 맨 위 | 투명(`--seed-color-bg-transparent`), 경계 없음 | **사진 위 원형 바탕** 위의 아이콘 | 없음 |
@@ -919,11 +923,11 @@ visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocke
 |---|---|---|---|
 | SEED 부품 | `Chip.Root` `variant=outlineStrong` `size=medium` | **`Chip.Root` `variant=outlineWeak` `size=small`** + `Chip.Label` (설치본 `chip.d.ts` 에서 확인: `outlineWeak` = 「Selection 사용 시 주목도가 낮은 스타일로 권장」. `Chip.Toggle` 은 없고 `ControlChip` 은 deprecated) | ds-spec |
 | 보이는 높이 | 48(`min-height --seed-dimension-x12`, 이미 구현) | **32**(SEED `size=small` 값 그대로) | ui-detail:F |
-| 켜짐 | 먹 면 `--seed-color-bg-neutral-inverted` + 흰 글자 | **한 단계 진한 따뜻한 중성 면 `--op-paper-strong`(#E2DDD1) + 진한 선 `--seed-color-stroke-neutral-contrast` + 글자 앞 체크 아이콘**(`Chip.PrefixIcon`, 아래). 글자는 그대로 `--seed-color-fg-neutral`. rv-r3-01: 지금까지의 옅은 면 `bg-neutral-weak` 는 종이 바탕과 1.11:1 이라 면이 구분에 기여하지 않았다. 앱 CSS 가 켜짐 면 `background` 를 `bg-neutral-weak`(SEED 기본)에서 `var(--op-paper-strong)` 으로 덮는다(켜짐 · 켜짐+눌림 같은 값, 16-3) | ui-detail:F · H · usability:변화제시성 |
+| 켜짐 | 먹 면 `--seed-color-bg-neutral-inverted` + 흰 글자 | **한 단계 진한 따뜻한 중성 면 `--op-paper-strong`(#E2DDD1) + 진한 선 `--seed-color-stroke-neutral-contrast`(4-1 재배선 `--op-ink` `#22201C` — 종이 위 16.00:1) + 글자 앞 체크 아이콘**(`Chip.PrefixIcon`, 아래). 글자는 그대로 `--seed-color-fg-neutral`. rv-r3-01: 지금까지의 옅은 면 `bg-neutral-weak` 는 종이 바탕과 1.11:1 이라 면이 구분에 기여하지 않았다. 앱 CSS 가 켜짐 면 `background` 를 `bg-neutral-weak`(SEED 기본)에서 `var(--op-paper-strong)` 으로 덮는다(켜짐 · 켜짐+눌림 같은 값, 16-3) | ui-detail:F · H · usability:변화제시성 |
 | 꺼짐 | 투명 + `--seed-color-stroke-neutral-muted` 선 + 글자 `--seed-color-fg-neutral` | 같음(평가 칩 꺼짐과 한 문법) — 글자를 흐리게 하지 않는다(rv-14) | ds-spec |
 | 글자 | `t4`(SEED 칩 라벨) | `t4`(SEED small 라벨, 한 줄 `white-space: nowrap`, 말줄임 · 줄바꿈 없음 — 칩 라벨은 한 줄, 3절) | ui-detail:G |
 - **브랜드 색(`--op-brand` `#B93901`)은 쓰지 않는다.** 브랜드 색은 행동(채운 주 버튼)과 강조 점에만 쓴다는 4절 규칙 그대로다 — 이유 칩은 선택 입력(보조)이라 켜짐을 먹 · 종이 계열로 그리고, 날짜 피커 선택색(13-8)과 같은 「선택은 중성색」 문법이다. 켜짐을 평가 칩처럼 먹 면으로 채우면 평가 3개와 이유 최대 5개가 같은 무게가 되어 위계가 깨지므로(ui-detail:F 주 행동 우세 · 보조는 곁) 옅은 면 + 진한 선으로 한 단계 낮춘다. 켜짐 · 꺼짐은 색만이 아니라 **면 · 선의 진하기 · 체크 아이콘** 세 신호로 갈리고(rv-r3-01 — 선 하나에만 기대지 않는다), 상태는 `aria-pressed` 로 알린다.
-- **켜짐 면 수치(rv-r3-01 → rv-r3-08, 계산값)**: `--op-paper-strong` = `#E2DDD1`(종이 계열 `#F4F1EA` · `#EBE7DE` 와 같은 누런 회색, 한 단계 더 진함). 종이 바탕 `#FFFDF8` 과 면 대비 **1.33:1**(조건 1.3 이상 · 처음 안 `palette-gray-400` `#dcdee3` 1.32:1 과 같은 밝기, 지금 `bg-neutral-weak` 1.11:1) · 글자 `--seed-color-fg-neutral`(`#22201C`) 대비 **12.00:1**(4.5:1 이상) · 눌림 값 `#EBE7DE`(`--op-paper-weak-pressed`)와 1.10:1 로 한 단계 진하게 갈린다(눌림 값을 칩 켜짐 면으로 쓰지 않는다 — 1.21:1 로 차이가 작음). 켜짐 선 `--seed-color-stroke-neutral-contrast` · 체크 아이콘은 그대로. 먹 면(`bg-neutral-inverted`, 평가 칩 켜짐)보다 약한 위계는 유지하고 브랜드 색은 쓰지 않는다. **구현 방식**: `palette-gray-400` 을 brand.css 에서 다시 꽂지 않는다 — 설치본 SEED CSS 에서 이 토큰이 `stroke-neutral-weak`(구분선) · BottomSheet 손잡이 · Slider 트랙 · ContentPlaceholder 색으로도 쓰여 앱 전체 톤이 바뀌는 부작용이 있다(rv-r3-08 확인). 그래서 `--op-paper-strong` 을 새 원시값으로 두고 이유 칩 켜짐 면에서만 `var(--op-paper-strong)` 으로 쓴다. brand.css 에 넣을 줄: `--op-paper-strong: #E2DDD1;`(`--op-paper-weak-pressed` 아래), stack.json projectVars 에 `"--op-paper-strong": "src/styles/brand.css"` 추가.
+- **켜짐 면 수치(rv-r3-01 → rv-r3-08, 계산값)**: `--op-paper-strong` = `#E2DDD1`(종이 계열 `#F4F1EA` · `#EBE7DE` 와 같은 누런 회색, 한 단계 더 진함). 종이 바탕 `#FFFDF8` 과 면 대비 **1.33:1**(조건 1.3 이상 · 처음 안 `palette-gray-400` `#dcdee3` 1.32:1 과 같은 밝기, 지금 `bg-neutral-weak` 1.11:1) · 글자 `--seed-color-fg-neutral`(`#22201C`) 대비 **12.00:1**(4.5:1 이상) · 눌림 값 `#EBE7DE`(`--op-paper-weak-pressed`)와 1.10:1 로 한 단계 진하게 갈린다(눌림 값을 칩 켜짐 면으로 쓰지 않는다 — 1.21:1 로 차이가 작음). 켜짐 선 `--seed-color-stroke-neutral-contrast`(`--op-ink` 로 재배선, h-01) · 체크 아이콘은 그대로. 먹 면(`bg-neutral-inverted`, 평가 칩 켜짐)보다 약한 위계는 유지하고 브랜드 색은 쓰지 않는다. **구현 방식**: `palette-gray-400` 을 brand.css 에서 다시 꽂지 않는다 — 설치본 SEED CSS 에서 이 토큰이 `stroke-neutral-weak`(구분선) · BottomSheet 손잡이 · Slider 트랙 · ContentPlaceholder 색으로도 쓰여 앱 전체 톤이 바뀌는 부작용이 있다(rv-r3-08 확인). 그래서 `--op-paper-strong` 을 새 원시값으로 두고 이유 칩 켜짐 면에서만 `var(--op-paper-strong)` 으로 쓴다. brand.css 에 넣을 줄: `--op-paper-strong: #E2DDD1;`(`--op-paper-weak-pressed` 아래), stack.json projectVars 에 `"--op-paper-strong": "src/styles/brand.css"` 추가.
 - **체크 아이콘(rv-r3-01 a)**: SEED 칩의 앞 아이콘 슬롯 `Chip.PrefixIcon`(설치본 `@seed-design/react` 2.6.1 `chip/Chip.d.ts` 의 `ChipPrefixIcon` · `@seed-design/css` `recipes/chip.css` 의 `.seed-chip__prefixIcon`)을 쓴다. 아이콘은 프로젝트 아이콘 세트(`src/ui/icons.tsx` 의 `svgs.check` — 선형 체크 · `Ico`/`Icon` 으로 그림)이고 크기는 `size=small` 칩의 값 그대로 **`--seed-dimension-x3_5`(14)**(`--seed-icon-size`), 색은 슬롯 기본 `--seed-color-fg-neutral`(글자와 같음). 14 크기에서 선 굵기 1.25 는 약 0.73px 로 가늘어 앱 CSS 로 이 칩 안 `svg` 의 `stroke-width` 를 2 로 올린다. 아이콘은 장식이라 `aria-hidden`(상태는 `aria-pressed` 가 알린다).
 - 이유 칩은 평가 칩 **아래** 한 묶음(이유 제목 줄 + 칩 줄)으로 선다. 위계: 「기록함으로」(채운 large) > 「영수증 추가」(`neutralWeak` medium) > 평가 칩(medium 48) > **이유 칩(small 32)** > 「맞아요」 · 「바꾸기」(12-5 위계에 한 칸 끼운다). 이유 칩은 chip 크기라 하단 주 행동보다 항상 낮다.
 - **Custom 등록 없음** — SEED `Chip` 하나로 되어 `custom-registry.json` 에 새 컴포넌트를 더하지 않는다(기존 `PlaceRow` 셋째 줄에만 이유 글자 추가, 16-6).
@@ -949,7 +953,7 @@ visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocke
 | 상태 | 모양 | 비고 |
 |---|---|---|
 | 꺼짐 | 투명 + `--seed-color-stroke-neutral-muted` 선 + 글자 `--seed-color-fg-neutral` | `aria-pressed="false"` |
-| 켜짐 | **`--op-paper-strong` 면 + `--seed-color-stroke-neutral-contrast` 선 + 글자 앞 체크 아이콘**(`Chip.PrefixIcon` · `svgs.check` · `--seed-dimension-x3_5` · `--seed-color-fg-neutral`) + 글자 `--seed-color-fg-neutral`(굵기 · 크기 그대로). 켜진 칩만 폭이 +20 느는 것은 16-2 가 받는다(rv-r3-01) | `aria-pressed="true"` + `data-checked`(칩 · 라벨 · 아이콘 슬롯 모두, 7절과 같은 방식) |
+| 켜짐 | **`--op-paper-strong` 면 + `--seed-color-stroke-neutral-contrast` 선(4-1 재배선 `--op-ink` 먹, 종이 위 16.00:1) + 글자 앞 체크 아이콘**(`Chip.PrefixIcon` · `svgs.check` · `--seed-dimension-x3_5` · `--seed-color-fg-neutral`) + 글자 `--seed-color-fg-neutral`(굵기 · 크기 그대로). 켜진 칩만 폭이 +20 느는 것은 16-2 가 받는다(rv-r3-01) | `aria-pressed="true"` + `data-checked`(칩 · 라벨 · 아이콘 슬롯 모두, 7절과 같은 방식) |
 | 눌림 | 바탕 `--seed-color-bg-neutral-weak-pressed`(6-10 — 종이 위 투명 부품은 SEED 기본 `bg-transparent-pressed` 가 안 보이므로 앱 CSS 로 덮는다). 켜짐 + 눌림은 켜짐 면 그대로(`--op-paper-strong` — 이보다 한 단계 더 진한 중성 면 토큰을 쓰면 글자 · 선 대비가 흐려져, 눌림은 SEED 크기 줄임으로만 알린다) | 켜짐 d1 · 복귀 d3 · 크기 줄임은 SEED 값 유지 |
 | 초점(키보드) | SEED 기본 초점 링 | |
 | 비활성 | **쓰지 않는다** — 낙관적 갱신이라 저장 중에도 누를 수 있다(6-7 ②) | |
@@ -1101,17 +1105,92 @@ visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocke
 - **모션**: 시트 열림 · 닫힘은 6-5(SEED 값). 시트 안에서 상태가 바뀔 때(loading → migrate 등)는 **본문 블록만 크로스페이드 d3 150ms · `--seed-timing-function-easing`**, 높이가 달라지면 높이는 d4(커짐 `enter` · 줄어듦 `exit`)로 따라간다 — 시트를 닫았다 다시 열지 않는다. 한 동작에 움직이는 덩어리는 하나(6-11). 움직임 줄이기: 높이 즉시 · 투명도 d2.
 - **캡처 픽스처**(flows 표): `migrate` 넷(첫 로그인 · `from-settings` · `opened-from-home` · `relogin-new`) · `migrate-done` 둘(옮긴 것만 · `merged-menu`)은 위 규칙의 조건부 줄만 다르다.
 
-### 17-6. 방문 상세 — 다른 기기 사진 자리 설명 (`photo-elsewhere-note`, visit-detail `photo-unavailable`, pc-75)
+### 17-6. 방문 상세 — 사진 자리 접기 · 「사진 추가」 · 이 기기에 넣기 (no-photo · photo-unavailable · photo-add-failed · F23 · pc-149~156, rules-builder 2026-12-03)
+> **옛 17-6(기존 사진 없음 칸 안에 설명 글 `photo-elsewhere-note` · 칸 안 두 영역 나눔 · 「진짜 오류와 구별」)을 이 절이 대신한다**(G2 2026-12-03T22:04 승인, 사용자 결정 2026-12-03). 큰 회색 칸 · 그릇 그림 · 칸 안 글 모두 폐지. 설명 글은 `photo-elsewhere-note` → **`photo-unavailable-note`**. 시안 2안은 만들지 않는다(기존 화면의 범위 수정 — 방향 A+B 그대로). 새 Custom 없음(SEED `ActionButton` · `Text` · `BottomSheet` · `Snackbar` + 기존 `ScreenTopBar`) · 새 SEED 토큰 없음. 근거: prd · usability:정확성 · usability:오류회복성 · usability:사용자 주도권 · law:힉스의 법칙 · law:심미적 사용성 효과 · law:근접의 법칙 · law:멘탈 모델 · ui-detail:D·F·G·H · ref:momo.
+
+**① 접는 규칙 — 어느 읽기 상태든 같다**
 | 항목 | 규칙 | 근거 |
 |---|---|---|
-| 바탕 | 기존 사진 없음 모양(`PhotoSlot` `empty` — 면 `--seed-color-bg-neutral-weak` + 그릇 그림, 390 에서 4:3 · 360 에서 16:10)을 **그대로** 쓴다. 칸 크기 · 자리는 같아 레이아웃이 밀리지 않는다 | 13-7 |
-| 설명 글 | 칸 **안 아래쪽**에 얹는다: `Text t3Regular` `--seed-color-fg-neutral`(먹 — 읽혀야 하는 설명이라 muted 로 낮추지 않는다) · 가운데 정렬 · 최대 두 줄 · `keep-all` · `balance` · 칸 아래에서 `--seed-dimension-x4` · 좌우 `--seed-dimension-x4`. **사진 위 글이 아니라 면 위 글**이라 스크림 · 종이색 글자 없음. 눌리지 않는 정보(눌림 · 밑줄 없음) | ui-detail:H · 10-4 |
-| 그림과 겹침 방지 | 설명이 서면 칸 안을 **세로 두 영역**으로 나눈다: 위 = 그릇 그림(남는 높이 안에서 `contain`, 가운데) · 아래 = 설명 글 영역(높이 `--seed-dimension-x12` 고정 — 두 줄 36 + 여백). 그림이 설명과 겹치지 않고 360(칸 높이가 가장 낮음)에서도 잘리지 않는다 | 13-7 |
-| 진짜 오류와 구별 | **설명 글이 있는 것 = 다른 기기에서 본 사진(고장 아님)**, 설명 글이 **없는 같은 모양 = 이 기기의 사진 파일이 사라짐(진짜 오류, 「이 기기에서 기록도 지우기」로 지운 것 포함)**. 두 모양의 차이는 설명 글 하나뿐이다(새 아이콘 · 새 색 · 경고색을 쓰지 않는다 — 「고장처럼 보이지 않게」). 위험 색을 쓰지 않는다. 화면 읽기 도구에는 설명 글이 사진 칸의 이름으로 읽힌다(`aria-label`) | pc-75 · usability:이해가능성 |
-| 범위 | 이 한 곳에서만 「새 모양 금지」를 푼다 — 목록 카드 · 식당 상세 · 근처 목록은 설명 없는 기존 모양(계약) | screens.json |
+| 접기 | 이 기기에 보여 줄 사진이 없는 방문은 **위쪽 큰 사진 칸을 만들지 않는다**. 방문 상세에서 `PhotoSlot` `empty`(면 + 그릇 그림)는 더 쓰지 않는다 — 식당 이름 · 메뉴가 바로 위로 올라온다. 식당 없는 방문(unmatched 계열) · first-saved 계열도 사진이 없으면 같다. 사진이 있는 방문은 기존 큰 사진 그대로(13-7 비율 390 4:3 · 360 16:10) | law:심미적 사용성 효과 · prd |
+| 세 상태 | `no-photo`(넣은 적 없음) · `photo-unavailable`(넣었다고 적혀 있는데 이 기기에 없음) · `photo-add-failed`(넣다가 못함). 가르는 값은 계약 몫(pc-149) — 규칙은 모양만 다르게 한다 | usability:정확성 |
+| 목록 카드 · 식당 상세 · 근처 | 기존 사진 없음 모양(`PhotoSlot` `empty`) 그대로, 설명 글 없음. 이 절은 **방문 상세 한 곳**만 | screens.json |
+| loading | 뼈대의 사진 칸(13-7)은 그대로 둔다. 사진 없는 방문은 뼈대 → 본문 교체(6-6, d3)에서 사진 칸 높이가 한 번 접힌다 — 이 기기 데이터라 응답이 보통 200ms(d4) 안이라 뼈대가 보이지 않는다 | 6-6 |
+
+**② 상단 바 — 사진이 없을 때 (13-14 ④ 대신 이 모양)**
+| 항목 | 규칙 |
+|---|---|
+| 시작 모양 | 13-14 ④의 **③ 모양으로 처음부터 선다**: 종이 바탕 · **원형 바탕 · 그림자 없음** · 뒤로 아이콘 왼쪽 끝 = 본문 왼쪽 선(측정 x17) · 더 보기 아이콘 오른쪽 끝 = 본문 오른쪽 선(다른 종이 바탕 화면과 같은 자리). ① ② 구간(사진 위 원형 바탕 · 스크롤 연동 교차)이 없다 |
+| 경계 | 13-14 ② 의 사진 없는 상단 규칙: 맨 위 = **없음**(1px 자리만 `--seed-color-bg-transparent`), 스크롤 > 0 이면 1px `--seed-color-stroke-neutral-muted` 가 d2 · `easing` 으로 켜진다(6-9). 사진 있는 ③ 처럼 처음부터 선이 있지 않다 — 아래에 사진이 아니라 본문이 바로 오기 때문 |
+| 제목 | ④ 그대로 — 본문 식당 이름 글자 요소(Text)의 아랫면이 바 아랫면에서 `--seed-dimension-x2` 아래에 닿는 순간 제목이 올라온다 |
+| 높이 · 겹침 | 높이는 390 `--seed-dimension-x14` · 360 `--seed-dimension-x12` 그대로. **바는 사진이 있을 때와 같이 본문 위에 겹쳐 서고(상단 아래 여백을 바 높이만큼 음수) 접힌 자리 컨테이너가 바 높이만큼 윗 여백을 갖는다** — 그래야 사진이 펼쳐질 때(⑤) 바 자리가 밀리지 않는다 |
+
+**③ 접힌 자리 `photo-fold` — 한 짜임 (세 상태가 같은 규칙을 쓴다)**
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 자리 | 상단 바 아랫면 바로 아래 **첫 요소**(식당 이름 묶음 위). 사진이 펼쳐질 자리와 같은 자리라 사진이 생겨도 위치가 어긋나지 않는다 | law:근접의 법칙 |
+| 좌우 · 시작선 | 좌우 `--seed-dimension-spacing-x-global-gutter`. 글 · 버튼의 왼쪽 끝 = 식당 이름 · 메뉴와 같은 선(ui-detail:D) | ui-detail:D |
+| 위아래 | 바 아랫면 → 접힌 자리 첫 요소 `--seed-dimension-x1` · 접힌 자리 마지막 요소 → `place-name` `--seed-dimension-x3`. (버튼은 눌림 상자 48 안에 보이는 높이 36 이 가운데 서서 보이는 간격은 바 쪽 약 10 · 이름 쪽 약 18 — 버튼이 위의 바 쪽에 묶여 읽히고 이름 묶음과 갈린다) | law:근접의 법칙 |
+| 짜임 | **글이 있으면 글(위, 전폭) → 버튼(아래, 왼쪽)** 두 줄, 글 ↔ 버튼 눌림 상자 사이 `--seed-dimension-x2`. 글이 없으면(no-photo) 버튼 하나. 버튼은 어느 상태든 **왼쪽 선에서 시작**하고 한 줄에 행동은 하나다 | law:힉스의 법칙 · ui-detail:D |
+| 행동 버튼 `add-photo-row` | `ActionButton variant=neutralOutline size=small layout=withText` — 보이는 높이 `--seed-dimension-x9`(36, SEED 값) · 모서리 `--seed-radius-r1`(5절) · 선 `--seed-color-stroke-neutral-muted`(곁 행동 한 규칙, 4절) · 앞 아이콘 = 기록장 선 아이콘 `svgs.image`(`PrefixIcon`, SEED 기본 크기 `--seed-dimension-x3_5`) · 라벨 SEED small(`t4` 굵게) 한 줄 nowrap · 글자 `--seed-color-fg-neutral`. 채운 면 · 그림자 · 브랜드 색 없음. 라벨은 상태가 갈린다: no-photo 「사진 추가」 · photo-unavailable 「이 기기에 넣기」 · 접근성 이름 `add-photo-row-label`(`aria-label`) | ui-detail:F · 4절 |
+| 눌림 영역 | 세로 `--seed-dimension-x12`(48) = 버튼 위아래 투명 패딩(가상 요소, 13-6 — 보이는 높이 36 · 줄 높이를 바꾸지 않는다). 가로는 버튼 폭(라벨이 있어 ≥ 48). 눌림 모양은 6-10 의 종이 위 투명 부품 눌림(`--seed-color-bg-neutral-weak-pressed`) | 13-6 · 6-10 |
+| 위계 (F) | 화면의 채운 버튼은 하단 주 행동(`go-home-done` 또는 `set-place`, large 52) **하나**다. 이 버튼은 윤곽 small(36)이라 주 행동 · 「영수증 추가」(`neutralWeak` medium 40) · 평가 칩(outlineStrong medium)보다 낮은 층 — 「맞아요」 · 「바꾸기」와 같은 작은 보조 층이다(12-5 위계). 주 행동을 바꾸지 않는다 | ui-detail:F · law:힉스의 법칙 |
+| 글(정보) | 눌리지 않는 정보다: 눌림 바탕 · 밑줄 · `›` · 테두리 · 면 없음, 아이콘 없음(ui-detail:H). 줄바꿈은 13-7a(`keep-all` + `balance`, 마지막 줄에 한 낱말만 남지 않게). 글 ↔ 글 사이 `--seed-dimension-x1` | ui-detail:G·H |
+
+**④ 상태별 구성 (위 → 아래, 상단 바 아래부터 `place-name` 위까지)**
+| 상태 | 구성 | 규칙 |
+|---|---|---|
+| `no-photo` | `add-photo-row`(「사진 추가」) **하나** | **설명 글 없음** — 사진이 원래 없는 방문(영수증으로 만든 방문 등)에 「다른 기기」 안내를 하지 않는다(사실과 다른 안내 금지). 접힌 자리 높이 = 윗 여백 `--seed-dimension-x1` + 눌림 상자 `--seed-dimension-x12` |
+| `photo-unavailable` | `photo-unavailable-note`(「이 기기에는 사진이 없어요」, `Text t4Regular` **`--seed-color-fg-neutral`**(먹 — 읽혀야 하는 설명이라 muted 로 낮추지 않는다)) → `photo-unavailable-detail`(「다른 기기에서 넣었거나 지워졌을 수 있어요」, `Text t3Regular` `--seed-color-fg-neutral-muted`, 위 `--seed-dimension-x1`) → `add-photo-row`(「이 기기에 넣기」) | 사실만 말하고 원인을 단정하지 않는다. **위험 색 · 경고 아이콘 · 새 색 없음**(고장이 아니다). 두 글은 눌리지 않는 정보. 390 · 360 모두 각 글 한 줄(360 에서 note 약 165 · detail 약 235 가 본문 폭 328 안) |
+| `photo-add-failed` | 실패 글 `photo-add-failed-note`(이유 하나만: `not-image` · `unreadable` · `blocked` · `full`, `Text t4Regular` **`--seed-color-fg-critical`** — 진짜 실패라 13-2 의 오류 글자 한 토큰, 아이콘 없음, 최대 두 줄 · 사과 없음) → 행동 하나: **파일 문제**(`not-image` · `unreadable`)는 `add-photo-row` 자리를 **`photo-add-retry`(「다시 고르기」, 같은 `neutralOutline small`)가 대신한다** / **저장 문제**(`blocked` · `full`)는 다시 고르기 없이 평소 `add-photo-row`(출발이 no-photo 면 「사진 추가」 · photo-unavailable 이면 「이 기기에 넣기」)가 그대로 선다 — 할 일은 글이 말한다 | `add-photo-row` 와 `photo-add-retry` 는 **함께 서지 않는다**. `photo-unavailable-note` · `-detail` 은 실패 글이 **대신**해 서지 않는다(접힌 자리가 글 두 덩어리로 길어지지 않는다 — 글 한 덩어리 + 버튼 하나). 실패 글은 `role=alert`. 방문 · 메모 · 메뉴는 그대로 · 나갔다 오면 실패 글은 사라지고 원래 상태로 돌아온다 |
+- **높이가 달라질 때**(실패 글이 서거나 사라짐 · 글만 바뀜): 높이는 6-8 의 들어옴 · 나감과 같은 문법 — 서는 쪽 **d4 · `enter`**(투명도 d3 · `easing`), 사라지는 쪽 **d4 · `exit`**(투명도 d2). 높이가 그대로이고 글만 바뀌면(다시 골라 또 실패 · 이유가 바뀜) 글 **크로스페이드 d3 · `easing`**, 높이는 움직이지 않는다. 움직임 줄이기: 높이 즉시 · 글 투명도 d2(6-14).
+- **초점**: 실패 뒤 초점은 같은 자리 버튼에 남는다(글자가 바뀐 버튼 또는 `photo-add-retry`). 접근성: 접힌 자리는 `role=group` 이 아니라 평범한 흐름 — 읽기 순서 = 글 → 버튼.
+
+**⑤ 사진을 넣은 직후 — 큰 사진이 펼쳐지는 전환 (6-3 · 6-11 의 단계 안, 새 시간 없음)**
+| 순서 | 움직임 | 시간 · 이징 |
+|---|---|---|
+| ① 접힌 줄 퇴장 | 접힌 자리의 글 · 버튼이 **투명도만** 1 → 0(높이 · 자리는 유지 — 이동 없음) | **d2 100ms · `exit`** |
+| ② 펼침 (① 이 끝난 뒤 시작) | 접힌 자리 높이가 사진 높이(390 4:3 · 360 16:10, 바 아래 겹침 포함)까지 **늘어난다**. 사진은 같은 시작에 투명도 0 → 1. 상단 바는 같은 시작에 ③ 모양 → ① 모양(종이 바탕 1 → 0 · 원형 바탕 0 → 1 · 아이콘 가로 `--seed-dimension-x2` 이동, 6-9 와 같은 세 변화) | 높이 **d5 250ms · `enter`** · 사진 투명도 **d3 150ms · `enter`** · 상단 바 **d3 150ms · `easing`** |
+| ③ 맨 위 맞춤 | 눌렀을 때 맨 위가 아니면(`scrollTop` > 0 — 접힌 줄이 맨 위라 어긋남은 한 줄 이내) 펼침 시작에 **즉시** 맨 위로 둔다(사진 윗면이 화면 맨 위라 사진 전체가 보인다). 부드럽게 따라가는 스크롤을 더하지 않는다 — 움직이는 덩어리는 사진 하나(6-11) | 즉시 |
+| ④ 토스트 | 펼침이 끝난 뒤 **약 100ms**(d2)에 결과 토스트(⑦). 토스트는 아래, 사진은 위라 바뀐 곳을 덮지 않는다 | 6-11 ① |
+- 합계: 퇴장 100 + 펼침 250 = **350ms**, 토스트는 약 450ms. 한 동작에 움직이는 덩어리는 **사진 높이 하나**(투명도 · 바 교차는 같은 시작에 얹힌 변화).
+- **순서의 이유**: 글이 먼저 사라진 뒤에 사진이 나타나 글과 사진이 겹쳐 보이지 않는다. 사진이 바 아래로 들어오는 때에 맞춰 바가 ① 모양이 되어 투명 바 뒤로 본문 글이 비치지 않는다(6-9).
+- **저장이 먼저, 보이는 변화는 그 뒤**: 사진 파일 저장이 성공한 뒤에만 위 전환이 시작된다(실패하면 전환 없이 ④ 의 실패 글). 저장 중에는 접힌 줄이 그대로이고 진행 표시를 두지 않는다(보통 100ms 안 — 6-6 의 200ms 규칙, 길어지면 접힌 줄 버튼만 6-6 처럼 처리 중 모양).
+- **되돌리기(토스트)**: 토스트를 먼저 내리고(d2, 6-7 ④) → **접힘**: 사진 높이가 접힌 자리 높이로 줄고(**d4 · `exit`**) 사진 투명도 1 → 0(**d2 · `exit`**), 상단 바는 같은 시작에 ① → ③ 모양(**d3 · `easing`**, 본문이 바 아래로 올라오기 전에 종이 바탕이 완성) → 접힘이 끝나면 접힌 줄 투명도 0 → 1(**d3 · `easing`**). 되돌린 뒤 모양은 넣기 직전 상태다(no-photo 였으면 「사진 추가」만 · photo-unavailable 이었으면 note · detail · 「이 기기에 넣기」). 「되돌렸어요」 토스트는 띄우지 않는다(결과가 화면에 보임, 13-4).
+- **움직임 줄이기**(6-14): 높이 · 아이콘 이동 · 토스트 올라옴을 끄고 **투명도만 d2**: 접힌 줄 사라짐 → 사진 나타남 순서는 유지(각 d2), 바 모양은 d2 교차. 접히는 쪽도 같다.
+
+**⑥ 처음 한 번 안내 시트 `photo-device-only-sheet`**
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 서는 때 | 이 기기에서 사진을 처음 넣으려고 `add-photo-row` 를 눌렀을 때(고르기 앞). 본 적이 있으면 바로 파일 고르기. no-photo · photo-unavailable · 실패 뒤 다시 누름 모두 같다 | usability:사용자 주도권 · law:멘탈 모델 |
+| 부품 · 구성 | SEED `BottomSheet`(위 모서리 `--seed-radius-r6` · 핸들 · 어둠 `--seed-color-bg-overlay`, 6-5 값 그대로 열림 d6 · 닫힘 d4) — **17-5 `migrate` 와 한 문법**: 제목 `photo-device-only-title`(`Text t6Bold` `--seed-color-fg-neutral`) → **SEED `BottomSheet` 머리 · 본문 기본 간격**(직접 간격 값을 주지 않는다 — 로그인 옮기기 시트 17-5 `migrate` 와 같은 모양, 제목 아랫면 → 본문 윗면 실측 16) → 본문 `photo-device-only-body`(`Text t4Regular` `--seed-color-fg-neutral`, 문장마다 줄 · 13-7a `Sentences`, 최대 세 줄) → 위 `--seed-dimension-x5` → **`photo-device-only-ok`**(`ActionButton variant=brandSolid size=large` 전폭 · 「사진 고르기」, 높이 `--seed-dimension-x13`) → 간격 `--seed-dimension-x2` → **`photo-device-only-close`**(`ActionButton variant=ghost size=medium` 전폭, 눌림 `--seed-dimension-x12`) → 시트 바닥 `--seed-dimension-spacing-y-screen-bottom`. 안쪽 좌우 `--seed-dimension-spacing-x-global-gutter`. 그림 · 아이콘 · 체크 · 닫기 X 없음. 채운 버튼은 하나 | ui-detail:F · 17-5 |
+| 보조 · 주 | 주 = 「사진 고르기」(채운 `brandSolid`), 보조 = 닫기(`ghost`) — 위 주 · 아래 보조(한 가지 세로 순서, 17-5 와 같다). 보조가 주보다 크거나 같은 면을 갖지 않는다 | ui-detail:F |
+| 「본 것」 | **「사진 고르기」를 눌렀을 때만** 본 것으로 기기에 남는다. 닫기 · 어둠 누르기 · 끌기 · `Esc` · 뒤로 가기는 모두 같은 닫기이고 본 것이 아니다(다음에도 선다) | pc-152 |
+| 「사진 고르기」 누름 | 파일 고르기 창은 **같은 누름 안에서 바로 연다**(숨은 파일 입력 `photo-file-input` 의 `click()` 을 시트 닫힘 d4 를 기다리지 않고 누름 처리 안에서). 브라우저는 사용자 누름 직후에만 파일 창을 열어 주므로, 닫힘을 기다린 뒤 열면 막힌다. 시트는 그와 함께 닫힌다(닫힘 d4) | 구현 메모 |
+| 겹침 | 시트가 열려 있는 동안 상단 바 · 하단 「기록함으로」는 어둠 뒤로 가려진다(13-14). 시트 위에 결과 토스트는 서지 않는다(13-4) | 13-14 · 13-4 |
+| 높이 | 어림 360×800 ≈ 제목 24 + 본문 3줄 약 60 + 버튼 52 + 48 + 여백 ≈ 280 이하(화면의 35%). 측정으로 확인 | measure |
+
+**⑦ 결과 토스트 `photo-added-toast` (13-4 의 한 종류 — 새 모양 없음)**
+- SEED `Snackbar variant=default`(`photo-added-toast`) · 먹 면 `--seed-color-bg-neutral-inverted` · 한 문장 `t4Regular` `--seed-color-fg-neutral-inverted` · 오른쪽 `photo-added-toast-undo`(`SnackbarActionButton` 「되돌리기」 `common.toast-undo`, 눌림 `--seed-dimension-x12`). 아이콘 없음. 되돌리기 있음 **6초**(13-4). 하단 바 윗면 + `--seed-dimension-x3`(바 있는 화면, 13-4 세로 위치). 나타남 d3 · `enter` / 사라짐 d2 · `exit`(SEED). 한 문장은 360 에서도 한 줄이 되게 짧게(ux-writer 몫). 새 토스트가 이전 것을 바꾼다. 열기: 파일을 고른 결과(`photo-sample-pick` 은 아래 ⑧).
+- 순서: 펼침 끝 + 약 100ms(⑤ ④). 되돌리기를 누르면 토스트를 먼저 내린 뒤 접힘(⑤ 되돌리기).
+
+**⑧ 구현 메모 — 캡처 전용 단추 `photo-sample-pick` · 숨은 파일 입력 `photo-file-input` (pc-151 · 디자인 요소가 아니라 캡처용 장치)**
+| 항목 | 규칙 |
+|---|---|
+| 서는 때 | **캡처 시나리오에서만 DOM 에 선다**(실제 서비스에는 없다). 누르면 샘플 사진을 고른 것과 똑같이(같은 저장 길 · 표시값 갱신 · 결과 토스트, 안내 시트는 거치지 않음) 처리한다 |
+| 숨김 방식 | **`display: none` · `visibility: hidden` · `hidden` 속성 · 크기 0 · 다른 요소에 가림 금지** — 캡처 스크립트의 `click` 은 강제 없이 돌아 보이고 눌릴 수 있는 요소만 누른다(아니면 10초 뒤 실패). 대신: `position: fixed` · 가로 세로 **1px** · `opacity: 0` · 화면 **모서리 안쪽**(예: 오른쪽 아래 구석 `inset-inline-end: 0; inset-block-end: 0`) · 쌓임 순서 `6`(하단 바 · 토스트 `5` 보다 위 — 가려지지 않게) · `overflow: hidden` · `pointer-events` 켜 둠. 음수 좌표로 화면 **밖**에 두면 뷰포트 밖이라 눌리지 않을 수 있다 — 모서리 안쪽 1px 가 안전하다(구현이 캡처로 확인) |
+| 숨겨지는 것 | 본 화면 캡처에 찍히지 않고(투명 · 1px) 접근성 트리에서 빠지며(`aria-hidden="true"` · `tabindex="-1"`) 측정 대상에서도 뺀다(`data-capture-only`, measure 가 이 속성을 건너뛴다). 읽기 순서 · 초점 이동에 끼지 않는다 |
+| 파일 입력 | `photo-file-input` 은 이미지 한 장만(`accept="image/*"` · `multiple` 없음) 받는 숨은 입력이다. 캡처의 `fill` 로는 값을 넣을 수 없으므로 캡처는 위 단추를 쓴다. 두 길이 같은 저장 함수를 지난다 |
+
+**⑨ 확인(measure) 항목** (구현 뒤 `design/04-build/evidence/` · 390 · 360 둘 다, 세 상태 + 겹침 `photo-device-only-sheet` · `photo-added-toast`)
+ⓐ 세 상태에 큰 사진 칸 · `PhotoSlot` 없음, **이름 묶음 맨 위 요소(방문 배지가 있으면 배지) 윗면** − 상단 바 아랫면 = 접힌 자리 높이 + `--seed-dimension-x3`(no-photo ≈ 4 + 48 + 12 = 64). `place-name` 윗면은 방문 배지가 있으면 거기에 **배지 20 + 배지 ↔ 이름 8 = 28** 이 더해진다(배지 없음 ≈ 64 · 배지 있음 ≈ 92 — 실측 390: 바 56 → place-name 148 · 360: 48 → 140) ⓑ `add-photo-row` · `photo-add-retry` 눌림 영역 세로 ≥ 48 · 보이는 높이 = SEED small(36) · 채운 면 없음 ⓒ 위계: 보이는 버튼 높이 `add-photo-row` < `receipt-add` < `go-home-done`, 한 화면 채운 버튼 하나 ⓓ 글 대비: `photo-unavailable-note` 먹 ↔ 종이 ≥ 4.5 · detail muted ↔ 종이 ≥ 4.5 · 실패 글 `--seed-color-fg-critical` ↔ 종이 ≥ 4.5(6.18) ⓔ 360×800: note · detail 각 한 줄, 실패 글 ≤ 두 줄 · 마지막 줄이 한 낱말이 아님 ⓕ 상단 바: 원형 바탕 · 그림자 없음 · 맨 위 경계 없음 · 스크롤 뒤 1px 선 · 뒤로 아이콘 x17 · 더 보기 오른쪽 끝 = 본문 오른쪽 선 ⓖ 한 줄에 행동 하나: `add-photo-row` 와 `photo-add-retry` 가 함께 있지 않음 · 저장 문제(`blocked` · `full`)에는 `photo-add-retry` 없음 · 실패 글이 서면 `photo-unavailable-note` 없음 ⓗ 펼침: 퇴장 → 펼침 순서(접힌 줄 투명도 0 이 된 프레임 뒤 사진 시작) · 끝난 프레임에 사진 비율 390 4:3 · 360 16:10 · 바 ① 모양 · 토스트는 펼침 끝 뒤 ⓘ 되돌리기: 접히는 동안 본문 글이 투명 바 뒤로 비치지 않음 · 끝난 모양 = 넣기 직전 상태(no-photo → 글 없음 · photo-unavailable → note 포함) ⓙ 안내 시트: 채운 버튼 하나 · 버튼 높이 52 · 어둠이 상단 바까지 · 시트 높이 ≤ 화면 35%(360×800) · 닫기만 한 뒤 다시 누르면 시트가 또 섬 · 「사진 고르기」 뒤에는 서지 않음 ⓚ 캡처 단추: 실제 서비스에 없음 · 캡처 시나리오에서 `click` 이 통과 · 본 화면 캡처에 찍히지 않음 · 접근성 트리에 없음 · `display:none` 이 아님 ⓛ 움직임 줄이기: 높이 · 아이콘 이동 · 토스트 이동 없음, 투명도만 d2.
+
+**⑩ 사용자 확인이 필요한 값** (visual-spec `uncataloged` · status pending)
+- **접힌 자리가 식당 이름 위**(사진이 펼쳐질 자리와 같은 곳)에 서는 것 — 대안은 이름 · 평가 칩 묶음 아래, 메뉴 위. 위에 두면 사진이 펼쳐질 때 위치가 이어지지만 이름이 방문 배지가 있을 때 no-photo 약 92 · photo-unavailable 약 137(실측) 아래로 내려간다(`llm-inferred` · law:근접의 법칙).
+- **`photo-unavailable-detail` 를 note 아래 한 줄로 항상 보이는 것** — 접힌 자리가 note 한 줄만일 때보다 약 20 길어진다(content 가 두 글을 모두 확정했다).
+- **사진을 넣는 전환 합계 350ms**(퇴장 d2 + 펼침 d5) — 새 시간 단계는 없지만 두 동작이 이어진다. 한 번에(겹쳐서) 하면 글과 사진이 잠깐 겹쳐 보인다.
 
 ### 17-7. 확인(measure) 항목
-ⓐ 카카오 버튼: 높이 52 · 모서리 12 · 면 `#FEE500` · 라벨 대비 ≥ 4.5:1 · 심볼 파일 없을 때 라벨이 가운데이고 빈 칸이 없음 · 다른 곳에 노랑이 없음 ⓑ 띠: 한 줄 48 / 두 줄 52 · 닫기 눌림 48×48 · 열기와 겹침 없음 · 네 띠 중 동시에 하나만 · 360×800 에서 첫 방문 카드 아랫면 ≤ 720(확인 필요 + 근처 진입 + 띠가 함께 서는 픽스처) · 접힌 뒤 「닫음」 표시가 남지 않음 ⓒ 위험 창 네 종 모두 세 줄 순서 · 값 ≤ 3줄 · 확정 색(로그아웃 `brandSolid` · 지우고 로그아웃 `criticalSolid`) · 가장 무거운 `logout-erase-warning-sync-pending` 360×800 에서 버튼 줄이 창 안 · Body 스크롤 · 체크 줄 ↔ 버튼 윗면 ≥ 24 · 창을 열 때마다 체크 꺼짐 · 「지우고 로그아웃」 라벨 한 줄 ⓓ 경고 펼침이 d4 안에 끝나고 확정 버튼이 튀지 않음 ⓔ 설정 360×800 `signed-in-sync-pending`: 요약 줄 높이 · 보조 버튼 눌림 48 · 겹침 없음 ⓕ 로그인 시트 loading 높이 = default 높이 · 처리 중 X · 핸들 숨김 · 200ms 지연 ⓖ photo-unavailable 설명 글 · 그림 비겹침(360 포함) · 설명 글 외에는 진짜 오류 모양과 동일.
+ⓐ 카카오 버튼: 높이 52 · 모서리 12 · 면 `#FEE500` · 라벨 대비 ≥ 4.5:1 · 심볼 파일 없을 때 라벨이 가운데이고 빈 칸이 없음 · 다른 곳에 노랑이 없음 ⓑ 띠: 한 줄 48 / 두 줄 52 · 닫기 눌림 48×48 · 열기와 겹침 없음 · 네 띠 중 동시에 하나만 · 360×800 에서 첫 방문 카드 아랫면 ≤ 720(확인 필요 + 근처 진입 + 띠가 함께 서는 픽스처) · 접힌 뒤 「닫음」 표시가 남지 않음 ⓒ 위험 창 네 종 모두 세 줄 순서 · 값 ≤ 3줄 · 확정 색(로그아웃 `brandSolid` · 지우고 로그아웃 `criticalSolid`) · 가장 무거운 `logout-erase-warning-sync-pending` 360×800 에서 버튼 줄이 창 안 · Body 스크롤 · 체크 줄 ↔ 버튼 윗면 ≥ 24 · 창을 열 때마다 체크 꺼짐 · 「지우고 로그아웃」 라벨 한 줄 ⓓ 경고 펼침이 d4 안에 끝나고 확정 버튼이 튀지 않음 ⓔ 설정 360×800 `signed-in-sync-pending`: 요약 줄 높이 · 보조 버튼 눌림 48 · 겹침 없음 ⓕ 로그인 시트 loading 높이 = default 높이 · 처리 중 X · 핸들 숨김 · 200ms 지연 ⓖ 방문 상세 사진 자리(접힘 · 사진 추가 · 안내 시트 · 펼침 · 실패 줄)는 옛 항목을 폐지하고 17-6 ⑨ 로 대신한다.
 
 ### 17-8. 변경 기록 (rules-builder 2026-11-21)
 | 위치 | 바뀐 내용 |
@@ -1126,6 +1205,16 @@ visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocke
 #### 17-9. 후속 조정 (content 확정 반영, 2026-11-21)
 - seed-map 의 요소 이름 · contentKey 를 content.json 의 실제 키(`notes` 의 `seed-map.map.*` 대응표)에 맞췄다: 위험 창 세 줄 틀은 `{창}-gone`·`-kept`·`-undo` 세 요소, 둘째 창은 `…-final-body` 한 요소. `settings.signed-in-sync-pending` · `signed-in-expired` · `signed-in-delete-failed` 는 `signed-in` 키를 물려 쓰고 전용 줄만 자기 상태 키(`content-key-inheritance` 메모).
 - visit-detail 방문 지우기 확인 창(`default` · `unmatched` · `unmatched-first-saved` · `unmatched-kept`)에 **로그인 상태에서만** 서는 한 줄 `delete-confirm-other-device`(「다른 기기에서도 사라져요」)를 더한다: `delete-confirm-body` 바로 아래, `Text t4Regular` `--seed-color-fg-neutral-muted`, 본문과 `--seed-dimension-x2`, 한 줄(`keep-all`). 새 부품 · 새 색 없음.
+
+#### 17-10. 방문 상세 사진 자리 접기 (rules-builder 2026-12-03 · G2 2026-12-03T22:04 · 범위 수정, 시안 없음)
+| 위치 | 바뀐 내용 |
+|---|---|
+| 17-6 | 옛 「큰 칸 안 설명 글(`photo-elsewhere-note`)」을 폐지하고 접힘 · 상단 바 · 접힌 자리 짜임 · 세 상태 · 펼침 전환 · 안내 시트 · 토스트 · 실패 줄 · 캡처 전용 단추 · 확인 항목으로 다시 썼다 |
+| 3 · 4 · 12-5 · 13-14 ④ · 17-7 | 방문 상세는 사진이 없으면 칸을 접는다는 문장 · 12-5 서는 상태와 위계 · 13-14 ④ 사진 없는 상단 · 옛 ⓖ 폐지 |
+| 6-3 · 6-11 · 6-14 | 사진 자리 펼침 · 접힘 한 줄씩(새 시간 단계 없음) |
+| seed-map.json | visit-detail `no-photo` · `photo-add-failed` 신설, `photo-unavailable` 다시 씀(옛 `photo-elsewhere-note` → `photo-unavailable-note`) |
+| custom-registry.json | `PhotoSlot` 방문 상세 `empty` 미사용 · `ScreenTopBar` 사진 없는 시작(`photoElement` 없음) |
+| visual-spec.json | visit-detail 접힌 자리 · 시트 · 펼침 수치와 `uncataloged`(옛 `photo-elsewhere-note` 항목은 superseded) |
 
 ## 18. 2단계 C 「장소 검색」 규칙 (rules-builder 2026-11-23 · 계획 `design/00-prd/backend/stage2-local-plan.md` · G2 승인 2026-11-23T22:21 · 문구 C-2 완료 · 방향 A 확정이라 시안 없음, 기존 화면 확장)
 > 대상: register-confirm(새 상태 `empty-recent` · `locate-denied` · `error` · `find-place-loading` · `find-place-error` + 기존 상태에 더하는 줄) · place-detail 주소 줄. 새 Custom 없음(`CandidateRow` 에 주소 칸만 더함). 새 SEED 토큰 없음 — 아래 값은 모두 `seed-inventory.md` 에 있는 이름이다. 근거: prd · law:선택적 주의 · usability:오류회복성 · usability:예측가능성 · ui-detail:A·F·G·H.
@@ -1298,7 +1387,7 @@ visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocke
 | 가장자리 | 종이색 고리 `--seed-dimension-x0_5`(`--seed-color-bg-layer-default`) + 그림자 `--seed-shadow-s1`(핀과 같은 처리) |
 | 크기 단계(식당 수) | 2~4곳 `--seed-dimension-x10` · 5~9곳 `--seed-dimension-x12` · 10곳 이상 `--seed-dimension-x14`. 눌림 영역은 지름과 같되 최소 `--seed-dimension-x12` |
 | 숫자 글자 | 숫자 = 식당 수. 100 이상이면 「99+」로 줄인다(원 안에서 숫자가 지름을 넘지 않게). 방문 수 합계를 쓰지 않는다 |
-| `map-cluster-same`(풀리지 않는 묶음) | 위 모양 **+ 바깥에 먹 고리 한 겹 더**: 지도가 비치는 틈 `--seed-dimension-x0_5` 바깥에 두께 `--seed-dimension-x0_5` 선 `--seed-color-stroke-neutral-contrast`. 겹겹 모양으로 「확대로 풀리지 않는다」를 말한다(색이 아니라 모양 차이). 누르면 확대하지 않고 `cluster-sheet` 가 열리는 동작과 맞다. 크기 단계는 위와 같다 |
+| `map-cluster-same`(풀리지 않는 묶음) | 위 모양 **+ 바깥에 먹 고리 한 겹 더**: 지도가 비치는 틈 `--seed-dimension-x0_5` 바깥에 두께 `--seed-dimension-x0_5` 선 `--seed-color-stroke-neutral-contrast`(4-1 재배선으로 `--op-ink` `#22201C` 먹). 겹겹 모양으로 「확대로 풀리지 않는다」를 말한다(색이 아니라 모양 차이). 누르면 확대하지 않고 `cluster-sheet` 가 열리는 동작과 맞다. 크기 단계는 위와 같다 |
 | 선택(`selected`) · 「지도에서 보기」 대상 | 묶음이 선택되면 바깥에 **브랜드 고리** `--seed-color-stroke-brand-solid` 두께 `--seed-dimension-x0_5` + 그림자 `--seed-shadow-s3`. 최대 확대에서도 안 풀려 묶음 핀이 강조된 채 그 식당의 `pin-sheet` 가 열릴 때(pc-111) 쓴다 — 풀리는 묶음에는 쓰지 않는다(그 경우는 낱개가 보일 때까지 확대하므로 선택된 것은 낱개 핀이다) |
 | 눌림 동작 | **풀리는 묶음**: 누르면 그 묶음이 한 번에 보이게 확대(첫 범위와 같은 여백, 19-1 · 수준 1 까지만) — 시트를 열지 않는다. **풀리지 않는 묶음**(19-1 기준 — 수준 1 에서 재합침 거리 x14 안 — 또는 이미 수준 1): 확대하지 않고 곧바로 `cluster-sheet`. **섞인 묶음**: 첫 눌림은 확대, 확대 뒤 남은 풀리지 않는 묶음만 시트 |
 | 화면 읽기 | 이름표 = 「식당 n곳」 취지(`map-cluster-label`, 문구는 ux-writer). 풀리지 않는 묶음은 「같은 자리 식당 n곳」 취지로 갈린다(`map-cluster-same-label`) |
@@ -1831,3 +1920,94 @@ visit-detail 읽기 상태 = default · auto-decided · unmatched · save-blocke
 ### 21-9. 사용자 확인이 필요한 값 · 변경 기록 (rules-builder 2026-12-02)
 - 확인 요청(visual-spec `uncataloged` 에 pending 으로 올림): ① 변경 안내 띠의 구분 셋(테두리 1px · 글 먹 · 「보기」 밑줄) ② 설정 줄 최소 높이 56 ③ 요약 상자 글 먹(20-20 의 muted 와 다름 — 읽을 내용이라서).
 - 변경: 17-2 「한 번에 하나」는 「기존 넷 중 하나 + 변경 안내 띠」로 읽는다(21-2). 다른 절의 값은 바꾸지 않았다. `src/preview/` · `status` 변경 없음(draft/confirmed 표시는 사용자 몫 — 이 절을 더한 뒤 G3 재승인이 필요하다).
+
+### 21-10. 작은 정리 H 묶음 (rules-builder 2026-12-03)
+- 4-1 재배선 표에 `--seed-color-stroke-neutral-contrast` → `--op-ink` 한 줄 추가(초점 · 켜짐 · 강조 선 전용, 영향 부품 · 대비 계산 포함). 4-1 영향 부품 단락 · 입력 칸 선 굵기 행 · 16절 이유 칩 켜짐 · 19-4 묶음 핀 고리 · visual-spec 해당 값의 「먹」 서술을 재배선 값에 맞춤. 규칙 값 변화 없음(차가운 검정 → 앱 먹색, 눈으로 구분 불가). `status` 는 요청대로 draft 로 둠(재확정은 `/approve G3`). `src/` · `src/preview/` · content.json · seed-map · custom-registry 변경 없음(토큰 이름 같음). **구현 필요**: brand.css 에 `--seed-color-stroke-neutral-contrast: var(--op-ink)` 한 줄(라이트·다크 선택자 둘 다) — prototype-builder.
+
+## 22. 재방문 알림 「지난 평가 함께 보이기」 규칙 (rules-builder 2026-12-03 · 사용자 지적 「알림이 지난 평가까지 알려줘야」 · 계약 pc-145 · pc-146 · pc-147)
+> 범위: `revisit-notification` 만. 시안 2안 없음(기존 방향 A + B 순간 유지 · 범위 수정). 새 SEED 토큰 · 새 Custom 부품 · 새 시간 단계 없음 — 기존 `NotificationPreview` 의 상태 구성과 문장 모양만 바뀐다. 문구는 ux-writer(content.json) 몫이고 여기서는 **자리 · 모양 · 줄이는 순서**만 정한다.
+
+### 22-1. 상태 구성 (seed-map 과 같음)
+| 상태 | 카드 문장 | 펼침 단추(`notification-expand`) | 카드 아래 | 주 행동 |
+|---|---|---|---|---|
+| `default` — 지난 방문에 평가 있음 | **지난 평가 문장**(22-2) `default.rated-sentence` · 이유 없는 방문은 `default.rated-sentence-no-reason` · 메뉴 기록 없는 방문은 `default.rated-sentence-no-menu` · `default.rated-sentence-no-menu-no-reason`(날짜가 메뉴 자리) | **없다**(펼칠 것이 없다 — 눌러도 빈 칸이 열리는 단추를 두지 않는다, usability:예측가능성) · 카드 위줄 높이 `--seed-dimension-x12` 는 그대로 | 곁글 `mock-note` 하나 | 알림 열기(`open-notification`, 카드 전체) |
+| `unrated` — 지난 방문에 평가 없음 | 기존 문장(`common.notification.repeat`) | 있다 → 펼치면 `notification-actions`(22-3) | 접힘: `expand-hint` + `mock-note` · 펼침: `rate-prompt` + 평가 버튼 3 + `mock-note` | 알림 열기 |
+| `rated` — `unrated` 에서 액션을 눌러 저장됨 | 기존 문장(`unrated` 와 같은 카드) | 눌렀을 때의 펼친 모양 그대로 | 저장 확인 상자(22-4) + `기록 보기` · `바꾸기` + `mock-note` | 없음(확인 문구만) |
+- `default` 에서는 `rated` 에 닿지 않는다(이미 평가가 있어 다시 묻지 않는다). `rated` 의 「바꾸기」는 `unrated` 의 펼친 모양(평가 버튼 3)으로 돌아간다.
+- 카드 크기: `default` 는 접힌 정사각 그대로(펼침 없음). 카드 문장 칸의 높이는 **두 줄**이 최대라 `unrated` 의 기존 문장과 같다 — 스크림(4-1) 높이 · 사진 비율은 지금 값 유지(근거: ui-detail:D · law:작업 기억).
+
+### 22-2. 지난 평가 문장 (`default`) — 한 문장 · 세 조각 · 최대 두 줄
+형식은 한 문장: 「지난번엔 **메뉴** · **평가** · 이유」(이유는 최대 1개, 없으면 이유 조각과 앞 점이 통째로 빠진다). 알림 본문이므로 **한 문장이 알림 한 장**이다 — 줄 바꿔 세 칸으로 나누지 않는다.
+| 항목 | 규칙 | 근거 |
+|---|---|---|
+| 부품 | 지금 카드 문장 자리의 `Text`(`t4Regular` · 글자색은 사진 있음 `--seed-color-fg-neutral-inverted` / 사진 없음 `--seed-color-fg-neutral`) 그대로. 새 면 · 칩 · Badge 없음 | prd · usability:일관성 |
+| 평가는 **글자**로, 작은 표시(Badge · 칩)로 넣지 않는다 | 이유 ① 카드 전체가 눌리는 한 덩어리 사진이라 안에 면이 있는 조각(Badge)을 두면 따로 눌릴 것 같다(ui-detail:H) ② SEED `Badge` 는 밝은 면용이라 사진 · 스크림 위에서 대비가 보장되지 않는다 ③ 알림 본문은 한 문장이라야 읽기 도구가 문장째 읽는다. 대신 **평가 낱말만 `t4Bold`**(메뉴 · 이유는 `t4Regular`) — 글자색은 한 가지로 두고 굵기로만 위계를 준다(근처 목록 줄에서 평가 `Badge` 가 메뉴 · 이유보다 눈에 먼저 들어오는 위계와 같은 순서) | ui-detail:A · H |
+| 위계 | 평가(굵음) > 메뉴 · 이유(보통) — 이유를 흐린 색으로 낮추지 않는다(사진 위 대비를 측정해야 하는 새 색을 만들지 않는다) | ui-detail:A |
+| 조각 순서 · 말 | 메뉴 → 평가 → 이유 (SCR-12 근처 목록 줄의 읽는 순서와 같다). 평가 낱말 = visit-detail 의 평가 글자(좋음 · 보통 · 별로), 이유 낱말 = SCR-12 의 짧은 이름(`nearby.reason-short-*`, 6자 이내). 이유가 여럿이면 **정해진 목록 순서의 첫째 하나**(pc-145, 고른 순서가 아님) | 일관성 · pc-145 |
+| 줄 수 | **최대 2줄**(`maxLines=2` · 낱말 단위 줄바꿈 `copy`). 390 · 360 모두 같다 — 폭에 따라 줄 수 규칙을 따로 두지 않는다. 360 카드 글 칸 ≈ 296(화면 360 − 좌우 gutter − 카드 안 좌우 `--seed-dimension-x4`), 390 ≈ 326 | ui-detail:G · 13-7 |
+| **줄이는 순서(pc-145)** | 문장 **끝에서부터** 줄어든다 = **이유 → 평가 → 메뉴** 순. 두 줄을 넘으면 `maxLines` 말줄임이 끝(이유)부터 자른다. 보통 길이의 메뉴(한 줄 안)에서는 두 줄 안에 평가가 남고, 이유만 말줄임으로 사라지거나 줄어든다. 개수 표시(「+n」 · 숫자)는 만들지 않는다 | pc-67 · pc-145 |
+| 평가 낱말은 안 쪼갠다 | 평가 낱말은 `white-space: nowrap`(한 낱말) — 줄 끝에서 글자 중간에 꺾이지 않는다 | ui-detail:G |
+| 가운뎃점이 줄 머리에 오지 않는다 | 구분점 「 · 」은 **앞 조각에 붙어 줄 끝에 남는다** — 구현 힌트: 문구의 ` · ` 앞 공백을 줄 안 끊김 공백(U+00A0)으로 바꿔 그린다(문구 값은 그대로). 평가 · 이유 조각을 `Text` 안의 `span` 으로 나누어 그린다(문구 템플릿의 `{menu}` · `{rating}` · `{reason}` 자리에서 나눔 — 새 문자를 코드에 쓰지 않는다) | ui-detail:G |
+| 이유 없는 방문 | `rated-sentence-no-reason` — 같은 모양에서 이유 조각만 빠진다(자리를 비워 두지 않는다) | usability:일관성 |
+| **메뉴 기록이 없는 방문**(rn-03) | 메뉴 조각 자리에 **방문 날짜**를 넣는다 — 「지난 {date} 방문은 · {rating} · {reason}」. 「지난번엔 · 별로」처럼 점이 머리말 바로 뒤에 오는 빈칸 꼴을 만들지 않는다(코드가 빈 글자를 넣지 않는다). 날짜는 22-4 `rated-note-no-menu` 와 같은 꼴(「11월 19일」 · 날짜만 · 요일 없음)이고 **그 방문**의 날짜다(pc-146 — 같은 방문). 같은 방문의 SCR-12 근처 줄이 「메뉴 기록 없음」을 보이는 것과 달리, 알림은 사진 위 한 문장이라 「메뉴 기록 없음」을 문장에 넣지 않는다(없음을 알리는 글이 알림의 첫머리를 차지하면 사용자에게 득이 없다, writing:원칙9). 갈래 판정은 **메뉴 값이 비었는지**만 본다(공백만 있어도 없음) | usability:정확성 · usability:일관성 · pc-146 |
+| 메뉴 없는 방문 · 이유 없음 | `rated-sentence-no-menu-no-reason` — 「지난 {date} 방문은 · {rating}」(날짜 + 평가 두 조각) | usability:일관성 |
+| 메뉴 없는 문장의 모양 | 글자 모양은 그대로: 평가 낱말만 `t4Bold` · **날짜 머리말은 `t4Regular`**(굵게 하지 않는다 — 평가가 가장 먼저 눈에 들어오는 위계 유지). 날짜 머리말은 낱말 단위로 줄 바꿈하되 **날짜 「11월 19일」은 한 덩어리**로 둔다(코드가 날짜 안 공백을 U+00A0 로 — 「11월」 · 「19일」이 갈라져 두 줄에 걸치지 않게, ui-detail:G) | ui-detail:A · G |
+| 메뉴 없는 문장의 줄임 | 줄이는 순서는 같다(끝에서부터 **이유 → 평가 → 날짜**). 날짜 머리말(약 13자)은 한 줄 안에 늘 들어가므로 정상 범위에서 날짜가 잘리는 일은 없다 — 평가 · 날짜는 항상 남고 이유만 줄어든다. 「+n」 표시 없음 | pc-145 |
+| 접근성 | 카드 이름은 문장 전체(굵기는 읽기에 영향 없음) · 말줄임으로 가려진 이유는 읽기 도구에 전부 읽힌다(자르지 않은 문장을 `aria-label` 로) — `reasons-label` 키 규칙(16-6)과 같은 취지 | usability:접근성 |
+
+SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **말 · 순서 · 선택 규칙이 같고**, 표현 매체만 면의 성격에 맞춘다:
+| 정보 | SCR-12 근처 목록 줄(밝은 종이 면) | 알림 카드 문장(사진 위 어두운 스크림) |
+|---|---|---|
+| 지난 메뉴 | 별도 줄 `t3Regular` muted | 문장 첫 조각 `t4Regular` |
+| 평가 | `Badge variant=weak tone=neutral` | **같은 글자**를 `t4Bold` 로(Badge 대신, 위 이유) |
+| 이유 | 읽기 전용 글자 `t3Regular` muted · 개수 N(390: 2 · 360: 1) · 이유 사이 CSS 점 | **첫째 하나만**(pc-145) · 문장 안 글자 `t4Regular` · 구분은 문구의 ` · ` |
+| 줄어드는 순서 | 이유가 가장 먼저(`flex-shrink`) → 평가 · 메뉴 안 줄임 | 이유가 가장 먼저(문장 끝에서부터) → 평가 → 메뉴 |
+| 같은 방문 | 그 식당의 **가장 최근 방문**(메뉴 · 평가 · 이유 한 방문에서) | 같다(pc-146) — 더 옛 방문의 평가를 대신 쓰지 않는다 |
+
+### 22-3. `unrated` — 펼친 영역에서 「지난 방문」 평가임을 밝힘
+| 요소 | 규칙 | 근거 |
+|---|---|---|
+| `rate-prompt` | 평가 버튼 줄 **바로 위** 한 줄: `Text t4Medium` `--seed-color-fg-neutral-inverted` 가운데 정렬(곁글 `expand-hint` · `mock-note` 와 같은 가운데 줄). 펼쳤을 때만 보이고 접히면 같은 자리를 `expand-hint` 가 쓴다(**한 자리 · 한 번에 하나** — 힌트와 질문이 함께 서지 않는다). 면 · 테두리 · 눌림 없음(읽는 글, ui-detail:H) | ui-detail:A · H · Q-084 |
+| 간격 | 카드 → 아래 묶음 `--seed-dimension-x4`(지금 값) · `rate-prompt` → 평가 버튼 줄 `--seed-dimension-x3`(지금 곁글 묶음 간격) · 버튼 줄 → `mock-note` `--seed-dimension-x3`. 새 간격 값 없음 | ui-detail:C |
+| 평가 버튼 3 | 지금 그대로(`ActionButton neutralWeak medium` · 라벨 앞 선 아이콘 · 눌림 영역 높이 `--seed-dimension-x12` · 셋이 같은 폭). 문구 키만 `unrated.rate-*` | Q-116 · 13-6 |
+| 줄 수 | `rate-prompt` 는 한 줄이 원칙(짧은 질문형 제목). 360 에서 두 줄이 되면 가운데 정렬 두 줄까지 허용하고 줄바꿈은 낱말 단위(`copy`) · 마지막 줄이 한 낱말만 남지 않게(13-7 합격 기준) | ui-detail:G |
+| 모션 | 새 모션 없음 — 펼침은 6-3 그대로(카드 `d4` · `enter`). 질문은 평가 버튼 줄과 **같은 순간에 나타난다**(따로 늦추지 않음) | 6-11 |
+
+### 22-4. `rated` — 저장 확인에 저장 대상을 밝힘 (pc-147)
+- 부품 · 면 · 모서리는 지금 그대로: `Callout tone=neutral`(`--seed-color-bg-neutral-weak` · `--seed-radius-r3` · 글자 `--seed-color-fg-neutral`) + 왼쪽 인주 도장형 체크(14절 21행). `positive` · 초록은 쓰지 않는다(7절).
+- 확인 문장은 **저장된 대상이 오늘이 아니라 지난 방문**임을 담는다: 메뉴가 있으면 `rated-note`(「지난번 {menu}에 {rating} 평가를 남겼어요」 꼴), **메뉴 기록이 없거나 12자(공백 포함)를 넘으면** `rated-note-no-menu`(그 방문의 날짜).
+  - 12자 기준 이유: 360 에서 확인 문장은 두 줄 이하로 둔다(문장 길이 ≈ 메뉴 + 13자, 줄당 약 17자). 긴 메뉴를 코드에서 잘라 「…」를 붙이지 않는다 — 확인 문장은 끝(「남겼어요」)이 핵심이라 줄이면 안 된다. 날짜 쪽은 길이가 고정이다.
+- `Callout.Title` 은 줄 수를 줄이지 않는다(`maxLines` 없음). 정상 범위에서 두 줄 이하.
+- 확인 상자 아래 `기록 보기`(알림이 가리키는 방문 상세) · `바꾸기`는 지금 그대로(`neutralWeak medium` · 둘이 같은 폭). 이 화면의 주 행동은 없다(확인 문구만) — 계약대로.
+
+### 22-5. 확인(measure) 항목 (구현 뒤 `design/04-build/evidence/` · 390 · 360 둘 다)
+ⓐ `default`: 카드 문장이 2줄 이하 · 평가 낱말이 줄 중간에서 꺾이지 않음 · 줄 머리에 「·」 없음 · 이유 있는 방문 / 이유 없는 방문 / **메뉴가 두 줄 가까이 되는 방문**(360 에서 이유가 말줄임으로 줄어드는 것을 보이는 건 — 계약 pc-145 캡처 픽스처는 「가장 긴 이유」만 요구하므로, 말줄임이 실제로 일어나는지 확인하려면 메뉴 10자 이상 건이 필요하다: 보고에 제안) 세 건
+ⓑ 글자 ↔ 스크림 대비 4.5:1 이상(사진 있음 · 사진 없음 둘, 굵은 평가 낱말 포함)
+ⓒ `default` 에 펼침 단추 · 평가 버튼 · `expand-hint` 가 없음 · 카드 위줄 높이 `--seed-dimension-x12` 가 `unrated` 와 같음
+ⓓ `unrated` 접힘 → 펼침: `expand-hint` 가 `rate-prompt` 로 같은 자리에서 바뀜 · 질문이 버튼 줄 위 · 360 에서 질문 두 줄 이하 · 평가 버튼 3 눌림 영역 높이 ≥ 44
+ⓔ `rated`: 확인 문장이 두 줄 이하(360) · 메뉴 긴 방문은 날짜 쪽 문장 · 「기록 보기」 · 「바꾸기」 눌림 영역 ≥ 44
+ⓕ 사진 있음 · 없음 모두 인주 도장 합계 2 이하
+
+### 22-7. 메뉴 기록 없는 방문 반영 (rn-03 · rules-builder 2026-12-03)
+- 22-2 에 「메뉴 기록이 없는 방문」 갈래 4행 추가(날짜가 메뉴 자리 · 평가 `t4Bold` · 날짜 한 덩어리 · 줄임 순서 이유 → 평가 → 날짜) · 22-1 `default` 행에 키 둘 추가. 새 SEED 토큰 · 새 Custom 부품 · 새 시간 없음. `status` draft 유지.
+- 문장 갈래 4가지(코드 분기): 메뉴 있음/없음 × 이유 있음/없음 → `rated-sentence` · `rated-sentence-no-reason` · `rated-sentence-no-menu` · `rated-sentence-no-menu-no-reason`.
+- **ux-writer 에게 넘길 content 키**(content.json 은 이 에이전트가 건드리지 않음):
+  | 키 | 값 틀 | 자리표시 |
+  |---|---|---|
+  | `screens.revisit-notification.default.rated-sentence-no-menu` | 「지난 {date} 방문은 · {rating} · {reason}」 | `{date}`=「11월 19일」 꼴(날짜만 · 요일 없음, `rated-note-no-menu` 와 같음) · `{rating}`=좋음/보통/별로 · `{reason}`=SCR-12 짧은 이름 |
+  | `screens.revisit-notification.default.rated-sentence-no-menu-no-reason` | 「지난 {date} 방문은 · {rating}」 | `{date}` · `{rating}` |
+  - 값 안 구분자는 ` · `(앞 일반 공백, 22-2 가 코드에서 U+00A0 처리). 「방문은 ·」 어미가 어색하면 ux-writer 가 같은 자리표시로 말을 바꿀 수 있다(예: 「지난 {date} 방문 · …」) — 단 평가 앞에 오는 머리말이 날짜를 포함하고 점으로 평가와 이어지는 꼴은 유지. 키마다 `rationale` 항목도 필요(기존 `rated-sentence` 와 같은 방식).
+- **구현 필요**(prototype-builder): `n.menu` 가 비었으면(공백만 포함) 위 두 키로 분기 · `{date}` 는 방문 날짜(서버 `/api/notification` 이 이미 `rated-note-no-menu` 용으로 주는 값 재사용 — 없으면 시나리오가 준다) · 날짜 안 공백 U+00A0 · `aria-label` 은 자르지 않은 문장 · measure 한 건: 메뉴 없는 방문 픽스처로 360 · 390 문장 2줄 이하 · 줄 머리 점 없음(22-5 ⓐ 에 이 한 건을 더한다).
+- **제안(이번 범위 밖)**: 22-4 는 메뉴가 12자를 넘으면 날짜 문장으로 바꾸지만, 22-2 `default` 는 긴 메뉴도 그대로 메뉴를 쓴다. 메뉴가 두 줄 가까이 되면 평가가 가려질 수 있어(22-5 ⓐ 의 「메뉴 10자 이상」 건) 같은 12자 기준을 default 에도 적용할지 사용자 결정이 필요하다 — 이번에는 규칙에 넣지 않았다.
+
+### 22-6. 변경 기록 (rules-builder 2026-12-03)
+| 파일 | 바뀐 곳 |
+|---|---|
+| design-rules.md | `status` draft 로(재확정은 `/approve G3`) · 10-3 · 13-12 곁글 · 평가 완료 행 보정 · 22절 신설 |
+| seed-map.json | `revisit-notification`: `default` 재구성(평가 버튼 · `expand-hint` 빠짐 · 지난 평가 문장 요소) · `unrated` 신설(평가 버튼 · `rate-prompt` · `expand-hint`) · `rated` 확인 상자 `tone` 을 규칙(7절)대로 `neutral` 로 정정 + 저장 대상 문구 키 |
+| custom-registry.json | `NotificationPreview`: 상태 `default` · `unrated` · `rated` · 속성(지난 평가 문장 조각 · 펼침 가능 여부) |
+| visual-spec.json | `revisit-notification`: 위계 슬롯(문장 조각 셋) · 리듬(`rate-prompt` 자리 · 간격 · 줄 수) |
+| 새 SEED 토큰 · 새 시간 · 새 Custom 부품 | 없음 |
+- **ux-writer 와 맞출 점**: ① `default.expand-hint` 는 계약상 `default` 에서 빠진다(`unrated.expand-hint` 만 쓴다) — 남은 옛 키 정리 ② `unrated` 에는 `mock-note` 키가 없다 — 코드가 `default.mock-note` 를 세 상태가 같이 쓴다(지금처럼, 새 키 불필요) ③ `rated-sentence` 의 ` · ` 앞 공백은 일반 공백이다 — 줄 머리 점 방지는 코드가 처리(22-2) ④ `default.app-name` · `rated.app-name` 처럼 `unrated.app-name` 도 같은 글자다.
+- **구현 필요**(prototype-builder): `default` 에서 펼침 단추 · `expand-hint` · 평가 버튼 제거 · 지난 평가 문장 조각(평가 `t4Bold`) · `unrated` 상태 신설과 `rate-prompt` · `rated` 문장 메뉴/날짜 분기(12자) · 서버 `/api/notification` 이 지난 방문의 평가 · 첫째 이유를 같이 준다(pc-146 · pc-145 — 구현 · 시나리오 몫).
+

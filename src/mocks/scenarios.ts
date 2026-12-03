@@ -52,6 +52,64 @@ const seedV1 = (rating: Rating | undefined, reasons: ReasonId[]) => {
   });
 };
 
+/**
+ * 방문 사진 표시 갈래(F23 · pc-149)를 그 상태의 처음 모습으로 한 번만 맞춘다 — 기록은 db 에 남아 사진을 넣은 뒤 다시 받아도 큰 사진이 보인다.
+ *   none = 영수증으로 만든 방문(hasPhoto 거짓) · absent = 값 없음(옛 기록) · unavailable = 사진을 넣었다고 적혀 있는데 이 기기에 파일 없음(hasPhoto 참)
+ * 화면은 응답(photo · hasPhoto)만 보고 큰 사진 · 접힌 자리를 그린다
+ */
+type PhotoKind = "none" | "absent" | "unavailable";
+const photoVisit = (pick: () => { id: string; kind: PhotoKind }) => {
+  let seeded = false;
+  return http.get("/api/visits/:id", () => {
+    const { id, kind } = pick();
+    const rec = db.visits.find((x) => x.id === id);
+    if (rec && !seeded) {
+      seeded = true;
+      rec.photo = undefined;
+      if (kind === "absent") delete rec.hasPhoto;
+      else rec.hasPhoto = kind === "unavailable";
+    }
+    return visitBody(rec);
+  });
+};
+/** 캡처 전용 사진 고르기 단추가 쓰는 샘플 사진 — 캡처 시나리오 응답에만 있다(실제 서비스에는 없음) */
+const PHOTO_SAMPLE = "/assets/photo/fixture-food-naengmyeon.webp";
+/** 사진을 넣다 실패한 모양 — 이유는 응답의 처음 모습으로 준다 (화면은 상태 이름을 모른다) */
+const FAILED_FX: Record<string, { id: string; kind: PhotoKind; reason: string }> = {
+  "": { id: "v7", kind: "none", reason: "unreadable" },
+  "storage-full": { id: "v7", kind: "none", reason: "full" },
+  "from-unavailable": { id: "v1", kind: "unavailable", reason: "not-image" },
+  "from-unavailable-blocked": { id: "v1", kind: "unavailable", reason: "blocked" },
+};
+const failedPick = () => FAILED_FX[fxName()] ?? FAILED_FX[""];
+
+/**
+ * 알림이 가리키는 지난 방문(그 식당의 가장 최근 방문 = v6)의 평가 · 이유 · 메뉴를 그 상태의 처음 모습으로 한 번만 맞춘다.
+ * 주소의 fx 로 시험 방문을 고른다 — no-reason(이유 없음) · short-menu(짧은 메뉴 · 이유 하나) · no-photo(사진 없는 알림). 화면은 응답만 본다
+ */
+const NOTIFICATION_LONG_MENU = "들기름막국수 곱빼기와 감자전 점심 특선 세트 두 사람 한 상 차림";
+const seedNotification = (rated: boolean, rating: Rating | undefined, reasons: ReasonId[], longMenu = false) => {
+  let seeded = false;
+  return http.get("/api/notification", () => {
+    const fx = fxName().split(",");
+    if (!seeded) {
+      seeded = true;
+      const rec = db.visits.find((x) => x.id === "v6");
+      if (rec) {
+        rec.rating = rating;
+        rec.ratingReasons = cleanReasons(rating, fx.includes("no-reason") ? [] : fx.includes("short-menu") ? ["tasty"] : reasons);
+        // 긴 메뉴는 default(두 줄 말줄임을 보이는 건)에만 — unrated · rated 는 원래 메뉴(들기름막국수)라 카드 · 방문 상세 · 확인 문장이 같은 메뉴를 말한다 (rn-01)
+        if (longMenu && !fx.includes("short-menu")) rec.lines[0] = { ...rec.lines[0], name: NOTIFICATION_LONG_MENU };
+        if (rated && fx.includes("long-menu")) rec.lines[0] = { ...rec.lines[0], name: NOTIFICATION_LONG_MENU };
+        // 메뉴 기록이 없는 방문(공백뿐인 메뉴 포함) — fx no-menu (rn-03 · 22-7)
+        if (fx.includes("no-menu")) rec.lines[0] = { ...rec.lines[0], name: "  " };
+      }
+    }
+    const body = notificationBody(rated);
+    return HttpResponse.json(fx.includes("no-photo") ? { ...body, photo: undefined } : body);
+  });
+};
+
 /** 폴링할 때마다 한 걸음씩 — 읽는 중 45% → 90% → (100% 머묾) → 완료 (모션 캡처용) */
 function scanProgress() {
   let n = 0;
@@ -342,15 +400,29 @@ export const scenarios = {
     "rated-with-reasons": [ui("visit-detail", {}), seedV1("good", ["value", "mood"])],
     "auto-decided": [http.get("/api/visits/:id", () => visitBody({ ...v("v5"), auto: true }))],
     // 「식당 없이 두기」(PATCH kept) 뒤에는 같은 방문이 kept 로 돌아온다 — 토스트가 선 뒤 화면이 「식당 미정」으로 바뀌어 보이게 (rv-q19)
-    unmatched: [http.get("/api/visits/:id", () => visitBody(db.visits.find((x) => x.id === "v3") ?? v("v3")))],
+    // fx no-photo — 식당 없는 방문 · 사진 없음: 주 행동 set-place 가 「사진 추가」보다 강한가 (F23)
+    unmatched: [
+      http.get("/api/visits/:id", () => {
+        const rec = db.visits.find((x) => x.id === "v3") ?? v("v3");
+        if (fxName() === "no-photo" && rec.photo) {
+          rec.photo = undefined;
+          rec.hasPhoto = false;
+        }
+        return visitBody(rec);
+      }),
+    ],
     // 이 브라우저의 첫 기록 직후 — 저장 위치 안내 한 줄 (식당 없는 방문이면 unmatched-first-saved)
     // 첫 기록 직후라 그 식당의 첫 방문(1번째)이어야 한다 — 방문이 하나뿐인 식당의 방문을 보인다 (Q-044)
     "first-saved": [ui("visit-detail", { firstSaved: true }), http.get("/api/visits/:id", () => visitBody(v("v9")))],
     "unmatched-first-saved": [ui("visit-detail", { firstSaved: true }), http.get("/api/visits/:id", () => visitBody(v("v3")))],
     // 「식당 없이 두기」로 확인 필요에서 뺀 식당 미정 방문 (Q-005)
     "unmatched-kept": [http.get("/api/visits/:id", () => visitBody(structuredClone(keptVisit)))],
-    // 다른 기기에서 만든 기록 — 사진 자리에 「사진은 찍은 기기에만 있어요」 설명 (pc-75)
-    "photo-unavailable": [ui("visit-detail", {})],
+    // 사진을 넣었다고 적혀 있는데 이 기기에 파일이 없다 — 접힌 자리에 「이 기기에는 사진이 없어요」 + 「이 기기에 넣기」 (F23-b)
+    "photo-unavailable": [ui("visit-detail", { photoSample: PHOTO_SAMPLE })],
+    // 영수증으로 만든 방문(hasPhoto 거짓) — 큰 칸 없이 접히고 「사진 추가」 하나 (F23-a). fx hasphoto-absent = 값 없는 옛 기록도 같은 모양
+    "no-photo": [ui("visit-detail", { photoSample: PHOTO_SAMPLE }), photoVisit(() => ({ id: "v7", kind: fxName() === "hasphoto-absent" ? "absent" : "none" }))],
+    // 사진을 넣지 못했다 — 이유 넷(fx 없음 unreadable · storage-full · from-unavailable not-image · from-unavailable-blocked blocked) (F23-c)
+    "photo-add-failed": [uiFx("visit-detail", () => ({ photoFailed: failedPick().reason })), photoVisit(() => failedPick())],
     "save-blocked": [ui("visit-detail", { blocked: true })],
     // 내려받기가 실패하는 쪽 — 「지금 내보내기」를 누르면 실패 토스트 (pc-61 · 링크는 그대로)
     "save-blocked-export-failed": [ui("visit-detail", { blocked: true }), http.post("/api/export", () => new HttpResponse(null, { status: 500 }))],
@@ -460,8 +532,10 @@ export const scenarios = {
     ],
   },
   "revisit-notification": {
-    default: [ui("revisit-notification", {})],
-    rated: [http.get("/api/notification", () => HttpResponse.json(notificationBody(true)))],
+    // default = 지난 방문에 평가가 있음(이유 둘 · 첫째 이유가 가장 긴 문구 · 메뉴 10자 이상) · unrated = 지난 방문에 평가 없음 · rated = unrated 에서 눌러 저장된 뒤
+    default: [ui("revisit-notification", {}), seedNotification(false, "bad", ["taste-meh", "long-wait"], true)],
+    unrated: [ui("revisit-notification", {}), seedNotification(false, undefined, [])],
+    rated: [ui("revisit-notification", {}), seedNotification(true, "good", [])],
   },
   nearby: {
     default: [ui("nearby", { mode: "located" })],

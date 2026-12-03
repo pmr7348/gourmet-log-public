@@ -1,10 +1,10 @@
 {
   "round": 2,
-  "track": "polish-g",
-  "roundNote": "작은 지적 정리 G 묶음 2회차(트랙 polish-g · 최대 3). 범위: 1회차 open Minor pg-01 · pg-02 · pg-03 해소 여부 + pg-01 재배선(--seed-color-stroke-neutral-weak → --op-ink-subtle, 사용자 결정 · G3 재승인 18:35:57)이 닿는 앱 전체 입력 칸 · 체크박스 회귀. 바뀐 코드: brand.css 1줄 · app.css .cell-input 2줄(선 토큰 · 모서리 r3). 바뀐 규칙: design-rules 4-1 · 13-3 pe-06 · 13-11 · 20-6.",
-  "reviewedAt": "2026-12-02",
-  "captureHash": "sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee",
-  "currentHash": "sha256:595e2356df52640933c78504f480b28e8b88a375ca9c85fb7a179ed94cd8d9ee",
+  "track": "photo-add",
+  "roundNote": "photo-add 2회차(트랙 photo-add · 최대 3) — 1회차 지적 pa-01(코드) · pa-02(규칙 글) · pa-03(content) 반영 확인. 기준: G3 재승인 2026-12-03T23:43:44(sha256:812acca9…) · design-rules 17-6 ③ · ④ · ⑥ · ⑨ⓐ · ⑩ · visual-spec photoDeviceSheet. 고치면서 새로 생긴 문제만 보고, 선택자 변경(.photo-fold__body .photo-fold__detail)이 다른 .seed-text 여백에 번지지 않는지 회귀 훑기. 범위 밖 open 지적 rn-06 · rn-07 은 상태 그대로. 직전 /build 가 사용자 중단 뒤 재개되어 captures/index.json 이 새로 만들어짐(400장 · 코드 해시 915b6fcb).",
+  "reviewedAt": "2026-12-04",
+  "captureHash": "sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e",
+  "currentHash": "sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -189,7 +189,8 @@
     "map.empty",
     "map.error",
     "revisit-notification.default",
-    "revisit-notification.default.notification-actions",
+    "revisit-notification.unrated",
+    "revisit-notification.unrated.notification-actions",
     "revisit-notification.rated",
     "nearby.default",
     "nearby.ask-location",
@@ -206,51 +207,74 @@
     "login.migrate.skip-migrate-toast",
     "login.migrating",
     "login.migrate-error",
-    "login.migrate-done"
+    "login.migrate-done",
+    "visit-detail.photo-unavailable.more-sheet",
+    "visit-detail.photo-unavailable.photo-device-only-sheet",
+    "visit-detail.photo-unavailable.photo-added-toast",
+    "visit-detail.no-photo",
+    "visit-detail.no-photo.more-sheet",
+    "visit-detail.no-photo.photo-device-only-sheet",
+    "visit-detail.no-photo.photo-added-toast",
+    "visit-detail.photo-add-failed"
   ],
   "scores": {
     "hierarchy": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.editing",
-          "where": "입력 칸 ↔ 메뉴 카드 · 메뉴 더하기 윤곽",
-          "observation": "칸 선(--op-ink-subtle 3.59:1)이 카드 · 윤곽 버튼 선(--op-line)보다 진해 입력 칸이 먼저 읽히고, 하단 고정 「저장」이 여전히 가장 강하다 — Playwright g2-regress--after.json · 캡처 두 크기"
+          "at": "visit-detail.no-photo",
+          "where": "상단 바 아래 첫 줄 「사진 추가」 ↔ 메뉴 머리 「영수증 추가」 ↔ 하단 「기록함으로」 (390 · 360)",
+          "observation": "사진 추가는 윤곽만 있는 작은 버튼(면 투명 · 높이 36)이고, 영수증 추가(옅은 면 · 높이 48) · 기록함으로(브랜드 색 채운 면 · 높이 52)보다 낮은 층이다. 채운 버튼은 기록함으로 하나(17-6 ⓒ). 식당 이름(20px 굵게)이 사진 추가 라벨(14px 굵게)보다 크다. add-photo-row 108.9×36 · receipt-add 128.9×48 · visit-detail-done 356×52 — 측정: design/04-build/evidence/pa--visit-detail--no-photo@mobile--after.json"
         },
         {
-          "at": "settings.signed-in.logout-confirm",
-          "where": "창 안 체크 줄 ↔ 버튼 줄",
-          "observation": "안 켜진 상자가 「취소」 윤곽보다 진해 고를 수 있는 곳으로 보이고, 주 행동 「로그아웃」(브랜드 면)이 가장 강함"
+          "at": "visit-detail.unmatched",
+          "where": "식당 없는 방문 · 사진 없음 (fx no-photo 증거 그림, 360)",
+          "observation": "주 행동 「식당 정하기」(채운 면 52)가 그대로 가장 강하고 사진 추가는 윤곽 36. add-photo-row 108.9×36 · set-place 326×52 — 측정: design/04-build/evidence/pa-unmatched--visit-detail--unmatched@mobile-min--after.json"
+        },
+        {
+          "at": "visit-detail.no-photo.photo-device-only-sheet",
+          "where": "안내 시트 버튼 두 개 (360)",
+          "observation": "위 「사진 고르기」(브랜드 채운 면 · 높이 52) → 아래 「닫기」(면 없음 · 눌림 48) — 채운 버튼 하나, 보조가 주보다 약하다(17-6 ⑥). 측정: design/04-build/evidence/pa--visit-detail--no-photo--photo-device-only-sheet@mobile-min--after.json"
         }
       ]
     },
     "readability": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
-          "at": "search.default",
-          "where": "검색 칸",
-          "observation": "칸 경계가 종이 위 3.59:1 로 또렷해짐(이전 1.32) · 안 글자 크기 그대로 — Playwright g2-regress--after.json"
+          "at": "visit-detail.photo-unavailable",
+          "where": "접힌 자리 글 두 줄 (390 · 360)",
+          "observation": "「이 기기에는 사진이 없어요」 먹 14px 대비 16 · 「다른 기기에서 넣었거나 지워졌을 수 있어요」 흐린 글 13px 대비 5.68(≥ 4.5) · 360 에서도 각 한 줄(높이 19 · 18, 폭 168.8 · 256.9) — 측정: design/04-build/evidence/pa--visit-detail--photo-unavailable@mobile-min--after.json"
         },
         {
-          "at": "receipt.result-row-edit",
-          "where": "고치는 줄 세 칸",
-          "observation": "칸 경계가 표 구분선과 갈려 표 안에서 입력 자리가 바로 읽힘"
+          "at": "visit-detail.photo-add-failed",
+          "where": "실패 글 (360 · 저장 문제 두 줄 갈래 포함)",
+          "observation": "오류 글자색 대비 6.18 · 파일 문제 한 줄(높이 19) · 저장 문제 두 줄(높이 38)이 문장 경계(「…못했어요.」 / 「…주세요」)에서 나뉘어 마지막 줄이 한 낱말이 아님 — 측정: design/04-build/evidence/pa-default--visit-detail--photo-add-failed@mobile-min--after.json · design/04-build/evidence/pa-storage-full--visit-detail--photo-add-failed@mobile-min--after.json · design/04-build/evidence/pa-from-unavailable-blocked--visit-detail--photo-add-failed@mobile-min--after.json"
+        },
+        {
+          "at": "visit-detail.photo-unavailable",
+          "where": "접힌 자리 글 두 줄 (2회차 재측정)",
+          "observation": "간격이 생긴 뒤에도 note 14px 먹 · detail 13px 흐린 글 · 360 에서 각 한 줄(높이 19 · 18) 그대로. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json"
         }
       ]
     },
     "density": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.editing",
-          "where": "칸 7~8개 모인 화면 (390)",
-          "observation": "선이 1px 그대로라 진해져도 무겁거나 빽빽해 보이지 않음 · 칸 크기 · 간격 변화 없음(measure pg-04 · 칸 300×52)"
+          "at": "visit-detail.photo-unavailable",
+          "where": "접힌 자리 글 두 줄 사이 (390 · 360)",
+          "observation": "note 아랫면 79 → detail 윗면 83(간격 4 = x1) · detail 아랫면 101 → 「이 기기에 넣기」 윗면 115 — 글 ↔ 글 4 < 글 ↔ 버튼 묶음, 두 글이 한 덩어리 · 버튼이 그 아래로 읽힌다(law:근접의 법칙). 360 도 note 52+19=71 → detail 75. pa-01 해소. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json · design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json"
         },
         {
-          "at": "receipt.result-row-edit",
-          "where": "고치는 줄",
-          "observation": "칸 크기 278×48 · 40×48 · 96×48 그대로(measure pg-02)"
+          "at": "visit-detail.no-photo",
+          "where": "화면 위쪽 (390 · 360 첫 화면)",
+          "observation": "1회차와 같다 — 접힌 자리는 버튼 하나, 첫 화면에 이름 · 평가 · 메뉴 표 · 합계까지. 수정이 no-photo 에 번지지 않음(안내 글 없음). 캡처 visit-detail--no-photo@mobile · @mobile-min"
+        },
+        {
+          "at": "visit-detail.photo-add-failed",
+          "where": "실패 글 → 다시 고르기",
+          "observation": "실패 글 아랫면 79 → 버튼 윗면 93 — 수정 전과 같다(실패 글 다음은 div.photo-fold__action 의 x2 라 선택자 변경과 무관). 측정: design/04-build/evidence/pa-01-same--visit-detail--photo-add-failed@mobile--after.json · design/04-build/evidence/pa-01-same--visit-detail--photo-add-failed@mobile-min--after.json"
         }
       ]
     },
@@ -258,39 +282,44 @@
       "score": 4,
       "evidence": [
         {
-          "at": "visit-detail.editing-invalid",
-          "where": "입력 칸 평상시 선 ↔ 메뉴 카드 테두리",
-          "observation": "두 선이 같은 따뜻한 톤 · 칸이 한 단계 진함 — pg-01 해소"
+          "at": "visit-detail.no-photo",
+          "where": "왼쪽 시작선 · 상단 바",
+          "observation": "사진 추가 · 글 · 실패 글 · 다시 고르기의 왼쪽 끝 x17 = 식당 이름 x17(ui-detail:D). 사진 없는 상단 바는 종이 면 · 원형 바탕 없음 · 맨 위 선 없음(다른 종이 바탕 화면과 같은 모양), 사진을 넣은 뒤에는 사진 위 흰 원형 바탕 ① 모양으로 사진 있는 방문 상세와 같다. 측정: design/04-build/evidence/pa--visit-detail--no-photo@mobile--after.json · design/04-build/evidence/pa--visit-detail--no-photo--photo-added-toast@mobile--after.json"
         },
         {
-          "at": "receipt.result-row-edit",
-          "where": "고치는 줄 세 칸 모서리",
-          "observation": "모두 12 — pg-02 해소"
+          "at": "visit-detail.no-photo.photo-device-only-sheet",
+          "where": "시트 짜임 · 규칙 글",
+          "observation": "화면은 1회차와 같고(제목 → 본문 → 채운 큰 버튼 → 면 없는 닫기 · login.migrate 와 같은 문법), 규칙 글 17-6 ⑥ · ⑨ⓐ · visual-spec photoDeviceSheet 가 실제 짜임으로 고쳐졌다 → pa-02 해소. 캡처 visit-detail--photo-unavailable--photo-device-only-sheet@mobile-min"
         },
         {
-          "at": "receipt.result-row-edit",
-          "where": "규칙 글 20-6 · pe-06 확인 줄",
-          "observation": "한 칸 안 선 토큰 모순 · 확인 줄 306 — pg-03 남음 (Minor)"
+          "at": "visit-detail.photo-unavailable",
+          "where": "design-rules 17-6 ⑩ 숫자",
+          "observation": "⑩ 「photo-unavailable 약 137(실측)」이 pa-01 수정 뒤 실측 141 과 다르다 → pa-04(Minor, 규칙 글). 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json"
         },
         {
-          "at": "visit-detail.editing",
-          "where": "규칙 글 4-1 영향 부품 · 593 · 633 · 초점 선 토큰",
-          "observation": "FieldButton 누락 · 옛 선 이름 · 초점 = op-ink 서술 — pg-04 (Minor)"
+          "at": "revisit-notification.unrated",
+          "where": "범위 밖 기록 (rn-07)",
+          "observation": "이번 회차 범위 밖 — 상태 그대로 open"
         }
       ]
     },
     "usability": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.editing-invalid",
-          "where": "오류 칸 ↔ 평상시 칸",
-          "observation": "오류 2px 위험색이 평상시 1px 회갈색과 뚜렷이 갈려 고칠 곳이 바로 보임"
+          "at": "visit-detail.no-photo",
+          "where": "상단 바 아래 (계기였던 문제)",
+          "observation": "영수증으로 만든 방문(hasPhoto 거짓)과 값 없는 옛 기록(fx hasphoto-absent) 모두 「사진 추가」 하나만 서고 「사진은 찍은 기기에만 있어요」 같은 다른 기기 안내가 없다 — 사실과 다른 안내 해소. 큰 회색 칸 · 그릇 그림 없음(PhotoSlot 없음). 측정: design/04-build/evidence/pa--visit-detail--no-photo@mobile-min--after.json · design/04-build/evidence/pa-absent--visit-detail--no-photo@mobile-min--after.json"
         },
         {
-          "at": "settings.signed-in.logout-erase-warning",
-          "where": "체크 켜짐",
-          "observation": "먹 면 + 흰 체크로 꺼짐(빈 테두리)과 구분 — 켜짐/꺼짐이 색 하나에만 기대지 않음"
+          "at": "visit-detail.photo-add-failed",
+          "where": "접힌 자리 (네 갈래 증거 그림)",
+          "observation": "파일 문제(읽지 못함 · 사진 아님)는 「다시 고르기」만, 저장 문제(공간 부족 · 브라우저가 막음)는 이유 + 평소 버튼(「사진 추가」 또는 「이 기기에 넣기」)만 — 한 줄에 행동 하나, 실패 글이 서면 photo-unavailable 글은 빠진다(17-6 ⓖ). 오류에서 빠져나갈 행동이 늘 있다. 측정: design/04-build/evidence/pa-default--visit-detail--photo-add-failed@mobile--after.json · design/04-build/evidence/pa-from-unavailable-blocked--visit-detail--photo-add-failed@mobile--after.json"
+        },
+        {
+          "at": "visit-detail.no-photo.photo-added-toast",
+          "where": "넣은 뒤 화면 (390 · 360)",
+          "observation": "큰 사진이 위에 390 4:3(388×291) · 360 16:10(358×223.8)으로 펼쳐지고 아래 먹 토스트 「사진을 넣었어요 · 되돌리기」(눌림 48)가 하단 버튼 위에 선다. 캡처 전용 단추 photo-sample-pick 은 본 화면 캡처 어디에도 보이지 않는다(투명 1px · 모서리 안쪽, 캡처 시나리오에서만 렌더). 측정: design/04-build/evidence/pa--visit-detail--no-photo--photo-added-toast@mobile-min--after.json"
         }
       ]
     },
@@ -298,9 +327,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "visit-detail.editing",
-          "where": "화면 문구",
-          "observation": "이번 라운드 문구 변경 없음 · 영향 화면 문구가 앞 회차와 같음(캡처 대조)"
+          "at": "visit-detail.photo-unavailable",
+          "where": "접힌 자리 글 · 버튼 · 시트 · 토스트",
+          "observation": "화면 글자가 content.json 과 글자 단위로 같다(photo-unavailable-note · -detail · add-photo-row 「이 기기에 넣기」 · common.photo.device-only-* · added-toast). 두 문장 실패 글은 「사이엔 마침표, 끝엔 없음」(ux-writing.project.md 128행) 그대로"
+        },
+        {
+          "at": "visit-detail.photo-unavailable",
+          "where": "content.json (화면에 안 보임)",
+          "observation": "옛 키 photo-elsewhere-note 가 지워졌다(content.json · src Grep 0건) → pa-03 해소. 범위 밖 rn-06(revisit-notification notes) 이 open 그대로라 4점 유지"
         }
       ]
     }
@@ -1135,7 +1169,7 @@
     },
     {
       "id": "rv-r2-16",
-      "at": "revisit-notification.default.notification-actions",
+      "at": "revisit-notification.unrated.notification-actions",
       "where": "평가 칩 · 알림 평가 버튼",
       "dimension": "usability",
       "severity": "Minor",
@@ -1171,7 +1205,8 @@
         }
       },
       "resolvedRound": 2,
-      "track": "quality-r2"
+      "track": "quality-r2",
+      "atMovedNote": "revisit-past-1: 겹침 notification-actions 가 계약상 default → unrated 로 옮겨져 자리 키만 바꿈 (해결 상태 그대로 — 평가 저장 실패 토스트 · 되돌림 코드는 unrated 에서 같음)"
     },
     {
       "id": "rv-r2-17",
@@ -4968,7 +5003,7 @@
       "observation": "[polish-g-2 일부 해소 — 남은 두 곳] ① 13-11 선 색 전환은 「--seed-duration-d2(0.1s · d1 50ms 안 씀)」로, 「오류」 행은 「문구 · 요약 줄 d3, 선 색은 d2」로 고쳐져 해소. ② 13-3 pe-06 예외 본문은 「default · cancelled 306 · error 265」로 고쳤지만 같은 줄 끝 「확인(measure, pe-06)」 목록은 여전히 「… · 시트 높이 306.」 하나로 남아 error(265)와 다시 어긋난다(design-rules.md 499행). ③ 20-6 「자리 · 짜임」 칸은 크기 차이 이유(52/16 ↔ 48/9)를 더해 해소됐으나, 같은 칸 뒷부분 「칸 모서리 · 선 · 글자는 같다(모서리 r3 · 선 --seed-color-stroke-neutral-muted …)」가 남아, 바로 앞 문장의 「선 --seed-color-stroke-neutral-weak = --op-ink-subtle」 · 실제 코드(.cell-input 은 stroke-neutral-weak — app.css 471행)와 한 칸 안에서 모순된다(1475행). 화면에 보이는 문제 아님 · 다음 사람이 규칙을 따라 다시 muted 로 돌릴 수 있어 남김",
       "suggestion": "rules-builder 가 ② 499행 확인 목록 끝을 「시트 높이 default · cancelled 306 · error 265」로, ③ 1475행 뒷 괄호의 「선 --seed-color-stroke-neutral-muted」를 지우거나 「선 --seed-color-stroke-neutral-weak」로 고친다(앞 문장과 중복이면 괄호를 「모서리 · 글자」만 남김). 코드 변경 없음 — pg-04 와 한 번에",
       "owner": "rules-builder",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "polish-g-1",
       "fixKind": "rules",
       "designFiles": [
@@ -4978,7 +5013,8 @@
         "receipt.result-row-edit",
         "login.error"
       ],
-      "lastCheckedRound": "polish-g-2"
+      "lastCheckedRound": "revisit-past-1",
+      "resolvedNote": "revisit-past-1 확인: ② 500행 확인 목록 끝이 「시트 높이 default · cancelled 306 · error 265」로 본문과 같아짐 · ③ 1476행 20-6 「자리 · 짜임」 괄호가 「선 --seed-color-stroke-neutral-weak(= --op-ink-subtle, 위 문장과 같다)」로 바뀌어 한 칸 안 모순 없음 (커밋 8cfb53f 「규칙 글 정정」)"
     },
     {
       "id": "pg-04",
@@ -4993,7 +5029,7 @@
       "observation": "pg-01 재배선이 규칙 글이 말하는 범위보다 한 부품 더 닿았고, 둘레 문장 셋이 옛 값으로 남았다. ① 4-1 새 단락은 앱이 쓰는 stroke-neutral-weak 부품을 TextField · Checkbox 「둘뿐」이라 하고 InputButton 을 「앱이 쓰지 않는」 쪽에 넣었지만, 방문 상세 날짜 · 시각 칸 SEED FieldButton 은 input-button 레시피(class seed-input-button__button — measure: design/04-build/evidence/pg-04--visit-detail--editing@mobile-min--audit.json 날짜 칸 202×52)이고 설치본 input-button.css 는 평상시 선을 inset 1px var(--seed-color-stroke-neutral-weak) 로 그린다 — 캡처 visit-detail--editing@mobile · editing-no-menu@mobile-min 에서 날짜 · 시각 칸 선이 메뉴 이름 칸과 같은 진한 회갈색으로 바뀌어 있다(결과는 같은 화면 칸이 한 색이라 좋다). 빌더 회귀 스크립트 g2-regress 도 이 두 칸을 재지 않았다. ② 13-8 날짜 · 시각 칸 행(593행)은 여전히 「선 --seed-color-stroke-neutral-muted」 · 13-11 잠긴 합계 칸 행(633행)은 「입력 칸의 선 --seed-color-stroke-neutral-muted 를 빼서」라 적어 지금 입력 칸 선(--op-ink-subtle)과 다르다. ③ 4-1 새 단락은 초점 선을 「--seed-color-stroke-neutral-contrast = --op-ink · 종이 위 약 16:1」이라 하지만 brand.css 는 이 토큰을 다시 꽂지 않아 실제 초점 선은 SEED 기본 rgb(26,28,32)이다(Playwright design/04-build/evidence/g-f5-06-input-lines--g2.json focus · 방문 상세 rootAfter 와 영수증 칸 둘 다, 참고 근거). 먹 rgb(34,32,28)과 눈으로 거의 구분되지 않아 화면 문제는 아니고 글만 사실과 다르다",
       "suggestion": "rules-builder 가 ① 4-1 영향 부품 단락에 「③ FieldButton(input-button 레시피 · 방문 상세 날짜 · 시각 칸 평상시 선 1px)」을 더하고 InputButton 을 「쓰지 않음」 목록에서 뺀다 ② 593행 · 633행의 입력 칸 선 이름을 「--seed-color-stroke-neutral-weak(= --op-ink-subtle, 4-1)」로 고친다 ③ 초점 선 설명을 실제(SEED 기본 stroke-neutral-contrast rgb(26,28,32) · 재배선 안 함)로 고치거나, 먹으로 맞추고 싶으면 4-1 재배선 표에 한 줄을 더하는 쪽을 고른다(그때만 prototype-builder 가 brand.css 한 줄 · 초점 캡처). 고칠 때 빌더 회귀 증거에 날짜 · 시각 칸을 더해 남기기를 권함. ① ② 는 코드 변경 없음",
       "owner": "rules-builder",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "polish-g-2",
       "fixKind": "rules",
       "designFiles": [
@@ -5004,6 +5040,279 @@
         "visit-detail.editing-invalid",
         "visit-detail.editing-no-menu",
         "receipt.result-row-edit"
+      ],
+      "lastCheckedRound": "revisit-past-1",
+      "resolvedNote": "revisit-past-1 확인: ① 4-1 표(118행) · 영향 부품 단락(133행)이 「TextField · Checkbox · FieldButton 셋」으로 FieldButton(input-button 레시피 · 날짜 · 시각 칸)을 넣음 ② 594행 날짜 · 시각 칸 · 634행 잠긴 합계 칸이 「--seed-color-stroke-neutral-weak」 ③ 초점 선: FieldButton 초점은 SEED 기본 focus-ring 이라 적었고, TextField · .cell-input 초점의 stroke-neutral-contrast 는 h-01 재배선으로 --op-ink 가 되어 4-1 문장과 사실이 맞음 (커밋 8cfb53f · e059fec)"
+    },
+    {
+      "id": "rn-01",
+      "at": "revisit-notification.unrated",
+      "where": "카드 문장 「지난번엔 들기름막국수를 드셨어요」 ↔ 알림이 가리키는 방문(v6)의 실제 첫 메뉴 — 캡처 픽스처(src/mocks/scenarios.ts seedNotification)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "usability:예측가능성",
+        "prd"
+      ],
+      "observation": "unrated 픽스처가 default 용 긴 메뉴로 그 방문을 바꾼다 — seedNotification 의 조건 `if (!rated && !fx.includes(\"short-menu\")) rec.lines[0] = 긴 메뉴` 는 rated=false 인 unrated 에도 걸린다(주석은 「default = 메뉴 10자 이상 · unrated = 평가 없음」). unrated 카드 문장은 고정 문구(common.notification.repeat 「…들기름막국수를 드셨어요」)라 화면은 그대로지만, 같은 픽스처에서 ① 카드를 탭하면 방문 상세(F8-a 2b)에 「들기름막국수 곱빼기와 감자전 점심 특선 세트 두 사람 한 상 차림」이 나오고 ② 펼쳐 「좋음」을 누르면 메뉴가 12자를 넘어 확인 문장이 날짜 쪽(「지난 7월 14일 방문에 좋음 평가를 남겼어요」)으로 간다 — 카드는 들기름막국수라 했는데 확인은 날짜로, rated 캡처(「지난번 들기름막국수에 좋음 평가를 남겼어요」)와도 다른 모양이 된다. 같은 어긋남이 빌더 시험 그림 n22-rated-longmenu--revisit-notification--rated@mobile-min--after.png 에 그대로 보인다(카드 「들기름막국수를 드셨어요」 + 확인 「지난 7월 14일 방문에」). 목업 · 캡처 픽스처라 사용자 과업을 막지 않음",
+      "suggestion": "prototype-builder 가 seedNotification 의 긴 메뉴 치환을 default 픽스처에만 건다(예: 인자로 「긴 메뉴 쓰기」를 넘기고 default 만 true · rated 의 long-menu fx 는 그대로). unrated 픽스처는 v6 원래 메뉴(들기름막국수)로 두어 카드 문장 · 방문 상세 · 누른 뒤 확인 문장이 한 방문을 같은 말로 가리키게 한다. 문구 · 규칙 변경 없음",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "revisit-past-1",
+      "fixKind": "code",
+      "cells": [
+        "revisit-notification.unrated",
+        "revisit-notification.unrated.notification-actions",
+        "revisit-notification.rated"
+      ],
+      "lastCheckedRound": "revisit-past-2",
+      "resolvedNote": "revisit-past-2 확인: scenarios.ts seedNotification 에 인자 longMenu — default 만 true(491행), unrated · rated 는 v6 원래 메뉴. rated 캡처 390 · 360 확인 상자 「지난번 들기름막국수에 좋음 평가를 남겼어요」로 카드 문장 「지난번엔 들기름막국수를 드셨어요」와 같은 메뉴 — 측정: design/04-build/evidence/rn-01--revisit-notification--rated@mobile-min--after.json(확인 상자 326×66). unrated 카드 탭 → /visit-detail/v6 도 같은 메뉴(코드 확인)"
+    },
+    {
+      "id": "rn-02",
+      "at": "revisit-notification.rated",
+      "where": "카드 위줄 오른쪽 펼침 단추(꺾쇠) · 사진 비율 (390 · 360)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:L",
+        "usability:예측가능성"
+      ],
+      "observation": "22-1 표는 rated 카드를 「눌렀을 때의 펼친 모양 그대로」라 하고, 실제 흐름(unrated 펼침 → 평가 누름)에서는 expanded 가 켜진 채라 꺾쇠가 위(▲) · 사진 4:5 로 남는다. 그런데 rated 로 바로 연 화면(?state=rated · 캡처)은 expanded=false 로 시작해 꺾쇠가 아래(▽ · 「더 펼칠 것이 있다」) · 사진 1:1 인데 그 아래에는 이미 확인 상자 · 「기록 보기」 · 「바꾸기」가 펼쳐져 있다 — 접힘 표시와 펼친 내용이 함께 선다. 측정: rated 카드 326×326 · 펼침 단추 48×48 (287, 147.6) — design/04-build/evidence/rn-02--revisit-notification--rated@mobile-min--audit.json / 같은 크기 unrated 펼침 카드 326×407.5 — design/04-build/evidence/rn-02--revisit-notification--unrated--notification-actions@mobile-min--audit.json. 이 상태에서 꺾쇠를 누르면 사진만 길어지고 아래는 바뀌지 않는다. 캡처가 흐름으로는 닿지 않는 모양을 기록하는 문제이기도 하다(이번 라운드 전부터 같은 코드 — 22-1 이 이번에 모양을 적으면서 어긋남이 드러남)",
+      "suggestion": "prototype-builder 가 응답이 rated 로 처음 올 때 펼친 모양으로 시작하게 한다(예: expanded 초기값을 서버 rated 여부로 · 또는 kind === \"rated\" 면 펼침으로). 그 뒤 rated 캡처 두 크기를 다시 찍어 꺾쇠 ▲ · 사진 4:5 인지 본다. 규칙 · 문구 변경 없음",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "revisit-past-1",
+      "fixKind": "code",
+      "cells": [
+        "revisit-notification.rated"
+      ],
+      "lastCheckedRound": "revisit-past-2",
+      "resolvedNote": "revisit-past-2 확인: expanded = openedByUser ?? kind === \"rated\" — rated 로 바로 열어도 꺾쇠 ▲ · 사진 4:5. 카드 326×326 → 326×407.5(360) · 356×356 → 356×445(390) · 펼침 단추 48×48 · 확인 상자 66 그대로 — 측정: design/04-build/evidence/rn-02--revisit-notification--rated@mobile-min--after.json · rn-02--revisit-notification--rated@mobile--after.json(before 짝 있음). 캡처 rated@mobile · @mobile-min 에서 꺾쇠 위 방향 · 확인 상자 · 버튼 · 곁글이 360 첫 화면(800) 안. unrated 는 그대로 접혀 시작(꺾쇠 ▽ · expand-hint)"
+    },
+    {
+      "id": "rn-03",
+      "at": "revisit-notification.default",
+      "where": "카드 문장 — 지난 방문에 평가는 있고 메뉴 기록이 없을 때 (코드 src/screens/revisit-notification/index.tsx `const menu = n.menu ?? \"\"` · 규칙 22-2)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "usability:일반화 가능성",
+        "prd"
+      ],
+      "observation": "22-2 는 이유가 없을 때(rated-sentence-no-reason)만 갈래를 두고 메뉴가 없을 때를 정하지 않았다. 코드는 메뉴가 없으면 빈 글자를 넣어 문장이 「지난번엔 · 별로 · 입맛 안 맞음」처럼 점이 「지난번엔」 바로 뒤에 오는 깨진 꼴이 된다(문구 틀 「지난번엔 {menu} · {rating} · {reason}」). 같은 방문을 보이는 SCR-12 근처 줄은 이때 「메뉴 기록 없음」(nearby.default.menu-none)을 쓰고(캡처 nearby--default@mobile-min 「부촌육회」 줄), rated 확인 문장은 22-4 가 날짜 쪽으로 갈라 두었다 — default 만 빈칸이다. 메뉴 없는 방문은 영수증 · 메뉴 없이 사진만 남긴 기록에서 생긴다. 지금 목업 데이터(v6)로는 닿지 않아 캡처에 보이지 않음 · 코드와 문구 틀로 판정",
+      "suggestion": "rules-builder 가 22-2 에 「메뉴가 없는 방문」 갈래를 정한다 — 예: 메뉴 조각과 뒤 점을 통째로 빼 「지난번엔 {rating} · {reason}」 꼴, 또는 근처 줄과 같은 말로 날짜를 대신 넣는 꼴(22-4 와 같은 방식). 정해지면 ux-writer 가 키(예: rated-sentence-no-menu · …-no-menu-no-reason), prototype-builder 가 분기. 캡처 픽스처는 늘리지 않아도 되고 빌더 measure fx 한 건으로 확인",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "revisit-past-1",
+      "fixKind": "rules",
+      "designFiles": [
+        "design/03-rules/design-rules.md",
+        "design/03-rules/content.json"
+      ],
+      "cells": [
+        "revisit-notification.default"
+      ],
+      "lastCheckedRound": "revisit-past-2",
+      "resolvedNote": "revisit-past-2 확인: 22-2 「메뉴 기록이 없는 방문」 4행 · 22-7 · content 키 rated-sentence-no-menu 「지난 {date} 방문은 · {rating} · {reason}」 · -no-reason 추가, 코드는 menu.trim() 이 비면 이 키로 분기(빈 글자 안 넣음) · 날짜 안 공백 U+00A0 · 확인 상자도 같은 trim 값. 증거 그림에서 「지난 7월 14일 방문은 · 별로 · 입맛 안 맞음」 · 「지난 7월 14일 방문은 · 별로」 한 줄 · 「별로」만 굵음 · 줄 머리 점 없음 — 측정: design/04-build/evidence/rn-03-nomenu--revisit-notification--default@mobile-min--after.json(문장 294×23 · 평가 28×16) · rn-03-nomenu-noreason--revisit-notification--default@mobile-min--after.json(294×23). 이 두 증거의 codeHash 는 캡처 해시와 다르다(빌더가 fx 를 routes.json 주소에 잠시 붙여 잼 — build-log 기록) — 코드 분기는 지금 코드와 같아 증거로 인정"
+    },
+    {
+      "id": "rn-04",
+      "at": "revisit-notification.default",
+      "where": "content.json screens.revisit-notification.default 의 옛 키 (화면에 보이는 문제 아님)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "prd"
+      ],
+      "observation": "코드가 더 쓰지 않는 키가 default 묶음에 남아 있다: default.notification-body(「지난번엔 들기름막국수를 드셨어요」) · default.rate-good · rate-so-so · rate-bad · default.expand-hint — build-log 목록과 같고 src 전체에서 참조 0. 이 중 rate-* · expand-hint 는 22-1 · 계약(「default 에서는 평가 액션 3종 · 펼침을 띄우지 않는다」)과 정면으로 어긋나는 내용이라, content.json 만 보고 문구를 고치거나 새로 구현하는 사람이 default 에 평가 버튼이 있다고 읽을 수 있다(같은 글자가 unrated.* 에 이미 있음). 반면 common.notification.once · no-menu · bad 는 notes 가 「prd · UF-04 둘째 ~ 넷째 행」이라 PRD 알림 문구 규칙을 보관하는 키이고 이번 변경과 어긋나지 않는다",
+      "suggestion": "ux-writer 가 screens.revisit-notification.default.notification-body · rate-good · rate-so-so · rate-bad · expand-hint 다섯 키와 그 notes 를 지운다(unrated.* 의 notes 가 「default.… 와 같은 글자」로 가리키므로 그 notes 도 「22-1 로 default 에서 옮김」 꼴로 고침). common.notification.once · no-menu · bad 는 남기되 notes 에 「지금 화면 미사용 — PRD UF-04 문구 규칙 보관」을 더하는 쪽을 권함. content.json 기존 값 삭제라 G3 재승인 묶음에 넣는다. 코드 변경 없음",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "newInRound": "revisit-past-1",
+      "fixKind": "content",
+      "designFiles": [
+        "design/03-rules/content.json"
+      ],
+      "cells": [
+        "revisit-notification.default"
+      ],
+      "lastCheckedRound": "revisit-past-2",
+      "resolvedNote": "revisit-past-2 확인: screens.revisit-notification.default 에 notification-body · rate-good · rate-so-so · rate-bad · expand-hint 없음 · 그 notes 도 없음. common.notification.once · no-menu · bad notes 에 「지금 화면 미사용 · PRD UF-04 문구 규칙 보관」 더해짐. 다만 unrated.* notes 가 지운 키를 아직 가리킨다 → 새 Minor rn-06"
+    },
+    {
+      "id": "rn-05",
+      "at": "revisit-notification.unrated",
+      "where": "flows.md 흐름 이름 「F8-c」 두 개 (화면에 보이는 문제 아님)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "prd"
+      ],
+      "observation": "이번에 새로 든 「## F8-c · 지난 방문에 평가가 없을 때 알림에서 바로 평가」(flows.md 513행 부근)가 기존 「## F8-c · 저장이 막힌 브라우저에서 고침」(visit-detail save-blocked)과 같은 이름이다. F8 머리글 「평가가 없을 때만 … 묻는다(F8-c)」 · 규칙 · 검수 · build-log 가 「F8-c」로 가리킬 때 어느 흐름인지 갈리지 않는다. precheck 회차 23 ~ 25 도 이 겹침을 짚지 않았다",
+      "suggestion": "structure-builder 가 새 흐름에 겹치지 않는 이름(예: F8-e)을 주고 F8 머리글 · screens.json purpose 의 가리킴을 같이 고친다. 화면 · 코드 변경 없음",
+      "owner": "structure-builder",
+      "status": "resolved",
+      "newInRound": "revisit-past-1",
+      "fixKind": "structure",
+      "designFiles": [
+        "design/02-structure/flows.md"
+      ],
+      "cells": [
+        "revisit-notification.unrated"
+      ],
+      "lastCheckedRound": "revisit-past-2",
+      "resolvedNote": "revisit-past-2 확인: flows.md 512행 「## F8-e · 지난 방문에 평가가 없을 때 알림에서 바로 평가」 · F8 머리글 「…묻는다(F8-e)」 · 550행 「## F8-c · 저장이 막힌 브라우저에서 고침」 하나만 남음. screens.json 에 F8-c · F8-e 가리킴 없음. 다만 ux-precheck.md 의 회차 23 ~ 25 기록이 새 흐름을 아직 「F8-c(새)」로 부른다 → 새 Minor rn-07"
+    },
+    {
+      "id": "rn-06",
+      "at": "revisit-notification.unrated",
+      "where": "content.json notes — revisit-notification.unrated.rate-good · rate-so-so · rate-bad · expand-hint (화면에 보이는 문제 아님)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "usability:일관성"
+      ],
+      "observation": "rn-04 로 default.rate-good · rate-so-so · rate-bad · expand-hint 키를 지웠는데, 남은 unrated 키의 notes 가 그 키를 근거로 가리킨다: 「writing:원칙6 · default.rate-good 와 같은 글자(상태를 unrated 로 옮김)」 · 「default.rate-so-so 와 같은 글자」 · 「default.rate-bad 와 같은 글자」 · 「Q-084 · default.expand-hint 와 같은 글자(계약상 default 에서 빠지고 unrated 에만 남음)」(content.json 1837 ~ 1840행). 없는 키를 가리켜 근거가 끊겼고, 1회차 rn-04 제안에 있던 「notes 를 22-1 로 default 에서 옮김 꼴로 고침」이 빠졌다. 화면 문구 · 코드에는 영향 없음",
+      "suggestion": "ux-writer 가 네 notes 를 지운 키 대신 출처로 바꾼다 — 예: 「writing:원칙6 · 22-1 로 default 에서 옮긴 평가 글자(visit-detail 평가 글자와 같음)」 · expand-hint 는 「Q-084 · 22-1 · 접힌 unrated 에만」. 값 변경 없음(notes 만) — 다음 설계 묶음 재승인에 함께 넣으면 된다",
+      "owner": "ux-writer",
+      "status": "open",
+      "newInRound": "revisit-past-2",
+      "fixKind": "content",
+      "designFiles": [
+        "design/03-rules/content.json"
+      ],
+      "cells": [
+        "revisit-notification.unrated",
+        "revisit-notification.unrated.notification-actions"
+      ]
+    },
+    {
+      "id": "rn-07",
+      "at": "revisit-notification.unrated",
+      "where": "design/02-structure/ux-precheck.md 회차 23 ~ 25 기록 — 3 · 6 · 8 · 9 · 241 · 245행의 「F8-c」 (화면에 보이는 문제 아님)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "usability:일관성"
+      ],
+      "observation": "rn-05 로 flows.md 의 새 흐름 이름이 F8-e 가 됐지만, 사전 점검 파일은 그 흐름을 아직 F8-c 로 부른다: 9행 · 241행 「flows F8 · F8-c(새)」, 245행 「계약과 F8-c 단계 2(notification-expand)가 맞는다 … F8-c 단계 3 에만 나온다」 — 단계 2 · 3 의 내용(펼침 · rated 확인)은 지금 F8-e 의 것이고 지금 flows.md 의 F8-c(저장이 막힌 브라우저)에는 그런 단계가 없다. 3 · 6행(회차 24 · 25 입력)의 「F8 · F8-c」도 같은 흐름을 가리킨다. 기록을 근거로 다시 읽는 사람이 잘못된 흐름을 열게 된다",
+      "suggestion": "다음 precheck 회차(ux-auditor precheck)에서 회차 23 ~ 25 기록의 새 흐름 가리킴을 「F8-e(옛 이름 F8-c · rn-05 로 바꿈)」 꼴로 고친다. 지적 표 · 판정에는 영향 없음",
+      "owner": "ux-auditor (precheck)",
+      "status": "open",
+      "newInRound": "revisit-past-2",
+      "fixKind": "structure",
+      "designFiles": [
+        "design/02-structure/ux-precheck.md"
+      ],
+      "cells": [
+        "revisit-notification.unrated"
+      ]
+    },
+    {
+      "id": "pa-01",
+      "at": "visit-detail.photo-unavailable",
+      "where": "상단 바 아래 접힌 자리 — 「이 기기에는 사진이 없어요」와 「다른 기기에서 넣었거나 지워졌을 수 있어요」 사이 (390 · 360)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "law:근접의 법칙"
+      ],
+      "observation": "17-6 ③ 「글 ↔ 글 사이 --seed-dimension-x1」 · ④ 「photo-unavailable-detail … 위 x1」인데 두 글이 붙어 있다: note y60 높이 19 → 아랫면 79, detail 윗면 79 — 간격 0(390 · 360 같음). 측정: design/04-build/evidence/pa--visit-detail--photo-unavailable@mobile--after.json · design/04-build/evidence/pa--visit-detail--photo-unavailable@mobile-min--after.json. app.css 의 .photo-fold__detail { margin-top: x1 } 이 화면에 먹지 않는다(SEED Text 쪽 margin 규칙에 덮이는 것으로 보임). 캡처에서 두 줄이 한 문단처럼 빽빽하게 읽히고, 아래 버튼까지 간격(8)보다 글 사이가 좁아 위계가 뒤집히지는 않지만 규칙값과 다르다",
+      "suggestion": "prototype-builder 가 detail 의 윗 간격을 SEED Text 에 직접(style marginTop 또는 감싸는 VStack gap x1) 주어 note 아랫면 ↔ detail 윗면 = 4 가 되게 한다. measure 로 390 · 360 확인. 규칙 · 문구 변경 없음",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "photo-add-1",
+      "fixKind": "code",
+      "cells": [
+        "visit-detail.photo-unavailable",
+        "visit-detail.photo-unavailable.more-sheet",
+        "visit-detail.photo-unavailable.photo-device-only-sheet"
+      ],
+      "resolvedInRound": "photo-add-2",
+      "resolution": "해소 — note 아랫면 79 → detail 윗면 83, 간격 0 → 4(= --seed-dimension-x1, 17-6 ③ · ④). 360 도 note 아랫면 71 → detail 75. 아래 버튼까지(detail 아랫면 101 → add-photo-row 115 · 눌림 상자 x2 + 가운데 6)는 그대로라 글 ↔ 글 4 < 글 ↔ 버튼 8 위계가 섰다. 캡처 visit-detail--photo-unavailable@mobile · @mobile-min 과 겹침 more-sheet · photo-device-only-sheet 에서 두 줄 사이 틈이 보인다. 원인(SEED .seed-text { margin: 0 })을 선택자 한 단계로 이겼고, 선택자는 .photo-fold__body 안 .photo-fold__detail 하나에만 걸린다(src 에서 그 클래스를 쓰는 곳은 PhotoArea.tsx 296행 하나) — 다른 .seed-text 여백 영향 없음. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json · design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json · 빌더 design/04-build/evidence/pa-01--visit-detail--photo-unavailable@mobile--after.json(같은 해시 915b6fcb)"
+    },
+    {
+      "id": "pa-02",
+      "at": "visit-detail.no-photo",
+      "where": "design-rules 17-6 ⑨ⓐ · ⑥ 규칙 글 (화면 문제 아님)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "usability:일관성"
+      ],
+      "observation": "① ⑨ⓐ 는 「place-name 윗면 − 바 아랫면 = 접힌 자리 높이 + x3(no-photo ≈ 4 + 48 + 12 = 64)」로 적었지만 실측은 92 다(390: 바 56 → place-name 148 · 360: 48 → 140). 차이 28 = 제목 묶음 맨 위 방문 배지(「2번째 방문」 높이 20) + 배지 ↔ 이름 8. 접힌 자리 아랫면(눌림 상자) → 이름 묶음 첫 요소(배지) 윗면은 12 로 ③ 「접힌 자리 마지막 요소 → 식당 이름 묶음 x3」을 지킨다(보이는 간격 바 쪽 10 · 묶음 쪽 18 — ③ 괄호 설명 그대로). 따라서 **구현 위반이 아니라 ⓐ 공식이 배지 없는 이름 묶음을 가정한 규칙 추정치 오류**다. 측정: design/04-build/evidence/pa--visit-detail--no-photo@mobile--after.json(add-photo-row y66 h36 · photo-fold 높이 108 · place-name y148). ② ⑥ 은 「제목 → 아래 x1 → 본문」인데 실제는 제목 아랫면 665 → 본문 681 로 16 이고(측정: design/04-build/evidence/pa--visit-detail--no-photo--photo-device-only-sheet@mobile--after.json), 같은 문법이라 한 17-5 로그인 옮기기 시트도 SEED 시트 머리 · 본문 기본 간격으로 같은 모양이다(login--migrate 캡처). 화면은 한 문법으로 맞고 규칙 글만 다르다. 이대로 두면 다음 측정이 ⓐ · ⑥ 기준으로 거짓 FAIL 을 낸다",
+      "suggestion": "rules-builder 가 ⑨ⓐ 를 「이름 묶음 맨 위 요소(배지가 있으면 배지) 윗면 − 접힌 자리 아랫면 = x3 · place-name 위치는 배지 유무로 달라짐(배지 있음 ≈ 92 / 없음 ≈ 64)」로, ⑥ 의 「제목 → 아래 x1」을 「SEED BottomSheet 머리 · 본문 기본 간격(17-5 와 같음)」으로 고친다. ⑩ 의 「이름이 약 60 ~ 100 아래로」도 실측(no-photo 92 · photo-unavailable 137)으로 바꾼다. 코드 · 화면 변경 없음 — 다음 설계 묶음 재승인에 함께",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "photo-add-1",
+      "fixKind": "rules",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "cells": [
+        "visit-detail.no-photo",
+        "visit-detail.photo-unavailable",
+        "visit-detail.no-photo.photo-device-only-sheet",
+        "visit-detail.photo-unavailable.photo-device-only-sheet"
+      ],
+      "resolvedInRound": "photo-add-2",
+      "resolution": "해소 — design-rules 17-6 ⑨ⓐ 가 「이름 묶음 맨 위 요소(배지가 있으면 배지) 윗면 − 바 아랫면 = 접힌 자리 높이 + x3 · place-name 은 배지 있으면 +28(배지 없음 ≈ 64 · 배지 있음 ≈ 92 — 실측 390: 56 → 148 · 360: 48 → 140)」로, ⑥ 이 「SEED BottomSheet 머리 · 본문 기본 간격(직접 값 없음 · 17-5 migrate 와 같은 모양 · 실측 16)」으로 바뀌었고 visual-spec photoDeviceSheet 도 같은 글. ⑩ 도 실측으로 바뀌었으나 photo-unavailable 값(137)은 pa-01 수정 뒤 141 이 되어 다시 어긋남 → 새 지적 pa-04 로 따로 둠(pa-02 가 요구한 세 곳은 모두 반영됨)"
+    },
+    {
+      "id": "pa-03",
+      "at": "visit-detail.photo-unavailable",
+      "where": "content.json screens.visit-detail.photo-unavailable.photo-elsewhere-note (706행) · notes 2153행 (화면에 보이는 문제 아님)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "usability:일관성"
+      ],
+      "observation": "계기였던 사실과 다른 옛 문구 「사진은 찍은 기기에만 있어요」 키가 content.json 에 남아 있다. notes 는 「대체됨 · 코드가 아직 읽어 지우지 않음, 다음 묶음에서 정리」라 하지만 src 를 찾아보면 photo-elsewhere 를 읽는 곳이 없다(Grep 0건) — 지금 지워도 화면이 바뀌지 않는다. 남겨 두면 다음 작업자가 이 키를 다시 쓸 수 있고, settings 의 「사진은 이 기기에만 있어요」(summary-photos)와도 헷갈린다",
+      "suggestion": "ux-writer 가 photo-elsewhere-note 키와 그 notes 를 지운다(코드가 읽지 않음 확인됨). 값 추가 · 변경 없음 — 다음 설계 묶음 재승인에 함께",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "newInRound": "photo-add-1",
+      "fixKind": "content",
+      "designFiles": [
+        "design/03-rules/content.json"
+      ],
+      "cells": [
+        "visit-detail.photo-unavailable"
+      ],
+      "resolvedInRound": "photo-add-2",
+      "resolution": "해소 — content.json 에서 photo-elsewhere-note 키와 notes 가 없어졌다(Grep: content.json 0건 · src 0건). 남은 언급은 design-rules 1109 · 1212 · 1215행 · seed-map 10431행 · visual-spec 1212행(status superseded)의 「옛 키를 대신함」 기록뿐이라 다시 쓰일 위험 없음. 화면 문구 변화 없음(캡처 photo-unavailable 글 · 버튼 · 시트 · 토스트가 content.json 과 같음)"
+    },
+    {
+      "id": "pa-04",
+      "at": "visit-detail.photo-unavailable",
+      "where": "design-rules 17-6 ⑩ 「사용자 확인이 필요한 값」 첫 줄 (화면 문제 아님)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "usability:일관성"
+      ],
+      "observation": "⑩ 은 「이름이 방문 배지가 있을 때 no-photo 약 92 · photo-unavailable 약 137(실측) 아래로 내려간다」라 적었는데, pa-01 수정으로 두 글 사이 4 가 생겨 photo-unavailable 의 place-name 이 바 아랫면에서 141 아래다(390: 바 아랫면 56 → place-name y197 · 360: 48 → 189). ⑨ⓐ 공식(4 + 글 19 + 4 + 글 18 + 8 + 눌림 48 + 12 + 배지 28 = 141)과는 맞고 ⑩ 의 「실측」 숫자만 수정 전 값이다. no-photo 92 는 그대로 맞다. 사용자에게 확인받는 값이라 「실측」으로 적힌 숫자가 화면과 4 다르면 판단 근거가 흐려진다. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json · design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json",
+      "suggestion": "rules-builder 가 ⑩ 의 「photo-unavailable 약 137(실측)」을 「약 141(실측)」로 고친다. 코드 · 화면 · visual-spec 변경 없음(visual-spec 에는 이 숫자가 없음) — 다음 설계 묶음 재승인에 함께",
+      "owner": "rules-builder",
+      "status": "open",
+      "newInRound": "photo-add-2",
+      "fixKind": "rules",
+      "designFiles": [
+        "design/03-rules/design-rules.md"
+      ],
+      "cells": [
+        "visit-detail.photo-unavailable"
       ]
     }
   ],
@@ -6010,8 +6319,202 @@
       ],
       "builderEvidenceUsed": "선 색 · 대비 · 모서리 · 초점 · 오류 선은 measure 가 기록하지 않아 빌더 Playwright g2-regress--before/after · g-f5-06-input-lines--g2(같은 해시 595e2356df52)를 참고 근거로 씀 — measure 크기 값과 일치",
       "regressionScan": "바뀐 코드는 brand.css 토큰 1줄(stroke-neutral-weak · 설치본에서 이 토큰을 쓰는 레시피 10개 중 앱이 쓰는 것은 text-input · checkmark · input-button) · .cell-input(ReceiptTable 에서만). 직접 연 캡처: visit-detail editing(390) · editing-invalid(360) · editing-no-menu(360) · editing date-sheet(360) · receipt.result-row-edit(360 · 390) · search default(390) · results(360) · register-confirm find-place-empty(360) · settings logout-confirm · logout-erase-warning(360). 카드 · 구분선 · 버튼 윤곽 · 시트 손잡이는 그대로 — 영향 밖 회귀 없음"
+    },
+    "polishH1": {
+      "resolved": [],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      },
+      "openMinor": [
+        "pg-03",
+        "pg-04"
+      ],
+      "colorCheck": "바뀐 색 = 규칙 값: 네 자리 after 계산 스타일 모두 rgb(34,32,28) = --op-ink #22201C (before rgb(26,28,32)) — 빌더 Playwright h-01--stroke-contrast--after.json",
+      "restAndWeight": "평상시 선 회귀 없음: TextField 평상시 inset 1px rgb(140,133,122) · .cell-input 평상시 border 1px rgb(140,133,122) · 꺼진 칩 inset 1px rgb(216,208,195) before/after 같음. 굵기: TextField 초점 ::after 2px · .cell-input 초점 border 1px + inset 1px · 켜진 칩 inset 1px · 묶음 핀 고리 2px solid 모두 before/after 같음",
+      "measuredByAuditor": [
+        "h-01 × visit-detail.rated-with-reasons × mobile (켜진 칩 2 · 꺼진 칩 3 — 32 높이 · 켜진 면 rgb(226,221,209))",
+        "h-01 × map.default × mobile (같은 자리 묶음 핀 48×48 · (26,485))"
+      ],
+      "openedCaptures": "visit-detail--rated-with-reasons@mobile · @mobile-min · visit-detail--editing@mobile · visit-detail--editing-invalid@mobile-min · receipt--result-row-edit@mobile · map--default--cluster-sheet@mobile + 빌더 증거 png(receipt after · map before) + 감사 측정 png(map.default)",
+      "scopeCheck": "설치본 @seed-design/css 에서 stroke-neutral-contrast 를 쓰는 레시피는 text-input · chip(outlineWeak 켜짐) · select-box 셋 — 앱은 select-box 를 쓰지 않고, Chip 은 이유 칩만 outlineWeak(검색 최근 칩 solid · 평가 칩 outlineStrong 은 영향 밖). 앱 코드 직접 사용은 app.css .cell-input 초점 · ClusterPin 고리 둘. index.html 이 light-only 라 다크 화면에 먹 선이 놓일 자리 없음(카메라 먹 바탕 화면에는 해당 요소 없음)",
+      "evidenceNote": "빌더 measure 는 visit-detail.editing before json 이 없고(after json · before/after png 만) 초점 · 가상요소 선 색은 measure 가 기록하지 않아 Playwright scratch 증거를 참고 근거로 씀 — 크기 값은 measure 와 일치"
+    },
+    "revisitPast1": {
+      "resolved": [
+        "pg-03",
+        "pg-04"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5,
+        "ids": [
+          "rn-01",
+          "rn-02",
+          "rn-03",
+          "rn-04",
+          "rn-05"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5
+      },
+      "openMinor": [
+        "rn-01",
+        "rn-02",
+        "rn-03",
+        "rn-04",
+        "rn-05"
+      ],
+      "measuredByAuditor": [
+        "rn-02 × revisit-notification.rated × mobile-min (카드 326×326 · 펼침 단추 · 확인 상자 66)",
+        "rn-02 × revisit-notification.unrated.notification-actions × mobile-min (펼친 카드 326×407.5)"
+      ],
+      "builderEvidenceUsed": "n22-* measure 22개(같은 해시 d3f971d1) — 문장 높이 42/23 · 평가 낱말 28×16 · 위줄 48 · rate-prompt 19 · 버튼 눌림 113.3×48 / 103.3×48 · 확인 상자 66 · 기록 보기 · 바꾸기 174×48 / 159×48. 사진 위 글자 대비(영역 전수)는 빌더 Playwright 보조 스크립트 값이라 참고로만 씀",
+      "judged": {
+        "사용자 원래 지적": "해소 — default 에 평가 액션 · 펼침 · 힌트 없음, 문장이 지난 평가를 말함. 평가 없는 방문(unrated)만 묻고, 묻는 자리에 「지난번 방문은 어땠어요」, 저장 확인에 「지난번 {메뉴}에」/「지난 {날짜} 방문에」",
+        "지난 방문 평가 혼동": "없음 — 세 상태 모두 「지난번」 · 「지난」이 문장 머리. rated 확인이 대상(메뉴/날짜)을 밝힘. 남은 어긋남은 픽스처 rn-01(카드 메뉴 ↔ 확인 날짜)",
+        "SCR-12 일관성": "말 · 순서 · 방문 · 첫째 이유 같음(consistency 근거). 줄어드는 순서도 이유 먼저로 같음",
+        "360 사진 위 대비 최저 4.41": "지적 안 함 — notes",
+        "가운뎃점 줄 머리": "없음 — default 390 · 360 · 이유 없음 360 · 짧은 메뉴 · 사진 없음 그림 모두 줄 머리에 점 없음(점은 앞 조각에 붙어 줄 끝에 남음). 코드: 점 앞 공백을 U+00A0 로 바꿔 그림, 문구 값은 그대로",
+        "평가 낱말 꺾임": "없음 — 평가 span nowrap · 캡처 · 그림 모두 「별로」 한 덩어리(28×16 한 줄)",
+        "360 이유 말줄임": "「입맛 안…」 — 22-2 · pc-145 대로 이유가 먼저 줄어듦. 근처 줄도 이유를 먼저 말줄임해 같은 원칙이라 지적 안 함",
+        "옛 content 키": "rn-04 (ux-writer) — default.* 다섯 키는 지움 권함, common.notification.once · no-menu · bad 는 PRD 보관 키라 남김 권함",
+        "pg-03 · pg-04": "규칙 글에서 고쳐짐 확인 → resolved"
+      },
+      "regressionScan": "바뀐 코드는 NotificationPreview(이 화면에서만 씀 — src 전체 참조 확인) · revisit-notification 화면 · mocks 의 notificationBody · seedNotification(revisit-notification 시나리오에서만) · routes.json 한 줄 추가. 직접 연 캡처: revisit-notification 8장 전부 + 빌더 그림 n22 default-noreason · default-short · default-nophoto · rated-longmenu(360) + visit-detail--rated-with-reasons@mobile · nearby--default@mobile-min — 다른 화면 회귀 없음"
+    },
+    "revisitPast2": {
+      "resolved": [
+        "rn-01",
+        "rn-02",
+        "rn-03",
+        "rn-04",
+        "rn-05"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "rn-06",
+          "rn-07"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      },
+      "openMinor": [
+        "rn-06",
+        "rn-07"
+      ],
+      "measuredByAuditor": [],
+      "builderEvidenceUsed": "rn-01 · rn-02(before/after) · rn-03-nomenu · rn-03-nomenu-noreason measure 10건 — rn-01 · rn-02 는 캡처와 같은 해시 8966b95a. rn-03 두 건은 fx 를 routes.json 에 잠시 붙여 잰 것이라 해시가 다름(9390ed8b · 3e2ba550) — 화면 코드 분기는 지금 코드와 같아 인정",
+      "judged": {
+        "rn-01": "해소 — unrated · rated 픽스처가 원래 메뉴, 카드 · 확인 · 방문 상세가 같은 메뉴",
+        "rn-02": "해소 — rated 처음 모습이 펼침(▲ · 4:5)",
+        "rn-03": "해소 — 메뉴 없는 방문은 날짜 문장(규칙 22-2 · 22-7 · 키 2개 · 코드 분기)",
+        "rn-04": "해소 — 옛 키 5개 삭제 · common.notification 보관 notes. 끊긴 notes 는 rn-06",
+        "rn-05": "해소 — flows.md 새 이름 F8-e. 사전 점검 기록의 F8-c 가리킴은 rn-07",
+        "ux-precheck F8-c": "새 흐름을 가리킴 — 3 · 6 · 8 · 9 · 241 · 245행 → rn-07",
+        "「방문은 ·」 어미": "지적 안 함 — 22-7 이 「지난번엔 {menu} ·」와 같은 주제 표시로 남긴 결정이고 notes 에 근거가 있다. 캡처에서 날짜 · 평가 · 이유 세 조각이 한 줄로 읽힘",
+        "rated 360 높이": "펼친 카드로 문서 높이 830 이지만 마지막 곁글은 772 안 — 첫 화면(800) 안에 다 보임, 지적 아님"
+      },
+      "regressionScan": "바뀐 코드는 src/screens/revisit-notification/index.tsx · src/mocks/scenarios.ts 의 seedNotification(revisit-notification 시나리오 3줄에서만 씀 — Grep 확인). NotificationPreview · handlers 는 이번 회차 변경 없음. 직접 연 캡처: revisit-notification 8장 전부 + 증거 그림 rn-03 nomenu(360) · nomenu-noreason(390) + visit-detail--default@mobile-min — 회귀 없음"
+    },
+    "photoAdd1": {
+      "resolved": [],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 3,
+        "ids": [
+          "pa-01",
+          "pa-02",
+          "pa-03"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5
+      },
+      "openMinor": [
+        "rn-06",
+        "rn-07",
+        "pa-01",
+        "pa-02",
+        "pa-03"
+      ],
+      "measuredByAuditor": [],
+      "builderEvidenceUsed": "pa 24건(json) — no-photo · photo-unavailable · 겹침 sheet · toast 는 캡처와 같은 해시 9f10b8c2. pa-default(실패 기본 갈래)도 9f10b8c2. pa-absent · pa-storage-full · pa-from-unavailable · pa-from-unavailable-blocked · pa-unmatched 는 fx 주소라 해시 다름(7898c7fd · 41196663 · b3a4e3b8 · fde070de · 120f591d) — 화면 코드 분기는 지금 코드와 같아 인정(앞 회차 rn-03 과 같은 처리)",
+      "judged": {
+        "계기 문제": "해소 — no-photo(영수증 방문 · 옛 기록)에 다른 기기 안내 없음 · 큰 회색 칸 없음. 「다른 기기」 설명은 넣었다고 적힌 photo-unavailable 에만, 원인 단정 없이(「…수 있어요」)",
+        "사진 추가 위계": "주 행동보다 약함 — 윤곽 36 < 영수증 추가 48 < 기록함으로 · 식당 정하기 52, 채운 버튼 하나",
+        "17-6 ⓐ 64 vs 실측 92": "규칙 추정치 오류(배지 20 + 간격 8 을 빼먹음) — 구현은 ③ 의 「접힌 자리 → 이름 묶음 x3」을 지킴(눌림 상자 아랫면 108 → 배지 120). 규칙 글 정정은 pa-02",
+        "접힌 자리 위치 · 간격": "왼쪽 x17 = 이름 · 바 아래 4 → 첫 요소 · 글 → 버튼 눌림 상자 8 · 버튼 → 배지 12 모두 ③ 그대로. 글 ↔ 글 0 만 어긋남 → pa-01",
+        "360 줄바꿈": "note · detail 각 한 줄 · 실패 글 ≤ 두 줄 문장 경계에서 나뉨 · 버튼 라벨 한 줄",
+        "대비": "note 16 · detail 5.68 · 실패 글 6.18 · 버튼 라벨 16 — 모두 ≥ 4.5",
+        "안내 시트 과함": "과하지 않음 — 처음 한 번 · 한 문장 · 시트 높이 233 = 360×800 의 29%(≤ 35%) · 채운 버튼 하나 · 어둠이 상단 바까지 덮음. 계정 동기화가 있는 앱에서 사진만 안 올라간다는 건 고르기 전에 알아야 할 사실",
+        "photo-sample-pick": "본 화면 · 토스트 캡처 어디에도 보이지 않음(투명 1px · 오른쪽 아래 안쪽 · aria-hidden · tabIndex -1 · data-capture-only · 캡처 시나리오 photoSample 이 있을 때만 렌더)",
+        "넣은 뒤 큰 사진": "390 4:3 · 360 16:10 · 상단 바 ① 모양(흰 원형 바탕) · 토스트는 하단 버튼 위 — 사진 있는 default 와 같은 모양",
+        "17-6 ⑩ 접힌 자리가 이름 위": "visual-spec pending(사용자 확인 대기) 그대로 — 캡처에서 사진 추가가 이름보다 먼저 닿지만 작은 윤곽 버튼이라 이름(20px 굵게)이 더 강하다. 지적하지 않음, 사용자 확인 항목으로 남김",
+        "움직임(⑤ 펼침 · 접힘 · ⓗ ⓘ ⓛ)": "정지 캡처로 판정 불가 — 이번 판정에 넣지 않음"
+      },
+      "regressionScan": "직접 연 캡처: visit-detail no-photo · photo-unavailable · photo-add-failed(390 · 360) + 겹침 more-sheet · photo-device-only-sheet · photo-added-toast + 증거 그림 pa-storage-full · pa-from-unavailable · pa-from-unavailable-blocked · pa-unmatched · pa-absent + 회귀: home--default@mobile-min(기록함 카드 — 사진 없는 하동관은 기존 빈 칸 그대로) · revisit-notification--default@mobile-min · visit-detail default · unmatched · unmatched-kept · save-blocked(사진 있는 방문 큰 사진 · 원형 바 그대로) · login--migrate@mobile-min(시트 문법 대조). 회귀 없음"
+    },
+    "photoAdd2": {
+      "resolved": [
+        "pa-01",
+        "pa-02",
+        "pa-03"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "pa-04"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 3
+      },
+      "openMinor": [
+        "rn-06",
+        "rn-07",
+        "pa-04"
+      ],
+      "measuredByAuditor": [
+        "design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json",
+        "design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json"
+      ],
+      "auditorFailedRun": "pa2-r2--visit-detail--photo-unavailable@mobile · @mobile-min --audit.png 두 장은 선택자 하나(.screen-topbar)가 0개라 measure 가 FAIL 로 끝나며 그림만 남긴 것 — json 없음, 판정에 쓰지 않음",
+      "builderEvidenceUsed": "pa-01 before(해시 a558f21c) → after(915b6fcb = 캡처 해시) · pa-01-same after(915b6fcb)",
+      "judged": {
+        "pa-01": "해소 — 글 ↔ 글 0 → 4(390 · 360)",
+        "pa-02": "해소 — ⑨ⓐ 배지 유무 공식 · ⑥ SEED 기본 간격 · ⑩ 실측 · visual-spec photoDeviceSheet 반영",
+        "pa-03": "해소 — content.json 옛 키 · notes 삭제, 코드 참조 0",
+        "고치며 생긴 문제": "pa-01 로 photo-unavailable 접힌 자리가 4 길어져 이름이 137 → 141 — ⑩ 숫자 어긋남(pa-04 Minor, 규칙 글). 화면 자체 문제 없음",
+        "선택자 변경 회귀": "app.css 의 .photo-fold__body .photo-fold__detail 은 그 클래스 하나에만 걸림(src 사용처 PhotoArea.tsx 하나) — .seed-text 를 직접 건드리지 않음. 다른 화면 글 여백 영향 없음"
+      },
+      "regressionScan": "직접 연 캡처: visit-detail photo-unavailable(390 · 360) · photo-unavailable--more-sheet@mobile · photo-unavailable--photo-device-only-sheet@mobile-min · photo-unavailable--photo-added-toast@mobile-min · photo-add-failed@mobile-min · no-photo@mobile · default@mobile-min(사진 있는 방문 · 원형 바 · 제목 묶음 그대로). 회귀 없음"
     }
   },
   "verdict": "PASS",
-  "notes": "polish-g 2회차 PASS — 위계 4 · 가독성 4 · 밀도 4 · 일관성 4 · 사용성 4 · 라이팅 4 · 미해결 Critical · Major 0. 해소 2(pg-01 · pg-02) · 일부 해소 1(pg-03 — 규칙 글 두 곳 남음) · 새 Minor 1(pg-04 규칙 글: FieldButton 누락 · 옛 선 이름 593/633 · 초점 선 토큰 서술). 남은 open Minor 2건 모두 rules-builder 규칙 글 정정(화면 문제 아님) — fix-list 없음(PASS). ‖ 시각 판정: 진해진 입력 칸 · 체크박스 선은 1px 회갈색이라 무겁거나 이질적이지 않고, 입력 칸 > 카드 · 구분선 위계 · 초점(2px 먹) ↔ 평상시 · 오류 ↔ 평상시 · 체크 켜짐 ↔ 꺼짐 구분이 모두 분명함. ‖ 수치: 크기는 measure(pg-02 · pg-04 증거), 선 색 · 대비 · 모서리는 measure 가 기록하지 않아 빌더 Playwright 증거(같은 해시)를 참고 근거로 씀. ‖ 이전 판정은 history/review-polish-g-1.json."
+  "notes": "photo-add 2회차 PASS — 위계 5 · 가독성 5 · 밀도 5 · 일관성 4 · 사용성 5 · 라이팅 4 · 미해결 Critical · Major 0. pa-01 · pa-02 · pa-03 해소, 새 Minor 1(pa-04 rules-builder — ⑩ 137 → 141). 범위 밖 Minor rn-06 · rn-07 open 그대로. fix-list 쓰지 않음(PASS). ‖ 감사 측정 pa-04 2건. ‖ 움직임은 정지 캡처로 볼 수 없어 판정에서 뺌. ‖ 이전 판정은 history/review-photo-add-1.json."
 }

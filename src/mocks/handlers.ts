@@ -7,11 +7,11 @@ import { useRealPlaces } from "../lib/places.ts";
 import type { KakaoPlace } from "../lib/places.ts";
 import { dropCandidate } from "../lib/receiptCandidate.ts";
 import type { KakaoRef } from "../lib/types.ts";
-import { NOTIFICATION, UPLOAD, db, endDemo, extraUnmatched, findPlace, knownPlaces, newVisitId, placeRecs, placeView, realRecordCount, saveKakaoPlace, setSource, sortedViews, sourceOf, toDetail, toView, touch, visitRecs } from "./data/db.ts";
+import { NOTIFICATION, UPLOAD, db, endDemo, extraUnmatched, findPlace, knownPlaces, markPhotoNoteSeen, newVisitId, photoNoteSeen, placeRecs, placeView, realRecordCount, saveKakaoPlace, saveState, setSource, sortedViews, sourceOf, toDetail, toView, touch, visitRecs } from "./data/db.ts";
 import { meters as geoMeters } from "../lib/kakaoMap.ts";
 import type { VisitView } from "../lib/types.ts";
 import { realCandidates, realPlaces } from "./realPlaces.ts";
-import { acc, deleteAllRecords, noteNewPreRecord } from "./data/vault.ts";
+import { acc, deleteAllRecords, holdPhotoSync, noteNewPreRecord, releasePhotoHold } from "./data/vault.ts";
 import { AuthError } from "../lib/auth/index.ts";
 import { accountHandlers, exportBody, failSwitch } from "./accountHandlers.ts";
 import type { ScanItem, VisitRec } from "./data/db.ts";
@@ -257,7 +257,7 @@ function createFromScan(items: ScanItem[]) {
     used.add(place.id);
     const id = newVisitId();
     ids.push(id);
-    db.visits.unshift({ id, placeId: place.id, at: g[0].takenAt, photo: g.find((x) => x.photo)?.photo, lines: [], total: null, auto: true, timeSource: "photo" });
+    db.visits.unshift({ id, placeId: place.id, at: g[0].takenAt, photo: g.find((x) => x.photo)?.photo, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, timeSource: "photo" });
   });
   touch();
   // 이번 정리로 만든 방문 id 와 그 가운데 식당 빈 방문 수 — 결과 화면의 썸네일 띠 · 확인 필요 줄이 이것으로 그려진다 (rv-q03)
@@ -297,9 +297,27 @@ export const fakeKakaoSearch = (q: string, table: KakaoPlace[] = FAKE_KAKAO) => 
   return table.filter((p) => key !== "" && (p.name.replace(/\s+/g, "").includes(key) || key.includes(p.name.replace(/\s+/g, ""))));
 };
 
+/**
+ * 알림이 떠올리는 지난 방문 = 그 식당의 가장 최근 방문 (SCR-12 근처 목록이 보여 주는 지난 메뉴와 같은 방문 · pc-146).
+ * 평가가 있으면 평가 · 첫째 이유(근처 목록과 같은 정해진 목록 순서 · pc-145)를 함께 준다. 더 옛 방문의 평가를 대신 주지 않는다
+ */
 export const notificationBody = (rated = false) => {
   const place = placeView(findPlace(NOTIFICATION.placeId)!);
-  return { place, nth: NOTIFICATION.nth, photo: NOTIFICATION.photo, lockAt: NOTIFICATION.lockAt, visitId: "v6", rated: rated || Boolean(db.notifiedRating), rating: db.notifiedRating ?? (rated ? ("good" as Rating) : null) };
+  const last = db.visits.filter((v) => v.placeId === NOTIFICATION.placeId).sort((a, b) => (a.at < b.at ? 1 : -1))[0];
+  const rating: Rating | null = db.notifiedRating ?? last?.rating ?? (rated ? "good" : null);
+  return {
+    place,
+    nth: NOTIFICATION.nth,
+    // 그 식당의 지난 방문 사진(이 기기에 넣은 사진 포함) — 방문이 없으면(실제 기록 모드의 예시 알림) 고정 예시 사진
+    photo: last ? last.photo : NOTIFICATION.photo,
+    lockAt: NOTIFICATION.lockAt,
+    visitId: last?.id ?? "v6",
+    visitAt: last?.at ?? NOTIFICATION.lockAt,
+    menu: last?.lines[0]?.name ?? null,
+    rated: rated || Boolean(db.notifiedRating),
+    rating,
+    reason: cleanReasons(rating, last?.ratingReasons)[0] ?? null,
+  };
 };
 
 // ── 기본 핸들러 (실제 흐름 · 상태는 db 에 쌓인다) ───────────────────
@@ -309,7 +327,9 @@ export const handlers: RequestHandler[] = [
     if (params.screen === "onboarding") return HttpResponse.json({ page: 0 });
     if (params.screen === "nearby") return HttpResponse.json({ mode: db.locationAllowed || (await browserLocation()) === "allowed" ? "located" : "ask" });
     // 저장소를 못 쓰면 「새로고침하면 사라져요」 안내를 보인다 (EX-13)
-    if (params.screen === "home" || params.screen === "visit-detail") return HttpResponse.json(db.blocked ? { blocked: true } : {});
+    if (params.screen === "home") return HttpResponse.json(db.blocked ? { blocked: true } : {});
+    // 방문 상세 — 저장소 막힘 안내 + 「이 기기에만 저장돼요」 안내를 본 적이 있는가(F23 · 「사진 고르기」를 눌렀을 때만 본 것)
+    if (params.screen === "visit-detail") return HttpResponse.json({ ...(db.blocked ? { blocked: true } : {}), ...(photoNoteSeen() ? { photoNoteSeen: true } : {}) });
     return HttpResponse.json({});
   }),
 
@@ -347,7 +367,7 @@ export const handlers: RequestHandler[] = [
     const where = db.mode === "real" ? (up.gps ? { gps: up.gps } : { noLocation: true }) : {};
     // 찍은 시각을 읽지 못한 사진(파일 날짜)은 방문에 「시각 모름」을 남긴다 — 일시는 날짜만 보인다 (pl-06)
     // 시각 출처(F-8): at 를 받은 새 방문(지금 시각으로 사용자가 보고 저장하는 길 · pc-124)은 manual · 사진은 시각을 읽었으면 photo, 못 읽었으면 unknown
-    const rec: VisitRec = { id, placeId: body.placeId, at: up.takenAt, photo: up.photo, lines: [], total: null, ...where };
+    const rec: VisitRec = { id, placeId: body.placeId, at: up.takenAt, photo: up.photo, hasPhoto: Boolean(up.photo), lines: [], total: null, ...where };
     setSource(rec, body.at ? "manual" : up.takenAtKnown === false ? "unknown" : "photo");
     db.visits.unshift(rec);
     if (db.slot === "pre") noteNewPreRecord();
@@ -356,7 +376,49 @@ export const handlers: RequestHandler[] = [
   }),
   http.get("/api/visits/:id", ({ params }) => {
     const id = params.id === "default" ? "v1" : String(params.id);
-    return visitBody(db.visits.find((v) => v.id === id));
+    const rec = db.visits.find((v) => v.id === id);
+    // 이 기기에 사진 파일이 있으면 표시가 거짓 · 값 없음이어도 큰 사진이고, 표시를 참으로 고쳐 올린다(F23 · pc-149 ⓐ) — 실제 기록만(예시 · 캡처는 건드리지 않는다)
+    if (rec?.photo && rec.hasPhoto !== true && db.mode === "real") {
+      rec.hasPhoto = true;
+      touch();
+    }
+    return visitBody(rec);
+  }),
+  // 사진 넣기(F23) — 파일은 이 기기 저장소에만 두고 표시(hasPhoto)는 저장이 된 뒤에만 바꾼다. 저장이 안 되면 이유를 상태로 돌려주고 아무것도 바꾸지 않는다
+  http.post("/api/visits/:id/photo", async ({ params, request }) => {
+    const rec = db.visits.find((v) => v.id === (params.id === "default" ? "v1" : params.id));
+    if (!rec) return new HttpResponse(null, { status: 404 });
+    const { photo } = (await request.json()) as { photo: string };
+    const before = { photo: rec.photo, hasPhoto: rec.hasPhoto, blocked: db.blocked };
+    rec.photo = photo;
+    rec.hasPhoto = true;
+    // 되돌리기 토스트가 서 있는 동안은 표시를 계정에 올리지 않는다(올라간 참은 합칠 때 이겨 되돌릴 수 없다)
+    if (db.mode === "real") holdPhotoSync(rec.id, 6500);
+    touch();
+    if (saveState.failure) {
+      const reason = saveState.failure;
+      rec.photo = before.photo;
+      rec.hasPhoto = before.hasPhoto;
+      db.blocked = before.blocked;
+      releasePhotoHold(rec.id);
+      return new HttpResponse(JSON.stringify({ reason }), { status: reason === "full" ? 507 : 403 });
+    }
+    return HttpResponse.json({ ok: true });
+  }),
+  // 되돌리기 — 파일을 이 기기에서 지운다. 표시는 값이 아니라 넣기 직전에 보이던 갈래로: 직전이 ① no-photo 면 거짓(값이 없었어도) · ② unavailable 이면 참 그대로
+  http.delete("/api/visits/:id/photo", async ({ params, request }) => {
+    const rec = db.visits.find((v) => v.id === (params.id === "default" ? "v1" : params.id));
+    if (!rec) return new HttpResponse(null, { status: 404 });
+    const { before } = (await request.json().catch(() => ({ before: "none" }))) as { before?: "none" | "unavailable" };
+    rec.photo = undefined;
+    rec.hasPhoto = before === "unavailable";
+    releasePhotoHold(rec.id);
+    touch();
+    return HttpResponse.json({ ok: true });
+  }),
+  http.post("/api/visits/photo-note-seen", () => {
+    markPhotoNoteSeen();
+    return HttpResponse.json({ ok: true });
   }),
   http.patch("/api/visits/:id", async ({ params, request }) => {
     const rec = db.visits.find((v) => v.id === params.id);
@@ -528,7 +590,7 @@ export const handlers: RequestHandler[] = [
     if (!rec) {
       // 붙일 방문을 모르면 영수증으로 새 방문을 만든다 (식당은 나중에 정한다) — 다른 방문을 덮어쓰지 않는다
       // 영수증 사진에는 찍은 곳이 없다 — 식당 정하기가 거리순 후보를 거치지 않고 바로 식당 찾기(영수증 속 식당 후보 칸이 서는 곳)로 열린다 (Q-017 · F3-j)
-      rec = { id: newVisitId(), placeId: null, at: body.at ?? UPLOAD.takenAt, lines: body.rows, total: body.total ?? sumOf(body.rows), noLocation: true };
+      rec = { id: newVisitId(), placeId: null, at: body.at ?? UPLOAD.takenAt, hasPhoto: false, lines: body.rows, total: body.total ?? sumOf(body.rows), noLocation: true };
       // 시각 출처(F-8 · pc-130): 영수증 결제 시각 receipt · 날짜만 읽음 unknown(정오는 정렬에만 쓴다) · 못 읽음 = 영수증 사진 파일의 시각 규칙(photo · unknown)
       setSource(rec, body.timeSource ?? "photo");
       db.visits.unshift(rec);

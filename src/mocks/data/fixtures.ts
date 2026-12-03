@@ -241,9 +241,9 @@ export const fixtureSeeds: Record<string, Record<string, () => void>> = {
   "visit-detail": {
     // 식당 빈 방문의 시각 출처 — 영수증 시각 · 날짜만
     unmatched: () => seedTimeSource(RECEIPT_VISIT),
-    // 다른 기기에서 만든 기록 — 이 기기에는 사진이 없다
+    // 다른 기기에서 사진을 넣은 기록 — 사진을 넣었다는 표시(hasPhoto 참)는 있고 이 기기에는 파일이 없다 (F23 · pc-149). 서버에서 내려온 기록이라 표시가 올라가 있다
     "photo-unavailable": () => {
-      const list = synced(clone(ALL)).map((r) => (r.id === "v1" ? { ...r, photo: undefined, elsewhere: true } : r));
+      const list = synced(clone(ALL).map((r) => (r.id === "v1" ? { ...r, photo: undefined, hasPhoto: true, elsewhere: true } : r)));
       seedFixture({ session: "active", account: list });
     },
     default: () => {

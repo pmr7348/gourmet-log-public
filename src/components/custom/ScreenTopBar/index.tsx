@@ -26,6 +26,8 @@ type Props = {
   photoEl?: HTMLElement | null;
   /** photo-detail: 본문 식당 이름 줄의 글자 요소(Text) — 이 요소가 바 아래로 지나간 뒤에 바 제목이 나타난다 (6-9 · Q2-007) */
   nameEl?: HTMLElement | null;
+  /** photo-detail: 보여 줄 사진이 없어 사진 자리가 접힌 방문 — 처음부터 ③ 모양(종이 바탕 · 원형 바탕 없음 · 맨 위 경계 없음 · 스크롤 뒤 1px 선). 값이 바뀌면 같은 바가 ③ ↔ ① 로 d3 교차한다 (17-6 ② ⑤) */
+  folded?: boolean;
   /** plain-title-on-scroll: 본문의 큰 제목의 글자 요소(Text) — 이것이 바 아래로 지나가면 바에 같은 글자가 나타난다 */
   titleEl?: HTMLElement | null;
 };
@@ -59,7 +61,7 @@ function EndKeepTitle({ text }: { text: string }) {
  * 두 상태(맨 위 / 스크롤 중)는 본문 첫 줄 앞 1px 감시 요소를 IntersectionObserver 로 본다. 전환은 즉시(transition 없음).
  * photo-detail 은 사진이 화면 맨 위에서 시작하고 바가 그 위에 겹친다 — 사진을 지나면 종이 바탕 + 구분선 + 제목.
  */
-export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId = "back-button", backLabel, right, search, photoEl, titleEl, nameEl }: Props) {
+export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId = "back-button", backLabel, right, search, photoEl, titleEl, nameEl, folded = false }: Props) {
   const sentinel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -112,15 +114,23 @@ export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId 
   }, [textEl]);
 
   // 사진 상세의 바탕 전환 — 사진 아랫면이 바 아랫면에 닿기 전 마지막 x14 구간을 스크롤에 연동한다 (--past 0 → 1)
+  // 사진이 접힌 방문(folded)은 처음부터 1(③ 모양)이고, 접힘 ↔ 펼침이 바뀌는 순간에는 스크롤과 상관없이 목표 값으로 d3 교차한다 (17-6 ② ⑤)
+  const foldedRef = useRef(folded);
+  const morph = useRef<number | null>(null);
+  const morphTimer = useRef(0);
+  const updateRef = useRef<() => void>(() => undefined);
   useEffect(() => {
-    if (variant !== "photo-detail" || !photoEl || !bar.current) return;
+    if (variant !== "photo-detail" || !bar.current) return;
     const el = bar.current;
     const span = unit("--seed-dimension-x14");
     let raf = 0;
     const update = () => {
       raf = 0;
-      const d = photoEl.getBoundingClientRect().bottom - barBottom();
-      const p = Math.min(1, Math.max(0, 1 - d / span));
+      let p: number;
+      if (morph.current !== null) p = morph.current;
+      else if (foldedRef.current) p = 1;
+      else if (photoEl) p = Math.min(1, Math.max(0, 1 - (photoEl.getBoundingClientRect().bottom - barBottom()) / span));
+      else p = 0;
       // 종이 바탕은 0 → 1, 원형 바탕은 1 → 0, 아이콘은 가로 x2 옮겨 간다 (뒤로: 오른쪽 → 왼쪽, 더 보기: 왼쪽 → 오른쪽)
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const bg = el.querySelector<HTMLElement>(".screen-top-bar__bg");
@@ -134,6 +144,7 @@ export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId 
       if (last) last.style.transform = reduced ? "" : `translate3d(calc(var(--seed-dimension-x2) * ${p}), 0, 0)`;
       setPast(p >= 1);
     };
+    updateRef.current = update;
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
     };
@@ -147,15 +158,35 @@ export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId 
     };
   }, [photoEl, variant]);
 
+  // 접힘 ↔ 펼침 — 바뀐 순간부터 d3(움직임 줄이기 d2) 동안 목표 모양으로 교차한 뒤 스크롤 연동으로 돌아간다
+  useEffect(() => {
+    if (foldedRef.current === folded) return;
+    foldedRef.current = folded;
+    const el = bar.current;
+    if (!el || variant !== "photo-detail") return;
+    morph.current = folded ? 1 : 0;
+    el.setAttribute("data-morph", "");
+    void el.offsetWidth; // 교차 전 모습을 먼저 굳힌 뒤 목표 값을 쓴다(원형 바탕이 display 를 얻는 같은 프레임에 시작하지 않게)
+    updateRef.current();
+    window.clearTimeout(morphTimer.current);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    morphTimer.current = window.setTimeout(() => {
+      morph.current = null;
+      el.removeAttribute("data-morph");
+      updateRef.current();
+    }, (reduced ? 100 : 150) + 60);
+  }, [folded, variant]);
+  useEffect(() => () => window.clearTimeout(morphTimer.current), []);
+
   const photo = variant === "photo-detail";
   const showTitle = Boolean(title) && (variant === "plain" || variant === "plain-search" || titlePast);
   // 사진 지난 뒤는 종이 바탕 + 구분선, 그 밖은 스크롤 중이면 구분선
-  const line = photo ? past : scrolled;
+  const line = photo ? (folded ? scrolled : past) : scrolled;
 
   return (
     <>
       <div ref={sentinel} className="top-sentinel" aria-hidden />
-      <header ref={bar} className="screen-top-bar" data-variant={variant} data-scrolled={line ? "true" : "false"} data-past={past ? "true" : "false"} data-testid="screen-top-bar">
+      <header ref={bar} className="screen-top-bar" data-variant={variant} data-scrolled={line ? "true" : "false"} data-past={past ? "true" : "false"} data-folded={folded ? "true" : undefined} data-testid="screen-top-bar">
         {photo ? <div className="screen-top-bar__bg" aria-hidden /> : null}
         <div className="screen-top-bar__row">
           {left ??

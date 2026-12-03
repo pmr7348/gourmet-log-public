@@ -36,8 +36,8 @@ export type VisitDetail = VisitView & {
   timeUncertain?: boolean;
   /** 사진에서 위치를 알 수 없음 — 식당 정하기가 거리순 후보 없이 바로 식당 찾기로 (Q-017) */
   noLocation?: boolean;
-  /** 다른 기기에서 만든 기록 — 이 기기에는 사진 원본이 없다 (사진 자리 설명이 서는 한 곳 · pc-75) */
-  photoElsewhere?: boolean;
+  /** 사진을 넣은 적이 있는가(F23 · pc-149) — 참이면서 이 기기에 파일이 없으면 「이 기기에는 사진이 없어요」, 아니면 사진 자리를 접는다. 값 없음 · 거짓은 같게 읽는다 */
+  hasPhoto?: boolean;
 };
 
 export type PlaceView = {

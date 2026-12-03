@@ -1,6 +1,5 @@
 import { ActionButton, Badge, BottomSheet, Box, Callout, Chip, HStack, PrefixIcon, SuffixIcon, Text, VStack } from "@seed-design/react";
 import { useEffect, useRef, useState } from "react";
-import { PhotoSlot } from "../../components/custom/PhotoSlot/index.tsx";
 import { ReceiptTable } from "../../components/custom/ReceiptTable/index.tsx";
 import { VisitCard } from "../../components/custom/VisitCard/index.tsx";
 import { api } from "../../lib/api.ts";
@@ -19,10 +18,12 @@ import { Sentences } from "../../ui/Copy.tsx";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
 import { Ico, svgs } from "../../ui/icons.tsx";
 import { MonthHeader, groupByMonth, nthLabel, summaryOf } from "../../ui/lists.tsx";
+import { PhotoArea } from "./PhotoArea.tsx";
+import type { PhotoInit } from "./PhotoArea.tsx";
 import { ReasonChips } from "./ReasonChips.tsx";
 import { exportWithToast, flushQueuedToast, queueResultToast, showResultToast } from "../../ui/ResultToast.tsx";
 
-export type ReadInit = { blocked?: boolean; firstSaved?: boolean };
+export type ReadInit = PhotoInit & { blocked?: boolean; firstSaved?: boolean };
 
 const RATINGS: Rating[] = ["good", "so-so", "bad"];
 type Sel = { rating: Rating | null; reasons: ReasonId[] };
@@ -35,6 +36,8 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
   const [more, setMore] = useState(false);
   const [del, setDel] = useState(false);
   const [photoEl, setPhotoEl] = useState<HTMLElement | null>(null);
+  // 이 기기에 보여 줄 사진이 없으면 사진 자리는 접히고 상단 바는 처음부터 ③ 모양이다 (17-6 ①②) — 사진을 넣고 되돌릴 때 PhotoArea 가 알려 준다
+  const [folded, setFolded] = useState(!visit.photo);
   const [nameEl, setNameEl] = useState<HTMLElement | null>(null);
   const unmatched = !visit.placeId;
   const kept = unmatched && Boolean(visit.kept);
@@ -161,13 +164,12 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
         title={unmatched ? tx("place-name") : placeName}
         onBack={() => goBack("/home")}
         photoEl={photoEl}
+        folded={folded}
         nameEl={nameEl}
         right={init.blocked ? null : <TopIconButton svg={svgs.more} label={tx("more-button")} testId="more-button" onPress={() => setMore(true)} />}
       />
-      {/* 사진은 화면 맨 위에서 시작하고 상단 바가 그 위에 겹친다 (13-14 ④) */}
-      <div ref={setPhotoEl}>
-        <PhotoSlot src={visit.photo} alt={visit.photo ? placeName : ""} ratio="4/3" radius="r0" showReason responsive category={visit.category} testId="visit-photo" note={!visit.photo && visit.photoElsewhere ? t(`${k}.photo-unavailable.photo-elsewhere-note`) : undefined} />
-      </div>
+      {/* 사진은 화면 맨 위에서 시작하고 상단 바가 그 위에 겹친다 (13-14 ④). 이 기기에 보여 줄 사진이 없으면 큰 칸 없이 접힌 자리 + 「사진 추가」 (17-6) */}
+      <PhotoArea visit={visit} init={init} placeName={placeName} reload={reload} setAreaEl={setPhotoEl} onFolded={setFolded} />
 
       {/* 제목 묶음 — 배지 · 상호 · 일시 · (평가) */}
       <VStack gap="x2" paddingX="spacingX.globalGutter" style={{ paddingTop: "var(--seed-dimension-x5)" }}>

@@ -35,7 +35,7 @@ export function pickFiles(multiple: boolean, capture = false): Promise<File[]> {
   });
 }
 
-async function thumbnail(file: File): Promise<string | undefined> {
+export async function thumbnail(file: File): Promise<string | undefined> {
   try {
     const bmp = await createImageBitmap(file);
     const scale = Math.min(1, THUMB / Math.max(bmp.width, bmp.height));

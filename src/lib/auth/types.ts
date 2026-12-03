@@ -20,6 +20,8 @@ export type RemoteRecord = {
   /** 시각 출처(F-8) — 값이 없는 예전 기록은 timeUncertain 으로 정한다 */
   timeSource?: TimeSource;
   noLocation?: boolean;
+  /** 사진을 넣은 적이 있다는 표시 하나 — 참일 때만 올린다. 사진 파일 · 파일 이름 · 기기 정보는 올리지 않는다(F23 · pc-149) */
+  hasPhoto?: boolean;
   /** 값 묶음별 고친 때(epoch ms) — 합치기가 쓴다 */
   b?: Partial<Record<"rating" | "lines" | "place" | "when", number>>;
   deletedAt?: string;

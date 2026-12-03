@@ -139,12 +139,30 @@
   background: var(--seed-color-bg-layer-default-pressed);
 }
 
-.screen-top-bar[data-variant="photo-detail"][data-past="true"] {
+.screen-top-bar[data-variant="photo-detail"][data-past="true"]:not([data-morph]) {
   background: var(--seed-color-bg-layer-default);
 }
 
-.screen-top-bar[data-variant="photo-detail"][data-past="true"] .top-circle__bg {
+.screen-top-bar[data-variant="photo-detail"][data-past="true"]:not([data-morph]) .top-circle__bg {
   display: none;
+}
+
+/* 사진 자리가 접히고 펼쳐지는 동안(17-6 ⑤) — 종이 바탕 · 원형 바탕 · 아이콘 이동이 같은 시작에 d3 · easing 으로 교차한다. 움직임 줄이기는 투명도만 d2 */
+.screen-top-bar[data-morph] .screen-top-bar__bg,
+.screen-top-bar[data-morph] .top-circle__bg {
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.screen-top-bar[data-morph] .top-btn svg {
+  transition: transform var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-top-bar[data-morph] .screen-top-bar__bg,
+  .screen-top-bar[data-morph] .top-circle__bg {
+    transition-duration: var(--seed-duration-d2);
+  }
+  .screen-top-bar[data-morph] .top-btn svg {
+    transition: none;
+  }
 }
 
 /* 아이콘이 가로 x2 옮겨 간 만큼 바 제목도 같이 (뒤로 아이콘 오른쪽 x65 → x57 · V5B-005) */
