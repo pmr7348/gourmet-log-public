@@ -22,6 +22,8 @@ export const svgs = {
   trash: <svg {...p}><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" /></svg>,
   locate: <svg {...p}><circle cx="12" cy="12" r="3.5" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /></svg>,
   image: <svg {...p}><rect x="4" y="5" width="16" height="14" rx="1.5" /><circle cx="9" cy="10" r="1.5" /><path d="m5 17 5-4 3 2.5 3-3 3 3" /></svg>,
+  imageOff: <svg {...p}><rect x="4" y="5" width="16" height="14" rx="1.5" /><path d="M3 3l18 18" /></svg>,
+  undo: <svg {...p}><path d="M8.5 4.5 4 9l4.5 4.5" /><path d="M5 9h8.5a5 5 0 0 1 0 10H10" /></svg>,
   check: <svg {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>,
   share: <svg {...p}><path d="M12 15V4M8 8l4-4 4 4" /><path d="M5 12v8h14v-8" /></svg>,
   download: <svg {...p}><path d="M12 4v11M8 11l4 4 4-4" /><path d="M5 20h14" /></svg>,

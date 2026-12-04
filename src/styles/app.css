@@ -1117,6 +1117,60 @@ html[data-modal-clip] #root {
   position: absolute;
   inset: calc(var(--seed-dimension-x1_5) * -1) 0;
 }
+/* 큰 사진 칸 — 사진(슬롯)과 그 아래 실패 줄이 한 묶음. 슬롯 위에 교차 페이드 위 겹이 같은 크기로 쌓인다 (17-11 ② ③) */
+.photo-area__photo {
+  position: relative;
+}
+.photo-area__slot {
+  position: relative;
+}
+.photo-cross {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+/* 큰 사진 바로 아래 실패 줄(photo-replace-failed · 17-11 ③) — 열림 d4 enter(투명도 d3 easing) · 닫힘 d4 exit(투명도 d2). 파일 문제는 눌림 상자 아랫면 → 이름 묶음 x3 라 이름 묶음 윗 여백 x5 에서 x2 를 덜어 낸다 */
+.photo-replace {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-bottom: 0;
+  transition:
+    grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-exit),
+    margin-bottom var(--seed-duration-d4) var(--seed-timing-function-exit),
+    opacity var(--seed-duration-d2) var(--seed-timing-function-exit);
+}
+.photo-replace[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-enter),
+    margin-bottom var(--seed-duration-d4) var(--seed-timing-function-enter),
+    opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.photo-replace[data-file][data-open] {
+  margin-bottom: calc(var(--seed-dimension-x2) * -1);
+}
+.photo-replace__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.photo-replace__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-replace,
+  .photo-replace[data-open] {
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing);
+  }
+}
 .photo-fold__enter {
   animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) both;
 }
@@ -1143,4 +1197,8 @@ html[data-modal-clip] #root {
 }
 .photo-file-input {
   pointer-events: none;
+}
+/* 안내 시트 안의 캡처 전용 단추 — 시트 바깥은 눌리지 않아 시트 모서리 안쪽 1px 에 둔다 */
+.photo-sample-pick--sheet {
+  position: absolute;
 }

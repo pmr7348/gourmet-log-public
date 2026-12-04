@@ -102,6 +102,9 @@ export function mergeRecords(base: VisitRec, inc: VisitRec): { rec: VisitRec; no
     at: whenWin.at,
     ...(inc.photo || base.photo ? { photo: inc.photo ?? base.photo } : {}),
     ...(orPhoto(base.hasPhoto, inc.hasPhoto) !== undefined ? { hasPhoto: orPhoto(base.hasPhoto, inc.hasPhoto) } : {}),
+    // 이 기기에만 있는 사진 부속(뺌 표시 · 이전 사진 — F23-e)은 합쳐도 이 기기 것을 지킨다
+    ...(inc.photoRemoved || base.photoRemoved ? { photoRemoved: true } : {}),
+    ...(inc.photoPrev || base.photoPrev ? { photoPrev: inc.photoPrev ?? base.photoPrev } : {}),
     lines,
     total,
     ...(ratingWin.rating ? { rating: ratingWin.rating, ratingReasons: cleanReasons(ratingWin.rating, ratingWin.ratingReasons) } : {}),

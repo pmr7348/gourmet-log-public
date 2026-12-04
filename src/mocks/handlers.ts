@@ -50,6 +50,16 @@ export const visitsBody = (all: VisitRec[] = db.visits, view?: string | null) =>
   };
 };
 
+/** 사진 파일 · 표시 · 이전 사진 칸 — 바꾸기 · 빼기 · 되살리기의 되돌리기가 이 네 값을 함께 돌린다(F23-e) */
+type PhotoSnap = Pick<VisitRec, "photo" | "hasPhoto" | "photoRemoved" | "photoPrev">;
+const photoSnap = (r: PhotoSnap): PhotoSnap => ({ photo: r.photo, hasPhoto: r.hasPhoto, photoRemoved: r.photoRemoved, photoPrev: r.photoPrev });
+const photoRestore = (r: VisitRec, s: PhotoSnap) => {
+  for (const key of ["photo", "hasPhoto", "photoRemoved", "photoPrev"] as const) {
+    if (s[key] === undefined) delete r[key];
+    else (r as Record<string, unknown>)[key] = s[key];
+  }
+};
+
 export const visitBody = (rec: VisitRec | undefined, all: VisitRec[] = db.visits) => {
   if (!rec) return new HttpResponse(null, { status: 404 });
   const detail = toDetail(rec, all);
@@ -388,30 +398,79 @@ export const handlers: RequestHandler[] = [
   http.post("/api/visits/:id/photo", async ({ params, request }) => {
     const rec = db.visits.find((v) => v.id === (params.id === "default" ? "v1" : params.id));
     if (!rec) return new HttpResponse(null, { status: 404 });
-    const { photo } = (await request.json()) as { photo: string };
-    const before = { photo: rec.photo, hasPhoto: rec.hasPhoto, blocked: db.blocked };
+    const { photo, replace } = (await request.json()) as { photo: string; replace?: boolean };
+    const before = { ...photoSnap(rec), blocked: db.blocked };
+    // 바꾸기(F23-e)는 지금 사진을 이전 칸으로 옮기고 새 사진을 넣는다 · 넣기는 이전 칸을 건드리지 않는다. 어느 쪽이든 「이 기기에서 뺌」 표시는 지운다
+    if (replace && rec.photo) rec.photoPrev = rec.photo;
     rec.photo = photo;
     rec.hasPhoto = true;
+    delete rec.photoRemoved;
     // 되돌리기 토스트가 서 있는 동안은 표시를 계정에 올리지 않는다(올라간 참은 합칠 때 이겨 되돌릴 수 없다)
     if (db.mode === "real") holdPhotoSync(rec.id, 6500);
     touch();
     if (saveState.failure) {
       const reason = saveState.failure;
-      rec.photo = before.photo;
-      rec.hasPhoto = before.hasPhoto;
+      photoRestore(rec, before);
       db.blocked = before.blocked;
       releasePhotoHold(rec.id);
       return new HttpResponse(JSON.stringify({ reason }), { status: reason === "full" ? 507 : 403 });
     }
+    return HttpResponse.json({ ok: true, ...(replace ? { before: photoSnap(before) } : {}) });
+  }),
+  // 사진 빼기(F23-e) — 지금 사진을 이전 칸으로 옮기고 「이 기기에서 뺌」 표시를 세운다. 서버 · hasPhoto 는 그대로
+  http.post("/api/visits/:id/photo/remove", async ({ params }) => {
+    const rec = db.visits.find((v) => v.id === (params.id === "default" ? "v1" : params.id));
+    if (!rec) return new HttpResponse(null, { status: 404 });
+    if (!rec.photo) return new HttpResponse(null, { status: 409 });
+    const before = photoSnap(rec);
+    rec.photoPrev = rec.photo;
+    rec.photo = undefined;
+    rec.photoRemoved = true;
+    touch();
+    if (saveState.failure) {
+      photoRestore(rec, before);
+      return new HttpResponse(null, { status: 500 });
+    }
+    return HttpResponse.json({ ok: true, before });
+  }),
+  // 이전 사진 되살리기(F23-e) — 큰 사진이 있으면 이전 ↔ 지금 맞바꿈 · 없으면(뺌 표시로 접힌 방문) 이전 사진을 다시 넣고 표시를 지운다
+  http.post("/api/visits/:id/photo/restore", async ({ params }) => {
+    const rec = db.visits.find((v) => v.id === (params.id === "default" ? "v1" : params.id));
+    if (!rec) return new HttpResponse(null, { status: 404 });
+    if (!rec.photoPrev) return new HttpResponse(null, { status: 409 });
+    const before = photoSnap(rec);
+    const back = rec.photoPrev;
+    rec.photoPrev = rec.photo;
+    if (!rec.photo) delete rec.photoPrev;
+    rec.photo = back;
+    rec.hasPhoto = true;
+    delete rec.photoRemoved;
+    touch();
+    if (saveState.failure) {
+      photoRestore(rec, before);
+      return new HttpResponse(null, { status: 500 });
+    }
+    return HttpResponse.json({ ok: true, photo: back, wasEmpty: !before.photo, before });
+  }),
+  // 토스트 되돌리기(F23-e) — 파일 · 표시 · 이전 사진 칸을 동작 전 모습으로 함께 돌린다
+  http.put("/api/visits/:id/photo/state", async ({ params, request }) => {
+    const rec = db.visits.find((v) => v.id === (params.id === "default" ? "v1" : params.id));
+    if (!rec) return new HttpResponse(null, { status: 404 });
+    const { snap } = (await request.json()) as { snap: PhotoSnap };
+    photoRestore(rec, snap);
+    releasePhotoHold(rec.id);
+    touch();
     return HttpResponse.json({ ok: true });
   }),
   // 되돌리기 — 파일을 이 기기에서 지운다. 표시는 값이 아니라 넣기 직전에 보이던 갈래로: 직전이 ① no-photo 면 거짓(값이 없었어도) · ② unavailable 이면 참 그대로
   http.delete("/api/visits/:id/photo", async ({ params, request }) => {
     const rec = db.visits.find((v) => v.id === (params.id === "default" ? "v1" : params.id));
     if (!rec) return new HttpResponse(null, { status: 404 });
-    const { before } = (await request.json().catch(() => ({ before: "none" }))) as { before?: "none" | "unavailable" };
+    const { before } = (await request.json().catch(() => ({ before: "none" }))) as { before?: "none" | "unavailable" | "removed" };
     rec.photo = undefined;
-    rec.hasPhoto = before === "unavailable";
+    // 직전이 뺌 표시로 접힌 모양이었으면 표시를 다시 세우고 hasPhoto 는 그대로 둔다(F23-d · 연쇄)
+    if (before === "removed") rec.photoRemoved = true;
+    else rec.hasPhoto = before === "unavailable";
     releasePhotoHold(rec.id);
     touch();
     return HttpResponse.json({ ok: true });

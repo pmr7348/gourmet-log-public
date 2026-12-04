@@ -1340,3 +1340,96 @@
 - 자체 확인(참고): 없음
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(114/114) · capture PASS (400/400장 · 코드 해시 sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e)
 - 재작업: 0
+
+## 작은 정리 I 묶음 — 코드 변경 없음 · content.json notes 변경으로 재캡처
+- 변경: `src/` 는 고치지 않음. content.json 의 notes 4개(revisit-notification.unrated.rate-good · rate-so-so · rate-bad · expand-hint, 값 변경 없음)와 design-rules.md 숫자 한 줄이 바뀌어(G3 재승인) 코드 해시만 달라짐 → 캡처를 다시 뜸
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 게이트: lint-tokens PASS (7/7) · lint-code-copy PASS · check-coverage PASS (114/114 · 8/8) · capture PASS (400/400장 · 코드 해시 sha256:9303a1cae782fbb1c61b2202dc10aed50fd1747ebedfb10840bc425fbdd1c993)
+- 재작업: 0
+
+## 라운드 · 2026-12-05 · F23-e 방문 상세 사진 바꾸기 · 빼기 · 이전 사진 되살리기 (처음 구현)
+- 화면: visit-detail 변경 · 화면×필수 상태 115칸(새 상태 `photo-replace-failed` 1칸 더함 · routes.json 115줄 · 겹침 91개) · Custom 변경 없음
+- 설치: 없음
+- 바꾼 파일: `src/screens/visit-detail/PhotoArea.tsx` · `Reader.tsx` · `src/lib/addPhoto.ts` · `types.ts` · `merge.ts` · `src/mocks/handlers.ts` · `scenarios.ts` · `data/db.ts` · `data/vault.ts` · `src/styles/app.css` · `src/ui/icons.tsx`(svgs.imageOff · svgs.undo 신설) · `design/04-build/routes.json`
+- 구현 요약
+  - 데이터(이 기기 저장소에만): `VisitRec.photoRemoved`(뺌 표시) · `photoPrev`(이전 사진 1장) — 서버 · hasPhoto · 지문(contentHash) · toRemote 에 안 들어감. 합치기(`mergeInto` · 가져오기 `vault` 덮어쓰기)가 이 두 값을 지킴. 방문 지우기 · 이 기기 기록 지우기 · 전체 삭제는 기록 통째로 지워 함께 지워짐
+  - 판정: 응답이 `photo`(ⓐ) · `photoRemoved`(ⓑ) · `hasPhoto`(ⓒ) · `hasPrevPhoto` 를 주고 화면은 응답만 본다(ⓐ 큰 사진 → ⓑ 접힌 no-photo 설명 없음 → ⓒ photo-unavailable → ⓓ no-photo)
+  - API: `POST /api/visits/:id/photo {photo, replace}` (바꾸기=지금 사진을 이전 칸으로 · 넣기=뺌 표시 지움 · 저장 실패면 네 값 모두 되돌려 칸이 비지 않음) · `POST …/photo/remove` · `POST …/photo/restore`(큰 사진이면 맞바꿈 · 접힌 방문이면 다시 넣고 표시 지움 · 이전 칸 비움) · `PUT …/photo/state`(토스트 되돌리기 — 파일 · 표시 · 이전 칸을 동작 전 모습으로) · 기존 `DELETE …/photo` 는 `before: "removed"`(F23-d 연쇄 — 표시를 다시 세우고 hasPhoto 는 그대로) 추가
+  - 식당 · 날짜 · 시각 · timeSource 는 어느 동작도 건드리지 않음(handlers 에서 사진 네 값만 바꿈)
+  - 더 보기: 고치기 · 식당 바꾸기 → ─ → 바꾸기 · 빼기 · 되살리기 → ─ → 지우기. 시트를 여는 순간 `PhotoArea` 가 `menu()` 로 읽어 줄을 정함(큰 사진이면 바꾸기 · 빼기 · 이전 사진 있고 실패 줄이 없으면 되살리기 · 뺌 표시로 접힌 방문은 이전 사진 있을 때 되살리기만 · 줄이 하나도 없으면 선 없음). 여섯 줄 앞 아이콘은 모두 `Ico x5`(`MenuIcon`) · 지우기만 fg-critical
+  - 바꾸기/되살리기(맞바꿈): 새 그림 `Image.decode` 뒤 같은 칸 위 한 겹(`.photo-cross`)을 투명도 0→1 d3 easing(움직임 줄이기 d2) → 겹을 떼고 → d2 뒤 토스트. 실패 줄이 서 있었으면 같은 시작에 그 줄이 d4 exit 로 나감(토스트는 그 뒤 d2)
+  - 빼기: 저장 즉시 · 접힘은 시트 닫힘 d4 뒤 시작 · 17-6 ⑤ 접힘과 같은 값 · 토스트는 접힘 끝 + d2. 되살리기(접힌 방문)는 시트 d4 뒤 펼침. 토스트 되돌리기는 토스트를 먼저 내린 뒤(SEED d2 + 100ms) 맞바꿈=교차 페이드 · 빼기의 되돌리기=펼침 · 접힌 방문 되살리기의 되돌리기=접힘
+  - `photo-replace-failed`: 큰 사진 칸 묶음 안 `ReplaceFailRow`(사진 슬롯 아래). 높이는 grid-template-rows 0fr↔1fr d4 enter/exit · 투명도 d3 easing/d2 exit · 파일 문제는 「다시 고르기」(눌림 48) · 저장 문제는 글만 · 초점은 파일 문제=다시 고르기 · 저장 문제=more-button · 화면 안에 완전히 안 보이면 줄 윗면이 바 아랫면 + x3 에 오도록 d5 로 스크롤
+  - 상단 바 기준: `setAreaEl` 을 사진 슬롯(`.photo-area__slot`, `visit-photo` 칸)에만 걸어 실패 줄이 든 묶음이 아님(17-11 ③)
+  - 캡처 단추 `photo-sample-pick`: 시트가 없을 땐 화면 모서리 1px(기존) · 안내 시트가 뜨면 바깥 단추는 빠지고 같은 testid 단추가 시트 안 모서리 1px 에 서며 누르면 시트를 닫고 고른 것으로 침(display:none · visibility:hidden 아님 · 투명 · 실제 서비스에는 없음 — 시나리오 응답에 `photoSample` 이 있을 때만)
+  - 시나리오: `default` · `rated` · `rated-with-reasons` 는 이전 사진 있음(fx `no-previous-photo` 는 없음) · `no-photo` fx `removed-on-device`(hasPhoto 참 + 뺌 표시) · `removed-with-previous`(+ 이전 사진) · `photo-replace-failed`(fx 없음 `unreadable` · `storage-full`)
+- fix-list: 해당 없음(처음 구현)
+- 증거(`design/04-build/evidence/f23e--*`, 390·360 둘 다 · after 만 — 처음 구현이라 before 없음)
+  - ⓐ 더 보기 시트(`f23e--visit-detail--default--more-sheet@…`): 순서 edit · change-place · replace-photo · remove-photo · restore-photo · delete · 줄 높이 모두 52(≥ 44 · 어림 48 과 다름 — 아래 「계약과 다르게」) · 줄 왼쪽 x 16 · 아이콘 렌더 여섯 줄 모두 20×20 · 글자 · 아이콘 색 새 세 줄 rgb(34,32,28)(fg-neutral) · 지우기만 rgb(190,18,60)
+  - ⓒ 구분선: 두 개 · 폭 358 · x 16 ~ 374(줄 · 본문 오른쪽 선과 같음) · 높이 1 · 같은 묶음 줄 사이 4 · 묶음 사이 4+1+4=9 (390: 고치기~식당 바꾸기 542−538=4 · 식당 바꾸기 아랫면 594 → 선 598 → 바꾸기 603). 사진 묶음 줄이 없는 시트(no-photo · photo-unavailable 더 보기)는 선 0개(`f23e--visit-detail--no-photo--more-sheet@…` · `…photo-unavailable--more-sheet@…` · 줄은 고치기 · 식당 바꾸기 · 지우기)
+  - ⓔ 시트 높이: 가장 큰 모양(큰 사진 + 이전 사진, 줄 6) 390×844 = 436(51.7%, 상한 464) · 360×800 = 436(54.5%, 상한 440) · 이전 사진 없음 380 · no-photo + 이전 사진 324(참고 스크립트) · 기존 3줄 258
+  - ⓕ `f23e--visit-detail--photo-replace-failed@mobile`: 큰 사진 칸 388×291(4:3) · 사진 아랫면 291 → 글 윗면 303 = 12 · 글 아랫면 322 → 「다시 고르기」 눌림 상자 윗면 330 = 8 · 눌림 상자 48 · 보이는 버튼 36(폭 122.9) · 눌림 상자 아랫면 378 → 방문 배지 윗면 390 = 12 · 글 · 버튼 왼쪽 x 17(본문 왼쪽 선) · 글 한 줄 · 글 색 rgb(190,18,60). `@mobile-min`: 칸 358×223.8(16:10) · 12 · 8 · 12 동일 · 글 한 줄. 저장 문제(`fx=storage-full`, 참고 스크립트): 390 글 두 줄 · 사진 → 글 12 · 글 아랫면 → 배지 20 · 360 은 글 **세 줄**(아래 반송)
+  - ⓖ 한 줄에 행동 하나: 저장 문제에 `photo-replace-retry` 없음(참고 스크립트) · 실패 줄이 서면 `restore-photo-menu-item` 없음(`f23e--visit-detail--photo-replace-failed--more-sheet@…`: 줄 edit · change-place · replace-photo · remove-photo · delete, 시트 380)
+  - ⓗ 교차 페이드(참고 스크립트 프레임 기록): 위 겹 투명도 0 → 0.04(60ms) → 0.77(120ms) → 1(180ms) · 겹이 떨어진 뒤 토스트 약 250~300ms · 실패 줄이 있을 때 줄 높이 85.6 → 56.6 → 20.8 → 사라짐(투명도 0.94 → 0 → 0) 이 교차 페이드와 같은 시작
+  - ⓘ 빼기(참고): 누른 뒤 약 100~200ms 지나 시트가 닫히고 접힘 시작 → 접힘 끝(약 400ms)에 사진 칸 사라짐 · 토스트 약 500ms · 끝난 모양 = 사진 추가 하나(설명 줄 없음)
+  - ⓙ 되돌리기(참고): 교체 되돌리기 → 원래 사진(naengmyeon)이 돌아옴 · 빼기 뒤 「이전 사진 되살리기」→ 사진 펼침 · 그 되돌리기 → 다시 접힘 · F23-d 연쇄: `fx=removed-on-device` 에서 넣었다 되돌리면 설명 줄 없이 접힘(뺌 표시 다시 섬)
+  - 겹침 4종 캡처 경로(measure): `photo-replace-sheet` · `photo-replaced-toast` · `photo-removed-toast` · `photo-restored-toast` 모두 PASS(`f23e--visit-detail--default--…@mobile · @mobile-min`)
+  - 보이는 조건(보조 스크립트 · 참고): default(이전 있음) 줄 6 · `no-previous-photo` 줄 5(되살리기 없음) · no-photo 줄 3 · `removed-with-previous` 줄 4(되살리기만 · 선 2) · `removed-on-device` · photo-unavailable 줄 3 · photo-replace-failed 줄 5(되살리기 없음)
+- 같은 원인: fix-list 가 아니라 해당 없음
+- 검사 때문에 바꾼 값: `PhotoArea.tsx` 교차 페이드 위 겹의 `alt=""`(빈 문자열 직접 입력) → `alt` 생략(기본 빈 값) · eslint `no-restricted-syntax`(사람이 읽는 속성의 문구는 content.json 키로만) · 값은 그대로
+- 반송·질문:
+  - ux-writer: `screens.visit-detail.photo-replace-failed.photo-replace-failed-full`(「저장 공간이 부족해 사진을 바꾸지 못했어요. 이 기기에서 다른 파일을 정리한 뒤 다시 바꿔 주세요」) 가 360×800(본문 폭 328)에서 **세 줄**이다(390 은 두 줄). 규칙 17-11 ③ 은 「390 · 360 모두 최대 두 줄」 — 문구를 줄이거나(예: 한 문장으로) 규칙을 풀어야 한다. `…photo-replace-failed-blocked` 도 길이가 비슷해 같은 점검이 필요하다(캡처 대상은 아님: 계약 fx 는 `unreadable` · `storage-full` 둘). 코드에서 줄이지 않았다
+  - rules-builder(확인): 규칙 17-11 ① 의 「줄 높이 48 · 시트 ≈ 414」는 어림이다. SEED `ActionButton large` 가 최소 높이를 52 로 만들어 기존 세 줄도 이미 52(시트 258) — 새 세 줄도 같은 부품이라 52 이고 시트는 가장 큰 모양 436(≤ 55% 는 지킴). 줄을 48 로 줄이려면 기존 세 줄도 함께 줄여야 해서 하지 않았다
+- 계약 · 규칙과 다르게 한 곳
+  - 줄 높이 52(위) · 안내 시트로 이어질 때 「어둠을 한 겹으로 이어 쓰기」는 구현하지 않음(더 보기 시트가 닫히고 d2 뒤 안내 시트가 열려 어둠이 한 번 꺼졌다 켜짐 — 기존 지우기 → 확인 창 전환과 같은 방식)
+  - 교차 페이드·빼기 모션은 코드에서 SEED 시간 토큰(d2~d5)을 읽어 쓰나 프레임 단위 검수는 참고 스크립트 값뿐(measure 는 정지 상태만 잼)
+- 자체 확인(참고): 캡처 `visit-detail--default--photo-replace-sheet` · `photo-removed-toast` · `photo-replace-failed` 를 눈으로 봄 — 시트 줄 · 선 · 아이콘이 한 줄씩 같은 모양이고, 실패 줄이 사진 바로 아래에 서며 토스트는 한 줄. 완료 근거 아님
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(115/115칸 · 겹침 91/91) · capture PASS (412/412장 · 겹침 182/182 · 코드 해시 sha256:c0419bcab0bea9a2abbb02facfad262ff25923e8f88e3afd2503490a7af7fd73)
+- 재작업: 1(eslint alt 한 줄)
+
+## 라운드 · 2026-12-05 · F23-e 반송 반영 재캡처 (src 변경 없음)
+- 화면: 해당 없음(재측정·재캡처) · 화면×필수 상태 115칸 · Custom 0개 신규
+- 설치: 없음
+- fix-list: 해당 없음 (ux-writer 반송 반영 · G3 재승인 2026-12-05T00:42:12 sha256:f8029bcf…)
+- 증거(`design/04-build/evidence/f23e-r2-*`, 390 · 360 · after 만, 주소 fx 는 routes.json 줄을 잠깐 바꿔 재고 원래대로 되돌림 — cmp 같음)
+  - 글 한 줄 높이 19 → 두 줄 38. 모두 최대 두 줄
+  - photo-replace-failed 기본(unreadable): 글 h19 · 사진 → 글 12 · 글 → 눌림 상자 8 · 버튼 36(눌림 48) · 눌림 상자 → 배지 12 (390 · 360 동일)
+  - photo-replace-failed `fx=storage-full`: 글 h38(두 줄) · 사진 → 글 12 · 글 → 배지 20 (390 · 360 동일)
+  - photo-add-failed `fx=storage-full` · `fx=from-unavailable-blocked`: 글 h38(두 줄) · 390 폭 356 · 360 폭 326
+  - replace blocked: 계약에 fixture 없음(fx 는 unreadable · storage-full 뿐) — 재지 못함
+- 같은 원인: 해당 없음
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음 (replace-blocked 픽스처가 필요하면 structure-builder 계약 추가 결정)
+- 자체 확인(참고): 없음
+- 게이트: tsc 0 · build 0(아래 보고 참조) · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (412장 · 코드 해시 sha256:b73a347ca5b128bd07fb71691b6dac3de08e4bc442bd655a05f857deec1c8cb0)
+- 재작업: 0
+
+## 라운드 · 2026-12-05 · 작은 정리 J 묶음 (어둠 한 겹 이어 쓰기 · blocked 픽스처 · 바꾸기 견본)
+- 화면: visit-detail 변경 · 화면×필수 상태 115칸(routes.json 115줄 그대로 — 픽스처 fx 는 줄이 아님) · Custom 변경 없음
+- 설치: 없음
+- 어둠 이어 쓰기(6-5 · 17-11 ②): ① 더 보기 시트 → 지우기 확인 창 ② 더 보기 시트 → 사진 안내 시트. 방법 = 앞 시트 어둠은 닫히는 동안 같은 진하기로 붙들기(`data-scrim-handoff="hold"` · 길이 d4) → 새 겹침이 서는 순간(d2 뒤) 그 어둠 숨김(`gone`) · 새 겹침 어둠은 `data-scrim-inherit` 로 나타남 모션을 건너뛰고 처음부터 정지값. 속성은 이 두 전환에서만 붙고 닫히면 풀려 다른 시트 · 확인 창 기본 동작은 그대로. 앞 시트 본체는 지금까지처럼 누른 즉시 내려가기 시작하고 새 겹침이 d2 뒤 선다(6-5 문구 「앞 겹침이 반쯤 내려간 뒤 d2」 기준 — 요청문의 「d2 뒤 내려가기 시작」과 다르면 알려 주세요)
+- 증거(어둠 프레임 기록 · 390 · 보조 스크립트 `design/04-build/evidence/tools/scrim-frames.mjs`): `evidence/j-scrim--{more-to-delete | more-to-photo-sheet}[@reduced]--{before|after}.json`
+  - more-to-delete: 전 최소 투명도 0.475 · 동시 어둠 최대 2(2개 프레임 5) → 후 1 · 1 · 0 프레임 없음
+  - more-to-photo-sheet: 전 0.474 · 최대 2(7프레임) → 후 1 · 1
+  - reduced: 지우기 전 0(꺼짐 1프레임) → 후 1 · 1 / 안내 시트 전 0.24 → 후 1 · 1
+- fx=storage-blocked: scenarios.ts `REPLACE_FAILED_FX`(storage-full → full · storage-blocked → blocked). measure(routes.json url 에 fx 를 잠깐 붙여 재고 되돌림) `evidence/j-blocked--visit-detail--photo-replace-failed@{mobile | mobile-min}--after.json`: 390 글 폭 356 · 높이 38(두 줄) · 사진→글 12 · 글→이름 묶음 20 / 360 폭 326 · 높이 38(두 줄) · 12 · 20. 두 줄 이내라 반송 없음
+- 바꾸기 견본: PHOTO_SAMPLE naengmyeon → tteokbokki(큰 사진 v1 은 naengmyeon). no-photo · photo-unavailable 견본도 같은 상수라 함께 바뀜(이 둘의 큰 사진 칸은 비어 겹침 없음)
+- 같은 전환 있는 다른 화면: 없음 (찾은 방법: `set…(false)` 뒤 timer · 다른 겹침 여는 코드 Grep — 더 보기 → 식당 바꾸기는 겹침이 아니라 화면 이동)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음 (SEED 기본 어둠 맞춤은 6-5 가 허용)
+- 자체 확인(참고): 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (412장 · 코드 해시 sha256:d771eaec88c68d8c6363cea3cb58d8276bc4267f47d0f6e58913aba3adf2c920)
+- 재작업: 0
+
+## 라운드 · 2026-12-05 · polish-j 2 (review.json pj-01 Minor)
+- 화면: 변경 없음 · 화면×필수 상태 칸 변경 없음 · Custom 0개 구현
+- 설치: 없음
+- 증거: pj01 → evidence/pj01--visit-detail--default--photo-replaced-toast@mobile--after.json · @mobile-min--after.json (토스트 result-toast 1개 · 시트 `photo-device-only-sheet` 0개 · 어둠 `[data-scrim-inherit]` 0개 — measure 가 "걸린 요소 없음"으로 보고). 수정 전 값은 audit 증거 pj-a2--…--audit.json (시트·어둠 남음)
+- 같은 원인: pj-01 → 안내 시트가 서기 전(d2 타이머) 시트 밖 캡처 전용 단추가 눌림 · 함께 고침: 없음 · 다른 겹침(photo-added-toast 등)은 바꾸기 대기(replaceWait)를 거치지 않아 같은 문제 없음 (routes.json 열기 단계 · PhotoArea.tsx 대조)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 캡처 스크립트의 마우스 이동(손잡이 hover 색)은 플러그인 capture.mjs 설정이라 이 에이전트 편집 범위 밖 — 코디네이터 몫으로 남김(앱 hover 스타일은 그대로)
+- 자체 확인(참고): photo-replaced-toast@mobile 캡처에서 시트·어둠 없음, 큰 사진 떡볶이, 토스트 한 줄(사진을 바꿨어요 · 되돌리기) 확인
+- 변경 파일: src/screens/visit-detail/PhotoArea.tsx (replaceWait 상태 · 바꾸기 대기 중 시트 밖 photo-sample-pick 을 그리지 않음)
+- 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS 9/9 · 코드 해시 sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418
+- 재작업: 0

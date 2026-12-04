@@ -1,5 +1,6 @@
-import { ActionButton, Badge, BottomSheet, Box, Callout, Chip, HStack, PrefixIcon, SuffixIcon, Text, VStack } from "@seed-design/react";
+import { ActionButton, Badge, BottomSheet, Box, Callout, Chip, Divider, HStack, PrefixIcon, SuffixIcon, Text, VStack } from "@seed-design/react";
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { ReceiptTable } from "../../components/custom/ReceiptTable/index.tsx";
 import { VisitCard } from "../../components/custom/VisitCard/index.tsx";
 import { api } from "../../lib/api.ts";
@@ -18,8 +19,9 @@ import { Sentences } from "../../ui/Copy.tsx";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
 import { Ico, svgs } from "../../ui/icons.tsx";
 import { MonthHeader, groupByMonth, nthLabel, summaryOf } from "../../ui/lists.tsx";
+import { tokenMs } from "../../lib/tokenMs.ts";
 import { PhotoArea } from "./PhotoArea.tsx";
-import type { PhotoInit } from "./PhotoArea.tsx";
+import type { PhotoApi, PhotoInit, PhotoMenu } from "./PhotoArea.tsx";
 import { ReasonChips } from "./ReasonChips.tsx";
 import { exportWithToast, flushQueuedToast, queueResultToast, showResultToast } from "../../ui/ResultToast.tsx";
 
@@ -34,7 +36,25 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
   // 도장은 한 화면 2곳까지 (design-rules 7) — 이력 앞 두 곳만 도장, 나머지는 글자
   const sealIds = new Set(history.filter((h) => nthLabel(h)).slice(0, 2).map((h) => h.id));
   const [more, setMore] = useState(false);
+  // 사진 자리가 더 보기의 사진 줄을 정한다 — 시트를 여는 순간 읽고, 열려 있는 동안 줄이 바뀌지 않는다 (17-11 ①)
+  const photoApi = useRef<PhotoApi | null>(null);
+  const [menu, setMenu] = useState<PhotoMenu>({ big: false, restore: false });
+  // 겹침 바꿔 띄우기(6-5) — 더 보기 시트의 어둠을 끄지 않고 새 겹침이 이어받는다. hold = 내려가는 동안 같은 진하기로 붙들기 · gone = 새 겹침이 서는 순간 이 어둠을 숨긴다(동시에 하나)
+  const [handoff, setHandoff] = useState<"hold" | "gone" | null>(null);
+  const holdScrim = () => {
+    setHandoff("hold");
+    window.setTimeout(() => setHandoff(null), tokenMs("--seed-duration-d2") + tokenMs("--seed-duration-d4") + 200);
+  };
+  const openMore = () => {
+    setHandoff(null);
+    setMenu(photoApi.current?.menu() ?? { big: false, restore: false });
+    setMore(true);
+  };
   const [del, setDel] = useState(false);
+  const [delInherit, setDelInherit] = useState(false);
+  useEffect(() => {
+    if (!del) setDelInherit(false);
+  }, [del]);
   const [photoEl, setPhotoEl] = useState<HTMLElement | null>(null);
   // 이 기기에 보여 줄 사진이 없으면 사진 자리는 접히고 상단 바는 처음부터 ③ 모양이다 (17-6 ①②) — 사진을 넣고 되돌릴 때 PhotoArea 가 알려 준다
   const [folded, setFolded] = useState(!visit.photo);
@@ -166,10 +186,10 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
         photoEl={photoEl}
         folded={folded}
         nameEl={nameEl}
-        right={init.blocked ? null : <TopIconButton svg={svgs.more} label={tx("more-button")} testId="more-button" onPress={() => setMore(true)} />}
+        right={init.blocked ? null : <TopIconButton svg={svgs.more} label={tx("more-button")} testId="more-button" onPress={openMore} />}
       />
       {/* 사진은 화면 맨 위에서 시작하고 상단 바가 그 위에 겹친다 (13-14 ④). 이 기기에 보여 줄 사진이 없으면 큰 칸 없이 접힌 자리 + 「사진 추가」 (17-6) */}
-      <PhotoArea visit={visit} init={init} placeName={placeName} reload={reload} setAreaEl={setPhotoEl} onFolded={setFolded} />
+      <PhotoArea visit={visit} init={init} placeName={placeName} reload={reload} setAreaEl={setPhotoEl} onFolded={setFolded} apiRef={photoApi} />
 
       {/* 제목 묶음 — 배지 · 상호 · 일시 · (평가) */}
       <VStack gap="x2" paddingX="spacingX.globalGutter" style={{ paddingTop: "var(--seed-dimension-x5)" }}>
@@ -371,7 +391,7 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
       {/* 더 보기 시트 */}
       <BottomSheet.Root open={more} onOpenChange={setMore}>
         <BottomSheet.Positioner>
-          <BottomSheet.Backdrop />
+          <BottomSheet.Backdrop data-scrim-handoff={handoff ?? undefined} />
           <BottomSheet.Content data-testid="more-sheet">
             <BottomSheet.Handle />
             <BottomSheet.Header>
@@ -380,16 +400,41 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
             <BottomSheet.Body>
               <VStack gap="x1" style={{ paddingTop: "var(--seed-dimension-x2)", paddingBottom: "var(--seed-dimension-x4)" }}>
                 <ActionButton variant="ghost" size="large" data-testid="edit-menu-item" onClick={() => { setMore(false); onEdit(); }} style={sheetItem}>
-                  <PrefixIcon svg={svgs.edit} />
+                  <MenuIcon svg={svgs.edit} />
                   {tx("edit-menu-item")}
                 </ActionButton>
                 {unmatched ? null : (
                   <ActionButton variant="ghost" size="large" data-testid="change-place-menu-item" onClick={() => { setMore(false); openPlacePicker(); }} style={sheetItem}>
-                    <PrefixIcon svg={svgs.pin} />
+                    <MenuIcon svg={svgs.pin} />
                     {t(`${k}.default.change-place-menu-item`)}
                   </ActionButton>
                 )}
-                <ActionButton variant="ghost" size="large" data-testid="delete-menu-item" onClick={() => { setMore(false); window.setTimeout(() => setDel(true), 100); }} style={sheetItem}>
+                {menu.big || menu.restore ? <Divider data-testid="more-sheet-photo-divider-top" /> : null}
+                {menu.big ? (
+                  <>
+                    <ActionButton variant="ghost" size="large" data-testid="replace-photo-menu-item" onClick={() => { setMore(false); if (photoApi.current?.replace(() => setHandoff("gone"))) holdScrim(); }} style={sheetItem}>
+                      <MenuIcon svg={svgs.image} />
+                      {tx("replace-photo-menu-item")}
+                    </ActionButton>
+                    <ActionButton variant="ghost" size="large" data-testid="remove-photo-menu-item" onClick={() => { setMore(false); photoApi.current?.remove(); }} style={sheetItem}>
+                      <MenuIcon svg={svgs.imageOff} />
+                      {tx("remove-photo-menu-item")}
+                    </ActionButton>
+                  </>
+                ) : null}
+                {menu.restore ? (
+                  <ActionButton variant="ghost" size="large" data-testid="restore-photo-menu-item" onClick={() => { setMore(false); photoApi.current?.restore(); }} style={sheetItem}>
+                    <MenuIcon svg={svgs.undo} />
+                    {tx("restore-photo-menu-item")}
+                  </ActionButton>
+                ) : null}
+                {menu.big || menu.restore ? <Divider data-testid="more-sheet-photo-divider-bottom" /> : null}
+                <ActionButton variant="ghost" size="large" data-testid="delete-menu-item" onClick={() => {
+                    setMore(false);
+                    holdScrim();
+                    setDelInherit(true);
+                    window.setTimeout(() => { setHandoff("gone"); setDel(true); }, tokenMs("--seed-duration-d2"));
+                  }} style={sheetItem}>
                   <Ico svg={svgs.trash} size="x5" color="fg.critical" />
                   <span style={{ color: "var(--seed-color-fg-critical)" }}>{tx("delete-menu-item")}</span>
                 </ActionButton>
@@ -401,6 +446,7 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
 
       <ConfirmDialog
         open={del}
+        scrimInherit={delInherit}
         onOpenChange={setDel}
         testId="delete-dialog"
         destructive
@@ -427,4 +473,6 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
   );
 }
 
+/** 더 보기 여섯 줄의 앞 아이콘 — 한 크기(--seed-dimension-x5) · 먹(fg-neutral). 지우기만 위험색(13-2) */
+const MenuIcon = ({ svg }: { svg: ReactNode }) => <Ico svg={svg} size="x5" color="fg.neutral" />;
 const sheetItem = { width: "100%", justifyContent: "flex-start", paddingInline: 0, minHeight: "var(--seed-dimension-x12)" } as const;

@@ -967,7 +967,7 @@
           "kind": "seed",
           "internal": {
             "source": "ds-spec",
-            "note": "사진 자리 보조 행동 add-photo-row · photo-add-retry = neutralOutline small(보이는 높이 x9) · 안내 시트 photo-device-only-ok brandSolid large / -close ghost medium (17-6)"
+            "note": "사진 자리 보조 행동 add-photo-row · photo-add-retry = neutralOutline small(보이는 높이 x9) · 안내 시트 photo-device-only-ok brandSolid large / -close ghost medium (17-6) · 사진 바꾸기 실패 줄의 photo-replace-retry = 같은 neutralOutline small(17-11 ③)"
           }
         },
         "PhotoSlot": {
@@ -1157,6 +1157,12 @@
           "internal": {
             "source": "ds-spec"
           }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
         }
       },
       "uncataloged": [
@@ -1239,6 +1245,46 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (F23 · 2026-12-03)"
+        },
+        {
+          "decision": "더 보기 시트의 사진 묶음(바꾸기 · 빼기 · 되살리기) 위아래에 구분선(Divider) 각 1줄",
+          "value": "--seed-color-stroke-neutral-muted · --seed-dimension-x1",
+          "reason": "여섯 줄이 한 목록으로 이어져 사진 줄이 어느 대상의 행동인지 한눈에 갈리지 않는다. 묶음(고치기·식당 바꾸기 / 사진 / 지우기)을 근접 + 얇은 선으로 가른다. 사진 줄이 없는 시트는 기존 그대로(선 없음)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (F23-e · 대안: 구분선 없이 줄 순서만)"
+        },
+        {
+          "decision": "새 선 아이콘 2개 — svgs.imageOff(사진 빼기) · svgs.undo(이전 사진 되살리기), 사진 바꾸기는 기존 svgs.image",
+          "value": "--seed-color-fg-neutral · --seed-dimension-x5",
+          "reason": "시트의 기존 세 줄이 모두 앞 아이콘을 가지므로 새 세 줄도 가진다. 빼기에 휴지통을 쓰면 지우기(위험색)와 헷갈려 쓰지 않는다. 선 굵기 1.25 · 24 격자의 기록장 선 아이콘 체계에 두 개를 더한다(SEED 아이콘 아님)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (F23-e)"
+        },
+        {
+          "decision": "사진 바꾸기 성공 = 같은 칸 안 교차 페이드 d3, 토스트는 끝 + 약 100ms / 빼기 = 시트가 닫힌 뒤 접힘(17-6 ⑤ 접힘 문법)",
+          "value": "--seed-duration-d2 · --seed-duration-d3 · --seed-duration-d4 · --seed-timing-function-easing · --seed-timing-function-exit",
+          "reason": "새 시간 없음. 사진 칸 크기가 그대로라 움직이는 덩어리 없이 투명도 하나만 바뀌고, 빼기는 시트 d4 가 끝난 뒤 사진 높이 하나만 움직여 한 동작에 덩어리 하나(6-11)를 지킨다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (F23-e)"
+        },
+        {
+          "decision": "실패 줄(photo-replace-failed-note) 위치: 큰 사진 바로 아래 x3, 다시 고르기 아래 x3(없으면 x5)",
+          "value": "--seed-dimension-x3 · --seed-dimension-x2 · --seed-dimension-x5",
+          "reason": "사진을 가린 채 칸을 바꾸지 않고 사진 바로 아래에 붙여 사진의 일로 읽히게 한다(근접). photo-add-failed 의 글 ↔ 버튼 x2 · 이름 묶음 x3 와 같은 값",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (F23-e)"
+        },
+        {
+          "decision": "더 보기 시트 어림 높이 상한 = 화면의 55%(360×800 → 440), 가장 큰 모양(큰 사진 + 이전 사진 + 식당 있음) 실측 436(54.5%)",
+          "value": "--seed-dimension-x12 · --seed-dimension-x1",
+          "reason": "줄 둘~셋이 늘어 시트가 커진다. 줄 높이는 실측 52(ActionButton large), 머리 · 핸들 · 안쪽 합 94 는 실측 역산",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (F23-e) — 실측 반영 2026-12-05"
         }
       ],
       "rhythm": {
@@ -1489,6 +1535,50 @@
         "photoSamplePick": {
           "value": "캡처 전용: 1px · 투명 · 모서리 안쪽 · 쌓임 6 · display:none · visibility:hidden 금지 (17-6 ⑧)",
           "source": "prd"
+        },
+        "photoReplaceFailedAbove": {
+          "value": "--seed-dimension-x3",
+          "source": "llm-inferred"
+        },
+        "photoReplaceFailedNoteToRetry": {
+          "value": "--seed-dimension-x2",
+          "source": "llm-inferred"
+        },
+        "photoReplaceFailedRetryToName": {
+          "value": "--seed-dimension-x3",
+          "source": "llm-inferred"
+        },
+        "photoReplaceFailedNoteToName": {
+          "value": "--seed-dimension-x5",
+          "source": "llm-inferred"
+        },
+        "photoReplaceFailedLeft": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "photoReplaceFailedNoteColor": {
+          "value": "--seed-color-fg-critical",
+          "source": "ds-spec"
+        },
+        "photoReplaceRetryTapArea": {
+          "value": "--seed-dimension-x12",
+          "source": "ds-spec"
+        },
+        "moreSheetRow": {
+          "value": "--seed-dimension-x12",
+          "source": "ds-spec"
+        },
+        "moreSheetRowGap": {
+          "value": "--seed-dimension-x1",
+          "source": "ds-spec"
+        },
+        "moreSheetPhotoRowColor": {
+          "value": "--seed-color-fg-neutral",
+          "source": "prd"
+        },
+        "moreSheetDeleteRowColor": {
+          "value": "--seed-color-fg-critical",
+          "source": "ds-spec"
         }
       }
     },

@@ -324,7 +324,7 @@ export async function reconcile(): Promise<"ok" | "expired" | "deleted" | "offli
     }
     const remoteRec = fromRemote(rr);
     if (local.sync === contentHash(local)) {
-      if (contentHash(remoteRec) !== local.sync) visits = visits.map((r) => (r.id === rr.id ? { ...remoteRec, photo: local.photo, loc: local.loc, elsewhere: local.elsewhere, ...(orPhoto(remoteRec.hasPhoto, local.hasPhoto) ? { hasPhoto: true } : {}) } : r));
+      if (contentHash(remoteRec) !== local.sync) visits = visits.map((r) => (r.id === rr.id ? { ...remoteRec, photo: local.photo, photoRemoved: local.photoRemoved, photoPrev: local.photoPrev, loc: local.loc, elsewhere: local.elsewhere, ...(orPhoto(remoteRec.hasPhoto, local.hasPhoto) ? { hasPhoto: true } : {}) } : r));
     } else {
       const m = mergeInto([remoteRec], [local]);
       visits = visits.map((r) => (r.id === rr.id ? { ...m.records[0], sync: undefined } : r));

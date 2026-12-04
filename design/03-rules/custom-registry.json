@@ -51,7 +51,8 @@
         "visit-detail.unmatched-first-saved",
         "visit-detail.unmatched-kept",
         "receipt.result-for-visit",
-        "receipt.result-row-edit"
+        "receipt.result-row-edit",
+        "visit-detail.photo-replace-failed"
       ]
     },
     {
@@ -93,7 +94,8 @@
         "map.default",
         "home.demo-edited",
         "visit-detail.first-saved",
-        "home.policy-notice"
+        "home.policy-notice",
+        "visit-detail.photo-replace-failed"
       ]
     },
     {
@@ -212,7 +214,8 @@
         "visit-detail.unmatched-kept",
         "visit-detail.editing-no-menu",
         "receipt.result-for-visit",
-        "receipt.result-row-edit"
+        "receipt.result-row-edit",
+        "visit-detail.photo-replace-failed"
       ]
     },
     {
@@ -530,7 +533,8 @@
         "policy-document.notice",
         "visit-detail.no-photo",
         "visit-detail.photo-unavailable",
-        "visit-detail.photo-add-failed"
+        "visit-detail.photo-add-failed",
+        "visit-detail.photo-replace-failed"
       ]
     },
     {

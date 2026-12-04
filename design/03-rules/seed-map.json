@@ -6511,6 +6511,57 @@
           "note": "고치기"
         },
         {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "replace-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.replace-photo-menu-item",
+          "note": "사진 바꾸기 (F23-e · 17-11 ①) — 형제 줄과 같은 부품 · 같은 모양. 글자 · 아이콘 모두 fg-neutral(먹, 위험색 아님). 앞 아이콘 svgs.image. 큰 사진이 보일 때만"
+        },
+        {
+          "element": "remove-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.remove-photo-menu-item",
+          "note": "사진 빼기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral(먹) — 되돌릴 수 있어 지우기의 fg-critical 을 쓰지 않는다. 앞 아이콘 svgs.imageOff(신설 선 아이콘). 큰 사진이 보일 때만"
+        },
+        {
+          "element": "restore-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.restore-photo-menu-item",
+          "note": "이전 사진 되살리기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral. 앞 아이콘 svgs.undo(신설 선 아이콘). 이전 사진이 이 기기에 있을 때만 — 큰 사진이 보이는 읽기 상태와 뺌 표시로 접힌 no-photo, 실패 줄이 서 있는 동안은 없음"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
           "element": "delete-menu-item",
           "kind": "seed",
           "component": "ListItem",
@@ -6652,6 +6703,103 @@
             "--seed-dimension-x5"
           ],
           "note": "바 윗경계 그라데이션 (13-7) — 글자 없음"
+        },
+        {
+          "element": "photo-replaced-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.replaced-toast",
+          "note": "사진 바꾸기 결과 토스트(13-4 한 종류 · 17-11 ④) — 되돌리기 있음 6초 · 교차 페이드 끝 + 약 100ms · testid result-toast"
+        },
+        {
+          "element": "photo-replaced-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 x12 · 토스트를 먼저 내린 뒤 이전 사진으로 교차 페이드"
+        },
+        {
+          "element": "photo-removed-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.removed-toast",
+          "note": "사진 빼기 결과 토스트 — 되돌리기 있음 6초 · 접힘 끝 + 약 100ms"
+        },
+        {
+          "element": "photo-removed-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 x12 · 토스트를 먼저 내린 뒤 큰 사진 펼침(17-6 ⑤)"
+        },
+        {
+          "element": "photo-restored-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.restored-toast",
+          "note": "이전 사진 되살리기 결과 토스트 — 되돌리기 있음 6초 · 맞바꿈이면 교차 페이드 끝 + 약 100ms"
+        },
+        {
+          "element": "photo-restored-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 x12 · 파일 · 표시 · 이전 사진 칸을 되살리기 전 모습으로"
+        },
+        {
+          "element": "photo-op-failed-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.remove-failed-toast",
+          "note": "빼기 · 되살리기 실패(드묾) 한 줄 토스트 — 13-4b 실패 토스트와 같은 모양 · 되돌리기 없음 · 6초 · 현재 모습 그대로. 문구 키 common.photo.remove-failed-toast · common.photo.restore-failed-toast. 계약 testid 없음(캡처 대상 아님)"
         }
       ],
       "auto-decided": [
@@ -7077,6 +7225,57 @@
           "note": "고치기"
         },
         {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "replace-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.replace-photo-menu-item",
+          "note": "사진 바꾸기 (F23-e · 17-11 ①) — 형제 줄과 같은 부품 · 같은 모양. 글자 · 아이콘 모두 fg-neutral(먹, 위험색 아님). 앞 아이콘 svgs.image. 큰 사진이 보일 때만"
+        },
+        {
+          "element": "remove-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.remove-photo-menu-item",
+          "note": "사진 빼기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral(먹) — 되돌릴 수 있어 지우기의 fg-critical 을 쓰지 않는다. 앞 아이콘 svgs.imageOff(신설 선 아이콘). 큰 사진이 보일 때만"
+        },
+        {
+          "element": "restore-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.restore-photo-menu-item",
+          "note": "이전 사진 되살리기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral. 앞 아이콘 svgs.undo(신설 선 아이콘). 이전 사진이 이 기기에 있을 때만 — 큰 사진이 보이는 읽기 상태와 뺌 표시로 접힌 no-photo, 실패 줄이 서 있는 동안은 없음"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
           "element": "delete-menu-item",
           "kind": "seed",
           "component": "ListItem",
@@ -7457,6 +7656,57 @@
           "note": "고치기"
         },
         {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "replace-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.replace-photo-menu-item",
+          "note": "사진 바꾸기 (F23-e · 17-11 ①) — 형제 줄과 같은 부품 · 같은 모양. 글자 · 아이콘 모두 fg-neutral(먹, 위험색 아님). 앞 아이콘 svgs.image. 큰 사진이 보일 때만"
+        },
+        {
+          "element": "remove-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.remove-photo-menu-item",
+          "note": "사진 빼기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral(먹) — 되돌릴 수 있어 지우기의 fg-critical 을 쓰지 않는다. 앞 아이콘 svgs.imageOff(신설 선 아이콘). 큰 사진이 보일 때만"
+        },
+        {
+          "element": "restore-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.restore-photo-menu-item",
+          "note": "이전 사진 되살리기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral. 앞 아이콘 svgs.undo(신설 선 아이콘). 이전 사진이 이 기기에 있을 때만 — 큰 사진이 보이는 읽기 상태와 뺌 표시로 접힌 no-photo, 실패 줄이 서 있는 동안은 없음"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
           "element": "delete-menu-item",
           "kind": "seed",
           "component": "ListItem",
@@ -7746,6 +7996,57 @@
           ],
           "contentKey": "screens.visit-detail.unmatched.edit-menu-item",
           "note": "고치기"
+        },
+        {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "replace-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.replace-photo-menu-item",
+          "note": "사진 바꾸기 (F23-e · 17-11 ①) — 형제 줄과 같은 부품 · 같은 모양. 글자 · 아이콘 모두 fg-neutral(먹, 위험색 아님). 앞 아이콘 svgs.image. 큰 사진이 보일 때만"
+        },
+        {
+          "element": "remove-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.remove-photo-menu-item",
+          "note": "사진 빼기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral(먹) — 되돌릴 수 있어 지우기의 fg-critical 을 쓰지 않는다. 앞 아이콘 svgs.imageOff(신설 선 아이콘). 큰 사진이 보일 때만"
+        },
+        {
+          "element": "restore-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.restore-photo-menu-item",
+          "note": "이전 사진 되살리기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral. 앞 아이콘 svgs.undo(신설 선 아이콘). 이전 사진이 이 기기에 있을 때만 — 큰 사진이 보이는 읽기 상태와 뺌 표시로 접힌 no-photo, 실패 줄이 서 있는 동안은 없음"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
         },
         {
           "element": "delete-menu-item",
@@ -9406,6 +9707,57 @@
           "note": "고치기"
         },
         {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "replace-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.replace-photo-menu-item",
+          "note": "사진 바꾸기 (F23-e · 17-11 ①) — 형제 줄과 같은 부품 · 같은 모양. 글자 · 아이콘 모두 fg-neutral(먹, 위험색 아님). 앞 아이콘 svgs.image. 큰 사진이 보일 때만"
+        },
+        {
+          "element": "remove-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.remove-photo-menu-item",
+          "note": "사진 빼기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral(먹) — 되돌릴 수 있어 지우기의 fg-critical 을 쓰지 않는다. 앞 아이콘 svgs.imageOff(신설 선 아이콘). 큰 사진이 보일 때만"
+        },
+        {
+          "element": "restore-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.restore-photo-menu-item",
+          "note": "이전 사진 되살리기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral. 앞 아이콘 svgs.undo(신설 선 아이콘). 이전 사진이 이 기기에 있을 때만 — 큰 사진이 보이는 읽기 상태와 뺌 표시로 접힌 no-photo, 실패 줄이 서 있는 동안은 없음"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
           "element": "delete-menu-item",
           "kind": "seed",
           "component": "ListItem",
@@ -9715,6 +10067,57 @@
           ],
           "contentKey": "screens.visit-detail.unmatched-kept.edit-menu-item",
           "note": "고치기"
+        },
+        {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "replace-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.replace-photo-menu-item",
+          "note": "사진 바꾸기 (F23-e · 17-11 ①) — 형제 줄과 같은 부품 · 같은 모양. 글자 · 아이콘 모두 fg-neutral(먹, 위험색 아님). 앞 아이콘 svgs.image. 큰 사진이 보일 때만"
+        },
+        {
+          "element": "remove-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.remove-photo-menu-item",
+          "note": "사진 빼기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral(먹) — 되돌릴 수 있어 지우기의 fg-critical 을 쓰지 않는다. 앞 아이콘 svgs.imageOff(신설 선 아이콘). 큰 사진이 보일 때만"
+        },
+        {
+          "element": "restore-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.restore-photo-menu-item",
+          "note": "이전 사진 되살리기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral. 앞 아이콘 svgs.undo(신설 선 아이콘). 이전 사진이 이 기기에 있을 때만 — 큰 사진이 보이는 읽기 상태와 뺌 표시로 접힌 no-photo, 실패 줄이 서 있는 동안은 없음"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
         },
         {
           "element": "delete-menu-item",
@@ -11162,6 +11565,35 @@
           "note": "고치기"
         },
         {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "restore-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.restore-photo-menu-item",
+          "note": "이전 사진 되살리기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral. 앞 아이콘 svgs.undo(신설 선 아이콘). 이전 사진이 이 기기에 있을 때만 — 큰 사진이 보이는 읽기 상태와 뺌 표시로 접힌 no-photo, 실패 줄이 서 있는 동안은 없음"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
           "element": "delete-menu-item",
           "kind": "seed",
           "component": "ListItem",
@@ -11403,6 +11835,33 @@
             "--seed-dimension-x5"
           ],
           "note": "바 윗경계 그라데이션 (13-7) — 글자 없음"
+        },
+        {
+          "element": "photo-restored-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.photo.restored-toast",
+          "note": "no-photo 에서 이전 사진 되살리기 결과 토스트 — 큰 사진 펼침(17-6 ⑤) 끝 + 약 100ms · 되돌리기는 접힘"
+        },
+        {
+          "element": "photo-restored-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 x12"
         }
       ],
       "photo-add-failed": [
@@ -11936,6 +12395,472 @@
           ],
           "contentKey": "common.toast-undo",
           "note": "testid result-toast-undo · 눌림 영역 x12 · 토스트를 먼저 내린 뒤 접힘(6-7 ④)"
+        },
+        {
+          "element": "bottom-bar-fade",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-dimension-x5"
+          ],
+          "note": "바 윗경계 그라데이션 (13-7) — 글자 없음"
+        }
+      ],
+      "photo-replace-failed": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "photo-detail",
+            "left": "back-button",
+            "right": [
+              "more-button"
+            ],
+            "titleFrom": "place-name",
+            "photoElement": "visit-photo",
+            "thresholdBar": "photo-bottom - x14 → photo-bottom (스크롤 연동 ②→③, 6-9)",
+            "titleAppears": "name-text-bottom <= bar-bottom + x2 (④, 본문 이름 줄이 지난 뒤)"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x10",
+            "--seed-dimension-x6",
+            "--seed-radius-full",
+            "--seed-shadow-s1",
+            "--seed-color-bg-layer-default-pressed",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9). 사진 시작 상세 4단계(13-14 ④): 맨 위·스크롤 = 투명 + 원형 바탕, 사진 아랫면 앞 x14 구간에서 종이 바탕으로 교차(아이콘 가로 x2 이동), 사진 지난 뒤 = 종이 + 구분선 + 버튼 자리 17, 본문 이름 줄이 지난 뒤 = 식당 이름 제목(제목 57)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.back-button",
+          "inTopBar": true
+        },
+        {
+          "element": "visit-photo",
+          "kind": "custom",
+          "component": "PhotoSlot",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-radius-r2"
+          ],
+          "note": "390 4:3 · 폭 390 미만 16:10 (13-7)"
+        },
+        {
+          "element": "photo-replace-fail-block",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x2",
+            "--seed-dimension-x3",
+            "--seed-dimension-x12"
+          ],
+          "note": "큰 사진 바로 아래 실패 묶음(17-11 ③) — 사진은 그대로. 사진 아랫면 → 실패 글 x3 · 글 → 눌림 상자 x2 · 눌림 상자 → 이름 묶음 x3(파일 문제) / 글 → 이름 묶음 x5(저장 문제, 다시 고르기 없음). 좌우 gutter"
+        },
+        {
+          "element": "photo-replace-failed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-critical"
+          ],
+          "contentKey": "screens.visit-detail.photo-replace-failed.photo-replace-failed-not-image",
+          "note": "이유 하나만: not-image · unreadable · blocked · full → 키 screens.visit-detail.photo-replace-failed.photo-replace-failed-{이유}. photo-add-failed-note 와 같은 글 스타일(13-2 오류 글자 · 아이콘 없음 · role=alert · 최대 두 줄)"
+        },
+        {
+          "element": "photo-replace-retry",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "small",
+            "layout": "withText"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x9",
+            "--seed-dimension-x12",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.photo-replace-failed.photo-replace-retry",
+          "note": "파일 문제(not-image · unreadable)일 때만 선다(저장 문제 blocked · full 은 버튼 없음). photo-add-retry 와 같은 neutralOutline small · 앞 아이콘 svgs.image · 접근성 이름 photo-replace-retry-label"
+        },
+        {
+          "element": "place-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t7Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.place-name"
+        },
+        {
+          "element": "visit-datetime",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.visit-datetime",
+          "note": "일시 줄 — 찍은 시각을 믿을 수 없는 방문(takenAtKnown 거짓)은 날짜만 · 시 · 분 · 「촬영」 · 값 없음 표시 없음 · 줄 높이 같음 (19-11) · F-8(20-17): timeSource 별 — photo 지금 그대로 · receipt 시각 뒤 같은 줄에 label-datetime-receipt · unknown 날짜만 · manual 라벨 없이 날짜 · 시 · 분"
+        },
+        {
+          "element": "visit-datetime-label",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.label-datetime-receipt",
+          "note": "20-17 — timeSource receipt 일 때만 · 시 · 분 바로 뒤 공백 한 칸 · 일시와 한 덩어리(nowrap) · 일시 글자와 같은 단계 · 색 · 줄 높이 · 배지 아님"
+        },
+        {
+          "element": "nth-badge",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.visit-detail.default.nth-badge"
+        },
+        {
+          "element": "menu-table",
+          "kind": "custom",
+          "component": "ReceiptTable",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "이름 t4Bold · 수량/단가 t4Regular · 합계 줄 t5Bold, 표 머리 첫 칸 「이름」 (Q-061)"
+        },
+        {
+          "element": "section-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t6Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.section-title"
+        },
+        {
+          "element": "rating-chips",
+          "kind": "seed",
+          "component": "Chip",
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-color-fg-neutral",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "props": {
+            "part": "Root",
+            "variant": "outlineStrong",
+            "size": "medium"
+          },
+          "note": "식당 이름 묶음 안(배지·이름·일시 아래, 메뉴 표 위) — 첫 화면에서 누른 결과가 보인다 (Q-092)",
+          "contentKey": "screens.visit-detail.default.rating-chips"
+        },
+        {
+          "element": "same-place-visit",
+          "kind": "custom",
+          "component": "VisitCard",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3",
+            "--seed-radius-r1"
+          ]
+        },
+        {
+          "element": "receipt-add",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.receipt-add"
+        },
+        {
+          "element": "more-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.visit-detail.default.more-button",
+          "inTopBar": true
+        },
+        {
+          "element": "go-home-done",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white",
+            "--seed-dimension-x13",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x3",
+            "--seed-dimension-x4"
+          ],
+          "note": "하단 고정 「기록함으로」(testid visit-detail-done) 전폭 (design-rules 12-5) · 문구 키: common.go-home-done (화면별 go-home-done 키가 있으면 그것)",
+          "contentKey": "screens.visit-detail.default.go-home-done"
+        },
+        {
+          "element": "more-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.visit-detail.default.more-sheet-title",
+          "note": "더 보기 시트. 제목(이 방문) 두기 · 핸들"
+        },
+        {
+          "element": "edit-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.edit-menu-item",
+          "note": "고치기"
+        },
+        {
+          "element": "more-sheet-photo-divider-top",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 위 구분선 — 본문 폭 1px · 위아래 간격은 VStack gap x1 만(9px 블록) · 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "replace-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.replace-photo-menu-item",
+          "note": "사진 바꾸기 (F23-e · 17-11 ①) — 형제 줄과 같은 부품 · 같은 모양. 글자 · 아이콘 모두 fg-neutral(먹, 위험색 아님). 앞 아이콘 svgs.image. 큰 사진이 보일 때만"
+        },
+        {
+          "element": "remove-photo-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.remove-photo-menu-item",
+          "note": "사진 빼기 (F23-e · 17-11 ①) — 글자 · 아이콘 모두 fg-neutral(먹) — 되돌릴 수 있어 지우기의 fg-critical 을 쓰지 않는다. 앞 아이콘 svgs.imageOff(신설 선 아이콘). 큰 사진이 보일 때만"
+        },
+        {
+          "element": "more-sheet-photo-divider-bottom",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "사진 묶음 아래 구분선(지우기 위) — 사진 묶음 줄이 있을 때만 (17-11 ①)"
+        },
+        {
+          "element": "delete-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-critical",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-menu-item",
+          "note": "지우기 — 글자와 휴지통 아이콘 모두 fg-critical (13-2)"
+        },
+        {
+          "element": "change-place-menu-item",
+          "kind": "seed",
+          "component": "ListItem",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.visit-detail.default.change-place-menu-item",
+          "note": "식당 바꾸기 (Q-004)"
+        },
+        {
+          "element": "delete-confirm",
+          "kind": "seed",
+          "component": "ContentDialog",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r4",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-title",
+          "note": "확인 창 한 규칙(13-1): 가로 두 칸 · 왼쪽 안전(neutralOutline) · 오른쪽 이 창이 묻는 행동(criticalSolid). 설명 키 screens.visit-detail.default.delete-confirm-body · 구현(13-1 「구현 방법」): ContentDialog.Footer 안에 HStack gap=x2 + 버튼 둘 flexGrow=1, 버튼 모서리 r1 · 창 모서리 r4 · 글자 크기는 .seed-content-dialog__content.confirm-dialog 두 클래스 선택자"
+        },
+        {
+          "element": "delete-confirm-other-device",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-other-device",
+          "note": "로그인 상태일 때만 서는 한 줄 — delete-confirm-body 아래 · 본문과 같은 muted 한 줄 (17-3)"
+        },
+        {
+          "element": "delete-confirm-cancel",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x13"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-cancel",
+          "note": "왼쪽 칸 · 7자 이내"
+        },
+        {
+          "element": "delete-confirm-ok",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "criticalSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-radius-r1",
+            "--seed-dimension-x13"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-confirm-ok",
+          "note": "오른쪽 칸 · 7자 이내"
+        },
+        {
+          "element": "delete-done-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.visit-detail.default.delete-done-toast",
+          "note": "결과 토스트(13-4) — 도착 화면 하단에 선다. testid result-toast"
+        },
+        {
+          "element": "delete-done-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12"
+        },
+        {
+          "element": "place-changed-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.visit-detail.default.place-changed-toast",
+          "note": "결과 토스트(13-4) — 도착 화면 하단에 선다. testid result-toast"
+        },
+        {
+          "element": "place-changed-toast-undo",
+          "kind": "seed",
+          "component": "SnackbarActionButton",
+          "tokens": [
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.toast-undo",
+          "note": "testid result-toast-undo · 눌림 영역 x12"
         },
         {
           "element": "bottom-bar-fade",

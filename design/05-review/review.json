@@ -1,10 +1,10 @@
 {
   "round": 2,
-  "track": "photo-add",
-  "roundNote": "photo-add 2회차(트랙 photo-add · 최대 3) — 1회차 지적 pa-01(코드) · pa-02(규칙 글) · pa-03(content) 반영 확인. 기준: G3 재승인 2026-12-03T23:43:44(sha256:812acca9…) · design-rules 17-6 ③ · ④ · ⑥ · ⑨ⓐ · ⑩ · visual-spec photoDeviceSheet. 고치면서 새로 생긴 문제만 보고, 선택자 변경(.photo-fold__body .photo-fold__detail)이 다른 .seed-text 여백에 번지지 않는지 회귀 훑기. 범위 밖 open 지적 rn-06 · rn-07 은 상태 그대로. 직전 /build 가 사용자 중단 뒤 재개되어 captures/index.json 이 새로 만들어짐(400장 · 코드 해시 915b6fcb).",
-  "reviewedAt": "2026-12-04",
-  "captureHash": "sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e",
-  "currentHash": "sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e",
+  "track": "polish-j",
+  "roundNote": "작은 정리 J 묶음 2회차(트랙 polish-j · 최대 3) — pj-01 재검수. 변경: src/screens/visit-detail/PhotoArea.tsx replaceWait 상태(바꾸기 메뉴로 안내 시트가 서기를 기다리는 d2 동안 시트 밖 캡처 전용 photo-sample-pick 을 그리지 않음). 실제 사용자 흐름 · 어둠 이어 쓰기 · 규칙 · routes.json 변경 없음. 새 캡처 412장 코드 해시 1c452400(capture PASS) · build-log 2026-12-05 polish-j 2 · 증거 pj01--*--after · 감사 측정 pj-a3--*.",
+  "reviewedAt": "2026-12-05",
+  "captureHash": "sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418",
+  "currentHash": "sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -64,10 +64,24 @@
     "visit-detail.default.delete-confirm",
     "visit-detail.default.delete-done-toast",
     "visit-detail.default.place-changed-toast",
+    "visit-detail.default.photo-replace-sheet",
+    "visit-detail.default.photo-replaced-toast",
+    "visit-detail.default.photo-removed-toast",
+    "visit-detail.default.photo-restored-toast",
     "visit-detail.auto-decided",
     "visit-detail.rated",
     "visit-detail.rated-with-reasons",
     "visit-detail.photo-unavailable",
+    "visit-detail.photo-unavailable.more-sheet",
+    "visit-detail.photo-unavailable.photo-device-only-sheet",
+    "visit-detail.photo-unavailable.photo-added-toast",
+    "visit-detail.no-photo",
+    "visit-detail.no-photo.more-sheet",
+    "visit-detail.no-photo.photo-device-only-sheet",
+    "visit-detail.no-photo.photo-added-toast",
+    "visit-detail.photo-add-failed",
+    "visit-detail.photo-replace-failed",
+    "visit-detail.photo-replace-failed.more-sheet",
     "visit-detail.unmatched",
     "visit-detail.unmatched.more-sheet",
     "visit-detail.unmatched.delete-confirm",
@@ -207,34 +221,26 @@
     "login.migrate.skip-migrate-toast",
     "login.migrating",
     "login.migrate-error",
-    "login.migrate-done",
-    "visit-detail.photo-unavailable.more-sheet",
-    "visit-detail.photo-unavailable.photo-device-only-sheet",
-    "visit-detail.photo-unavailable.photo-added-toast",
-    "visit-detail.no-photo",
-    "visit-detail.no-photo.more-sheet",
-    "visit-detail.no-photo.photo-device-only-sheet",
-    "visit-detail.no-photo.photo-added-toast",
-    "visit-detail.photo-add-failed"
+    "login.migrate-done"
   ],
   "scores": {
     "hierarchy": {
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.no-photo",
-          "where": "상단 바 아래 첫 줄 「사진 추가」 ↔ 메뉴 머리 「영수증 추가」 ↔ 하단 「기록함으로」 (390 · 360)",
-          "observation": "사진 추가는 윤곽만 있는 작은 버튼(면 투명 · 높이 36)이고, 영수증 추가(옅은 면 · 높이 48) · 기록함으로(브랜드 색 채운 면 · 높이 52)보다 낮은 층이다. 채운 버튼은 기록함으로 하나(17-6 ⓒ). 식당 이름(20px 굵게)이 사진 추가 라벨(14px 굵게)보다 크다. add-photo-row 108.9×36 · receipt-add 128.9×48 · visit-detail-done 356×52 — 측정: design/04-build/evidence/pa--visit-detail--no-photo@mobile--after.json"
+          "at": "visit-detail.default.delete-confirm",
+          "where": "화면 가운데 확인 창 · 뒤 어둠 (390)",
+          "observation": "어둠 한 겹 위에 「을지면옥 방문을 지울까요?」 · 취소 / 지우기(위험색 채움) — 더 보기에서 이어 와도 정지 모습은 앞과 같다. 어둠 배경 rgba(0,0,0,0.455) · 투명도 1 · 화면 픽셀 rgb(139,138,135), 남은 시트 어둠 0개. 측정: design/04-build/evidence/pj-a1--visit-detail--default--delete-confirm@mobile--audit.json"
         },
         {
-          "at": "visit-detail.unmatched",
-          "where": "식당 없는 방문 · 사진 없음 (fx no-photo 증거 그림, 360)",
-          "observation": "주 행동 「식당 정하기」(채운 면 52)가 그대로 가장 강하고 사진 추가는 윤곽 36. add-photo-row 108.9×36 · set-place 326×52 — 측정: design/04-build/evidence/pa-unmatched--visit-detail--unmatched@mobile-min--after.json"
+          "at": "visit-detail.photo-replace-failed",
+          "where": "큰 사진 아래 실패 줄 · 하단 (390 · 360)",
+          "observation": "큰 사진은 그대로 서고 바로 아래 위험색 한 줄 → 윤곽 small 「다시 고르기」 → 3번째 방문 배지 · 을지면옥 순서. 채운 버튼은 하단 「기록함으로」 하나라 주 행동이 둘로 보이지 않는다(ui-detail:F). 360 에서도 이름 묶음 · 평가 칩이 첫 화면 안. 캡처 visit-detail--photo-replace-failed@mobile · @mobile-min"
         },
         {
-          "at": "visit-detail.no-photo.photo-device-only-sheet",
-          "where": "안내 시트 버튼 두 개 (360)",
-          "observation": "위 「사진 고르기」(브랜드 채운 면 · 높이 52) → 아래 「닫기」(면 없음 · 눌림 48) — 채운 버튼 하나, 보조가 주보다 약하다(17-6 ⑥). 측정: design/04-build/evidence/pa--visit-detail--no-photo--photo-device-only-sheet@mobile-min--after.json"
+          "at": "visit-detail.default.more-sheet",
+          "where": "더 보기 시트 (390 · 360)",
+          "observation": "고치기 · 식당 바꾸기 ─ 사진 바꾸기 · 사진 빼기 · 이전 사진 되살리기 ─ 지우기. 위험한 지우기만 맨 아래 · 위험색 · 선 아래로 갈려 있다. 시트 436 — 360×800 상한 440 · 390×844 상한 464 안. 측정: design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile--audit.json · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile-min--audit.json"
         }
       ]
     },
@@ -242,19 +248,14 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.photo-unavailable",
-          "where": "접힌 자리 글 두 줄 (390 · 360)",
-          "observation": "「이 기기에는 사진이 없어요」 먹 14px 대비 16 · 「다른 기기에서 넣었거나 지워졌을 수 있어요」 흐린 글 13px 대비 5.68(≥ 4.5) · 360 에서도 각 한 줄(높이 19 · 18, 폭 168.8 · 256.9) — 측정: design/04-build/evidence/pa--visit-detail--photo-unavailable@mobile-min--after.json"
+          "at": "visit-detail.photo-replace-failed",
+          "where": "실패 줄 글 (fx=storage-blocked)",
+          "observation": "42자 저장 막힘 글이 390 폭 356 · 360 폭 326 에서 모두 두 줄(높이 38) · 14px · rgb(190,18,60) 종이 위 대비 6.18 · 사진→글 12 · 글→배지 20(360: 사진 아래 223.8 → 글 235.8 → 273.8 → 배지 293.8). 줄 끝에 한 낱말만 남지 않는다(「…못했어요.」 / 「저장을 허용한 뒤 다시 바꿔 주세요」). 측정(빌더 · 픽스처 fx 를 붙여 잰 코드 해시 7766fac7 — 그 차이는 routes.json url 임시 변경뿐, 측정 뒤 되돌림): design/04-build/evidence/j-blocked--visit-detail--photo-replace-failed@mobile--after.json · design/04-build/evidence/j-blocked--visit-detail--photo-replace-failed@mobile-min--after.json"
         },
         {
-          "at": "visit-detail.photo-add-failed",
-          "where": "실패 글 (360 · 저장 문제 두 줄 갈래 포함)",
-          "observation": "오류 글자색 대비 6.18 · 파일 문제 한 줄(높이 19) · 저장 문제 두 줄(높이 38)이 문장 경계(「…못했어요.」 / 「…주세요」)에서 나뉘어 마지막 줄이 한 낱말이 아님 — 측정: design/04-build/evidence/pa-default--visit-detail--photo-add-failed@mobile-min--after.json · design/04-build/evidence/pa-storage-full--visit-detail--photo-add-failed@mobile-min--after.json · design/04-build/evidence/pa-from-unavailable-blocked--visit-detail--photo-add-failed@mobile-min--after.json"
-        },
-        {
-          "at": "visit-detail.photo-unavailable",
-          "where": "접힌 자리 글 두 줄 (2회차 재측정)",
-          "observation": "간격이 생긴 뒤에도 note 14px 먹 · detail 13px 흐린 글 · 360 에서 각 한 줄(높이 19 · 18) 그대로. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json"
+          "at": "visit-detail.photo-replace-failed",
+          "where": "실패 줄 글",
+          "observation": "파일 문제 글 한 줄(높이 19) · 저장 문제(fx=storage-full) 글 두 줄(높이 38, 390 · 360 모두) · 줄 끝에 한 낱말만 남지 않음 · 글자 rgb(190,18,60) 종이 위 대비 6.18. 측정: design/04-build/evidence/f23e-r2-replace-unreadable--visit-detail--photo-replace-failed@mobile-min--after.json · design/04-build/evidence/f23e-r2-replace-full--visit-detail--photo-replace-failed@mobile-min--after.json"
         }
       ]
     },
@@ -262,44 +263,34 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.photo-unavailable",
-          "where": "접힌 자리 글 두 줄 사이 (390 · 360)",
-          "observation": "note 아랫면 79 → detail 윗면 83(간격 4 = x1) · detail 아랫면 101 → 「이 기기에 넣기」 윗면 115 — 글 ↔ 글 4 < 글 ↔ 버튼 묶음, 두 글이 한 덩어리 · 버튼이 그 아래로 읽힌다(law:근접의 법칙). 360 도 note 52+19=71 → detail 75. pa-01 해소. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json · design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json"
+          "at": "visit-detail.default.more-sheet",
+          "where": "시트 줄 · 선 간격",
+          "observation": "줄 높이 여섯 줄 모두 52 · 같은 묶음 줄 사이 4(538→542) · 묶음 사이 594 → 선 598 → 603 = 4+1+4 · 아래 선 767 → 771 → 776 = 4+1+4(390). 360 도 같다(550→554→559 · 723→727→732). 측정: design/04-build/evidence/f23e--visit-detail--default--more-sheet@mobile--after.json(고치기 줄) · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile--audit.json · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile-min--audit.json"
         },
         {
-          "at": "visit-detail.no-photo",
-          "where": "화면 위쪽 (390 · 360 첫 화면)",
-          "observation": "1회차와 같다 — 접힌 자리는 버튼 하나, 첫 화면에 이름 · 평가 · 메뉴 표 · 합계까지. 수정이 no-photo 에 번지지 않음(안내 글 없음). 캡처 visit-detail--no-photo@mobile · @mobile-min"
-        },
-        {
-          "at": "visit-detail.photo-add-failed",
-          "where": "실패 글 → 다시 고르기",
-          "observation": "실패 글 아랫면 79 → 버튼 윗면 93 — 수정 전과 같다(실패 글 다음은 div.photo-fold__action 의 x2 라 선택자 변경과 무관). 측정: design/04-build/evidence/pa-01-same--visit-detail--photo-add-failed@mobile--after.json · design/04-build/evidence/pa-01-same--visit-detail--photo-add-failed@mobile-min--after.json"
+          "at": "visit-detail.photo-replace-failed",
+          "where": "사진 ↔ 실패 줄 ↔ 이름 묶음",
+          "observation": "사진 아랫면 291 → 글 303 = 12 · 글 322 → 눌림 상자 330 = 8 · 눌림 48 / 보이는 36 · 눌림 378 → 배지 390 = 12 (360: 223.8 → 235.8 · 254.8 → 262.8 · 310.8 → 322.8 같은 값). 저장 문제는 글 아랫면 → 배지 20. 측정: design/04-build/evidence/f23e-r2-replace-unreadable--visit-detail--photo-replace-failed@mobile--after.json · design/04-build/evidence/f23e-r2-replace-full--visit-detail--photo-replace-failed@mobile--after.json"
         }
       ]
     },
     "consistency": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.no-photo",
-          "where": "왼쪽 시작선 · 상단 바",
-          "observation": "사진 추가 · 글 · 실패 글 · 다시 고르기의 왼쪽 끝 x17 = 식당 이름 x17(ui-detail:D). 사진 없는 상단 바는 종이 면 · 원형 바탕 없음 · 맨 위 선 없음(다른 종이 바탕 화면과 같은 모양), 사진을 넣은 뒤에는 사진 위 흰 원형 바탕 ① 모양으로 사진 있는 방문 상세와 같다. 측정: design/04-build/evidence/pa--visit-detail--no-photo@mobile--after.json · design/04-build/evidence/pa--visit-detail--no-photo--photo-added-toast@mobile--after.json"
+          "at": "visit-detail.default.photo-replace-sheet",
+          "where": "뒤 어둠 (390)",
+          "observation": "더 보기에서 이어 받은 안내 시트 어둠 = 기본으로 연 안내 시트(no-photo) 어둠 = 더 보기 시트 어둠 = 지우기 확인 창 어둠: 네 곳 모두 배경 rgba(0,0,0,0.455) · 투명도 1(이어받은 쪽도 정지값에서 시작해 그대로). 바뀐 이어 쓰기 속성은 이 두 전환에서만 붙고(Reader.tsx handoff · delInherit · PhotoArea.tsx scrimInherit, 닫히면 풀림 · CSS 는 속성이 붙은 열림 상태에만), 다른 BottomSheet · ConfirmDialog 는 속성이 없어 SEED 기본 나타남 · 사라짐 그대로. 측정: design/04-build/evidence/pj-a1--visit-detail--default--photo-replace-sheet@mobile--audit.json · design/04-build/evidence/pj-a1--visit-detail--no-photo--photo-device-only-sheet@mobile--audit.json · design/04-build/evidence/pj-a1--visit-detail--default--more-sheet@mobile--audit.json"
         },
         {
-          "at": "visit-detail.no-photo.photo-device-only-sheet",
-          "where": "시트 짜임 · 규칙 글",
-          "observation": "화면은 1회차와 같고(제목 → 본문 → 채운 큰 버튼 → 면 없는 닫기 · login.migrate 와 같은 문법), 규칙 글 17-6 ⑥ · ⑨ⓐ · visual-spec photoDeviceSheet 가 실제 짜임으로 고쳐졌다 → pa-02 해소. 캡처 visit-detail--photo-unavailable--photo-device-only-sheet@mobile-min"
+          "at": "visit-detail.default.more-sheet",
+          "where": "여섯 줄 앞 아이콘 · 시작선",
+          "observation": "여섯 줄 모두 x 16 시작 · 아이콘 렌더 20×20 · 새 세 줄 글자 · 아이콘 rgb(34,32,28)(먹), 지우기만 rgb(190,18,60). 선 두 개 x 16 ~ 374(줄과 같은 폭 · 전폭 아님). 캡처로 보아도 사진 빼기 아이콘(틀 + 대각선)이 휴지통 · × 가 아니고 다른 줄과 같은 선 굵기다. 측정: design/04-build/evidence/f23e--visit-detail--default--more-sheet@mobile--after.json · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile--audit.json"
         },
         {
-          "at": "visit-detail.photo-unavailable",
-          "where": "design-rules 17-6 ⑩ 숫자",
-          "observation": "⑩ 「photo-unavailable 약 137(실측)」이 pa-01 수정 뒤 실측 141 과 다르다 → pa-04(Minor, 규칙 글). 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json"
-        },
-        {
-          "at": "revisit-notification.unrated",
-          "where": "범위 밖 기록 (rn-07)",
-          "observation": "이번 회차 범위 밖 — 상태 그대로 open"
+          "at": "visit-detail.default.photo-replace-sheet",
+          "where": "안내 시트 · 결과 토스트",
+          "observation": "안내 시트는 사진 추가 때의 photo-device-only-sheet 와 같은 제목 · 본문 · 채운 「사진 고르기」 · 「닫기」(no-photo.photo-device-only-sheet 캡처와 나란히 봄). 결과 토스트 3종은 기존 토스트와 같은 먹 면 · 오른쪽 「되돌리기」 · 높이 68 · 하단 버튼 위. 측정: design/04-build/evidence/f23e--visit-detail--default--photo-replaced-toast@mobile-min--after.json"
         }
       ]
     },
@@ -307,34 +298,24 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.no-photo",
-          "where": "상단 바 아래 (계기였던 문제)",
-          "observation": "영수증으로 만든 방문(hasPhoto 거짓)과 값 없는 옛 기록(fx hasphoto-absent) 모두 「사진 추가」 하나만 서고 「사진은 찍은 기기에만 있어요」 같은 다른 기기 안내가 없다 — 사실과 다른 안내 해소. 큰 회색 칸 · 그릇 그림 없음(PhotoSlot 없음). 측정: design/04-build/evidence/pa--visit-detail--no-photo@mobile-min--after.json · design/04-build/evidence/pa-absent--visit-detail--no-photo@mobile-min--after.json"
+          "at": "visit-detail.default.photo-replaced-toast",
+          "where": "하단 토스트 · 큰 사진 (390 · 360)",
+          "observation": "더 보기 → 사진 바꾸기 → 사진 고르기 뒤 어둠 · 안내 시트 없이 큰 사진이 냉면 → 떡볶이로 바뀌고 「사진을 바꿨어요 · 되돌리기」 토스트 한 줄만 선다 — flows F23-e 픽스처 표와 같다(pj-01 해소). 되돌리기가 토스트 안에 있어 바꾼 결과를 바로 되돌릴 수 있다. 측정: design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile--audit.json · design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile-min--audit.json"
         },
         {
-          "at": "visit-detail.photo-add-failed",
-          "where": "접힌 자리 (네 갈래 증거 그림)",
-          "observation": "파일 문제(읽지 못함 · 사진 아님)는 「다시 고르기」만, 저장 문제(공간 부족 · 브라우저가 막음)는 이유 + 평소 버튼(「사진 추가」 또는 「이 기기에 넣기」)만 — 한 줄에 행동 하나, 실패 글이 서면 photo-unavailable 글은 빠진다(17-6 ⓖ). 오류에서 빠져나갈 행동이 늘 있다. 측정: design/04-build/evidence/pa-default--visit-detail--photo-add-failed@mobile--after.json · design/04-build/evidence/pa-from-unavailable-blocked--visit-detail--photo-add-failed@mobile--after.json"
-        },
-        {
-          "at": "visit-detail.no-photo.photo-added-toast",
-          "where": "넣은 뒤 화면 (390 · 360)",
-          "observation": "큰 사진이 위에 390 4:3(388×291) · 360 16:10(358×223.8)으로 펼쳐지고 아래 먹 토스트 「사진을 넣었어요 · 되돌리기」(눌림 48)가 하단 버튼 위에 선다. 캡처 전용 단추 photo-sample-pick 은 본 화면 캡처 어디에도 보이지 않는다(투명 1px · 모서리 안쪽, 캡처 시나리오에서만 렌더). 측정: design/04-build/evidence/pa--visit-detail--no-photo--photo-added-toast@mobile-min--after.json"
+          "at": "visit-detail.photo-replace-failed",
+          "where": "큰 사진 아래 실패 줄 (fx=storage-blocked · 390 · 360)",
+          "observation": "큰 사진 그대로 · 바로 아래 위험색 두 줄 「브라우저가 저장을 막아 바꾸지 못했어요. / 저장을 허용한 뒤 다시 바꿔 주세요」 · 다시 고르기 없음 → 3번째 방문 배지. 저장 막힘에서 할 일이 글로 서 있어 막다른 곳이 아니다(usability:오류회복성). 증거 그림 j-blocked--…@mobile · @mobile-min --after.png"
         }
       ]
     },
     "writing": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.photo-unavailable",
-          "where": "접힌 자리 글 · 버튼 · 시트 · 토스트",
-          "observation": "화면 글자가 content.json 과 글자 단위로 같다(photo-unavailable-note · -detail · add-photo-row 「이 기기에 넣기」 · common.photo.device-only-* · added-toast). 두 문장 실패 글은 「사이엔 마침표, 끝엔 없음」(ux-writing.project.md 128행) 그대로"
-        },
-        {
-          "at": "visit-detail.photo-unavailable",
-          "where": "content.json (화면에 안 보임)",
-          "observation": "옛 키 photo-elsewhere-note 가 지워졌다(content.json · src Grep 0건) → pa-03 해소. 범위 밖 rn-06(revisit-notification notes) 이 open 그대로라 4점 유지"
+          "at": "visit-detail.default.more-sheet",
+          "where": "새 줄 · 실패 글 · 토스트",
+          "observation": "화면 글자가 content.json 값과 같다: 사진 바꾸기 · 사진 빼기 · 이전 사진 되살리기 · 파일을 읽지 못해 사진을 바꾸지 못했어요 · 다시 고르기 · 저장 공간이 부족해 바꾸지 못했어요. 이 기기의 다른 파일을 정리해 주세요 · 사진을 바꿨어요 · 이 기기에서 사진을 뺐어요 · 이전 사진을 되살렸어요 · 되돌리기 · 사진은 이 기기에만 저장돼요 / 다른 기기와 계정에는 사진이 올라가지 않아요 / 사진 고르기 / 닫기. 토스트 세 문장은 360 에서도 한 줄"
         }
       ]
     }
@@ -5181,7 +5162,7 @@
       "observation": "rn-04 로 default.rate-good · rate-so-so · rate-bad · expand-hint 키를 지웠는데, 남은 unrated 키의 notes 가 그 키를 근거로 가리킨다: 「writing:원칙6 · default.rate-good 와 같은 글자(상태를 unrated 로 옮김)」 · 「default.rate-so-so 와 같은 글자」 · 「default.rate-bad 와 같은 글자」 · 「Q-084 · default.expand-hint 와 같은 글자(계약상 default 에서 빠지고 unrated 에만 남음)」(content.json 1837 ~ 1840행). 없는 키를 가리켜 근거가 끊겼고, 1회차 rn-04 제안에 있던 「notes 를 22-1 로 default 에서 옮김 꼴로 고침」이 빠졌다. 화면 문구 · 코드에는 영향 없음",
       "suggestion": "ux-writer 가 네 notes 를 지운 키 대신 출처로 바꾼다 — 예: 「writing:원칙6 · 22-1 로 default 에서 옮긴 평가 글자(visit-detail 평가 글자와 같음)」 · expand-hint 는 「Q-084 · 22-1 · 접힌 unrated 에만」. 값 변경 없음(notes 만) — 다음 설계 묶음 재승인에 함께 넣으면 된다",
       "owner": "ux-writer",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "revisit-past-2",
       "fixKind": "content",
       "designFiles": [
@@ -5190,7 +5171,9 @@
       "cells": [
         "revisit-notification.unrated",
         "revisit-notification.unrated.notification-actions"
-      ]
+      ],
+      "resolvedInRound": "polish-i-1",
+      "resolution": "polish-i 1: content.json notes 네 줄이 「22-1 로 default 에서 옮긴 평가 글자(visit-detail 평가 글자 「좋음」/「보통」/「별로」와 같음) · unrated 에만 쓰임」 · expand-hint 「Q-084 · 22-1 · 접힌 unrated 에만 쓰임」으로 바뀌었다. 값(좋음 · 보통 · 별로 · 길게 누르거나 펼침 단추를 눌러 바로 평가해요) 변경 0. content.json 에서 지운 키(revisit-notification.default.rate-* · default.expand-hint) 가리킴 0건 — 남은 default.* 가리킴은 rated-sentence 계열(있는 키)뿐. 22-1 은 design-rules 1930행 「상태 구성」으로 있는 절"
     },
     {
       "id": "rn-07",
@@ -5205,7 +5188,7 @@
       "observation": "rn-05 로 flows.md 의 새 흐름 이름이 F8-e 가 됐지만, 사전 점검 파일은 그 흐름을 아직 F8-c 로 부른다: 9행 · 241행 「flows F8 · F8-c(새)」, 245행 「계약과 F8-c 단계 2(notification-expand)가 맞는다 … F8-c 단계 3 에만 나온다」 — 단계 2 · 3 의 내용(펼침 · rated 확인)은 지금 F8-e 의 것이고 지금 flows.md 의 F8-c(저장이 막힌 브라우저)에는 그런 단계가 없다. 3 · 6행(회차 24 · 25 입력)의 「F8 · F8-c」도 같은 흐름을 가리킨다. 기록을 근거로 다시 읽는 사람이 잘못된 흐름을 열게 된다",
       "suggestion": "다음 precheck 회차(ux-auditor precheck)에서 회차 23 ~ 25 기록의 새 흐름 가리킴을 「F8-e(옛 이름 F8-c · rn-05 로 바꿈)」 꼴로 고친다. 지적 표 · 판정에는 영향 없음",
       "owner": "ux-auditor (precheck)",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "revisit-past-2",
       "fixKind": "structure",
       "designFiles": [
@@ -5213,7 +5196,9 @@
       ],
       "cells": [
         "revisit-notification.unrated"
-      ]
+      ],
+      "resolvedInRound": "polish-i-1",
+      "resolution": "polish-i 1: ux-precheck.md 회차 23 ~ 25 기록(15 · 18 · 20 · 21 · 313 · 317행)이 새 흐름을 F8-e 로 부르고, 289행 메모가 이름 정정을 남겼다. 그 흐름을 F8-c 로 부르는 곳 0건 — 남은 「F8-c」는 289행 메모(지금 F8-c = 저장이 막힌 브라우저에서 고침 설명) 하나. flows.md 512행 F8-e · 550행 F8-c 와 맞는다"
     },
     {
       "id": "pa-01",
@@ -5305,7 +5290,7 @@
       "observation": "⑩ 은 「이름이 방문 배지가 있을 때 no-photo 약 92 · photo-unavailable 약 137(실측) 아래로 내려간다」라 적었는데, pa-01 수정으로 두 글 사이 4 가 생겨 photo-unavailable 의 place-name 이 바 아랫면에서 141 아래다(390: 바 아랫면 56 → place-name y197 · 360: 48 → 189). ⑨ⓐ 공식(4 + 글 19 + 4 + 글 18 + 8 + 눌림 48 + 12 + 배지 28 = 141)과는 맞고 ⑩ 의 「실측」 숫자만 수정 전 값이다. no-photo 92 는 그대로 맞다. 사용자에게 확인받는 값이라 「실측」으로 적힌 숫자가 화면과 4 다르면 판단 근거가 흐려진다. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json · design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json",
       "suggestion": "rules-builder 가 ⑩ 의 「photo-unavailable 약 137(실측)」을 「약 141(실측)」로 고친다. 코드 · 화면 · visual-spec 변경 없음(visual-spec 에는 이 숫자가 없음) — 다음 설계 묶음 재승인에 함께",
       "owner": "rules-builder",
-      "status": "open",
+      "status": "resolved",
       "newInRound": "photo-add-2",
       "fixKind": "rules",
       "designFiles": [
@@ -5313,7 +5298,30 @@
       ],
       "cells": [
         "visit-detail.photo-unavailable"
-      ]
+      ],
+      "resolvedInRound": "polish-i-1",
+      "resolution": "polish-i 1: design-rules.md 1188행 ⑩ 이 「photo-unavailable 약 141(실측)」로 고쳐졌다 — 감사 측정과 같다(390: 바 아랫면 56 → place-name y197 = 141 · 360: 48 → y189 = 141). no-photo 약 92 는 그대로. design/03-rules · design/02-structure 에 「137(실측)」 남은 곳 0건. 측정: design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json · design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json"
+    },
+    {
+      "id": "pj-01",
+      "at": "visit-detail.default.photo-replaced-toast",
+      "where": "하단 — 안내 시트 위 결과 토스트 (390 캡처 · 감사 재현 390 · 360)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "prd",
+        "usability:변화제시성"
+      ],
+      "observation": "flows F23-e 픽스처 표는 photo-replaced-toast 를 「안내 시트가 닫히고 큰 사진이 바뀌고 토스트」로 적었는데, 390 캡처는 큰 사진이 떡볶이로 바뀐 채 어둠과 안내 시트(제목 · 닫기)가 그대로 서 있고 토스트(16, 683 · 358×68)가 시트의 「사진 고르기」를 덮는다. 감사 재측정에서 390(시트 y611 · 높이 233) · 360(y567) 모두 시트가 남았다 — 360 캡처만 우연히 계약 모습이다. 원인(코드 확인): 열기 단계가 more-button → replace-photo-menu-item → photo-sample-pick 인데, 안내 시트는 d2 뒤에 열리고(PhotoArea.tsx onReplaceMenu setTimeout) 그동안은 시트 밖 캡처 전용 photo-sample-pick(588행, !sheet 일 때 렌더)이 있어 그것이 먼저 눌린다 → 바꾸기 · 토스트 뒤에 타이머가 시트를 연다. 캡처 전용 단추 경로라 실제 사용자 흐름의 결함은 아니고(사용자는 시트 안 「사진 고르기」로만 간다), 이번 묶음에서 생긴 것도 아니다(바꾸기 메뉴의 d2 타이머 · 시트 밖 단추는 photo-edit 1 그대로). 다만 G5 기록 캡처가 계약과 다른 화면(바뀐 사진 + 시트 + 토스트 겹침)을 보여 준다. 측정: design/04-build/evidence/pj-a2--visit-detail--default--photo-replaced-toast@mobile--audit.json · design/04-build/evidence/pj-a2--visit-detail--default--photo-replaced-toast@mobile-min--audit.json",
+      "suggestion": "prototype-builder: 바꾸기 메뉴로 안내 시트가 열리기로 된 동안(d2 대기 중)에는 시트 밖 photo-sample-pick 을 그리지 않거나, routes.json photo-replaced-toast 열기 단계에서 photo-device-only-sheet 가 선 뒤 시트 안 photo-sample-pick 을 누르게 한다. 다시 캡처해 390 · 360 모두 시트 없이 바뀐 사진 + 토스트인지 확인",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "polish-j-1",
+      "cells": [
+        "visit-detail.default.photo-replaced-toast"
+      ],
+      "resolvedInRound": "polish-j-2",
+      "resolution": "390 · 360 새 캡처 모두 계약 모습: 어둠 없음 · 안내 시트 없음 · 큰 사진 떡볶이로 바뀜 · 하단 「사진을 바꿨어요 · 되돌리기」 토스트 한 줄(기록함으로 버튼 위). 감사 재측정: 토스트 1개(390 폭 358 · 높이 68 · 좌표 16,683 / 360 폭 328 · 높이 68 · 좌표 16,639) · [data-testid=\"photo-device-only-sheet\"] 0개(두 크기 모두 — measure 가 0개를 FAIL 로 처리해 기록 파일에는 토스트만 남김, 0개는 실행 로그로 확인). 코드: replaceWait 는 onReplaceMenu 에서만 켜지고 같은 d2 타이머 안에서 시트를 연 직후 꺼진다 — 어둠 이어 쓰기(setScrimInherit · setSheet · onHandoff) 순서는 그대로. 측정: design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile--audit.json · design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile-min--audit.json"
     }
   ],
   "summary": {
@@ -6503,7 +6511,7 @@
         "design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile--audit.json",
         "design/04-build/evidence/pa-04--visit-detail--photo-unavailable@mobile-min--audit.json"
       ],
-      "auditorFailedRun": "pa2-r2--visit-detail--photo-unavailable@mobile · @mobile-min --audit.png 두 장은 선택자 하나(.screen-topbar)가 0개라 measure 가 FAIL 로 끝나며 그림만 남긴 것 — json 없음, 판정에 쓰지 않음",
+      "auditorFailedRun": "삭제됨 — pa2-r2--visit-detail--photo-unavailable@mobile · @mobile-min --audit.png 두 장(선택자 .screen-topbar 0개로 measure FAIL 뒤 남은 그림 · json 없음 · 판정에 쓰지 않음)은 코디네이터가 2026-12-04 지웠다(polish-i 1 에서 evidence 폴더 조회로 0건 확인)",
       "builderEvidenceUsed": "pa-01 before(해시 a558f21c) → after(915b6fcb = 캡처 해시) · pa-01-same after(915b6fcb)",
       "judged": {
         "pa-01": "해소 — 글 ↔ 글 0 → 4(390 · 360)",
@@ -6513,8 +6521,154 @@
         "선택자 변경 회귀": "app.css 의 .photo-fold__body .photo-fold__detail 은 그 클래스 하나에만 걸림(src 사용처 PhotoArea.tsx 하나) — .seed-text 를 직접 건드리지 않음. 다른 화면 글 여백 영향 없음"
       },
       "regressionScan": "직접 연 캡처: visit-detail photo-unavailable(390 · 360) · photo-unavailable--more-sheet@mobile · photo-unavailable--photo-device-only-sheet@mobile-min · photo-unavailable--photo-added-toast@mobile-min · photo-add-failed@mobile-min · no-photo@mobile · default@mobile-min(사진 있는 방문 · 원형 바 · 제목 묶음 그대로). 회귀 없음"
+    },
+    "polishI1": {
+      "resolved": [
+        "pa-04",
+        "rn-06",
+        "rn-07"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      },
+      "openMinor": [],
+      "hashCheck": "code-hash 현재 sha256:9303a1cae782fbb1c61b2202dc10aed50fd1747ebedfb10840bc425fbdd1c993 = captures/index.json codeHash · 400장 · viewports mobile 390×844 · mobile-min 360×800",
+      "openedCaptures": "visit-detail--photo-unavailable@mobile · @mobile-min · revisit-notification--unrated@mobile · revisit-notification--unrated--notification-actions@mobile-min",
+      "sampleCheck": "visit-detail.photo-unavailable(390 · 360): 접힌 자리 두 글(이 기기에는 사진이 없어요 / 다른 기기에서 넣었거나 지워졌을 수 있어요) → 「이 기기에 넣기」 윤곽 버튼 → 3번째 방문 배지 → 을지면옥 순서, 왼쪽 시작선 한 줄, 채운 버튼은 하단 「기록함으로」 하나 — photo-add 2회차와 같은 모양. revisit-notification.unrated(390): 접힌 카드 아래 「길게 누르거나 펼침 단추를 눌러 바로 평가해요」 · 예시 안내 · 360 펼침 겹침: 「지난번 방문은 어땠어요」 아래 좋음 · 보통 · 별로 세 버튼 같은 폭 한 줄 — 글자가 content.json 값과 같다. 회귀 없음",
+      "measuredByAuditor": [],
+      "measureNote": "이번 회차 새 측정 없음 — 141 대조는 photo-add 2회차 감사 측정(코드 해시 915b6fcb)을 썼다. 그 뒤 코드 · 화면 변경이 없고(이번 묶음은 설계 문서만) 새 캡처의 접힌 자리 모양이 같다"
+    },
+    "photoEdit1": {
+      "resolved": [],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      },
+      "openMinor": [],
+      "hashCheck": "code-hash 현재 sha256:b73a347ca5b128bd07fb71691b6dac3de08e4bc442bd655a05f857deec1c8cb0 = captures/index.json codeHash · 412장 · 화면×상태 · 겹침 206칸 = 계약 206칸(빠짐 0) · viewports mobile 390×844 · mobile-min 360×800",
+      "newCells": [
+        "visit-detail.default.photo-replace-sheet",
+        "visit-detail.default.photo-replaced-toast",
+        "visit-detail.default.photo-removed-toast",
+        "visit-detail.default.photo-restored-toast",
+        "visit-detail.photo-replace-failed",
+        "visit-detail.photo-replace-failed.more-sheet"
+      ],
+      "openedCaptures": "visit-detail--default--more-sheet · --photo-replace-sheet · --photo-replaced-toast(360) · --photo-removed-toast(390 · 360) · --photo-restored-toast(360) · photo-replace-failed(390 · 360) · photo-replace-failed--more-sheet(360) · no-photo--more-sheet(360) · no-photo--photo-device-only-sheet(390) · photo-unavailable--more-sheet(390) · 증거 그림 f23e-r2-replace-full(360)",
+      "measuredByAuditor": [
+        "design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile--audit.json",
+        "design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile-min--audit.json"
+      ],
+      "builderEvidenceUsed": "f23e--*(코드 해시 c0419bca — 그 뒤 src 변경 없음, 감사 재측정 pe-a1 이 현재 해시 b73a347c 에서 같은 값) · f23e-r2-replace-unreadable(b73a347c) · f23e-r2-replace-full(e4e9661d — 문구 반영 뒤 · 현재와 같은 글)",
+      "visibilityCheck": "캡처로 본 것: default 6줄 · photo-replace-failed 5줄(되살리기 없음) · no-photo 3줄(선 없음) · photo-unavailable 3줄(선 없음). 캡처가 없는 no-previous-photo(5줄) · removed-with-previous(4줄 · 되살리기만)는 build-log 보조 스크립트 기록과 PhotoArea menu() 로 확인 — 계약 겹침이 아니라 캡처 대상 아님",
+      "judged": {
+        "더 보기 시트": "규칙 17-11 ① 그대로 — 순서 · 선 위치 4+1+4 · 52 · 아이콘 20 · 먹/위험색 · 436 ≤ 55%",
+        "photo-replace-failed": "큰 사진 유지 · 12·8·12 / 저장 문제 20 · 두 줄 이하 · 36/48 · 왼쪽 x 17 본문 선 · 상단 바 기준은 .photo-area__slot(PhotoArea.tsx 157~163행 slotRef → setAreaEl, 실패 줄 묶음 아님)",
+        "결과 토스트 · 안내 시트": "기존 토스트 · 안내 시트와 같은 모양, 한 줄",
+        "빼기 뒤": "「사진 추가」만, 다른 기기 안내 없음",
+        "문구": "content.json 과 글자 단위로 같음"
+      },
+      "memo": [
+        "replace-blocked 문구(42자) 는 계약 픽스처가 없어 측정되지 않았다. 같은 꼴 add-blocked(41자)가 360 폭 326 에서 두 줄(높이 38)이고, 차이는 「넣지」→「바꾸지」 한 글자라 세 줄로 넘어갈 위험은 낮다 — 지적하지 않음. 문구를 더 늘리게 되면 그때 replace-blocked 픽스처를 계약에 더해 재는 것이 좋다(structure-builder 결정)",
+        "더 보기 → 안내 시트 전환에서 어둠이 한 번 꺼졌다 켜지는 것은 G3 17-11 ② 에서 기존 지우기 확인 창 전환과 같은 방식으로 정한 것. 6-11 「어둠 한 겹 이어 쓰기」와의 어긋남은 이번 범위 밖 기존 건 — 지적하지 않음",
+        "photo-replaced-toast 캡처는 캡처용 견본 사진(photoSample = fixture-food-naengmyeon)이 지금 사진과 같은 파일이라 바뀐 뒤 사진이 바뀌기 전과 똑같아 보인다(맨 위 440px 비교에서 압축 차이만). 실제 사용에서는 사용자가 고른 다른 사진이 들어가므로 화면 결함은 아니다 — 캡처만으로는 교체가 일어났는지 보이지 않는 증거상 약점. 다음에 시나리오를 손볼 일이 있으면 바꾸기 견본을 다른 사진으로 두는 편이 낫다(prototype-builder · 지적 아님)",
+        "모션(교차 페이드 · 빼기 접힘 순서 · 되돌리기 순서)은 정지 캡처로 볼 수 없어 build-log 참고 스크립트 프레임 기록만 있다 — 판정 근거로 쓰지 않음"
+      ]
+    },
+    "polishJ1": {
+      "resolvedMemos": {
+        "photoEdit1.memo[0] replace-blocked 미측정": "닫음 — fx=storage-blocked 픽스처(flows F23-e 표 · scenarios.ts REPLACE_FAILED_FX)로 390 폭 356 · 360 폭 326 모두 두 줄(높이 38) · 사진→글 12 · 글→이름 묶음 20 · 다시 고르기 없음 · 글자가 content.json photo-replace-failed-blocked 와 같음 (j-blocked--*@mobile · @mobile-min --after)",
+        "photoEdit1.memo[1] 어둠 전환": "닫음 — 6-5 ⑥ 기준 충족(아래 scrim)",
+        "photoEdit1.memo[2] 바꾸기 견본 같은 사진": "닫음 — 견본이 tteokbokki 로 바뀌어 photo-replaced-toast 에서 큰 사진이 냉면 → 떡볶이로 바뀐 것이 보인다(390 · 360). 단 390 캡처는 시트가 남는 열기 경로 문제 pj-01(별건)"
+      },
+      "scrim": {
+        "rule": "design-rules 6-5 ⑥ — 전환 시작부터 새 겹침이 다 서기까지 어둠 투명도 최소값 = 정지값 · 동시에 보이는 어둠 1개",
+        "evidence": "j-scrim--{more-to-delete | more-to-photo-sheet}[@reduced]--{before|after}.json (390 · 보조 스크립트 tools/scrim-frames.mjs — 프레임마다 .seed-bottom-sheet__backdrop · .seed-content-dialog__backdrop 의 계산 투명도 · visibility · 개수)",
+        "after": "네 경우(지우기 · 안내 시트 × 기본 · 움직임 줄이기) 모두 정지 1 · 전환 중 최소 1 · 최대 개수 1 · 0개 프레임 0 · 2개 프레임 0 — 판정 범위(약 483~493ms) 밖 기록 끝(약 1440~1460ms)까지도 내내 1개 · 투명도 1(뒤늦게 앞 어둠이 다시 나타나지 않음)",
+        "before": "지우기 최소 0.475 · 2개 5프레임 / 안내 시트 0.474 · 2개 7프레임 / 줄이기 지우기 0(0개 1프레임) · 줄이기 안내 시트 0.24 — 고친 차이가 증거로 갈린다",
+        "colorCheck": "어둠 진하기는 요소 투명도만이 아니라 배경색으로 정해지므로 감사가 정지 화면 네 곳 배경을 쟀다: 모두 rgba(0,0,0,0.455)(SEED --seed-color-bg-overlay, 시트 · 확인 창 같은 토큰) — 맞바꾸는 순간 색이 튀지 않는다 (pj-a1--*)",
+        "note": "보조 스크립트는 390 만 쟀다. 타이머 · CSS 는 화면 폭과 무관하고 정지 캡처 360(more-sheet · delete-confirm · photo-replace-sheet)도 같은 모양이라 따로 지적하지 않음",
+        "codeCheck": "이어 쓰기 속성(data-scrim-handoff · data-scrim-inherit)은 두 전환에서만 붙고 닫히면 풀린다 · CSS 는 그 속성 + 열림/닫힘 상태에만 걸린다 · ConfirmDialog 의 scrimInherit 는 선택 값(기본 없음)이라 다른 확인 창 · 시트는 SEED 기본 동작 그대로 · 이미 안내를 본 기기(사진 고르기 바로 열림)는 hold 를 걸지 않아 더 보기 어둠이 기본대로 사라짐(replace() 가 false)"
+      },
+      "resolved": [],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "pj-01"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1
+      },
+      "openMinor": [
+        "pj-01"
+      ],
+      "hashCheck": "code-hash 현재 sha256:d771eaec88c68d8c6363cea3cb58d8276bc4267f47d0f6e58913aba3adf2c920 = captures/index.json codeHash · 412장 · 화면×상태 · 겹침 206칸(빠짐 0) · viewports mobile 390×844 · mobile-min 360×800",
+      "openedCaptures": "visit-detail--default--more-sheet@mobile · --delete-confirm@mobile · --photo-replace-sheet@mobile · --photo-replaced-toast@mobile · @mobile-min · no-photo--photo-device-only-sheet@mobile · no-photo--photo-added-toast@mobile · photo-unavailable--photo-added-toast@mobile-min · 증거 그림 j-blocked--*@mobile · @mobile-min · pj-a2--*@mobile-min",
+      "measuredByAuditor": [
+        "design/04-build/evidence/pj-a1--visit-detail--default--more-sheet@mobile--audit.json",
+        "design/04-build/evidence/pj-a1--visit-detail--default--delete-confirm@mobile--audit.json",
+        "design/04-build/evidence/pj-a1--visit-detail--default--photo-replace-sheet@mobile--audit.json",
+        "design/04-build/evidence/pj-a1--visit-detail--no-photo--photo-device-only-sheet@mobile--audit.json",
+        "design/04-build/evidence/pj-a2--visit-detail--default--photo-replaced-toast@mobile--audit.json",
+        "design/04-build/evidence/pj-a2--visit-detail--default--photo-replaced-toast@mobile-min--audit.json"
+      ],
+      "memo": [
+        "견본 떡볶이 사진은 no-photo · photo-unavailable 의 「사진을 넣었어요」 캡처에도 들어간다. 사진 틀 · 비율 · 위 단추 대비는 냉면 때와 같아 시각 이질감은 없다. 다만 을지면옥(평양냉면 · 편육) 방문에 떡볶이 사진이라 내용은 어긋난다 — 캡처 전용 견본이고 실제로는 사용자가 고른 사진이 들어가 지적하지 않음",
+        "photo-replace-sheet 캡처(390)의 시트 손잡이가 다른 시트보다 진하다 — 앞 단계에서 누른 「사진 바꾸기」 줄 가운데에 마우스가 머물러 새 시트 손잡이 터치 영역(44×44)에 걸려 SEED hover 색(gray-500)이 된 캡처 방식의 흔적. 화면 결함 아님 · 이번 묶음과 무관"
+      ]
+    },
+    "polishJ2": {
+      "resolved": [
+        "pj-01"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      },
+      "openMinor": [],
+      "hashCheck": "code-hash 현재 sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418 = captures/index.json codeHash · 412장 · 화면×상태 · 겹침 206칸(빠짐 0) · viewports mobile 390×844 · mobile-min 360×800",
+      "openedCaptures": "visit-detail--default--photo-replaced-toast@mobile · @mobile-min · --photo-replace-sheet@mobile · @mobile-min · photo-unavailable--photo-added-toast@mobile · --photo-device-only-sheet@mobile · no-photo--photo-added-toast@mobile-min · no-photo@mobile",
+      "regression": {
+        "captures": "photo-replace-sheet(390 · 360: 어둠 한 겹 위 안내 시트 · 사진 고르기 · 닫기 그대로) · photo-added-toast(no-photo 360 · photo-unavailable 390: 시트 없이 사진 들어가고 「사진을 넣었어요」 토스트) · photo-unavailable photo-device-only-sheet · no-photo 기본 모두 앞 회차와 같은 모습 — 회귀 없음",
+        "code": "replaceWait 는 onReplaceMenu(처음 보는 기기에서만)에서만 true · 타이머 안에서 setScrimInherit(true) → setSheet(true) → setReplaceWait(false) → onHandoff 로 어둠 이어 쓰기 순서는 polish-j 1 과 같다. photo-added-toast 열기 단계(photo-sample-pick 바로 누름)는 바꾸기 대기를 거치지 않아 시트 밖 단추가 그대로 그려진다. 시트 안 photo-sample-pick(photo-sample-pick--sheet)은 조건 변경 없음",
+        "scrim": "어둠 이어 쓰기 증거 j-scrim--*after 는 앞 해시(d771eaec)에서 잰 것 — 이번 변경은 캡처 전용 단추 렌더 조건 하나뿐이고 Backdrop 속성 · CSS · Reader.tsx handoff 를 건드리지 않아 다시 재지 않았다. 정지 캡처 photo-replace-sheet 어둠도 한 겹으로 같다"
+      },
+      "measuredByAuditor": [
+        "design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile--audit.json",
+        "design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile-min--audit.json"
+      ],
+      "memo": [
+        "photo-replace-sheet 손잡이가 다른 시트보다 진한 것은 캡처 때 마우스 위치로 SEED hover 색이 걸린 흔적(플러그인 capture.mjs 쪽으로 반송됨) — 앱 결함 아님 · 지적하지 않음"
+      ]
     }
   },
   "verdict": "PASS",
-  "notes": "photo-add 2회차 PASS — 위계 5 · 가독성 5 · 밀도 5 · 일관성 4 · 사용성 5 · 라이팅 4 · 미해결 Critical · Major 0. pa-01 · pa-02 · pa-03 해소, 새 Minor 1(pa-04 rules-builder — ⑩ 137 → 141). 범위 밖 Minor rn-06 · rn-07 open 그대로. fix-list 쓰지 않음(PASS). ‖ 감사 측정 pa-04 2건. ‖ 움직임은 정지 캡처로 볼 수 없어 판정에서 뺌. ‖ 이전 판정은 history/review-photo-add-1.json."
+  "notes": "polish-j 2회차 PASS — 위계 5 · 가독성 5 · 밀도 5 · 일관성 5 · 사용성 5 · 라이팅 5 · 미해결 Critical 0 · Major 0 · Minor 0. pj-01 해소(390 · 360 photo-replaced-toast 가 시트 · 어둠 없이 바뀐 사진 + 토스트 한 줄). 다른 사진 캡처 · 어둠 이어 쓰기 코드 회귀 없음. 새 지적 없음. ‖ 코드 해시 1c452400 = 캡처 해시. ‖ 이전 판정은 history/review-polish-j-1.json."
 }

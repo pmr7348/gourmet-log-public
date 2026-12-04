@@ -525,3 +525,51 @@
 
 - 사진 추가 묶음 끝: G2 22:04:51 (sha256:353855ca…) · G3 22:18:50 → 재승인 23:43:44 (sha256:812acca9…) · 검수 2라운드(1회차 PASS + Minor 3 → 같은 라운드에서 고침 → 2회차 PASS) · G5 2026-12-04T00:13:34+09:00 (sha256:1bf6ea8e…). 구조 점검 4회차(26~29) · 지적 9건 해소. /build 1회 사용자 중단(다른 작업 메시지 오발송) → 재배정. 남은 Minor: pa-04(규칙 글 137→141) · rn-06 · rn-07. 운영 DB 변경 없음(hasPhoto 는 jsonb 안 · 옛 기록은 no-photo). 배포는 사용자 결정 대기.
 - 회고 메모: 구조 점검이 회차마다 Minor 를 새로 만들어 4회차까지 감 — 코디네이터가 규칙을 가장 단순한 형태로 정리하고 「실제로 잘못 안내되거나 막히는 경우만」 지적하라고 범위를 좁히자 0건으로 수렴.
+- 배포: 2026-12-04 사용자 허락 뒤 H · 재방문 알림 · 사진 추가 함께 프로덕션 배포(refeat-gg2w5cwth · 실제 주소 번들 index-3OJx69D7 확인). 배포 전 dist 점검: 비밀 키 0(sb_secret_ 1건은 라이브러리의 접두어 검사 문장) · map 파일 0.
+
+### 작은 정리 I 묶음 (pa-04 · rn-06 · rn-07 닫기) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| rules-builder | /rules (pa-04 ⑩ 137→141) | 2026-12-04T00:37:32+09:00 | 2026-12-04T00:38:06+09:00 | 1 | design-rules.md 1줄 변경 · check-rules PASS 15/15 |
+| ux-writer | /write-copy (rn-06 notes 4) | 2026-12-04T00:37:32+09:00 | 2026-12-04T00:38:17+09:00 | 1 | lint-copy PASS · 값 변경 0 · notes 4 |
+| prototype-builder | /build (재캡처 · 코드 변경 없음) | 2026-12-04T00:52:10+09:00 | 2026-12-04T01:00:25+09:00 | 8 | capture PASS 9/9 · 400장 (sha256:9303a1ca…) · lint-code-copy · lint-tokens · check-coverage PASS |
+| ux-auditor | /audit final (polish-i 1) | 2026-12-04T01:00:29+09:00 | 2026-12-04T01:02:37+09:00 | 2 | check-audit-output-final PASS 4/4 · check-review PASS 11/11 · 검수 PASS (pa-04 · rn-06 · rn-07 해소 · 미해결 0) |
+
+- 코디네이터: 검수 때 남은 `pa2-r2--visit-detail--photo-unavailable@mobile(-min)--audit.png` 2장 삭제(판정에 안 쓰인 실패 측정 그림 · review.json 메모에만 언급).
+- 게이트: check-coverage · check-review · check-phase FAIL — G3 승인 뒤 design-rules.md · content.json(notes 4) 변경(예상) + 캡처 해시 ≠ 코드 해시(content.json 이 코드 해시에 포함) → 👤 /approve G3 → 다시 캡처 → /audit final → 👤 /approve G5.
+- G3 재승인 2026-12-04T00:52:08 (sha256:cfe95639…) — 사용자 /approve G3.
+- 작은 정리 I 묶음 끝: G3 재승인 00:52:08 (sha256:cfe95639…) · 재캡처 400장 · 검수 polish-i 1 PASS(첫 회차 통과 · 미해결 0) · G5 2026-12-04T01:07:19+09:00 (sha256:51ecac81874c…). 화면 변경 없음 → 배포 불필요.
+
+### 방문 상세 사진 바꾸기 · 빼기 · 이전 사진 되살리기 (F23-e · visit-detail) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (F23-e 초안) | 배정 시각 미측정 — 세션 기록으로 채움 | 2026-12-04T23:45:55+09:00 | - | check-contract PASS 9/9 · 4번(빼기 뒤 모양) 사용자 확인 요청 |
+| structure-builder | /structure (4번 — 이 기기 뺌 표시로 no-photo) | 2026-12-04T23:45:55+09:00 | 2026-12-04T23:47:48+09:00 | 2 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 30) | 2026-12-04T23:47:48+09:00 | 2026-12-04T23:52:14+09:00 | 4 | check-audit-output-precheck PASS · 판정 PASS · 새 Major pc-158 · Minor pc-159 · pc-160 |
+| structure-builder | /structure (pc-158 사용자 결정 「뺀 사진 한 장 보관」 · pc-159 · pc-160) | 2026-12-04T23:55:35+09:00 | 2026-12-04T23:57:45+09:00 | 2 | check-contract PASS 9/9 (첫 실행 FAIL — 상태 칸 2개 → 단계 분리) |
+| ux-auditor | /audit precheck (회차 31) | 2026-12-04T23:57:45+09:00 | 2026-12-04T23:59:55+09:00 | 2 | check-audit-output-precheck PASS · 판정 PASS · pc-158~160 해소 · 새 Minor pc-161 |
+| structure-builder | /structure (pc-161 괄호 정정) | 2026-12-05T00:00:03+09:00 | 2026-12-05T00:00:34+09:00 | 1 | check-contract PASS 9/9 · 구조 변경 없음 |
+| ux-writer | /write-copy (F23-e 문구) | 2026-12-05T00:04:18+09:00 | 2026-12-05T00:06:15+09:00 | 2 | lint-copy PASS 6/6 · 새 키 22 · 기존 값 변경 1(photo-add-failed-full) |
+| rules-builder | /rules (F23-e 17-11) | 2026-12-05T00:04:18+09:00 | 2026-12-05T00:11:21+09:00 | 7 | check-rules PASS 15/15 · 새 Custom 0 · 확인 값 5 |
+| prototype-builder | /build (F23-e 구현 · 캡처) | 2026-12-05T00:14:49+09:00 | 2026-12-05T00:40:06+09:00 | 25 | capture PASS 412장 (sha256:c0419bca…) · lint-code-copy · lint-tokens · check-coverage PASS · 반송 1(360 저장 실패 글 3줄) · 규칙 어림 48→실측 52 |
+| ux-writer | /write-copy (반송 — 저장 실패 글 두 줄) | 2026-12-05T00:40:10+09:00 | 2026-12-05T00:41:08+09:00 | 1 | lint-copy PASS · 값 변경 4(full · blocked 넣기/바꾸기) |
+| rules-builder | /rules (17-11 줄 높이 실측 52 · 시트 높이 표 · 어둠 전환 정정) | 2026-12-05T00:40:10+09:00 | 2026-12-05T00:41:28+09:00 | 1 | check-rules PASS 15/15 |
+| prototype-builder | /build (반송 반영 재캡처 · 재측정) | 2026-12-05T00:42:12+09:00 | 2026-12-05T00:53:27+09:00 | 9 | capture PASS 412장 (sha256:b73a347c…) · 실패 글 모두 두 줄 이하 · src 변경 없음 |
+| ux-auditor | /audit final (photo-edit 1) | 2026-12-05T00:53:27+09:00 | 2026-12-05T00:57:30+09:00 | 4 | check-audit-output-final PASS 4/4 · check-review PASS 11/11 · 검수 PASS (첫 회차 · 새 지적 0 · 메모 4) |
+
+- 사진 바꾸기 · 빼기 묶음 끝: G2 2026-12-05T00:04:17 (sha256:b1293ad6…) · G3 00:14:49 → 반송 정정 재승인 00:42:12 (sha256:f8029bcf…) · 검수 photo-edit 1 PASS(첫 회차 · 새 지적 0) · G5 2026-12-05T00:59:36 (sha256:0d8c736d…). 사용자 결정: 빼기 뒤 이 기기 뺌 표시로 no-photo(코디네이터 제안 · G2 확인) · pc-158 「뺀 사진 한 장 보관」.
+- 회고 메모: 구현 실측이 규칙 어림(줄 48 → 52)과 문구 길이(360 세 줄)를 잡아 반송 1회 — 문구 줄 수 상한이 있는 자리는 ux-writer 단계에서 폭 어림을 함께 적으면 반송을 줄일 수 있다. 코디네이터가 끝 시각을 측정 전에 적은 줄 2개를 측정값으로 고침.
+- 배포: 2026-12-05 사용자 허락(「너의 제안대로」) 뒤 프로덕션 배포(refeat-8v7lk5414 · 실제 주소 번들 index-DZAkOl5G 에 「이전 사진 되살리기」 확인). 배포 전 dist 점검: 키 없음(sb_secret_ 은 supabase-js 접두어 검사 문장) · 소스 지도 0 · 개인 메일 · 경로 없음. 커밋 f022e14 (비공개).
+
+### 작은 정리 J 묶음 (어둠 한 겹 이어 쓰기 · replace blocked 픽스처 · 바꾸기 견본 사진) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (photo-replace-failed storage-blocked 픽스처) | 2026-12-05T01:05:44+09:00 | 2026-12-05T01:06:21+09:00 | 1 | check-contract PASS 9/9 · flows.md 한 줄 |
+| rules-builder | /rules (6-5 겹침 바꿔 띄우기 적용 자리 · measure 기준 · 17-11 ② 되돌림) | 2026-12-05T01:05:44+09:00 | 2026-12-05T01:06:41+09:00 | 1 | check-rules FAIL(G2 승인 뒤 flows 변경 — 재승인 대기) · 사용자 확인 1(SEED 기본 어둠 맞춤) |
+| prototype-builder | /build (J — 어둠 한 겹 · storage-blocked · 견본 사진) | 2026-12-05T01:09:54+09:00 | 2026-12-05T01:22:52+09:00 | 13 | capture PASS 412장 (sha256:d771eaec…) · lint-code-copy · lint-tokens · check-coverage PASS · 어둠 최소 0.47→1 · 반송 0 |
+| ux-auditor | /audit final (polish-j 1) | 2026-12-05T01:23:00+09:00 | 2026-12-05T01:29:55+09:00 | 7 | check-audit-output-final PASS 4/4 · check-review PASS 11/11 · 검수 PASS · 새 Minor pj-01(캡처 경로) · 메모 1 · 3 닫음 |
+| prototype-builder | /build (pj-01 캡처 경로 · polish-j 2) | 2026-12-05T01:29:58+09:00 | 2026-12-05T01:40:53+09:00 | 9 | capture PASS 412장 (sha256:1c452400…) · lint · coverage PASS · 손잡이 hover 캡처 흔적은 플러그인 capture.mjs 몫(반송) |
+| ux-auditor | /audit final (polish-j 2) | 2026-12-05T01:40:53+09:00 | 2026-12-05T01:44:05+09:00 | 3 | check-audit-output-final PASS · check-review PASS 11/11 · 검수 PASS (pj-01 해소 · 미해결 0) |
+
+- 작은 정리 J 묶음 끝: G2 01:07:38 (sha256:f500fdff…) · G3 01:09:54 (sha256:346bee8d…) · 검수 polish-j 1 PASS + Minor pj-01(캡처 경로) → 같은 묶음에서 고침 → polish-j 2 PASS(미해결 0) · G5 2026-12-05T01:47:37 (sha256:398c1911…).
+- 회고 메모: 어둠 깜빡임은 규칙(6-5)과 구현이 처음부터 어긋나 있었는데 정지 캡처로는 안 보여 프레임 기록 보조 스크립트(evidence/tools/scrim-frames.mjs)로 처음 잡음 — 전환 모션 규칙에는 프레임 측정을 기본으로 두는 것이 좋다. 하네스 개선 거리: capture.mjs 가 찍기 전 마우스를 화면 밖으로 옮기지 않아 hover 색이 찍힘.

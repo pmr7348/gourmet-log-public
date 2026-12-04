@@ -256,6 +256,29 @@ html[data-body-fade] .app-frame__body > :not(.screen-top-bar):not(.top-sentinel)
   transition-timing-function: var(--seed-timing-function-pressed-scale);
 }
 
+/* ── 6-5 겹침 바꿔 띄우기 — 어둠 한 겹 이어 쓰기 (더 보기 시트 → 지우기 확인 창 · 사진 안내 시트)
+   앞 시트 어둠은 내려가는 동안 같은 진하기로 붙들고(hold · 길이는 d4 라 움직임 줄이기에서도 새 겹침이 서기 전에 사라지지 않는다),
+   새 겹침이 서는 순간 숨긴다(gone). 새 겹침 어둠은 나타남 모션을 건너뛰고 처음부터 정지값으로 선다. 이 속성이 붙은 때만 — 다른 시트 · 확인 창 기본 동작은 그대로. ─ */
+@keyframes scrim-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.seed-bottom-sheet__backdrop[data-scrim-handoff="hold"]:not(:is([data-state="open"], [data-open])) {
+  animation: scrim-hold var(--seed-duration-d4) linear forwards !important;
+}
+.seed-bottom-sheet__backdrop[data-scrim-handoff="gone"] {
+  visibility: hidden;
+}
+.seed-bottom-sheet__backdrop[data-scrim-inherit]:is([data-state="open"], [data-open]),
+.seed-content-dialog__backdrop[data-scrim-inherit]:is([data-state="open"], [data-open]) {
+  animation: none !important;
+  opacity: 1;
+}
+
 /* ── 6-14 움직임 줄이기 — 이동 · 크기만 끄고 투명도는 d2 로 남긴다. 시간을 0.01ms 로 일괄 줄이지 않는다 ─ */
 @media (prefers-reduced-motion: reduce) {
   *,

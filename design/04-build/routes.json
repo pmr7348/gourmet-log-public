@@ -525,6 +525,69 @@
             ],
             "waitFor": "result-toast"
           }
+        },
+        {
+          "id": "photo-replace-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "replace-photo-menu-item"
+              }
+            ],
+            "waitFor": "photo-device-only-sheet"
+          }
+        },
+        {
+          "id": "photo-replaced-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "replace-photo-menu-item"
+              },
+              {
+                "click": "photo-sample-pick"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "photo-removed-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "remove-photo-menu-item"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "photo-restored-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              },
+              {
+                "click": "restore-photo-menu-item"
+              }
+            ],
+            "waitFor": "result-toast"
+          }
         }
       ],
       "viewport": [
@@ -663,6 +726,30 @@
       "state": "photo-add-failed",
       "url": "/visit-detail?state=photo-add-failed",
       "scenario": "visit-detail.photo-add-failed",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "visit-detail",
+      "state": "photo-replace-failed",
+      "url": "/visit-detail?state=photo-replace-failed",
+      "scenario": "visit-detail.photo-replace-failed",
+      "overlays": [
+        {
+          "id": "more-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "more-button"
+              }
+            ],
+            "waitFor": "more-sheet"
+          }
+        }
+      ],
       "viewport": [
         "mobile",
         "mobile-min"

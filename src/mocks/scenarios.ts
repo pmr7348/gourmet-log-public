@@ -33,6 +33,25 @@ const RECEIPT_PHOTO = "/assets/2d-graphic/illustrations/receipt-sample-photo.svg
 
 const v = (id: string) => structuredClone(visitRecs.find((x) => x.id === id)!);
 
+/** 이 기기의 「이전 사진」 칸을 그 상태의 처음 모습으로 맞춘다(F23-e) — 있음은 바꾸기 · 빼기 직전 사진 1장 */
+const PREV_PHOTO = "/assets/photo/fixture-food-makguksu.webp";
+const seedPrevPhoto = (rec: { photoPrev?: string }, has: boolean) => {
+  if (has) rec.photoPrev = PREV_PHOTO;
+  else delete rec.photoPrev;
+};
+/** 큰 사진이 있는 방문 v1 을 이전 사진 있음 · 없음으로 한 번만 맞춰 준다 (photo-replace-failed) */
+const bigPhotoVisit = (hasPrev: boolean) => {
+  let seeded = false;
+  return http.get("/api/visits/:id", () => {
+    const rec = db.visits.find((x) => x.id === "v1");
+    if (rec && !seeded) {
+      seeded = true;
+      seedPrevPhoto(rec, hasPrev);
+    }
+    return visitBody(rec);
+  });
+};
+
 /**
  * 방문 v1 의 평가 · 이유를 그 상태의 처음 모습으로 한 번만 맞춘다 (default 는 평가 없음 · rated 는 좋음 + 이유 0개 · rated-with-reasons 는 좋음 + 이유 2개).
  * 그 뒤 누름 · 저장은 db 로 이어져 다시 받아도 눌러 둔 값이 보인다 — 화면은 상태 이름을 모르고 응답만 본다.
@@ -47,6 +66,8 @@ const seedV1 = (rating: Rating | undefined, reasons: ReasonId[]) => {
       rec.ratingReasons = cleanReasons(rating, reasons);
       // fx no-taken-at: 찍은 시각을 믿을 수 없는 사진으로 저장된 방문 — 일시는 날짜만 (pl-06 · 19-11)
       if (new URLSearchParams(window.location.search).get("fx") === "no-taken-at") rec.timeUncertain = true;
+      // 이 기기에 「이전 사진」이 1장 있는 방문이 기본 — fx no-previous-photo 는 처음 보는 방문(F23-e)
+      seedPrevPhoto(rec, fxName() !== "no-previous-photo");
     }
     return visitBody(rec);
   });
@@ -57,7 +78,7 @@ const seedV1 = (rating: Rating | undefined, reasons: ReasonId[]) => {
  *   none = 영수증으로 만든 방문(hasPhoto 거짓) · absent = 값 없음(옛 기록) · unavailable = 사진을 넣었다고 적혀 있는데 이 기기에 파일 없음(hasPhoto 참)
  * 화면은 응답(photo · hasPhoto)만 보고 큰 사진 · 접힌 자리를 그린다
  */
-type PhotoKind = "none" | "absent" | "unavailable";
+type PhotoKind = "none" | "absent" | "unavailable" | "removed" | "removed-prev";
 const photoVisit = (pick: () => { id: string; kind: PhotoKind }) => {
   let seeded = false;
   return http.get("/api/visits/:id", () => {
@@ -67,13 +88,20 @@ const photoVisit = (pick: () => { id: string; kind: PhotoKind }) => {
       seeded = true;
       rec.photo = undefined;
       if (kind === "absent") delete rec.hasPhoto;
-      else rec.hasPhoto = kind === "unavailable";
+      else rec.hasPhoto = kind === "unavailable" || kind === "removed" || kind === "removed-prev";
+      // 이 기기에서 뺌 표시(F23-e ⓑ) · 이전 사진 1장은 removed-with-previous 에만
+      if (kind === "removed" || kind === "removed-prev") rec.photoRemoved = true;
+      else delete rec.photoRemoved;
+      seedPrevPhoto(rec, kind === "removed-prev");
     }
     return visitBody(rec);
   });
 };
 /** 캡처 전용 사진 고르기 단추가 쓰는 샘플 사진 — 캡처 시나리오 응답에만 있다(실제 서비스에는 없음) */
-const PHOTO_SAMPLE = "/assets/photo/fixture-food-naengmyeon.webp";
+// 큰 사진(default 의 v1 = 냉면)과 다른 사진이어야 「사진 바꿨어요」 캡처에서 바뀐 것이 보인다
+const PHOTO_SAMPLE = "/assets/photo/fixture-food-tteokbokki.webp";
+/** 바꾸기 실패 줄의 이유 — fx 이름 → 이유 (없으면 unreadable) */
+const REPLACE_FAILED_FX: Record<string, string> = { "storage-full": "full", "storage-blocked": "blocked" };
 /** 사진을 넣다 실패한 모양 — 이유는 응답의 처음 모습으로 준다 (화면은 상태 이름을 모른다) */
 const FAILED_FX: Record<string, { id: string; kind: PhotoKind; reason: string }> = {
   "": { id: "v7", kind: "none", reason: "unreadable" },
@@ -81,6 +109,7 @@ const FAILED_FX: Record<string, { id: string; kind: PhotoKind; reason: string }>
   "from-unavailable": { id: "v1", kind: "unavailable", reason: "not-image" },
   "from-unavailable-blocked": { id: "v1", kind: "unavailable", reason: "blocked" },
 };
+const NO_PHOTO_FX: Record<string, PhotoKind> = { "hasphoto-absent": "absent", "removed-on-device": "removed", "removed-with-previous": "removed-prev" };
 const failedPick = () => FAILED_FX[fxName()] ?? FAILED_FX[""];
 
 /**
@@ -394,10 +423,10 @@ export const scenarios = {
   },
   "visit-detail": {
     // 평가가 없는 방문 — 이유 줄은 서지 않는다 (flows F8-d 1)
-    default: [ui("visit-detail", {}), seedV1(undefined, [])],
+    default: [ui("visit-detail", { photoSample: PHOTO_SAMPLE }), seedV1(undefined, [])],
     // 좋음 · 이유 0개 / 좋음 · 이유 5개 중 2개(가장 긴 문구 「가성비 좋았어요」 포함 · v1 픽스처 이유와 같음 — rv-r3-06) — 같은 읽기 화면의 변형 (quality-r3)
-    rated: [ui("visit-detail", {}), seedV1("good", [])],
-    "rated-with-reasons": [ui("visit-detail", {}), seedV1("good", ["value", "mood"])],
+    rated: [ui("visit-detail", { photoSample: PHOTO_SAMPLE }), seedV1("good", [])],
+    "rated-with-reasons": [ui("visit-detail", { photoSample: PHOTO_SAMPLE }), seedV1("good", ["value", "mood"])],
     "auto-decided": [http.get("/api/visits/:id", () => visitBody({ ...v("v5"), auto: true }))],
     // 「식당 없이 두기」(PATCH kept) 뒤에는 같은 방문이 kept 로 돌아온다 — 토스트가 선 뒤 화면이 「식당 미정」으로 바뀌어 보이게 (rv-q19)
     // fx no-photo — 식당 없는 방문 · 사진 없음: 주 행동 set-place 가 「사진 추가」보다 강한가 (F23)
@@ -420,7 +449,10 @@ export const scenarios = {
     // 사진을 넣었다고 적혀 있는데 이 기기에 파일이 없다 — 접힌 자리에 「이 기기에는 사진이 없어요」 + 「이 기기에 넣기」 (F23-b)
     "photo-unavailable": [ui("visit-detail", { photoSample: PHOTO_SAMPLE })],
     // 영수증으로 만든 방문(hasPhoto 거짓) — 큰 칸 없이 접히고 「사진 추가」 하나 (F23-a). fx hasphoto-absent = 값 없는 옛 기록도 같은 모양
-    "no-photo": [ui("visit-detail", { photoSample: PHOTO_SAMPLE }), photoVisit(() => ({ id: "v7", kind: fxName() === "hasphoto-absent" ? "absent" : "none" }))],
+    // fx removed-on-device = 이 기기에서 뺌 표시(hasPhoto 참) · removed-with-previous = 거기에 이전 사진 1장 (F23-e)
+    "no-photo": [ui("visit-detail", { photoSample: PHOTO_SAMPLE }), photoVisit(() => ({ id: "v7", kind: NO_PHOTO_FX[fxName()] ?? "none" }))],
+    // 큰 사진은 그대로 두고 바꾸기에서 넣지 못했다 — 이유는 응답의 처음 모습(fx 없음 unreadable · storage-full full · storage-blocked blocked) (F23-e)
+    "photo-replace-failed": [uiFx("visit-detail", () => ({ photoFailed: REPLACE_FAILED_FX[fxName()] ?? "unreadable", photoSample: PHOTO_SAMPLE })), bigPhotoVisit(false)],
     // 사진을 넣지 못했다 — 이유 넷(fx 없음 unreadable · storage-full · from-unavailable not-image · from-unavailable-blocked blocked) (F23-c)
     "photo-add-failed": [uiFx("visit-detail", () => ({ photoFailed: failedPick().reason })), photoVisit(() => failedPick())],
     "save-blocked": [ui("visit-detail", { blocked: true })],

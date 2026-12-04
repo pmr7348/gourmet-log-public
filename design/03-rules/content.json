@@ -440,7 +440,10 @@
         "delete-confirm-other-device": "다른 기기에서도 사라져요",
         "visit-datetime": "{date} {time}",
         "visit-datetime-date-only": "{date}",
-        "label-datetime-receipt": "결제"
+        "label-datetime-receipt": "결제",
+        "replace-photo-menu-item": "사진 바꾸기",
+        "remove-photo-menu-item": "사진 빼기",
+        "restore-photo-menu-item": "이전 사진 되살리기"
       },
       "auto-decided": {
         "back-button": "뒤로 가기",
@@ -715,10 +718,18 @@
       "photo-add-failed": {
         "photo-add-failed-not-image": "사진 파일이 아니라서 넣지 못했어요",
         "photo-add-failed-unreadable": "파일을 읽지 못해 사진을 넣지 못했어요",
-        "photo-add-failed-blocked": "브라우저가 저장을 막아 사진을 넣지 못했어요. 사이트 데이터 저장을 허용해 주세요",
-        "photo-add-failed-full": "저장 공간이 부족해 사진을 넣지 못했어요. 공간을 비운 뒤 다시 넣어 주세요",
+        "photo-add-failed-blocked": "브라우저가 저장을 막아 넣지 못했어요. 저장을 허용한 뒤 다시 넣어 주세요",
+        "photo-add-failed-full": "저장 공간이 부족해 넣지 못했어요. 이 기기의 다른 파일을 정리해 주세요",
         "photo-add-retry": "다시 고르기",
         "photo-add-retry-label": "사진 다시 고르기"
+      },
+      "photo-replace-failed": {
+        "photo-replace-failed-not-image": "사진 파일이 아니라서 바꾸지 못했어요",
+        "photo-replace-failed-unreadable": "파일을 읽지 못해 사진을 바꾸지 못했어요",
+        "photo-replace-failed-blocked": "브라우저가 저장을 막아 바꾸지 못했어요. 저장을 허용한 뒤 다시 바꿔 주세요",
+        "photo-replace-failed-full": "저장 공간이 부족해 바꾸지 못했어요. 이 기기의 다른 파일을 정리해 주세요",
+        "photo-replace-retry": "다시 고르기",
+        "photo-replace-retry-label": "바꿀 사진 다시 고르기"
       }
     },
     "receipt": {
@@ -1583,7 +1594,12 @@
       "device-only-body": "다른 기기와 계정에는 사진이 올라가지 않아요",
       "device-only-pick": "사진 고르기",
       "device-only-close": "닫기",
-      "added-toast": "사진을 넣었어요"
+      "added-toast": "사진을 넣었어요",
+      "replaced-toast": "사진을 바꿨어요",
+      "removed-toast": "이 기기에서 사진을 뺐어요",
+      "restored-toast": "이전 사진을 되살렸어요",
+      "remove-failed-toast": "사진을 빼지 못했어요. 다시 시도해 주세요",
+      "restore-failed-toast": "이전 사진을 되살리지 못했어요. 다시 시도해 주세요"
     },
     "not-found": {
       "title": "이 방문을 찾을 수 없어요",
@@ -1854,10 +1870,10 @@
     "revisit-notification.default.rated-sentence": "prd · F6 ② 지난 평가 보이기(2026-12-03) · writing:원칙9 사용자 이익 정보를 한 줄에 · 말투는 명사형 나열(알림 본문 예외 표 · 수치·기준 표시) · 가운뎃점 ` · `(값 안에 구분자 없음) · {rating}=visit-detail 평가 글자 · {reason}=SCR-12 줄임 표기(nearby.reason-short-*) · 넘치면 이유부터 줄임은 코드 몫",
     "revisit-notification.default.rated-sentence-no-reason": "writing:원칙6 · rated-sentence 에서 이유만 뺀 같은 꼴 · 이유를 고르지 않은 방문용",
     "revisit-notification.unrated.rate-prompt": "pc-147 · writing:원칙8 · 평가가 「지난 방문」 것임을 펼친 영역에서 밝힘 · 질문형 제목은 물음표 없음(프로젝트 말투 예외) · 용어 「방문」 · 접힌 상태에서는 expand-hint 가 같은 자리",
-    "revisit-notification.unrated.rate-good": "writing:원칙6 · default.rate-good 와 같은 글자(상태를 unrated 로 옮김)",
-    "revisit-notification.unrated.rate-so-so": "writing:원칙6 · default.rate-so-so 와 같은 글자",
-    "revisit-notification.unrated.rate-bad": "writing:원칙6 · default.rate-bad 와 같은 글자",
-    "revisit-notification.unrated.expand-hint": "Q-084 · default.expand-hint 와 같은 글자(계약상 default 에서 빠지고 unrated 에만 남음)",
+    "revisit-notification.unrated.rate-good": "writing:원칙6 · 22-1 로 default 에서 옮긴 평가 글자(visit-detail 평가 글자 「좋음」과 같음) · unrated 에만 쓰임",
+    "revisit-notification.unrated.rate-so-so": "writing:원칙6 · 22-1 로 default 에서 옮긴 평가 글자(visit-detail 평가 글자 「보통」과 같음) · unrated 에만 쓰임",
+    "revisit-notification.unrated.rate-bad": "writing:원칙6 · 22-1 로 default 에서 옮긴 평가 글자(visit-detail 평가 글자 「별로」와 같음) · unrated 에만 쓰임",
+    "revisit-notification.unrated.expand-hint": "Q-084 · 22-1 · 접힌 unrated 에만 쓰임(default 는 펼침 단추가 없어 쓰지 않음)",
     "visit-detail.first-saved.time-note": "rv-q39 · writing:원칙6 · 식당을 정한 뒤에도 같은 사실(찍은 시각 없음) · 네 상태 같은 말 · 「파일 시각」을 쓰지 않음(prd AC-F1-10) · pl-06 변경: 일시 줄이 날짜만 보이므로 「올린 시각」이 아니라 「올린 날짜」(말과 화면이 맞게) · 네 상태 같은 말 · f8-01: 출처(사진 · 영수증 · 고침)를 말하지 않는 한 문장으로 바꿈(옛 「사진에 찍은 시각이 없어 올린 날짜로 적었어요」는 영수증 날짜 방문에 틀림) · usability:정확성",
     "visit-detail.unmatched-first-saved.time-note": "Q-063 · 이유 + 고칠 길(time-note-link) · rv-q39: 다른 상태와 같은 말 · pl-06 변경: 일시 줄이 날짜만 보이므로 「올린 시각」이 아니라 「올린 날짜」(말과 화면이 맞게) · 네 상태 같은 말 · f8-01: 출처(사진 · 영수증 · 고침)를 말하지 않는 한 문장으로 바꿈(옛 「사진에 찍은 시각이 없어 올린 날짜로 적었어요」는 영수증 날짜 방문에 틀림) · usability:정확성",
     "visit-detail.editing-no-menu.total-mismatch-confirm-title": "수정 라운드2 · 두 선택지를 함께 묻는 제목 · 13-1 셋짜리 · 물음표 유지",
@@ -2157,14 +2173,28 @@
     "visit-detail.no-photo.add-photo-row-label": "접근성 이름 · 화면 글자 「사진 추가」 에 무엇에 넣는지 보탬",
     "visit-detail.photo-add-failed.photo-add-failed-not-image": "writing:원칙9 · 파일 문제(not-image) 사실 한 줄 · 회복은 photo-add-retry 단추가 말함 · 사용자를 탓하지 않음",
     "visit-detail.photo-add-failed.photo-add-failed-unreadable": "writing:원칙9 · 파일 문제(unreadable) 사실 한 줄 · 회복은 photo-add-retry",
-    "visit-detail.photo-add-failed.photo-add-failed-blocked": "writing:원칙9 · 저장 문제(blocked) 사실 + 할 일(사이트 데이터 저장 허용) · 다시 고르기 없음 · common.save-blocked-help 와 같은 낱말",
-    "visit-detail.photo-add-failed.photo-add-failed-full": "writing:원칙9 · 저장 문제(full) 사실 + 할 일(공간 비우기) · 다시 고르기 없음, 행동은 평소 add-photo-row(① 사진 추가 · ② 이 기기에 넣기) 문구를 no-photo · photo-unavailable 키에서 읽음",
+    "visit-detail.photo-add-failed.photo-add-failed-blocked": "writing:원칙9 · 저장 문제(blocked) 사실 + 할 일(사이트 데이터 저장 허용) · 다시 고르기 없음 · 두 줄(328폭) 맞추려 「사이트 데이터」 뺌 · 짝 replace 와 같은 꼴",
+    "visit-detail.photo-add-failed.photo-add-failed-full": "writing:원칙9 · 저장 문제(full) 사실 + 할 일 · 「이 기기의 다른 파일을 정리」(두 줄 328폭 위해 「사진을」 · 「다시 넣어」 뺌)로 앱 안 사진 빼기가 아닌 기기 저장 공간임을 밝힘(pc-161 · 앞 값 「공간을 비운 뒤」) · 다시 고르기 없음, 행동은 평소 add-photo-row 문구를 no-photo · photo-unavailable 키에서 읽음",
     "visit-detail.photo-add-failed.photo-add-retry": "writing:원칙2 · 같은 사진을 다시 읽는 게 아니라 다른 파일을 고르는 일이라 「다시 고르기」 · 파일 문제일 때만 add-photo-row 자리를 대신함",
     "visit-detail.photo-add-failed.photo-add-retry-label": "접근성 이름 · 화면 글자 「다시 고르기」 에 목적어를 보탬",
     "common.photo.device-only-title": "writing:원칙8 · 사실 한 줄 · 사진 안내 두 곳 규칙(사진은 이 기기에만)과 같은 낱말 · photo-device-only-sheet 제목 · F23-a",
     "common.photo.device-only-body": "writing:원칙8 · 다른 기기 · 계정에 안 간다는 사실만 · 처리방침의 사진 미수집과 같은 말 · no-photo · photo-unavailable 두 상태 시트가 함께 읽음",
     "common.photo.device-only-pick": "용어 사전 「사진 고르기」 · 시트 주 행동 · 누르면 사진 창이 열림",
     "common.photo.device-only-close": "writing:원칙2 · 닫기만 하면 다음에도 안내가 섬(F23 규칙)",
-    "common.photo.added-toast": "결과 토스트 규칙 「~했어요」 + 오른쪽 common.toast-undo · 되돌린 뒤 방문은 그대로라 토스트 한 줄만 · F23-d"
+    "common.photo.added-toast": "결과 토스트 규칙 「~했어요」 + 오른쪽 common.toast-undo · 되돌린 뒤 방문은 그대로라 토스트 한 줄만 · F23-d",
+    "visit-detail.default.replace-photo-menu-item": "writing:원칙2 · 명사형 · 「사진 + 행동」 틀을 다른 줄과 맞춤(식당 바꾸기) · 큰 사진이 있을 때만 서는 줄 · F23-e",
+    "visit-detail.default.remove-photo-menu-item": "writing:원칙6 · 사진은 「빼기」(되돌릴 수 있고 이 기기에서만) · 기록은 「지우기」로 갈라 방문 지우기와 안 헷갈리게 · 위험색 없음 · 용어 사전 · F23-e",
+    "visit-detail.default.restore-photo-menu-item": "writing:원칙6 · 토스트 「되돌리기」(직전 동작 취소)와 다른 행동이라 「되살리기」(토스트가 닫힌 뒤 이전 사진 복구) · 용어 사전 · F23-e",
+    "common.photo.replaced-toast": "결과 토스트 규칙 「~했어요」 + 오른쪽 common.toast-undo · 「이 기기에서」 없음 — 새 사진이 큰 칸에 바로 보여 다른 기기 오해가 없고 added-toast 와 같은 꼴 · 마침표 없음 · F23-e",
+    "common.photo.removed-toast": "writing:원칙8 · 결과 한 줄 + common.toast-undo · 「이 기기에서」를 넣어 다른 기기 · 계정은 그대로임을 사실로 알림(빼기만 사진이 사라지는 일이라 「어디서」가 오해 지점) · 「언제든 되살릴 수 있어요」는 넣지 않음 — 되돌리기 단추가 이미 말하고 한 문장 짧게 · 마침표 없음 · F23-e",
+    "common.photo.restored-toast": "결과 토스트 규칙 「~했어요」 + 오른쪽 common.toast-undo · 「이전 사진」은 더 보기 줄 이름과 같은 낱말 · F23-e",
+    "common.photo.remove-failed-toast": "writing:원칙9 · 현재 모습 그대로라 무슨 일 + 할 일 한 줄 · 사과 없음 · common.toast.save-failed 와 같은 꼴 · F23-e",
+    "common.photo.restore-failed-toast": "writing:원칙9 · 무슨 일 + 할 일 한 줄 · 사과 없음 · common.toast.save-failed 와 같은 꼴 · F23-e",
+    "visit-detail.photo-replace-failed.photo-replace-failed-not-image": "writing:원칙9 · 파일 문제 사실 한 줄 · 큰 사진이 바로 위에 그대로 있어 「지금 사진은 그대로」는 반복이라 생략 · 회복은 photo-replace-retry · photo-add-failed-not-image 와 같은 꼴 · F23-e",
+    "visit-detail.photo-replace-failed.photo-replace-failed-unreadable": "writing:원칙9 · 파일 문제 사실 한 줄 · 회복은 photo-replace-retry · F23-e",
+    "visit-detail.photo-replace-failed.photo-replace-failed-blocked": "writing:원칙9 · 저장 문제 사실 + 할 일 · 다시 고르기 없어 허용 뒤 다시 바꾸는 길(더 보기)을 「다시 바꿔」로 말함 · 두 줄(328폭) 맞추려 「사이트 데이터」 뺌 · F23-e",
+    "visit-detail.photo-replace-failed.photo-replace-failed-full": "writing:원칙9 · 저장 문제 사실 + 할 일 · 「이 기기의 다른 파일을 정리」로 기기 저장 공간임을 밝힘(pc-161) · 두 줄(328폭) 맞추려 「사진을」 · 「다시」 뺌 · F23-e",
+    "visit-detail.photo-replace-failed.photo-replace-retry": "writing:원칙2 · 다른 파일을 고르는 일이라 photo-add-retry 와 같은 「다시 고르기」 · 파일 문제일 때만 선다 · F23-e",
+    "visit-detail.photo-replace-failed.photo-replace-retry-label": "접근성 이름 · 화면 글자 「다시 고르기」 에 목적어를 보탬(바꾸는 중임을 add 쪽 라벨과 가름)"
   }
 }

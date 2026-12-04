@@ -1,3 +1,11 @@
+해결됨 — 라운드 polish-j 2 PASS (작은 정리 J 묶음 2회차 · 2026-12-05 · 코드 해시 sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418 · pj-01 해소 · 남은 open 지적 0)
+
+해결됨 — 라운드 polish-j 1 PASS (작은 정리 J 묶음 1회차 · 2026-12-05 · 코드 해시 sha256:d771eaec88c68d8c6363cea3cb58d8276bc4267f47d0f6e58913aba3adf2c920 · 새 Minor pj-01 은 review.json 에만 · 남은 open 지적 Minor 1)
+
+해결됨 — 라운드 photo-edit 1 PASS (방문 상세 사진 바꾸기 · 빼기 · 되살리기 F23-e 1회차 · 2026-12-05 · 코드 해시 sha256:b73a347ca5b128bd07fb71691b6dac3de08e4bc442bd655a05f857deec1c8cb0 · 새 지적 0 · 남은 open 지적 0)
+
+해결됨 — 라운드 polish-i 1 PASS (작은 정리 I 묶음 1회차 · 2026-12-04 · 코드 해시 sha256:9303a1cae782fbb1c61b2202dc10aed50fd1747ebedfb10840bc425fbdd1c993 · pa-04 · rn-06 · rn-07 해소 · 남은 open 지적 0)
+
 해결됨 — 라운드 photo-add 2 PASS (방문 상세 사진 추가 2회차 · 2026-12-04 · 코드 해시 sha256:915b6fcb063744c1b5452bfc9a1bbb597644284e622691b8da2c1e52692a0a5e · pa-01 ~ pa-03 해소 · 새 Minor pa-04 는 review.json 에만)
 
 해결됨 — 라운드 photo-add 1 PASS (방문 상세 사진 추가(이 기기에만) 1회차 · 2026-12-03 · 코드 해시 sha256:9f10b8c2c80869d4579efe38d2c4e6e8540a22aae66c04f95ed332c890944549 · 새 Minor pa-01 ~ pa-03 은 review.json 에만)

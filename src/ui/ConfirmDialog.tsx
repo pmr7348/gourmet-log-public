@@ -24,17 +24,19 @@ type Props = {
   testId: string;
   /** 설명 아래 보조(내보내기 링크 상자 등) */
   extra?: ReactNode;
+  /** 앞 시트의 어둠을 이어받아 나타남 모션을 건너뛴다 (6-5 겹침 바꿔 띄우기) */
+  scrimInherit?: boolean;
 };
 
 /** 창 틀 — 제목 · 설명 · (보조) · 푸터. 푸터 안 배치는 SEED HStack / VStack 으로 건다 (13-1 구현 규칙 ①) */
-function DialogShell({ open, onOpenChange, title, body, testId, extra, children }: { open: boolean; onOpenChange: (o: boolean) => void; title: string; body?: string; testId: string; extra?: ReactNode; children: ReactNode }) {
+function DialogShell({ open, onOpenChange, title, body, testId, extra, scrimInherit, children }: { scrimInherit?: boolean; open: boolean; onOpenChange: (o: boolean) => void; title: string; body?: string; testId: string; extra?: ReactNode; children: ReactNode }) {
   useEffect(() => {
     if (open) dismissResultToast();
   }, [open]);
   return (
     <ContentDialog.Root open={open} onOpenChange={onOpenChange}>
       <ContentDialog.Positioner>
-        <ContentDialog.Backdrop />
+        <ContentDialog.Backdrop data-scrim-inherit={scrimInherit ? "" : undefined} />
         <ContentDialog.Content data-testid={testId} className="confirm-dialog">
           <ContentDialog.Header>
             <ContentDialog.Title className="confirm-dialog__title">{title}</ContentDialog.Title>
@@ -53,9 +55,9 @@ function DialogShell({ open, onOpenChange, title, body, testId, extra, children 
 }
 
 /** 확인 창 한 규칙 (design-rules 13-1) — 가로 두 칸 같은 너비 · 왼쪽 안전 neutralOutline · 오른쪽 묻는 행동 */
-export function ConfirmDialog({ open, onOpenChange, title, body, safeLabel, safeTestId, onSafe, actionLabel, actionTestId, onAction, destructive, testId, extra }: Props) {
+export function ConfirmDialog({ open, onOpenChange, title, body, safeLabel, safeTestId, onSafe, actionLabel, actionTestId, onAction, destructive, testId, extra, scrimInherit }: Props) {
   return (
-    <DialogShell open={open} onOpenChange={onOpenChange} title={title} body={body} testId={testId} extra={extra}>
+    <DialogShell open={open} onOpenChange={onOpenChange} title={title} body={body} testId={testId} extra={extra} scrimInherit={scrimInherit}>
       <HStack gap="x2" width="full" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
         <ActionButton variant="neutralOutline" size="large" flexGrow={1} style={{ flexBasis: 0 }} data-testid={safeTestId} onClick={onSafe} className="confirm-dialog__btn">
           {safeLabel}
