@@ -1,0 +1,20 @@
+import { createRequire } from 'module';
+const require = createRequire('~/Downloads/Gourmet Log/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+const p = await ctx.newPage();
+await p.goto('http://localhost:5390/onboarding'); await p.waitForTimeout(1500);
+await p.screenshot({ path: 'out/after-swipe-00.png' });
+await p.mouse.move(320, 420); await p.mouse.down();
+for (let i = 1; i <= 6; i++) { await p.mouse.move(320 - i * 25, 420); await p.waitForTimeout(30); }
+await p.screenshot({ path: 'out/after-swipe-01-drag.png' });
+await p.mouse.move(120, 420); await p.mouse.up(); await p.waitForTimeout(90);
+await p.screenshot({ path: 'out/after-swipe-02-release.png' });
+await p.waitForTimeout(700);
+await p.screenshot({ path: 'out/after-swipe-03-p2.png' });
+console.log('url after swipe', p.url());
+await p.reload(); await p.waitForTimeout(1500);
+await p.screenshot({ path: 'out/after-swipe-04-reload.png' });
+console.log('url after reload', p.url());
+await b.close();

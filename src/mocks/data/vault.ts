@@ -109,6 +109,7 @@ export function accountStatus(): AccountStatus {
     hiddenAccount,
     deletedBundle,
     visible: db.visits.length,
+    firstRun: !demo && !signedIn && !acc.meta.loginEver && hiddenAccount === 0 && deletedBundle === 0 && (db.mode === "fixture" || pre === 0),
     bands,
   };
 }

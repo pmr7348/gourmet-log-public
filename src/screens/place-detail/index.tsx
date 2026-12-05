@@ -108,7 +108,6 @@ function Inner({ id, init }: { id?: string; init: Init }) {
       lastLabel={place.lastAt ? t(`${k}.default.share-card-last`, { date: fmtMonthDay(place.lastAt) }) : undefined}
       photo={place.photo ?? shot}
       brandName={t("screens.revisit-notification.default.app-name")}
-      sealLabel={t("common.nth.ordinal", { n: place.visits })}
     />
   );
 

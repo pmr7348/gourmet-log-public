@@ -7,6 +7,7 @@ import "./styles/topbar.css";
 import "./styles/motion.css";
 import "./styles/camera.css";
 import "./styles/account.css";
+import "./styles/intro.css";
 import App from "./App.tsx";
 import { setBeforeNavigate } from "./lib/router.tsx";
 import { preloadIcons } from "./lib/preload.ts";

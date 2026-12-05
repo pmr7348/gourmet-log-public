@@ -12,3 +12,13 @@ export function tokenMs(name: "--seed-duration-d2" | "--seed-duration-d3" | "--s
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+/** SEED 간격 토큰(--seed-dimension-xN)의 실제 길이(px) — 밀기 판정처럼 코드가 같은 길이를 알아야 할 때 읽는다. 숫자를 코드에 적지 않는다 */
+export function dimPx(name: string): number {
+  const probe = document.createElement("div");
+  probe.style.cssText = `position:absolute;visibility:hidden;width:var(${name})`;
+  document.body.appendChild(probe);
+  const w = probe.getBoundingClientRect().width;
+  probe.remove();
+  return w;
+}

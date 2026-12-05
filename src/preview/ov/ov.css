@@ -1,0 +1,284 @@
+/* 시안용 — qa-ov 「온보딩 시각 리듬」 새 골격 (design-rules 24절 후보). intro.css 뒤에 읽어 .onb-* 를 덮는다.
+   값은 SEED 토큰 · brand.css 의 --op-… 만. 직접 크기 · 색 없음 (미디어 쿼리 전환 지점만 px). */
+
+html,
+body {
+  margin: 0;
+  background: var(--op-paper-strong);
+}
+/* 세 쪽을 한 줄로 — 쪽 하나 = 이 창 너비 · 높이 (360×800 · 390×844 를 그대로) */
+.ovx-row {
+  display: flex;
+  gap: var(--seed-dimension-x4);
+  width: max-content;
+}
+.ovx-device {
+  flex: none;
+  width: 100vw;
+}
+
+/* ── 골격 값 ─────────────────────────────────────────────────────── */
+.onb-frame {
+  --onb-rhythm: var(--seed-dimension-x4);                     /* 리듬 값 — 정의↔틀 · 틀↔제목 · 제목↔본문 · 본문 끝 쪽 모두 */
+  --onb-art-h: calc(var(--seed-dimension-x16) * 4 + var(--seed-dimension-x2));   /* 그림 틀 높이 — 360×800 (264) */
+}
+@media (min-height: 820px) {
+  .onb-frame {
+    --onb-art-h: calc(var(--seed-dimension-x16) * 5 + var(--seed-dimension-x3));       /* 390×844 (332) */
+  }
+}
+
+/* ── 맨 윗줄 ────────────────────────────────────────────────────── */
+.onb-top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: var(--seed-dimension-x14);
+  min-height: 0;
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x2) 0;
+}
+.onb-top__left {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+}
+.onb-top__left > *,
+.onb-slot__text {
+  grid-area: 1 / 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing), visibility 0s linear 0s;
+}
+/* 1쪽 전용 표시 ↔ 「이전」 · 정의 줄 ↔ 빈 슬롯 — 쪽이 바뀐 뒤(넘김 확정)에만 바뀐다. 끄는 중에는 data-first 가 그대로라 바뀌지 않는다 */
+.onb-frame[data-first] .onb-top__prev,
+.onb-frame:not([data-first]) .onb-identity,
+.onb-frame:not([data-first]) .onb-slot__text {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing), visibility 0s linear var(--seed-duration-d2);
+}
+.onb-identity {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  gap: var(--seed-dimension-x2);
+  margin-inline-start: var(--seed-dimension-x2);              /* 윗줄 안쪽 x2 + x2 = 화면 좌우 여백선(x4) */
+}
+.onb-identity > img {
+  display: block;
+  width: auto;
+  height: var(--seed-dimension-x8);
+}
+/* 한 줄 정의 슬롯 — 윗줄에 바짝(간격 0 · 윗줄 아래 여백이 곧 간격), 슬롯 아래는 리듬 값 */
+.onb-slot {
+  display: grid;
+  flex: none;
+  box-sizing: border-box;
+  min-height: calc(var(--seed-line-height-t3) + var(--onb-rhythm));
+  padding: 0 var(--seed-dimension-spacing-x-global-gutter) var(--onb-rhythm);
+}
+.onb-slot__text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.onb-identity-wrap {
+  display: contents;
+}
+
+/* ── 그림 틀 · 판 ───────────────────────────────────────────────── */
+.onb-stage {
+  flex: none;
+  box-sizing: border-box;
+  height: var(--onb-art-h);
+  min-height: 0;
+  max-height: none;
+  border-radius: var(--seed-radius-r4);
+  background: var(--op-brand-weak);                           /* 세 쪽 같은 판 — 따뜻한 브랜드 연한 면 */
+}
+/* 판 안쪽 여백 — 세 쪽 같은 x4: 1쪽 사진 · 2쪽 카드 · 3쪽 사진 묶음이 모두 판 안쪽에서 x4 떨어져 앉는다 */
+.ovx-matted {
+  display: grid;
+  padding: var(--seed-dimension-x4);
+  place-items: center;
+}
+.ovx-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--seed-radius-r3);                       /* 판 모서리 r4 − 안쪽 여백이 아니라 사진 자기 모서리 = 3쪽 사진과 같은 r3 */
+}
+.ovx-photo > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.onb-text {
+  padding-top: var(--onb-rhythm);
+}
+.onb-text--explain {
+  padding-top: var(--onb-rhythm);
+}
+.onb-body {
+  padding-top: var(--onb-rhythm);
+}
+.onb-body > * + * {
+  padding-top: 0;                                             /* 도장 풀이는 본문의 마지막 줄 — 문단 간격 없음 */
+}
+.onb-text__title + .steps {
+  margin-top: var(--onb-rhythm);
+}
+.onb-notice.onb-notice {
+  margin-top: var(--onb-rhythm);
+  background: var(--op-paper-weak);                           /* 판(브랜드 연한 면)과 다른 따뜻한 종이 면 — 테두리 없음(면 색으로만 구분) */
+}
+.onb-bottom {
+  padding-top: var(--onb-rhythm);
+}
+
+/* 본문 앞 문장(intro-body) — 덩어리 줄바꿈 규칙(keep-all + 균형 줄바꿈)을 단계 설명 · 도장 풀이와 같이 쓴다 (pv-ov-07).
+   문구는 그대로, 줄 길이만 고르게 — 390 에서도 360 처럼 「다시 간 식당에서 지난번에 / 먹은 메뉴를 바로 떠올려요」 */
+.onb-body .chunk--line {
+  display: block;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+/* 3쪽 사진 묶음 — 세로가 긴 3:4 · 너비 비율 0.42 → 0.40 · 겹침 폭 0.6 → 0.55 (pv-ov-08).
+   기운 모서리까지 판 안쪽 x4 안(한쪽 너비 = 0.55w + 0.567w), 위아래 빈 띠는 줄이고 체크 판이 오른쪽 사진 모서리를 덮는다 */
+.onb-stage--bundle {
+  --bundle-w: min(40cqw, calc((100cqh - var(--seed-dimension-x8)) / 1.45));
+}
+.onb-stage--bundle > .bundle__tile {
+  width: var(--bundle-w);
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+.onb-stage--bundle > .bundle__tile--left {
+  transform: translate(-50%, -50%) translateX(calc(var(--bundle-w) * -0.55)) rotate(-6deg);
+}
+.onb-stage--bundle > .bundle__tile--right {
+  transform: translate(-50%, -50%) translateX(calc(var(--bundle-w) * 0.55)) rotate(6deg);
+}
+
+/* 3쪽 체크 — 1쪽 도장과 짝(같은 면 · 같은 테 · 브랜드 색) */
+.bundle__check {
+  box-sizing: border-box;
+  border: var(--seed-dimension-x0_5) solid var(--op-brand);
+  background: var(--op-brand-weak-pressed);
+  color: var(--op-brand);
+}
+
+/* 3쪽 단계 한 줄 행 — 번호 원 · 이름(굵게) · 설명(흐리게)이 같은 줄. 이름 칸은 세 행이 같은 너비라 설명 시작선이 한 세로선 */
+.steps--row {
+  display: grid;
+  grid-template-columns: var(--seed-dimension-x6) max-content minmax(0, 1fr);
+  align-items: start;
+  gap: var(--seed-dimension-x3) 0;
+}
+.steps--row > .steps__item,
+.steps--row .steps__text {
+  display: contents;
+}
+.steps--row .steps__text > .steps__name.steps__name {
+  margin-inline-start: var(--seed-dimension-x3);              /* 번호 원 ↔ 이름 */
+  white-space: nowrap;
+}
+.steps--row .steps__text > .steps__desc.steps__desc {
+  margin-inline-start: var(--seed-dimension-x2);              /* 이름 ↔ 설명 — 이름과 한 쌍으로 읽히게 가깝게 */
+  padding-top: calc((var(--seed-dimension-x6) - var(--seed-line-height-t3)) / 2);   /* 설명 첫 줄을 이름 줄(x6) 가운데선에 */
+}
+
+/* 단계 설명 줄바꿈 — 쉼표로 나뉜 덩어리는 줄 안에서 끊지 않는다 */
+.steps__desc .chunk {
+  display: inline-block;
+  white-space: nowrap;
+}
+.steps__desc,
+.stamp-chunks {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.stamp-chunks .chunk {
+  display: inline-block;
+  white-space: nowrap;
+}
+.ovx-mini__text .chunk {
+  display: block;                                             /* 마지막 방문 · 평가는 두 덩어리를 항상 두 줄로 — 날짜 · 평가가 줄 가운데서 꺾이지 않고 크기별로 같은 모양 */
+  white-space: nowrap;
+}
+
+/* ── 2쪽 카드 (A: 전체 축소 · 시안용 축소판 글 크기) ───────────────── */
+.ovx-mini {
+  position: relative;
+  box-sizing: border-box;
+  height: calc(var(--onb-art-h) - var(--seed-dimension-x8));   /* 틀 높이 − 위아래 x4씩 = 3쪽 사진 묶음 · 1쪽 사진과 같은 안쪽 여백 */
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--seed-radius-r3);
+  box-shadow: var(--seed-shadow-s3);
+  background: var(--seed-color-bg-layer-floating);
+}
+.ovx-mini > img.ovx-mini__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ovx-mini__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--op-ink) 0%, transparent 70%);
+  opacity: 0.8;
+}
+.ovx-mini__chip {
+  position: absolute;
+  top: var(--seed-dimension-x2);
+  left: var(--seed-dimension-x2);
+  display: flex;
+  align-items: center;
+  padding: var(--seed-dimension-x0_5) var(--seed-dimension-x1);
+  border-radius: var(--seed-radius-r1);
+  background: var(--seed-color-bg-layer-default);
+}
+.ovx-mini__chip > img {
+  display: block;
+  width: auto;
+  height: var(--seed-dimension-x6);
+}
+.ovx-mini__text {
+  position: absolute;
+  right: var(--seed-dimension-x3);
+  bottom: var(--seed-dimension-x3);
+  left: var(--seed-dimension-x3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+}
+
+
+/* 3쪽 체크 판 — 1쪽 도장 판과 같은 자리(사진 · 묶음 안쪽 x4 → 틀 기준 x8) */
+.onb-stage--bundle > .onb-plate {
+  right: var(--seed-dimension-x8);
+  bottom: var(--seed-dimension-x8);
+}
+
+/* ── 2쪽 카드 (B · 폐기 안 — 실제 크기 카드 · 틀이 위쪽을 자른다) ───── */
+.ovx-peek {
+  position: absolute;
+  right: var(--seed-dimension-x4);
+  bottom: var(--seed-dimension-x4);
+  left: var(--seed-dimension-x4);
+}
+.ovx-peek > .share-full {
+  width: 100%;
+}

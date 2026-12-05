@@ -18,6 +18,8 @@ export type AccountStatus = {
   deletedBundle: number;
   /** 지금 보이는 묶음의 기록 수 */
   visible: number;
+  /** 첫 실행 빈 기록함 — 이 기기 모든 묶음에 기록 0 · 로그인한 적 없음 (빈 홈이 3단계 줄을 접지 않는 기준 · 23-6) */
+  firstRun: boolean;
   /** 서는 띠 후보 — 화면이 우선순위로 하나만 고른다(pickBand) */
   bands: { accountDeleted: boolean; uploadLate: boolean; loggedOut: "notice" | "band" | "faint" | null; nudge: boolean };
 };

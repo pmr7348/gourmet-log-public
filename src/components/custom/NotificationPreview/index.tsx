@@ -1,13 +1,14 @@
 import { ActionButton, Box, HStack, Text, VStack } from "@seed-design/react";
 import { Fragment, type ReactNode } from "react";
-import { splitLead } from "../../../lib/content.ts";
 import { Ico, svgs } from "../../../ui/icons.tsx";
 import { SealStamp } from "../SealStamp/index.tsx";
 
 type Props = {
   place: string;
-  /** 「3번째」 */
+  /** 「3번째」 — 알림이 떠올리는 지난 방문의 번째 (도장 안 말은 common.nth.ordinal 만 · 23-8) */
   nthLabel: string;
+  /** 「지난 방문 {날짜}」 — 도장 오른쪽 줄. 키가 정해지기 전에는 비워 둔다(문구를 지어 넣지 않는다) */
+  lastVisitLine?: string;
   /** 한 문장 — repeat 는 첫 마디에 지난 메뉴가 들어간 문장 · past-rating 은 자르지 않은 전체 문장(읽기 도구용) */
   sentence: string;
   /** repeat = 지금까지의 알림 문장 · past-rating = 지난 메뉴 + 평가(+ 이유 하나) 한 문장 (design-rules 22-2) */
@@ -59,8 +60,7 @@ function pastSentence(template: string, menu: string, rating: string, reason: st
   });
 }
 
-export function NotificationPreview({ place, nthLabel, sentence, sentenceKind = "repeat", sentenceTemplate, menuText, ratingText, reasonText, photo, appName, clock, dateLine, expandable = true, expanded, expandLabel, onToggle, onOpen, children }: Props) {
-  const { lead, rest } = splitLead(nthLabel);
+export function NotificationPreview({ place, nthLabel, lastVisitLine, sentence, sentenceKind = "repeat", sentenceTemplate, menuText, ratingText, reasonText, photo, appName, clock, dateLine, expandable = true, expanded, expandLabel, onToggle, onOpen, children }: Props) {
   const hasPhoto = Boolean(photo);
   const past = sentenceKind === "past-rating" && sentenceTemplate !== undefined && menuText !== undefined && ratingText !== undefined;
   const ink = hasPhoto ? "fg.neutralInverted" : "fg.neutral";
@@ -97,23 +97,30 @@ export function NotificationPreview({ place, nthLabel, sentence, sentenceKind = 
             {hasPhoto ? (
               <>
                 <img src={photo} alt={""} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                <div className="scrim" />
               </>
             ) : (
-              <VStack align="center" justify="center" gap="x3" style={{ position: "absolute", inset: 0, paddingBottom: "calc(var(--seed-dimension-x16) * 2)" }}>
+              <VStack align="center" justify="center" gap="x3" style={{ position: "absolute", inset: 0, paddingBottom: "calc(var(--seed-dimension-x16) * 2.5)" }}>
                 <img src="/assets/2d-graphic/icons/bowl-a.svg" alt={""} style={{ display: "block", width: "var(--seed-dimension-x12)", height: "var(--seed-dimension-x12)" }} />
-                <SealStamp label={nthLabel} size="x16" />
               </VStack>
             )}
-            <VStack gap="x1" style={{ position: "absolute", left: "var(--seed-dimension-x4)", right: "var(--seed-dimension-x4)", bottom: "var(--seed-dimension-x4)" }}>
-              <Box display="flex" style={{ alignItems: "baseline", gap: "var(--seed-dimension-x1)" }}>
-                <Text textStyle="t12Bold" color={ink} className="tnum" style={{ lineHeight: 1 }}>
-                  {lead}
-                </Text>
-                <Text textStyle="t5Bold" color={ink}>
-                  {rest}
-                </Text>
-              </Box>
+            <VStack gap="x2" style={{ position: "absolute", left: 0, right: 0, bottom: 0, paddingInline: "var(--seed-dimension-x4)", paddingBottom: "var(--seed-dimension-x4)", paddingTop: "calc(var(--seed-dimension-x16) + var(--seed-dimension-x4))", isolation: "isolate" }}>
+              {/* 사진 위 스크림(23-14 ⑦) — 글 묶음에 붙어 도장 묶음 윗면보다 x20 위에서 시작한다. 새 토큰 · 판 없음: 값은 4-1 의 alpha-900 → 300 → 투명(800 단계 없음 · ag-09). 글 묶음 윗 여백 x20 */}
+              {hasPhoto ? <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: -1, pointerEvents: "none", background: "linear-gradient(to bottom, transparent 0, var(--seed-color-palette-static-black-alpha-300) var(--seed-dimension-x4), var(--seed-color-palette-static-black-alpha-900) calc(var(--seed-dimension-x16) * 2), var(--seed-color-palette-static-black-alpha-900) 100%)" }} /> : null}
+              {/* 맨 위 줄 — 도장 + 지난 방문 날짜 줄이 한 묶음 · 같은 가운데선 (23-8 · pc-168). 사진 위에서는 도장 뒤에 판을 깔아 스크림 위 대비를 지킨다 */}
+              <HStack align="center" gap="x3" data-testid="notification-stamp-row">
+                {hasPhoto ? (
+                  <Box background="bg.layerDefault" style={{ borderRadius: "var(--seed-radius-r3)", padding: "var(--seed-dimension-x1)", flexShrink: 0 }}>
+                    <SealStamp label={nthLabel} size="x12" />
+                  </Box>
+                ) : (
+                  <SealStamp label={nthLabel} size="x12" />
+                )}
+                {lastVisitLine ? (
+                  <Text textStyle="t4Medium" color={ink} className="copy" data-testid="notification-last-visit">
+                    {lastVisitLine}
+                  </Text>
+                ) : null}
+              </HStack>
               <Text textStyle="t7Bold" color={ink} maxLines={2} className="copy">
                 {place}
               </Text>

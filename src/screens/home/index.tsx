@@ -94,6 +94,8 @@ function HomeBody({ init }: { init: Init }) {
   useEffect(() => {
     if (noneLeft) void navigate("/home", { replace: true });
   }, [noneLeft]);
+  // 부제 — 목록 줄이 그려지는 상태에만(식당 미정 보기 · 빈 기록함 · 전체 실패 오류는 서지 않는다 · 23-6)
+  const subtitleStands = ready !== null && !empty && !view && data.status === "ready";
   const titleKey = loading ? "screens.home.loading.screen-title" : empty ? "screens.home.empty.screen-title" : init.blocked ? "screens.home.error.screen-title" : `${k}.screen-title`;
 
   // ── 보조 띠 (17-2) ─────────────────────────────────────
@@ -191,7 +193,7 @@ function HomeBody({ init }: { init: Init }) {
   const openVisit = (v: VisitView) => void navigate(`/visit-detail/${v.id}`);
   const openNeeds = () => {
     if (!ready) return;
-    const unmatched = ready.visits.filter((v) => !v.placeId);
+    const unmatched = ready.visits.filter((v) => !v.placeId && !v.kept);
     // 1건이면 그 방문의 식당 정하기로 바로, 2건 이상이면 확인 필요 보기로 (F5-d)
     if (ready.needsCheck === 1 && unmatched[0]) void navigate(`/register-confirm/${unmatched[0].id}`);
     else void navigate("/home?view=needs-check");
@@ -246,8 +248,9 @@ function HomeBody({ init }: { init: Init }) {
         }
       />
 
-      {/* 제목 줄: 제목 + 합계(먹색) · 이중 먹선 */}
+      {/* 제목 줄: 제목 + 합계(먹색) · 부제 · 이중 먹선. 부제는 목록 줄이 그려지는 상태에만 서고, loading 은 글자 없이 같은 높이 자리만 잡는다 (23-6) */}
       <VStack gap="x2" paddingX="spacingX.globalGutter" paddingTop="x3" paddingBottom="x4">
+        <div>
         <HStack justify="space-between" className="baseline">
           <Text textStyle="t8Bold" color="fg.neutral" id="home-title" tabIndex={-1} style={{ outline: "none" }}>
             {t(titleKey)}
@@ -267,6 +270,16 @@ function HomeBody({ init }: { init: Init }) {
             </HStack>
           ) : null}
         </HStack>
+        {subtitleStands ? (
+          <Text textStyle="t3Regular" color="fg.neutralMuted" className="home-head__sub" data-testid="screen-subtitle">
+            {t(init.blocked ? "screens.home.error.screen-subtitle" : "screens.home.default.screen-subtitle")}
+          </Text>
+        ) : loading && !view ? (
+          <Text textStyle="t3Regular" color="fg.neutralMuted" className="home-head__sub" aria-hidden data-testid="screen-subtitle-space">
+            {" "}
+          </Text>
+        ) : null}
+        </div>
         <div className="rule-double" aria-hidden />
       </VStack>
 
@@ -450,6 +463,41 @@ function EmptyHome({ noticeEl, acct, bandClosed, bandClosing, onDismiss, onOpenB
       </Callout.Root>
     );
   }
+  // 접기 (23-6) — 360×800 에서 start-photo-pick 아랫면이 첫 화면 밖일 때만(닫은 것으로 세지 않음): ① 그림 줄임 → 숨김 ② 3단계 줄.
+  // 첫 실행 빈 기록함은 ② 를 접지 않는다(3단계를 어디서도 못 본 사람일 수 있다). 첫 그림 전에 판단한다(useLayoutEffect — 깜빡임 · 모션 없음)
+  const firstRun = acct?.firstRun ?? true;
+  const [foldArt, setFoldArt] = useState<"" | "shrink" | "hide">("");
+  const [foldBody, setFoldBody] = useState(false);
+  useLayoutEffect(() => {
+    if (notice) return;
+    const root = document.querySelector<HTMLElement>('[data-testid="empty-home"]');
+    if (!root) return;
+    const steps: ["" | "shrink" | "hide", boolean][] = [["", false], ["shrink", false], ["hide", false]];
+    if (!firstRun) steps.push(["hide", true]);
+    const paint = (a: "" | "shrink" | "hide", b: boolean) => {
+      if (a) root.setAttribute("data-fold-art", a);
+      else root.removeAttribute("data-fold-art");
+      if (b) root.setAttribute("data-fold-body", "");
+      else root.removeAttribute("data-fold-body");
+    };
+    const check = () => {
+      let pick = steps[steps.length - 1];
+      for (const st of steps) {
+        paint(st[0], st[1]);
+        if (document.documentElement.scrollHeight <= window.innerHeight) {
+          pick = st;
+          break;
+        }
+      }
+      paint(pick[0], pick[1]);
+      setFoldArt(pick[0]);
+      setFoldBody(pick[1]);
+    };
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [notice, firstRun, extra, noticeEl]);
+  const stepsLine = t("common.steps.line-format", { step1: t("common.steps.name-1"), step2: t("common.steps.name-2"), step3: t("common.steps.name-3") });
   return (
     <>
     {/* 변경 안내 띠 — 화면 머리 줄 바로 아래 · 빈 그림과 안내 묶음 위 (21-2). 큰 로그아웃 안내가 서 있으면 서지 않는다 */}
@@ -457,8 +505,12 @@ function EmptyHome({ noticeEl, acct, bandClosed, bandClosing, onDismiss, onOpenB
     <EmptyState
       art="empty-records"
       image="illustrations/home-empty-photo-to-card-stamp.svg"
+      tid="empty-home"
       title={t(notice ? `${k}.logged-out-notice` : `${k}.empty-title`)}
-      body={t(notice ? `${k}.logged-out-notice-body` : `${k}.empty-body`)}
+      body={notice ? t(`${k}.logged-out-notice-body`) : stepsLine}
+      bodyTid={notice ? undefined : "empty-steps-line"}
+      foldArt={foldArt}
+      foldBody={foldBody}
       extra={
         notice ? (
             <HStack gap="x2" align="center" justify="center" style={{ flexWrap: "wrap" }}>
@@ -474,8 +526,9 @@ function EmptyHome({ noticeEl, acct, bandClosed, bandClosing, onDismiss, onOpenB
       wideExtra={extra}
       action={
         <VStack gap="x2" align="stretch" style={{ width: "100%" }}>
-          <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid="pick-hint" style={{ textAlign: "center" }}>
-            {t(`${k}.pick-hint`)}
+          {/* 12-7 pick-hint 의 자리를 이어받는다 — 주 버튼 바로 위 x2 · t3Regular muted · 문장마다 줄 · 상자 없음 (23-6). logged-out 은 옛 힌트 그대로 */}
+          <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid={notice ? "pick-hint" : "empty-photo-note"} style={{ textAlign: "center" }}>
+            {notice ? t(`${k}.pick-hint`) : <Sentences text={t(`${k}.empty-photo-note`)} />}
           </Text>
           <ActionButton variant="brandSolid" size="large" data-testid="start-photo-pick" onClick={() => void pickForRecord()} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
             {t(`${k}.start-photo-pick`)}

@@ -42,3 +42,51 @@ export function Sentences({ text }: { text: string }) {
     </>
   );
 }
+
+/** 쉼표 · 「-면」 으로 끝나는 말 뒤에서만 줄바꿈 자리 — 덩어리는 줄 안에서 끊지 않는다 (design-rules 24-5). 문구는 그대로 */
+const BREAK_AFTER = /[,면]$/;
+/** 한 줄에 들어가는 글자 수 상한(공백 포함) — 가장 좁은 폭 326px · 본문 14px 기준 한글 약 23자에서 여유 1자 (24-1) */
+const MAX_LINE_CHARS = 22;
+
+export function Chunks({ text }: { text: string }) {
+  const parts = text.split(/(?<=[,면])\s+/);
+  return (
+    <>
+      {parts.map((s, i) => (
+        <Fragment key={i}>
+          {i > 0 ? " " : null}
+          <span className="chunk">{s}</span>
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/**
+ * 한 문장을 항상 두 줄로 (design-rules 24-1 · 24-5 · pv-ov-07). 문구는 그대로.
+ * 끊는 자리(쉼표 · 「-면」 뒤 — Chunks 와 같은 판정)가 있으면 그중 글자 수가 가장 균형 잡힌 곳에서,
+ * 두 덩어리 중 하나라도 한 줄 상한을 넘으면 쓰지 않는다. 쓸 자리가 없으면 모든 낱말 경계 중 글자 수가 가장 비슷한 곳에서 나눈다.
+ */
+export function TwoLines({ text }: { text: string }) {
+  const words = text.split(" ");
+  const all: number[] = [];
+  for (let i = 1; i < words.length; i++) all.push(i);
+  const fits = (i: number) => words.slice(0, i).join(" ").length <= MAX_LINE_CHARS && words.slice(i).join(" ").length <= MAX_LINE_CHARS;
+  const marked = all.filter((i) => BREAK_AFTER.test(words[i - 1]) && fits(i));
+  const candidates = marked.length > 0 ? marked : all;
+  let best = candidates[0] ?? 1;
+  let diff = Infinity;
+  for (const i of candidates) {
+    const d = Math.abs(words.slice(0, i).join(" ").length - words.slice(i).join(" ").length);
+    if (d < diff) {
+      diff = d;
+      best = i;
+    }
+  }
+  return (
+    <>
+      <span className="chunk chunk--line">{words.slice(0, best).join(" ")}</span>{" "}
+      <span className="chunk chunk--line">{words.slice(best).join(" ")}</span>
+    </>
+  );
+}

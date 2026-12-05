@@ -1,6 +1,7 @@
 import { ActionButton, Badge, BottomSheet, Box, Callout, HStack, PrefixIcon, Text, VStack } from "@seed-design/react";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { PrivacyNote } from "../../components/custom/PrivacyNote/index.tsx";
 import { PhotoSlot } from "../../components/custom/PhotoSlot/index.tsx";
 import { ReceiptTable } from "../../components/custom/ReceiptTable/index.tsx";
 import { api } from "../../lib/api.ts";
@@ -709,9 +710,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
           live
           noticeInline
           notice={
-            <Note testId="receipt-ocr-notice" className="note-t3">
-              <Sentences text={t(`${kk0}.default.receipt-ocr-notice`)} />
-            </Note>
+            <PrivacyNote form="box" testId="receipt-ocr-notice" summaryKey={`${kk0}.default.receipt-ocr-notice`} toggleKey={`${kk0}.default.privacy-detail-toggle`} detailKey={`${kk0}.default.privacy-detail`} />
           }
           action={
             <ActionButton variant="brandSolid" size="large" data-testid="retry-read" onClick={retry} style={btn}>
@@ -825,9 +824,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
           </Text>
           {/* 고지는 본문 안 — 안내 글 바로 아래 x3 (규칙 20-20 · 하단 바에는 버튼만) */}
           <div style={{ marginTop: "var(--seed-dimension-x1)" }}>
-            <Note testId="receipt-ocr-notice" className="note-t3">
-              <Sentences text={t("screens.receipt.default.receipt-ocr-notice")} />
-            </Note>
+            <PrivacyNote form="box" testId="receipt-ocr-notice" summaryKey="screens.receipt.default.receipt-ocr-notice" toggleKey="screens.receipt.default.privacy-detail-toggle" detailKey="screens.receipt.default.privacy-detail" />
           </div>
         </VStack>
       </Gutter>

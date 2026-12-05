@@ -573,3 +573,86 @@
 
 - 작은 정리 J 묶음 끝: G2 01:07:38 (sha256:f500fdff…) · G3 01:09:54 (sha256:346bee8d…) · 검수 polish-j 1 PASS + Minor pj-01(캡처 경로) → 같은 묶음에서 고침 → polish-j 2 PASS(미해결 0) · G5 2026-12-05T01:47:37 (sha256:398c1911…).
 - 회고 메모: 어둠 깜빡임은 규칙(6-5)과 구현이 처음부터 어긋나 있었는데 정지 캡처로는 안 보여 프레임 기록 보조 스크립트(evidence/tools/scrim-frames.mjs)로 처음 잡음 — 전환 모션 규칙에는 프레임 측정을 기본으로 두는 것이 좋다. 하네스 개선 거리: capture.mjs 가 찍기 전 마우스를 화면 밖으로 옮기지 않아 hover 색이 찍힘.
+- 배포: 2026-12-05 사용자 허락(「너의 제안대로」) 뒤 프로덕션 배포 · 실제 주소 번들 index-BGk7Ty0X(어둠 이어 쓰기 포함) 확인. dist 점검: 키 없음(sb_secret_ 은 supabase-js 접두어 검사) · 소스 지도 0 · 측정 보조 스크립트 미포함. 커밋 7c73796 (비공개).
+
+### QA 2026-12-05 묶음 A(온보딩 이해 · 예측) + G(말 통일) — 에이전트 실행 기록
+근거: design/qa/2026-12-05/ (O-01~O-08 · M-04 · W-01~W-08)
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (A+G 구조 — 온보딩 3쪽 구성 · 쪽 이동 · 식당 미정 · 도장 n번째 · 기록함 제목 · 접힘 고지 · 위치 꼬리표 4갈래) | 2026-12-05T15:20:40+09:00 | 2026-12-05T15:26:35+09:00 | 6 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 32 · A+G) | 2026-12-05T15:26:54+09:00 | 2026-12-05T15:33:49+09:00 | 7 | check-audit-output-precheck PASS 4/4 · check-contract PASS 9/9 · 판정 PASS · 새 Major 4(pc-162~165) · Minor 4 |
+| structure-builder | /structure (회차 32 지적 pc-162~169 반영) | 2026-12-05T15:33:52+09:00 | 2026-12-05T15:40:15+09:00 | 6 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 33 · 재점검) | 2026-12-05T15:40:18+09:00 | 2026-12-05T15:45:00+09:00 | 5 | check-audit-output-precheck PASS 4/4 · check-contract PASS · 판정 PASS · pc-162~169 해소 · 새 Major 2(pc-170 · 171) · Minor 2 |
+| structure-builder | /structure (회차 33 지적 pc-170~173 반영) | 2026-12-05T15:45:05+09:00 | 2026-12-05T15:47:09+09:00 | 2 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 34 · 수렴 확인) | 2026-12-05T15:47:12+09:00 | 2026-12-05T15:50:32+09:00 | 3 | check-audit-output-precheck PASS 4/4 · check-contract PASS · 판정 PASS · pc-170~173 해소 · 새 Minor 1(pc-174 → /write-copy 지시로 넘김) |
+| ux-writer | /write-copy (A+G — 온보딩 3쪽 · 식당 미정/식당 없이 둔 방문 · n번째/n번 갔어요 · 기록함 · 고지 접힘 · 위치 꼬리표 · pc-174) | 2026-12-05T15:53:43+09:00 | 2026-12-05T16:02:24+09:00 | 9 | lint-copy PASS 6/6 · 바뀐 키 97 · 새 키 35 · 삭제 5 |
+| rules-builder | /rules (A+G — 23절 · Custom PickedPhotoBundle · NumberedSteps · PrivacyNote · 기존 5개 변경) | 2026-12-05T15:53:43+09:00 | 2026-12-05T16:10:31+09:00 | 17 | check-rules PASS 15/15 · lint-copy PASS 6/6 · 새 키 3개 seed-map 미연결(kept-title · location-state-unknown · privacy-detail) |
+| ux-writer | /write-copy (마무리 — 온보딩 3쪽 줄이기) | 2026-12-05T16:10:40+09:00 | 2026-12-05T16:11:18+09:00 | 1 | lint-copy PASS 6/6 · 바뀐 키 2 · scan step-2 어긋남 남음 → 같은 에이전트에 이어 맡김 |
+| ux-writer | /write-copy (마무리 2 — scan step-2 맞춤 · notes) | 2026-12-05T16:11:22+09:00 | 2026-12-05T16:11:44+09:00 | 1 | lint-copy PASS 6/6 · 바뀐 키 1 |
+| rules-builder | /rules (마무리 — 새 키 3개 seed-map 연결 · 삭제 키 대조) | 2026-12-05T16:10:40+09:00 | 2026-12-05T16:13:47+09:00 | 3 | check-rules PASS 15/15 · lint-copy PASS 6/6 |
+| prototype-builder | /build (A+G 구현 · 전체 재캡처 · ag-* 증거) | 2026-12-05T16:16:38+09:00 | 2026-12-05T16:49:37+09:00 | 33 | capture PASS 9/9 · 412장 (sha256:932d65de…) · lint-tokens · lint-code-copy · coverage PASS · 반송 2(알림 날짜 줄 키 · scan 사진 묶음 대체 글 키) |
+| ux-auditor | /audit final (qa-ag 1) | 2026-12-05T16:49:51+09:00 | 2026-12-05T17:01:56+09:00 | 12 | check-audit-output-final PASS 4/4 · check-review FAIL 9/11 · 검수 FAIL · Major 2(ag-01 360 안심 상자 잘림 · ag-02 알림 날짜 줄 미구현) · Minor 5 · QA 해소 12 + 후속 4 + 부분 1 |
+| ux-writer | /write-copy (qa-ag 1 수정 — ag-01 키 삭제 · ag-02 · ag-05 키 추가) | 2026-12-05T17:02:03+09:00 | 2026-12-05T17:02:53+09:00 | 1 | lint-copy PASS 6/6 · 삭제 1 · 추가 4 |
+| rules-builder | /rules (qa-ag 1 수정 — 23-14 · ag-01~07) | 2026-12-05T17:02:03+09:00 | 2026-12-05T17:05:09+09:00 | 3 | check-rules PASS 15/15 · lint-copy PASS 6/6 |
+| prototype-builder | /build (qa-ag 2 — ag-01~07 반영 · 전체 재캡처 · ag2-* 증거) | 2026-12-05T17:52:44+09:00 | 2026-12-05T18:12:44+09:00 | 20 | capture PASS 9/9 · 412장 (sha256:fea3df45…) · lint-tokens · lint-code-copy · coverage PASS · 반송 0 |
+| ux-auditor | /audit final (qa-ag 2) | 2026-12-05T18:12:44+09:00 | 2026-12-05T18:19:56+09:00 | 7 | check-audit-output-final PASS 4/4 · check-review PASS 11/11 · 검수 PASS · ag-01~07 해소 · QA 17건 모두 해소 · 새 Minor ag-08(알림 날짜 줄 사진 위 대비) |
+| ux-writer | /write-copy (쓰지 않는 unmatched-badge 키 2개 삭제) | 2026-12-05T18:19:59+09:00 | 2026-12-05T18:20:36+09:00 | 1 | lint-copy PASS 6/6 · 삭제 2 |
+| rules-builder | /rules (ag-08 알림 날짜 줄 스크림 · 23-14 ⑥ 해석 기록) | 2026-12-05T18:19:59+09:00 | 2026-12-05T18:21:05+09:00 | 1 | check-rules PASS 15/15 · lint-copy PASS 6/6 |
+| prototype-builder | /build (qa-ag 3 — ag-08 알림 날짜 줄 스크림 · 밝은 사진 대비 · 전체 재캡처) | 측정 누락 (G3 기록 20:21:53 직후 배정) | 2026-12-05T20:36:49+09:00 | — | capture PASS 9/9 · 412장 (sha256:499df779…) · lint-tokens · lint-code-copy · coverage PASS · 반송 0 |
+| ux-auditor | /audit final (qa-ag 3) | 2026-12-05T20:36:54+09:00 | 2026-12-05T20:41:02+09:00 | 4 | check-audit-output-final PASS 4/4 · check-review PASS 11/11 · 검수 PASS · ag-08 해소 · 새 Minor ag-09(스크림 짙어지는 구간 짧음) |
+| rules-builder | /rules 계속 (qa-ag 4 — ag-09 스크림 시작 x20 · 4-1 단계 복귀 · 띠 경계 측정 기준) | 2026-12-05T20:44:33+09:00 | 2026-12-05T20:46:29+09:00 | 2 | check-rules PASS 15/15 · lint-copy PASS 6/6 |
+| prototype-builder | /build (qa-ag 4 — ag-09 스크림 x20 · 4-1 단계 · 띠 경계 측정) | 2026-12-05T20:47:37+09:00 | 2026-12-05T21:02:58+09:00 | 15 | capture PASS 9/9 (sha256:5948b468…) · lint-tokens · lint-code-copy · coverage PASS · 반송 1(23-14 ⑦ 카드 가운데 밝기 기준 미충족 9/12 · 대안 x28 토큰 없음 → rules-builder) |
+| rules-builder | /rules 계속 (qa-ag 4 반송 — 23-14 ⑦ ㉲ 기준 재정의 · 대안 x28 토큰 calc 표기) | 2026-12-05T21:03:02+09:00 | 2026-12-05T21:04:47+09:00 | 2 | check-rules PASS 15/15 · lint-copy PASS 6/6 · 구현 값 변경 없음 |
+| prototype-builder | /build (qa-ag 4 측정 확인 — ㉲ 새 기준 12칸 · 코드 변경 없음) | 2026-12-05T21:05:43+09:00 | 2026-12-05T21:07:16+09:00 | 2 | 코드 해시 = 캡처 해시 (sha256:5948b468…) · ㉲ 12/12 충족(최저 71.1%) · 베이지 ㉮ 6.75% 앞 판과 같음 · 반송 0 |
+| ux-auditor | /audit final (qa-ag 4) | 2026-12-05T21:07:16+09:00 | 2026-12-05T21:11:00+09:00 | 4 | check-audit-output-final PASS 4/4 · check-review PASS 11/11 · 검수 PASS · ag-09 해소 · 미해결 0 |
+
+#### 회고 — QA 묶음 A + G (2026-12-05 G5 21:12:09)
+- 게이트 첫 통과: G2 precheck 3라운드(32~34) · G3 4번 재승인(ag-08 · ag-09 · ㉲ 기준 재정의 포함) · 최종 검수 qa-ag 1 FAIL → 2 PASS(Minor ag-08) → 3 PASS(Minor ag-09) → 4 PASS 미해결 0.
+- 재작업 원인: 스크림 규칙이 「대비」만 정하고 「번지는 거리 · 어두워지는 면적」을 정하지 않아 ag-08 → ag-09 가 연쇄로 생김. 규칙에 측정 가능한 기준(㉮~㉲)을 처음부터 같이 적었으면 1라운드로 끝났을 것.
+- 측정 도구 결함: bright.mjs 가 카드 첫 줄(머리띠)을 사진 바탕값으로 써서 베이지 픽스처 ㉮ 6.75% 오탐 — 다음 측정 전 바탕값을 첫 사진 줄로 고칠 것.
+- 기준값 결정 주의: ㉲② 70% 는 계산값(최저 75.9%)을 본 뒤 정한 기준 — 상한선 역할로 사용자 승인(G3 21:05:42).
+- 시간 측정 누락 1건(qa-ag 3 /build 배정 시각).
+
+### 온보딩 시각 리듬 (qa-ov · 2026-12-05) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (qa-ov 온보딩 시각 리듬 — 세 쪽 공통 골격 · 1쪽 정돈 · 3쪽 합침) | 2026-12-05T21:19:46+09:00 | 2026-12-05T21:21:13+09:00 | 1 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 35 · qa-ov) | 2026-12-05T21:21:16+09:00 | 2026-12-05T21:26:19+09:00 | 5 | check-audit-output-precheck PASS 4/4 · 판정 PASS · Major 2(pc-175 그림 틀 높이 · pc-176 brand-mark) · Minor 3 |
+| structure-builder | /structure (qa-ov pc-175~179 반영 — brand-mark 삭제 · 맨 윗줄 하나 · 정의 슬롯 · 틀 담기 규칙) | 2026-12-05T21:26:23+09:00 | 2026-12-05T21:27:47+09:00 | 1 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 36 · qa-ov 재점검) | 2026-12-05T21:27:47+09:00 | 2026-12-05T21:32:17+09:00 | 5 | check-audit-output-precheck PASS 4/4 · 판정 PASS · pc-175~179 해소 · 새 Minor 4(pc-180~183) |
+| structure-builder | /structure (qa-ov pc-180~183 반영) | 2026-12-05T21:32:17+09:00 | 2026-12-05T21:33:18+09:00 | 1 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (회차 37 · qa-ov 재점검) | 2026-12-05T21:33:18+09:00 | 2026-12-05T21:34:40+09:00 | 1 | check-audit-output-precheck PASS 4/4 · 판정 PASS · pc-180~183 해소 · 새 Minor 1(pc-184 리듬 값 「이 사이」 범위) |
+| ux-writer | /write-copy (qa-ov 온보딩 — 정의 · 앱 이름 분리 · 단계 한 줄 · 안내 상자 합침) | 2026-12-05T21:43:34+09:00 | 2026-12-05T21:45:08+09:00 | 2 | lint-copy PASS 6/6 · 바뀐 키 6 · 삭제 1 · 범위 밖 어긋남 2(scan step · home 사진 안내) |
+| ux-writer | /write-copy (qa-ov 후속 — scan 단계 · 홈 사진 안내 2곳 같은 말) | 2026-12-05T21:45:08+09:00 | 2026-12-05T21:46:12+09:00 | 1 | lint-copy PASS 6/6 · 바뀐 키 4 |
+| rules-builder | /rules (qa-ov 절 24 · 시안 OV-A/OV-B 360·390) | 2026-12-05T21:45:08+09:00 | 2026-12-05T21:54:16+09:00 | 9 | check-rules --draft PASS 12/12(보류 3) · lint-copy PASS 6/6 · capture --preview PASS 4/4 |
+| ux-auditor | /audit preview (qa-ov 회차 1) | 2026-12-05T21:54:16+09:00 | 2026-12-05T21:59:42+09:00 | 5 | check-audit-output-preview PASS 4/4 · 검수 PASS · Minor 6(pv-ov-01~06) · 권장 OV-A |
+| ux-writer | /write-copy (qa-ov 3쪽 단계 이름 옆 한 줄 · 도장 풀이 꺾임) | 2026-12-05T22:26:00+09:00 | 2026-12-05T22:26:51+09:00 | 1 | lint-copy PASS 6/6 · 바뀐 키 7 |
+| rules-builder | /rules (qa-ov 결정 반영 — OV-A · 3쪽 한 줄 행 · 1쪽 판 안 · pv-ov-01~06 · 시안 다시 찍기) | 2026-12-05T22:26:54+09:00 | 2026-12-05T22:33:54+09:00 | 7 | capture --preview PASS 4/4 · check-rules FAIL 14/15(시안 해시 — 재검수 대기) · lint-copy PASS |
+| ux-auditor | /audit preview (qa-ov 회차 2) | 2026-12-05T22:33:57+09:00 | 2026-12-05T22:36:43+09:00 | 3 | check-audit-output-preview PASS 4/4 · 검수 PASS · pv-ov-01~06 해소 · 새 Minor 2(pv-ov-07 1쪽 본문 계단 · 08 3쪽 묶음 비율) |
+| rules-builder | /rules (qa-ov pv-ov-07 본문 두 덩어리 · 08 묶음 3:4 · 시안 다시 찍기) | 2026-12-05T22:36:43+09:00 | 2026-12-05T22:39:21+09:00 | 3 | capture --preview PASS 10/10 · check-rules FAIL 14/15(시안 해시 — 재검수 대기) · lint-copy PASS |
+| ux-auditor | /audit preview (qa-ov 회차 3) | 2026-12-05T22:39:24+09:00 | 2026-12-05T22:41:00+09:00 | 2 | 검수 PASS · pv-ov-07 · 08 해소 · 미해결 0 |
+| prototype-builder | /build (qa-ov 온보딩 시각 리듬 구현 · 측정 ⓐ~ⓜ) | 2026-12-05T22:53:28+09:00 | 2026-12-05T23:12:13+09:00 | 19 | capture PASS 9/9 (sha256:51db3b4d…) · lint-tokens · lint-code-copy · coverage PASS · 측정 ⓐ~ⓜ 충족 · 반송 1(seed-map · registry · visual-spec 갱신 → rules-builder) · scan 묶음 작음 Minor |
+| rules-builder | /rules (qa-ov 반송 — seed-map · registry · visual-spec 갱신 · scan 체크 판 24-8) | 2026-12-05T23:12:17+09:00 | 2026-12-05T23:15:23+09:00 | 3 | check-rules · lint-copy PASS · 코드 수정 1건(scan 체크 판) |
+| prototype-builder | /build (qa-ov 24-8 scan 체크 판) | 2026-12-05T23:15:48+09:00 | 2026-12-05T23:25:40+09:00 | 10 | capture PASS (sha256:67807ee7…) · lint PASS · ⓝ③ 390 미충족(판 중심 사진 밖 14px) → rules-builder |
+| rules-builder | /rules (qa-ov 24-8 판 위치 사진 모서리 기준 · ④ x2 완화) | 2026-12-05T23:25:43+09:00 | 2026-12-05T23:27:05+09:00 | 1 | check-rules · lint-copy PASS |
+| prototype-builder | /build (qa-ov 24-8 스캔 확인 판 사진 모서리 기준) | 측정 누락 | 2026-12-05T23:40:59+09:00 | — | capture PASS 9/9 · check-coverage · lint-tokens · lint-code-copy PASS |
+| ux-auditor | /audit final (qa-ov 1라운드) | 2026-12-05T23:41:05+09:00 | 2026-12-05T23:46:57+09:00 | 6 | check-audit-output PASS 4/4 · check-review PASS 11/11 · 검수 PASS (Minor 5 open) |
+| ux-writer | /write-copy (qa-ov r2 qo-04 · 마침표 — lint §4.4 로 보류 · 원상 복구) | 2026-12-05T23:47:51+09:00 | 2026-12-05T23:49:11+09:00 | 1 | lint-copy PASS · 변경 없음(키 합치기 필요로 반송) |
+| structure-builder | /structure (qa-ov r2 qo-04 intro-body 한 키 · stamp-explain 폐기) | 2026-12-05T23:49:11+09:00 | 2026-12-05T23:49:58+09:00 | 1 | check-contract PASS |
+| ux-writer | /write-copy (qa-ov r2 qo-04 intro-body 한 키 두 문장 · stamp-explain 삭제) | 2026-12-05T23:49:11+09:00 | 2026-12-05T23:50:12+09:00 | 1 | lint-copy FAIL 5/6 (G2 승인 뒤 구조 변경 — 재승인 대기 · 문구 검사 모두 통과) |
+| rules-builder | /rules (qa-ov r2 qo-01 윗줄 gutter · qo-02 판 64 정사각 · qo-03/05 근거 · qo-04 intro-body) | 2026-12-05T23:47:51+09:00 | 2026-12-05T23:51:52+09:00 | 4 | check-rules · lint-copy FAIL (G2 승인 뒤 구조 변경 1건 — 재승인 대기) |
+| ux-auditor | /audit precheck (qa-ov r2 회차 38) | 2026-12-05T23:50:02+09:00 | 2026-12-05T23:52:09+09:00 | 2 | check-audit-output PASS · 판정 PASS · 새 Minor pc-185 |
+| structure-builder | /structure (qa-ov r2 pc-185 잔재 정리) | 2026-12-05T23:52:17+09:00 | 2026-12-05T23:52:44+09:00 | 0 | check-contract PASS |
+| prototype-builder | /build (qa-ov r2 qo-01·02·04 — 24-9 멈춤 조건 2건 · 캡처 안 함) | 2026-12-05T23:54:32+09:00 | 2026-12-06T00:04:13+09:00 | 10 | tsc·build·eslint 0 · lint-tokens·lint-code-copy PASS · check-coverage FAIL(G3 해시) · capture 미실행 |
+| rules-builder | /rules (qa-ov r2 후속 — 도장 숫자 t4Bold · 3쪽 판 사진 모서리 기준) | 2026-12-06T00:06:07+09:00 | 2026-12-06T00:08:19+09:00 | 2 | check-rules · lint-copy FAIL (G2 해시 — stash 줄바꿈) |
+| prototype-builder | /build (qa-ov r2 마무리 — 도장 t4Bold · 3쪽 판 사진 모서리) | 2026-12-06T00:19:04+09:00 | 2026-12-06T00:29:03+09:00 | 10 | capture PASS 9/9 · check-coverage · lint-tokens · lint-code-copy PASS |
+| ux-auditor | /audit final (qa-ov 2라운드) | 2026-12-06T00:29:15+09:00 | 2026-12-06T00:37:41+09:00 | 8 | check-audit-output PASS · 검수 FAIL (Major qo-06 줄바꿈) · check-review 9/11 |
+| prototype-builder | /build (qa-ov r2 fix qo-06 TwoLines 끊는 자리 우선) | 2026-12-06T00:37:51+09:00 | 2026-12-06T00:47:13+09:00 | 9 | capture PASS · 게이트 PASS · 2쪽 360 3줄 회귀 발견 |
+| prototype-builder | /build (qa-ov r2 fix — 2쪽 360 3줄 회귀 · 22자 상한) | 2026-12-06T00:47:20+09:00 | 2026-12-06T00:56:19+09:00 | 9 | capture PASS · 게이트 PASS |
+| ux-auditor | /audit final (qa-ov 3라운드) | 2026-12-06T00:56:19+09:00 | 2026-12-06T01:01:23+09:00 | 5 | check-audit-output PASS · check-review PASS 11/11 · 검수 PASS (Minor qo-07) |
+
+#### qa-ov 묶음 정리 (G5 2026-12-06T01:0x)
+- 최종 검수 3라운드: 1회차 PASS(Minor 5) → 사용자 선택으로 qo-01·02·04 고침 → 2회차 FAIL(Major qo-06 — 문장 합치기로 드러난 TwoLines 줄바꿈) → 3회차 PASS(Minor qo-07 남김, 다음 묶음).
+- 재작업: G2 3회 · G3 5회 승인. 그중 G2 1회 · G3 1회는 빌더의 git stash/pop 줄바꿈 변화 때문(내용 변경 없음) — 하네스 개선 근거: 빌더 금지 명령에 git stash 추가 · 해시 비교 시 줄바꿈 정규화 검토.
+- 문구 지적(qo-04)이 lint §4.4(키 끝 마침표 금지)와 키 분리 구조 때문에 문구만으로 안 풀려 구조 → 문구 → 규칙 → 구현으로 번짐 — 문장 둘을 한 덩어리로 보여 주는 곳은 처음부터 한 키로 두는 편이 싸다.
+- 빌더가 즉석 스크립트로만 잰 라운드가 있어 검수가 measure 를 다시 돎 — 배정 프롬프트에 「measure 증거 파일 필수」를 명시할 것.

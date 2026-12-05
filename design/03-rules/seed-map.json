@@ -12,18 +12,99 @@
             "size": "small"
           },
           "tokens": [
-            "--seed-color-fg-neutral-muted"
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
           ],
-          "contentKey": "screens.onboarding.default.skip-button"
+          "contentKey": "screens.onboarding.default.skip-button",
+          "note": "윗줄 오른쪽 · 「나중에 할게요」 한 말(23-1). 바깥(오른쪽) margin calc(-1 * --seed-dimension-x3_5)로 안쪽 여백을 상쇄해 글자 오른쪽 끝이 화면 좌우 여백선에 선다 · 눌림 영역 x12 유지(24-9 qo-01)"
+        },
+        {
+          "element": "onboarding-identity-mark",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-dimension-x8",
+            "--seed-dimension-x2"
+          ],
+          "note": "윗줄 왼쪽 앱 아이콘 logo/mark-a.svg 높이 x8 · 장식 alt 없음 · 1쪽에만 보임(2 · 3쪽 opacity 0 + visibility hidden) · 이름과 한 쌍(24-3) · 구현은 onboarding-identity-name 과 같은 `.onb-identity` 묶음"
+        },
+        {
+          "element": "onboarding-identity-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.onboarding.default.onboarding-identity-name",
+          "note": "윗줄 왼쪽 아이콘 오른쪽 x2 · nowrap · 브랜드 줄에서만 굵다(24-3). 1쪽만 보이고 2 · 3쪽은 「이전」(prev-page)이 같은 자리에 겹쳐 있다(24-4)"
+        },
+        {
+          "element": "prev-page",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x3_5",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "contentKey": "screens.onboarding.page-2.prev-page",
+          "note": "윗줄 왼쪽 identity 와 같은 자리에 겹침 — 1쪽에서는 opacity 0 · visibility hidden · tabIndex -1(눌림 · 포커스 불가). 바깥 margin calc(-1 * x3_5)로 안쪽 여백을 상쇄해 글자 잉크가 화면 좌우 여백선에 선다(24-9 qo-01). 윗줄 왼쪽에 겹쳐 둔 두 표시(1쪽 아이콘 + 이름 ↔ 2 · 3쪽 「이전」) — 쪽 상태가 바뀌면 투명도만 교체(24-4)"
+        },
+        {
+          "element": "onboarding-identity",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.onboarding.default.onboarding-identity",
+          "note": "정의 슬롯(24-1) — 윗줄 바로 아래 · 높이 calc(--seed-line-height-t3 + x4)=34 세 쪽 같음 · 한 줄 nowrap · 1쪽만 채우고 2 · 3쪽은 같은 높이로 비움(opacity 0 + hidden). 이전 서술의 「앱 이름 + 정의 한 키 · t5Medium」은 폐지 — 이름은 onboarding-identity-name 으로 갈라짐"
         },
         {
           "element": "intro-visual",
           "kind": "seed",
-          "component": "ImageFrame",
+          "component": "Box",
           "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-radius-r4"
-          ]
+            "--seed-radius-r4",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4",
+            "--seed-dimension-x2",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.onboarding.default.intro-visual-alt",
+          "note": "그림 칸(24-1 · 24-2): 높이 고정 — 360×800 calc(x16×4+x2)=264 · 390×844 calc(x16×5+x3)=332, 세 쪽 같은 y(90) · 판 면 --op-brand-weak · 안쪽 여백 x4 · 안 사진 fixture-food-deulgireum.webp cover(center 62%). 옛 「남는 높이를 쓴다(min x16×2.5 · max x16×7)」 폐지"
+        },
+        {
+          "element": "stamp-plate",
+          "kind": "custom",
+          "component": "SealStamp",
+          "props": {
+            "size": "x12",
+            "variant": "nth"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r3",
+            "--seed-dimension-x2",
+            "--seed-shadow-s2",
+            "--seed-dimension-x8",
+            "--seed-dimension-x0_5"
+          ],
+          "contentKey": "common.nth.ordinal",
+          "note": "얹는 요소 판 — 64×64 정사각(원 x12 + 안쪽 x2 사방 · 3쪽 체크 판과 같은 모양 · 24-9) · 사진 상자의 오른쪽 아래 x4 안쪽(틀 기준 x8) · 도장 size x12 stack=inside(숫자 t4Bold + 「번째」 t1Bold 가 원 안 · 간격 0 · 묶음 위로 x0_5 · 잉크 반지름 ≤ 15 — 24-9) · 인주 빨강은 이 한 곳(24-2)"
         },
         {
           "element": "intro-title",
@@ -35,7 +116,8 @@
           "tokens": [
             "--seed-color-fg-neutral"
           ],
-          "contentKey": "screens.onboarding.default.intro-title"
+          "contentKey": "screens.onboarding.default.intro-title",
+          "note": "제목 시작 y = 틀 아래 + x4(360: 370 · 390: 438) · 세 쪽 같음(24-1)"
         },
         {
           "element": "intro-body",
@@ -47,17 +129,33 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.onboarding.default.intro-body"
+          "contentKey": "screens.onboarding.default.intro-body",
+          "note": "1쪽 본문 한 키 두 문장(옛 stamp-explain 합침 · 24-1) — 사이 마침표가 경계 · 문단 간격 없음 · 문장마다 두 덩어리 항상 두 줄(keep-all · 균형) 합쳐 네 줄. 제목 아래 x4"
         },
         {
           "element": "page-dots",
           "kind": "custom",
           "component": "PageDots",
+          "props": {
+            "total": 3,
+            "index": 0
+          },
           "tokens": [
             "--seed-color-fg-neutral-subtle",
             "--seed-color-bg-neutral-solid",
-            "--seed-dimension-x2"
-          ]
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-dimension-x6",
+            "--seed-dimension-x12",
+            "--seed-duration-d1",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-color-stroke-focus-ring"
+          ],
+          "contentKey": "screens.onboarding.default.page-dots",
+          "note": "design-rules 23-5 — 점 셋이 단추(testid onboarding-dot-1~3, 눌림 x12 투명 패딩 · 음수 여백, 이웃과 사이 x1). 이름 키: screens.onboarding.{state}.onboarding-dot-1 · -2 · -3(현재 쪽 「지금 보는 N장」). 점 ↔ 주 버튼 x6. 키보드 ← → · Enter"
         },
         {
           "element": "next-button",
@@ -84,18 +182,90 @@
             "size": "small"
           },
           "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.onboarding.page-2.skip-button",
+          "note": "윗줄 오른쪽 · 「나중에 할게요」 한 말(23-1)"
+        },
+        {
+          "element": "onboarding-identity-mark",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-dimension-x8"
+          ],
+          "note": "같은 `.onb-identity` 묶음 — 이 쪽에서는 보이지 않음(opacity 0 · visibility hidden · aria-hidden). 윗줄 왼쪽은 prev-page"
+        },
+        {
+          "element": "onboarding-identity-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.onboarding.default.onboarding-identity-name",
+          "note": "이 쪽에서는 숨김(같은 자리에 prev-page)"
+        },
+        {
+          "element": "onboarding-identity",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.onboarding.page-2.skip-button"
+          "contentKey": "screens.onboarding.default.onboarding-identity",
+          "note": "정의 슬롯 — 이 쪽에서는 비어 있으나 높이 34 는 유지(세 쪽 같은 y · 24-1)"
+        },
+        {
+          "element": "prev-page",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.onboarding.page-2.prev-page",
+          "note": "윗줄 왼쪽 · 모든 쪽 윗줄에 같은 자리로 겹쳐 있고 1쪽에서만 숨는다 · 2쪽 identity(아이콘 · 이름) · 정의 줄은 opacity 0 + hidden(24-4). 주 행동 아님"
         },
         {
           "element": "intro-visual",
           "kind": "seed",
-          "component": "ImageFrame",
+          "component": "Box",
           "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-radius-r4"
-          ]
+            "--seed-radius-r4",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.onboarding.page-2.intro-visual-alt",
+          "note": "그림 칸(24-1 · 24-2) — 판 면 --op-brand-weak · 높이 고정(264 · 332) · 안쪽 x4 · 가운데 공유 카드 축소판. role=img · 누를 수 없음"
+        },
+        {
+          "element": "onboarding-share-card",
+          "kind": "custom",
+          "component": "ShareCard",
+          "props": {
+            "size": "mini"
+          },
+          "tokens": [
+            "--seed-shadow-s3",
+            "--seed-radius-r4",
+            "--seed-dimension-x8",
+            "--seed-dimension-x6",
+            "--seed-color-bg-layer-default"
+          ],
+          "contentKey": "screens.onboarding.page-2.intro-visual-alt",
+          "note": "A 전체 축소(24-2): 4:5 · 높이 calc(틀 높이 − x8)(360: 185.6×232 · 390: 240×300) · 글 크기 t8Bold · t3Bold · t5Bold · t2Regular · 마지막 방문 · 평가 t1Medium 두 줄 덩어리 · 칩 로고 x6 · 도장 없음 · place-detail 공유 카드와 한 정의"
         },
         {
           "element": "intro-title",
@@ -107,7 +277,8 @@
           "tokens": [
             "--seed-color-fg-neutral"
           ],
-          "contentKey": "screens.onboarding.page-2.intro-title"
+          "contentKey": "screens.onboarding.page-2.intro-title",
+          "note": "제목 시작 y = 틀 아래 + x4 · 세 쪽 같음(24-1)"
         },
         {
           "element": "intro-body",
@@ -119,17 +290,33 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.onboarding.page-2.intro-body"
+          "contentKey": "screens.onboarding.page-2.intro-body",
+          "note": "본문 — 제목 아래 x4(24-1)"
         },
         {
           "element": "page-dots",
           "kind": "custom",
           "component": "PageDots",
+          "props": {
+            "total": 3,
+            "index": 1
+          },
           "tokens": [
             "--seed-color-fg-neutral-subtle",
             "--seed-color-bg-neutral-solid",
-            "--seed-dimension-x2"
-          ]
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-dimension-x6",
+            "--seed-dimension-x12",
+            "--seed-duration-d1",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-color-stroke-focus-ring"
+          ],
+          "contentKey": "screens.onboarding.page-2.page-dots",
+          "note": "design-rules 23-5 — 점 셋이 단추(testid onboarding-dot-1~3, 눌림 x12 투명 패딩 · 음수 여백, 이웃과 사이 x1). 이름 키: screens.onboarding.{state}.onboarding-dot-1 · -2 · -3(현재 쪽 「지금 보는 N장」). 점 ↔ 주 버튼 x6. 키보드 ← → · Enter"
         },
         {
           "element": "next-button",
@@ -156,20 +343,83 @@
             "size": "small"
           },
           "tokens": [
-            "--seed-color-fg-neutral-muted"
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
           ],
-          "contentKey": "screens.onboarding.page-3.skip-button"
+          "contentKey": "screens.onboarding.page-3.skip-button",
+          "note": "윗줄 오른쪽 · 「나중에 할게요」 한 말(23-1)"
         },
         {
-          "element": "intro-visual",
+          "element": "onboarding-identity-mark",
           "kind": "seed",
           "component": "ImageFrame",
           "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-radius-r4"
+            "--seed-dimension-x8"
+          ],
+          "note": "같은 `.onb-identity` 묶음 — 이 쪽에서는 보이지 않음. 윗줄 왼쪽은 prev-page"
+        },
+        {
+          "element": "onboarding-identity-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.onboarding.default.onboarding-identity-name",
+          "note": "이 쪽에서는 숨김(같은 자리에 prev-page)"
+        },
+        {
+          "element": "onboarding-identity",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.onboarding.default.onboarding-identity",
+          "note": "정의 슬롯 — 비어 있으나 높이 34 유지(24-1)"
+        },
+        {
+          "element": "prev-page",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.onboarding.page-3.prev-page",
+          "note": "윗줄 왼쪽 · 모든 쪽 윗줄에 같은 자리로 겹쳐 있고 1쪽에서만 숨는다 · 3쪽 identity · 정의 줄은 opacity 0 + hidden(24-4). 주 행동 아님"
+        },
+        {
+          "element": "intro-visual",
+          "kind": "custom",
+          "component": "PickedPhotoBundle",
+          "props": {
+            "stage": "fill"
+          },
+          "tokens": [
+            "--seed-radius-r4",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4",
+            "--seed-shadow-s2",
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r3",
+            "--seed-dimension-x1",
+            "--seed-dimension-x8",
+            "--seed-dimension-x10",
+            "--seed-dimension-x0_5"
           ],
           "contentKey": "screens.onboarding.page-3.intro-visual-alt",
-          "note": "그림 자리 높이 1·2장과 같게 고정, 4:3 (Q-050). graphic: onboarding-page3-picked-photos-scanline.svg"
+          "note": "실제 사진 묶음 3:4(gomtang 앞 · mandu 왼쪽 −6° · tteokbokki 오른쪽 +6°) · 너비 min(틀 폭×0.40, (틀 높이−x8)÷1.45) · 체크 판 64×64(원 x12 · 체크 x7 + 안쪽 x2 사방 · 1쪽 도장 판과 같은 모양 · 24-9)는 오른쪽 사진의 오른쪽 아래 모서리 기준(판 중심이 모서리에서 안쪽 가로 · 세로 x4 · 겹침 약 10% · 24-9) · 면 --op-brand-weak-pressed · 테 x0_5 --op-brand · 체크 --op-brand(24-2). 판 면 --op-brand-weak"
         },
         {
           "element": "intro-title",
@@ -181,19 +431,26 @@
           "tokens": [
             "--seed-color-fg-neutral"
           ],
-          "contentKey": "screens.onboarding.page-3.intro-title"
+          "contentKey": "screens.onboarding.page-3.intro-title",
+          "note": "제목 시작 y = 틀 아래 + x4 · 세 쪽 같음(24-1)"
         },
         {
-          "element": "permission-purpose",
-          "kind": "seed",
-          "component": "Text",
+          "element": "onboarding-steps",
+          "kind": "custom",
+          "component": "NumberedSteps",
           "props": {
-            "textStyle": "t4Regular"
+            "count": 3
           },
           "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.onboarding.page-3.permission-purpose"
+          "contentKey": "screens.onboarding.page-3.step-1",
+          "note": "한 줄 행(24-5): 번호 원 + 이름(굵게) + 설명(흐리게) 3열 격자 · 이름 칸은 세 행 같은 너비 · ③ 두 줄(「한 장은 바로,」 / 「여러 장은 나중에 식당을 정해요」) · scan.default 와 같은 부품. 이름 common.steps.name-N + 설명 screens.onboarding.page-3.step-N"
         },
         {
           "element": "permission-note",
@@ -203,36 +460,37 @@
             "tone": "neutral"
           },
           "tokens": [
-            "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
-            "--seed-color-fg-neutral"
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
           ],
-          "note": "순서: 제목 → 설명(permission-purpose) → 안심 상자 (Q-051). balance",
+          "note": "안내 상자(24-5): Callout tone=neutral 의 면을 --op-paper-weak 로 · 테두리 없음 · 단계 목록 아래 x4(multi-note 줄 삭제로 단계 목록 ↔ 이 상자 바로 이어짐)",
           "contentKey": "screens.onboarding.page-3.permission-note"
         },
         {
           "element": "page-dots",
           "kind": "custom",
           "component": "PageDots",
+          "props": {
+            "total": 3,
+            "index": 2
+          },
           "tokens": [
             "--seed-color-fg-neutral-subtle",
             "--seed-color-bg-neutral-solid",
-            "--seed-dimension-x2"
-          ]
-        },
-        {
-          "element": "pick-hint",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t3Regular"
-          },
-          "tokens": [
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x2"
+            "--seed-dimension-x1",
+            "--seed-dimension-x2",
+            "--seed-dimension-x5",
+            "--seed-dimension-x6",
+            "--seed-dimension-x12",
+            "--seed-duration-d1",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-color-stroke-focus-ring"
           ],
-          "note": "start-photo-pick 바로 위 한 줄, 버튼과 x2 · 가운데 정렬 · 버튼보다 약함 (design-rules 12-7) · 문구 키: screens.onboarding.page-3.pick-hint",
-          "contentKey": "screens.onboarding.page-3.pick-hint"
+          "contentKey": "screens.onboarding.page-3.page-dots",
+          "note": "design-rules 23-5 — 점 셋이 단추(testid onboarding-dot-1~3, 눌림 x12 투명 패딩 · 음수 여백, 이웃과 사이 x1). 이름 키: screens.onboarding.{state}.onboarding-dot-1 · -2 · -3(현재 쪽 「지금 보는 N장」). 점 ↔ 주 버튼 x6. 키보드 ← → · Enter"
         },
         {
           "element": "start-photo-pick",
@@ -370,6 +628,31 @@
           "inTopBar": true
         },
         {
+          "element": "scan-art",
+          "kind": "custom",
+          "component": "PickedPhotoBundle",
+          "props": {
+            "stage": "compact",
+            "role": "img"
+          },
+          "contentKey": "screens.scan.default.intro-visual-alt",
+          "tokens": [
+            "--seed-radius-r4",
+            "--seed-dimension-x16",
+            "--seed-shadow-s2",
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r3",
+            "--seed-dimension-x1",
+            "--seed-dimension-x8",
+            "--seed-dimension-x7",
+            "--seed-dimension-x1_5",
+            "--seed-dimension-x4",
+            "--seed-dimension-x12",
+            "--seed-dimension-x0_5"
+          ],
+          "note": "온보딩 3쪽과 같은 사진 묶음 · 가로 전폭 · 틀 높이 x16×2.5(160) 유지 · 판 면 --op-brand-weak · 체크 색 같음. 단 체크 판은 묶음 크기에 비례해 작게(scan 전용 · 24-8): 판 지름 40(원 x7 + 안쪽 x1_5) · 오른쪽 사진 오른쪽 아래 모서리에서 안쪽 x3(틀 기준 아님). 온보딩 3쪽 값은 24-9 로 64×64 · scan 값은 그대로"
+        },
+        {
           "element": "scan-title",
           "kind": "seed",
           "component": "Text",
@@ -382,13 +665,22 @@
           "contentKey": "screens.scan.default.scan-title"
         },
         {
-          "element": "step-list",
-          "kind": "seed",
-          "component": "VStack",
+          "element": "scan-steps",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "count": 3
+          },
           "tokens": [
+            "--seed-dimension-x6",
             "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted"
-          ]
+          ],
+          "contentKey": "screens.scan.default.step-1",
+          "note": "온보딩 3쪽 onboarding-steps 와 같은 부품 · 한 줄 행(24-5) · 같은 키 · testid step-list 유지. 이름 common.steps.name-N + 설명 screens.scan.default.step-N"
         },
         {
           "element": "start-photo-pick",
@@ -1001,6 +1293,21 @@
           "contentKey": "screens.home.default.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.default.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "search-button",
           "kind": "seed",
           "component": "ActionButton",
@@ -1066,6 +1373,48 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.home.default.month-header"
+        },
+        {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "unmatched-tag",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-badge",
+          "note": "꼬리표 「식당 미정」 · 카드 오른쪽 · nowrap · 수 = 묶음 숫자 = 「식당 미정」 보기 카드 수(23-7). needs-check 보기에는 없음"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
         },
         {
           "element": "visit-card",
@@ -1368,6 +1717,32 @@
           "contentKey": "screens.home.needs-check.month-header"
         },
         {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
+        },
+        {
           "element": "visit-card",
           "kind": "custom",
           "component": "VisitCard",
@@ -1493,6 +1868,16 @@
             "--seed-color-fg-neutral"
           ],
           "contentKey": "screens.home.loading.screen-title"
+        },
+        {
+          "element": "screen-subtitle-space",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "note": "글자 없이 같은 높이 자리만 예약(aria-hidden) — default 로 바뀔 때 아래가 밀리지 않게(23-6)"
         },
         {
           "element": "skeleton-rows",
@@ -1640,7 +2025,7 @@
           "contentKey": "screens.home.empty.empty-title"
         },
         {
-          "element": "empty-body",
+          "element": "empty-steps-line",
           "kind": "seed",
           "component": "Text",
           "props": {
@@ -1649,10 +2034,11 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.home.empty.empty-body"
+          "contentKey": "common.steps.line-format",
+          "note": "옛 empty-body 대신 · 3단계 짧은 이름 한 줄(common.steps.name-1~3) · 360×800 에서 주 버튼이 밀릴 때만 그림 → 이 줄 순서로 접는다(첫 실행은 이 줄을 접지 않음 · 23-6)"
         },
         {
-          "element": "pick-hint",
+          "element": "empty-photo-note",
           "kind": "seed",
           "component": "Text",
           "props": {
@@ -1662,8 +2048,8 @@
             "--seed-color-fg-neutral-muted",
             "--seed-dimension-x2"
           ],
-          "note": "start-photo-pick 바로 위 한 줄, 버튼과 x2 · 가운데 정렬 · 버튼보다 약함 (design-rules 12-7) · 문구 키: screens.home.empty.pick-hint",
-          "contentKey": "screens.home.empty.pick-hint"
+          "contentKey": "screens.home.empty.empty-photo-note",
+          "note": "옛 pick-hint 자리 · 주 버튼 바로 위 x2 · 접지 않음(23-6)"
         },
         {
           "element": "start-photo-pick",
@@ -1877,6 +2263,21 @@
           "contentKey": "screens.home.error.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.error.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "error-banner",
           "kind": "seed",
           "component": "InlineBanner",
@@ -2062,6 +2463,21 @@
           "contentKey": "screens.home.demo-edited.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.demo-edited.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "search-button",
           "kind": "seed",
           "component": "ActionButton",
@@ -2127,6 +2543,48 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.home.demo-edited.month-header"
+        },
+        {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "unmatched-tag",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-badge",
+          "note": "꼬리표 「식당 미정」 · 카드 오른쪽 · nowrap · 수 = 묶음 숫자 = 「식당 미정」 보기 카드 수(23-7). needs-check 보기에는 없음"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
         },
         {
           "element": "visit-card",
@@ -2357,6 +2815,21 @@
           "contentKey": "screens.home.default.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.default.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "search-button",
           "kind": "seed",
           "component": "ActionButton",
@@ -2422,6 +2895,48 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.home.default.month-header"
+        },
+        {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "unmatched-tag",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-badge",
+          "note": "꼬리표 「식당 미정」 · 카드 오른쪽 · nowrap · 수 = 묶음 숫자 = 「식당 미정」 보기 카드 수(23-7). needs-check 보기에는 없음"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
         },
         {
           "element": "visit-card",
@@ -2588,6 +3103,21 @@
           "contentKey": "screens.home.default.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.signed-in.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "search-button",
           "kind": "seed",
           "component": "ActionButton",
@@ -2653,6 +3183,48 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.home.default.month-header"
+        },
+        {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "unmatched-tag",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-badge",
+          "note": "꼬리표 「식당 미정」 · 카드 오른쪽 · nowrap · 수 = 묶음 숫자 = 「식당 미정」 보기 카드 수(23-7). needs-check 보기에는 없음"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
         },
         {
           "element": "visit-card",
@@ -2769,6 +3341,21 @@
           "contentKey": "screens.home.default.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.default.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "search-button",
           "kind": "seed",
           "component": "ActionButton",
@@ -2834,6 +3421,48 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.home.default.month-header"
+        },
+        {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "unmatched-tag",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-badge",
+          "note": "꼬리표 「식당 미정」 · 카드 오른쪽 · nowrap · 수 = 묶음 숫자 = 「식당 미정」 보기 카드 수(23-7). needs-check 보기에는 없음"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
         },
         {
           "element": "visit-card",
@@ -3000,6 +3629,21 @@
           "contentKey": "screens.home.default.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.default.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "search-button",
           "kind": "seed",
           "component": "ActionButton",
@@ -3065,6 +3709,48 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.home.default.month-header"
+        },
+        {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "unmatched-tag",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-badge",
+          "note": "꼬리표 「식당 미정」 · 카드 오른쪽 · nowrap · 수 = 묶음 숫자 = 「식당 미정」 보기 카드 수(23-7). needs-check 보기에는 없음"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
         },
         {
           "element": "visit-card",
@@ -3423,6 +4109,21 @@
           "contentKey": "screens.home.policy-notice.screen-title"
         },
         {
+          "element": "screen-subtitle",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.home.policy-notice.screen-subtitle",
+          "note": "제목 바로 아래 왼쪽 · 정렬 사실 한 줄 · 눌리지 않음(23-6)"
+        },
+        {
           "element": "search-button",
           "kind": "seed",
           "component": "ActionButton",
@@ -3549,6 +4250,48 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.home.default.month-header"
+        },
+        {
+          "element": "unmatched-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-title",
+          "note": "식당 미정 방문의 이름 자리 — 흐린 안내(굵기 · 색 둘 다 상호와 다름 · 23-7)"
+        },
+        {
+          "element": "unmatched-tag",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "weak",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.default.unmatched-badge",
+          "note": "꼬리표 「식당 미정」 · 카드 오른쪽 · nowrap · 수 = 묶음 숫자 = 「식당 미정」 보기 카드 수(23-7). needs-check 보기에는 없음"
+        },
+        {
+          "element": "kept-name-placeholder",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "note": "식당 없이 둔 방문의 이름 자리 — 흐린 「식당 없음」 · 같은 모양 · 꼬리표 없음(23-7). 키는 ux-writer",
+          "contentKey": "screens.home.default.kept-title"
         },
         {
           "element": "visit-card",
@@ -3867,7 +4610,7 @@
           "contentKey": "screens.home.policy-notice-empty.empty-title"
         },
         {
-          "element": "empty-body",
+          "element": "empty-steps-line",
           "kind": "seed",
           "component": "Text",
           "props": {
@@ -3876,10 +4619,11 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.home.policy-notice-empty.empty-body"
+          "contentKey": "common.steps.line-format",
+          "note": "옛 empty-body 대신 · 3단계 짧은 이름 한 줄(common.steps.name-1~3) · 360×800 에서 주 버튼이 밀릴 때만 그림 → 이 줄 순서로 접는다(첫 실행은 이 줄을 접지 않음 · 23-6)"
         },
         {
-          "element": "pick-hint",
+          "element": "empty-photo-note",
           "kind": "seed",
           "component": "Text",
           "props": {
@@ -3889,8 +4633,8 @@
             "--seed-color-fg-neutral-muted",
             "--seed-dimension-x2"
           ],
-          "note": "start-photo-pick 바로 위 한 줄, 버튼과 x2 · 가운데 정렬 · 버튼보다 약함 (design-rules 12-7) · 문구 키: screens.home.empty.pick-hint",
-          "contentKey": "screens.home.policy-notice-empty.pick-hint"
+          "contentKey": "screens.home.policy-notice-empty.empty-photo-note",
+          "note": "옛 pick-hint 자리 · 주 버튼 바로 위 x2 · 접지 않음(23-6)"
         },
         {
           "element": "start-photo-pick",
@@ -4278,19 +5022,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x1",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 상자형은 empty-recent 에만. 같은 testid location-send-notice · 같은 문구. 지금 위치 길은 기준 줄 바로 아래 x1 · 목록과 x3, 사진 위치 · 바꾸기 길은 원장 · 지금 식당 줄 아래 질문 위 같은 자리(위아래 x3). 면 · 모서리 · 아이콘 없음 · 문장 단위 줄 나눔(Sentences, pl-02)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "move-all-note",
@@ -4410,19 +5165,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x1",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 올린 사진 · 원장 아래 · 뼈대 위(지금 위치 길은 기준 줄 뼈대 아래 x1). 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "basis-skeleton",
@@ -4667,18 +5433,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 입력칸 바로 아래 · 목록 · 안내 위(위아래 x3) · 위치가 있을 때만. 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "move-all-note",
@@ -4841,18 +5619,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 입력칸 바로 아래 · 목록 · 안내 위(위아래 x3) · 위치가 있을 때만. 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "move-all-note",
@@ -4988,18 +5778,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-01 · pl-04) — 올린 사진 · 원장 아래 · compact 그림(⑩) 위(위아래 x3). 사진 위치 · 지금 위치 두 길 모두. 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         }
       ],
       "change-no-others": [
@@ -5137,18 +5939,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 지금 식당 줄 아래 · change-no-others-note 와 같은 묶음 자리(위아래 x3). 같은 testid · 같은 문구. 면 없음"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "move-all-note",
@@ -5267,19 +6081,30 @@
         },
         {
           "element": "location-send-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
             "--seed-color-fg-neutral",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-muted",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "상자형(18-3 ②) — 상자형은 이 칸에만(pl-04) · 문구 키 한 개를 모든 상태가 공유 · 위치를 보낸 칸에만 · 자리: 본문 맨 아래 · 하단 바 바로 위 x3 (`margin-top: auto`) — 바 안이 아님(바 + 상단이 25% 상한을 넘지 않게, 18-3 ②)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "use-current-location",
@@ -5515,18 +6340,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 올린 사진 · 원장 아래, error-title 위(위아래 x3). 글자 t3Regular 는 error-body(t4Regular)보다 작고 색은 같은 muted 라 오류 설명보다 세게 읽히지 않는다. 사진 위치 · 지금 위치 두 길 모두. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "error-title",
@@ -5662,18 +6499,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 입력칸 바로 아래 · 목록 · 안내 위(위아래 x3) · 위치가 있을 때만. 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "skeleton-rows",
@@ -5764,18 +6613,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 입력칸 바로 아래 · 목록 · 안내 위(위아래 x3) · 위치가 있을 때만. 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "error-title",
@@ -6007,18 +6868,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 입력칸 바로 아래 · 목록 · 안내 위(위아래 x3) · 위치가 있을 때만. 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "move-all-note",
@@ -6213,18 +7086,30 @@
         },
         {
           "element": "location-send-notice-line",
-          "kind": "seed",
-          "component": "Text",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "textStyle": "t3Regular"
+            "form": "line"
           },
           "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.register-confirm.default.location-send-notice",
-          "note": "줄형(18-3 ②, pl-04) — 입력칸 바로 아래 · 목록 · 안내 위(위아래 x3) · 위치가 있을 때만. 같은 testid · 같은 문구. 면 없음 · 문장 단위 줄 나눔(Sentences)"
+          "note": "한 줄 요약 + 「자세히」 토글(privacy-detail-toggle → screens.register-confirm.default.privacy-detail-toggle) · 펼침 privacy-detail(screens.register-confirm.default.privacy-detail) · 자리 안 펼침 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.register-confirm.default.privacy-detail-toggle",
+          "detailContentKey": "screens.register-confirm.default.privacy-detail"
         },
         {
           "element": "move-all-note",
@@ -12963,21 +13848,30 @@
         },
         {
           "element": "receipt-ocr-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3",
-            "--seed-dimension-spacing-x-global-gutter"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
-          "note": "본문 안 — guide-detail 아래 --seed-dimension-x3 · 하단 바에는 버튼만(design-rules 20-20, F-8 수정 라운드 2026-12-02) · 12-4 안내 상자 t3Regular Sentences · error-connection 상자와 같은 모양 · 넘치면 본문 스크롤(바닥 여백 = 바 높이 + x3) · 문구 키는 default 와 공유 · 글자색 fg-neutral-muted(보조색 — 사용법 안내와 같은 단계, 면 위 대비 ≥ 4.5 · 20-20 ① f8-05)",
           "contentKey": "screens.receipt.default.receipt-ocr-notice",
-          "inBody": true
+          "note": "한 줄 요약 + 오른쪽 「자세히」 토글(privacy-detail-toggle → screens.receipt.default.privacy-detail-toggle) · 펼침 칸 privacy-detail(screens.receipt.default.privacy-detail)은 같은 자리 안 펼침 · 겹침 아님 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.receipt.default.privacy-detail-toggle",
+          "detailContentKey": "screens.receipt.default.privacy-detail"
         },
         {
           "element": "pick-receipt",
@@ -14573,21 +15467,30 @@
         },
         {
           "element": "receipt-ocr-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3",
-            "--seed-dimension-spacing-x-global-gutter"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.receipt.default.receipt-ocr-notice",
-          "note": "본문 안 — camera-unavailable-note 아래 --seed-dimension-x3 · 하단 바에는 버튼만(design-rules 20-20, F-8 수정 라운드 2026-12-02) · 12-4 안내 상자 t3Regular Sentences · error-connection 상자와 같은 모양 · 넘치면 본문 스크롤(바닥 여백 = 바 높이 + x3) · 문구 키는 default 와 공유 · 글자색 fg-neutral-muted(보조색 — 사용법 안내와 같은 단계, 면 위 대비 ≥ 4.5 · 20-20 ① f8-05)",
-          "inBody": true
+          "note": "한 줄 요약 + 오른쪽 「자세히」 토글(privacy-detail-toggle → screens.receipt.default.privacy-detail-toggle) · 펼침 칸 privacy-detail(screens.receipt.default.privacy-detail)은 같은 자리 안 펼침 · 겹침 아님 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.receipt.default.privacy-detail-toggle",
+          "detailContentKey": "screens.receipt.default.privacy-detail"
         },
         {
           "element": "pick-receipt",
@@ -14696,21 +15599,30 @@
         },
         {
           "element": "receipt-ocr-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3",
-            "--seed-dimension-spacing-x-global-gutter"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.receipt.default.receipt-ocr-notice",
-          "note": "본문 안 — camera-unavailable-note 아래 --seed-dimension-x3 · 하단 바에는 버튼만(design-rules 20-20, F-8 수정 라운드 2026-12-02) · 12-4 안내 상자 t3Regular Sentences · error-connection 상자와 같은 모양 · 넘치면 본문 스크롤(바닥 여백 = 바 높이 + x3) · 문구 키는 default 와 공유 · 글자색 fg-neutral-muted(보조색 — 사용법 안내와 같은 단계, 면 위 대비 ≥ 4.5 · 20-20 ① f8-05)",
-          "inBody": true
+          "note": "한 줄 요약 + 오른쪽 「자세히」 토글(privacy-detail-toggle → screens.receipt.default.privacy-detail-toggle) · 펼침 칸 privacy-detail(screens.receipt.default.privacy-detail)은 같은 자리 안 펼침 · 겹침 아님 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.receipt.default.privacy-detail-toggle",
+          "detailContentKey": "screens.receipt.default.privacy-detail"
         },
         {
           "element": "pick-receipt",
@@ -14819,21 +15731,30 @@
         },
         {
           "element": "receipt-ocr-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3",
-            "--seed-dimension-spacing-x-global-gutter"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.receipt.default.receipt-ocr-notice",
-          "note": "본문 안 — camera-unavailable-note 아래 --seed-dimension-x3 · 하단 바에는 버튼만(design-rules 20-20, F-8 수정 라운드 2026-12-02) · 12-4 안내 상자 t3Regular Sentences · error-connection 상자와 같은 모양 · 넘치면 본문 스크롤(바닥 여백 = 바 높이 + x3) · 문구 키는 default 와 공유 · 글자색 fg-neutral-muted(보조색 — 사용법 안내와 같은 단계, 면 위 대비 ≥ 4.5 · 20-20 ① f8-05)",
-          "inBody": true
+          "note": "한 줄 요약 + 오른쪽 「자세히」 토글(privacy-detail-toggle → screens.receipt.default.privacy-detail-toggle) · 펼침 칸 privacy-detail(screens.receipt.default.privacy-detail)은 같은 자리 안 펼침 · 겹침 아님 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.receipt.default.privacy-detail-toggle",
+          "detailContentKey": "screens.receipt.default.privacy-detail"
         },
         {
           "element": "pick-receipt",
@@ -14926,21 +15847,30 @@
         },
         {
           "element": "receipt-ocr-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3",
-            "--seed-dimension-spacing-x-global-gutter"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.receipt.default.receipt-ocr-notice",
-          "note": "본문 안 — camera-unavailable-note 아래 --seed-dimension-x3 · 하단 바에는 버튼만(design-rules 20-20, F-8 수정 라운드 2026-12-02) · 12-4 안내 상자 t3Regular Sentences · error-connection 상자와 같은 모양 · 넘치면 본문 스크롤(바닥 여백 = 바 높이 + x3) · 문구 키는 default 와 공유 · 글자색 fg-neutral-muted(보조색 — 사용법 안내와 같은 단계, 면 위 대비 ≥ 4.5 · 20-20 ① f8-05)",
-          "inBody": true
+          "note": "한 줄 요약 + 오른쪽 「자세히」 토글(privacy-detail-toggle → screens.receipt.default.privacy-detail-toggle) · 펼침 칸 privacy-detail(screens.receipt.default.privacy-detail)은 같은 자리 안 펼침 · 겹침 아님 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.receipt.default.privacy-detail-toggle",
+          "detailContentKey": "screens.receipt.default.privacy-detail"
         },
         {
           "element": "pick-receipt",
@@ -15226,21 +16156,30 @@
         },
         {
           "element": "receipt-ocr-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3",
-            "--seed-dimension-spacing-x-global-gutter"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.receipt.default.receipt-ocr-notice",
-          "note": "본문 안 — camera-review-photo 아래 --seed-dimension-x3 · 하단 바에는 버튼만(design-rules 20-20, F-8 수정 라운드 2026-12-02) · 12-4 안내 상자 t3Regular Sentences · error-connection 상자와 같은 모양 · 넘치면 본문 스크롤(바닥 여백 = 바 높이 + x3) · 문구 키는 default 와 공유 · 글자색 fg-neutral-muted(보조색 — 사용법 안내와 같은 단계, 면 위 대비 ≥ 4.5 · 20-20 ① f8-05)",
-          "inBody": true
+          "note": "한 줄 요약 + 오른쪽 「자세히」 토글(privacy-detail-toggle → screens.receipt.default.privacy-detail-toggle) · 펼침 칸 privacy-detail(screens.receipt.default.privacy-detail)은 같은 자리 안 펼침 · 겹침 아님 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.receipt.default.privacy-detail-toggle",
+          "detailContentKey": "screens.receipt.default.privacy-detail"
         },
         {
           "element": "retake-photo",
@@ -15370,19 +16309,30 @@
         },
         {
           "element": "receipt-ocr-notice",
-          "kind": "seed",
-          "component": "Callout",
+          "kind": "custom",
+          "component": "PrivacyNote",
           "props": {
-            "tone": "neutral"
+            "form": "box"
           },
           "tokens": [
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r3",
+            "--seed-color-fg-neutral",
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3"
+            "--seed-color-fg-neutral-subtle",
+            "--seed-dimension-x2",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
           ],
           "contentKey": "screens.receipt.default.receipt-ocr-notice",
-          "note": "본문 안 — error-body 아래 x3 · 하단 바 밖(20-2 · 20-20) · 이미 이 모양 · 글자색 fg-neutral-muted(보조색 — 사용법 안내와 같은 단계, 면 위 대비 ≥ 4.5 · 20-20 ① f8-05)"
+          "note": "한 줄 요약 + 오른쪽 「자세히」 토글(privacy-detail-toggle → screens.receipt.default.privacy-detail-toggle) · 펼침 칸 privacy-detail(screens.receipt.default.privacy-detail)은 같은 자리 안 펼침 · 겹침 아님 · 처음엔 접힘(23-10)",
+          "toggleContentKey": "screens.receipt.default.privacy-detail-toggle",
+          "detailContentKey": "screens.receipt.default.privacy-detail"
         },
         {
           "element": "retry-read",
@@ -16451,7 +17401,7 @@
             "--seed-color-palette-static-black-alpha-300",
             "--seed-shadow-s3"
           ],
-          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(보여주기): 사진 가득 + 스크림 위 큰 글자. 사진 없으면 종이 면 + 그릇 아이콘"
+          "note": "도장 없음(사진 없는 카드는 그릇 아이콘만) · 큰 글자 「n번 갔어요」 · 온보딩 2쪽 축소판과 한 정의(23-3 · 23-8)"
         },
         {
           "element": "fallback-note",
@@ -16567,8 +17517,40 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "문구 키: screens.settings.default.location-state-{allowed|ask|blocked}",
+          "note": "허용 안 함(필요할 때 물어요 · 막힘) 꼬리표 — 약한 면. 현재 상태에 따라 아래 세 모양 중 하나만 선다(23-11)",
           "contentKey": "screens.settings.default.location-permission-status"
+        },
+        {
+          "element": "location-permission-status-granted",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "solid",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "contentKey": "screens.settings.default.location-permission-status",
+          "note": "① 허용됨 — 가장 무거운 면(먹 면 + 흰 글자). 값은 {state} 자리표시"
+        },
+        {
+          "element": "location-permission-status-unknown",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.settings.default.location-state-unknown",
+          "note": "④ 알 수 없음 — 면 없이 테두리만 · 도움 줄 없음"
         },
         {
           "element": "delete-all-button",
@@ -16639,7 +17621,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help",
+          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help · 계약 이름 location-blocked-help — ③ 막힘일 때만 줄 아래 한 줄(23-11)",
           "contentKey": "screens.settings.default.location-blocked-note"
         },
         {
@@ -17143,8 +18125,40 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "문구 키: screens.settings.default.location-state-{allowed|ask|blocked}",
+          "note": "허용 안 함(필요할 때 물어요 · 막힘) 꼬리표 — 약한 면. 현재 상태에 따라 아래 세 모양 중 하나만 선다(23-11)",
           "contentKey": "screens.settings.default.location-permission-status"
+        },
+        {
+          "element": "location-permission-status-granted",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "solid",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "contentKey": "screens.settings.default.location-permission-status",
+          "note": "① 허용됨 — 가장 무거운 면(먹 면 + 흰 글자). 값은 {state} 자리표시"
+        },
+        {
+          "element": "location-permission-status-unknown",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.settings.default.location-state-unknown",
+          "note": "④ 알 수 없음 — 면 없이 테두리만 · 도움 줄 없음"
         },
         {
           "element": "delete-all-button",
@@ -17244,7 +18258,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help",
+          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help · 계약 이름 location-blocked-help — ③ 막힘일 때만 줄 아래 한 줄(23-11)",
           "contentKey": "screens.settings.default.location-blocked-note"
         },
         {
@@ -18298,8 +19312,40 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "문구 키: screens.settings.default.location-state-{allowed|ask|blocked}",
+          "note": "허용 안 함(필요할 때 물어요 · 막힘) 꼬리표 — 약한 면. 현재 상태에 따라 아래 세 모양 중 하나만 선다(23-11)",
           "contentKey": "screens.settings.default.location-permission-status"
+        },
+        {
+          "element": "location-permission-status-granted",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "solid",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "contentKey": "screens.settings.default.location-permission-status",
+          "note": "① 허용됨 — 가장 무거운 면(먹 면 + 흰 글자). 값은 {state} 자리표시"
+        },
+        {
+          "element": "location-permission-status-unknown",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.settings.default.location-state-unknown",
+          "note": "④ 알 수 없음 — 면 없이 테두리만 · 도움 줄 없음"
         },
         {
           "element": "delete-all-button",
@@ -18399,7 +19445,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help",
+          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help · 계약 이름 location-blocked-help — ③ 막힘일 때만 줄 아래 한 줄(23-11)",
           "contentKey": "screens.settings.default.location-blocked-note"
         },
         {
@@ -19314,8 +20360,40 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "문구 키: screens.settings.default.location-state-{allowed|ask|blocked}",
+          "note": "허용 안 함(필요할 때 물어요 · 막힘) 꼬리표 — 약한 면. 현재 상태에 따라 아래 세 모양 중 하나만 선다(23-11)",
           "contentKey": "screens.settings.default.location-permission-status"
+        },
+        {
+          "element": "location-permission-status-granted",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "solid",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "contentKey": "screens.settings.default.location-permission-status",
+          "note": "① 허용됨 — 가장 무거운 면(먹 면 + 흰 글자). 값은 {state} 자리표시"
+        },
+        {
+          "element": "location-permission-status-unknown",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.settings.default.location-state-unknown",
+          "note": "④ 알 수 없음 — 면 없이 테두리만 · 도움 줄 없음"
         },
         {
           "element": "delete-all-button",
@@ -19415,7 +20493,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help",
+          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help · 계약 이름 location-blocked-help — ③ 막힘일 때만 줄 아래 한 줄(23-11)",
           "contentKey": "screens.settings.default.location-blocked-note"
         },
         {
@@ -19982,8 +21060,40 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "문구 키: screens.settings.default.location-state-{allowed|ask|blocked}",
+          "note": "허용 안 함(필요할 때 물어요 · 막힘) 꼬리표 — 약한 면. 현재 상태에 따라 아래 세 모양 중 하나만 선다(23-11)",
           "contentKey": "screens.settings.default.location-permission-status"
+        },
+        {
+          "element": "location-permission-status-granted",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "solid",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "contentKey": "screens.settings.default.location-permission-status",
+          "note": "① 허용됨 — 가장 무거운 면(먹 면 + 흰 글자). 값은 {state} 자리표시"
+        },
+        {
+          "element": "location-permission-status-unknown",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.settings.default.location-state-unknown",
+          "note": "④ 알 수 없음 — 면 없이 테두리만 · 도움 줄 없음"
         },
         {
           "element": "delete-all-button",
@@ -20054,7 +21164,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help",
+          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help · 계약 이름 location-blocked-help — ③ 막힘일 때만 줄 아래 한 줄(23-11)",
           "contentKey": "screens.settings.default.location-blocked-note"
         },
         {
@@ -20763,8 +21873,40 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "문구 키: screens.settings.default.location-state-{allowed|ask|blocked}",
+          "note": "허용 안 함(필요할 때 물어요 · 막힘) 꼬리표 — 약한 면. 현재 상태에 따라 아래 세 모양 중 하나만 선다(23-11)",
           "contentKey": "screens.settings.default.location-permission-status"
+        },
+        {
+          "element": "location-permission-status-granted",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "solid",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "contentKey": "screens.settings.default.location-permission-status",
+          "note": "① 허용됨 — 가장 무거운 면(먹 면 + 흰 글자). 값은 {state} 자리표시"
+        },
+        {
+          "element": "location-permission-status-unknown",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.settings.default.location-state-unknown",
+          "note": "④ 알 수 없음 — 면 없이 테두리만 · 도움 줄 없음"
         },
         {
           "element": "delete-all-button",
@@ -20864,7 +22006,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help",
+          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help · 계약 이름 location-blocked-help — ③ 막힘일 때만 줄 아래 한 줄(23-11)",
           "contentKey": "screens.settings.default.location-blocked-note"
         },
         {
@@ -21589,8 +22731,40 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "문구 키: screens.settings.default.location-state-{allowed|ask|blocked}",
+          "note": "허용 안 함(필요할 때 물어요 · 막힘) 꼬리표 — 약한 면. 현재 상태에 따라 아래 세 모양 중 하나만 선다(23-11)",
           "contentKey": "screens.settings.default.location-permission-status"
+        },
+        {
+          "element": "location-permission-status-granted",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "solid",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted"
+          ],
+          "contentKey": "screens.settings.default.location-permission-status",
+          "note": "① 허용됨 — 가장 무거운 면(먹 면 + 흰 글자). 값은 {state} 자리표시"
+        },
+        {
+          "element": "location-permission-status-unknown",
+          "kind": "seed",
+          "component": "Badge",
+          "props": {
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.settings.default.location-state-unknown",
+          "note": "④ 알 수 없음 — 면 없이 테두리만 · 도움 줄 없음"
         },
         {
           "element": "delete-all-button",
@@ -21661,7 +22835,7 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help",
+          "note": "막힘일 때만 location-permission-row 아래 한 줄 (design-rules 12-6) · 문구 키: screens.settings.default.location-blocked-help · 계약 이름 location-blocked-help — ③ 막힘일 때만 줄 아래 한 줄(23-11)",
           "contentKey": "screens.settings.default.location-blocked-note"
         },
         {
@@ -22652,6 +23826,22 @@
           "contentKey": "screens.map.error.retry-map"
         },
         {
+          "element": "error-open-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.map.error.error-open-home",
+          "note": "보조 · retry-map 아래 x2 · 전폭 · 누르면 기록함(home.default). 채운 버튼은 retry-map 하나(23-9)"
+        },
+        {
           "element": "error-placeholder",
           "kind": "seed",
           "component": "ContentPlaceholder",
@@ -23494,6 +24684,10 @@
           "element": "lock-notification",
           "kind": "custom",
           "component": "NotificationPreview",
+          "props": {
+            "lastVisitLine": "screens.revisit-notification.default.last-visit-line"
+          },
+          "contentKey": "screens.revisit-notification.default.last-visit-line",
           "tokens": [
             "--seed-color-bg-layer-floating",
             "--seed-color-fg-neutral",
@@ -23505,7 +24699,7 @@
             "--seed-color-palette-static-black-alpha-300",
             "--seed-dimension-x0_5"
           ],
-          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계 · expand 단추 없음 · 카드 위줄 높이 --seed-dimension-x12 유지 (design-rules 22-1)"
+          "note": "ag-02 · lastVisitLine = 「지난 방문 {date}」 키 연결. 도장이 늘 있다: 카드 글 묶음 맨 위 줄 = [SealStamp x12 「n번째」(사진 있으면 판 위) + 지난 방문 날짜 줄 한 묶음]. 옛 큰 숫자 줄 · 가운데 큰 도장 대체(23-8 · pc-168)"
         },
         {
           "element": "past-rating-sentence",
@@ -23602,6 +24796,10 @@
           "element": "lock-notification",
           "kind": "custom",
           "component": "NotificationPreview",
+          "props": {
+            "lastVisitLine": "screens.revisit-notification.unrated.last-visit-line"
+          },
+          "contentKey": "screens.revisit-notification.unrated.last-visit-line",
           "tokens": [
             "--seed-color-bg-layer-floating",
             "--seed-color-fg-neutral",
@@ -23613,7 +24811,7 @@
             "--seed-color-palette-static-black-alpha-300",
             "--seed-dimension-x0_5"
           ],
-          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계 · 펼침 단추 있음 (design-rules 22-1)"
+          "note": "ag-02 · lastVisitLine = 「지난 방문 {date}」 키 연결. 도장이 늘 있다: 카드 글 묶음 맨 위 줄 = [SealStamp x12 「n번째」(사진 있으면 판 위) + 지난 방문 날짜 줄 한 묶음]. 옛 큰 숫자 줄 · 가운데 큰 도장 대체(23-8 · pc-168)"
         },
         {
           "element": "notification-sentence",
@@ -23724,6 +24922,10 @@
           "element": "lock-notification",
           "kind": "custom",
           "component": "NotificationPreview",
+          "props": {
+            "lastVisitLine": "screens.revisit-notification.rated.last-visit-line"
+          },
+          "contentKey": "screens.revisit-notification.rated.last-visit-line",
           "tokens": [
             "--seed-color-bg-layer-floating",
             "--seed-color-fg-neutral",
@@ -23735,7 +24937,7 @@
             "--seed-color-palette-static-black-alpha-300",
             "--seed-dimension-x0_5"
           ],
-          "note": "도장 색은 --op-brand · --op-brand-weak-pressed 직접(user-decision 2026-11-03). B 순간(회상): 사진을 깔고 아래 스크림 위 글자 + 큰 n번째. 색은 A 체계 · unrated 와 같은 카드(문장 common.notification.repeat)"
+          "note": "ag-02 · lastVisitLine = 「지난 방문 {date}」 키 연결. 도장이 늘 있다: 카드 글 묶음 맨 위 줄 = [SealStamp x12 「n번째」(사진 있으면 판 위) + 지난 방문 날짜 줄 한 묶음]. 옛 큰 숫자 줄 · 가운데 큰 도장 대체(23-8 · pc-168)"
         },
         {
           "element": "rated-note",

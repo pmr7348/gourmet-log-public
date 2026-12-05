@@ -224,6 +224,8 @@ function Inner({ init }: { init: Init }) {
       </Frame>
     );
 
+  // 식당 미정이 0건인데 열린 no-places 는 기록함으로 바꿔 연다 — 식당 없이 둔 방문만 있는 사람은 여기 닿지 않는다 (pc-48 · pc-170)
+  if (d.places.length === 0 && d.needsCheck === 0) return <RedirectHome />;
   if (d.places.length === 0)
     return (
       <Frame>
@@ -289,4 +291,12 @@ function UnplacedNote({ scope, n }: { scope: "default" | "empty"; n: number }) {
       </Text>
     </Gutter>
   );
+}
+
+/** 보이지 않는 이동 — 도착 즉시 기록함으로 바꿔 연다 */
+function RedirectHome() {
+  useEffect(() => {
+    void navigate("/home", { replace: true });
+  }, []);
+  return null;
 }

@@ -342,7 +342,16 @@ export const scenarios = {
     empty: [http.get("/api/scan/status", () => HttpResponse.json({ phase: "empty" }))],
   },
   home: {
-    default: [ui("home", {})],
+    // fx kept-only: 식당 없이 둔 방문만 있는 기록함(근처 진입이 서지 않는다 · pc-170) · fx with-kept: 식당 미정 방문 옆에 식당 없이 둔 방문도 있는 기록함(꼬리표는 식당 미정에만 · pc-162)
+    default: [
+      ui("home", {}),
+      http.get("/api/visits", () => {
+        const f = fxName();
+        if (f === "kept-only") return HttpResponse.json(visitsBody([structuredClone(keptVisit)], new URLSearchParams(window.location.search).get("view")));
+        if (f === "with-kept" && !db.visits.some((x) => x.id === keptVisit.id)) db.visits.push(structuredClone(keptVisit));
+        return undefined;
+      }),
+    ],
     // 예시 모드(?demo=1)에서 만든·고친 것이 있는 쪽 — 띠의 「예시 끝내고 내 기록 시작」이 확인 창을 거친다
     "demo-edited": [ui("home", {}), http.get("/api/demo/status", () => HttpResponse.json({ demo: true, edited: true }))],
     "needs-check": [ui("home", { view: "needs-check" }), http.get("/api/visits", ({ request }) => HttpResponse.json(visitsBody(db.visits, new URL(request.url).searchParams.get("view") ?? "needs-check")))],
@@ -579,10 +588,13 @@ export const scenarios = {
     // 위치는 구했으나 가본 식당이 모두 좌표가 없다 — 거리 없는 자주 간 곳 순
     "no-coords": [ui("nearby", { mode: "located" }), http.get("/api/nearby", () => HttpResponse.json(nearbyBody("located", DEFAULT_HERE, true)))],
     // 식당을 정하지 못한 방문이 2건(v3 + v13)인 모습 — 안내의 건수와 「확인 필요」 목록 건수가 같은 사실이 되게 방문 기록에 v13 을 함께 둔다 (rv-q79)
+    // fx no-places-one: 식당 미정 1건(→ 식당 정하기로 바로) · no-places-many: 2건 이상(→ 식당 미정 보기) · no-places-mixed: 식당 미정 1건 + 식당 없이 둔 방문 1건(묶음 숫자는 1 — 둔 방문은 세지 않는다 · pc-170)
     "no-places": [
       ui("nearby", { mode: "located" }),
       http.get("/api/nearby", () => {
-        if (!db.visits.some((x) => x.id === extraUnmatched.id)) db.visits.push(structuredClone(extraUnmatched));
+        const f = fxName();
+        if (f === "no-places-mixed" && !db.visits.some((x) => x.id === keptVisit.id)) db.visits.push(structuredClone(keptVisit));
+        else if (f !== "no-places-one" && f !== "no-places-mixed" && !db.visits.some((x) => x.id === extraUnmatched.id)) db.visits.push(structuredClone(extraUnmatched));
         return HttpResponse.json(nearbyBody("no-places"));
       }),
     ],

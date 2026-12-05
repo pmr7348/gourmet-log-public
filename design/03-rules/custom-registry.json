@@ -59,29 +59,32 @@
       "name": "VisitCard",
       "reason": "한 방문 = 날짜 열 + 썸네일 + 상호 + 배지 + 한 줄 요약의 가로 행이 SEED List 부품에 없다 (타임라인 vis-01 · 요약 줄 규칙 기능명세 §3)",
       "spec": {
-        "structure": "HStack[날짜 열(일 t6Bold tabular · 요일 t2Regular 보조) · 타임라인 점 · PhotoSlot x12 · VStack[상호 t5Bold 최대 두 줄, 요약 t3Regular 한 줄] · SealStamp?]. 행 전체가 탭 영역(높이 x12 이상). 같은 이름 지점을 가르는 끝말(본점 별관)이 잘리지 않게 상호는 두 줄 허용 (pv-14) [F-8] 시 · 분이 보이는 칸이 있으면 시각 출처 receipt 일 때 시각 뒤 같은 줄 라벨(label-datetime-receipt, 일시와 같은 글자 · 줄 높이 · nowrap 묶음)",
+        "structure": "HStack[날짜 열(일 t6Bold tabular · 요일 t2Regular 보조) · 타임라인 점 · PhotoSlot x12 · VStack[상호 t5Bold 최대 두 줄, 요약 t3Regular 한 줄] · SealStamp?]. 행 전체가 탭 영역(높이 x12 이상). 같은 이름 지점을 가르는 끝말(본점 별관)이 잘리지 않게 상호는 두 줄 허용 (pv-14) [F-8] 시 · 분이 보이는 칸이 있으면 시각 출처 receipt 일 때 시각 뒤 같은 줄 라벨(label-datetime-receipt, 일시와 같은 글자 · 줄 높이 · nowrap 묶음) · [QA 2026-12-05 · 23-7] 이름 자리 갈래 placeKind: named(t5Bold fg-neutral) / undecided(식당 미정 — 흐린 안내 t5Regular fg-neutral-muted + 오른쪽 꼬리표 Badge weak neutral medium 「식당 미정」 nowrap) / none(식당 없이 둔 방문 — 흐린 「식당 없음」 같은 모양 · 꼬리표 없음). needs-check 보기는 꼬리표를 두지 않는다. 흐린 자리에 점선 · 상자 · 눌림 면 없음",
         "props": {
           "place": "string",
           "day": "string",
           "dow": "string",
           "summary": "string",
           "nth": "string?",
-          "photo": "string?"
+          "photo": "string?",
+          "placeKind": "named | undecided | none"
         },
         "states": [
           "default",
           "pressed",
           "no-photo",
-          "unmatched"
+          "unmatched",
+          "unmatched-kept"
         ]
       },
       "tokens": [
+        "--seed-color-bg-neutral-weak",
         "--seed-color-fg-neutral",
         "--seed-color-fg-neutral-muted",
         "--seed-dimension-spacing-x-global-gutter",
+        "--seed-dimension-x12",
         "--seed-dimension-x3",
-        "--seed-radius-r1",
-        "--seed-dimension-x12"
+        "--seed-radius-r1"
       ],
       "usedIn": [
         "home.default",
@@ -244,21 +247,32 @@
     },
     {
       "name": "PageDots",
-      "reason": "소개 3장의 점 페이지 표시가 SEED 에 없다 (cmp-08)",
+      "reason": "소개 3장의 점 페이지 표시 · 이동 단추가 SEED 에 없다 (cmp-08) — 점 눌림 영역 x12 + 현재 쪽 알림이 필요해 SEED 단추(눌림 면 · 크기)로는 점 모양을 못 만든다",
       "spec": {
-        "structure": "점 3개, 현재 점만 길쭉하게 진한 배경, 나머지 약한 배경",
+        "structure": "단추 3개(testid onboarding-dot-1~3), 현재 점만 긴 알약(x6 × x2) 진한 면 · 나머지 x2 원 약한 면. 눌림 영역 가로 · 세로 x12 (투명 패딩 + 위아래 음수 여백으로 보이는 높이 유지) · 이웃과 사이 x1. 현재 쪽 aria-current=step · 이름 키 onboarding-dot-N. 키보드 ← → · Enter. 눌림 동안 색 fg-neutral-muted d1 · 알약 이동 d4 enter",
         "props": {
           "total": "3",
-          "index": "0|1|2"
+          "index": "0|1|2",
+          "onSelect": "(n)=>void",
+          "labels": "string[3] (현재 「지금 보는 N장」 · 나머지 「N장으로 가기」)"
         },
         "states": [
           "default"
         ]
       },
       "tokens": [
-        "--seed-color-fg-neutral-subtle",
         "--seed-color-bg-neutral-solid",
-        "--seed-dimension-x2"
+        "--seed-color-fg-neutral-muted",
+        "--seed-color-fg-neutral-subtle",
+        "--seed-color-stroke-focus-ring",
+        "--seed-dimension-x1",
+        "--seed-dimension-x12",
+        "--seed-dimension-x2",
+        "--seed-dimension-x5",
+        "--seed-dimension-x6",
+        "--seed-duration-d1",
+        "--seed-duration-d4",
+        "--seed-timing-function-enter"
       ],
       "usedIn": [
         "onboarding.default",
@@ -345,14 +359,16 @@
       "name": "NotificationPreview",
       "reason": "잠금화면 알림 미리보기(목업)는 OS 알림 모양을 흉내 낸 것이라 SEED 에 없다 (ux-18 · SCR-11) · B 순간 규칙으로 사진 비중이 큰 모양",
       "spec": {
-        "structure": "목업 틀: 잠금화면(시계 · 날짜 + 배경) 위에 알림 카드 1장. 카드 안은 B 순간(지난 식사 사진을 카드 폭 가득, 아래 스크림 위에 큰 n번째 · 식당 이름 · 첫 마디에 지난 메뉴를 넣은 한 문장 t4Bold) + 색은 A(종이 · 먹 · 인주 도장). 사진 없으면 종이 면 + 그릇 아이콘 + 인주 도장. 잠금화면 배경은 palette-static-black-alpha 계열 면 지난 평가 문장(default): 문장 한 줄기 안에 메뉴(t4Regular) · 평가(t4Bold, 한 낱말 nowrap) · 이유 최대 1개(t4Regular)를 문구의 ` · ` 로 이어 최대 2줄 · 끝에서부터 줄임. 평가를 Badge 로 넣지 않는다(눌리는 조각으로 오해 · 사진 위 대비). 펼침 단추는 unrated 에서만.",
+        "structure": "목업 틀: 잠금화면(시계 · 날짜 + 배경) 위에 알림 카드 1장. 카드 안은 B 순간(지난 식사 사진을 카드 폭 가득, 아래 스크림 위에 큰 n번째 · 식당 이름 · 첫 마디에 지난 메뉴를 넣은 한 문장 t4Bold) + 색은 A(종이 · 먹 · 인주 도장). 사진 없으면 종이 면 + 그릇 아이콘 + 인주 도장. 잠금화면 배경은 palette-static-black-alpha 계열 면 지난 평가 문장(default): 문장 한 줄기 안에 메뉴(t4Regular) · 평가(t4Bold, 한 낱말 nowrap) · 이유 최대 1개(t4Regular)를 문구의 ` · ` 로 이어 최대 2줄 · 끝에서부터 줄임. 평가를 Badge 로 넣지 않는다(눌리는 조각으로 오해 · 사진 위 대비). 펼침 단추는 unrated 에서만. · [QA 2026-12-05 · 23-8 · pc-168] 카드 아래쪽 글 묶음의 맨 위 줄 = [SealStamp x12 「n번째」(사진 있으면 판 bg-layer-default · r3 · 안쪽 x1 위) + x3 + 「지난 방문 {날짜}」 t4Medium] — 도장이 늘 있고 날짜 줄과 붙는다(이번 방문 수로 읽히지 않게). 옛 큰 숫자 줄(t12Bold)과 사진 없는 카드의 가운데 큰 도장(x16)은 이 줄이 대신한다(가운데는 그릇 아이콘만)",
         "props": {
           "sentence": "string",
           "place": "string",
           "sentenceKind": "repeat | past-rating (default 만 past-rating)",
           "ratingText": "string — past-rating 일 때 평가 글자",
           "reasonText": "string | undefined — 첫째 이유 짧은 이름(없으면 조각 빠짐)",
-          "expandable": "boolean — default 는 false (펼침 단추 · expand-hint 없음)"
+          "expandable": "boolean — default 는 false (펼침 단추 · expand-hint 없음)",
+          "sealLabel": "string — 「n번째」 (도장 안 말은 common.nth.ordinal 만)",
+          "lastVisitLine": "string — 「지난 방문 {날짜}」"
         },
         "states": [
           "default",
@@ -363,11 +379,15 @@
       "tokens": [
         "--seed-color-bg-layer-floating",
         "--seed-color-fg-neutral",
-        "--seed-color-fg-neutral-muted",
-        "--seed-radius-r4",
         "--seed-color-fg-neutral-inverted",
+        "--seed-color-fg-neutral-muted",
+        "--seed-color-palette-static-black-alpha-300",
         "--seed-color-palette-static-black-alpha-900",
-        "--seed-color-palette-static-black-alpha-300"
+        "--seed-dimension-x1",
+        "--seed-dimension-x12",
+        "--seed-dimension-x3",
+        "--seed-radius-r3",
+        "--seed-radius-r4"
       ],
       "usedIn": [
         "revisit-notification.default",
@@ -379,12 +399,47 @@
       "name": "ShareCard",
       "reason": "식당 상세 「한 장」 보여주기 카드(식당명 크게 · n번 · 먹은 메뉴 · 평가 · 하단 워터마크)는 이미지로 저장되는 고정 레이아웃이라 SEED 에 없다 (vis-06 · 기능명세 F10)",
       "spec": {
-        "structure": "B 순간(보여주기): 세로 카드. 사진이 있으면 폭 가득 깔고 아래 스크림 위에 식당명 t8Bold · 큰 n번 · 먹은 메뉴 t4Regular · 평가 글자 · 하단 작은 서비스 이름(글자는 fg-neutral-inverted). 사진이 없으면 종이 면(bg-layer-floating) + 그릇 아이콘 + 인주 도장. 색·글자는 A 체계",
+        "structure": "B 순간(보여주기): 세로 4:5 카드. 사진이 있으면 폭 가득 깔고 아래 스크림 위에 큰 글자 「n번 갔어요」(맨 앞 숫자 t12Bold · 나머지 t5Bold) · 식당명 t8Bold · 먹은 메뉴 t4Regular · 마지막 방문 · 평가 줄(full: t3Medium · 최대 두 줄 · 평가 한 덩어리 nowrap / mini: t1Medium · 가운뎃점 없이 항상 두 줄) · 왼쪽 위 로고 칩(글자는 fg-neutral-inverted). 사진이 없으면 종이 면(bg-layer-floating) + 그릇 아이콘만 — **도장 없음**(QA 2026-12-05 · 23-3 · 23-8: 식당 단위 카드라 「이 방문」이 없다). 색·글자는 A 체계",
         "props": {
           "place": "string",
-          "visits": "number",
+          "visitsLabel": "string — 글자 「n번 갔어요」 (도장 아님 · 숫자와 나머지 사이 간격 0 — ag-03)",
           "menus": "string[]",
-          "rating": "string?"
+          "rating": "string?",
+          "size": "full | mini — mini: 온보딩 2쪽 축소판(전체 축소 · 4:5 · 높이 calc(틀 높이 − x8) — 360 185.6×232 · 390 240×300 · pointer-events none · role=img). 글 크기는 줄어도 최소 기준 아래로 내려가지 않는다: 횟수 t8Bold · 「번 갔어요」 t3Bold · 식당 이름 t5Bold 한 줄 · 메뉴 t2Regular 한 줄 · 마지막 방문 · 평가 t1Medium 두 덩어리(nowrap) 항상 두 줄 · 칩 로고 높이 x6. 요소 순서 · 샘플 데이터는 두 자리가 한 정의",
+          "sealLabel": "폐지"
+        },
+        "states": [
+          "default",
+          "mini"
+        ]
+      },
+      "tokens": [
+        "--seed-color-bg-layer-default",
+        "--seed-color-fg-neutral",
+        "--seed-color-fg-neutral-muted",
+        "--seed-color-stroke-neutral-muted",
+        "--seed-dimension-x16",
+        "--seed-dimension-x6",
+        "--seed-dimension-x8",
+        "--seed-radius-r4",
+        "--seed-shadow-s3"
+      ],
+      "usedIn": [
+        "place-detail.share-fallback",
+        "onboarding.page-2"
+      ]
+    },
+    {
+      "name": "SealStamp",
+      "reason": "n번째 인주 도장(둥근 테 · 숫자 · 기울기)은 SEED Badge 로 만들 수 없다 — Badge 는 알약형이고 기울기·이중 테 없음. 앱 이름과 맞는 기록장 대표 요소(vis-07 · law:피크엔드)",
+      "spec": {
+        "structure": "둥근 칸(테 1.5 실선 인주 · 연한 인주 바탕) 안에 숫자 t6Bold tabular + 번 t2Bold 한 줄, 칸 아래 번째 글자(칸과 함께 -6도 기울임). aria-label 에 n번째 방문 전체. 색은 SEED informative 가 아니라 brand.css 의 --op-brand(테·글자) · --op-brand-weak-pressed(바탕)을 부품 안에서 직접 쓴다(tokens 칸은 --seed-… 만 받는다; user-decision 2026-11-03) · 변형 first-record(「첫 기록」, size x12)와 rated-check(체크, 축소판) 를 같은 부품의 variant 로 둔다 (Q-043 · Q-117) · [QA 2026-12-05 · 23-8] 도장 안에 들어가는 말은 「n번째」 · 「처음」 둘뿐(식당 단위 횟수 「n번 갔어요」는 도장이 아니라 글자). 얹는 판(bg-layer-default · r3 · x2 · s2)과 함께 쓸 수 있다(온보딩 1쪽 · 재방문 알림 사진 위) · [qa-ov 2라운드 · 24-9] 변형 stack=inside — 원 지름 x12 안에 숫자 t4Bold + 「번째」 t1Bold 를 간격 0 으로 세로로 쌓고(묶음을 위로 x0_5 올림 · 글 잉크가 점선 원 안쪽 면에서 x0_5 이상 = 반지름 ≤ 15) 판 전체가 64×64 정사각(3쪽 체크 판과 같은 모양)이 된다",
+        "props": {
+          "n": "number",
+          "size": "SEED 간격 토큰 (기본 x16)",
+          "variant": "nth | first-record | rated-check",
+          "label": "「n번째」 | 「처음」 만 (common.nth.ordinal · common.nth.first)",
+          "stack": "below | inside — below(기본): 「번째」 가 도장 아래 · inside: 「번째」 t1Bold 가 원 안 숫자(t4Bold) 아래(간격 0 · 묶음 위로 x0_5)(온보딩 1쪽 64×64 판 · 24-9)"
         },
         "states": [
           "default"
@@ -392,39 +447,22 @@
       },
       "tokens": [
         "--seed-color-bg-layer-default",
-        "--seed-color-fg-neutral",
-        "--seed-color-fg-neutral-muted",
-        "--seed-radius-r4",
-        "--seed-color-stroke-neutral-muted"
-      ],
-      "usedIn": [
-        "place-detail.share-fallback"
-      ]
-    },
-    {
-      "name": "SealStamp",
-      "reason": "n번째 인주 도장(둥근 테 · 숫자 · 기울기)은 SEED Badge 로 만들 수 없다 — Badge 는 알약형이고 기울기·이중 테 없음. 앱 이름과 맞는 기록장 대표 요소(vis-07 · law:피크엔드)",
-      "spec": {
-        "structure": "둥근 칸(테 1.5 실선 인주 · 연한 인주 바탕) 안에 숫자 t6Bold tabular + 번 t2Bold 한 줄, 칸 아래 번째 글자(칸과 함께 -6도 기울임). aria-label 에 n번째 방문 전체. 색은 SEED informative 가 아니라 brand.css 의 --op-brand(테·글자) · --op-brand-weak-pressed(바탕)을 부품 안에서 직접 쓴다(tokens 칸은 --seed-… 만 받는다; user-decision 2026-11-03) · 변형 first-record(「첫 기록」, size x12)와 rated-check(체크, 축소판) 를 같은 부품의 variant 로 둔다 (Q-043 · Q-117)",
-        "props": {
-          "n": "number",
-          "size": "SEED 간격 토큰 (기본 x16)",
-          "variant": "nth | first-record | rated-check"
-        },
-        "states": [
-          "default"
-        ]
-      },
-      "tokens": [
-        "--seed-radius-full",
         "--seed-dimension-x0_5",
+        "--seed-dimension-x12",
         "--seed-dimension-x16",
-        "--seed-dimension-x12"
+        "--seed-dimension-x2",
+        "--seed-radius-full",
+        "--seed-radius-r3",
+        "--seed-shadow-s2"
       ],
       "usedIn": [
         "home.default",
         "home.demo-edited",
-        "home.policy-notice"
+        "home.policy-notice",
+        "onboarding.default",
+        "revisit-notification.default",
+        "revisit-notification.rated",
+        "revisit-notification.unrated"
       ]
     },
     {
@@ -740,6 +778,119 @@
         "map.default.unplaced-sheet",
         "map.default.cluster-sheet",
         "map.all-unplaced.unplaced-sheet"
+      ]
+    },
+    {
+      "name": "PickedPhotoBundle",
+      "reason": "「고른 사진 묶음」 그림(실제 음식 사진 셋이 겹치고 체크 판이 얹힌 모습)은 SEED 에 없다 — ImageFrame 은 사진 한 장 · 비율 고정이라 겹침 · 기울기 · 얹는 판을 만들 수 없고, 선 그림은 O-05 가 지적한 결 바뀜(사진 → 선)을 되풀이한다. 온보딩 3쪽과 scan.default 가 같은 그림으로 이어져야 한다(O-04 · O-05)",
+      "spec": {
+        "structure": "그림 칸(판 면 --op-brand-weak · 모서리 r4 · 넘침 숨김 · 안쪽 x4) 안에 세로가 긴 3:4 사진 셋이 겹친다 — 가운데 앞(기울기 0) · 왼쪽 뒤(−6°) · 오른쪽 뒤(+6°). 한 장 너비 w = min(칸 폭 × 0.40, (칸 높이 − x8) ÷ 1.45) · 높이 w × 4/3 · 모서리 r3 · 종이 매트 테두리 x1(bg-layer-default) · 그림자 s2 · cover. 뒤 사진은 가운데에서 가로로 0.55 w 벗어나고 가운데가 위(기운 묶음이 판 안쪽 x4 안). 체크 판: 칸 기준 오른쪽 · 아래 x8 에서 오른쪽 사진 모서리를 덮는다(1쪽 도장 판과 같은 자리) · 판 면 bg-layer-default · r3 · 안쪽 x2 · s2 · 체크 원 지름 x10 · 면 --op-brand-weak-pressed · 테 x0_5 --op-brand · 체크 --op-brand(먹색 원 폐지). [scan 전용 · 24-8] stage=compact 에서는 틀 높이가 한도라 w=88 이므로 체크 판을 묶음에 비례해 줄인다 — 판 지름 40(체크 원 x7 + 안쪽 x1_5) · 오른쪽 사진 오른쪽 아래 모서리에서 안쪽 x3(24-8). 장식 이미지: 칸 전체 role=img · 이름은 호출 화면의 intro-visual-alt 키. 눌리지 않는다. 세 사진 fixture-food-gomtang(앞) · mandu(왼) · tteokbokki(오른) · [24-9] 체크 판 64×64(원 x12 · 체크 아이콘 x7 · 안쪽 x2), 1쪽 도장 판과 같은 모양. scan(compact)은 축소판 40 그대로",
+        "props": {
+          "stage": "fill | compact — fill: 틀 높이 고정 360×800 264 · 390×844 332(온보딩 3쪽) / compact: 가로 전폭 · 틀 높이 x16×2.5(160) 고정 · 체크 판 축소(scan.default)",
+          "photos": "string[3] (기본 위 세 장)"
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "tokens": [
+        "--seed-radius-r4",
+        "--seed-radius-r3",
+        "--seed-color-bg-layer-default",
+        "--seed-shadow-s2",
+        "--seed-dimension-x0_5",
+        "--seed-dimension-x1",
+        "--seed-dimension-x1_5",
+        "--seed-dimension-x2",
+        "--seed-dimension-x4",
+        "--seed-dimension-x7",
+        "--seed-dimension-x8",
+        "--seed-dimension-x10",
+        "--seed-dimension-x12",
+        "--seed-dimension-x16"
+      ],
+      "usedIn": [
+        "onboarding.page-3",
+        "scan.default"
+      ]
+    },
+    {
+      "name": "NumberedSteps",
+      "reason": "번호 원 + 짧은 이름 + 설명이 한 줄로 이어지는 세 단계 미리보기 목록이 SEED 에 없다(List 는 번호 · 두 줄 글 칸이 없다). 온보딩 3쪽과 scan.default 가 한 부품으로 같은 모양 · 같은 말이어야 한쪽만 바뀌지 않는다(O-04 · pc-163)",
+      "spec": {
+        "structure": "순서 목록(ol). 항목 = 한 줄 3열 격자 행(24-5): [번호 원(지름 x6 · 테두리 1px fg-neutral-subtle · 숫자 t2Bold fg-neutral-muted tnum) | 이름 t4Bold fg-neutral(nowrap · 줄 높이 x6 — 세 행 가운데 가장 긴 이름 너비에 맞춰 세 행 같은 칸 너비) | 설명 t3Regular fg-neutral-muted(남는 너비 · 첫 줄 가운데선을 이름 줄에 맞춤 · 둘째 줄은 설명 시작선)]. 번호 원 ↔ 이름 x3 · 이름 ↔ 설명 x2 · 행 사이 x3. 설명은 쉼표 덩어리를 줄 안에서 끊지 않는다(덩어리 nowrap · keep-all · 균형). 높이 ① ② 24 · ③ 두 줄 39 · 목록 111. 눌리지 않는다. 옛 두 줄 모양(이름 위 · 설명 아래)은 폐지",
+        "props": {
+          "items": "{name,description}[3] — name 은 common.steps.name-N · description 은 호출 화면의 step-N 키"
+        },
+        "states": [
+          "default"
+        ]
+      },
+      "tokens": [
+        "--seed-dimension-x6",
+        "--seed-dimension-x3",
+        "--seed-dimension-x2",
+        "--seed-color-fg-neutral-subtle",
+        "--seed-color-fg-neutral",
+        "--seed-color-fg-neutral-muted"
+      ],
+      "usedIn": [
+        "onboarding.page-3",
+        "scan.default"
+      ]
+    },
+    {
+      "name": "PrivacyNote",
+      "reason": "한 줄 요약 + 오른쪽 「자세히」 토글 + 같은 자리 안 펼침(자리 안 펼침 · 겹침 화면 아님)이 SEED 에 없다 — Accordion 은 머리가 gutter 안쪽 여백 · 줄 전체 트리거라 안내 상자(Callout) 안 · 한 줄 고지 안에 쓸 수 없고, Callout 은 펼침이 없다. receipt 와 register-confirm 이 한 규칙(pc-169)으로 접어야 하므로 한 부품이다",
+      "spec": {
+        "structure": "form=\"box\": Callout tone=neutral 틀(12-4 · 면 bg-neutral-weak · r3) / form=\"line\": 면 없는 한 줄. 두 모양 모두 행 1 = [요약 Text t3Regular~t4Regular(box · line 모두 fg-neutral — ag-07) + 같은 줄 오른쪽 끝 토글 「자세히」(글자 + chevron fg-neutral-subtle · nowrap · 밑줄 없음 · 눌림 x12 투명 패딩)], 행 2 = 펼침 칸 privacy-detail(위 x2 · Text t3Regular fg-neutral). 토글 = button type=button + aria-expanded + aria-controls. 처음엔 접힘 · 상태가 바뀌면 접힌 채로 돌아감",
+        "props": {
+          "form": "box | line",
+          "summaryKey": "string",
+          "toggleKey": "string",
+          "detailKey": "string",
+          "defaultOpen": "false 고정"
+        },
+        "states": [
+          "collapsed",
+          "expanded"
+        ]
+      },
+      "tokens": [
+        "--seed-color-bg-neutral-weak",
+        "--seed-radius-r3",
+        "--seed-color-fg-neutral",
+        "--seed-color-fg-neutral-muted",
+        "--seed-color-fg-neutral-subtle",
+        "--seed-dimension-x2",
+        "--seed-dimension-x12",
+        "--seed-duration-d2",
+        "--seed-duration-d3",
+        "--seed-duration-d4",
+        "--seed-timing-function-enter",
+        "--seed-timing-function-exit",
+        "--seed-timing-function-easing"
+      ],
+      "usedIn": [
+        "receipt.default",
+        "receipt.camera-unavailable",
+        "receipt.camera-unavailable-unsupported",
+        "receipt.camera-unavailable-no-device",
+        "receipt.camera-dismissed",
+        "receipt.camera-review",
+        "receipt.error-connection",
+        "register-confirm.default",
+        "register-confirm.loading",
+        "register-confirm.find-place",
+        "register-confirm.find-place-empty",
+        "register-confirm.no-candidates",
+        "register-confirm.change-no-others",
+        "register-confirm.empty-recent",
+        "register-confirm.error",
+        "register-confirm.find-place-loading",
+        "register-confirm.find-place-error",
+        "register-confirm.find-place-receipt",
+        "register-confirm.find-place-receipt-loading"
       ]
     }
   ],
@@ -1064,5 +1215,6 @@
     "kakaoNote": "앱 이름은 접두 a 없는 --op-kakao-* (4-2). stack.json projectVars 에 네 이름 등록(구현자). SEED 의미 토큰 재배선 없음 — KakaoLoginButton 안에서만 사용."
   },
   "notes_r3": "quality-r3: 평가 이유 칩은 SEED Chip(outlineWeak small)으로 되어 Custom 신규 등록 없음. 기존 PlaceRow 의 셋째 줄만 이유 글자를 더한다(새 컴포넌트 아님).",
-  "notes_f23": "F23(2026-12-03): 새 Custom 없음. 사진 자리 접힘은 SEED Box · Text · ActionButton · PrefixIcon · BottomSheet · Snackbar 와 기존 ScreenTopBar 로 만든다(design-rules 17-6)."
+  "notes_f23": "F23(2026-12-03): 새 Custom 없음. 사진 자리 접힘은 SEED Box · Text · ActionButton · PrefixIcon · BottomSheet · Snackbar 와 기존 ScreenTopBar 로 만든다(design-rules 17-6).",
+  "notes_qa_2026_12_05": "QA 2026-12-05 묶음 A·G — 새 Custom 3(PickedPhotoBundle · NumberedSteps · PrivacyNote) · 변경 5(ShareCard · SealStamp · PageDots · VisitCard · NotificationPreview). design-rules 23절."
 }

@@ -77,6 +77,7 @@ export default function RevisitNotification() {
       <NotificationPreview
         place={n.place.name}
         nthLabel={t("common.nth.ordinal", { n: n.nth })}
+        lastVisitLine={t(`${k}.${kind === "past" ? "default" : kind}.last-visit-line`, { date: fmtMonthDay(n.visitAt) })}
         sentence={kind === "past" ? pastFull : t("common.notification.repeat")}
         sentenceKind={kind === "past" ? "past-rating" : "repeat"}
         sentenceTemplate={kind === "past" ? pastTemplate : undefined}

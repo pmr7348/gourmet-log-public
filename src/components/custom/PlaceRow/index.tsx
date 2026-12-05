@@ -1,5 +1,6 @@
 import { Badge, HStack, Text, VStack } from "@seed-design/react";
 import { useLayoutEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import { Ico, svgs } from "../../../ui/icons.tsx";
 import { PhotoSlot } from "../PhotoSlot/index.tsx";
 
@@ -14,7 +15,7 @@ type Props = {
   noRating?: string;
   /** 방문 수 글자 */
   visits?: string;
-  /** 이유 짧은 이름들(정해진 순서) — 평가 옆 읽기 전용 글자. 390 이상 2개 · 미만 1개만 보이고 넘치면 말줄임(+n 없음) (design-rules 16-6) */
+  /** 이유 짧은 이름들(정해진 순서) — 평가 옆 읽기 전용 글자. 390 이상 2개 · 미만 1개까지, 글자 중간은 자르지 않고 항목 단위로만 보이거나 빠진다. 첫 이유가 셋째 줄에 안 들어가면 다음 줄로 내린다 (design-rules 16-6 · 23-14 ⑥) */
   reasons?: string[];
   /** 줄의 이름에 들어갈 모든 이유 문장 (보이는 개수와 상관없이 전부) */
   reasonsLabel?: string;
@@ -26,6 +27,10 @@ type Props = {
 
 /** 근처 식당 한 줄 — 모든 상태 같은 형식: 사진 · 식당명 / 지난 메뉴 / n번 방문 + 평가 배지 / 오른쪽 거리 + › (13-12) */
 export function PlaceRow({ name, photo, category, lastMenu, rating, noRating, visits, reasons, reasonsLabel, distance, onPress, testId }: Props) {
+  const list = rating && reasons && reasons.length ? reasons : undefined;
+  const inlineRef = useRef<HTMLSpanElement>(null);
+  const measureRef = useRef<HTMLSpanElement>(null);
+  const fit = useReasonFit(list, inlineRef, measureRef);
   return (
     <button
       type="button"
@@ -57,8 +62,29 @@ export function PlaceRow({ name, photo, category, lastMenu, rating, noRating, vi
               {noRating}
             </Text>
           ) : null}
-          {rating && reasons && reasons.length ? <RowReasons reasons={reasons} label={reasonsLabel} /> : null}
+          {list ? (
+            <>
+              {reasonsLabel ? <span className="sr-only">{reasonsLabel}</span> : null}
+              <Text ref={inlineRef} textStyle="t3Regular" color="fg.neutralMuted" className="place-row__reasons" aria-hidden data-testid="place-reasons" data-mode={fit.mode} data-count={fit.mode === "inline" ? fit.count : 0}>
+                {fit.mode === "inline" ? <ReasonItems reasons={list} count={fit.count} /> : null}
+                <span ref={measureRef} className="place-row__measure" aria-hidden>
+                  {list.slice(0, 2).map((r, i) => (
+                    <span key={i} data-m="item">
+                      {r}
+                    </span>
+                  ))}
+                  <span data-m="sep" className="place-row__sep" />
+                  <span data-m="more" className="place-row__more" />
+                </span>
+              </Text>
+            </>
+          ) : null}
         </HStack>
+        {list && fit.mode === "below" ? (
+          <Text textStyle="t3Regular" color="fg.neutralMuted" className="place-row__reasons-below" aria-hidden data-testid="place-reasons-below" data-count={fit.count}>
+            <ReasonItems reasons={list} count={fit.count} />
+          </Text>
+        ) : null}
       </VStack>
       {distance ? (
         <Text textStyle="t5Bold" color="fg.neutral" className="tnum nowrap" style={{ flexShrink: 0 }}>
@@ -70,56 +96,64 @@ export function PlaceRow({ name, photo, category, lastMenu, rating, noRating, vi
   );
 }
 
-/** 평가 옆 이유 글자 — 읽기 전용(칩 · Badge 아님). 가장 먼저 줄어들고, 칸이 x12 보다 좁으면 통째로 숨긴다 (16-6) */
-function RowReasons({ reasons, label }: { reasons: string[]; label?: string }) {
-  const box = useRef<HTMLSpanElement>(null);
-  const text = useRef<HTMLSpanElement>(null);
-  const [hidden, setHidden] = useState(false);
-  const [cut, setCut] = useState(false);
+type Fit = { mode: "inline" | "below"; count: number };
+
+/** 이유 항목 count 개 + (빠진 게 있으면) 말줄임 — 항목 사이 점. 글자 중간은 자르지 않는다 (23-14 ⑥) */
+function ReasonItems({ reasons, count }: { reasons: string[]; count: number }) {
+  return (
+    <span className="place-row__items">
+      {reasons.slice(0, count).map((r, i) => (
+        <span key={i} className="place-row__reason">
+          {i > 0 ? <span className="place-row__sep" /> : null}
+          {r}
+        </span>
+      ))}
+      {count < reasons.length ? <span className="place-row__more" /> : null}
+    </span>
+  );
+}
+
+/**
+ * 이유 줄 배치 판단 — 항목 단위 (design-rules 23-14 ⑥).
+ * (나) 셋째 줄 남은 폭에 첫 이유(+ 빠지면 말줄임)가 통째로 들어가면 들어가는 만큼만 · (다) 첫 이유도 안 들어가면 이유 전체를 다음 줄(글 칸 폭)로 내린다.
+ */
+function useReasonFit(reasons: string[] | undefined, inlineRef: RefObject<HTMLSpanElement | null>, measureRef: RefObject<HTMLSpanElement | null>): Fit {
+  const [fit, setFit] = useState<Fit>({ mode: "inline", count: 1 });
+  const key = reasons ? reasons.join("\u0001") : "";
   useLayoutEffect(() => {
-    const el = box.current;
-    const tx = text.current;
-    if (!el || !tx) return;
-    const probe = document.createElement("div");
-    probe.style.cssText = "position:absolute;visibility:hidden;width:var(--seed-dimension-x12)";
-    document.body.appendChild(probe);
-    const min = probe.getBoundingClientRect().width;
-    probe.remove();
-    // 글자 칸이 x12 보다 좁으면 통째로 숨기고, 폭이 모자라 잘리면 바깥 줄의 말줄임(::after)을 켠다 — 「…」 앞에 틈을 줄 수 있게 (16-6 rv-r3-04)
-    // 숨김 판정은 글자 자체의 폭이 아니라 「셋째 줄이 이유 칸에 내줄 수 있는 남은 폭」(줄 오른쪽 끝 − 이유 칸 왼쪽) 기준 (rv-r3-07)
-    const row = el.parentElement;
+    const el = inlineRef.current;
+    const m = measureRef.current;
+    if (!reasons || !el || !m) return;
+    const total = reasons.length;
     const measure = () => {
-      if (row) {
-        const avail = row.getBoundingClientRect().right - el.getBoundingClientRect().left;
-        setHidden(avail < min);
-        el.dataset.avail = String(Math.round(avail));
-      }
-      setCut(tx.scrollWidth > tx.clientWidth + 1);
+      const limit = Math.min(total, Number(getComputedStyle(el).getPropertyValue("--place-reason-limit")) || 1);
+      const w = (sel: string) => Array.from(m.querySelectorAll<HTMLElement>(`[data-m="${sel}"]`)).map((n) => n.getBoundingClientRect().width);
+      const items = w("item");
+      const sep = w("sep")[0] ?? 0;
+      const more = w("more")[0] ?? 0;
+      const width = (k: number) => items.slice(0, k).reduce((a, b) => a + b, 0) + Math.max(0, k - 1) * sep + (k < total ? more : 0);
+      const slack = 0.5;
+      const col = el.parentElement?.parentElement;
+      const fits = (avail: number) => {
+        for (let k = limit; k >= 1; k--) if (width(k) <= avail + slack) return k;
+        return 0;
+      };
+      const k3 = fits(el.getBoundingClientRect().width);
+      let next: Fit;
+      if (k3) next = { mode: "inline", count: k3 };
+      else next = { mode: "below", count: fits(col ? col.getBoundingClientRect().width : 0) || 1 };
+      setFit((p) => (p.mode === next.mode && p.count === next.count ? p : next));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    ro.observe(tx);
-    if (row) ro.observe(row);
+    if (el.parentElement?.parentElement) ro.observe(el.parentElement.parentElement);
     window.addEventListener("resize", measure);
     void document.fonts?.ready.then(measure);
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, [reasons.length]);
-  return (
-    <>
-      {label ? <span className="sr-only">{label}</span> : null}
-      <Text ref={box} textStyle="t3Regular" color="fg.neutralMuted" className="place-row__reasons" aria-hidden data-over2={reasons.length > 2 ? "" : undefined} data-over1={reasons.length > 1 ? "" : undefined} data-cut={cut ? "" : undefined} style={hidden ? { visibility: "hidden" } : undefined}>
-        <span ref={text} className="place-row__reasons-text">
-          {reasons.slice(0, 2).map((r, i) => (
-            <span key={i} className={i === 0 ? "place-row__reason" : "place-row__reason place-row__reason--second"}>
-              {r}
-            </span>
-          ))}
-        </span>
-      </Text>
-    </>
-  );
+  }, [key]);
+  return fit;
 }

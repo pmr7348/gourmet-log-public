@@ -1,10 +1,10 @@
 {
-  "round": 2,
-  "track": "polish-j",
-  "roundNote": "작은 정리 J 묶음 2회차(트랙 polish-j · 최대 3) — pj-01 재검수. 변경: src/screens/visit-detail/PhotoArea.tsx replaceWait 상태(바꾸기 메뉴로 안내 시트가 서기를 기다리는 d2 동안 시트 밖 캡처 전용 photo-sample-pick 을 그리지 않음). 실제 사용자 흐름 · 어둠 이어 쓰기 · 규칙 · routes.json 변경 없음. 새 캡처 412장 코드 해시 1c452400(capture PASS) · build-log 2026-12-05 polish-j 2 · 증거 pj01--*--after · 감사 측정 pj-a3--*.",
-  "reviewedAt": "2026-12-05",
-  "captureHash": "sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418",
-  "currentHash": "sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418",
+  "round": 3,
+  "track": "qa-ov",
+  "roundNote": "qa-ov 「온보딩 시각 리듬」 3회차 최종 검수 — 2회차 FAIL(qo-06 Major) 뒤 수정분: src/ui/Copy.tsx `TwoLines` 한 곳(쉼표 · 「-면」 뒤 끊는 자리를 먼저 쓰되 두 덩어리가 모두 22자 이하일 때만, 아니면 낱말 경계 균형). 캡처 코드 해시 8616cf4f = 현재 code-hash. 직접 연 캡처: onboarding default · page-2 · page-3 × mobile(390×844) · mobile-min(360×800) 6장. 감사 측정 qo3--onboarding--{default,page-2,page-3}@{mobile,mobile-min}--audit · qo3b--onboarding--{default,page-2}@{mobile,mobile-min}--audit(모두 현재 해시). 회귀 대조: 2회차 감사 캡처(evidence/qo2--onboarding--*--audit.png, 해시 db25322e)와 현재 캡처를 픽셀로 비교 — page-2 · page-3 두 폭은 파일 해시까지 같고(md5 일치), default 두 폭은 본문 셋째 · 넷째 줄 영역(가로 35~465 · 세로 88~152 px@2x 띠)만 다르고 나머지 화면 전체가 픽셀 단위로 같다. TwoLines 사용처는 onboarding intro-body 하나(코드 Read · build-log)라 다른 화면은 2회차 판정을 이어 쓴다.",
+  "reviewedAt": "2026-12-06",
+  "captureHash": "sha256:8616cf4f753f9a67e5e3e6fa4c59189f599345a08d682368c73d7546a5b5c639",
+  "currentHash": "sha256:8616cf4f753f9a67e5e3e6fa4c59189f599345a08d682368c73d7546a5b5c639",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -228,34 +228,64 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.default.delete-confirm",
-          "where": "화면 가운데 확인 창 · 뒤 어둠 (390)",
-          "observation": "어둠 한 겹 위에 「을지면옥 방문을 지울까요?」 · 취소 / 지우기(위험색 채움) — 더 보기에서 이어 와도 정지 모습은 앞과 같다. 어둠 배경 rgba(0,0,0,0.455) · 투명도 1 · 화면 픽셀 rgb(139,138,135), 남은 시트 어둠 0개. 측정: design/04-build/evidence/pj-a1--visit-detail--default--delete-confirm@mobile--audit.json"
+          "at": "onboarding.default",
+          "where": "윗줄 → 정의 줄 → 그림 틀 → 제목 → 본문 → 점 → 주 버튼 (390 · 360)",
+          "observation": "제목 20px 700 > 앱 이름 16px 700 > 본문 14px 400 > 정의 13px — 24-3 위계 그대로(ⓗ). 도장 판이 64 정사각으로 줄어 사진 위 보조 표시로 읽히고 제목보다 먼저 눈에 띄지 않는다. 주 버튼 「다음」 첫 화면 안. 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json"
         },
         {
-          "at": "visit-detail.photo-replace-failed",
-          "where": "큰 사진 아래 실패 줄 · 하단 (390 · 360)",
-          "observation": "큰 사진은 그대로 서고 바로 아래 위험색 한 줄 → 윤곽 small 「다시 고르기」 → 3번째 방문 배지 · 을지면옥 순서. 채운 버튼은 하단 「기록함으로」 하나라 주 행동이 둘로 보이지 않는다(ui-detail:F). 360 에서도 이름 묶음 · 평가 칩이 첫 화면 안. 캡처 visit-detail--photo-replace-failed@mobile · @mobile-min"
+          "at": "onboarding.page-3",
+          "where": "제목 → 단계 셋 → 안내 상자 → 점 → 주 버튼 (390 · 360)",
+          "observation": "안내 상자 아래 끝 674 < 점 704(390) · 633 < 660(360) — 스크롤 없이 주 버튼 「사진 고르기」까지 첫 화면 안(ⓒ). 체크 판 64 가 오른쪽 사진 모서리에 얹혀 묶음보다 작다. 측정: design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile-min--audit.json"
         },
         {
-          "at": "visit-detail.default.more-sheet",
-          "where": "더 보기 시트 (390 · 360)",
-          "observation": "고치기 · 식당 바꾸기 ─ 사진 바꾸기 · 사진 빼기 · 이전 사진 되살리기 ─ 지우기. 위험한 지우기만 맨 아래 · 위험색 · 선 아래로 갈려 있다. 시트 436 — 360×800 상한 440 · 390×844 상한 464 안. 측정: design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile--audit.json · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile-min--audit.json"
+          "at": "scan.default",
+          "where": "사진 묶음 오른쪽 아래 체크 판 (390 · 360)",
+          "observation": "scan 축소판 판 40 × 40 · 체크 원 28 × 28 — 24-8 값 그대로(이번 회차 온보딩 판 변경이 scan 에 번지지 않음). 측정: design/04-build/evidence/qo2--scan--default@mobile--audit.json · design/04-build/evidence/qo2--scan--default@mobile-min--audit.json"
+        },
+        {
+          "at": "register-confirm.default",
+          "where": "정보 표 아래 줄형 고지 (390 · 360)",
+          "observation": "요약 rgb(34,32,28) 400 = 펼친 본문 rgb(34,32,28) 400, 토글만 muted — 요약 ≥ 본문(ag-07 해소). 빌더 증거 design/04-build/evidence/ag2-checks--s-line-privacy-and-scan-alt.json"
+        },
+        {
+          "at": "revisit-notification.default",
+          "where": "사진 위 글 묶음 (390 · 360 · 세 상태)",
+          "observation": "도장 판 + 날짜 줄 → 가게 이름 → 문장 순서 그대로 · 스크림을 바꿔도 도장 묶음 좌표 (33, 353.6)(390) · (33, 323.6)(360) · 높이 70 — 앞 회차와 같은 자리. 측정: design/04-build/evidence/ag4-a9--revisit-notification--default@mobile--audit.json · design/04-build/evidence/ag4-a9--revisit-notification--default@mobile-min--audit.json"
         }
       ]
     },
     "readability": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "visit-detail.photo-replace-failed",
-          "where": "실패 줄 글 (fx=storage-blocked)",
-          "observation": "42자 저장 막힘 글이 390 폭 356 · 360 폭 326 에서 모두 두 줄(높이 38) · 14px · rgb(190,18,60) 종이 위 대비 6.18 · 사진→글 12 · 글→배지 20(360: 사진 아래 223.8 → 글 235.8 → 273.8 → 배지 293.8). 줄 끝에 한 낱말만 남지 않는다(「…못했어요.」 / 「저장을 허용한 뒤 다시 바꿔 주세요」). 측정(빌더 · 픽스처 fx 를 붙여 잰 코드 해시 7766fac7 — 그 차이는 routes.json url 임시 변경뿐, 측정 뒤 되돌림): design/04-build/evidence/j-blocked--visit-detail--photo-replace-failed@mobile--after.json · design/04-build/evidence/j-blocked--visit-detail--photo-replace-failed@mobile-min--after.json"
+          "at": "onboarding.default",
+          "where": "본문 셋째 · 넷째 줄 (390 · 360)",
+          "observation": "「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」 — 24-1 이 정한 줄 그대로 · 네 줄 모두 높이 19 · 본문 높이 76(qo-06 해소). 측정: design/04-build/evidence/qo3--onboarding--default@mobile--audit.json · design/04-build/evidence/qo3--onboarding--default@mobile-min--audit.json"
         },
         {
-          "at": "visit-detail.photo-replace-failed",
-          "where": "실패 줄 글",
-          "observation": "파일 문제 글 한 줄(높이 19) · 저장 문제(fx=storage-full) 글 두 줄(높이 38, 390 · 360 모두) · 줄 끝에 한 낱말만 남지 않음 · 글자 rgb(190,18,60) 종이 위 대비 6.18. 측정: design/04-build/evidence/f23e-r2-replace-unreadable--visit-detail--photo-replace-failed@mobile-min--after.json · design/04-build/evidence/f23e-r2-replace-full--visit-detail--photo-replace-failed@mobile-min--after.json"
+          "at": "onboarding.page-2",
+          "where": "본문 두 줄 (390 · 360)",
+          "observation": "「…물으면 먹은 메뉴와」 / 「몇 번 갔는지를…」 — 목적어 덩어리 「먹은 메뉴와 몇 번 갔는지를」이 줄 끝에서 꺾인다(qo-07 Minor · 이번 변경 전과 같은 나눔). 두 줄 · 줄 높이 19 · 360 에서 3줄로 넘치지 않음. 측정: design/04-build/evidence/qo3--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo3--onboarding--page-2@mobile-min--audit.json"
+        },
+        {
+          "at": "onboarding.default",
+          "where": "도장 판 안 글 (390 · 360)",
+          "observation": "「3」 14px 700 · 「번째」 11px 700 — 잉크가 점선 원 중심에서 최대 14.11 ~ 14.49(≤ 15), 점선과 2.3 이상 떨어져 닿아 보이지 않는다(ⓟ). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json"
+        },
+        {
+          "at": "onboarding.page-2",
+          "where": "판 안 공유 카드 글 (390 · 360)",
+          "observation": "카드 상자 (75, 106) 240 × 300(390) · (87.2, 106) 185.6 × 232(360) — 틀 안 위아래 16(ⓓ) · 횟수 숫자 22px · 앞 회차와 같은 모습. 측정: design/04-build/evidence/qo2--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile-min--audit.json"
+        },
+        {
+          "at": "revisit-notification.default",
+          "where": "도장 판 오른쪽 날짜 줄 (390 · 360 · 세 상태 · notification-actions)",
+          "observation": "스크림을 길게 바꾼 뒤에도 날짜 줄이 짙은 구간 안 — 밝은 픽스처 열두 칸 글자 뒤 가장 밝은 점 대비 최저 7.22:1(3회차 6.68 · ≥ 4.5), 실제 사진 글 왼쪽 바깥 픽셀 rgb(29, 21, 9). 측정: design/04-build/evidence/ag4-bright--after.json · design/04-build/evidence/ag4-a9--revisit-notification--default@mobile--audit.json"
+        },
+        {
+          "at": "nearby.default",
+          "where": "행 셋째 · 넷째 줄 이유 (390 · 360)",
+          "observation": "반쪽 글자 0 · 「…」 항목 경계에서만(ag-06 해소 · 2회차 판정 이어 씀 — 코드 변경 없음). 측정: design/04-build/evidence/ag2-a3--nearby--default@mobile-min--audit.json"
         }
       ]
     },
@@ -263,14 +293,24 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.default.more-sheet",
-          "where": "시트 줄 · 선 간격",
-          "observation": "줄 높이 여섯 줄 모두 52 · 같은 묶음 줄 사이 4(538→542) · 묶음 사이 594 → 선 598 → 603 = 4+1+4 · 아래 선 767 → 771 → 776 = 4+1+4(390). 360 도 같다(550→554→559 · 723→727→732). 측정: design/04-build/evidence/f23e--visit-detail--default--more-sheet@mobile--after.json(고치기 줄) · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile--audit.json · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile-min--audit.json"
+          "at": "onboarding.default",
+          "where": "본문 끝 ↔ 쪽 점 사이 (세 쪽 · 390 · 360)",
+          "observation": "빈 띠 1쪽 147 · 144 · 2쪽 185 · 209 · 3쪽 30 · 27 — 24-9 「의도된 결과」로 닫은 qo-03 값 그대로(새 결함 아님). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json"
         },
         {
-          "at": "visit-detail.photo-replace-failed",
-          "where": "사진 ↔ 실패 줄 ↔ 이름 묶음",
-          "observation": "사진 아랫면 291 → 글 303 = 12 · 글 322 → 눌림 상자 330 = 8 · 눌림 48 / 보이는 36 · 눌림 378 → 배지 390 = 12 (360: 223.8 → 235.8 · 254.8 → 262.8 · 310.8 → 322.8 같은 값). 저장 문제는 글 아랫면 → 배지 20. 측정: design/04-build/evidence/f23e-r2-replace-unreadable--visit-detail--photo-replace-failed@mobile--after.json · design/04-build/evidence/f23e-r2-replace-full--visit-detail--photo-replace-failed@mobile--after.json"
+          "at": "onboarding.page-3",
+          "where": "사진 묶음 · 체크 판 · 틀 (390 · 360)",
+          "observation": "묶음 기운 상자 좌우 틀 안쪽 19 · 18.9(390) / 17.4 · 17.4(360) ≥ 16(ⓜ) · 판 ∩ 오른쪽 사진 8.64% · 10.24% ≤ 12% · 판 ↔ 틀 오른쪽 22.5 / 19.2 · 아래 48.9 / 23.4 ≥ 16(ⓟ). 측정: design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile-min--audit.json"
+        },
+        {
+          "at": "revisit-notification.default",
+          "where": "사진 — 스크림 시작 구간 ~ 아래 끝 (390 · 360 · 세 상태 · notification-actions)",
+          "observation": "스크림이 글 묶음 윗면 x20 위에서 시작해 천천히 짙어진다 — 밝은 픽스처에서 도장 판 위 가로 경계 없음, 실제 사진 위쪽(반찬 · 그릇 윗테 · 김 꼭대기)은 그대로. 이웃 줄 변화 최대 0.79%(전 1.93%) · 8줄 창 최대 5.53%(전 14.52%) · 위쪽 절반 평균 최저 71.1%(ag-09 해소). 측정: design/04-build/evidence/ag4-bright--after.json · design/04-build/evidence/ag4-bright--before.json"
+        },
+        {
+          "at": "nearby.default",
+          "where": "삼청수제비 행 (360)",
+          "observation": "첫 이유가 들어가지 않는 행만 넷째 줄로 한 줄 늘어남(96 → 118) — 다른 행 높이 그대로(2회차 판정 이어 씀). 빌더 증거 design/04-build/evidence/ag2-checks--q-nearby-reasons.json"
         }
       ]
     },
@@ -278,19 +318,34 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.default.photo-replace-sheet",
-          "where": "뒤 어둠 (390)",
-          "observation": "더 보기에서 이어 받은 안내 시트 어둠 = 기본으로 연 안내 시트(no-photo) 어둠 = 더 보기 시트 어둠 = 지우기 확인 창 어둠: 네 곳 모두 배경 rgba(0,0,0,0.455) · 투명도 1(이어받은 쪽도 정지값에서 시작해 그대로). 바뀐 이어 쓰기 속성은 이 두 전환에서만 붙고(Reader.tsx handoff · delInherit · PhotoArea.tsx scrimInherit, 닫히면 풀림 · CSS 는 속성이 붙은 열림 상태에만), 다른 BottomSheet · ConfirmDialog 는 속성이 없어 SEED 기본 나타남 · 사라짐 그대로. 측정: design/04-build/evidence/pj-a1--visit-detail--default--photo-replace-sheet@mobile--audit.json · design/04-build/evidence/pj-a1--visit-detail--no-photo--photo-device-only-sheet@mobile--audit.json · design/04-build/evidence/pj-a1--visit-detail--default--more-sheet@mobile--audit.json"
+          "at": "onboarding.default",
+          "where": "세 쪽 골격 (390 · 360)",
+          "observation": "그림 틀 y 90 · 높이 332(390) / 264(360) 세 쪽 같음(ⓐ) · 제목 y 438 / 370 세 쪽 같음(ⓑ) · 정의 슬롯 34(ⓕ) · 틀 · 제목 · 본문 · 안내 상자 · 점 왼쪽 x 17(ⓖ). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile-min--audit.json"
         },
         {
-          "at": "visit-detail.default.more-sheet",
-          "where": "여섯 줄 앞 아이콘 · 시작선",
-          "observation": "여섯 줄 모두 x 16 시작 · 아이콘 렌더 20×20 · 새 세 줄 글자 · 아이콘 rgb(34,32,28)(먹), 지우기만 rgb(190,18,60). 선 두 개 x 16 ~ 374(줄과 같은 폭 · 전폭 아님). 캡처로 보아도 사진 빼기 아이콘(틀 + 대각선)이 휴지통 · × 가 아니고 다른 줄과 같은 선 굵기다. 측정: design/04-build/evidence/f23e--visit-detail--default--more-sheet@mobile--after.json · design/04-build/evidence/pe-a1--visit-detail--default--more-sheet@mobile--audit.json"
+          "at": "onboarding.page-2",
+          "where": "윗줄 좌우 (세 쪽 · 390 · 360)",
+          "observation": "「이전」 · 1쪽 아이콘 x 17 = 틀 왼쪽 · 「나중에 할게요」 오른쪽 373 / 343 = 틀 오른쪽 — 세 쪽 같은 자리(qo-01 해소 · ⓞ). 측정: design/04-build/evidence/qo2--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile--audit.json"
         },
         {
-          "at": "visit-detail.default.photo-replace-sheet",
-          "where": "안내 시트 · 결과 토스트",
-          "observation": "안내 시트는 사진 추가 때의 photo-device-only-sheet 와 같은 제목 · 본문 · 채운 「사진 고르기」 · 「닫기」(no-photo.photo-device-only-sheet 캡처와 나란히 봄). 결과 토스트 3종은 기존 토스트와 같은 먹 면 · 오른쪽 「되돌리기」 · 높이 68 · 하단 버튼 위. 측정: design/04-build/evidence/f23e--visit-detail--default--photo-replaced-toast@mobile-min--after.json"
+          "at": "onboarding.page-3",
+          "where": "그림 틀 판 — 1쪽 도장 ↔ 3쪽 체크 (390 · 360)",
+          "observation": "두 판 64 × 64 · 원 48 — 같은 모양 하나(qo-02 해소). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile-min--audit.json"
+        },
+        {
+          "at": "home.default",
+          "where": "8월 19일 방문 카드 오른쪽 도장 (390 · 360)",
+          "observation": "도장 상자 56.2 × 68.1 · 숫자 18px — 「번째」가 원 아래에 있는 기본 모양 그대로(stack=inside 는 온보딩 1쪽만). 측정: design/04-build/evidence/qo2--home--default@mobile--audit.json · design/04-build/evidence/qo2--home--default@mobile-min--audit.json"
+        },
+        {
+          "at": "place-detail.default.share-card",
+          "where": "공유 카드 큰 횟수 글자 (390 · 360)",
+          "observation": "「3」 끝 54.5 = 「번 갔어요」 시작 54.5 — 틈 0, 다른 화면 「n번 갔어요」와 같은 붙여 씀(ag-03 해소) · 2쪽 축소판도 같은 부품. 측정: design/04-build/evidence/ag2-a4--place-detail--default--share-card@mobile-min--audit.json"
+        },
+        {
+          "at": "visit-detail.unmatched",
+          "where": "사진 아래 ~ 제목",
+          "observation": "꼬리표 없음 · 사진 → 제목 20 = unmatched-kept 와 같음(ag-04 해소) — 23-7 「제목이 상태를 말하면 꼬리표 없음」이 needs-check 보기와 같은 방향"
         }
       ]
     },
@@ -298,14 +353,14 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.default.photo-replaced-toast",
-          "where": "하단 토스트 · 큰 사진 (390 · 360)",
-          "observation": "더 보기 → 사진 바꾸기 → 사진 고르기 뒤 어둠 · 안내 시트 없이 큰 사진이 냉면 → 떡볶이로 바뀌고 「사진을 바꿨어요 · 되돌리기」 토스트 한 줄만 선다 — flows F23-e 픽스처 표와 같다(pj-01 해소). 되돌리기가 토스트 안에 있어 바꾼 결과를 바로 되돌릴 수 있다. 측정: design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile--audit.json · design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile-min--audit.json"
+          "at": "onboarding.page-2",
+          "where": "윗줄 (390 · 360)",
+          "observation": "1쪽 「이전」 불투명도 0(숨김) · 2 · 3쪽 1 — 같은 자리 겹쳐 바뀜(ⓘ ⓞ④). 「이전」 누름 영역 56 × 48 · 「나중에 할게요」 116.9 × 48 — 바깥으로 당겨도 48 이상 · 화면 가장자리 안(왼쪽 x 3). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile-min--audit.json"
         },
         {
-          "at": "visit-detail.photo-replace-failed",
-          "where": "큰 사진 아래 실패 줄 (fx=storage-blocked · 390 · 360)",
-          "observation": "큰 사진 그대로 · 바로 아래 위험색 두 줄 「브라우저가 저장을 막아 바꾸지 못했어요. / 저장을 허용한 뒤 다시 바꿔 주세요」 · 다시 고르기 없음 → 3번째 방문 배지. 저장 막힘에서 할 일이 글로 서 있어 막다른 곳이 아니다(usability:오류회복성). 증거 그림 j-blocked--…@mobile · @mobile-min --after.png"
+          "at": "revisit-notification.default",
+          "where": "도장 묶음 (세 상태 · 390 · 360)",
+          "observation": "도장 「3번째」 + 「지난 방문 7월 14일」 같은 가운데선 · 틈 12 — 도장이 「지난 방문이 3번째」로 읽힌다(ag-02 해소 · W-02 · O-02)"
         }
       ]
     },
@@ -313,9 +368,24 @@
       "score": 5,
       "evidence": [
         {
-          "at": "visit-detail.default.more-sheet",
-          "where": "새 줄 · 실패 글 · 토스트",
-          "observation": "화면 글자가 content.json 값과 같다: 사진 바꾸기 · 사진 빼기 · 이전 사진 되살리기 · 파일을 읽지 못해 사진을 바꾸지 못했어요 · 다시 고르기 · 저장 공간이 부족해 바꾸지 못했어요. 이 기기의 다른 파일을 정리해 주세요 · 사진을 바꿨어요 · 이 기기에서 사진을 뺐어요 · 이전 사진을 되살렸어요 · 되돌리기 · 사진은 이 기기에만 저장돼요 / 다른 기기와 계정에는 사진이 올라가지 않아요 / 사진 고르기 / 닫기. 토스트 세 문장은 360 에서도 한 줄"
+          "at": "onboarding.default",
+          "where": "제목 아래 본문 (390 · 360)",
+          "observation": "화면 글 = content.json intro-body 글자 단위 같음 · 둘째 줄 끝 마침표로 두 문장 경계(qo-04 유지) · 줄 나눔 자리도 24-1 과 같음(qo-06 해소). 측정: design/04-build/evidence/qo3--onboarding--default@mobile--audit.json · design/04-build/evidence/qo3--onboarding--default@mobile-min--audit.json"
+        },
+        {
+          "at": "onboarding.page-3",
+          "where": "단계 셋 · 안내 상자 (390 · 360)",
+          "observation": "단계 설명 · 안내 상자 「한 장도 여러 장도, 고른 사진만 읽어요. / 사진첩 전체는 보지 않아요」 — content.json 과 같음, 쉼표 덩어리 안에서 꺾임 없음(캡처)."
+        },
+        {
+          "at": "revisit-notification.default",
+          "where": "날짜 줄",
+          "observation": "content.json last-visit-line 「지난 방문 {date}」 그대로 · 날짜 「7월 14일」 꼴이 카드 · 공유 카드 날짜와 같음"
+        },
+        {
+          "at": "visit-detail.unmatched",
+          "where": "제목",
+          "observation": "「식당 미정」 한 번만 — 같은 말 되풀이 없음(writing:원칙5 · ag-04)"
         }
       ]
     }
@@ -5322,6 +5392,395 @@
       ],
       "resolvedInRound": "polish-j-2",
       "resolution": "390 · 360 새 캡처 모두 계약 모습: 어둠 없음 · 안내 시트 없음 · 큰 사진 떡볶이로 바뀜 · 하단 「사진을 바꿨어요 · 되돌리기」 토스트 한 줄(기록함으로 버튼 위). 감사 재측정: 토스트 1개(390 폭 358 · 높이 68 · 좌표 16,683 / 360 폭 328 · 높이 68 · 좌표 16,639) · [data-testid=\"photo-device-only-sheet\"] 0개(두 크기 모두 — measure 가 0개를 FAIL 로 처리해 기록 파일에는 토스트만 남김, 0개는 실행 로그로 확인). 코드: replaceWait 는 onReplaceMenu 에서만 켜지고 같은 d2 타이머 안에서 시트를 연 직후 꺼진다 — 어둠 이어 쓰기(setScrimInherit · setSheet · onHandoff) 순서는 그대로. 측정: design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile--audit.json · design/04-build/evidence/pj-a3--visit-detail--default--photo-replaced-toast@mobile-min--audit.json"
+    },
+    {
+      "id": "ag-01",
+      "at": "onboarding.page-3",
+      "where": "글 영역 맨 아래 안심 상자(permission-note) — 360 (mobile-min)",
+      "dimension": "density",
+      "severity": "Major",
+      "tags": [
+        "pyramid-2",
+        "usability:이해가능성",
+        "ui-detail:G",
+        "ui-detail:M"
+      ],
+      "observation": "360 캡처에서 안심 상자 「고른 사진만 읽어요. / 사진첩 전체를 보지는 않아요」의 둘째 줄이 글자 가운데에서 가로로 잘려 위 절반만 보인다(잘린 끝에 흐림 · 스크롤 표시 없음). 감사 측정: 글 영역 onb-text 위 216 · 높이 420 → 아랫면 636, 안심 상자 위 599 · 높이 66 → 아랫면 665 — 상자 66 중 29(44%)가 처음 화면에서 가려진다. 점 줄 위 660 · 주 버튼 692~744 는 첫 화면 안. 규칙 23-1 · 23-4 의 안전망(글 영역 스크롤 ≤ x10=40) 한도 안이라 규칙 위반은 아니지만, 가려지는 것이 사진 접근 직전의 핵심 안심 문장(사진첩 전체를 보지 않는다)이고, 반쯤 잘린 글줄이 깨진 화면처럼 보인다 — 신뢰 단계(피라미드 2)의 정보가 360 사용자에게 기본 상태로 보이지 않는다. 같은 화면 390 은 잘림 없음(스크롤 0). 원인은 글 양: 제목 2줄(360) + 설명 permission-purpose 「찍은 때와 장소로 식당을 찾아요」(단계 ② 「자동 정리 · 방문으로 묶어 정리해요」와 뜻이 겹침 — rules-builder 23-13 ① · build-log 반송 참고) + 3단계(②·③ 설명이 두 줄씩) + 본문 줄 2줄 + 상자 2줄. 측정: design/04-build/evidence/qa-a1--onboarding--page-3@mobile-min--audit.json",
+      "suggestion": "ux-writer: 3쪽 글을 줄여 360×800 에서 글 영역 스크롤이 0 이 되게 한다 — permission-purpose 를 빼거나 단계 ② 설명과 합치고, 단계 ②·③ 설명을 한 줄로 줄이는 쪽(23-13 ① 권고 그대로). 줄인 뒤 prototype-builder 가 다시 캡처해 360 에서 안심 상자 아랫면 ≤ 글 영역 아랫면(잘림 0)을 measure 로 확인. 글을 더 줄일 수 없으면 rules-builder 가 안심 상자를 단계 목록 위로 올리는 순서 변경을 검토(가려질 것은 덜 중요한 본문 줄이 되게).",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "newInRound": "qa-ag-1",
+      "cells": [
+        "onboarding.page-3"
+      ],
+      "qa": [
+        "O-04",
+        "O-06"
+      ],
+      "resolvedInRound": "qa-ag-2",
+      "resolution": "360×800 새 캡처에서 안심 상자 「고른 사진만 읽어요. / 사진첩 전체를 보지는 않아요」 두 줄이 온전히 보인다(잘림 · 흐림 없음). 감사 측정: 글 영역 onb-text 위 218 · 높이 418 → 아랫면 636, 안심 상자 위 570 · 높이 66 → 아랫면 636(= 글 영역 아랫면 · 전 665 에서 29 가려짐 → 0), 주 버튼 「사진 고르기」 692 ~ 744 첫 화면 안. 빌더 증거: 글 영역 scrollHeight 418 = clientHeight 418(스크롤 0) · 390 도 391 = 391 · permission-purpose 요소 0 · 그림 칸 360 에서 162(여유 순서 (가) 쓰지 않음). 제목 → 단계 → 본문 → 상자 순서 · 간격 토큰 그대로(23-14 ①). 측정: design/04-build/evidence/ag2-a2--onboarding--page-3@mobile-min--audit.json · design/04-build/evidence/ag2-checks--n-onboarding-page-3-scroll.json"
+    },
+    {
+      "id": "ag-02",
+      "at": "revisit-notification.default",
+      "where": "알림 카드 사진 위 왼쪽 도장 판 — 식당 이름 바로 위 (390 · 360 · default · unrated · rated 모두)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "prd",
+        "usability:이해가능성",
+        "ui-detail:I",
+        "ui-detail:H"
+      ],
+      "observation": "규칙 23-8 은 재방문 알림 도장을 [도장 「n번째」 + 「지난 방문 {날짜}」 날짜 줄] 한 묶음으로 두어 「그 지난 방문이 n번째」로 읽히고 이번에 도착한 방문의 수로 읽히지 않게 하라고 정했다(계약 pc-168). 캡처(default@mobile · unrated@mobile-min)에는 판 위 도장 「3 / 번째」만 있고 날짜 줄이 없다 — 도장이 홀로 서서 「지금 이 방문이 3번째」로 읽힐 수 있고(QA W-02 · O-02 가 막으려던 뜻 섞임), 숫자에 무엇의 몇 번째인지 붙는 라벨이 없다(ui-detail:I). 원인: content.json screens.revisit-notification 에 날짜 줄 키가 없음(default 키: app-name · mock-note · rated-sentence… — 날짜 줄 없음), NotificationPreview 의 lastVisitLine prop 은 준비됐으나 src/screens 어디서도 넘기지 않는다(build-log 반송 1). 규칙 23-8 미구현 — 확정 규칙 위반이 사용자에게 보인다.",
+      "suggestion": "ux-writer: screens.revisit-notification.{default · unrated · rated} 에 「지난 방문 {date}」 꼴 키를 추가(날짜 표기는 4.5 규칙 · 카드의 다른 날짜 표기와 같게). 그 뒤 prototype-builder: revisit-notification 화면에서 lastVisitLine 을 넘겨 23-8 대로 도장(x12) + x3 + t4Medium 날짜 줄이 같은 가운데선에 붙어 서게 하고, 390 · 360 · 세 상태를 다시 캡처 · measure(23-12 ⓜ 도장 묶음 정렬 · 사진 위 대비).",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "newInRound": "qa-ag-1",
+      "cells": [
+        "revisit-notification.default",
+        "revisit-notification.unrated",
+        "revisit-notification.rated"
+      ],
+      "qa": [
+        "W-02",
+        "O-02"
+      ],
+      "resolvedInRound": "qa-ag-2",
+      "resolution": "세 상태(default · unrated · rated) · 390 · 360 캡처 모두 도장 판 오른쪽에 「지난 방문 7월 14일」 날짜 줄이 붙어 선다(notification-actions 겹침 화면도 같음). 빌더 증거: 도장 묶음 56(도장 x12 + 판 안쪽 x1 × 2) · 도장 ~ 글 틈 12(x3) · 도장 가운데 y = 날짜 줄 가운데 y(여섯 칸 모두) · 14px · 500(t4Medium). 문구는 content.json screens.revisit-notification.{default · unrated · rated}.last-visit-line 「지난 방문 {date}」 그대로 · 날짜 표기 「7월 14일」은 공유 카드 「8월 19일」과 같은 꼴. 도장이 홀로 서지 않아 「그 지난 방문이 3번째」로 읽힌다(23-8 · pc-168). 사진 위 날짜 줄 대비는 새 지적 ag-08(Minor)로 따로 둔다. 측정: design/04-build/evidence/ag2-checks--r-notification-last-visit.json · design/04-build/evidence/ag2-a1--revisit-notification--default@mobile--audit.json"
+    },
+    {
+      "id": "ag-03",
+      "at": "onboarding.page-2",
+      "where": "공유 카드 축소판 아래쪽 큰 횟수 글자 (390 · 360) · 같은 부품 place-detail 공유 카드 시트",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "writing:원칙6",
+        "ui-detail:I"
+      ],
+      "observation": "공유 카드의 큰 횟수 글자가 화면에서 「3 번 갔어요」로 띄어져 보인다 — 숫자 「3」(32px) 끝과 「번 갔어요」(16px) 시작 사이 4px 틈(ShareCard 의 baseline 줄 gap x1). 측정: 2쪽 「3」 x 61.4 · 폭 18.5 → 끝 79.9, 「번 갔어요」 x 84 → 틈 4.1 / 식당 상세 공유 카드 시트 「3」 x 36 · 폭 18.5 → 끝 54.5, 「번 갔어요」 x 58.5 → 틈 4. 같은 말이 식당 상세 메타 「3번 갔어요」 · 검색 「3번 갔어요」 · 근처 「1번 갔어요」 · 지도 시트 「3번 갔어요」에서는 붙어 있어, QA W-02 가 정한 붙여 쓰기 「n번 갔어요」와 이 카드만 다르게 읽힌다(문구 값 common.visits.count 는 「{n}번 갔어요」로 맞음 — 화면 틈 문제). 측정: design/04-build/evidence/qa-a3--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qa-a6--place-detail--default--share-card@mobile--audit.json",
+      "suggestion": "prototype-builder: ShareCard 의 숫자 · 나머지 줄 gap 을 0(또는 숫자 글자 오른쪽 여백만큼 음수 보정 없이 0)으로 — 크기가 다른 두 글자가 붙어 「3번 갔어요」로 읽히게. 2쪽 축소판 · 식당 상세 공유 카드(full) 둘 다 같은 부품이라 한 곳만 고친다. 다시 캡처 · measure 로 틈 ≤ 1 확인.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "qa-ag-1",
+      "cells": [
+        "onboarding.page-2",
+        "place-detail.default.share-card"
+      ],
+      "qa": [
+        "W-02"
+      ],
+      "resolvedInRound": "qa-ag-2",
+      "resolution": "2쪽 축소판 · 식당 상세 공유 카드 시트(390 · 360) 모두 「3번 갔어요」로 붙어 읽힌다. 감사 측정(식당 상세 시트 360): 「3」 x 36 · 폭 18.5 → 끝 54.5, 「번 갔어요」 x 54.5 → 틈 0(전 4). 빌더 증거: mini · full × 390 · 360 네 곳 boxGap 0 · flex gap 0px. 카드의 다른 줄(로고 칩 · 을지면옥 · 평양냉면 · 편육 · 마지막 방문 8월 19일 · 평가 좋음)은 앞 회차와 같은 자리. 측정: design/04-build/evidence/ag2-a4--place-detail--default--share-card@mobile-min--audit.json · design/04-build/evidence/ag2-checks--o-share-card-number-gap.json"
+    },
+    {
+      "id": "ag-04",
+      "at": "visit-detail.unmatched",
+      "where": "사진 아래 꼬리표 + 제목 줄 (390 · 360 · unmatched · unmatched-first-saved)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:H",
+        "writing:원칙5"
+      ],
+      "observation": "제목 바로 위 꼬리표 「식당 미정」(11px · 회색 면)과 제목 「식당 미정」(20px · 굵게)이 같은 말을 위아래로 두 번 말한다. 이름을 「식당 미정」 하나로 통일(W-01)하면서 꼬리표와 제목(23-7 — unmatched 계열 제목 「식당 미정」)이 같은 글자가 됐다. 23-7 은 needs-check 보기에서 「보기 제목이 이미 「식당 미정」 — 같은 사실 되풀이 금지」로 꼬리표를 뺐는데, 방문 상세에는 같은 원칙이 적용되지 않았다. 측정: 꼬리표 「식당 미정」 좌표 (23, 313.5) 11px · 제목 「식당 미정」 (17, 339) 20px — design/04-build/evidence/qa-a7--visit-detail--unmatched@mobile--audit.json",
+      "suggestion": "rules-builder: 방문 상세 unmatched 계열에서 꼬리표를 빼거나(제목이 이미 상태 이름) 제목을 다른 말로 둘지 정한다 — needs-check 보기의 Q-030 처리와 같은 방향(꼬리표 제거)이 자연스럽다. 정한 뒤 prototype-builder 반영 · 다시 캡처.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qa-ag-1",
+      "cells": [
+        "visit-detail.unmatched",
+        "visit-detail.unmatched-first-saved"
+      ],
+      "qa": [
+        "W-01"
+      ],
+      "resolvedInRound": "qa-ag-2",
+      "resolution": "unmatched · unmatched-first-saved(390 · 360)에서 사진 아래 꼬리표가 없고 제목 「식당 미정」 하나만 상태를 말한다. 빌더 증거: 꼬리표 0 · 사진 아랫면 → 제목 윗면 20(= unmatched-kept 와 같은 값 · default 는 「3번째 방문」 꼬리표 때문에 48). unmatched-kept 회귀 없음 — 제목 「식당 없이 둔 방문」 · 꼬리표 없음 · 「식당 정하기」 보조 버튼 · 「기록함으로」 주 버튼 그대로. 기록함 카드 꼬리표는 규칙대로 유지(home.default). 쓰이지 않게 된 content 키 visit-detail.{unmatched · unmatched-first-saved}.unmatched-badge 는 화면에 영향 없음 — 지적 아님(ux-writer 정리 몫). 측정: design/04-build/evidence/ag2-checks--p-unmatched-badge.json"
+    },
+    {
+      "id": "ag-05",
+      "at": "scan.default",
+      "where": "맨 위 고른 사진 묶음 그림 (390 · 360)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "writing:원칙8"
+      ],
+      "observation": "온보딩 3쪽의 같은 사진 묶음은 그림 이름(intro-visual-alt — 사진 묶음 뜻)을 가진 role=img 인데, scan.default 의 같은 PickedPhotoBundle 은 이름 키가 없어 장식(aria-hidden)으로 처리됐다(build-log 반송 2 · content.json screens.scan.default 에 그림 이름 키 없음). 화면에 보이는 모습은 3쪽과 같아(사진 셋 겹침 + 체크 판) 눈으로 보는 사용자에게는 문제없고 제목 「고른 사진에서 방문을 찾아요」가 뜻을 나르므로 과업은 막히지 않는다 — 다만 23-13 ④ 가 요청한 「scan.default 그림 이름 키도 같은 뜻으로」가 빠져 두 화면의 같은 그림이 화면 읽기에서 다르게 다뤄진다.",
+      "suggestion": "ux-writer: screens.scan.default 에 그림 이름 키(온보딩 3쪽 intro-visual-alt 와 같은 뜻)를 추가. 그 뒤 prototype-builder 가 scan 의 PickedPhotoBundle 을 role=img + 이름으로 바꾼다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "newInRound": "qa-ag-1",
+      "cells": [
+        "scan.default"
+      ],
+      "qa": [
+        "O-04"
+      ],
+      "resolvedInRound": "qa-ag-2",
+      "resolution": "scan.default 의 사진 묶음 그림이 role=img + 이름 「음식 사진 여러 장이 겹쳐 쌓인 모습」(content screens.scan.default.intro-visual-alt — 온보딩 3쪽 intro-visual-alt 와 같은 글자)으로 바뀌었고 aria-hidden 은 없다(빌더 증거 · 390 · 360). 보이는 모습은 앞 회차와 같다(사진 셋 겹침 + 체크 판 · 캡처 390 · 360). 측정: design/04-build/evidence/ag2-checks--s-line-privacy-and-scan-alt.json"
+    },
+    {
+      "id": "ag-06",
+      "at": "nearby.default",
+      "where": "행 셋째 줄 평가 이유 글자 끝 (360 · 390 — 삼청수제비 · 북촌손만두 · 을지면옥 줄)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "「n번 방문」이 「n번 갔어요」로 길어져(23-8) 셋째 줄 이유 칸이 좁아졌고, 잘리는 이유 글자가 글자 가운데에서 세로로 잘린 반쪽 글자를 남긴 뒤 떨어진 「…」이 붙는다 — 360 「입맛 안 ‖…」(「맞」의 왼쪽 반쪽) · 「무난 …」, 390 「무난 · 값 애‖ …」 · 「가성비 · 분‖ …」. 감사 측정(360): 이유 글자 칸 「입맛 안 맞음」 폭 51.3(바깥 줄 66.9) · 「무난」 26 · 「가성비」 39 — 글자 칸이 글자 경계가 아닌 곳에서 끊긴다. 23-8 은 이유 글자가 먼저 줄어드는 것은 허용했으나, 반쪽 글자는 깨진 글자로 보인다. 같은 잘림 방식은 이전부터 있었으나(rv-r3-04 에서 「…」 틈만 고침) 이번 변경으로 360 의 「입맛 안 맞음」처럼 전에 다 보이던 줄까지 잘림이 번졌다. 측정: design/04-build/evidence/qa-a8--nearby--default@mobile-min--audit.json",
+      "suggestion": "prototype-builder: 이유 글자를 낱말(이유 한 덩어리) 단위로만 숨기고(들어가지 않는 이유는 통째로 빼고 「…」) 글자 중간을 자르지 않게 — 또는 text-overflow: ellipsis 로 마지막 글자 자리에서 말줄임. 360 · 390 nearby.default · no-location · no-coords 를 다시 캡처해 반쪽 글자 0 확인.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "qa-ag-1",
+      "cells": [
+        "nearby.default"
+      ],
+      "qa": [
+        "W-02"
+      ],
+      "resolvedInRound": "qa-ag-2",
+      "resolution": "근처 세 목록(default · no-location · no-coords · 390 · 360)에 반쪽 글자가 없다 — 이유는 항목 통째로 보이거나 빠지고, 빠진 이유가 있으면 항목 경계 뒤 「…」(390 「무난 …」 · 「가성비 …」, 360 같음). 360 default 삼청수제비는 첫 이유 「입맛 안 맞음」이 셋째 줄에 들어가지 않아 넷째 줄로 내려가 「n번 갔어요」 줄과 같은 시작선(85)에 선다 — 그 행만 96 → 118, 이유 없는 행 · 들어가는 행은 96 그대로(두 줄 이름 행 118 은 앞과 같음). 거리 열이 없는 no-location · no-coords 360 에서는 같은 이유가 셋째 줄에 들어간다. 감사 측정(360 default): 셋째 줄 이유 칸 「무난」 · 「가성비」 높이 18 · 13px · 시작 x 198.7, 수제비 셋째 줄 칸은 높이 0(넷째 줄로 감). 빌더 증거: 여섯 행 × 두 크기 clippedItems 0. 측정: design/04-build/evidence/ag2-a3--nearby--default@mobile-min--audit.json · design/04-build/evidence/ag2-checks--q-nearby-reasons.json"
+    },
+    {
+      "id": "ag-07",
+      "at": "register-confirm.default",
+      "where": "정보 표 아래 위치 전송 안내 줄(줄형 PrivacyNote) — 펼친 모습 (checks/ag/fx/register-confirm-privacy@390 · @360)",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A"
+      ],
+      "observation": "줄형 고지의 요약 「위치는 먹었지에 저장하지 않아요. / 식당 찾기 서비스로 보내요」는 흐린 글씨(muted)이고, 「자세히」로 펼친 아래 글 「위치를 카카오에 보내 식당을 찾아요. / 먹었지는 따로 보관하지 않아요」는 진한 글씨(fg.neutral)라, 펼치면 머리(요약)보다 부연이 더 강해 보인다 — 위계가 뒤집힌다. 상자형(receipt)은 요약 · 펼침 둘 다 진한 글씨라 이 문제가 없다. 23-10 이 줄형 요약은 기존 값(muted) · 펼침은 fg.neutral 로 정해 규칙대로 그려진 모습이며, 또한 요약이 3순위 색으로 홀로 뜻을 나른다(ui-detail:A 「3순위는 단독 의미 전달에 쓰지 않는다」). 펼친 모습은 계약 상태가 아니라 픽스처 캡처로만 봤다(눈으로 본 것 — 색값은 규칙 23-10 의 토큰).",
+      "suggestion": "rules-builder: 줄형에서 펼친 글을 요약과 같은 muted 로 내리거나(요약 ≥ 펼침), 요약을 fg.neutral 로 올리는 쪽 중 하나로 23-10 을 고친다. 그 뒤 prototype-builder 반영 · 픽스처 캡처.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qa-ag-1",
+      "cells": [
+        "register-confirm.default"
+      ],
+      "qa": [
+        "W-05"
+      ],
+      "resolvedInRound": "qa-ag-2",
+      "resolution": "줄형 고지(register-confirm default · no-candidates · find-place 등 · 390 · 360)의 요약 「위치는 먹었지에 저장하지 않아요. / 식당 찾기 서비스로 보내요」가 진한 글씨로 올라왔다. 빌더 증거: 요약 rgb(34,32,28) · 400 · 13px = 펼친 본문 rgb(34,32,28) · 400(요약 ≥ 본문 · 위계 뒤집힘 없음) · 토글 「자세히」만 rgb(107,101,91). 3순위 색이 홀로 뜻을 나르지 않는다(23-14 ⑤). 상자형(receipt.default · register-confirm.empty-recent) 회귀 없음 — 면 · 진한 요약 · 오른쪽 「자세히」 그대로. 측정: design/04-build/evidence/ag2-checks--s-line-privacy-and-scan-alt.json"
+    },
+    {
+      "id": "ag-08",
+      "at": "revisit-notification.default",
+      "where": "알림 카드 사진 위 도장 판 오른쪽 날짜 줄 「지난 방문 7월 14일」 (390 · 360 · default · unrated · rated · unrated.notification-actions)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성"
+      ],
+      "observation": "ag-02 로 새로 선 날짜 줄이 흰 글자(14px · 500 · rgb(255,253,248))로 사진 위에 바로 놓인다. 이 줄은 글 묶음 맨 위라 아래쪽 스크림(가게 이름 · 문장 자리)보다 옅은 높이에 있고, 도장과 달리 뒤에 판이 없다(23-8 은 도장 뒤 판만 정했다). 캡처에서 앞부분 「지난 방」이 밝은 회색 그릇 테두리 · 면발 위를 지나 글자와 바탕 밝기가 가깝다 — 뒷부분(김 위)은 잘 읽힌다. 가게 이름 · 문장 줄은 더 진한 스크림 위라 문제 없다. 감사 측정: 날짜 줄 좌표 (101, 379.1) · 폭 119 · 높이 19, 글 왼쪽 바깥 사진 픽셀 rgb(92,66,28) — measure 가 글자 뒤 사진 면을 따로 잡지 못해(면 픽셀 rgb(214,237,248)이 글자 획에 걸림) 대비 수치는 적지 않는다. 23-12 ⓜ 「사진 위 대비」는 빌더 증거(ag2-checks r)에 색 · 크기 · 정렬만 있고 대비 값이 없다. 이 사진에서 읽기는 되지만, 밝은 음식 사진이 오면 「n번째」의 뜻을 붙들어 주는 날짜 줄이 흐려질 수 있다. 측정: design/04-build/evidence/ag2-a1--revisit-notification--default@mobile--audit.json",
+      "suggestion": "rules-builder: 23-8 에 날짜 줄의 사진 위 대비를 지키는 방법을 정한다 — (가) 스크림 진한 구간을 날짜 줄 높이까지 올리거나 (나) 날짜 줄에 글자 그림자 · 반투명 판(도장 판과 한 묶음으로 보이는 쪽)을 둔다. 그 뒤 prototype-builder 가 반영하고 23-12 ⓜ 사진 위 대비(글자 ↔ 글자 뒤 사진 면, 밝은 사진 픽스처 포함)를 measure 로 재서 ≥ 4.5 를 확인.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qa-ag-2",
+      "cells": [
+        "revisit-notification.default",
+        "revisit-notification.unrated",
+        "revisit-notification.rated",
+        "revisit-notification.unrated.notification-actions"
+      ],
+      "qa": [
+        "W-02",
+        "O-02"
+      ],
+      "resolvedInRound": "qa-ag-3",
+      "resolution": "새 캡처(코드 해시 499df779) revisit-notification default · unrated · rated · unrated.notification-actions × 390 · 360 여덟 장 모두에서 「지난 방문 7월 14일」 줄이 어두운 스크림 위에 놓여 앞부분 「지난 방」까지 또렷이 읽힌다(앞 회차처럼 밝은 그릇 테두리 · 면발 위로 지나가지 않음). 감사 측정(이번 캡처 · 실제 사진): 날짜 줄 좌표 (101, 379.1) · 119 × 19(390) / (101, 349.1)(360), 글자 왼쪽 바깥 사진 픽셀 rgb(37, 26, 11)(390) · rgb(38, 25, 9)(360) — 앞 회차 같은 자리 rgb(92, 66, 28) 보다 어둡다(measure 는 글자 획에 걸려 글자 뒤 면 대비를 따로 내지 못함). 23-12 ⓜ 밝은 사진 픽스처 대비(빌더 증거 · 글자 상자 전체 9321 표본 중 가장 밝은 지점 기준): 흰 면 rgb(255,255,255) · 그릇 테두리 rgb(238,236,230) 두 픽스처 × default · unrated · rated × 390 · 360 열두 칸 최소 6.68:1(흰 면 가장 밝은 점 rgb(91,91,91)) · 그릇 테두리 7.44:1 — 모두 ≥ 4.5. 같은 픽스처 고치기 전 1.30 ~ 1.70:1. 규칙 23-14 ⑦: 스크림 윗면 = 글 묶음 윗면(도장 묶음 윗면보다 x10 위 · ≥ x4 충족) · 날짜 줄 뒤에 따로 판 · 글자 그림자 없음 · 카드 크기 · 사진 비율 · 문장 칸 그대로(캡처 대조). 측정: design/04-build/evidence/ag3-a8--revisit-notification--default@mobile--audit.json · design/04-build/evidence/ag3-a8--revisit-notification--default@mobile-min--audit.json · design/04-build/evidence/ag3-bright-fixture-contrast.json · design/04-build/evidence/ag3-bright-fixture-contrast--before.json"
+    },
+    {
+      "id": "ag-09",
+      "at": "revisit-notification.default",
+      "where": "알림 카드 사진 — 도장 판 윗면 근처 스크림 시작 구간 (390 · 360 · default · unrated · rated · unrated.notification-actions, 밝은 사진일 때 두드러짐)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "law:심미적 사용성 효과"
+      ],
+      "observation": "ag-08 을 고치며 스크림이 사진 전체(아래에서 위로 천천히 옅어지던 4-1 스크림)에서 글 묶음 안쪽으로 옮겨졌고, 투명 → alpha-300(x6) → alpha-800(x14) → alpha-900(아래 끝)으로 도장 판 윗면 바로 위 짧은 거리 안에서 짙어진다(코드 NotificationPreview 108행). 밝은 사진 픽스처 캡처(흰 면 · 그릇 테두리)에서는 사진 위쪽은 흰 면 그대로이다가 도장 판 위쪽 높이에서 짙은 회색으로 바뀌어, 그러데이션이라기보다 가로 띠의 경계처럼 보인다 — 도장 판 윗부분이 그 경계에 걸쳐 판 위쪽은 밝은 바탕 · 아래쪽은 짙은 바탕에 놓인다(design/04-build/evidence/ag3-bright-fixture-contrast--white--default@390.png · --rim--rated@360.png 를 눈으로 본 것). 실제 사진(막국수 캡처)에서는 무늬가 많아 경계가 거의 안 보이나, 앞 회차 캡처와 나란히 보면 글이 없는 오른쪽 그릇 아래 절반까지 고르게 어두워져 사진의 아래 절반이 잿빛으로 가라앉았다(design/04-build/evidence/ag2-a1--revisit-notification--default@mobile--audit.png 와 이번 captures/revisit-notification--default@mobile.png 대조). 사진 윗부분 밝기는 거의 그대로라(23-14 ⑦ 「위쪽 밝기 그대로」 충족) 위 · 아래 밝기 차가 앞보다 커졌다. 또 4-1 이 정한 단계는 900 → 300 → 투명인데 중간에 alpha-800 단계를 더해 짙어지는 구간이 짧아졌다(새 토큰은 아님). 대비 · 과업에는 영향 없음 — 다듬기 지적. 360 · 390 은 같은 모습(폭에 따른 차이 없음).",
+      "suggestion": "prototype-builder: 23-14 ⑦ 안에서 스크림이 옅어지는 거리를 늘린다 — 스크림 윗면을 글 묶음 윗면보다 더 위(x16 ~ x20 정도)에서 시작시키고 투명 → alpha-300 구간을 길게, 중간 alpha-800 단계를 빼 4-1 순서(900 → 300 → 투명)로 되돌린다. 조건: 날짜 줄 글자 상자는 계속 alpha-300 보다 짙은 구간 안(23-12 ⓜ 밝은 픽스처 최솟값 ≥ 4.5 유지 — 다시 잴 것) · 카드 크기 · 사진 비율 그대로. 밝은 픽스처 캡처에서 도장 판 위 가로 경계가 보이지 않는지, 실제 사진에서 오른쪽 아래가 앞 회차보다 지나치게 어두워지지 않는지 나란히 확인. 거리 값을 규칙에 못 박고 싶으면 rules-builder 가 23-14 ⑦ 에 「투명 → 300 구간 ≥ x{n}」을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "qa-ag-3",
+      "cells": [
+        "revisit-notification.default",
+        "revisit-notification.unrated",
+        "revisit-notification.rated",
+        "revisit-notification.unrated.notification-actions"
+      ],
+      "qa": [],
+      "resolvedInRound": "qa-ag-4",
+      "resolution": "새 캡처(코드 해시 5948b468) revisit-notification default · unrated · rated · unrated.notification-actions × 390 · 360 여덟 장과 밝은 픽스처(흰 면 · 그릇 테두리 베이지) 열두 장을 모두 열어 봤다. 흰 면 · 베이지 픽스처에서 스크림이 위에서부터 천천히 짙어져 도장 판 위쪽에 가로 경계선이 보이지 않는다 — 앞 회차처럼 판 윗부분은 밝은 면 · 아랫부분은 짙은 면에 걸치는 모습이 없어졌다(판 전체가 이미 짙어지는 구간 안에 놓인다). 실제 사진(막국수)에서는 반찬 그릇 · 큰 그릇 윗테 · 김 고명 꼭대기까지 원래 밝기 그대로이고, 그릇 가운데 높이부터 아래로 천천히 어두워져 오른쪽 글 없는 그릇 면도 띠 없이 이어진다. 빌더 증거(오른쪽 가장자리 x4 폭 세로 표본 · 줄별 밝기): ㉯ 이웃 줄 변화 최대 0.79%(전 1.93%) · ㉰ 8줄 창 최대 5.53%(전 14.52%) · ㉲ 아래 끝 17.2 ~ 18.6%(전 18.6 ~ 20.3% — 같은 alpha-900) · 위쪽 절반 평균 최저 71.1%(360 베이지 default) · 날짜 줄 글자 뒤 가장 밝은 점 대비 최저 7.22:1(전 6.68 · ≥ 4.5 유지). ㉮ 베이지 6.75% 는 측정 방식 탓으로 확인(실제 문제 아님 — notes ①). 감사 측정(실제 사진): 날짜 줄 (101, 379.1) · 119 × 19(390) / (101, 349.1)(360) · 도장 묶음 (33, 353.6) · 높이 70(390) / (33, 323.6)(360) — 앞 회차와 같은 자리, 글 왼쪽 바깥 사진 픽셀 rgb(29, 21, 9)(390) · rgb(30, 20, 7)(360). 코드: 글 묶음 paddingTop calc(x16 + x4) · 스크림 linear-gradient(transparent 0, alpha-300 x4, alpha-900 calc(x16 * 2), alpha-900 100%) — 23-14 ⑦ 구현 행 그대로 · 새 토큰 없음. 측정: design/04-build/evidence/ag4-bright--after.json · design/04-build/evidence/ag4-bright--before.json · design/04-build/evidence/ag4-a9--revisit-notification--default@mobile--audit.json · design/04-build/evidence/ag4-a9--revisit-notification--default@mobile-min--audit.json"
+    },
+    {
+      "id": "qo-01",
+      "at": "onboarding.page-2",
+      "where": "맨 윗줄 왼쪽 — 「이전」 글자 (390 · 360 · page-2 · page-3, 1쪽 아이콘과 같은 자리)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D",
+        "usability:일반화 가능성"
+      ],
+      "observation": "1쪽 윗줄 왼쪽 아이콘은 x 17(틀 · 제목 · 정의 줄과 같은 화면 여백선)에서 시작하지만, 2 · 3쪽에서 같은 자리에 겹쳐 바뀌는 「이전」은 ghost 버튼 안쪽 여백 때문에 글자가 x 23 에서 시작한다 — 쪽을 넘길 때 윗줄 왼쪽 시작점이 6 만큼 오른쪽으로 옮겨 보이고, 2 · 3쪽에서는 「이전」만 그 아래 틀 · 제목의 왼쪽 선보다 안쪽에 있다. 오른쪽 「나중에 할게요」 글자 끝도 367(390) · 337(360)로 틀 오른쪽 373 · 343 보다 6 안쪽이라 2 · 3쪽 윗줄 자체는 좌우 대칭이지만, 1쪽(왼쪽 17 · 오른쪽 6 안쪽)과 짝이 맞지 않는다. 측정: design/04-build/evidence/ov-a1--onboarding--page-2@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/ov-a1--onboarding--default@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--page-3@mobile--audit.json",
+      "suggestion": "rules-builder: 24-1 맨 윗줄 행에 「윗줄 글자 · 아이콘의 왼쪽 · 오른쪽 끝 = 화면 좌우 여백선(17)」을 더하고 값을 정한다 — 예) 「이전」 · 「나중에 할게요」 ghost 버튼을 바깥쪽으로 안쪽 여백만큼 당겨(눌림 영역 x12 유지) 글자 끝을 17 · 373 에 맞춘다. 그 뒤 prototype-builder 가 반영하고 세 쪽 윗줄 글자 시작 x 를 measure 로 확인. (온보딩 밖 다른 화면의 ghost 윗줄은 이번 범위가 아니다)",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qa-ov-1",
+      "cells": [
+        "onboarding.page-2",
+        "onboarding.page-3",
+        "onboarding.default"
+      ],
+      "resolvedInRound": "qa-ov-2",
+      "resolution": "해소. 새 캡처 세 쪽 × 두 폭에서 윗줄 왼쪽(1쪽 아이콘 · 2 · 3쪽 「이전」)과 오른쪽 「나중에 할게요」가 아래 틀 · 제목의 좌우 선과 한 세로선에 선다 — 쪽을 넘길 때 윗줄 왼쪽이 옆으로 옮겨 보이지 않는다. 감사 측정(ⓞ): 글자 상자 — 1쪽 아이콘 x 17 · 「이전」 x 17(세 쪽 · 두 폭 같음, 1쪽은 숨김 상태로 같은 자리) · 그림 틀 왼쪽 17, 「나중에 할게요」 상자 오른쪽 373(390) · 343(360) = 틀 오른쪽 373 · 343(①② 상자 기준 차 0). 잉크 — 아이콘 왼쪽 17.25 · 「이전」 왼쪽 18.25(흐린 가장자리) ~ 18.75(짙은 잉크) · 「나중에 할게요」 오른쪽 372.25 ~ 371.75(390) · 342.25 ~ 341.75(360): 틀 선과의 차는 왼쪽 1.25 ~ 1.75 · 오른쪽 0.75 ~ 1.25 로, 앞 회차 6 에서 글꼴 자체의 글자 옆 여백만 남았다(①의 ±1 을 왼쪽이 0.25 ~ 0.75 넘는 값 — 눈으로는 구분되지 않아 지적으로 올리지 않음, notes ③). ③ 「이전」 버튼 56 × 48 · 「나중에 할게요」 116.9 × 48(≥ 48) · 윗줄 높이 56(x14). ④ 세 쪽 윗줄 요소 x · y 같음(1쪽 → 2쪽 바뀌는 것은 투명도 1 ↔ 0 만). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile-min--audit.json (잉크 값은 measure 가 남긴 캡처(같은 이름 .png · deviceScaleFactor 2)의 픽셀을 0.5 단위로 읽은 것)",
+      "recheckQaOv3": "3회차 유지 확인 — 세 쪽 × 두 폭 윗줄 영역이 2회차 캡처와 픽셀 단위로 같다(default 는 본문 띠 밖 전부 같음 · page-2 · page-3 파일 해시 같음)."
+    },
+    {
+      "id": "qo-02",
+      "at": "onboarding.default",
+      "where": "그림 틀 오른쪽 아래 판 — 1쪽 도장 판 ↔ 3쪽 체크 판 (390 · 360)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "law:유사의 법칙"
+      ],
+      "observation": "24-2 가 「1쪽 도장과 짝」으로 정한 두 판이 같은 자리(틀 오른쪽 · 아래 32 — ⓙ 충족)에 놓이지만 1쪽 도장 판은 64 × 78 세로로 긴 둥근 사각, 3쪽 체크 판은 56 × 56 정사각이다. 쪽을 넘기면 같은 모서리의 흰 판이 커지고 · 줄고 · 비율이 바뀌어 보인다(캡처 onboarding--default · page-3 @mobile · @mobile-min 을 나란히 본 것). 1쪽 판은 도장 아래 「번째」 글자 줄 때문에 세로가 길다. 측정: design/04-build/evidence/ov-a1--onboarding--default@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--default@mobile-min--audit.json · design/04-build/evidence/ov-a1--onboarding--page-3@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--page-3@mobile-min--audit.json",
+      "suggestion": "rules-builder: 두 판을 같은 바깥 크기로 맞출지 정한다 — 예) 판을 둘 다 64 × 64 또는 둘 다 같은 세로형으로 두고 안의 도장 · 체크 원 크기만 다르게(도장 x12 · 체크 x10), 또는 1쪽 「번째」 줄을 도장 원 안으로 넣어 정사각 판에 담기. 결정 뒤 prototype-builder 반영 · ⓙ(오른쪽 · 아래 32) 유지 확인.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qa-ov-1",
+      "cells": [
+        "onboarding.default",
+        "onboarding.page-3"
+      ],
+      "resolvedInRound": "qa-ov-2",
+      "resolution": "해소. 새 캡처에서 1쪽 도장 판과 3쪽 체크 판이 같은 크기의 흰 정사각 판 · 같은 크기 원으로 보이고, 1쪽 「3 / 번째」가 원 안에 들어가 판 비율이 바뀌지 않는다 — 쪽을 넘길 때 판이 커지고 줄어 보이던 모습이 없어졌다. 감사 측정(ⓟ): 1쪽 판 64 × 64 · (277, 326)(390) / (247, 258)(360) → 틀 오른쪽 · 아래까지 32 · 32(ⓙ) · 도장 원 상자 54.2(= 지름 48 이 −8° 기운 상자) · 점선 원 상자 40.7(= 36 이 기운 상자) · 글 「3」 14px 700 · 「번째」 11px 700. 1쪽 글 잉크 ↔ 점선 원 중심 최대 거리 14.11(짙은 잉크) ~ 14.49(흐린 가장자리 포함) ≤ 15 · 두 폭 같음 · 점선 안쪽 가장자리 실측 반지름 16.8 ~ 16.9 — 잉크와 점선 사이 2.3 이상 떨어짐 · 잉크 세로 −10.8 ~ +11.2(원 가운데에서 0.2 차). 3쪽 판 64 × 64 · 체크 원 48 × 48 · 판 중심이 오른쪽 사진(142.4 × 189.8 · 6° 기울어짐)의 오른쪽 아래 모서리에서 안쪽 가로 15.76 · 세로 16.8(390) / 15.63 · 16.6(360) = x4 ±x1 · 판 중심 사진 안 · 판 ∩ 사진 8.64%(390) · 10.24%(360) ≤ 12% · 판 ↔ 틀 오른쪽 22.5 · 아래 48.9(390) / 19.2 · 23.4(360) ≥ 16(x4). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile-min--audit.json (겹침 · 모서리는 measure 상자 값에서 6° 회전 사각형을 풀어 계산 · 잉크 값은 measure 가 남긴 캡처(같은 이름 .png · deviceScaleFactor 2)의 픽셀을 0.5 단위로 읽은 것)",
+      "recheckQaOv3": "3회차 유지 확인 — 1쪽 도장 판 · 3쪽 체크 판 영역이 2회차 캡처와 픽셀 단위로 같다 · 그림 틀 (17, 90) 356 × 332 / 326 × 264 그대로(측정: design/04-build/evidence/qo3b--onboarding--default@mobile--audit.json · design/04-build/evidence/qo3--onboarding--page-3@mobile--audit.json)."
+    },
+    {
+      "id": "qo-03",
+      "at": "onboarding.page-2",
+      "where": "본문 끝 ↔ 쪽 점 사이 빈 띠 (세 쪽 · 390 · 360)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "law:근접의 법칙"
+      ],
+      "observation": "위쪽 골격(윗줄 · 틀 · 제목 y)은 세 쪽이 같지만, 글 아래 빈 띠가 쪽마다 크게 다르다 — 1쪽 147(390) · 144(360), 2쪽 185(390) · 209(360), 3쪽 30(390) · 27(360). 2쪽 360 에서는 본문 두 줄 아래 화면 높이의 약 4분의 1이 비어 글 묶음이 위로 떠 보이고, 3쪽은 안내 상자가 점 바로 위에 붙는다. 넘겨 볼 때 아래쪽 리듬이 쪽마다 달라 보인다. 24-1 「본문 끝 아래는 채우지 않는다」를 따른 결과라 규칙 위반은 아니다. 측정: design/04-build/evidence/ov-a1--onboarding--default@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--default@mobile-min--audit.json · design/04-build/evidence/ov-a1--onboarding--page-2@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/ov-a1--onboarding--page-3@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--page-3@mobile-min--audit.json",
+      "suggestion": "rules-builder: 이 차이를 그대로 둘지 사용자에게 먼저 확인한다(쪽 점 · 주 버튼을 바닥에 고정하는 것이 24-1 의 기준). 줄이려면 1 · 2쪽 그림 틀만 키우는 길은 세 쪽 같은 틀(ⓐ)을 깨고, 세 쪽 틀을 함께 키우는 길은 3쪽 안내 상자 ↔ 점 여유(ⓒ, 지금 27 ~ 30)를 깨므로 둘 중 무엇을 양보할지가 규칙 결정이다. 양보 없이 할 수 있는 것은 1 · 2쪽 글 묶음 아래에 보조 요소를 더하지 않는 지금 상태 유지뿐이다.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qa-ov-1",
+      "cells": [
+        "onboarding.default",
+        "onboarding.page-2",
+        "onboarding.page-3"
+      ],
+      "resolvedInRound": "qa-ov-2",
+      "resolution": "의도된 결과로 닫음 — design-rules 24-9 「의도된 결과 — 다시 지적하지 않는다」(사용자 결정 2026-12-05): 24-1 「본문 끝 아래는 채우지 않는다」 · 쪽 점 · 주 버튼 바닥 고정을 따른 결과이며, 줄이려면 세 쪽 같은 틀(ⓐ) 또는 3쪽 안내 상자 ↔ 점 여유(ⓒ)를 깨야 한다는 근거를 확인했다. 이번 측정값도 24-9 에 적힌 값과 같다 — 본문(또는 안내 상자) 끝 → 점: 1쪽 557 → 704(147) · 516 → 660(144) · 2쪽 519 → 704(185) · 451 → 660(209) · 3쪽 674 → 704(30) · 633 → 660(27). 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo2--onboarding--page-3@mobile-min--audit.json",
+      "recheckQaOv3": "3회차 유지 확인 — 의도된 결과(24-9) 그대로. 본문 끝 y 557 / 516(1쪽) · 519 / 451(2쪽) · 3쪽 안내 상자 끝 674 / 633 — 2회차 값과 같다(측정: design/04-build/evidence/qo3--onboarding--default@mobile--audit.json · design/04-build/evidence/qo3--onboarding--default@mobile-min--audit.json · design/04-build/evidence/qo3--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo3--onboarding--page-2@mobile-min--audit.json · design/04-build/evidence/qo3--onboarding--page-3@mobile--audit.json · design/04-build/evidence/qo3--onboarding--page-3@mobile-min--audit.json)."
+    },
+    {
+      "id": "qo-04",
+      "at": "onboarding.default",
+      "where": "제목 아래 본문 네 줄 — 둘째 줄 끝 「떠올려요」 ↔ 셋째 줄 「같은 식당에」 (390 · 360)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙10",
+        "usability:일반화 가능성"
+      ],
+      "observation": "intro-body 와 stamp-explain 두 문장이 같은 글 스타일 · 문단 간격 없이(24-1) 이어져, 둘째 줄 「…떠올려요」 다음 셋째 줄 「같은 식당에 다시 가면」이 마침표도 틈도 없이 붙는다 — 네 줄이 한 문장처럼 읽히고 어디서 두 번째 이야기(도장 풀이)가 시작되는지 줄바꿈만이 알려 준다. 같은 온보딩 3쪽 안내 상자는 두 문장 사이에 마침표를 둔다(「…읽어요. / 사진첩 전체는 보지 않아요」 · 프로젝트 라이팅 규칙 「문장이 둘 — 사이엔 마침표, 끝엔 없음」). 네 줄의 오른쪽 끝도 둘째 줄과 같은 길이 → 셋째 줄이 짧고 → 넷째 줄이 가장 길어 들쭉날쭉하게 보인다(캡처를 눈으로 본 것). 두 키가 따로 쓰인 문장이라 규칙 적용은 해석에 달려 Minor 로 둔다. 측정: design/04-build/evidence/ov-a1--onboarding--default@mobile--audit.json · design/04-build/evidence/ov-a1--onboarding--default@mobile-min--audit.json",
+      "suggestion": "ux-writer: 1쪽 본문을 두 문장 한 덩어리로 보고 사이 마침표를 둘지(intro-body 끝 「떠올려요.」) 정한다 — 3쪽 안내 상자와 같은 문장부호 규칙. 마침표를 두지 않으려면 rules-builder 가 24-1 에서 두 문장 사이에 작은 간격(예: x1 ~ x2)을 되살릴지 정한다(23-2 의 별도 스타일까지 되살리지는 않음).",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "newInRound": "qa-ov-1",
+      "cells": [
+        "onboarding.default"
+      ],
+      "resolvedInRound": "qa-ov-2",
+      "resolution": "해소. 1쪽 본문이 키 하나 `intro-body`(두 문장)로 합쳐져 둘째 줄이 「먹은 메뉴를 바로 떠올려요.」 마침표로 끝난다 — 셋째 줄 「같은 식당에…」와 한 문장으로 이어 읽히지 않는다(두 폭 캡처). 화면 글이 content.json `screens.onboarding.default.intro-body` 와 글자 단위로 같고 `stamp-explain` 글은 화면에 없다 · 글 스타일 14px 400 rgb(107, 101, 91) 한 가지 · 네 줄 19 간격(481 · 500 · 519 · 538 / 440 · 459 · 478 · 497) — 문단 틈 없음. 단 문장 둘째의 줄 나눔 자리가 규칙과 다르다 → 새 지적 qo-06. 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json",
+      "recheckQaOv3": "3회차 유지 확인 — 화면 글 = content.json intro-body 글자 단위 같음 · 둘째 줄 끝 「떠올려요.」 마침표 · 문단 틈 없음(줄 간격 19 일정)."
+    },
+    {
+      "id": "qo-05",
+      "at": "onboarding.default",
+      "where": "1쪽 맨 윗줄 브랜드 줄 ↔ 홈(기록함) 맨 윗줄 로고 (390 · 360)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "law:유사의 법칙"
+      ],
+      "observation": "온보딩 1쪽은 앱 아이콘 32 × 32 + 시스템 글꼴 「먹었지」 16px 700(묶음 88 × 32)으로 브랜드를 보이고, 「나중에 할게요」 · 「사진 고르기」 뒤 바로 이어지는 홈 기록함 맨 윗줄은 로고 그림(lockup-a, 94.5 × 36)을 쓴다 — 같은 왼쪽 위 자리의 같은 브랜드가 크기 · 글자 모양이 달라 온보딩 → 홈으로 넘어갈 때 로고가 바뀌어 보인다(캡처 onboarding--default · home--empty @mobile · @mobile-min 을 나란히 본 것). 24-3 이 1쪽 제목보다 작게(t5) 정한 결과다. 측정: design/04-build/evidence/ov-a1--onboarding--default@mobile--audit.json · design/04-build/evidence/ov-a2--home--empty@mobile--audit.json · design/04-build/evidence/ov-a2--home--empty@mobile-min--audit.json",
+      "suggestion": "rules-builder: 1쪽 브랜드 줄을 홈과 같은 lockup 그림으로 쓸지(높이를 x8 로 줄여 제목 위계 24-3 유지) 아니면 지금 모양을 유지할지 정한다. 바꾸면 prototype-builder 가 반영하고 아이콘 왼쪽 선 17 · 윗줄 세로 가운데 유지 확인.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qa-ov-1",
+      "cells": [
+        "onboarding.default",
+        "home.empty"
+      ],
+      "resolvedInRound": "qa-ov-2",
+      "resolution": "의도된 결과로 닫음 — design-rules 24-9 「의도된 결과 — 다시 지적하지 않는다」(사용자 결정 2026-12-05): 24-3 이 1쪽 제목(20px)이 가장 크도록 앱 이름을 t5(16px)로 정한 결과이고 아이콘 왼쪽 선 · 윗줄 가운데 정렬은 맞아 있다는 근거를 확인했다. 이번 캡처에서도 1쪽 아이콘 32 × 32 (17, 16) + 「먹었지」 16px 700 (57, 21) · 홈 맨 윗줄 로고 그림 — 24-9 에 적힌 모습 그대로. 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json",
+      "recheckQaOv3": "3회차 유지 확인 — 의도된 결과(24-9) 그대로. 1쪽 윗줄 아이콘 + 「먹었지」 영역이 2회차 캡처와 픽셀 단위로 같다."
+    },
+    {
+      "id": "qo-06",
+      "at": "onboarding.default",
+      "where": "제목 아래 본문 셋째 · 넷째 줄 — 「같은 식당에 다시 가면 사진의」 / 「도장 숫자가 하나씩 늘어요」 (390 · 360)",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "observation": "두 폭 캡처 모두 둘째 문장이 「같은 식당에 다시 가면 사진의」 / 「도장 숫자가 하나씩 늘어요」로 나뉜다 — 「사진의 도장 숫자」라는 한 덩어리 말이 줄 끝 「사진의」에서 끊겨, 셋째 줄이 「…가면 사진의」로 매달리고 넷째 줄이 「도장 숫자가…」로 시작한다. 확정 규칙 24-1 본문 행은 이 문장의 줄을 「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」로 못박고, 24-5 는 「-면」으로 끝나는 말 뒤를 덩어리 경계로 · 구 가운데 꺾임을 금지한다. 시안 검수에서 해소됐던 같은 종류의 결함(pv-ov-01 「사진 / 위」)이 qo-04 로 두 키를 한 키로 합치면서 다시 나타났다. 원인(코드 Read): src/ui/Copy.tsx `TwoLines` 가 낱말 경계 중 글자 수 차가 가장 작은 곳(16 / 14자)만 고르고 24-5 덩어리 경계(「-면」 뒤 · 쉼표 뒤)를 먼저 보지 않는다 — 규칙대로면 12 / 18자로 나뉜다. 첫 문장 「다시 간 식당에서 지난번에」 / 「먹은 메뉴를 바로 떠올려요.」는 규칙과 같다. 줄 상자 4개 y 481 · 500 · 519 · 538(390) / 440 · 459 · 478 · 497(360) · 줄 글은 measure 기록의 text 값. 측정: design/04-build/evidence/qo2--onboarding--default@mobile--audit.json · design/04-build/evidence/qo2--onboarding--default@mobile-min--audit.json",
+      "suggestion": "prototype-builder: `TwoLines` 가 문장 안에 24-5 덩어리 경계(쉼표 뒤 · 「-면」 뒤)가 있으면 그 경계 중에서만 고르고(여럿이면 글자 수가 가장 비슷한 곳), 없을 때만 지금처럼 낱말 경계 균형으로 나누게 한다(문구 · 키는 그대로). 그 뒤 onboarding.default 두 폭 다시 캡처 · measure 로 넷째 줄 글이 「사진의 도장 숫자가 하나씩 늘어요」 · 네 줄 유지 · ⓛ(첫 두 줄 같은 두 덩어리) 확인. 넷째 줄(18자)이 360 폭 326 안에 한 줄로 들어가는지도 함께 잰다. `TwoLines` 를 쓰는 다른 곳(2쪽 intro-body — 쉼표 · 「-면」 경계 있는 문장이면 결과가 바뀔 수 있음)도 두 폭 캡처로 확인.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "newInRound": "qa-ov-2",
+      "cells": [
+        "onboarding.default"
+      ],
+      "resolvedInRound": "qa-ov-3",
+      "resolution": "해소. 두 폭 캡처에서 1쪽 본문 네 줄이 「다시 간 식당에서 지난번에」 / 「먹은 메뉴를 바로 떠올려요.」 / 「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」 — design-rules 24-1 본문 행이 못박은 줄과 글자 단위로 같고, 「사진의 도장 숫자」가 한 줄 안에 있다(24-5 「-면」 뒤 덩어리 경계). 감사 측정: 줄 상자 네 개 모두 높이 19(한 줄) · y 481 · 500 · 519 · 538(390) / 440 · 459 · 478 · 497(360) · 본문 전체 높이 76(= 네 줄, 2회차와 같음) · 넷째 줄(18자)이 360 폭 326 안에서 꺾이지 않음 · 글 14px 400 rgb(107, 101, 91) · 시작 x 17. 셋째 줄이 넷째 줄보다 짧아 오른쪽 끝이 계단이 되지만 24-1 이 정한 모양 그대로다. 본문 아래 제목 · 틀 · 점 · 주 버튼 위치는 2회차 캡처와 픽셀 단위로 같다(바뀐 곳은 본문 셋째 · 넷째 줄 띠뿐). 측정: design/04-build/evidence/qo3--onboarding--default@mobile--audit.json · design/04-build/evidence/qo3--onboarding--default@mobile-min--audit.json",
+      "verifiedEvidence": [
+        "design/04-build/evidence/qo3--onboarding--default@mobile--audit.json",
+        "design/04-build/evidence/qo3--onboarding--default@mobile-min--audit.json"
+      ]
+    },
+    {
+      "id": "qo-07",
+      "at": "onboarding.page-2",
+      "where": "제목 아래 본문 두 줄 — 첫 줄 끝 「…물으면 먹은 메뉴와」 / 둘째 줄 「몇 번 갔는지를…」 (390 · 360)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "observation": "두 폭 모두 「친구가 거기 어땠냐고 물으면 먹은 메뉴와」 / 「몇 번 갔는지를 한 장으로 만들어 공유해요」로 나뉜다. 「먹은 메뉴와 몇 번 갔는지를」은 「만들어」의 목적어 한 덩어리(A와 B를)인데 「메뉴와」에서 꺾이고, 24-5 가 덩어리 경계로 삼는 「-면」 뒤는 첫 줄 한가운데 묻힌다 — 첫 줄이 「…먹은 메뉴와」로 매달려 둘째 줄 「몇 번…」과 이어 읽어야 뜻이 선다. 이 나눔은 이번 변경 전과 같다(2회차 감사 캡처 evidence/qo2--onboarding--page-2@{mobile,mobile-min}--audit.png 와 현재 캡처 파일 해시가 같음) — 회귀가 아니다. TwoLines 가 「-면」 뒤를 쓰지 않은 이유는 둘째 덩어리 「먹은 메뉴와 몇 번 갔는지를 한 장으로 만들어 공유해요」(30자)가 22자 상한을 넘기 때문이며, 빌더 첫 시도에서 360 폭이 3줄로 넘친 것과 같은 원인이다 — 지금 문구로는 「-면」 경계와 두 줄을 함께 지킬 자리가 없다. 24-5 「단계 · 풀이 줄바꿈」 행은 대상을 단계 설명과 1쪽 intro-body 로 적고 있어 2쪽 본문이 규칙 대상인지 분명하지 않고, 시안 검수(preview-review)에서도 「2쪽 본문은 덩어리 규칙 대상이 아니다」로 넘겼다 — 확정 규칙 위반으로 보지 않아 Minor 로 둔다. 줄 상자 두 개 높이 19 · y 481 · 500(390) / 413 · 432(360) · 본문 높이 38(두 줄). 측정: design/04-build/evidence/qo3--onboarding--page-2@mobile--audit.json · design/04-build/evidence/qo3--onboarding--page-2@mobile-min--audit.json",
+      "suggestion": "ux-writer: 2쪽 intro-body 를 「-면」 뒤 두 덩어리가 모두 한 줄(22자 이하)에 들도록 다듬는다 — 예) 「친구가 거기 어땠냐고 물으면」 / 「먹은 메뉴와 방문 횟수를 한 장으로 공유해요」(뒤 덩어리 22자 · 뜻 유지 여부는 작가 판단). 문구를 그대로 두려면 rules-builder 가 24-5 에 「2쪽 본문은 대상 밖 — 낱말 경계 균형 나눔 허용」을 한 줄 적어 의도된 결과로 닫는다. 어느 쪽이든 prototype-builder 는 코드를 바꿀 필요 없다(TwoLines 가 새 문구에서 「-면」 경계를 스스로 고른다) — 문구가 바뀌면 두 폭 캡처 · measure 로 두 줄 · 줄 높이 19 확인.",
+      "owner": "ux-writer",
+      "status": "open",
+      "newInRound": "qa-ov-3",
+      "cells": [
+        "onboarding.page-2"
+      ]
     }
   ],
   "summary": {
@@ -6667,8 +7126,378 @@
       "memo": [
         "photo-replace-sheet 손잡이가 다른 시트보다 진한 것은 캡처 때 마우스 위치로 SEED hover 색이 걸린 흔적(플러그인 capture.mjs 쪽으로 반송됨) — 앱 결함 아님 · 지적하지 않음"
       ]
+    },
+    "qaAg1": {
+      "resolvedQa": [
+        "O-01",
+        "O-03",
+        "O-05",
+        "O-06",
+        "O-07",
+        "O-08",
+        "M-04",
+        "W-03",
+        "W-04",
+        "W-06",
+        "W-07",
+        "W-08",
+        "O-02",
+        "O-04",
+        "W-01",
+        "W-02",
+        "W-05"
+      ],
+      "resolvedQaWithFollowUp": {},
+      "partialQa": {},
+      "qaItems": {
+        "O-01": {
+          "verdict": "해소",
+          "at": "onboarding.default",
+          "note": "1쪽 맨 위 앱 아이콘 + 「먹었지 · 음식 사진으로 쌓는 내 식당 기록장」 한 줄(16px · 500), 질문형 제목은 그 아래 공감 제목(20px · 700) — 위계 뒤집힘 없음. 측정 qa-a2"
+        },
+        "O-02": {
+          "verdict": "완전 해소",
+          "at": "onboarding.default",
+          "note": "1쪽 도장 「3번째」 + 풀이, 2쪽은 글자 「3번 갔어요」, 재방문 알림은 도장 「3번째」 + 「지난 방문 7월 14일」이 한 묶음(세 상태 · 390 · 360) — 같은 도장이 쪽마다 다른 뜻으로 서는 곳 없음(ag-02 qa-ag-2 해소). 날짜 줄 사진 위 대비는 Minor ag-08(뜻 섞임이 아니라 가독성 다듬기)"
+        },
+        "O-03": {
+          "verdict": "해소",
+          "at": "onboarding.page-2",
+          "note": "2쪽 그림이 식당 상세 공유 카드와 같은 부품 · 같은 샘플(로고 칩 · 3번 갔어요 · 을지면옥 · 평양냉면 · 편육 · 마지막 방문 8월 19일 · 평가 좋음) — 4:5 · 잘림 없음(390 · 360). 숫자 틈만 ag-03"
+        },
+        "O-04": {
+          "verdict": "완전 해소",
+          "at": "onboarding.page-3",
+          "note": "3쪽 번호 목록 + 본문 + 안심 상자가 360 에서도 스크롤 0 · 잘림 0(ag-01 해소), scan.default 같은 그림 · 같은 목록 · 같은 그림 이름(ag-05 해소)"
+        },
+        "O-05": {
+          "verdict": "해소",
+          "at": "onboarding.page-3",
+          "note": "선 그림 → 실제 음식 사진 셋 겹침(만두 · 곰탕 · 떡볶이) + 체크 판 — 1 · 2쪽과 같은 사진 결"
+        },
+        "O-06": {
+          "verdict": "해소",
+          "at": "home.empty",
+          "note": "세 쪽 모두 「나중에 할게요」. 건너뛴 빈 홈(픽스처 home-empty-skipped · home-policy-empty-skipped)에 3단계 줄 + 「고른 사진만 읽어요」 안내 + 사진 고르기 — 360 첫 화면 안"
+        },
+        "O-07": {
+          "verdict": "해소",
+          "at": "onboarding.page-2",
+          "note": "「이전」 · 누르는 점 · 밀기 · ?page= 되살림 (빌더 실제 입력 증거 ag-swipe-* 전부 pass — 참고)"
+        },
+        "O-08": {
+          "verdict": "해소",
+          "at": "onboarding.default",
+          "note": "1쪽 본문 → 점 빈 높이 24(390 · 360) · 2쪽 99(390, ≤ 101 한도). 측정 qa-a2 · qa-a3"
+        },
+        "M-04": {
+          "verdict": "해소",
+          "at": "onboarding.default",
+          "note": "손 따라 이동 · 놓으면 넘어감/되돌아감 · 움직임 줄이기 (빌더 증거 ag-swipe-* — 정지 캡처로 움직임은 볼 수 없어 빌더 기록을 참고)"
+        },
+        "W-01": {
+          "verdict": "완전 해소",
+          "at": "home.default",
+          "note": "「식당 미정」 하나 · 「식당 정하기」 하나 · 지도 「지도 위치 정하기」 — 방문 상세 unmatched 계열도 제목 하나로만 말함(꼬리표 제거 · ag-04 해소)"
+        },
+        "W-02": {
+          "verdict": "완전 해소",
+          "at": "place-detail.default",
+          "note": "도장 「n번째」 · 글자 「n번 갔어요」 붙여 씀 — 공유 카드 틈 0(ag-03) · 근처 이유 반쪽 글자 0(ag-06) · 재방문 알림 날짜 줄(ag-02) 모두 해소. 남은 것은 날짜 줄 사진 위 대비 Minor ag-08(표기 통일과는 별개)"
+        },
+        "W-03": {
+          "verdict": "해소",
+          "at": "home.default",
+          "note": "홈 제목 「기록함」 + 부제 「최근 방문 순」, 버튼 「기록함 보기」 · 「기록함으로」와 같은 이름"
+        },
+        "W-04": {
+          "verdict": "해소",
+          "at": "settings.default",
+          "note": "막힘 설정 줄 · receipt camera-unavailable 이 「주소창 왼쪽 아이콘에서 … 허용」으로 누를 곳을 말함"
+        },
+        "W-05": {
+          "verdict": "완전 해소",
+          "at": "receipt.default",
+          "note": "요약 한 줄 먼저 + 「자세히」 펼침 — 상자형 receipt · 줄형 register-confirm 모두 요약 진한 글씨 = 본문(요약 ≥ 본문 · ag-07 해소)"
+        },
+        "W-06": {
+          "verdict": "해소",
+          "at": "map.error",
+          "note": "제목 + 한 문장 · 보조 「기록함 보기」"
+        },
+        "W-07": {
+          "verdict": "해소",
+          "at": "settings.default",
+          "note": "꼬리표 4갈래 3형태 · 360 한 줄"
+        },
+        "W-08": {
+          "verdict": "해소",
+          "at": "scan.done",
+          "note": "「…저장됐어요」 제목 + 「기록함 보기」 · 홈 「기록 남기기」"
+        }
+      },
+      "new": {
+        "Critical": 0,
+        "Major": 2,
+        "Minor": 5,
+        "ids": [
+          "ag-01",
+          "ag-02",
+          "ag-03",
+          "ag-04",
+          "ag-05",
+          "ag-06",
+          "ag-07"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 2,
+        "Minor": 5
+      },
+      "hashCheck": "code-hash 현재 sha256:932d65de39eb6bb0000aa284c77d16dff02e824d8f9db0cff3cedb9b821612a1 = captures/index.json codeHash · 412장 · viewports mobile 390×844 · mobile-min 360×800",
+      "builderReturns": {
+        "revisit-notification 「지난 방문 {날짜}」 키 없음": "규칙 23-8 미구현 — ag-02 Major 로 반영(도장이 홀로 서서 뜻이 섞일 수 있음)",
+        "scan 사진 묶음 대체 글 키 없음": "23-13 ④ 미반영 — ag-05 Minor 로 반영(보이는 모습은 같고 과업은 막히지 않음)",
+        "3쪽 permission-note 취지가 ① 과 겹침": "ag-01 의 원인 · 고칠 방향에 반영"
+      },
+      "strictChecks": {
+        "홈 「식당 미정」 이름 자리": "흐린 보통 굵기 — 400 · rgb(107,101,91) · 대비 5.68 (상호 700 · 대비 16) — 23-7 대로, 지적 없음",
+        "1쪽 앱 이름 + 정의 머리 위계": "16px · 500 < 제목 20px · 700, 본문 14 보다 큼 — 뒤집힘 없음 · 너무 작지 않음, 지적 없음",
+        "1~3쪽 같은 틀": "같은 윗줄 · 그림 칸 · 판 · 글 · 점 · 주 버튼 — 지적 없음 (360 3쪽 넘침은 ag-01)",
+        "「n번째」 / 「n번 갔어요」 표기": "글자 값은 모두 붙여 씀 — 공유 카드 큰 글자만 화면 틈 4px(ag-03)",
+        "빈 홈 3단계 줄 ~ 아래 안내": "189(390) · 171(360) — 가운데 묶음 균형 + 안내는 주 버튼 곁글, 지적 없음"
+      },
+      "measuredByAuditor": [
+        "design/04-build/evidence/qa-a1--onboarding--page-3@mobile-min--audit.json",
+        "design/04-build/evidence/qa-a2--onboarding--default@mobile--audit.json",
+        "design/04-build/evidence/qa-a2--onboarding--default@mobile-min--audit.json",
+        "design/04-build/evidence/qa-a3--onboarding--page-2@mobile--audit.json",
+        "design/04-build/evidence/qa-a4--home--empty@mobile--audit.json",
+        "design/04-build/evidence/qa-a4--home--empty@mobile-min--audit.json",
+        "design/04-build/evidence/qa-a5--home--default@mobile--audit.json",
+        "design/04-build/evidence/qa-a5--home--default@mobile-min--audit.json",
+        "design/04-build/evidence/qa-a6--place-detail--default--share-card@mobile--audit.json",
+        "design/04-build/evidence/qa-a7--visit-detail--unmatched@mobile--audit.json",
+        "design/04-build/evidence/qa-a8--nearby--default@mobile-min--audit.json"
+      ],
+      "memo": [
+        "빌더 증거 ag-a/b/c--*--after.json 은 앞 해시 a61815d9 에서 잰 것이라 감사가 현재 해시에서 다시 쟀다(qa-a1~a3) — 값은 같은 방향(1쪽 빈 높이 · 3쪽 360 넘침 29).",
+        "checks/ag/fx/*.png 은 빌더 스크립트 캡처(픽스처) — 계약 칸이 아니라 참고로 열어 봤다. 지적 at 은 그 픽스처가 속한 계약 칸(home.default · home.empty · settings.default · nearby.no-places · receipt.default · register-confirm.default)으로 적었다.",
+        "범위 밖 이전 지적은 모두 resolved 상태 그대로(앞 open 0)."
+      ],
+      "updatedInRound": "qa-ag-2 — QA 17건 모두 해소(O-02 · O-04 · W-01 · W-02 · W-05 는 후속 지적 ag-01 ~ ag-07 이 이번 회차에 해소되어 완전 해소로 바꿈). 새 Minor ag-08(W-02 · O-02 관련 — 날짜 줄 사진 위 대비)은 열린 채 남음"
+    },
+    "qaAg2": {
+      "resolved": [
+        "ag-01",
+        "ag-02",
+        "ag-03",
+        "ag-04",
+        "ag-05",
+        "ag-06",
+        "ag-07"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "ag-08"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1
+      },
+      "openMinor": [
+        "ag-08"
+      ],
+      "hashCheck": "code-hash 현재 sha256:fea3df45fb4b2f3836df53a1e776e434804ae158995dd6f6171b6daf91a15ecb = captures/index.json codeHash · 412장 · viewports mobile 390×844 · mobile-min 360×800 · 검수 범위(reviewed 206칸)는 앞 회차와 같음",
+      "builderInterpretation": {
+        "question": "첫 이유는 들어가나 말줄임 「…」이 들어가지 않으면(빠진 이유가 있을 때) 이유 전체를 넷째 줄로 내림 — 23-14 ⑥ 취지에 맞는가",
+        "verdict": "취지에 맞음 — 지적 아님",
+        "reason": "⑥ (나)는 「첫 이유가 통째로 들어가면 … 빠진 이유가 있으면 「…」 1개」로, 이유를 뺄 때는 「…」로 뺀 사실을 보여 주는 것까지가 한 조건이다. 첫 이유만 넣고 「…」을 못 붙이면 이유가 하나뿐인 것처럼 읽혀(정확성 · 이해가능성) (나)를 채우지 못하므로 (다)로 넘기는 것이 맞다. 행 높이는 그 행만 바뀌어 ⑥ 「행마다 따로 판단」과도 맞는다. 코드(useReasonFit)는 width(k) 에 빠진 이유가 있을 때 「…」 폭을 더해 맞춰 보고, 하나도 안 맞으면 below 로 간다 — 해석과 같다. 이번 캡처에는 이 경우가 나오지 않는다(360 삼청수제비는 이유가 하나뿐이고 그 하나가 안 들어가서 내려감).",
+        "recommendation": "rules-builder 가 23-14 ⑥ 에 이 경우를 한 줄로 적어 두면 다음 해석 차이를 막는다(규칙 보강 제안 · 지적 아님)"
+      },
+      "regression": {
+        "ShareCard — onboarding.page-2 · place-detail.default.share-card (390 · 360)": "틈 0 · 기준선 맞음(빌더 baselineDiff −2 는 글자 크기 차이의 바닥선 차 — 캡처에서 한 줄로 읽힘) · 로고 칩 · 이름 · 메뉴 · 마지막 방문 · 평가 줄 자리 그대로. 회귀 없음",
+        "PlaceRow — nearby.default · no-location · no-coords (390 · 360)": "반쪽 글자 0 · 「…」 항목 경계 · 넷째 줄 시작선 = 메뉴 줄(85) · 이유 없는 행 높이 96 그대로 · 화면 읽기용 전체 이유 이름(sr-only) 유지. 등록 확인 후보 줄(register-confirm find-place 등)은 PlaceRow 가 아니라 영향 없음(캡처 확인). 회귀 없음",
+        "PrivacyNote — 상자형 receipt.default · register-confirm.empty-recent / 줄형 register-confirm.default · no-candidates · find-place (390 · 360)": "상자형 그대로 · 줄형 요약만 진한 글씨로. find-place 에서 고지 요약(진한 13px)이 바로 아래 「정하지 않고 등록을 나가면 …」(muted) 보다 진해졌으나 고지 요약을 3순위 색에서 올린 것이 23-14 ⑤ 결정이고 목록 이름(16 굵게)보다 약해 위계 문제 아님. 회귀 없음",
+        "NotificationPreview — default · unrated · rated · unrated.notification-actions (390 · 360)": "도장 + 날짜 줄 묶음 · 이름 · 문장 · 아래 평가 줄 · 버튼 자리 겹침 없음. 날짜 줄 사진 위 대비만 ag-08 Minor",
+        "visit-detail.unmatched-kept (390 · 360)": "꼬리표 없음 · 사진 → 제목 20 · 「식당 정하기」 보조 · 「기록함으로」 주 버튼 — 앞 회차와 같음. 회귀 없음"
+      },
+      "notFindings": [
+        "visit-detail.{unmatched · unmatched-first-saved}.unmatched-badge content 키 2개는 어느 화면도 쓰지 않음 — 화면 영향 없음, 지적 아님(ux-writer 정리 몫)",
+        "onboarding.page-3 · scan.default 단계 ③ 설명 「…여러 / 장이면…」 줄바꿈은 앞 회차부터 같은 모습(이번 변경과 무관 · 마지막 한두 글자만 넘어가는 G 위반 아님) — 상태 유지"
+      ],
+      "measuredByAuditor": [
+        "design/04-build/evidence/ag2-a1--revisit-notification--default@mobile--audit.json",
+        "design/04-build/evidence/ag2-a2--onboarding--page-3@mobile-min--audit.json",
+        "design/04-build/evidence/ag2-a3--nearby--default@mobile-min--audit.json",
+        "design/04-build/evidence/ag2-a4--place-detail--default--share-card@mobile-min--audit.json"
+      ],
+      "openedCaptures": "onboarding--page-2@mobile · page-3@mobile · @mobile-min · place-detail--default--share-card@mobile-min · nearby--default@mobile · @mobile-min · no-location@mobile-min · no-coords@mobile-min · visit-detail--unmatched@mobile · unmatched-first-saved@mobile-min · unmatched-kept@mobile-min · revisit-notification--default@mobile · unrated@mobile-min · rated@mobile-min · unrated--notification-actions@mobile-min · register-confirm--default@mobile-min · find-place@mobile-min · empty-recent@mobile-min · no-candidates@mobile-min · receipt--default@mobile-min · scan--default@mobile (+ 빌더 after png 는 참고)"
+    },
+    "qaAg3": {
+      "resolved": [
+        "ag-08"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "ag-09"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1
+      },
+      "openMinor": [
+        "ag-09"
+      ],
+      "hashCheck": "code-hash 현재 sha256:499df779b04f9e84129bee7839ad887e67d1113d501a6cadbc3f7ffab71a8b3d = captures/index.json codeHash · 412장 · viewports mobile 390×844 · mobile-min 360×800 · capture PASS · reviewed 206칸 = 캡처 화면×상태 · 겹침 화면 206칸(빠짐 · 남는 칸 0)",
+      "scopeNote": "코드 변경은 NotificationPreview 하나(23-14 ⑦). 이 부품을 쓰는 revisit-notification 여덟 장(세 상태 + notification-actions × 390 · 360)은 이번 캡처를 모두 열어 새로 판정했다. 다른 화면은 코드 변경이 없어 2회차 판정(history/review-qa-ag-2.json)을 이어 쓴다 — reviewed 표시는 새 캡처(499df779) 기준.",
+      "scrimCheck": {
+        "띠 경계": "밝은 픽스처에서 도장 판 윗면 근처 가로 경계가 보임 — ag-09 Minor",
+        "사진 윗부분 어둡기": "윗부분은 거의 그대로(23-14 ⑦ 충족) · 아래 절반은 앞 회차보다 어두워짐 — ag-09 에 포함",
+        "도장과의 겹침": "도장 판(불투명 종이 면)은 스크림 위에 그대로 — 판 · 도장 색 · 크기 · 정렬 변화 없음(측정 좌표 같음). 판 윗부분이 경계 구간에 걸치는 모습만 ag-09 에 포함",
+        "360 폭": "360 · 390 같은 모습 — 360 에서 잘림 · 겹침 · 줄바꿈 변화 없음(rated@mobile-min 문장 말줄임 「입맛 안…」은 앞 회차와 같음)"
+      },
+      "measuredByAuditor": [
+        "design/04-build/evidence/ag3-a8--revisit-notification--default@mobile--audit.json",
+        "design/04-build/evidence/ag3-a8--revisit-notification--default@mobile-min--audit.json"
+      ],
+      "openedCaptures": "revisit-notification--default@mobile · @mobile-min · unrated@mobile · @mobile-min · rated@mobile · @mobile-min · unrated--notification-actions@mobile · @mobile-min · 빌더 픽스처 ag3-bright-fixture-contrast--white--default@390 · --rim--rated@360 · 앞 회차 ag2-a1 감사 캡처",
+      "roundLimit": "트랙 qa-ag 라운드 3/3 — PASS 라 라운드 초과 아님. 남은 Minor ag-09 를 고치려면 새 라운드(사용자 판단)가 필요하다"
+    },
+    "qaAg4": {
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "resolved": [
+        "ag-09"
+      ],
+      "open": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      }
+    },
+    "qaOv1": {
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5,
+        "ids": [
+          "qo-01",
+          "qo-02",
+          "qo-03",
+          "qo-04",
+          "qo-05"
+        ]
+      },
+      "resolved": [],
+      "open": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5
+      },
+      "criteria": {
+        "ⓐ 그림 틀 y · 높이": "PASS — 세 쪽 y 90 · 높이 332(390) / 264(360)",
+        "ⓑ 제목 시작 y": "PASS — 438 / 370 세 쪽 같음",
+        "ⓒ 안내 상자 < 점": "PASS — 674 < 704 · 633 < 660",
+        "ⓓ 2쪽 카드": "PASS — 숫자 22 · 이름 16 · 카드 틀 안 · 위아래 16 · 두 줄",
+        "ⓕ 정의 슬롯": "PASS — 34 세 쪽",
+        "ⓗ 제목 > 앱 이름": "PASS — 20 > 16",
+        "ⓙ 판 오른쪽 · 아래 32": "PASS — 1쪽 (341, 390) · 3쪽 (341, 390) / 틀 (373, 422) (390)",
+        "ⓜ 3쪽 묶음 판 안쪽 x4 안 · 체크 판 겹침": "PASS",
+        "ⓝ scan 체크 판": "PASS — ① 40 ② 9.97% ③ 중심 사진 안(오른쪽 13.04 · 아래 11.19 안쪽, 판 일부 밖) ④ 아래 9.3 ≥ 8 · 오른쪽 83.5 ⑤ 0 · 두 폭 같음",
+        "판 색": "PASS — 세 쪽 · scan 모두 rgb(251, 235, 227)"
+      }
+    },
+    "qaOv2": {
+      "resolved": [
+        "qo-01",
+        "qo-02",
+        "qo-04"
+      ],
+      "closedAsIntended": {
+        "qo-03": "design-rules 24-9",
+        "qo-05": "design-rules 24-9"
+      },
+      "new": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 0,
+        "ids": [
+          "qo-06"
+        ]
+      },
+      "open": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 0
+      },
+      "criteria": {
+        "ⓐ 그림 틀 y · 높이": "PASS — 세 쪽 y 90 · 높이 332(390) / 264(360)",
+        "ⓑ 제목 시작 y": "PASS — 438 / 370 세 쪽 같음",
+        "ⓒ 안내 상자 < 점": "PASS — 674 < 704 · 633 < 660",
+        "ⓓ 2쪽 카드": "PASS — 카드 틀 안 위아래 16 · 숫자 22px",
+        "ⓕ 정의 슬롯": "PASS — 34 세 쪽",
+        "ⓖ 시작선": "PASS — 17",
+        "ⓗ 제목 > 앱 이름": "PASS — 20 > 16",
+        "ⓙ 1쪽 판 오른쪽 · 아래 32": "PASS — (341, 390) / 틀 (373, 422) · (311, 322) / (343, 354)",
+        "ⓛ 1쪽 본문 네 줄": "부분 — 네 줄 · 첫 두 줄 덩어리 맞음 · 둘째 문장 나눔 자리 규칙과 다름(qo-06)",
+        "ⓜ 3쪽 묶음 판 안쪽 x4": "PASS — 좌우 19 · 18.9 / 17.4 · 17.4",
+        "ⓝ scan 체크 판": "PASS — 판 40 · 체크 원 28 두 폭",
+        "ⓞ 윗줄 시작점": "PASS(상자) — 17 · 373 / 343 차 0 · 잉크 왼쪽 1.25 ~ 1.75 · 오른쪽 0.75 ~ 1.25(글꼴 옆 여백 · notes ③) · 누름 48 이상 · 쪽 사이 변화 0",
+        "ⓟ 판 모양": "PASS — 1쪽 · 3쪽 64 × 64 · 원 48 · 1쪽 잉크 최대 14.11 ~ 14.49 ≤ 15 · 3쪽 겹침 8.64% / 10.24% · 틀 가장자리 ≥ 19.2 · 모서리 안쪽 15.6 ~ 16.8"
+      }
+    },
+    "qaOv3": {
+      "resolved": [
+        "qo-06"
+      ],
+      "maintained": [
+        "qo-01",
+        "qo-02",
+        "qo-04"
+      ],
+      "closedAsIntendedMaintained": {
+        "qo-03": "design-rules 24-9",
+        "qo-05": "design-rules 24-9"
+      },
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "qo-07"
+        ]
+      },
+      "open": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1
+      },
+      "page2LineBreakSameAsBefore": true,
+      "criteria": {
+        "ⓐ 그림 틀 y · 높이": "PASS — 세 쪽 (17, 90) · 높이 332(390) / 264(360)",
+        "ⓑ 제목 시작 y": "PASS — 438 / 370 세 쪽 같음",
+        "ⓒ 안내 상자 < 점": "PASS — 안내 상자 (17, 608) 높이 66 → 674 · (17, 567) 높이 66 → 633 · 2회차와 같음",
+        "ⓛ 1쪽 본문 네 줄": "PASS — 네 줄 · 첫 두 줄 같은 두 덩어리 · 둘째 문장 「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」(24-1 그대로)",
+        "ⓞ · ⓟ · ⓓ · ⓕ · ⓖ · ⓗ · ⓜ": "유지 — 해당 영역이 2회차 감사 캡처와 픽셀 단위로 같음(2회차 PASS 값 그대로)"
+      }
     }
   },
   "verdict": "PASS",
-  "notes": "polish-j 2회차 PASS — 위계 5 · 가독성 5 · 밀도 5 · 일관성 5 · 사용성 5 · 라이팅 5 · 미해결 Critical 0 · Major 0 · Minor 0. pj-01 해소(390 · 360 photo-replaced-toast 가 시트 · 어둠 없이 바뀐 사진 + 토스트 한 줄). 다른 사진 캡처 · 어둠 이어 쓰기 코드 회귀 없음. 새 지적 없음. ‖ 코드 해시 1c452400 = 캡처 해시. ‖ 이전 판정은 history/review-polish-j-1.json."
+  "notes": "qa-ov 3회차 PASS — 위계 5 · 가독성 4 · 밀도 5 · 일관성 5 · 사용성 5 · 라이팅 5 · 미해결 Critical 0 · Major 0 · Minor 1(qo-07). ‖ ① qo-06 해소: 1쪽 본문 둘째 문장이 24-1 의 줄과 글자 단위로 같다(두 폭 캡처 · measure 줄 글 · 줄 높이 19 × 4). ② 2쪽 줄 나눔은 이번 변경 전과 같다 — 현재 캡처 onboarding--page-2@{mobile,mobile-min}.png 와 2회차 감사 캡처 qo2--onboarding--page-2@…--audit.png 의 파일 해시가 같다. 24-5 에 비추면 「먹은 메뉴와 / 몇 번 갔는지를」이 목적어 덩어리 가운데 꺾임이라 엄격 기준으로 Minor qo-07 로 올렸다. 지금 문구로는 「-면」 경계를 쓰면 뒤 덩어리 30자가 360 폭에서 넘쳐 3줄이 되므로(빌더 첫 시도에서 확인된 회귀) 코드로는 풀 수 없고 문구 또는 규칙 범위 결정이 필요하다 — 24-5 가 2쪽 본문을 대상으로 적지 않았고 시안 검수에서 대상 밖으로 넘긴 기록이 있어 Major 로 올리지 않았다. ③ 회귀: 세 쪽 × 두 폭 6장을 직접 열었고, 2회차 감사 캡처와 픽셀 비교로 바뀐 곳이 1쪽 본문 셋째 · 넷째 줄 띠뿐임을 확인했다 — qo-01 · qo-02 · qo-04 해소와 qo-03 · qo-05 의도된 결과가 그대로다. ④ 이번 회차 감사 측정은 qo3 · qo3b(현재 해시). 빌더 증거 qo-06b--…--after 의 줄 글 · 높이와 감사 측정이 같다. ⑤ 범위 밖 다른 화면은 TwoLines 가 닿지 않아(사용처 onboarding intro-body 하나) 2회차 판정을 이어 쓴다."
 }

@@ -57,6 +57,8 @@ export function VisitMonths({ visits, onOpen, rail = true, unmatchedBadge, tidPr
         <VStack key={g.key}>
           <MonthHeader iso={g.iso} />
           {g.items.map((v) => {
+            // 이름 자리 갈래 — 식당 있음 · 식당 미정(정해 주길 기다림) · 식당 없이 둔 방문 (23-7)
+            const kind: "named" | "undecided" | "none" = v.placeId ? "named" : v.kept ? "none" : "undecided";
             const hasSeal = !!nthLabel(v) && !!v.placeId;
             const asText = hasSeal && sealMax !== undefined && seals >= sealMax;
             if (hasSeal && !asText) seals += 1;
@@ -64,7 +66,8 @@ export function VisitMonths({ visits, onOpen, rail = true, unmatchedBadge, tidPr
             <VisitCard
               key={v.id}
               testId={`${tidPrefix}-${v.id}`}
-              place={menuTitle ? summaryOf(v) : (v.placeName ?? (v.kept ? t("screens.visit-detail.unmatched-kept.place-name") : t("common.unmatched.title")))}
+              place={menuTitle ? summaryOf(v) : (v.placeName ?? (kind === "none" ? t("screens.home.default.kept-title") : t("common.unmatched.title")))}
+              placeKind={menuTitle ? "named" : kind}
               day={fmtDay(v.at)}
               dow={fmtDow(v.at)}
               summary={menuTitle ? (v.menus.length && v.total !== null ? fmtMoney(v.total) : "") : clue && !v.placeId ? t("screens.home.needs-check.unmatched-clue", { time: v.timeUncertain ? fmtMonthDay(v.at) : fmtTimeBy(v.at, v.timeSource), n: v.photo ? 1 : 0 }) : menuOnly ? (v.menus.length ? v.menus.join(" \u00B7 ") : t("common.menu.none")) : summaryOf(v)}

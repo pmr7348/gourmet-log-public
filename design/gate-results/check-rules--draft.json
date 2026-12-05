@@ -9,8 +9,9 @@
     {
       "label": "G2 승인 뒤 산출물 변경 없음 (artifactsHash)",
       "errors": [
-        "승인 뒤 G2 산출물이 바뀜 (기록 sha256:b1293ad6e428… · 현재 sha256:f500fdffa778…) — 다시 /approve G2",
-        "바뀐 파일: design/02-structure/flows.md — 내용 변경"
+        "승인 뒤 G2 산출물이 바뀜 (기록 sha256:598f6acdf710… · 현재 sha256:1dae671e833a…) — 다시 /approve G2",
+        "바뀐 파일: design/02-structure/screens.json — 내용 변경",
+        "바뀐 파일: design/02-structure/ux-precheck.md — 내용 변경"
       ]
     }
   ],
@@ -29,6 +30,6 @@
       "reason": "시안 검수 전 — ux-auditor /audit preview"
     }
   ],
-  "unverified": 295,
-  "at": "2026-12-05T01:06:18+09:00"
+  "unverified": 318,
+  "at": "2026-12-06T00:07:54+09:00"
 }

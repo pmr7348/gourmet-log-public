@@ -1,14 +1,14 @@
-import { ActionButton, Callout, ContentPlaceholder, Text, VStack } from "@seed-design/react";
+import { ActionButton, ContentPlaceholder, Text, VStack } from "@seed-design/react";
 import { useEffect, useRef, useState } from "react";
 import { CameraViewfinder } from "../../components/custom/CameraViewfinder/index.tsx";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
+import { PrivacyNote } from "../../components/custom/PrivacyNote/index.tsx";
 import { ShutterButton } from "../../components/custom/ShutterButton/index.tsx";
 import { grabFrame, openCamera, stopStream } from "../../lib/camera.ts";
 import type { CameraMock, CameraWhy } from "../../lib/camera.ts";
 import { t } from "../../lib/content.ts";
 import { goBack, navigate } from "../../lib/router.tsx";
 import { pickFiles, preparePicked } from "../../lib/upload.ts";
-import { Sentences } from "../../ui/Copy.tsx";
 import { Frame } from "../../ui/Frame.tsx";
 import { Ico, svgs } from "../../ui/icons.tsx";
 import { ocrImageOf } from "../../lib/receiptOcr.ts";
@@ -35,15 +35,7 @@ const BodyNotice = () => (
   </div>
 );
 
-const Notice = () => (
-  <Callout.Root tone="neutral" data-testid="receipt-ocr-notice" style={{ borderRadius: "var(--seed-radius-r3)" }}>
-    <Callout.Content>
-      <Callout.Description className="copy note-t3">
-        <Sentences text={t(`${rk}.default.receipt-ocr-notice`)} />
-      </Callout.Description>
-    </Callout.Content>
-  </Callout.Root>
-);
+const Notice = () => <PrivacyNote form="box" testId="receipt-ocr-notice" summaryKey={`${rk}.default.receipt-ocr-notice`} toggleKey={`${rk}.default.privacy-detail-toggle`} detailKey={`${rk}.default.privacy-detail`} />;
 
 /** camera-starting · camera — 촬영 화면 (앱에서 유일한 어두운 화면) */
 export function CameraStep({ id, mock }: { id?: string; mock?: CameraMock }) {

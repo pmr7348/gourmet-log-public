@@ -193,13 +193,9 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
 
       {/* 제목 묶음 — 배지 · 상호 · 일시 · (평가) */}
       <VStack gap="x2" paddingX="spacingX.globalGutter" style={{ paddingTop: "var(--seed-dimension-x5)" }}>
-        {!kept ? (
+        {!unmatched ? (
           <HStack gap="x2" align="center" wrap>
-            {unmatched ? (
-              <Badge variant="weak" tone="neutral" size="medium" className="nowrap">
-                {t(`${k}.unmatched.unmatched-badge`)}
-              </Badge>
-            ) : auto ? (
+            {auto ? (
               <Badge variant="weak" tone="neutral" size="medium" className="nowrap" data-testid="auto-badge">
                 {t(`${k}.auto-decided.auto-badge`)}
               </Badge>

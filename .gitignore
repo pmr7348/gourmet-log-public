@@ -23,7 +23,6 @@ x/
 # 수퍼베이스 CLI 임시 파일
 supabase/.temp
 
-# 비밀 키 파일은 절대 올리지 않는다
-.env
-.env.*
-!.env.example
+# QA 이전 → 이후 캡처 — 검수 캡처와 같이 내 컴퓨터에만 둔다
+design/qa/**/*.png
+design/04-build/checks/**/*.png

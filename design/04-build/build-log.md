@@ -1433,3 +1433,190 @@
 - 변경 파일: src/screens/visit-detail/PhotoArea.tsx (replaceWait 상태 · 바꾸기 대기 중 시트 밖 photo-sample-pick 을 그리지 않음)
 - 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS 9/9 · 코드 해시 sha256:1c452400ae249037f8367dc1f36eb28ef86d67ee09779aba7fad41ecdc0ae418
 - 재작업: 0
+
+## 라운드 · 2026-12-05 · QA 묶음 A(온보딩 이해·예측) + G(말 통일) 구현
+- 화면: onboarding · home · nearby · map · settings · scan · receipt · register-confirm · revisit-notification · place-detail · visit-detail 변경 · 화면×필수 상태 115칸(routes.json 115줄 그대로 — 픽스처·조작은 줄이 아님) · Custom 3개 새로 구현(PickedPhotoBundle · NumberedSteps · PrivacyNote) + 변경 5개(PageDots 눌림 단추화 · ShareCard size full|mini · VisitCard placeKind · NotificationPreview 도장 줄 · LocationNotice→PrivacyNote 래핑)
+- 설치: 없음
+- 구현: 온보딩 3쪽(정체 줄 · 도장 풀이 · 공유 카드 축소판 · 사진 묶음 · 3단계 목록 · 여러 장 본문 줄) · 쪽 이동(밀기 손 따라감 · 1/4 너비 또는 0.5px/ms · 가장자리 저항 · reduced motion · 점 48 단추 · 이전 · ?page= 1부터 · ?state 우선) · 「나중에 할게요」 통일 · 홈 제목 「기록함」+부제 · home.empty 한 줄/사진 안내 + 360×800 그림 접기(첫 실행은 3단계 줄을 접지 않음) · 식당 미정 태그/흐린 이름/식당 없음 · 근처 진입 숨김(보관 방문만 있을 때) · no-places 분기 · map.error 「기록함 보기」 · PrivacyNote(receipt 3곳 · register-confirm) · 설정 위치 태그 4종 · 재방문 알림 도장 줄 · scan done 문구(content만)
+- 새 보조: `/api/share-sample`(온보딩 2쪽 샘플 · p-eulji 정적 기록 재사용) · account `firstRun` · fx=kept-only|with-kept|no-places-one|no-places-mixed|location-granted|prompt|blocked|unknown
+- 증거(23-12 · measure · 390/360):
+  - 1쪽: evidence/ag-a--onboarding--default@mobile[-min]--after.json — 그림 356×429 / 326×339 · 점 단추 48×48 간격 4 · 이전 56×48 · 나중에 116.9×48 · 본문 아래~점 빈 높이 4px(≤12%) · 주 버튼 아래 끝 788 / 744
+  - 2쪽: ag-b--onboarding--page-2@… — 카드 307.2×384 / 294×367.5(4:5) 잘림 없음
+  - 3쪽: ag-c--onboarding--page-3@… — 주 버튼 아래 끝 788 / 744(첫 화면 안) · 글 영역 스크롤 여유 360에서 29px(≤ x10 규칙 한도 안 — 안전 안내 상자 일부가 처음엔 가려질 수 있음)
+  - 밀기: evidence/ag-swipe--onboarding@390.json · @360.json · @390-reduced.json · @360-reduced.json (실제 입력 · 전부 PASS)
+  - 조건·조작: evidence/ag-fx--summary.json (390/360 · 가로 넘침 0 · 말줄임 잘림 0 · 개인정보 펼침 토글 57×48) · 캡처 checks/ag/fx/*.png (홈 보관만/보관 포함 · 건너뛴 빈 홈 2종 · no-places one/many/mixed · 설정 위치 4종 · 개인정보 펼침 2곳)
+- 검사 때문에 바꾼 값:
+  - intro.css `--tile` `--shift` `--rot` 지역 변수 → 식 직접 쓰기 (lint-tokens: var(--…) 가 SEED 토큰·프로젝트 변수에 없음)
+  - ShareCard `width: "100%"` 인라인 → `.share-full` 클래스 (lint-code-copy: 백분율)
+  - Camera.tsx 안 쓰는 import Callout · Sentences 삭제 (tsc TS6133)
+  - JSX `alt=""` → `alt={""}` (eslint no-restricted-syntax · 장식 그림)
+  - 설정 위치 태그 SEED Badge max-width 120px 인라인 해제(maxWidth none) — 「허용 안 함 · …」 잘림 방지
+- 명세와 다르게 둔 점: 위치 줄 높이는 기존 x16 유지 · 부제 로딩 자리는 nbsp 자리표시
+- 반송·질문:
+  - ux-writer: screens.revisit-notification.default 「지난 방문 {날짜}」 날짜 줄 키 없음 → 알림 미리보기에 날짜 줄 미표시(NotificationPreview `lastVisitLine` prop 은 준비됨)
+  - ux-writer: screens.scan.default 사진 묶음 그림 대체 글 키 없음 → 지금은 장식 처리(aria-hidden)
+  - ux-writer(참고): 3쪽 permission-note 취지가 3단계 ① 과 겹침
+- 자체 확인(참고): 건너뛴 빈 홈 360×800 · 설정 blocked 360 캡처에서 그림 접힘 · 태그 한 줄 확인
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(115/115 · 겹침 91/91) · capture PASS 9/9 (412장 · 겹침 182/182 · 코드 해시 sha256:932d65de39eb6bb0000aa284c77d16dff02e824d8f9db0cff3cedb9b821612a1)
+- 재작업: 2 (lint-tokens · lint-code-copy 첫 FAIL 후 수정)
+
+## 라운드 · 2026-12-05 · qa-ag 2 (fix-list qa-ag 1 · ag-01 ~ ag-07 · design-rules 23-14 ① ~ ⑥ · 23-12 ⓝ~ⓡ)
+- 화면: onboarding · revisit-notification · visit-detail · scan · nearby · register-confirm · place-detail(공유 카드) 변경 · 화면×필수 상태 115칸(routes.json 115줄 그대로) · Custom 변경 3개(ShareCard 간격 · PrivacyNote 줄형 색 · PlaceRow 이유 줄) · 새 Custom 0개
+- 설치: 없음
+- fix-list: ag-01 → 수정(① 3쪽 permission-purpose 제거) · ag-02 → 수정(② lastVisitLine 세 상태 연결) · ag-03 → 수정(③ 숫자 틈 0) · ag-04 → 수정(④ unmatched 계열 꼬리표 제거) · ag-05 → 수정(⑤ scan role=img + alt) · ag-06 → 수정(⑥ nearby 이유 항목 단위 + 다음 줄) · ag-07 → 수정(⑦ 줄형 요약 색)
+- 증거(수정 전 = 검수 때 잰 evidence/qa-a*--audit.json · 이번 라운드는 고친 뒤 잰 after 와 보조 확인 값):
+  - ⓝ ag-01: evidence/ag2-n--onboarding--page-3@mobile-min--after.json · @mobile--after.json · evidence/ag2-checks--n-onboarding-page-3-scroll.json — 360×800 글 영역 아랫면 636 = 안심 상자 아랫면 636(전 665 · 29 가려짐) · 글 영역 scrollHeight 418 = clientHeight 418 → 스크롤 0 · 390×844 도 391 = 391. 그림 칸 높이 162(한계 x16×2.5=160 위 · 줄임 한계 x16×2 여유 순서 쓰지 않음) · permission-purpose 요소 0 · 간격 토큰 그대로
+  - ⓞ ag-03: evidence/ag2-o--onboarding--page-2@{mobile|mobile-min}--after.json · evidence/ag2-o--place-detail--default--share-card@{mobile|mobile-min}--after.json · evidence/ag2-checks--o-share-card-number-gap.json — 숫자 오른쪽 끝 ~ 「번」 왼쪽 틈 4 → 0(mini · full · 390 · 360 네 곳 모두 boxGap 0 · flex gap 4px → 0px)
+  - ⓟ ag-04: evidence/ag2-p--visit-detail--unmatched@…--after.json · ag2-p--visit-detail--unmatched-first-saved@…--after.json · evidence/ag2-checks--p-unmatched-badge.json — unmatched · unmatched-first-saved · unmatched-kept 꼬리표 개수 0(전 1) · 사진 → 제목 간격 20(= x5 · kept 와 같음 · default 는 꼬리표 때문에 48)
+  - ⓠ ag-06: evidence/ag2-q--nearby--default@{mobile|mobile-min}--after.json · evidence/ag2-checks--q-nearby-reasons.json — 반쪽 글자(칸 밖으로 나간 이유 항목) 0 · 360 수제비(수제비 이유 첫 항목이 셋째 줄에 안 들어감)는 넷째 줄로 내려감(시작선 85 = 메뉴 줄과 같음 · 행 높이 96 → 118) · 390 은 셋째 줄 그대로 · 이유 없는 행 높이 96 그대로
+  - ⓡ ag-07: evidence/ag2-r--register-confirm--default@…--after.json · evidence/ag2-checks--s-line-privacy-and-scan-alt.json — 줄형 요약 글자색 rgb(107,101,91) → rgb(34,32,28)(fg-neutral) · 펼친 본문 rgb(34,32,28) 400 그대로(요약 ≥ 본문)
+  - ag-02: evidence/ag2-r2--revisit-notification--{default|unrated|rated}@{mobile|mobile-min}--after.json · evidence/ag2-checks--r-notification-last-visit.json — 날짜 줄 존재(세 상태 · 390 · 360) · 도장 묶음 폭 56(도장 x12 + 사진 위 판 안쪽 여백 x1 × 2 · 도장 뒤 판 포함) · 도장 ~ 글 틈 12(x3) · 도장 중심 y = 줄 중심 y(같은 가운데선) · 14px 500(t4Medium)
+  - ag-05: evidence/ag2-checks--s-line-privacy-and-scan-alt.json — scan 그림 role=img · aria-label 있음(전 aria-hidden)
+- 같은 원인: ag-03 → 한 부품(ShareCard) 두 크기라 같이 고침 · 함께 고침: onboarding.page-2 · place-detail.default.share-card · 목록만: 없음(찾은 방법: `gap:` + baseline 인 flex Grep) / ag-04 → 꼬리표를 세우던 분기가 visit-detail Reader 한 곳 · 기록함 카드 꼬리표는 규칙상 유지 / ag-06 → PlaceRow 가 쓰이는 nearby · register-confirm · States 중 reasons 는 nearby 만 넘김 · 함께 고침: nearby 세 목록(default · no-location · no-coords) 한 컴포넌트 / ag-07 → PrivacyNote 줄형은 register-confirm · LocationNotice 계열 한 부품
+- 검사 때문에 바꾼 값:
+  - PlaceRow 말줄임 「…」 JSX 문자열 → CSS `.place-row__more::after` (eslint react/jsx-no-literals)
+  - PlaceRow 이유 개수 `matchMedia("(min-width: 390px)")` → CSS 변수 `--place-reason-limit`(1 · 390 이상 2)을 읽음 (lint-tokens: 크기 직접값 "390px")
+- 구현 메모: PlaceRow 이유 줄은 `useReasonFit`(숨은 복사본으로 항목 · 점 · 말줄임 폭을 재 셋째 줄 남은 폭에 항목 단위로 맞춤 → 첫 이유 + 말줄임도 안 들어가면 이유 전체를 넷째 줄로). 첫 이유는 들어가나 말줄임이 안 들어가는 경우도 넷째 줄로 보낸다(빠진 이유가 있다는 표시를 잃지 않으려고 — 규칙 문구가 이 경우를 따로 말하지 않아 이렇게 해석, 다르면 알려 주세요)
+- 반송·질문: 없음 (`visit-detail.{unmatched · unmatched-first-saved}.unmatched-badge` 키는 어느 화면도 안 써서 ux-writer 가 삭제 여부 결정)
+- 자체 확인(참고): 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 9/9 (412장 · 겹침 182/182 · 코드 해시 sha256:fea3df45fb4b2f3836df53a1e776e434804ae158995dd6f6171b6daf91a15ecb)
+- 재작업: 2 (eslint · lint-tokens 첫 FAIL 후 수정)
+
+## 라운드 · 2026-12-05 · qa-ag 3 (review.json ag-08 Minor · design-rules 23-14 ⑦ · 23-12 ⓜ)
+- 화면: 14개(변경 화면 revisit-notification 1개) · 화면×필수 상태 그대로(routes.json 줄 수 변화 없음) · Custom 0개 새로 구현(NotificationPreview 1개 수정)
+- 설치: 없음
+- fix-list: ag-08 → 수정 (rules-builder 가 23-14 ⑦ 로 정한 대로 · 반송 없음)
+- 바꾼 파일: src/components/custom/NotificationPreview/index.tsx — 사진 위 `.scrim`(카드 전체 · 아래→위 alpha-900/500/300/투명) 제거 → 글 묶음에 붙은 스크림으로 교체. 묶음 안쪽 윗 여백 x10 을 더하고(아래 기준 배치라 도장 · 날짜 · 가게 이름 · 문장 위치는 그대로) 그 여백 전체에 걸쳐 위→아래로 투명 0 → alpha-300(x6) → alpha-800(x14) → alpha-900(100%). 스크림 윗면 = 도장 묶음 윗면보다 x10 위(규칙 ≥ x4) · 도장 묶음은 300 ~ 900 구간 안 · 글자 뒤는 800 이상. 새 토큰 · 새 판 · 글자 그림자 없음. 사진 없는 카드는 스크림 없음(해당 없음). `.scrim` 공용 클래스(ShareCard 가 씀)는 건드리지 않음
+- 증거(밝은 사진 픽스처 — 사진 면을 rgb(255,255,255) · rgb(238,236,230) 로 바꿔 끼우고 날짜 글자를 투명으로 해 글자 상자 안 배경 픽셀 전체에서 가장 밝은 지점 대비):
+  - 전: evidence/ag3-bright-fixture-contrast--before.json — 최솟값 1.24:1 (흰 사진 390 default 가장 밝은 지점 rgb(224,224,224) 1.3:1)
+  - 후: evidence/ag3-bright-fixture-contrast.json — 3상태 × 390 · 360 × 두 픽스처 12칸 최솟값 6.68:1 (가장 밝은 지점 rgb(91,91,91) · 글자색 ink · 기준 4.5 이상) · 확인 스크립트 design/04-build/checks/ag3/bright.mjs (가장 밝은 지점 = 최댓값 기준 · 앞 · 가운데 · 끝 표본도 json 에 있음)
+  - 배치 불변(measure): evidence/ag3-a8--revisit-notification--{default|unrated|rated}@{mobile|mobile-min}--after.json — 날짜 줄 119×19 · y 379.1(수정 전 감사 측정 ag2-a1 과 같음) · 카드 한 변 356(390) · 326(360) 그대로
+- 같은 원인: 없음 (찾은 방법: `scrim` Grep — 다른 쓰임은 ShareCard 공용 클래스 하나뿐이고 흰 글자 날짜 줄이 없는 곳)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음. content.json `visit-detail.unmatched.unmatched-badge` · `unmatched-first-saved.unmatched-badge` 두 키는 src 어디서도 참조하지 않음 확인(Grep `unmatched-badge` — 남은 참조는 `screens.home.default.unmatched-badge` 하나뿐이고 그 키는 content.json 에 있음)
+- 자체 확인(참고): 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (412장 · 코드 해시 sha256:499df779b04f9e84129bee7839ad887e67d1113d501a6cadbc3f7ffab71a8b3d)
+- 재작업: 0
+
+## 라운드 · 2026-12-05 · qa-ag 4 (review.json ag-09 Minor · design-rules 23-14 ⑦ "이 줄이 이긴다")
+- 화면: 14개(변경 화면 revisit-notification 1개) · 화면×필수 상태 그대로 · Custom 0개 새로 구현(NotificationPreview 1개 수정)
+- 설치: 없음
+- fix-list: ag-09 → 구현 완료, 단 규칙 ㉲(카드 가운데 높이 밝기 ≥ 앞 회차) 미충족 → rules-builder 확인 요청
+- 바꾼 파일: src/components/custom/NotificationPreview/index.tsx — 글 묶음 paddingTop x10 → calc(x16 + x4) · 스크림 gradient `transparent 0 · alpha-300 x4 · alpha-900 calc(x16*2) · alpha-900 100%`(alpha-800 삭제)
+- 증거(밝은 흰 픽스처 · 12칸 = 상태 3 × 390·360 × 픽스처 2, 도구 checks/ag4/bright.mjs): evidence/ag4-bright--before.json → evidence/ag4-bright--after.json
+  - 날짜 줄 대비(23-12 ⓜ): 최솟값 6.68:1 → 7.22:1 (가장 밝은 지점 rgb(91,91,91) → rgb(86,86,86)) · 기준 4.5 충족
+  - ㉮ 스크림 위쪽 밝기 차: 흰 픽스처 0.76%(앞 회차와 같음) ≤ 1% 충족. rim 픽스처 6.75% 는 앞 회차에도 같은 값(스크림 위쪽 카드 윗부분 요소 · 스크림과 무관)
+  - ㉯ 이웃 1px 변화 최대: 1.9% → 0.79% (≤ 1.0% 충족)
+  - ㉰ 8줄 창 최대: 14.52% → 5.53% (≤ 7% 충족)
+  - ㉱ 한 줄 이상 0 이었다가 튐: 없음(㉯ 최댓값 0.79%)
+  - ㉲ 아래 끝 가려짐: 앞 회차 20.2~20.3% 밝기 → 18.6%(alpha-900 정지 구간 · 규칙 설계값 0.184 와 일치)
+  - ㉲ 카드 가운데 높이 밝기: **미충족** — 390 default 36.5 → 37.9(충족) · 390 unrated 64.8 → 50.8 · 390 rated 100.8 → 81.2 · 360 default 34.9 → 27.9 · 360 rated 96.8 → 67.8 (360 unrated 37.6 → 40.6 충족). 스크림 윗면이 x10 만큼 위로 올라가 카드 가운데가 스크림 안으로 들어오는 상태(unrated · rated)에서는 구조상 밝아질 수 없다
+  - 배치 불변: 날짜 줄 상자 · 카드 크기 12칸 모두 전 = 후 (ag4-bright 두 json 의 textBox · cardH)
+  - 대안 시도: 규칙 대안 `alpha-900 정지점 x28` 은 SEED 에 `--seed-dimension-x28` 토큰이 없어 gradient 가 무효가 되고(전체 안 가려짐) 더 짙어지는 방향이라 ㉲ 를 더 못 맞춘다 → 쓰지 않고 x32 유지. 그 측정 파일은 삭제
+- 같은 원인: 없음 (NotificationPreview 외 사진 위 스크림 gradient 사용처 없음)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: rules-builder: 23-14 ⑦ ㉲ 「가운데 높이 ≥ 앞 회차」는 스크림이 x10 → x20 으로 길어지면 unrated · rated 에서 성립할 수 없음(위 수치). ㉲ 기준 완화 또는 스크림 길이 재결정 필요. 대안 x28 은 토큰 없음
+- 자체 확인(참고): 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 9/9 (코드 해시 sha256:5948b468e4b5807d8ccd49f9ea1a5f13fec58184e3483b83454acffad0cadb0d)
+- 재작업: 0
+
+## 라운드 · 2026-12-05 · qa-ag 4 측정 확인 (코드 변경 없음)
+- 화면: 변경 없음 · Custom 변경 없음 · 설치: 없음
+- 측정: `design/04-build/checks/ag4/bright.mjs` 에 `upperHalfAvgPct`(카드 윗면 ~ 카드 높이 절반 줄별 밝기 평균 ÷ 사진 바탕 밝기, 오른쪽 가장자리 x4 표본) 추가 · 같은 12칸(상태 3 × 390·360 × 흰색·베이지) 재측정 → `evidence/ag4-bright--after.json` (앞 판은 `ag4-bright--after--r1.json` 보존)
+- ㉲: 아래 끝 줄 17.2~18.6 (앞 회차와 같음) · 위쪽 절반 평균 최저 71.1%(360 rim default) ≥ 70% 충족. 날짜 줄 대비 최저 7.22
+- 참고: 베이지(rim) 칸 ㉮ aboveDiffPct 6.75 는 앞 판(r1)과 동일한 값 — 이번 변경으로 달라진 것 아님
+- 검사 때문에 바꾼 값: 없음 · 반송: 없음 · 대안 정지점(calc x16+x12) 쓰지 않음
+- 게이트: 코드 변경 없음 → tsc/build/lint/capture 재실행 안 함 · 현재 캡처 해시 sha256:5948b468… = code-hash.mjs 결과(일치)
+
+## 라운드 · 2026-12-05 · qa-ov 「온보딩 시각 리듬」 (design-rules 24-1~24-7 · 처음 구현)
+- 화면: 변경 화면 onboarding(세 쪽) · scan.default(같은 부품) · 화면×필수 상태 그대로(routes.json 115줄) · Custom 0개 새로 구현(NumberedSteps · ShareCard mini · PickedPhotoBundle 3개 수정)
+- 설치: 없음
+- 바꾼 파일: src/screens/onboarding/index.tsx · src/styles/intro.css · src/components/custom/{NumberedSteps,ShareCard,PickedPhotoBundle}/index.tsx · src/ui/Copy.tsx(Chunks · TwoLines 추가) · src/ui/Frame.tsx(dataFirst 속성 추가 — `.onb-frame[data-first]` 로 윗줄 · 슬롯 투명도 교체) · 문구 키 새로 짓지 않음(onboarding-multi-note 참조 코드에서 제거)
+- 증거(measure · 360×800 `@mobile-min` · 390×844 `@mobile`): evidence/ov-p1--onboarding--default@{mobile,mobile-min}--after.json · ov-p2--onboarding--page-2@… · ov-p3--onboarding--page-3@… · ov-scan--scan--default@…
+  - 보충(줄 수 · 줄 끝 · 가시성은 measure 가 못 재서 임시 Playwright 스크립트로 잼): evidence/ov-extra--onboarding.json
+  - ⓐ 틀 y · 높이(세 쪽 같음): 360 y90 · 264 / 390 y90 · 332 · ⓑ 제목 시작 y: 360 370 / 390 438 (세 쪽 같음)
+  - ⓒ 3쪽 안내 상자 아래 끝 < 쪽 점 위: 360 633 < 660 (27) / 390 674 < 704 (30) · 글 영역 스크롤 0(scrollHeight = clientHeight)
+  - ⓓ 2쪽 카드: 360 185.6×232 · 390 240×300 · 틀 안 위아래 16 · 숫자 22px(t8) · 식당 이름 16px(t5) · 메뉴 12px · 마지막 방문 · 평가 11px 두 줄(h 15+15)
+  - ⓔ 3쪽 단계 행 높이 24 · 24 · 39 · 설명 시작선 x149.9 세 행 같음 · ③ 두 줄(「한 장은 바로,」 / 「여러 장은 나중에 식당을 정해요」) · 목록 높이 111
+  - ⓕ 슬롯 높이 34(세 쪽 같음) · 윗줄 ↔ 정의 글 간격 0 < 16 · ⓖ 시작선 x17(틀 · 제목 · 번호 원 · 안내 상자) · ⓗ 제목 20px > 앱 이름 16px
+  - ⓘ 숨은 쪽 표시: visibility hidden · opacity 0 — 1쪽 「이전」 포커스 불가(focus 후 activeElement ≠) · 2쪽 identity · 정의 줄 hidden
+  - ⓙ 1쪽 사진 상자 294×232 / 324×300 · 도장 판 오른쪽 · 아래 틀 기준 32 · 3쪽 체크 판 오른쪽 · 아래 틀 기준 32 (같음) · 2쪽 카드 위아래 · 좌우 틀 안 x4 이상
+  - ⓚ 안내 상자 테두리 0px · 면 rgb(244,241,234) · 모서리 12px
+  - ⓛ 1쪽 본문 네 줄: intro-body 두 줄 오른쪽 끝 360 · 390 모두 185.8 · 185.8(줄 길이 차 0) · stamp-explain 157.8 · 232.7(「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」, 360 · 390 같음)
+  - ⓜ 3쪽 묶음 기운 모서리: 360 좌 34.4 ≥ 33 · 우 325.6 ≤ 327 / 390 좌 36 ≥ 33 · 우 354.1 ≤ 357 (판 안쪽 x4 안) · 체크 판이 오른쪽 사진 상자와 겹침
+  - 흐린 설명 글자 대비(글자↔면): 정의 줄 · 1쪽 본문 · 3쪽 단계 설명 5.68:1 (기준 4.5 충족) · 안내 상자 글 14.42:1 · 도장 판 글 5.66:1
+- 같은 부품 scan.default: 같은 판 면 · 체크 색 · 한 줄 단계 행 적용 확인(evidence/ov-scan--scan--default@mobile-min--after.png · 단계 이름 칸 같은 너비 · ③ 두 줄 · 묶음 w 88)
+- 검사 때문에 바꾼 값: src/styles/intro.css — CSS 로컬 변수 `--onb-rhythm` · `--onb-art-h` · `--bundle-w` → 같은 값 직접 식(`var(--seed-dimension-x4)` · `calc(x16×4+x2)`/`calc(x16×5+x3)` 미디어 쿼리 · `min(40cqw, calc((100cqh − x8) / 1.45))`) · 이유: lint-tokens "var(--…) 참조가 SEED 토큰 목록 · 프로젝트 변수에 있음" FAIL 6줄 · 값 · 설계 의도는 그대로(시안과 같은 수치)
+- 반송·질문: rules-builder — ① seed-map.json: onboarding.default · page-2 · page-3 요소 갱신(윗줄 identity 아이콘 + onboarding-identity-name 요소 추가 · onboarding-identity 가 슬롯으로 · `onboarding-multi-note`(375행 contentKey `screens.onboarding.page-3.onboarding-multi-note`) 요소 삭제 · prev-page 가 모든 쪽 윗줄에 겹쳐 있음 · SealStamp size x16 → x12 · 판 면 --op-brand-weak) ② custom-registry.json: NumberedSteps(3열 한 줄 행) · PickedPhotoBundle(3:4 · 체크 색 · 위치) · ShareCard mini(글 크기 · 두 줄 덩어리 · 칩 로고 x6 · 전체 축소) 명세 갱신 ③ visual-spec.json: 온보딩 세 쪽 간격 · 틀 높이 갱신 — 세 파일은 편집 범위 밖이라 고치지 않음
+- scan.default 관찰(Minor · 반송 아님): 틀 높이 160 이라 묶음 w 88 로 판(가로 약 326)에 비해 작게 가운데 앉고, 체크 판(56)이 오른쪽 사진의 큰 부분을 덮는다. 규칙 24-2 의 예상(가로 약 197)과 같은 모양이라 규칙대로 두었다 — 어색하다고 보면 rules-builder 가 scan 전용 틀 높이 · 체크 판 크기를 정할 일
+- 자체 확인(참고): 세 쪽 + scan 캡처를 눈으로 봤을 때 시안과 같은 모양(분홍 판 · 한 줄 단계 행 · 윗줄 하나) — 완료 근거 아님
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS 7/7 · lint-code-copy PASS · check-coverage PASS 8/8 · capture PASS 9/9 (412장 · 코드 해시 sha256:51db3b4d9e11604c4dddf18e464c9afda5f44e603418e5b1194a18747ca5192c)
+- 재작업: 1 (lint-tokens 로컬 변수 FAIL → 직접 식으로 교체)
+
+## 라운드 · 2026-12-05 · qa-ov 후속 (24-8 scan 전용 체크 판)
+- 화면: scan.default 한 곳만 · 새 Custom 없음 · 설치 없음
+- 바꾼 파일: src/styles/intro.css (`.onb-stage--compact` 일 때만 판 padding x1_5 · 체크 원 x7 · 아이콘 x4 · 판 위치 오른쪽 x14 · 아래 x4). 온보딩 `.onb-stage--bundle` 값은 그대로
+- 증거(measure): evidence/ov-scan2--scan--default@{mobile,mobile-min}--after.json (+png). 온보딩 재확인 evidence/ov-p3--onboarding--page-3@{mobile,mobile-min}--after.json → 판 56 · 체크 원 40 · 아이콘 24 (변화 없음)
+- ⓝ 측정(390 / 360): ① 판 지름 40 / 40 · ② 겹침 2.4% / 7.9% (기준 ≤12%) · ③ 판 중심이 오른쪽 사진 안: 390 아니오 / 360 예 · ④ 틀 오른쪽 56 · 아래 16 (≥x4) 양쪽 · ⑤ 체크 원 · 아이콘 · 판 중심 일치(297,196 / 267,188)
+- 위치 조정: 오른쪽 x12 → x14 (24-8 허용 ±x2 안). 이유: x12 에서는 360 · 390 모두 판 중심이 사진 밖(390 약 22px · 360 약 7px). x14 에서 360 은 통과, 390 은 중심이 사진 가장자리에서 약 14px 밖. 틀 오른쪽 기준 고정 위치로는 두 폭을 모두 만족하지 못함(390 은 x16 이상 필요 — 허용 범위 밖) → rules-builder 판단 요청
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS · 코드 해시 sha256:67807ee7cb4f…(캡처 412장 · 증거 해시와 같음)
+
+## 라운드 · 2026-12-05 · qa-ov 24-8 반영 (scan 체크 판 — 오른쪽 사진 모서리 기준)
+- 화면: scan.default 한 곳 · 화면×필수 상태 그대로 · 새 Custom 없음 · 설치 없음
+- 바꾼 파일: src/styles/intro.css 한 곳 — `.onb-stage--compact.onb-stage--bundle > .onb-plate` 를 `right:auto; bottom:auto; left: calc(50% + W*0.98 − x3); top: calc(50% + W*0.71 − x3); transform: translate(-50%,-50%)` 로 교체(W = `min(40cqw, calc((100cqh − x8) / 1.45))` 직접 식 · 판 padding x1_5 · 체크 원 x7 · 아이콘 x4 그대로). 이전 값(오른쪽 x14 · 아래 x4 틀 기준) 폐기. 온보딩 `.onb-stage--bundle` 값 · 구조(tsx) 변경 없음
+- 증거(measure): evidence/ov-scan3--scan--default@{mobile,mobile-min}--after.json (+png) · ②③④⑤ 계산 보충(측정 json 에서 6° 기울어진 사진 기하로 계산): evidence/ov-scan3--calc.json
+- ⓝ 측정(390 / 360, 두 폭 값 같음 — W 88.28):
+  - ① 판 지름 40×40 / 40×40
+  - ② 판 ↔ 오른쪽 사진 겹침 1035.6px² = 사진 면적의 9.97% / 9.97% (기준 ≤12%)
+  - ③ 판 중심(269.5,202.7 / 254.5,194.7)이 사진 상자 안 · 사진 오른쪽 가장자리에서 13.04 · 아래 가장자리에서 11.19 안쪽(≥x2=8) · 사진 모서리(281.3,215.19 / 266.3,207.19)에서 가로 −11.8 · 세로 −12.49(목표 x3=12)
+  - ④ 판 아래 → 틀 아래 9.3 / 9.3 (≥x2=8) · 판 오른쪽 → 틀 오른쪽 83.5 / 68.5
+  - ⑤ 체크 원 · 아이콘 · 판 가운데 차이 0 · 0 (양쪽)
+- 온보딩 회귀(ⓐ~ⓜ): evidence/ov-reg--onboarding--{default,page-2,page-3}@{mobile,mobile-min}--after.json 을 앞 라운드 ov-p1/p2/p3 와 요소 58개 대조 — 위치 · 크기 · 글자 크기 · 글자색 · 배경색 차이 0개(3쪽 판 56 · 체크 원 40 · 아이콘 24 포함)
+- 검사 때문에 바꾼 값: 없음 · 반송·질문: 없음 (위치 값 조정 없이 규칙 식 그대로 통과 — x3 ±x1 조정 안 씀)
+- 자체 확인(참고): 규칙 식 그대로 쓴 결과 두 폭 모두 판이 사진 모서리 안쪽에 같은 모양으로 앉음 — 완료 근거 아님
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 9/9 (412장 · 코드 해시 sha256:1d6e7608bdc719b14315dba0c49ec0b3c74ad8e686ef41a2ca67815dced18527)
+- 재작업: 0
+
+## 라운드 · 2026-12-06 · qa-ov 2라운드 (qo-01 · qo-02 · qo-04) — 중단 보고 (ⓟ 두 건 미충족 · 캡처 안 함)
+- 화면: 온보딩 3쪽 수정 · SealStamp `stack="inside"` 추가 · PickedPhotoBundle 체크 x12/x7
+- 설치: 없음
+- 구현: intro.css `.onb-top` padding-inline gutter · `.onb-identity` margin 제거 · `.onb-top .onb-top__prev/__skip` margin-left/right −x3_5 (SEED `.seed-action-button` 이 물리 margin 을 0 으로 써서 logical margin·낮은 특이도로는 안 먹음 → 물리 속성 + `.onb-top` 특이도) · `.onb-plate` 64×64 · scan compact 는 `width/height:auto` 로 40 유지 · `stamp-explain` 렌더 삭제(Chunks import 제거) · `intro-body` 를 `(?<=[.?!])\s+` 로 나눠 문장마다 TwoLines
+- 증거: evidence/qo-r2--onboarding--{default,page-2,page-3}@{mobile,mobile-min}--after.json (+png). ⓞ 잉크 x(픽셀): 세 쪽 왼쪽 17(1쪽 아이콘)·18(2·3쪽 「이전」 글자 첫 획) · 오른쪽 372.5(390)·342.5(360) / 틀 17~373 · 17~343. 버튼 누름 영역 56×48(이전)·116.9×48(나중에), 윗줄 높이 56
+- 검사 때문에 바꾼 값: SealStamp inside 「번째」 t1Bold → t1Medium (design-rules 24-9 맞지 않을 때 1단계). 그래도 ⓟ 미충족
+- 반송·질문(사용자 결정 필요): ① 1쪽 「번째」 글자 잉크 반지름 17.43 > 점선 원 안쪽 17 (t1Bold 도 비슷) — 규칙은 「번째」 원 밖(세로형 유지) 대안을 묻도록 정함 ② 360×800 3쪽 판 ∩ 오른쪽 사진 15.08% (> 12%) · 390 은 6.31%
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage FAIL(G3 승인 뒤 design-rules.md 내용 변경 — 재승인 필요) · capture 안 함
+
+## 라운드 · 2026-12-06 · qa-ov 2라운드 마무리 (24-9 재확정 반영)
+- 화면: 온보딩 1쪽 도장 · 3쪽 체크 판 수정 · SealStamp `stack="inside"` 값 변경
+- 설치: 없음
+- 구현: SealStamp inside — 숫자 t4Bold · 「번째」 t1Bold(t1Medium 되돌림) · 간격 0 · 묶음 translateY(−x0_5). intro.css `.onb-stage--bundle > .onb-plate` — 사진 모서리 식(left `50% + W×0.98 − x4` · top `50% + W×0.71 − x4` · translate(−50%,−50%)). scan compact 규칙은 그대로
+- 측정(ⓟ · 스크립트 scratchpad seal.mjs · ov.mjs — 증거 파일 아님, 값만 기록):
+  - 1쪽 잉크 최대 반지름(점선 원 중심 기준): 390 · 360 모두 14.55 ≤ 15. 숫자는 1자리(「3번째」)만 측정 — fixture 에 2자리 없음(계산상 약 14.8)
+  - 3쪽 판 64×64 · 판 ∩ 오른쪽 사진: 390 8.61% · 360 10.26% (≤12%) · 판 → 틀 가장자리 아래/오른쪽: 390 48.9/22.5 · 360 23.4/19.2 (≥x4) · 판 중심 사진 안
+  - scan ⓝ: 판 40×40 · 겹침 9.97% · 아래 9.3 · 오른쪽 83.5/68.5 — 이전 라운드 값과 같음
+- 옛 캡처 픽셀 대조(oldcap): home--default · place-detail--default · scan--default 의 mobile · mobile-min 모두 차이 0px (SealStamp 기본 모양 변화 없음). onboarding default · page-3 만 차이(의도된 변경)
+- 검사 때문에 바꾼 값: 없음 · 반송·질문: 없음
+- 자체 확인(참고): ⓐ~ⓜ 전체 재측정(measure)은 이번에 돌리지 않음 — 위 값과 캡처 대조만 함
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 9/9 (412장 · 코드 해시 sha256:db25322eb0e491af5b44ff940c32eba5a8e4cfb5f40879120e970c1255bf127d)
+- 재작업: 0
+
+## 라운드 · 2026-12-06 · fix-list qa-ov r2 (qo-06)
+- 화면: 변경 1곳(공용 Copy.tsx) · 화면×필수 상태 115칸 · Custom 0개 신규
+- 설치: 없음
+- fix-list: qo-06 → 수정 (`TwoLines` 가 끊는 자리(쉼표 · 「-면」 어절 뒤 · Chunks 와 같은 `[,면]` 판정)가 있으면 그중 글자 수 균형이 가장 좋은 곳에서 나눔, 없을 때만 전체 낱말 경계 균형) · SealStamp 주석 t5Bold → t4Bold
+- 증거: qo-06 → evidence/qo-06--onboarding--default@mobile--after.json · @mobile-min · page-2 @mobile · @mobile-min (before 는 이번 라운드에서 못 잼 — 코드 수정 뒤 측정). 1쪽 본문 네 줄 모두 높이 19(한 줄) · 두 폭(356 · 326) 모두 총 높이 76(=4줄) · 줄 글: 「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」
+- 같은 원인: TwoLines 사용처 = onboarding intro-body 한 곳(src/preview/ov 는 버리는 코드라 제외) · 1쪽 첫 문장은 끊는 자리 없음 → 줄 나눔 변화 없음 · 2쪽 본문은 바뀜(아래 회귀)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 2쪽 본문 360폭 회귀 확인 필요(아래)
+- 자체 확인(참고): 2쪽 본문 「친구가 거기 어땠냐고 물으면」 / 「먹은 메뉴와 몇 번 갔는지를 한 장으로 만들어 공유해요」 — 390폭은 2줄(높이 38), 360폭은 둘째 덩어리가 꺾여 3줄(높이 57)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(115/115) · capture PASS(412장 · sha256:4dd84ff87e306b0346011b13495e7b1e1dba73e19be408e8809c16c9e939443f)
+- 재작업: 0
+
+## 라운드 · 2026-12-06 · fix-list qa-ov r2 (qo-06 후속 · 2쪽 360폭 3줄 회귀 수정)
+- fix-list: qo-06 → 수정 보완 (`TwoLines`: 끊는 자리(쉼표 · 「-면」)는 두 덩어리가 모두 한 줄 상한 `MAX_LINE_CHARS`=22자(공백 포함 · 최소 폭 326px · 14px 기준 한글 약 23자에서 여유 1자) 이하일 때만 사용, 아니면 낱말 경계 균형 분할로 복귀. 고정 문자열 없음)
+- 증거: evidence/qo-06b--onboarding--{default,page-2}@{mobile,mobile-min}--after.json — default: 네 줄 모두 높이 19 · 본문 76 (두 폭) · page-2: 두 줄 각 19 · 본문 38 (두 폭, 360폭 3줄 해소). page-2 줄 나눔은 「친구가 거기 어땠냐고 물으면 먹은 메뉴와」 / 「몇 번 갔는지를 한 장으로 만들어 공유해요」
+- 같은 원인: TwoLines 사용처는 onboarding intro-body 한 곳 (바뀐 곳: page-2 → 예전 균형 분할로 복귀)
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (sha256:8616cf4f753f9a67e5e3e6fa4c59189f599345a08d682368c73d7546a5b5c639)
+- 재작업: 1

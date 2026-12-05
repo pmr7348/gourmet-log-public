@@ -20,7 +20,7 @@ import { Ico, svgs } from "../../ui/icons.tsx";
 import { exportWithToast, queueResultToast, showResultToast } from "../../ui/ResultToast.tsx";
 import { SkeletonRows } from "../../ui/States.tsx";
 
-type Body = { locationState: "allowed" | "ask" | "blocked"; visits: number; photos: number };
+type Body = { locationState: "allowed" | "ask" | "blocked" | "unknown"; visits: number; photos: number };
 const k = "screens.settings.default";
 const ks = "screens.settings.signed-in";
 const kp = "screens.settings.signed-in-sync-pending";
@@ -200,14 +200,15 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
                   <List.Detail>{t(`${k}.permission-location-body`)}</List.Detail>
                 </List.Content>
                 <List.Suffix>
-                  <Badge variant="weak" tone="neutral" size="medium" className="nowrap" data-testid="location-permission-status">
+                  {/* 현재 허용 상태를 면의 무게로 구분 — ① 허용됨 solid · ② ③ 허용 안 함 weak · ④ 알 수 없음 outline (색 구분 없음 · 23-11) */}
+                  <Badge variant={s.locationState === "allowed" ? "solid" : s.locationState === "unknown" ? "outline" : "weak"} tone="neutral" size="medium" className="nowrap" data-testid="location-permission-status" data-state={s.locationState} style={{ maxWidth: "none" }}>
                     {t(`${k}.location-state-${s.locationState}`)}
                   </Badge>
                 </List.Suffix>
               </List.Item>
             </List.Root>
             {s.locationState === "blocked" ? (
-              <Gutter>
+              <Gutter style={{ marginTop: "calc(var(--seed-dimension-x1) - var(--seed-dimension-x3))" }}>
                 <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid="location-blocked-note">
                   <Sentences text={t(`${k}.location-blocked-help`)} />
                 </Text>

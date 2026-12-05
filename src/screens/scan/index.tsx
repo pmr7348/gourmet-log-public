@@ -1,4 +1,6 @@
 import { ActionButton, Badge, Box, Callout, HStack, List, Text, VStack } from "@seed-design/react";
+import { NumberedSteps } from "../../components/custom/NumberedSteps/index.tsx";
+import { PickedPhotoBundle } from "../../components/custom/PickedPhotoBundle/index.tsx";
 import { PhotoSlot } from "../../components/custom/PhotoSlot/index.tsx";
 import type { VisitView } from "../../lib/types.ts";
 import { ArtChain } from "../../ui/Art.tsx";
@@ -255,32 +257,20 @@ export default function Scan() {
     );
   }
 
-  // idle — 단계 안내 + 사진 고르기
-  const steps = ["step-1", "step-2", "step-3"];
+  // idle — 고른 사진 묶음 + 단계 안내 + 사진 고르기 (온보딩 3쪽과 같은 그림 · 같은 단계 목록 · 23-4)
   return (
     <Frame>
       {topbar}
-      <Gutter style={{ flex: 1, display: "flex", flexDirection: "column", gap: "var(--seed-dimension-x8)", paddingTop: "var(--seed-dimension-x4)" }}>
-        <VStack align="center">
-          <img src="/assets/2d-graphic/illustrations/scan-photos-a.svg" alt={""} style={{ display: "block", width: "calc(var(--seed-dimension-x16) * 3.5)", height: "auto" }} />
-        </VStack>
-        <Text textStyle="t7Bold" color="fg.neutral" className="copy">
-          {t("screens.scan.default.scan-title")}
-        </Text>
-        <VStack gap="x4" data-testid="step-list" style={{ margin: 0, padding: 0 }}>
-          {steps.map((s, i) => (
-            <HStack key={s} gap="x3" align="flex-start">
-              <Box display="flex" alignItems="center" justifyContent="center" flexShrink={0} style={{ width: "var(--seed-dimension-x6)", height: "var(--seed-dimension-x6)", borderRadius: "var(--seed-radius-full)", border: "1px solid var(--seed-color-fg-neutral-subtle)" }}>
-                <Text textStyle="t2Bold" color="fg.neutralMuted" className="tnum">
-                  {fmtNumber(i + 1)}
-                </Text>
-              </Box>
-              <Text textStyle="t4Regular" color="fg.neutral" className="copy">
-                <Sentences text={t(`screens.scan.default.${s}`)} />
-              </Text>
-            </HStack>
-          ))}
-        </VStack>
+      <Gutter style={{ flex: 1, display: "flex", flexDirection: "column", paddingTop: "var(--seed-dimension-x4)" }}>
+        <PickedPhotoBundle stage="compact" alt={t("screens.scan.default.intro-visual-alt")} />
+        <div style={{ paddingTop: "var(--seed-dimension-x6)" }}>
+          <Text textStyle="t7Bold" color="fg.neutral" className="copy">
+            {t("screens.scan.default.scan-title")}
+          </Text>
+        </div>
+        <div style={{ paddingTop: "var(--seed-dimension-x4)" }}>
+          <NumberedSteps testId="step-list" items={[1, 2, 3].map((n) => ({ name: t(`common.steps.name-${n}`), description: t(`screens.scan.default.step-${n}`) }))} />
+        </div>
       </Gutter>
       <div data-toast-avoid><Gutter style={bottomPad}>
         <ActionButton variant="brandSolid" size="large" data-testid="start-photo-pick" onClick={start} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>

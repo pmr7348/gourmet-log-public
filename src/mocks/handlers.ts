@@ -164,6 +164,20 @@ export const placeBody = (id: string) => {
   return HttpResponse.json({ place: placeView(rec), visits, menus });
 };
 
+/**
+ * 소개 2쪽 공유 카드 축소판의 샘플 식당 — 식당 상세 예시(을지면옥)와 같은 기록에서 만든다(두 벌을 따로 두지 않는다 · 23-3).
+ * 실제 기록이 비어 있는 공개본 첫 실행에서도 같은 값이 나오도록 db 가 아니라 예시 기록 목록으로 센다
+ */
+export const shareSampleBody = () => {
+  const rec = placeRecs.find((p) => p.id === "p-eulji")!;
+  const mine = visitRecs.filter((v) => v.placeId === rec.id);
+  const counts = new Map<string, number>();
+  for (const v of mine) for (const l of v.lines) counts.set(l.name, (counts.get(l.name) ?? 0) + 1);
+  const menus = [...counts].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+  const place = placeView(rec, mine);
+  return { place: { name: place.name, visits: place.visits, rating: place.rating, lastAt: place.lastAt, photo: place.photo }, menus };
+};
+
 /** 방문이 있는 식당마다 — 실제 좌표가 있으면 핀, 없으면 「지도에 없는 식당」 줄 (가짜 위치에 핀을 꽂지 않는다 · 19-6) */
 export const pinsBody = () => {
   const byPlace = new Map<string, VisitView[]>();
@@ -201,7 +215,8 @@ export const DEFAULT_HERE = { lat: 37.5855, lng: 126.9816 };
  * stripCoords: 시나리오(nearby.no-coords)가 식당 좌표를 모두 없는 것으로 보고 응답을 만든다
  */
 export const nearbyBody = (mode: "located" | "no-location" | "empty" | "no-places", here: { lat: number; lng: number } = DEFAULT_HERE, stripCoords = false) => {
-  const needsCheck = sortedViews().filter((v) => !v.placeId).length;
+  // 갈래는 꼬리표 「식당 미정」 수(기록함 묶음 숫자와 같은 세는 법) — 식당 없이 둔 방문은 세지 않는다 (23-7 · pc-162)
+  const needsCheck = sortedViews().filter((v) => !v.placeId && !v.kept).length;
   const visited = knownPlaces()
     .map((p) => ({ p: stripCoords ? { ...p, lat: undefined, lng: undefined } : p, v: placeView(p, db.visits) }))
     .filter((x) => x.v.visits > 0);
@@ -216,15 +231,18 @@ export const nearbyBody = (mode: "located" | "no-location" | "empty" | "no-place
   return { located: true, places: within, nearest: null, needsCheck, unplacedCount };
 };
 
-/** 브라우저 위치 허용 상태 — 개발 캡처 주소는 고정 「쓸 때 물어요」, 그 밖에는 브라우저가 알려 주는 값 */
-export type LocationState = "allowed" | "ask" | "blocked";
+/** 브라우저 위치 허용 상태 — 허용됨 · 아직 정하지 않음(ask) · 막힘(blocked) · 알 수 없음(unknown: 조회 못 함 · 지원 안 하는 브라우저 · 23-11).
+ *  개발 캡처 주소는 고정 「쓸 때 물어요」이고 주소의 fx(location-granted · -prompt · -blocked · -unknown)가 네 모양을 세운다 */
+export type LocationState = "allowed" | "ask" | "blocked" | "unknown";
+const LOCATION_FX: Record<string, LocationState> = { "location-granted": "allowed", "location-prompt": "ask", "location-blocked": "blocked", "location-unknown": "unknown" };
 export async function browserLocation(): Promise<LocationState> {
-  if (db.mode === "fixture") return db.locationAllowed ? "allowed" : "ask";
+  if (db.mode === "fixture") return LOCATION_FX[new URLSearchParams(window.location.search).get("fx") ?? ""] ?? (db.locationAllowed ? "allowed" : "ask");
   try {
+    if (!navigator.permissions?.query) return "unknown";
     const r = await navigator.permissions.query({ name: "geolocation" });
     return r.state === "granted" ? "allowed" : r.state === "denied" ? "blocked" : "ask";
   } catch {
-    return db.locationAllowed ? "allowed" : "ask";
+    return "unknown";
   }
 }
 
@@ -334,7 +352,8 @@ export const notificationBody = (rated = false) => {
 export const handlers: RequestHandler[] = [
   ...accountHandlers,
   http.get("/api/ui/:screen", async ({ params }) => {
-    if (params.screen === "onboarding") return HttpResponse.json({ page: 0 });
+    // 소개 장 번호는 상태 주소(?state=)일 때만 응답이 정한다 — 그 밖에는 화면이 주소의 ?page= 로 연다(F1-c)
+    if (params.screen === "onboarding") return HttpResponse.json({});
     if (params.screen === "nearby") return HttpResponse.json({ mode: db.locationAllowed || (await browserLocation()) === "allowed" ? "located" : "ask" });
     // 저장소를 못 쓰면 「새로고침하면 사라져요」 안내를 보인다 (EX-13)
     if (params.screen === "home") return HttpResponse.json(db.blocked ? { blocked: true } : {});
@@ -533,6 +552,7 @@ export const handlers: RequestHandler[] = [
     if (useRealPlaces()) return HttpResponse.json(await realPlaces(q));
     return HttpResponse.json(placesBody(q.get("q") ?? "", q.get("visitId"), q.get("far") === "1", q.get("scope")));
   }),
+  http.get("/api/share-sample", () => HttpResponse.json(shareSampleBody())),
   http.get("/api/places/:id", ({ params }) => placeBody(params.id === "default" ? "p-eulji" : String(params.id))),
   http.get("/api/search", async ({ request }) => {
     const q = (new URL(request.url).searchParams.get("q") ?? "").trim();

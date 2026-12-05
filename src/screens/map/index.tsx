@@ -9,7 +9,7 @@ import { t } from "../../lib/content.ts";
 import { fmtMoney } from "../../lib/format.ts";
 import { HERE_OPTIONS, SEOUL_HALL, inKorea, staysBroken } from "../../lib/kakaoMap.ts";
 import type { LatLng, SdkCause } from "../../lib/kakaoMap.ts";
-import { lastNavKind, navigate, useLoc } from "../../lib/router.tsx";
+import { goBack, lastNavKind, navigate, useLoc } from "../../lib/router.tsx";
 import type { VisitView } from "../../lib/types.ts";
 import { useRemote } from "../../lib/useApi.ts";
 import { ConfirmDialog, NoticeDialog } from "../../ui/ConfirmDialog.tsx";
@@ -119,6 +119,12 @@ export default function MapScreen() {
           action={
             <ActionButton variant="brandSolid" size="large" data-testid="retry-map" onClick={retry} style={btn}>
               {t(`${k}.error.retry-map`)}
+            </ActionButton>
+          }
+          // 보조 이동은 ghost — 채운 버튼은 다시 시도 하나 (23-9 · 12-5 의 「기록함으로」 보조와 같은 문법). 상단 뒤로와 같은 도착
+          secondary={
+            <ActionButton variant="ghost" size="medium" data-testid="error-open-home" onClick={() => goBack()} style={{ width: "100%", minHeight: "var(--seed-dimension-x12)", color: "var(--seed-color-fg-neutral)" }}>
+              {t(`${k}.error.error-open-home`)}
             </ActionButton>
           }
         />

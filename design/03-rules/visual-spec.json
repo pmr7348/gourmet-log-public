@@ -4,11 +4,13 @@
     "onboarding": {
       "rulesApplied": [
         "A",
+        "B",
         "C",
         "D",
         "F",
         "G",
-        "H"
+        "H",
+        "M"
       ],
       "section": {
         "between": {
@@ -57,24 +59,139 @@
           "internal": {
             "source": "ds-spec"
           }
+        },
+        "Box": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "PickedPhotoBundle": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "spacing": {
+            "tile": {
+              "value": "너비 min(칸 폭 × 0.40, (칸 높이 − --seed-dimension-x8) ÷ 1.45) · 3:4 · 모서리 --seed-radius-r3 · 매트 --seed-dimension-x1",
+              "source": "custom-spec"
+            },
+            "sideOffset": {
+              "value": "너비의 0.55배 · 가운데가 위 · ±6°",
+              "source": "custom-spec"
+            },
+            "checkPlate": {
+              "value": "오른쪽 사진의 오른쪽 아래 모서리 기준 · 판 중심이 모서리에서 안쪽 가로 · 세로 --seed-dimension-x4(24-9, scan 은 x3) · 안쪽 --seed-dimension-x2 · 체크 원 --seed-dimension-x12 · 면 --op-brand-weak-pressed · 테 --seed-dimension-x0_5 --op-brand",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "ShareCard": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "spacing": {
+            "miniSize": {
+              "value": "4:5 · 높이 calc(틀 높이 − --seed-dimension-x8) · 칩 로고 높이 --seed-dimension-x6 · 글 크기 t8Bold · t3Bold · t5Bold · t2Regular · t1Medium",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "SealStamp": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "spacing": {
+            "plate": {
+              "value": "--seed-dimension-x2 안쪽 · --seed-radius-r3 · --seed-shadow-s2 · 1쪽: 틀 기준 오른쪽 아래 --seed-dimension-x8 · 도장 size x12 stack=inside 숫자 t4Bold · 「번째」 t1Bold · 간격 0 · 묶음 위로 --seed-dimension-x0_5 · 글 잉크 반지름 ≤ 15(점선 원 안쪽 17 − --seed-dimension-x0_5)",
+              "source": "custom-spec"
+            }
+          }
+        },
+        "NumberedSteps": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "hierarchy": {
+            "1": {
+              "slot": "step-name",
+              "value": "t4Bold · --seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "step-description",
+              "value": "t3Regular · --seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "circleToName": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "nameToDescription": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            },
+            "itemToItem": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            }
+          }
         }
       },
-      "uncataloged": [],
+      "uncataloged": [
+        {
+          "decision": "그림 칸 높이 — 남는 높이를 쓴다",
+          "value": "min calc(--seed-dimension-x16 × 2.5) · max calc(--seed-dimension-x16 × 7)",
+          "reason": "1 · 2쪽 빈 공간(O-08)을 간격이 아니라 그림으로 채우고, 3쪽 단계 목록이 모자라는 높이는 그림 칸이 흡수한다 — 카탈로그 M 은 「비주얼을 두거나 배치를 다시 본다」까지만 말하고 높이 한계는 없다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 A·G · design-rules 23-13)"
+        },
+        {
+          "decision": "사진 묶음 기울기 ±6°",
+          "value": "회전 −6deg · +6deg(토큰 아님)",
+          "reason": "기존 승인 항목(인화 틀 기울기 · 인주 도장 기울기 — user-decision 2026-11-03)의 재사용이라 새 값을 만들지 않았지만 새 그림에 쓴다 — 확인 요청",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 A·G · design-rules 23-13)"
+        },
+        {
+          "decision": "밀기(스와이프) 판정 값",
+          "value": "방향 판정 가로 ≥ 세로 × 1.5(시작 --seed-dimension-x2 이동) · 넘어감 폭 1/4 또는 속도 0.5px/ms 이면서 이동량 ≥ --seed-dimension-x6 · 끝 쪽 저항 1/4 · 최대 --seed-dimension-x6",
+          "reason": "입력 제스처 값이라 SEED 토큰도 ui-detail 카탈로그도 없다(시간 · 이징은 6절 토큰)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 A·G · design-rules 23-13)"
+        },
+        {
+          "decision": "3쪽 그림 칸 여유 한계(360×800 여유 순서 가)",
+          "value": "calc(--seed-dimension-x16 × 2) — 3쪽 한정, permission-purpose 제거 뒤에도 스크롤이 남을 때만",
+          "reason": "23-14 ① · 간격 토큰은 줄이지 않고 그림 칸이 흡수. ui-detail M 에 높이 한계 수치 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (qa-ag 1 · design-rules 23-14)"
+        }
+      ],
       "rhythm": {
         "introVisualHeight": {
-          "value": "세 장 같음 · ImageFrame 4:3 · --seed-radius-r4",
-          "source": "ui-detail:M"
+          "value": "세 쪽 같은 그림 틀 · 높이 고정 — 360×800 calc(--seed-dimension-x16 × 4 + --seed-dimension-x2)=264 · 390×844(화면 높이 820 이상) calc(--seed-dimension-x16 × 5 + --seed-dimension-x3)=332 · 판 면 --op-brand-weak · 모서리 --seed-radius-r4 · 안쪽 --seed-dimension-x4",
+          "source": "custom-spec"
         },
         "titleStartsAtSameY": {
-          "value": "세 장 모두 그림 아래 같은 y",
+          "value": "세 쪽 같다 — 틀 y 90(윗줄 56 + 정의 슬롯 34) · 제목 시작 y = 틀 아래 + --seed-dimension-x4(360: 370 · 390: 438). 옛 「쪽마다 제목 y 가 다르다」 폐지",
           "source": "ui-detail:D"
         },
         "order": {
-          "value": "그림 → 제목 → 설명 → 안심 상자 → 페이지 점 → 주 행동",
+          "value": "윗줄(1쪽 아이콘 + 이름 ↔ 2 · 3쪽 「이전」 · 오른쪽 「나중에 할게요」) → 정의 슬롯 → 그림 틀(1쪽 사진 + 도장 판 / 2쪽 공유 카드 축소판 / 3쪽 사진 묶음 + 체크 판) → 제목 → 본문(1쪽 intro-body 한 키 · 두 문장 · 사이 마침표 · 문장마다 두 줄 합쳐 네 줄) · 3쪽 세 단계 한 줄 행 → 안내 상자 → 점 → 주 행동",
           "source": "ui-detail:A"
         },
         "safetyBoxToDots": {
-          "value": "--seed-dimension-x3",
+          "value": "폐지(이전 값 --seed-dimension-x3) — 점 줄 위 --seed-dimension-x6",
           "source": "ui-detail:C"
         },
         "openPhotoSettingsGap": {
@@ -96,6 +213,50 @@
         "primaryButtonPosition": {
           "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
           "source": "ui-detail:F"
+        },
+        "platePosition": {
+          "value": "1쪽 도장 판 · 3쪽 체크 판 같은 모양(24-9 qo-02): 바깥 64 × 64 = 원 --seed-dimension-x12 + 안쪽 --seed-dimension-x2 사방 · 1쪽 틀 기준 오른쪽 · 아래 --seed-dimension-x8(사진 상자 안쪽 x4) · 3쪽 오른쪽 사진의 오른쪽 아래 모서리 기준 판 중심 안쪽 --seed-dimension-x4(겹침 약 10% ≤ 12%) · 1쪽 글 숫자 t4Bold · 「번째」 t1Bold 잉크 반지름 ≤ 15 · 면 --seed-color-bg-layer-default · --seed-radius-r3 · --seed-dimension-x2 · --seed-shadow-s2. scan.default 체크 판만 묶음에 비례해 작게(24-8): 위치는 오른쪽 사진의 오른쪽 아래 모서리 기준 안쪽 --seed-dimension-x3(틀 가장자리 기준 아님 · 24-8)",
+          "source": "custom-spec"
+        },
+        "topRow": {
+          "value": "높이 --seed-dimension-x14 · 왼쪽 「이전」(2 · 3쪽) · 오른쪽 「나중에 할게요」 · 눌림 --seed-dimension-x12 · 좌우 대칭 · 좌우 글자 잉크 시작점 = 화면 좌우 여백선 --seed-dimension-spacing-x-global-gutter(윗줄 안쪽 가로 여백) · ghost 버튼 바깥 margin calc(-1 * --seed-dimension-x3_5)로 안쪽 여백 상쇄(24-9 qo-01)",
+          "source": "ui-detail:D"
+        },
+        "dotsTouch": {
+          "value": "점 단추 눌림 --seed-dimension-x12 × --seed-dimension-x12 · 이웃과 사이 --seed-dimension-x1 · 점 ↔ 주 행동 --seed-dimension-x6",
+          "source": "ui-detail:C"
+        },
+        "bottomBlankMax": {
+          "value": "마지막 글 아랫면 ~ 점 줄 윗면 빈 높이 ≤ 화면 높이의 12% (1 · 2쪽)",
+          "source": "ui-detail:M"
+        },
+        "overflowSafety": {
+          "value": "그림 칸이 최소에 닿고도 모자라면 글 영역만 스크롤 · 점 · 주 행동 고정",
+          "source": "ui-detail:F"
+        },
+        "stepsToNote": {
+          "value": "단계 목록 → 본문 줄 --seed-dimension-x3 → 안심 상자 --seed-dimension-x4",
+          "source": "ui-detail:B"
+        },
+        "rhythmUnit": {
+          "value": "R = --seed-dimension-x4 — 정의 ↔ 틀 · 틀 ↔ 제목 · 제목 ↔ 본문 · 단계 목록 ↔ 안내 상자 · 하단 줄 위 모두 R. 윗줄 ↔ 정의만 간격 0(윗줄 아래 여백 --seed-dimension-x2). 점 줄 ↔ 주 버튼 --seed-dimension-x6 만 R 예외",
+          "source": "ui-detail:B"
+        },
+        "definitionSlot": {
+          "value": "높이 calc(--seed-line-height-t3 + --seed-dimension-x4)=34 · t3Regular --seed-color-fg-neutral-muted nowrap · 1쪽만 채우고 2 · 3쪽은 같은 높이로 비움",
+          "source": "ui-detail:B"
+        },
+        "identityHead": {
+          "value": "윗줄 왼쪽: 앱 아이콘 높이 --seed-dimension-x8 → --seed-dimension-x2 → 앱 이름 t5Bold --seed-color-fg-neutral(1쪽만 · 2 · 3쪽은 「이전」이 같은 자리) · 정의 줄은 슬롯",
+          "source": "ui-detail:H"
+        },
+        "stepsRow": {
+          "value": "한 줄 3열: 번호 원 --seed-dimension-x6 · 이름 칸 세 행 같은 너비 · 설명 칸 · 번호 원 ↔ 이름 --seed-dimension-x3 · 이름 ↔ 설명 --seed-dimension-x2 · 행 사이 --seed-dimension-x3 · 목록 높이 111(24 · 24 · 39)",
+          "source": "custom-spec"
+        },
+        "noticeBox": {
+          "value": "안내 상자 면 --op-paper-weak · 테두리 없음 · --seed-radius-r3 · 단계 목록 ↔ 상자 --seed-dimension-x4",
+          "source": "custom-spec"
         }
       }
     },
@@ -192,9 +353,52 @@
           "internal": {
             "source": "custom-spec"
           }
+        },
+        "PickedPhotoBundle": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "spacing": {
+            "compactStage": {
+              "value": "가로 전폭 · 높이 --seed-dimension-x16 × 2.5(160) · 판 면 --op-brand-weak · 모서리 --seed-radius-r4",
+              "source": "custom-spec"
+            },
+            "compactCheckPlate": {
+              "value": "묶음 크기에 비례 — 판 지름 40(체크 원 --seed-dimension-x7 + 안쪽 --seed-dimension-x1_5) · 틀 기준 위치는 오른쪽 사진의 오른쪽 아래 모서리 기준 안쪽 --seed-dimension-x3(틀 가장자리 기준 아님 · 24-8)",
+              "source": "llm-inferred"
+            }
+          }
+        },
+        "NumberedSteps": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "hierarchy": {
+            "1": {
+              "slot": "step-name",
+              "value": "t4Bold · --seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "step-description",
+              "value": "t3Regular · --seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          }
         }
       },
-      "uncataloged": [],
+      "uncataloged": [
+        {
+          "decision": "scan.default 체크 판 크기 · 위치(묶음 w 88 에 비례)",
+          "value": "판 지름 40(원 --seed-dimension-x7 + 안쪽 --seed-dimension-x1_5) · 위치는 오른쪽 사진의 오른쪽 아래 모서리 기준 안쪽 --seed-dimension-x3(틀 가장자리 기준 아님 · 24-8)",
+          "reason": "틀 높이 160 때문에 묶음 너비가 88 로 줄어(온보딩 131) 온보딩 값(판 56)을 쓰면 판이 오른쪽 사진의 약 30% 를 덮는다. 온보딩 판/묶음 비(0.43)에 맞춰 0.45 로 줄인다. ui-detail 카탈로그에 얹는 판 크기 수치가 없다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (qa-ov 반송 · design-rules 24-8)"
+        }
+      ],
       "rhythm": {
         "foundStripThumb": {
           "value": "--seed-dimension-x14",
@@ -235,6 +439,10 @@
         "primaryButtonPosition": {
           "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
           "source": "ui-detail:F"
+        },
+        "defaultStepsSameAsOnboarding": {
+          "value": "scan-steps 는 온보딩 onboarding-steps 와 같은 부품 · 같은 간격(번호 원 ↔ 글 --seed-dimension-x3 · 항목 사이 --seed-dimension-x3) · 그림은 같은 사진 묶음(compact)",
+          "source": "ui-detail:D"
         }
       }
     },
@@ -391,6 +599,12 @@
           }
         },
         "CalloutCloseButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
           "kind": "seed",
           "internal": {
             "source": "ds-spec"
@@ -598,6 +812,22 @@
         "policyNoticeMotion": {
           "value": "닫기 d2 투명도 → d4 높이 접힘 exit · 처음 나타남 모션 없음 · 움직임 줄이기 시 접힘 즉시",
           "source": "ds-spec"
+        },
+        "subtitle": {
+          "value": "제목 아래 --seed-dimension-x1 · t3Regular --seed-color-fg-neutral-muted · 이중선까지 --seed-dimension-x2 · 오른쪽 합계는 제목 첫 줄 기준선 · loading 은 글자 없이 같은 높이 자리만",
+          "source": "ui-detail:A"
+        },
+        "emptyOrder": {
+          "value": "제목 → (띠) → 그림 → empty-title → empty-steps-line(t4Regular muted) → empty-photo-note(t3Regular muted · 주 버튼 위 --seed-dimension-x2) → 주 행동",
+          "source": "ui-detail:F"
+        },
+        "emptyFold": {
+          "value": "360×800 에서 주 버튼이 밀릴 때만: 그림(--seed-dimension-x16×3.5 → ×2 → 숨김) → 3단계 줄 · 첫 실행은 3단계 줄 유지 · 접지 않음: 띠 · 계정 지워짐 · empty-photo-note · 주 버튼",
+          "source": "prd"
+        },
+        "unmatchedName": {
+          "value": "식당 미정 · 식당 없음 이름 자리 t5Regular --seed-color-fg-neutral-muted(상호 t5Bold 와 굵기 · 색 모두 다름) · 꼬리표 Badge weak neutral medium nowrap(식당 미정만 · needs-check 보기 없음)",
+          "source": "ui-detail:H"
         }
       }
     },
@@ -724,6 +954,34 @@
           "kind": "seed",
           "internal": {
             "source": "ds-spec"
+          }
+        },
+        "PrivacyNote": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "hierarchy": {
+            "1": {
+              "slot": "summary",
+              "value": "t3Regular~t4Regular · box · line 모두 --seed-color-fg-neutral (ag-07 줄형 요약을 올림 · 요약 ≥ 펼친 본문)",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "detail",
+              "value": "t3Regular · --seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "summaryToDetail": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            },
+            "toggleTouch": {
+              "value": "--seed-dimension-x12 투명 패딩(높이 · 글 시작선 불변)",
+              "source": "ui-detail:C"
+            }
           }
         }
       },
@@ -930,6 +1188,14 @@
         "receiptSlotTouchGuard": {
           "value": "스크롤 중(마지막 스크롤 뒤 d3) · 줄 누르는 중 · 입력칸 초점 중에는 후보 도착 · 자리 접기 · 중복 줄 빼기를 미루고 끝난 순간 한 번에 · 5초 상한 뒤 스켈레톤만 걷고 높이는 그대로 · 사용자 스스로 한 변화(입력 · 줄 누름)는 즉시",
           "source": "prd"
+        },
+        "privacyNoteMotion": {
+          "value": "펼침 높이 --seed-duration-d4 --seed-timing-function-enter + 글 투명도 --seed-duration-d3 / 접힘 투명도 --seed-duration-d2 → 높이 --seed-duration-d4 --seed-timing-function-exit · 움직임 줄이기 투명도 d2 만",
+          "source": "ds-spec"
+        },
+        "privacyNoteExpandKeepsBar": {
+          "value": "펼쳐도 하단 주 버튼 자리 불변 · 본문 스크롤 · 처음엔 접힘 · 상태가 바뀌면 접힘",
+          "source": "ui-detail:F"
         }
       }
     },
@@ -1714,6 +1980,34 @@
           "internal": {
             "source": "custom-spec"
           }
+        },
+        "PrivacyNote": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "hierarchy": {
+            "1": {
+              "slot": "summary",
+              "value": "t3Regular~t4Regular · box · line 모두 --seed-color-fg-neutral (ag-07 줄형 요약을 올림 · 요약 ≥ 펼친 본문)",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "detail",
+              "value": "t3Regular · --seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "summaryToDetail": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            },
+            "toggleTouch": {
+              "value": "--seed-dimension-x12 투명 패딩(높이 · 글 시작선 불변)",
+              "source": "ui-detail:C"
+            }
+          }
         }
       },
       "uncataloged": [
@@ -1921,6 +2215,14 @@
         "ocrNoticeInBody": {
           "value": "receipt-ocr-notice 는 본문 안(안내 글 · 이유 안내 · 확인 사진 · 오류 본문 바로 아래 --seed-dimension-x3) · Callout neutral t3Regular 글자 --seed-color-fg-neutral-muted(대비 ≥ 4.5 · 사용법 안내와 같은 색) --seed-color-bg-neutral-weak --seed-radius-r3 · 하단 바는 버튼만(상단 + 하단 ≤ 17%) · 첫 화면에 상자 전체 · 넘치면 스크롤하고 바닥 여백 = 바 높이 + --seed-dimension-x3",
           "source": "prd"
+        },
+        "privacyNoteMotion": {
+          "value": "펼침 높이 --seed-duration-d4 --seed-timing-function-enter + 글 투명도 --seed-duration-d3 / 접힘 투명도 --seed-duration-d2 → 높이 --seed-duration-d4 --seed-timing-function-exit · 움직임 줄이기 투명도 d2 만",
+          "source": "ds-spec"
+        },
+        "privacyNoteExpandKeepsBar": {
+          "value": "펼쳐도 하단 주 버튼 자리 불변 · 본문 스크롤 · 처음엔 접힘 · 상태가 바뀌면 접힘",
+          "source": "ui-detail:F"
         }
       }
     },
@@ -2344,6 +2646,10 @@
         "noCoordsSeeOnMap": {
           "value": "see-on-map 을 내지 않음 · 빈 자리 · 값 없음 표시 없음 · 아래 구역 간격 --seed-dimension-x12 한 번",
           "source": "ui-detail:C"
+        },
+        "shareCardNoStamp": {
+          "value": "공유 카드 도장 없음 · 큰 글자 「n번 갔어요」 t12Bold + t5Bold · 마지막 방문 · 평가 줄 최대 두 줄 · 식당 상세 메타 줄 「n번 갔어요」(t4Regular muted)",
+          "source": "ui-detail:H"
         }
       }
     },
@@ -2639,6 +2945,10 @@
         "policyNoticeHintRow": {
           "value": "privacy-row 안 ListDetail t3Regular --seed-color-fg-neutral-muted · 라벨 ↔ 보조 --seed-dimension-x1 · 줄 최소 --seed-dimension-x14 · 한 줄",
           "source": "ui-detail:B"
+        },
+        "locationTag": {
+          "value": "허용됨 Badge solid neutral · 허용 안 함 weak neutral · 막힘 weak neutral + 도움 줄(t3Regular muted · --seed-dimension-x1) · 알 수 없음 outline neutral — 색 구분 없음 · nowrap",
+          "source": "ui-detail:H"
         }
       }
     },
@@ -2993,6 +3303,10 @@
         "sheetReadOnly": {
           "value": "시트는 읽는 곳 — 닫기(BottomSheet.CloseButton, --seed-dimension-x12)만. 안내 줄은 › · 면 · 테두리 없음",
           "source": "ui-detail:H"
+        },
+        "errorSecondary": {
+          "value": "error-open-home ghost medium 전폭 · retry-map 아래 --seed-dimension-x2 · 눌림 --seed-dimension-x12 · 채운 버튼은 retry-map 하나",
+          "source": "ui-detail:F"
         }
       }
     },
@@ -3030,8 +3344,8 @@
           },
           "hierarchy": {
             "1": {
-              "slot": "nth",
-              "value": "--seed-color-fg-neutral-inverted",
+              "slot": "stamp-last-visit-row",
+              "value": "SealStamp --seed-dimension-x12 「n번째」 + --seed-dimension-x3 + 「지난 방문 {날짜}」 t4Medium · 같은 가운데선 · 사진 위는 판 --seed-color-bg-layer-default(옛 큰 숫자 줄 대체)",
               "source": "ui-detail:A"
             },
             "2": {
@@ -3088,6 +3402,14 @@
           "status": "approved",
           "approvedBy": "user-decision",
           "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "큰 숫자 줄을 도장 묶음으로 대체",
+          "value": "옛 t12Bold 「n 번째」 줄 → SealStamp x12 + 지난 방문 날짜 줄",
+          "reason": "도장이 늘 있고 날짜 줄과 붙는다는 계약(pc-168)에 맞추며 같은 사실을 도장 + 큰 글자로 두 번 강조하지 않는다(ui-detail:H) — 카탈로그에는 이 알림 카드 룰이 없다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 A·G · design-rules 23-13)"
         }
       ],
       "rhythm": {
@@ -3273,6 +3595,14 @@
           "status": "approved",
           "approvedBy": "user-decision",
           "approvedAt": "2026-11-08"
+        },
+        {
+          "decision": "nearby 셋째 줄 이유가 첫 줄에 안 들어갈 때 다음 줄로 내림(그 행만 한 줄 높아짐)",
+          "value": "넷째 줄 · t3Regular --seed-color-fg-neutral-muted · 항목 단위 · 시작선 같음",
+          "reason": "ag-06 반쪽 글자 잘림 제거 — 글자 중간 말줄임 대신 항목 단위 + 다음 줄. 행 높이 가변은 ui-detail 카탈로그에 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (qa-ag 1 · design-rules 23-14 ⑥)"
         }
       ],
       "rhythm": {
