@@ -134,6 +134,10 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
   // 확인 창 안 「먼저 기록 내보내기」 — 다른 내보내기 링크와 같은 일 (바로 내려받고 토스트, 링크는 그대로 · 13-4b)
   const exportLink = (label: string, testId: string, scope?: "deleted") => <RiskAction label={label} testId={testId} onPress={() => void exportWithToast(scope)} />;
 
+  // kept 창(로그인 전 기록이 남는 모양) 「자세히」 펼침 — 펼치면 바깥 「건드리지 않아요」 줄이 「남는 것」 행으로 합쳐진다 (26-11 · qc-06)
+  const [deleteDetailOpen, setDeleteDetailOpen] = useState(false);
+  const mergeKept = Boolean(a?.signedIn && a.localKept > 0 && deleteDetailOpen);
+
   const frame = (key: string, vars: Record<string, string | number> = {}, prefix = ks) => [
     { kind: "gone" as const, value: t(`${prefix}.${key}-gone`, vars), testId: `${key}-gone` },
     { kind: "kept" as const, value: t(`${prefix}.${key}-kept`, vars), testId: `${key}-kept` },
@@ -377,11 +381,28 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
               summaryKey={a.signedIn ? `${ks}.delete-all-confirm-signed-in-summary` : `${k}.delete-all-confirm-summary`}
               summaryText={t(a.signedIn ? `${ks}.delete-all-confirm-signed-in-summary` : `${k}.delete-all-confirm-summary`, { visits: fmtNumber(s.visits) })}
               toggleKey={a.signedIn ? `${ks}.delete-detail-toggle` : `${k}.delete-detail-toggle`}
+              onOpenChange={setDeleteDetailOpen}
               detail={
                 a.signedIn ? (
-                  <RiskFrame rows={frame("delete-all-confirm-signed-in", { visits: fmtNumber(s.visits), photos: fmtNumber(s.photos) })} />
+                  <RiskFrame
+                    small
+                    rows={frame("delete-all-confirm-signed-in", { visits: fmtNumber(s.visits), photos: fmtNumber(s.photos) }).map((r) =>
+                      r.kind === "kept"
+                        ? // qc-16 · qc-18 · qc-19 — 남는 것은 늘 「계정과 로그인」 · 「계정 지우기」 안내 두 줄, 로그인 전 기록이 남을 때만 그 사이에 한 줄 (줄 끝 마침표 없음)
+                          {
+                            ...r,
+                            value: [
+                              r.value,
+                              ...(a.localKept > 0 ? [t(`${kp}.delete-all-confirm-signed-in-kept-local`, { m: fmtNumber(a.localKept) })] : []),
+                              t(`${ks}.delete-all-confirm-signed-in-kept-next`),
+                            ],
+                          }
+                        : r,
+                    )}
+                  />
                 ) : (
                   <RiskFrame
+                    small
                     rows={[
                       { kind: "gone", value: t(`${k}.delete-all-confirm-body`, { visits: fmtNumber(s.visits), photos: fmtNumber(s.photos) }), testId: "delete-all-confirm-body" },
                       ...(a.hiddenAccount > 0 ? [{ kind: "kept" as const, value: t(`${k}.delete-all-confirm-kept-hidden`), testId: "delete-all-confirm-kept-hidden" }] : []),
@@ -395,7 +416,7 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
             <RiskNotes
               notes={
                 a.signedIn
-                  ? a.localKept > 0
+                  ? a.localKept > 0 && !mergeKept
                     ? [{ text: t(`${kp}.delete-all-confirm-signed-in-kept-local`, { m: fmtNumber(a.localKept) }), testId: "delete-all-risk-note" }]
                     : []
                   : []
@@ -480,7 +501,7 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
               summaryKey={`${kx}.erase-deleted-confirm-summary`}
               summaryText={t(`${kx}.erase-deleted-confirm-summary`, { n: fmtNumber(a.deletedBundle) })}
               toggleKey={`${kx}.delete-detail-toggle`}
-              detail={<RiskFrame rows={frame("erase-deleted-confirm", { n: fmtNumber(a.deletedBundle) }, kx)} />}
+              detail={<RiskFrame small rows={frame("erase-deleted-confirm", { n: fmtNumber(a.deletedBundle) }, kx)} />}
             />
             {exportLink(t(`${kx}.export-before-erase-deleted`), "export-before-erase-deleted", "deleted")}
           </RiskDialog>

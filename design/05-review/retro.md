@@ -675,3 +675,31 @@
 - 사전 점검 2회(회차 39 Major 3 → 승인 전 일괄 수정 · 회차 40 Minor 2 → 승인 전 수정) — 승인 뒤 재승인 0회. 「작은 지적도 승인 전에 모아 고치기」가 재작업을 줄임.
 - 빌더에게 처음부터 measure 증거 · git stash 금지를 명시 → 측정 재작업 0회. 다만 빌더 증거 다수가 중간 해시에서 재져 검수가 핵심값을 현재 해시로 다시 잼 — 마지막 캡처 뒤 증거 재측정을 빌더 마무리 단계에 넣을 것.
 - 조작 캡처(확인 창 펼침 · 버튼 누른 뒤)는 구조 계약 overlays 에 먼저 있어야 함 — 구조 단계 체크리스트 후보.
+
+### QA 묶음 C + 작은 정리 L (qa-c · 2026-12-06) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (qa-c C 5건 + L qd-06) | 2026-12-06T10:39:33+09:00 | 2026-12-06T10:42:37+09:00 | 3 | check-contract PASS |
+| ux-auditor | /audit precheck (qa-c 회차 41) | 2026-12-06T10:42:37+09:00 | 2026-12-06T10:48:07+09:00 | 6 | check-audit-output PASS · 판정 PASS · 새 Major 6 · Minor 5 |
+| structure-builder | /structure (qa-c pc-197~207 반영 · 사용자 결정 2건) | 2026-12-06T10:50:35+09:00 | 2026-12-06T10:56:18+09:00 | 6 | check-contract PASS |
+| ux-auditor | /audit precheck (qa-c 회차 42) | 2026-12-06T10:56:18+09:00 | 2026-12-06T10:58:56+09:00 | 3 | check-audit-output PASS · 검수 PASS · 새 Minor 2 |
+| structure-builder | /structure (qa-c pc-208 · pc-209 Minor) | 2026-12-06T10:58:56+09:00 | 2026-12-06T10:59:30+09:00 | 1 | check-contract PASS |
+| ux-writer | /write-copy (qa-c + L) | 2026-12-06T13:17:55+09:00 | 2026-12-06T13:20:48+09:00 | 3 | lint-copy PASS |
+| rules-builder | /rules (qa-c + L · 26절) | 2026-12-06T13:17:55+09:00 | 2026-12-06T13:28:08+09:00 | 10 | check-rules PASS |
+| prototype-builder | /build (qa-c + L) | 2026-12-06T13:31:22+09:00 | 2026-12-06T14:01:46+09:00 | 30 | capture PASS 434/434 · check-coverage PASS · lint-code-copy PASS · 반송 설계 확인 6건 |
+| ux-auditor | /audit final (qa-c 1) | 2026-12-06T14:01:56+09:00 | 2026-12-06T14:09:38+09:00 | 8 | check-audit-output PASS · 검수 FAIL (Major 1 · Minor 13) |
+| structure-builder | /structure (qa-c 1 · qc-14) | 2026-12-06T14:09:38+09:00 | 2026-12-06T14:10:12+09:00 | 1 | check-contract PASS |
+| ux-writer | /write-copy (qa-c 1 · qc-03 · qc-05 · qc-08) | 2026-12-06T14:09:38+09:00 | 2026-12-06T14:10:45+09:00 | 1 | lint-copy FAIL (G2 재승인 대기만 · 문구 검사 전부 통과) |
+| rules-builder | /rules (qa-c 1 · qc-01·02·04·06·07·09~13) | 2026-12-06T14:09:38+09:00 | 2026-12-06T14:11:56+09:00 | 2 | check-rules FAIL (G2 재승인 대기만 · 나머지 14/15 통과) |
+| prototype-builder | /build (qa-c 1 fix) | 2026-12-06T14:30:15+09:00 | 2026-12-06T14:46:40+09:00 | 16 | capture PASS · check-coverage PASS · lint-code-copy PASS · 반송 없음 |
+| ux-auditor | /audit final (qa-c 2) | 2026-12-06T14:46:41+09:00 | 2026-12-06T14:51:19+09:00 | 5 | check-audit-output PASS · check-review PASS · 새 Minor 2 |
+| prototype-builder | /build (qa-c 2 Minor · qc-15 · qc-16) | 2026-12-06T14:51:20+09:00 | 2026-12-06T15:02:24+09:00 | 11 | capture PASS 436 · check-coverage PASS · lint-code-copy PASS |
+| ux-auditor | /audit final (qa-c 3) | 2026-12-06T15:02:24+09:00 | 2026-12-06T15:07:30+09:00 | 5 | check-audit-output PASS · check-review PASS · 새 Minor 2 (qc-17 · qc-18) |
+| ux-writer | /write-copy (qa-c 3 · qc-18) | 2026-12-06T15:07:30+09:00 | 2026-12-06T15:08:13+09:00 | 1 | lint-copy PASS · 편집 범위 이탈 1건(src/screens/settings/index.tsx — 구현이 재확인) |
+| rules-builder | /rules (qa-c 3 · qc-17 + 옛 값 정리) | 2026-12-06T15:07:30+09:00 | 2026-12-06T15:09:44+09:00 | 2 | check-rules PASS |
+| prototype-builder | /build (qa-c 3 Minor · qc-17 · qc-18) | 2026-12-06T15:19:20+09:00 | 2026-12-06T15:30:38+09:00 | 11 | capture PASS · check-coverage PASS · lint-code-copy PASS · 반송 없음 |
+| ux-auditor | /audit final (qa-c 4) | 2026-12-06T15:30:38+09:00 | 2026-12-06T15:33:21+09:00 | 3 | check-audit-output PASS · check-review PASS · 새 Minor 1 (qc-19 회귀) |
+| prototype-builder | /build (qa-c 4 · qc-19 회귀) | 2026-12-06T15:33:22+09:00 | 2026-12-06T15:49:56+09:00 | 17 | capture PASS · check-coverage PASS · lint-code-copy PASS |
+| ux-auditor | /audit final (qa-c 5) | 2026-12-06T15:49:57+09:00 | 2026-12-06T15:52:11+09:00 | 2 | check-audit-output PASS · check-review PASS · Minor 1 (qc-20 검수 범위 누락) |
+
+- qa-c 요약 (코디네이터): precheck 2회(41 FAIL → 42 PASS) · G2 3회 · G3 3회 · 최종 검수 5회차 PASS (1회차 FAIL Major 1 → 이후 Minor 연쇄 수정 · 회귀 1건 qc-19) · G5 2026-12-06 · 남김 qc-20(검수 범위 누락 · 다음 묶음) · 편집 범위 이탈 1건(ux-writer 가 src 수정 → 구현이 인수 검토)

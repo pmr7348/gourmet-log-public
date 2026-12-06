@@ -111,6 +111,60 @@
     },
     {
       "screen": "scan",
+      "state": "done-first-saved-revisit",
+      "url": "/scan?state=done-first-saved-revisit",
+      "scenario": "scan.done-first-saved-revisit",
+      "overlays": [
+        {
+          "id": "export-note-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "export-from-note"
+              }
+            ],
+            "waitFor": "export-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "done-one",
+      "url": "/scan?state=done-one",
+      "scenario": "scan.done-one",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "done-no-revisit",
+      "url": "/scan?state=done-no-revisit",
+      "scenario": "scan.done-no-revisit",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "done-expanded",
+      "url": "/scan?state=done-expanded",
+      "scenario": "scan.done-expanded",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
       "state": "empty",
       "url": "/scan?state=empty",
       "scenario": "scan.empty",
@@ -1652,6 +1706,21 @@
             ],
             "waitFor": "export-toast"
           }
+        },
+        {
+          "id": "delete-all-confirm-detail",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-detail-toggle"
+              }
+            ],
+            "waitFor": "delete-detail"
+          }
         }
       ],
       "viewport": [
@@ -1833,6 +1902,21 @@
             ],
             "waitFor": "export-toast"
           }
+        },
+        {
+          "id": "delete-all-confirm-signed-in-detail",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-detail-toggle"
+              }
+            ],
+            "waitFor": "delete-detail"
+          }
         }
       ],
       "viewport": [
@@ -1895,6 +1979,21 @@
               }
             ],
             "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "delete-all-confirm-kept-detail",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-detail-toggle"
+              }
+            ],
+            "waitFor": "delete-detail"
           }
         }
       ],
@@ -1989,6 +2088,21 @@
               }
             ],
             "waitFor": "export-toast"
+          }
+        },
+        {
+          "id": "erase-deleted-confirm-detail",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "erase-deleted-button"
+              },
+              {
+                "click": "delete-detail-toggle"
+              }
+            ],
+            "waitFor": "delete-detail"
           }
         }
       ],
@@ -2128,6 +2242,16 @@
       "state": "scattered",
       "url": "/map?state=scattered",
       "scenario": "map.scattered",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "all-shown",
+      "url": "/map?state=all-shown",
+      "scenario": "map.all-shown",
       "viewport": [
         "mobile",
         "mobile-min"

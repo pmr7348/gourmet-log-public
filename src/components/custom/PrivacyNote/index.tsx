@@ -1,5 +1,5 @@
 import { Callout, Text } from "@seed-design/react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
 import { t } from "../../../lib/content.ts";
 import { Sentences } from "../../../ui/Copy.tsx";
@@ -18,14 +18,20 @@ type Props = {
   detail?: ReactNode;
   /** 바깥 요소 testid — 옛 고지 testid 를 그대로 잇는다 */
   testId: string;
+  /** dialog: 펼침 여부가 바뀔 때 알린다 — 펼친 동안 바깥 한 줄을 펼침 안으로 합치는 창이 쓴다 (26-11 qc-06). 닫히면 false 로 돌아온다 */
+  onOpenChange?: (open: boolean) => void;
 };
 
 /**
  * 개인정보 고지 접힘 (design-rules 23-10) — 한 줄 요약 + 같은 줄 오른쪽 끝 「자세히」 토글 + 같은 자리 안 펼침.
  * 시트 · 팝업이 아니다(겹침 화면 아님). 처음엔 접힘 · 상태가 바뀌면 접힌 채로 돌아간다(화면이 새로 그려진다).
  */
-export function PrivacyNote({ form, summaryKey, toggleKey, detailKey, summaryText, detail, testId }: Props) {
+export function PrivacyNote({ form, summaryKey, toggleKey, detailKey, summaryText, detail, testId, onOpenChange }: Props) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    onOpenChange?.(open);
+    return () => onOpenChange?.(false);
+  }, [open]);
   const panelId = useId();
   if (form === "dialog") {
     // 확인 창 첫째 확인 (25-8 ③) — 결과 한 줄 → 토글(아래 왼쪽 · 높이 x12) → 펼침. 창이 열릴 때마다 접힌 채(상태가 새로 만들어진다)

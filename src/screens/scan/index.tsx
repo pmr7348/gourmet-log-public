@@ -1,14 +1,12 @@
-import { ActionButton, Badge, Box, Callout, HStack, List, Text, VStack } from "@seed-design/react";
+import { ActionButton, Badge, HStack, List, Text, VStack } from "@seed-design/react";
 import { NumberedSteps } from "../../components/custom/NumberedSteps/index.tsx";
 import { PickedPhotoBundle } from "../../components/custom/PickedPhotoBundle/index.tsx";
-import { PhotoSlot } from "../../components/custom/PhotoSlot/index.tsx";
-import type { VisitView } from "../../lib/types.ts";
 import { ArtChain } from "../../ui/Art.tsx";
 import { useEffect, useRef, useState } from "react";
 import { ProgressBar } from "../../components/custom/ProgressBar/index.tsx";
 import { api } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
-import { bindCount, fmtNumber } from "../../lib/format.ts";
+import { fmtNumber } from "../../lib/format.ts";
 import { navigate } from "../../lib/router.tsx";
 import { pickFiles, preparePicked, takePending } from "../../lib/upload.ts";
 import { AppSoonDialog } from "../../ui/AppSoonDialog.tsx";
@@ -17,9 +15,10 @@ import { Frame, Gutter } from "../../ui/Frame.tsx";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
 import { crossfade } from "../../lib/crossfade.ts";
 import { EmptyState } from "../../ui/States.tsx";
-import { exportWithToast } from "../../ui/ResultToast.tsx";
+import { ScanDone, loadFound } from "./Done.tsx";
+import type { DoneStatus } from "./Done.tsx";
 
-type Status = { phase: "idle" } | { phase: "running"; percent: number; found: number; done?: number; total?: number } | { phase: "done"; photos: number; visits: number; places: number; firstSaved?: boolean; ids?: string[]; needsCheck?: number } | { phase: "empty" };
+type Status = { phase: "idle" } | { phase: "running"; percent: number; found: number; done?: number; total?: number } | ({ phase: "done" } & DoneStatus) | { phase: "empty" };
 
 const home = () => void navigate("/home", { replace: true });
 const bottomPad = { paddingBottom: "calc(var(--seed-dimension-spacing-y-screen-bottom) + var(--seed-safe-area-bottom, 0px))" } as const;
@@ -87,14 +86,11 @@ export default function Scan() {
   const [tick, setTick] = useState(0);
   const [soon, setSoon] = useState(false);
 
-  const [found, setFound] = useState<VisitView[] | null>(null);
-  // 정리가 끝나면 이번 정리로 만든 방문(응답의 id 목록)의 썸네일 띠(최대 4)와, 그 가운데 식당 빈 방문 수를 보여 준다 (Q-042 · rv-q03)
-  const doneIds = status?.phase === "done" ? (status.ids ?? []).join(",") : "";
+  // 완료 응답이 오면 그 방문들을 미리 읽어 둔다 — 100% 머무는 동안 받아 두면 완료 화면이 빈 칸 없이 선다
+  const doneIds = fetched?.phase === "done" ? (fetched.ids ?? []).join(",") : "";
   useEffect(() => {
-    if (status?.phase !== "done") return;
-    const ids = doneIds ? doneIds.split(",") : [];
-    api<{ visits: VisitView[] }>("/api/visits").then((b) => setFound(ids.map((id) => b.visits.find((v) => v.id === id)).filter((v): v is VisitView => Boolean(v))));
-  }, [status?.phase, doneIds]);
+    if (fetched?.phase === "done" && doneIds) void loadFound(doneIds.split(","));
+  }, [fetched?.phase, doneIds]);
 
   useEffect(() => {
     let alive = true;
@@ -198,70 +194,22 @@ export default function Scan() {
       </Frame>
     );
 
-  if (status.phase === "done") {
-    const dk = status.firstSaved ? "screens.scan.done-first-saved" : "screens.scan.done";
-    return (
-      <Frame>
-        {topbar}
-        <Gutter style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: "var(--seed-dimension-x6)" }}>
-          <VStack align="center" style={{ paddingBottom: "var(--seed-dimension-x2)" }}>
-            <ArtChain srcs={["/assets/2d-graphic/illustrations/scan-done-book-stamped.svg", "/assets/2d-graphic/illustrations/empty-records-a.svg"]} alt={t(`${dk}.done-illustration-alt`)} style={{ display: "block", width: "calc(var(--seed-dimension-x16) * 3.5)", height: "auto" }} />
-          </VStack>
-          <VStack gap="x3">
-            <Text textStyle="t8Bold" color="fg.neutral" className="copy" data-testid="result-summary">
-              {bindCount(t(`${dk}.result-summary`, { photos: fmtNumber(status.photos), visits: fmtNumber(status.visits) }))}
-            </Text>
-            <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy">
-              {t(`${dk}.result-detail`, { places: fmtNumber(status.places) })}
-            </Text>
-            {/* 찾은 방문 썸네일 최대 4장 한 줄 + 확인 필요 사실 한 줄 (Q-042) */}
-            {found && found.length ? (
-              <HStack gap="x2" data-testid="found-thumbs" style={{ paddingTop: "var(--seed-dimension-x3)" }}>
-                {found.slice(0, 4).map((v) => (
-                  <PhotoSlot key={v.id} src={v.photo} ratio="1/1" width="var(--seed-dimension-x14)" radius="r2" />
-                ))}
-                {found.length > 4 ? (
-                  <Box display="flex" alignItems="center" justifyContent="center" background="bg.neutralWeak" data-testid="thumb-more" style={{ width: "var(--seed-dimension-x14)", height: "var(--seed-dimension-x14)", borderRadius: "var(--seed-radius-r2)", flexShrink: 0 }}>
-                    <Text textStyle="t4Bold" color="fg.neutralMuted" className="tnum">
-                      {t(`${dk}.thumb-more`, { n: fmtNumber(found.length - 4) })}
-                    </Text>
-                  </Box>
-                ) : null}
-              </HStack>
-            ) : null}
-            {(status.needsCheck ?? 0) > 0 ? (
-              <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid="needs-check-line" style={{ paddingTop: "var(--seed-dimension-x3)" }}>
-                <Sentences text={t(`${dk}.needs-check-line`, { n: fmtNumber(status.needsCheck ?? 0) })} />
-              </Text>
-            ) : null}
-            {status.firstSaved ? (
-              <Callout.Root tone="neutral" data-testid="first-save-note" style={{ borderRadius: "var(--seed-radius-r3)", marginTop: "var(--seed-dimension-x3)" }}>
-                <Callout.Content>
-                  <Callout.Description className="copy">
-                    <Sentences text={t(`${dk}.first-save-note`)} />
-                  </Callout.Description>
-                  <Callout.Link data-testid="export-from-note" onClick={() => void exportWithToast()} data-hit="x12">
-                    {t(`${dk}.export-from-note`)}
-                  </Callout.Link>
-                </Callout.Content>
-              </Callout.Root>
-            ) : null}
-          </VStack>
-        </Gutter>
-        <div data-toast-avoid><Gutter style={bottomPad}>
-          <ActionButton variant="brandSolid" size="large" data-testid="go-home" onClick={home} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
-            {t(`${dk}.go-home`)}
-          </ActionButton>
-        </Gutter></div>
-      </Frame>
-    );
-  }
+  if (status.phase === "done") return <ScanDone status={status} />;
 
   // idle — 고른 사진 묶음 + 단계 안내 + 사진 고르기 (온보딩 3쪽과 같은 그림 · 같은 단계 목록 · 23-4)
+  // 주 버튼은 다른 화면과 같은 하단 고정 바(26-6). 「사진첩 전체 자동 정리」 준비중 줄은 본문 맨 끝(단계 목록 아래)
   return (
-    <Frame>
+    <Frame
+      bottom={
+        <div className="bottom-bar">
+          <ActionButton variant="brandSolid" size="large" data-testid="start-photo-pick" onClick={start} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
+            {t("screens.scan.default.start-photo-pick")}
+          </ActionButton>
+        </div>
+      }
+    >
       {topbar}
-      <Gutter style={{ flex: 1, display: "flex", flexDirection: "column", paddingTop: "var(--seed-dimension-x4)" }}>
+      <Gutter style={{ paddingTop: "var(--seed-dimension-x4)", paddingBottom: "var(--seed-dimension-x5)" }}>
         <PickedPhotoBundle stage="compact" alt={t("screens.scan.default.intro-visual-alt")} />
         <div style={{ paddingTop: "var(--seed-dimension-x6)" }}>
           <Text textStyle="t7Bold" color="fg.neutral" className="copy">
@@ -271,13 +219,8 @@ export default function Scan() {
         <div style={{ paddingTop: "var(--seed-dimension-x4)" }}>
           <NumberedSteps testId="step-list" items={[1, 2, 3].map((n) => ({ name: t(`common.steps.name-${n}`), description: t(`screens.scan.default.step-${n}`) }))} />
         </div>
-      </Gutter>
-      <div data-toast-avoid><Gutter style={bottomPad}>
-        <ActionButton variant="brandSolid" size="large" data-testid="start-photo-pick" onClick={start} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
-          {t("screens.scan.default.start-photo-pick")}
-        </ActionButton>
-        {/* 사진첩 전체 자동 정리는 웹에서 못 한다 — 「준비중」 배지와 함께 눌리는 보조 줄 (design-rules 12-2) */}
-        <div style={{ marginTop: "var(--seed-dimension-x3)", borderTop: "1px solid var(--seed-color-stroke-neutral-muted)" }}>
+        {/* 사진첩 전체 자동 정리는 웹에서 못 한다 — 「준비중」 배지와 함께 눌리는 보조 줄 (design-rules 12-2 · 26-6). 단계 목록 아래 x6 → 구분선 → x3 → 줄 */}
+        <div style={{ marginTop: "var(--seed-dimension-x6)", paddingTop: "var(--seed-dimension-x3)", borderTop: "1px solid var(--seed-color-stroke-neutral-muted)" }}>
           <List.Root>
             <List.Item role="button" tabIndex={0} className="row-press" data-testid="scan-all-button" onClick={() => setSoon(true)} onKeyDown={(e) => (e.key === "Enter" || e.key === " " ? (e.preventDefault(), setSoon(true)) : undefined)} style={{ minHeight: "var(--seed-dimension-x12)", paddingInline: 0 }}>
               <List.Content>
@@ -292,7 +235,7 @@ export default function Scan() {
             </List.Item>
           </List.Root>
         </div>
-      </Gutter></div>
+      </Gutter>
       <AppSoonDialog feature={soon ? "scan-all" : null} onClose={() => setSoon(false)} />
     </Frame>
   );

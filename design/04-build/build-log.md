@@ -1636,3 +1636,101 @@
 - 자체 확인(참고): 방문 상세 · 흩어진 지도 · 기본 지도 · 검색 빈 상태 · 설정 펼침 다이얼로그 캡처를 눈으로 봄. M-01 동작은 임시 Playwright 로 확인(눌림 0.96 · 칩 지연 0/50/100/150/200ms · reduced-motion 시 크기 1 · 지연 0) — 증거 아님
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (416/416장 · 겹침 182/182 · sha256:365403db59fc14991065722b0205cd5e737a48cebf03e4f28340b60eb25841ab)
 - 재작업: 1 (check-coverage 추가 겹침 FAIL → routes.json 정리)
+
+## 라운드 · 2026-12-06 · 처음 구현 (QA 2026-12-05 묶음 C + 작은 정리 L)
+- 화면: 14개 · 화면×필수 상태 122칸(routes.json 122줄 · 신규 scan.done-first-saved-revisit · done-one · done-no-revisit · done-expanded · map.all-shown) · Custom 1개 신규(FoundVisitCard) · 겹침 190/190장(settings `*-detail` 4종 추가분 포함)
+- 설치: 없음
+- 구현:
+  - scan 정리 끝(src/screens/scan/Done.tsx · lib/scanResult.ts · styles/found.css): 그림 칸 160 · 글자 없는 대표 인장 1개(도장 합계 1 · done-one/done-no-revisit 0) · 「다시 간 식당 n곳」(t5Bold · 머리 묶음 끝 · 위 12) · found-list(구분선 카드 사이에만) · FoundVisitCard(사진 48 · 이름 t5Bold 두 줄 · 날짜 t3 · 「n번째」 t4Bold 먹 글자 — 키는 common.nth.ordinal · 식당 미정은 common.needs-check · 사진 없음은 PhotoSlot 25-2 그대로) · 6건 이상은 4줄 + `show-all-found` 제자리 펼침(높이 200 · 글 투명도 150 · 줄 100) · 펼친 뒤 초점은 5번째 카드 · 하단 고정 바(go-home)
+  - 탭 세션 저장소(`gl.scan.result` · `gl.visit.marks`): 정리 열쇠(방문 id+시나리오 이름) · 펼침 · 대표 쿵 안 찍음 · 올라옴 안 함 · 본문 스크롤 · 방문 표시. 상세에서 돌아오면 펼친 최종 모양 · 스크롤 복원 · 연출 0. 기록함(home) 마운트에서 모두 지움. 새로고침은 handlers.ts 의 `/api/scan/status` 가 저장소에서 결과를 이어 준다(실제 흐름만)
+  - 쿵 순서 26-4: 카드 i 지연 i×50 · 150 → 대표 쿵 지연 = (올라오는 카드 수−1)×50 + 150 + 100 · 250 · 줄임 모션은 연출 없이 최종 모양. 방문 상세 쿵(Reader.tsx · visit-stamp--kung): 1.1배 · 위 4 · 150ms · 번짐 없음 · 지연 250(상세 전환 뒤) · n번째 2 이상 + 표시 있을 때 1회 · register-confirm 한 장 저장 뒤에도 표시를 둔다
+  - 새 그림 `public/assets/2d-graphic/illustrations/scan-done-book.svg`(도장 없는 펼친 책 · 오른쪽 쪽 글자 줄 3줄 · 기존 scan-done-book-stamped.svg 와 같은 좌표 · 선 · 색) + `scan-done-book-blank.svg`(오른쪽 쪽 글자 줄 없는 판 — 인장이 설 때의 바탕)
+  - scan.default: 주 버튼을 하단 고정 바로 · 「사진첩 전체 자동 정리」 준비중 줄은 본문 끝(단계 목록 아래 24 → 구분선 → 12 → 줄)
+  - map.all-shown: `/api/map/pins` 응답의 `fitAll` 로 처음 범위를 「모든 핀이 보이게」 맞춘 모양으로 연다(화면은 응답만 본다) · 키 네임스페이스 `screens.map.all-shown.*`(back-button · current-location-button · unplaced-line) · 옛 all-places-shown 팝오버는 routes.json 에 없다(코드에도 없었음)
+  - qd-01 search.empty(States.tsx `top` · search/index.tsx · app.css): 위 여백 32→16 · 그림↔제목 24→12 · 안내↔첫 구역 32→24 · 칩 한 줄(nowrap) · 칩 영역 최대 2줄(max-height) · 한 칩 최대 폭 = 구역 폭 + 글자 말줄임
+  - qd-02 map.loading(MapCanvas MapFace · app.css): 도는 표시 상자(`map-loading-box` · 표시 사방 +16 · 바탕 bg-neutral-weak · r2) · 흐린 핀 ③ (0.47, 0.47) → (0.47, 0.36)
+  - qd-06 확인 창 「자세히」(RiskDialog `small` · intro.css): 펼침 값 글자 t4Regular → t3Regular(요약 t4Regular 보다 한 단계 작게) · 펼침 안 문장 줄 사이 x1 — 나머지(토글 48 · chevron 16 · 글↔chevron · 위 8 · 아래 12)는 기존 값이 이미 맞아 측정만
+  - qd-05: ClearableField.tsx 의 aria-label 을 `common.clear-query` 로. 옛 `screens.register-confirm.find-place-empty.clear-query` 는 register-confirm 의 「검색어 지우기」 버튼 글자로 그대로 쓰는 곳이 있어 남김
+  - thumb-more · found-thumbs · 카드 visit-stamp 사용처 삭제(src 에 남은 사용처 0 · content.json 의 `thumb-more` 키는 ux-writer 몫)
+- 검사 때문에 바꾼 값: FoundVisitCard/Done.tsx 의 `alt=""` → `alt={""}` (ESLint no-restricted-syntax · 사람이 읽는 속성의 문구는 content.json 키로만) — 설계 의도 변화 없음
+- 반송·질문:
+  - ux-writer: ① 「n건을 모두 펼쳤어요」 화면 읽기 알림 키 없음 → 만들지 않음(`aria-live` 알림 미구현 · 초점 이동만 함) ② seed-map 은 `revisit-count` · `found-nth` 키 이름을 적었으나 content.json 은 `…revisit-line` 이고 `found-nth` 는 없음 → `revisit-line` · `common.nth.ordinal` 로 연결(키 이름 정리 필요) ③ done-one · done-no-revisit 의 `show-all-found` · done-one 의 `needs-check-line` · done-no-revisit 의 `revisit-line` 은 해당 상태에 키가 없어 정리 끝 기본(done)의 같은 말로 읽음 ④ `screens.scan.done(-first-saved).thumb-more` 는 이제 쓰이지 않음(삭제 판단)
+  - rules-builder: ① 도장 그림 — 규칙은 stamped.svg 를 적었으나 쿵 시작 시각(26-4 ③ = ② 끝 + 100 ±20)과 재생 억제를 맞추려고 `scan-done-book-blank.svg`(바탕) + 인라인 인장(글자 없음 · 같은 이중 링 · 그릇 · 체크)을 겹쳤다. stamped.svg 는 이제 src 에서 쓰지 않는다 ② ⓚ 「문장 사이 4」: 틀 세 줄은 라벨(지워지는 것 · 남는 것 · 되돌릴 수 있나) + 값 묶음이라 행 사이는 12 그대로(값 안 여러 문장 줄 사이만 4) — 행 사이도 4 로 줄일지 결정 필요 ③ ⓘ 「마지막 줄 아랫면 ≤ 화면 아래 − screen-bottom(56)」은 800 기준 합계 28 계산과 어긋남 — 800 기준으론 787 ≤ 800 충족(13 여유) · 56 을 빼면 744 로 43 초과. 어느 쪽이 기준인지 확정 필요 ④ 26-6 본문 아래 여백 「바 높이 + x3」은 flex 바 구조에서 x3(12)이면 바 페이드(x5=20)가 마지막 줄을 덮어 x5 로 둠 ⑤ 도장 지름 ÷ 그림 칸 높이: 원 지름 48/160 = 0.30 이나 기울임(−6°) 외곽 상자로 재면 52.7/160 = 0.329(허용 ±0.03 의 위 끝)
+  - structure-builder: screens.json 에 scan.done-first-saved-revisit 의 겹침(토스트)이 없음(done-first-saved 에만 있음). 요청서는 revisit 에도 토스트를 적었으나 계약과 routes.json 이 같아야 check-coverage 가 PASS 라 계약대로 등록함 — 계약에 겹침을 더하면 routes.json 한 줄만 추가하면 됨
+- 자체 확인(참고 — 증거는 measure): Playwright 임시 스크립트로 확인(파일 증거 아님) · 카드 지연 0/50/100/150 · 150ms · 인장 지연 400 · 250ms · 번짐 같은 값 · 펼침 grid-template-rows 200 · 카드 투명도 150 · 줄 100 · 펼친 뒤 주소 그대로 · 초점 5번째 카드 · 상세 뒤로 후 펼침 유지 · 연출 0 · 줄임 모션에서 연출 0 · 방문 쿵 지연 250 · 150 · 재진입 연출 0 · 화면 도장 수: done · done-expanded · first-saved · first-saved-revisit 1 / done-one · done-no-revisit 0 / 카드 안 도장 0 / map.all-shown 의 show-all-places 0 · search.empty 가로 넘침 0(360 · 390)
+- 증거(measure · 캡처 뒤 코드 해시 sha256:efd13cf5440f… 와 같은 값 · 두 폭): design/04-build/evidence/qc--{화면}--{상태}[--{겹침}]@{mobile|mobile-min}--after.json (60개) + qd01 · qd02 · qd06 before/after
+  - ⓕ 첫 화면(390 | 360): 카드 2줄 아랫면 542 | 534 ≤ 바 윗면−12 = 751 | 707 · first-saved-revisit 카드 1줄 아랫면 563 | 555 · 그림 칸 160 · go-home 52 · 그림 윗면 ↔ 상단 바 16 · 그림→제목 16 · 제목→상세 4 · 상세→다시 간 줄 12
+  - ⓖ scan.default: 주 버튼 52 · 바 높이 81(= 80 + 윗선 1) · scan-all-button 아랫면 513 | 505 ≤ 751 | 707 · 단계 목록 → 줄 37(= 24 + 1 + 12) · 줄 높이 66
+  - qd-01 search.empty 360: 그림 윗면 124(바 아래 16) · 그림→제목 12 · 안내→첫 구역 24 · 구역 사이 48 · 마지막 줄 아랫면 787 (옛 823) · 칩 36(눌림 48) 한 줄 · scrollWidth 360 = clientWidth 360
+  - qd-02 map.loading: 핀 ③ 중심 (0.470, 0.360) · 도는 표시 상자 72×72 · 핀 면과 상자 사이 최소 42(360) | 49(390)
+  - qd-03: 확인 창 요약 높이 38 = 2줄(4창 모두 · 360 · 390)
+  - qd-06 「자세히」: 토글 59×48 · 글 13px(t3) 색 대비 5.68:1 · chevron 16 · 펼침 첫 줄 위 8 · 마지막 줄 → 내보내기 상자 12 · 값 글자 13px < 요약 14px · 4창 모두 같음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8 · 122/122칸 · 겹침 95/95) · capture PASS(434/434장 · 겹침 190/190 · 코드 해시 sha256:efd13cf5440f51032c10daba5e57657f83c7838319a5284c53175c9dec56867d)
+- 재작업: 1 (eslint no-restricted-syntax alt="" → alt={""})
+
+## 라운드 qa-c 1 · 2026-12-06 · fix-list r1 (최종 검수 qa-c 1회차)
+- 화면: 이번 라운드 손댄 화면 scan(done 계열) · map(loading) · settings(확인 창 펼침) · 화면×필수 상태 122칸 · Custom 변경: FoundVisitCard 없음 · PrivacyNote `onOpenChange` 추가
+- 설치: 없음
+- fix-list: qc-01 → 수정 · qc-03 → 수정 · qc-02 → 수정 · (함께 받은 요청) qc-04 · qc-05(확인만) · qc-06 · qc-08(참조 0 확인) · qc-14 → 수정
+- 수정: qc-01 `Done.tsx` 목록 전체가 올해면 `fmtMonthDay`, 하나라도 아니면 모든 카드 `fmtFullDate`(common.format.date-full · `format.ts` 에 추가) · qc-02 `app.css` `.map-skeleton__road--v` left 0.6 → 0.68 · qc-03 `Done.tsx` 펼칠 때 `aria-live polite` 영역에 `screens.scan.done.expanded-announce` 1회(done-expanded 주소는 빈 채) · qc-04 `app.css` `.bottom-bar[data-fade-on-scroll]::before` 투명도 0 → 스크롤 뒤 1(d3 easing · 줄임 모션 transition none) + `Done.tsx` 스크롤 감지 · 본문 아래 여백은 이미 x5(20)라 그대로 · qc-06 `settings/index.tsx` + `PrivacyNote` 펼침 여부 전달 → kept 창 펼침 때 「건드리지 않아요」 줄을 「남는 것」 값 두 번째 문장으로 합침(접힘은 그대로) · qc-08 src · public 에 thumb-more 참조 0 · qc-14 `routes.json` scan.done-first-saved-revisit 에 `export-note-toast` 겹침 등록(screens.json 과 같음)
+- 증거(measure · 두 폭 · 코드 해시 sha256:64a16a7fd40d… ): design/04-build/evidence/qc-01--scan--{done-first-saved-revisit|done|done-expanded}@{mobile|mobile-min}--after.json · qc-02--map--loading@… · qc-04--scan--done@… · qc-05--settings--account-deleted--erase-deleted-confirm-detail@… · qc-06--settings--signed-in-sync-pending--delete-all-confirm-kept[-detail]@…
+  - qc-01: 날짜 줄 높이 18(한 줄) · scrollWidth ≤ clientWidth 전부(390: 248/296 · 360: 218/266, 날짜 11개 모두) · 「2025년 11월 12일」 포함
+  - qc-02: 상자 159~231 | 144~216 ↔ 세로 길 258.8~270.8 | 238.4~250.4 → 사이 27.8 | 22.4 · 가로 길과 사이 36.8 | 33.2 · 겹침 0
+  - qc-03: 펼치기 전 빈 글 · 펼친 뒤 「11건을 모두 펼쳤어요」 변화 1회 · done-expanded 주소 빈 글 (두 폭, 임시 Playwright · 참고)
+  - qc-04: 스크롤 전 페이드 투명도 0 · 스크롤 뒤 1 · 전환 0.15s · 줄임 모션 0s · 스크롤 끝 마지막 줄 ↔ 바 윗면 20 · 첫 화면 show-all-found 684~732 | 676~724 · needs-check-line 744~763(바 763) | 736~755 가 투명도 1 면 위(페이드 0)
+  - qc-05: 「남는 것」 값은 문장 두 줄(가운뎃점 0) · settings 확인 창 값에 「 · 」 0(캡처 qc-05 …mobile-min--after.png 로 줄 끝 매달림 없음 확인)
+  - qc-06: 펼침 후 delete-all-risk-note 0 · 접으면 다시 1 · 행 값 두 문장 사이 4 · 마지막 행 ↔ 내보내기 상자 12 (두 폭)
+- 같은 원인: qc-01 → 날짜 형식을 카드마다 따로 정함 · 함께 고침: scan 모든 done 상태(같은 `card` 함수) · 없음 외(홈 · 기록함 카드는 별도 계약이라 목록만: home VisitCard 날짜 — 이번 범위 밖) / qc-04 → 같은 바 페이드는 다른 화면에도 있으나 26-7 은 scan done 계열만 정함 · 목록만: 그 외 `.bottom-bar` 화면
+- 검사 때문에 바꾼 값: PrivacyNote 의 `eslint-disable` 주석 삭제(ESLint 에 react-hooks 규칙 없음 · lint-tokens FAIL → PASS) · settings `mergeKept` 에 `a?.`(build tsc 'a' possibly null) · 설계 의도 변화 없음
+- 반송·질문: 없음. 참고: 오늘(2026-12-06) 기준 「올해」라 mock 의 2025 방문 1건 때문에 done 목록 전체가 「2026년 …」으로 보인다(규칙대로)
+- 자체 확인(참고): 위 qc-03 · qc-04 · qc-06 세부는 임시 Playwright 스크립트 값(파일 증거 아님)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS · capture PASS · 코드 해시 sha256:64a16a7fd40d65bfeb552160614987595a0a1ad42dd665dffa2f3d7dfae28661 (code-hash 재계산과 captures/index.json 일치)
+- 재작업: 1 (build 'a' possibly null · eslint 규칙 정의 없음)
+
+## 라운드 qa-c 2회차 수정 · 2026-12-06 · fix-list qa-c r2 (qc-15 · qc-16, Minor)
+- 화면: 2곳 수정 (map.loading · settings.signed-in-sync-pending 확인 창 kept 펼침) · Custom 0개 새로 구현
+- 설치: 없음
+- fix-list: qc-15 → 수정 · qc-16 → 수정 (문구 값 변경 없음 · 배치 순서만)
+- 증거: qc-15 → design/04-build/evidence/qc-15b--map--loading@mobile--after.json · @mobile-min--after.json (핀 ② 길 간격 -2.4/-3.6 → 28.5/24.9 · 핀 ⑤ 9.2/7.1 → 28.6/25.0) · qc-16 → evidence/qc-16b--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json · @mobile-min--after.json (값 순서: 계정과 로그인 → 로그인 전 기록 n건 → 「계정 지우기」 안내)
+- 같은 원인: 없음 (map-skeleton 핀 · 격자는 MapCanvas 한 곳 · 겹침 kept 병합은 settings/index.tsx 한 곳 — Grep)
+- 검사 때문에 바꾼 값: 없음 (검사 전 지적 반영)
+- 바꾼 값(규칙에 없는 값 · 26-10 ⓙ 안): 핀 ② x 0.64 → 0.56 · 핀 ⑤ x 0.75 → 0.80 (MapCanvas SKELETON_PINS · y · 크기 그대로 · 핀 ③ (0.47, 0.36) · 세로 길 0.68 그대로) · 격자: .map-skeleton__decor 배경 → ::before, 길 중심(세로 0.68 · 가로 0.4)에서 x16×10 앞에서 시작해 선 하나가 길 중심 아래를 지남 (두 폭 모두 길 양옆 격자선이 58 떨어짐)
+- 반송·질문: ux-writer(권고): delete-all-confirm-signed-in-kept 값이 한 키 안에 두 문장(「계정과 로그인은 그대로예요.」 · 「계정까지 지우려면 …」)이라 코드에서 ". " 경계로 나눠 순서를 바꿨다. 키를 둘로 나누면 이 분할 코드를 지울 수 있다
+- 알림: 핀 ③ ↔ 가로 큰 길 사이 9.5(390) / 8.1(360) — 26-10 에 정해진 ③ 자리라 그대로 둠 (이번 지적 밖)
+- 자체 확인(참고): 360 캡처에서 길 양옆 격자선이 같은 거리로 보임
+- 게이트: tsc 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS (122/122) · capture PASS (436장 · sha256:fff77abb19f9ec4b164cca983d3360fd258e921b7d658737b4403ff84fe23ec8)
+- 재작업: 0
+
+## 라운드 qa-c 3 후속 · 2026-12-06 · fix-list qc-17 · qc-18
+- 화면: 변경 2곳(map 로딩 뼈대 · settings kept 펼침) · Custom 0개 새로 구현
+- 설치: 없음
+- fix-list: qc-17 → 수정 · qc-18 → 검토 후 맡음(ux-writer 가 키 나눔, 코드 군더더기만 정리)
+- 증거: qc-17 → design/04-build/evidence/qc-17--map--loading@mobile--after.json · @mobile-min--after.json (핀 ③ 가로 길 간격 9.5/8.1 → 33.2/30.6 · 핀 ②·⑤ 세로 길 28.5·28.6 / 24.9·25.0 · 모든 핀 길 ≥ 16 · 상자 ≥ 72.9) · 격자 가장자리는 캡처 확인(네 면 x4 안쪽에서 시작) · qc-18 → evidence/qc-18--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json · @mobile-min--after.json (행 84 / 102 · 텍스트에 마침표 0)
+- 검사 때문에 바꾼 값: 없음
+- 변경: MapCanvas SKELETON_PINS 핀 ③ y 0.36 → 0.33 · app.css `.map-skeleton__decor::after` 칸 바탕색 x4 테(격자 위 · 길/핀 아래 z-index) · settings/index.tsx 의 불필요한 즉시실행 함수 제거(동작 같음)
+- 반송·질문: 없음
+- 자체 확인(참고): 두 폭 캡처에서 격자가 네 가장자리 16 안쪽에서 시작
+- 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS · 코드 해시 sha256:631193d94ddb8d7eeca0be0d172a778366fc4b3d4e092d021af4484312bfdb57
+- 재작업: 0
+
+## 라운드 qa-c 4회차 수정 · 2026-12-06 · fix-list qc-19
+- 화면: 설정 1개(settings) · Custom 0개 구현 · 코드 변경 1파일
+- 설치: 없음
+- fix-list: qc-19 → 수정 (qc-18 에서 문구 키를 나눈 뒤 생긴 회귀: 로그인 전 기록이 없을 때 「남는 것」에 kept-next 가 빠짐)
+- 고친 곳: src/screens/settings/index.tsx 389~400행 부근 — 「남는 것」 행 값을 `mergeKept` 조건 없이 [kept, (localKept>0 일 때만 kept-local), kept-next] 로 세움. `mergeKept` 는 바깥 알림 줄을 숨기는 용도로만 남김. 접힌 상태는 「자세히」 안쪽만 바뀌는 수정이라 모양 같음(코드 구조로만 비교 · 측정 비교 아님)
+- 같은 원인: 같은 코드 길(frame + 이 행)은 signed-in · signed-in-sync-pending 겹침이 쓰며 함께 고쳐짐. signed-in-expired · signed-in-delete-failed 는 routes.json 에 delete-all-confirm 겹침이 없어 측정 못 함
+- 증거(after만 · before 없음): evidence/qc-19--settings--{state}--{overlay}@{mobile|mobile-min}--after.json
+
+| 상태 · 겹침 | 폭 | 줄 수 | 텍스트 | 행 높이 |
+|---|---|---|---|---|
+| signed-in · confirm-signed-in-detail | mobile | 2 | 계정과 로그인은 그대로예요 / 계정까지 지우려면 ‘계정 지우기’를 눌러 주세요 | 62 |
+| signed-in · confirm-signed-in-detail | mobile-min | 2 | 위와 같음 | 62 |
+| signed-in-sync-pending · confirm-kept-detail | mobile | 3 | 계정과 로그인은 그대로예요 / 이 기기의 로그인 전 기록 3건은 건드리지 않아요 / 계정까지 지우려면 … | 84 |
+| signed-in-sync-pending · confirm-kept-detail | mobile-min | 3항목 4줄 | 위와 같고 한 항목이 두 줄로 접힘 | 102 |
+(줄 수는 행 높이에서 계산 · measure 텍스트 필드는 중간에서 잘림)
+
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음. 확인 못한 것: signed-in-expired · signed-in-delete-failed 의 delete-all-confirm 겹침(routes.json 에 없음 — 필요하면 structure-builder), 접힘 쪽 겹침(…-signed-in · …-kept)이 실제 접힌 상태인지
+- 자체 확인(참고): 없음
+- 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS · 코드 해시 sha256:9c742a592b53b754d79dd6929f0b99d283fa4306f36406e709d97bd088e9bb4d
+- 재작업: 0

@@ -462,6 +462,10 @@
 .privacy__detail.privacy__detail--dialog {
   padding-top: var(--seed-dimension-x2);
 }
+/* 펼침 안 문장(한 값 안 여러 문장)은 줄 사이 x1 (26-11) */
+.privacy__detail--dialog .risk-frame__line + .risk-frame__line {
+  margin-top: var(--seed-dimension-x1);
+}
 .privacy__chevron {
   display: block;
   width: var(--seed-dimension-x4);

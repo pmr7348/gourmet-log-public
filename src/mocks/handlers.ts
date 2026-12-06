@@ -13,6 +13,7 @@ import type { VisitView } from "../lib/types.ts";
 import { realCandidates, realPlaces } from "./realPlaces.ts";
 import { acc, deleteAllRecords, holdPhotoSync, noteNewPreRecord, releasePhotoHold } from "./data/vault.ts";
 import { AuthError } from "../lib/auth/index.ts";
+import { readResult } from "../lib/scanResult.ts";
 import { accountHandlers, exportBody, failSwitch } from "./accountHandlers.ts";
 import type { ScanItem, VisitRec } from "./data/db.ts";
 
@@ -574,7 +575,12 @@ export const handlers: RequestHandler[] = [
   }),
 
   http.get("/api/scan/status", () => {
-    if (!db.scan.started) return HttpResponse.json({ phase: "idle" });
+    if (!db.scan.started) {
+      // 새로고침으로 이 탭의 서버 기억이 비었어도 이번 정리의 결과는 탭 세션 저장소에서 이어 연다 (flows pc-200)
+      const kept = readResult();
+      if (kept && kept.key.endsWith("|")) return HttpResponse.json({ phase: "done", photos: kept.photos, visits: 0, places: 0, ids: kept.key.slice(0, -1).split(",").filter(Boolean), needsCheck: 0, ...(kept.firstSaved ? { firstSaved: true } : {}) });
+      return HttpResponse.json({ phase: "idle" });
+    }
     db.scan.percent = Math.min(100, db.scan.percent + 26);
     if (db.scan.percent >= 100) {
       if (!db.scan.created) {

@@ -7,6 +7,7 @@ import { api } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
 import { fmtDateTimeBy, fmtDistance, fmtLongDate, fmtTime } from "../../lib/format.ts";
 import { firstSave } from "../../lib/firstSave.ts";
+import { addVisitMarks } from "../../lib/scanResult.ts";
 import { DEFAULT_RATE_WAIT_S, LocateError, SEARCH_DEBOUNCE_MS, SEARCH_MIN_CHARS, isRecentPhoto, locateNow, probeLocateDenied, useRealPlaces } from "../../lib/places.ts";
 import type { Coords, LocateReason } from "../../lib/places.ts";
 import { goBack, goBackTo, goToLibrary, navigate, refreshScreen, rewindThenPush, setBlocker, useLoc } from "../../lib/router.tsx";
@@ -311,6 +312,8 @@ function Body({ id, init }: { id?: string; init: Init }) {
       const made = await api<{ id: string; firstSave?: boolean }>("/api/visits", { method: "POST", body: { placeId, ...kakao } });
       // 이 브라우저의 첫 기록이면 방문 상세가 저장 위치 안내를 한 번 보인다
       firstSave.visitId = made.firstSave ? made.id : null;
+      // 한 장 저장 뒤 상세에서 도장이 처음 보일 때 작은 쿵 한 번 (26-5)
+      addVisitMarks([made.id]);
       queueResultToast({
         message: t(`${k}.default.place-set-toast`, { place: p.name }),
         bar: true,

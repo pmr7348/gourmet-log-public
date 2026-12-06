@@ -692,9 +692,16 @@
           },
           "tokens": [
             "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
+            "--seed-color-palette-static-white",
+            "--seed-dimension-x13",
+            "--seed-dimension-x3",
+            "--seed-dimension-x4",
+            "--seed-dimension-x5",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-spacing-y-screen-bottom"
           ],
-          "note": "A 방향: brand 계열 의미 토큰을 --op-brand* 로 재배선(4절) → brandSolid 가 브랜드 색 면",
+          "note": "26-6 하단 고정 바(맨 아래) — 전폭 brandSolid large · 위 x3 · 아래 x4 + screen-bottom · 윗선 1px · 페이드 x5. A 방향: brand 계열 의미 토큰을 --op-brand* 로 재배선(4절)",
           "contentKey": "screens.scan.default.start-photo-pick"
         },
         {
@@ -703,10 +710,13 @@
           "component": "ListItem",
           "tokens": [
             "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x12"
+            "--seed-dimension-x12",
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-color-stroke-neutral-muted"
           ],
           "contentKey": "screens.scan.default.scan-all-button",
-          "note": "주소 전용 상태 · 준비중 줄 한 모양 (13-3)"
+          "note": "주소 전용 상태 · 준비중 줄 한 모양 (12-2) · 26-6: 본문 맨 끝(scan-steps 아래 x6 → 구분선 → x3) · 주 버튼은 하단 바로 내려가 이 줄이 위 · 본문 아래 여백 = 바 높이 + x3"
         },
         {
           "element": "soon-badge",
@@ -898,6 +908,18 @@
           "inTopBar": true
         },
         {
+          "element": "done-illustration",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done.done-illustration-alt",
+          "note": "graphic: scan-done-book-blank.svg + 인라인 인장(SealStamp 계열) — 대표 도장(글자 없는 인장 무늬, 합계 1) · 그림 칸 높이 calc(x16 × 2.5)=160, 최소 128 (26-1 · 26-7)"
+        },
+        {
           "element": "result-summary",
           "kind": "seed",
           "component": "Text",
@@ -905,7 +927,8 @@
             "textStyle": "t8Bold"
           },
           "tokens": [
-            "--seed-color-fg-neutral"
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
           ],
           "contentKey": "screens.scan.done.result-summary"
         },
@@ -917,9 +940,107 @@
             "textStyle": "t4Regular"
           },
           "tokens": [
-            "--seed-color-fg-neutral-muted"
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
           ],
           "contentKey": "screens.scan.done.result-detail"
+        },
+        {
+          "element": "revisit-count",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done.revisit-line",
+          "note": "26-1 「다시 간 식당 n곳」 — 결과 머리 묶음 끝줄 · 왼쪽 정렬 · tnum · 눌리지 않음 · 다시 간 0 이면 없음"
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음"
+        },
+        {
+          "element": "found-nth",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.nth.ordinal",
+          "note": "26-2 도장이 아니라 글자 「n번째」 · 먹 · tnum · nowrap · 오른쪽 열 가운데 · 그 식당 n번째 2 이상인 방문에만"
+        },
+        {
+          "element": "show-all-found",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium",
+            "layout": "withText"
+          },
+          "tokens": [
+            "--seed-dimension-x3",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
+          ],
+          "contentKey": "screens.scan.done.show-all-found",
+          "note": "26-3 6건 이상일 때만 · 제자리 펼침 d4 enter · 줄은 d2 exit 로 사라지고 접기 없음 · 되돌아올 때 재생 없음"
+        },
+        {
+          "element": "needs-check-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done.needs-check-line",
+          "note": "식당 미정 n건 사실 한 줄(독촉 없음) — 카드에서도 기록함에서도 정할 수 있다는 뜻 · 미정 0건이면 없음 (Q-042 · pc-204)"
         },
         {
           "element": "go-home",
@@ -934,28 +1055,156 @@
             "--seed-color-palette-static-white"
           ],
           "contentKey": "screens.scan.done.go-home"
+        }
+      ],
+      "done-first-saved": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-first-saved.nav-title",
+          "inTopBar": true
         },
         {
           "element": "done-illustration",
           "kind": "seed",
           "component": "ImageFrame",
           "tokens": [
-            "--seed-color-bg-neutral-weak"
+            "--seed-color-bg-neutral-weak",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
           ],
-          "contentKey": "screens.scan.done.done-illustration-alt",
-          "note": "graphic: scan-done-book-stamped.svg"
+          "contentKey": "screens.scan.done-first-saved.done-illustration-alt",
+          "note": "graphic: scan-done-book-blank.svg + 인라인 인장(SealStamp 계열) — 대표 도장(글자 없는 인장 무늬, 합계 1) · 그림 칸 높이 calc(x16 × 2.5)=160, 최소 128 (26-1 · 26-7) · 다시 간 0 이면 「첫 기록」 도장이 같은 자리 하나(글자 없는 인장, 합계 1)"
         },
         {
-          "element": "found-thumb",
-          "kind": "custom",
-          "component": "PhotoSlot",
+          "element": "result-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-first-saved.result-summary"
+        },
+        {
+          "element": "result-detail",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.scan.done-first-saved.result-detail"
+        },
+        {
+          "element": "first-save-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
           "tokens": [
             "--seed-color-bg-neutral-weak",
-            "--seed-radius-r2",
-            "--seed-dimension-x14",
-            "--seed-dimension-x2"
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral"
           ],
-          "note": "찾은 방문 썸네일 최대 4장 한 줄 (Q-042) — 글자 없음, 사진 없으면 그릇 칸"
+          "note": "왼쪽 첫 기록 도장(14절 19행) + 안내 상자(12-4) · export-from-note 링크도 같은 상자(Q-056)",
+          "contentKey": "screens.scan.done-first-saved.first-save-note"
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음"
+        },
+        {
+          "element": "found-nth",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.nth.ordinal",
+          "note": "26-2 도장이 아니라 글자 「n번째」 · 먹 · tnum · nowrap · 오른쪽 열 가운데 · 그 식당 n번째 2 이상인 방문에만"
         },
         {
           "element": "needs-check-line",
@@ -968,8 +1217,709 @@
             "--seed-color-fg-neutral-muted",
             "--seed-dimension-x3"
           ],
-          "contentKey": "screens.scan.done.needs-check-line",
-          "note": "확인 필요 n건 사실 한 줄 (독촉 없음)"
+          "contentKey": "screens.scan.done-first-saved.needs-check-line",
+          "note": "식당 미정 n건 사실 한 줄(독촉 없음) — 카드에서도 기록함에서도 정할 수 있다는 뜻 · 미정 0건이면 없음 (Q-042 · pc-204)"
+        },
+        {
+          "element": "go-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white"
+          ],
+          "contentKey": "screens.scan.done-first-saved.go-home"
+        },
+        {
+          "element": "export-note-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.toast.exported",
+          "note": "내보내기 결과 토스트(성공) — 13-4b · 키 한 종류 common.toast.exported"
+        }
+      ],
+      "done-first-saved-revisit": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-first-saved-revisit.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "done-illustration",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-first-saved-revisit.done-illustration-alt",
+          "note": "graphic: scan-done-book-blank.svg + 인라인 인장(SealStamp 계열) — 대표 도장(글자 없는 인장 무늬, 합계 1) · 그림 칸 높이 calc(x16 × 2.5)=160, 최소 128 (26-1 · 26-7)"
+        },
+        {
+          "element": "result-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-first-saved-revisit.result-summary"
+        },
+        {
+          "element": "result-detail",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.scan.done-first-saved-revisit.result-detail"
+        },
+        {
+          "element": "revisit-count",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done-first-saved-revisit.revisit-line",
+          "note": "26-1 「다시 간 식당 n곳」 — 결과 머리 묶음 끝줄 · 왼쪽 정렬 · tnum · 눌리지 않음 · 다시 간 0 이면 없음"
+        },
+        {
+          "element": "first-save-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "왼쪽 첫 기록 도장(14절 19행) + 안내 상자(12-4) · export-from-note 링크도 같은 상자(Q-056)",
+          "contentKey": "screens.scan.done-first-saved.first-save-note"
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음"
+        },
+        {
+          "element": "found-nth",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.nth.ordinal",
+          "note": "26-2 도장이 아니라 글자 「n번째」 · 먹 · tnum · nowrap · 오른쪽 열 가운데 · 그 식당 n번째 2 이상인 방문에만"
+        },
+        {
+          "element": "needs-check-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done-first-saved-revisit.needs-check-line",
+          "note": "식당 미정 n건 사실 한 줄(독촉 없음) — 카드에서도 기록함에서도 정할 수 있다는 뜻 · 미정 0건이면 없음 (Q-042 · pc-204)"
+        },
+        {
+          "element": "go-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white"
+          ],
+          "contentKey": "screens.scan.done-first-saved-revisit.go-home"
+        },
+        {
+          "element": "export-note-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "props": {
+            "variant": "default"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "common.toast.exported",
+          "note": "내보내기 결과 토스트(성공) — 13-4b · 키 한 종류 common.toast.exported"
+        }
+      ],
+      "done-one": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-one.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "done-illustration",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-one.done-illustration-alt",
+          "note": "graphic: scan-done-book.svg — 도장 점 없는 변형(다시 간 기록 0 · 연출 없음) · 그림 칸 높이 calc(x16 × 2.5)=160 (26-1)"
+        },
+        {
+          "element": "result-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-one.result-summary"
+        },
+        {
+          "element": "result-detail",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.scan.done-one.result-detail"
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음"
+        },
+        {
+          "element": "go-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white"
+          ],
+          "contentKey": "screens.scan.done-one.go-home"
+        }
+      ],
+      "done-no-revisit": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-no-revisit.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "done-illustration",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-no-revisit.done-illustration-alt",
+          "note": "graphic: scan-done-book.svg — 도장 점 없는 변형(다시 간 기록 0 · 연출 없음) · 그림 칸 높이 calc(x16 × 2.5)=160 (26-1)"
+        },
+        {
+          "element": "result-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-no-revisit.result-summary"
+        },
+        {
+          "element": "result-detail",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.scan.done-no-revisit.result-detail"
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음"
+        },
+        {
+          "element": "needs-check-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done-no-revisit.needs-check-line",
+          "note": "식당 미정 n건 사실 한 줄(독촉 없음) — 카드에서도 기록함에서도 정할 수 있다는 뜻 · 미정 0건이면 없음 (Q-042 · pc-204)"
+        },
+        {
+          "element": "go-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white"
+          ],
+          "contentKey": "screens.scan.done-no-revisit.go-home"
+        }
+      ],
+      "done-expanded": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-expanded.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "done-illustration",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-expanded.done-illustration-alt",
+          "note": "graphic: scan-done-book-blank.svg + 인라인 인장(SealStamp 계열) — 대표 도장(글자 없는 인장 무늬, 합계 1) · 그림 칸 높이 calc(x16 × 2.5)=160, 최소 128 (26-1 · 26-7)"
+        },
+        {
+          "element": "result-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-expanded.result-summary"
+        },
+        {
+          "element": "result-detail",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.scan.done-expanded.result-detail"
+        },
+        {
+          "element": "revisit-count",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done-expanded.revisit-line",
+          "note": "26-1 「다시 간 식당 n곳」 — 결과 머리 묶음 끝줄 · 왼쪽 정렬 · tnum · 눌리지 않음 · 다시 간 0 이면 없음"
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found · done-expanded 는 처음부터 전부 펼친 모양(연출 없음)"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음"
+        },
+        {
+          "element": "found-nth",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.nth.ordinal",
+          "note": "26-2 도장이 아니라 글자 「n번째」 · 먹 · tnum · nowrap · 오른쪽 열 가운데 · 그 식당 n번째 2 이상인 방문에만"
+        },
+        {
+          "element": "needs-check-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done-expanded.needs-check-line",
+          "note": "식당 미정 n건 사실 한 줄(독촉 없음) — 카드에서도 기록함에서도 정할 수 있다는 뜻 · 미정 0건이면 없음 (Q-042 · pc-204)"
+        },
+        {
+          "element": "go-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white"
+          ],
+          "contentKey": "screens.scan.done-expanded.go-home"
         }
       ],
       "empty": [
@@ -1068,161 +2018,6 @@
           ],
           "contentKey": "screens.scan.empty.empty-title",
           "note": "빈 상태 두 단: 제목 + 본문 (13-12)"
-        }
-      ],
-      "done-first-saved": [
-        {
-          "element": "screen-top-bar",
-          "kind": "custom",
-          "component": "ScreenTopBar",
-          "props": {
-            "variant": "plain",
-            "left": "back-button"
-          },
-          "tokens": [
-            "--seed-color-bg-layer-default",
-            "--seed-color-bg-transparent",
-            "--seed-color-stroke-neutral-muted",
-            "--seed-dimension-x12",
-            "--seed-dimension-x14",
-            "--seed-safe-area-top",
-            "--seed-dimension-spacing-x-global-gutter"
-          ],
-          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
-        },
-        {
-          "element": "back-button",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "ghost",
-            "size": "small",
-            "layout": "iconOnly"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral",
-            "--seed-dimension-x12"
-          ],
-          "contentKey": "common.back",
-          "inTopBar": true
-        },
-        {
-          "element": "nav-title",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t5Bold"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral"
-          ],
-          "contentKey": "screens.scan.done-first-saved.nav-title",
-          "inTopBar": true
-        },
-        {
-          "element": "result-summary",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t8Bold"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral"
-          ],
-          "contentKey": "screens.scan.done-first-saved.result-summary"
-        },
-        {
-          "element": "result-detail",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t4Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted"
-          ],
-          "contentKey": "screens.scan.done-first-saved.result-detail"
-        },
-        {
-          "element": "go-home",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "brandSolid",
-            "size": "large"
-          },
-          "tokens": [
-            "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
-          ],
-          "contentKey": "screens.scan.done-first-saved.go-home"
-        },
-        {
-          "element": "first-save-note",
-          "kind": "seed",
-          "component": "Callout",
-          "props": {
-            "tone": "neutral"
-          },
-          "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-radius-r3",
-            "--seed-color-fg-neutral"
-          ],
-          "note": "왼쪽 첫 기록 도장(14절 19행) + 안내 상자(12-4) · export-from-note 링크도 같은 상자(Q-056)",
-          "contentKey": "screens.scan.done-first-saved.first-save-note"
-        },
-        {
-          "element": "done-illustration",
-          "kind": "seed",
-          "component": "ImageFrame",
-          "tokens": [
-            "--seed-color-bg-neutral-weak"
-          ],
-          "contentKey": "screens.scan.done-first-saved.done-illustration-alt",
-          "note": "graphic: scan-done-book-stamped.svg (done 과 같음)"
-        },
-        {
-          "element": "found-thumb",
-          "kind": "custom",
-          "component": "PhotoSlot",
-          "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-radius-r2",
-            "--seed-dimension-x14",
-            "--seed-dimension-x2"
-          ],
-          "note": "찾은 방문 썸네일 최대 4장 한 줄 (Q-042) — 글자 없음, 사진 없으면 그릇 칸"
-        },
-        {
-          "element": "needs-check-line",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t4Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x3"
-          ],
-          "contentKey": "screens.scan.done-first-saved.needs-check-line",
-          "note": "확인 필요 n건 사실 한 줄 (독촉 없음)"
-        },
-        {
-          "element": "export-note-toast",
-          "kind": "seed",
-          "component": "Snackbar",
-          "props": {
-            "variant": "default"
-          },
-          "tokens": [
-            "--seed-color-bg-neutral-inverted",
-            "--seed-color-fg-neutral-inverted",
-            "--seed-dimension-spacing-x-global-gutter",
-            "--seed-dimension-x3"
-          ],
-          "contentKey": "common.toast.exported",
-          "note": "내보내기 결과 토스트(성공) — 13-4b · 키 한 종류 common.toast.exported"
         }
       ]
     },
@@ -1564,7 +2359,6 @@
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r1",
             "--seed-radius-r2",
-            
             "--seed-dimension-x6",
             "--seed-dimension-x7",
             "--seed-dimension-x12",
@@ -17004,7 +17798,6 @@
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r1",
             "--seed-radius-r2",
-            
             "--seed-dimension-x6",
             "--seed-dimension-x7",
             "--seed-dimension-x12",
@@ -17187,7 +17980,7 @@
             "--seed-dimension-x12"
           ],
           "contentKey": "screens.search.empty.empty-recent-chip",
-          "note": "25-7 default recent-chip 과 같은 칩 · × · 모두 지우기 없음 · 눌림 높이 ≥ x12 · 주 행동 open-suggestion"
+          "note": "25-7 default recent-chip 과 같은 칩 · × · 모두 지우기 없음 · 눌림 높이 ≥ x12 · 주 행동 open-suggestion · 26-9: 한 칩 한 줄 nowrap · 최대 폭 = 구역 폭(말줄임) · 칩 영역 최대 2줄"
         },
         {
           "element": "empty-frequent-title",
@@ -17212,7 +18005,7 @@
             "--seed-dimension-x16",
             "--seed-dimension-spacing-x-global-gutter"
           ],
-          "note": "25-7 기존 PlaceRow 재사용 · 최대 3곳 · 도장 없음 · 사진 칸 no-photo-tile · 주 행동 open-suggestion"
+          "note": "25-7 기존 PlaceRow 재사용 · 최대 3곳 · 도장 없음 · 사진 칸 no-photo-tile · 주 행동 open-suggestion · 26-9: 이름 두 줄까지 keep-all · 말줄임 · 「n번 갔어요」 nowrap"
         },
         {
           "element": "empty-frequent-visits",
@@ -17232,11 +18025,13 @@
           "kind": "seed",
           "component": "Box",
           "tokens": [
-            "--seed-dimension-x8",
+            "--seed-dimension-x3",
+            "--seed-dimension-x4",
+            "--seed-dimension-x6",
             "--seed-dimension-x12",
             "--seed-dimension-spacing-x-global-gutter"
           ],
-          "note": "25-7 제안이 있으면 안내 묶음 위에서부터 · 그림 compact · 안내↔첫 구역 x8 · 구역 사이 x12 · 하단 고정 바 없음"
+          "note": "26-9(qd-01) 360 넘침 해소 — 안내 묶음 위 x4 · 그림 ↔ 제목 x3 · 안내 ↔ 첫 구역 x6 · 구역 사이 x12 · 칩 영역 최대 2줄 · 하단 고정 바 없음"
         }
       ],
       "empty-no-suggestions": [
@@ -17487,7 +18282,6 @@
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r1",
             "--seed-radius-r2",
-            
             "--seed-dimension-x6",
             "--seed-dimension-x7",
             "--seed-dimension-x12",
@@ -18157,10 +18951,14 @@
             "--seed-duration-d4",
             "--seed-timing-function-enter",
             "--seed-timing-function-exit",
-            "--seed-timing-function-easing"
+            "--seed-timing-function-easing",
+            "--seed-dimension-x1",
+            "--seed-dimension-x4",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak-pressed"
           ],
           "contentKey": "screens.settings.default.delete-detail-toggle",
-          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘"
+          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘 · 26-11 확정: 눌림 x12 · 글자 t3Regular muted · chevron x4(16) subtle · 글↔chevron x1 · 밑줄·테두리·면 없음 · 눌림 면 weak-pressed r1"
         },
         {
           "element": "delete-detail",
@@ -18171,9 +18969,11 @@
           },
           "tokens": [
             "--seed-color-fg-neutral",
-            "--seed-dimension-x2"
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-dimension-x3"
           ],
-          "note": "25-8 ③ 펼침 칸 — 기존 frame 세 줄(지워지는 것 · 남는 것 · 되돌릴 수 있나) · 요약보다 크지 않음"
+          "note": "26-11 펼침 칸 — t3Regular fg-neutral(결과 한 줄 t4Regular 보다 작음) · 위 x2 · 문장 사이 x1 · 아래(내보내기 눌림 윗면까지) x3 · 면·테두리·선 없음 · 시작선 = 결과 한 줄"
         },
         {
           "element": "delete-all-confirm-body",
@@ -18855,10 +19655,14 @@
             "--seed-duration-d4",
             "--seed-timing-function-enter",
             "--seed-timing-function-exit",
-            "--seed-timing-function-easing"
+            "--seed-timing-function-easing",
+            "--seed-dimension-x1",
+            "--seed-dimension-x4",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak-pressed"
           ],
           "contentKey": "screens.settings.signed-in.delete-detail-toggle",
-          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘"
+          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘 · 26-11 확정: 눌림 x12 · 글자 t3Regular muted · chevron x4(16) subtle · 글↔chevron x1 · 밑줄·테두리·면 없음 · 눌림 면 weak-pressed r1"
         },
         {
           "element": "delete-detail",
@@ -18869,9 +19673,11 @@
           },
           "tokens": [
             "--seed-color-fg-neutral",
-            "--seed-dimension-x2"
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-dimension-x3"
           ],
-          "note": "25-8 ③ 펼침 칸 — 기존 frame 세 줄(지워지는 것 · 남는 것 · 되돌릴 수 있나) · 요약보다 크지 않음"
+          "note": "26-11 펼침 칸 — t3Regular fg-neutral(결과 한 줄 t4Regular 보다 작음) · 위 x2 · 문장 사이 x1 · 아래(내보내기 눌림 윗면까지) x3 · 면·테두리·선 없음 · 시작선 = 결과 한 줄"
         },
         {
           "element": "delete-all-cancel",
@@ -19565,10 +20371,14 @@
             "--seed-duration-d4",
             "--seed-timing-function-enter",
             "--seed-timing-function-exit",
-            "--seed-timing-function-easing"
+            "--seed-timing-function-easing",
+            "--seed-dimension-x1",
+            "--seed-dimension-x4",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak-pressed"
           ],
           "contentKey": "screens.settings.signed-in.delete-detail-toggle",
-          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘"
+          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘 · 26-11 확정: 눌림 x12 · 글자 t3Regular muted · chevron x4(16) subtle · 글↔chevron x1 · 밑줄·테두리·면 없음 · 눌림 면 weak-pressed r1"
         },
         {
           "element": "delete-detail",
@@ -19579,9 +20389,11 @@
           },
           "tokens": [
             "--seed-color-fg-neutral",
-            "--seed-dimension-x2"
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-dimension-x3"
           ],
-          "note": "25-8 ③ 펼침 칸 — 기존 frame 세 줄(지워지는 것 · 남는 것 · 되돌릴 수 있나) · 요약보다 크지 않음"
+          "note": "26-11 펼침 칸 — t3Regular fg-neutral(결과 한 줄 t4Regular 보다 작음) · 위 x2 · 문장 사이 x1 · 아래(내보내기 눌림 윗면까지) x3 · 면·테두리·선 없음 · 시작선 = 결과 한 줄"
         },
         {
           "element": "delete-all-confirm-signed-in-gone",
@@ -21872,10 +22684,14 @@
             "--seed-duration-d4",
             "--seed-timing-function-enter",
             "--seed-timing-function-exit",
-            "--seed-timing-function-easing"
+            "--seed-timing-function-easing",
+            "--seed-dimension-x1",
+            "--seed-dimension-x4",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak-pressed"
           ],
           "contentKey": "screens.settings.account-deleted.delete-detail-toggle",
-          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘"
+          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘 · 26-11 확정: 눌림 x12 · 글자 t3Regular muted · chevron x4(16) subtle · 글↔chevron x1 · 밑줄·테두리·면 없음 · 눌림 면 weak-pressed r1"
         },
         {
           "element": "delete-detail",
@@ -21886,9 +22702,11 @@
           },
           "tokens": [
             "--seed-color-fg-neutral",
-            "--seed-dimension-x2"
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-dimension-x3"
           ],
-          "note": "25-8 ③ 펼침 칸 — 기존 frame 세 줄(지워지는 것 · 남는 것 · 되돌릴 수 있나) · 요약보다 크지 않음"
+          "note": "26-11 펼침 칸 — t3Regular fg-neutral(결과 한 줄 t4Regular 보다 작음) · 위 x2 · 문장 사이 x1 · 아래(내보내기 눌림 윗면까지) x3 · 면·테두리·선 없음 · 시작선 = 결과 한 줄"
         },
         {
           "element": "delete-all-cancel",
@@ -22143,10 +22961,14 @@
             "--seed-duration-d4",
             "--seed-timing-function-enter",
             "--seed-timing-function-exit",
-            "--seed-timing-function-easing"
+            "--seed-timing-function-easing",
+            "--seed-dimension-x1",
+            "--seed-dimension-x4",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak-pressed"
           ],
           "contentKey": "screens.settings.account-deleted.delete-detail-toggle",
-          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘"
+          "note": "25-8 ③ 첫째 확인 창 「자세히」 접힘(23-10 문법) · 결과 한 줄(*-summary) 아래 왼쪽 · 줄 높이 x12 · 겹침 화면 아님 · 열릴 때마다 접힘 · 26-11 확정: 눌림 x12 · 글자 t3Regular muted · chevron x4(16) subtle · 글↔chevron x1 · 밑줄·테두리·면 없음 · 눌림 면 weak-pressed r1"
         },
         {
           "element": "delete-detail",
@@ -22157,9 +22979,11 @@
           },
           "tokens": [
             "--seed-color-fg-neutral",
-            "--seed-dimension-x2"
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-dimension-x3"
           ],
-          "note": "25-8 ③ 펼침 칸 — 기존 frame 세 줄(지워지는 것 · 남는 것 · 되돌릴 수 있나) · 요약보다 크지 않음"
+          "note": "26-11 펼침 칸 — t3Regular fg-neutral(결과 한 줄 t4Regular 보다 작음) · 위 x2 · 문장 사이 x1 · 아래(내보내기 눌림 윗면까지) x3 · 면·테두리·선 없음 · 시작선 = 결과 한 줄"
         },
         {
           "element": "erase-deleted-confirm-gone",
@@ -24347,9 +25171,11 @@
             "--seed-duration-d3",
             "--seed-duration-d4",
             "--seed-duration-d6",
-            "--seed-timing-function-easing"
+            "--seed-timing-function-easing",
+            "--seed-radius-r2",
+            "--seed-dimension-x4"
           ],
-          "note": "25-5 — 지도 결(1px 격자 간격 x16 · 큰 길 2줄 폭 x3) + 흐린 핀 자리 5개(x6×3 · x7 · x8 · 글 없음 · aria-hidden). 보이기 전 기다림 d4 · 최소 표시 d6 · 첫 타일(tilesloaded) 뒤 투명도 d3 easing 으로 사라짐 · 움직임 줄이기 즉시. 도는 표시 map-loading 은 뼈대 위층"
+          "note": "25-5 — 지도 결(1px 격자 간격 x16 · 큰 길 2줄 폭 x3) + 흐린 핀 자리 5개(x6×3 · x7 · x8 · 글 없음 · aria-hidden). 보이기 전 기다림 d4 · 최소 표시 d6 · 첫 타일(tilesloaded) 뒤 투명도 d3 easing 으로 사라짐 · 움직임 줄이기 즉시. 도는 표시 map-loading 은 뼈대 위층 · 26-10(qd-02): 핀 ③ (0.47, 0.33) · 도는 표시 상자(map-loading + loading-text + x4) 안은 판 bg-neutral-weak 이 결을 가리고 핀 자리와 겹침 0"
         },
         {
           "element": "map-loading",
@@ -24357,11 +25183,15 @@
           "component": "ProgressCircle",
           "tokens": [
             "--seed-color-palette-gray-200",
-            "--seed-color-palette-gray-500"
+            "--seed-color-palette-gray-500",
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r2",
+            "--seed-dimension-x4"
           ],
           "props": {
             "tone": "neutral"
-          }
+          },
+          "note": "26-10 도는 표시 상자 — 뒤 판(bg-neutral-weak · r2)이 격자 · 길을 가림 · 흐린 핀 자리와 겹침 0"
         }
       ],
       "empty": [
@@ -25941,6 +26771,404 @@
           "contentKey": "screens.map.default.place-moved-toast",
           "note": "13-4 result-toast 한 종류 · map 한정 자리: 지도 칸 아래 끝 + x8 (19-8). 되돌리기 result-toast-undo"
         }
+      ],
+      "all-shown": [
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.map.default.back-button"
+        },
+        {
+          "element": "map-canvas",
+          "kind": "custom",
+          "component": "MapCanvas",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "카카오맵 진짜 지도(design-rules 19). 정적 바탕 SVG · map-label-* 라벨 레이어 없음. 로고 · 저작권은 SDK 그대로(가리지 않음, 19-2) · 26-8 all-shown: 핀이 있는 식당 모두 보이게 맞춘 뒤 모양(19-1 여백) · show-all-places 없음"
+        },
+        {
+          "element": "map-pin",
+          "kind": "custom",
+          "component": "PinMarker",
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-full",
+            "--seed-dimension-x6",
+            "--seed-dimension-x7",
+            "--seed-dimension-x8",
+            "--seed-dimension-x10",
+            "--seed-dimension-x12",
+            "--seed-color-bg-layer-default",
+            "--seed-dimension-x0_5",
+            "--seed-shadow-s1",
+            "--seed-shadow-s3"
+          ],
+          "note": "25-3 ② 점만(안 숫자 없음) · 지름 방문 수 4단계(19-3 그대로) · 방문 횟수 글자는 꼬리표 map-pin-tag 의 pin-visits"
+        },
+        {
+          "element": "map-cluster",
+          "kind": "custom",
+          "component": "ClusterPin",
+          "props": {
+            "sameSpot": false
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-radius-full",
+            "--seed-dimension-x8",
+            "--seed-dimension-x3",
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-color-bg-layer-default",
+            "--seed-dimension-x0_5",
+            "--seed-shadow-s1",
+            "--seed-color-stroke-neutral-contrast"
+          ],
+          "note": "25-3 ① 「n곳」 알약: 높이 x8(고리 포함) · 안쪽 가로 x3 · t3Bold 흰(inverted) · 먹 면 · 가로÷세로 ≥ 1.5 · 가로 상한 x16 · 지름 3단계 폐지 · 눌림 높이 x12",
+          "contentKey": "screens.map.default.cluster-pill"
+        },
+        {
+          "element": "map-cluster-same",
+          "kind": "custom",
+          "component": "ClusterPin",
+          "props": {
+            "sameSpot": true
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-solid",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-radius-full",
+            "--seed-dimension-x8",
+            "--seed-dimension-x3",
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-color-bg-layer-default",
+            "--seed-dimension-x0_5",
+            "--seed-shadow-s1",
+            "--seed-color-stroke-neutral-contrast"
+          ],
+          "note": "25-3 ① 「n곳」 알약: 높이 x8(고리 포함) · 안쪽 가로 x3 · t3Bold 흰(inverted) · 먹 면 · 가로÷세로 ≥ 1.5 · 가로 상한 x16 · 지름 3단계 폐지 · 눌림 높이 x12",
+          "contentKey": "screens.map.default.cluster-pill"
+        },
+        {
+          "element": "current-location-dot",
+          "kind": "custom",
+          "component": "LocationDot",
+          "tokens": [
+            "--seed-color-bg-informative-solid",
+            "--seed-color-bg-layer-default",
+            "--seed-radius-full",
+            "--seed-dimension-x4",
+            "--seed-dimension-x0_5",
+            "--seed-shadow-s1"
+          ],
+          "note": "한 번 구한 위치의 점 · 따라가지 않음 · 눌리지 않음 · aria-hidden · 기기 안에서만 씀 (19-5, pending 2)"
+        },
+        {
+          "element": "current-location-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12",
+            "--seed-dimension-x10",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "contentKey": "screens.map.default.current-location-button",
+          "note": "지도 칸 오른쪽 아래 · 지도 칸 아래 끝에서 x10 위(카카오 로고 · 저작권 띠 x8 위) — 19-2"
+        },
+        {
+          "element": "pin-preview-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay"
+          ],
+          "note": "비모달 — BottomSheetBackdrop(어둠)을 그리지 않는다, 고른 핀이 커지는 변화(d3)가 보인다 (13-9 · 6-5, Q2-013)"
+        },
+        {
+          "element": "pin-preview-card",
+          "kind": "custom",
+          "component": "VisitCard",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x3",
+            "--seed-radius-r1"
+          ]
+        },
+        {
+          "element": "pin-name-bubble",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-bg-layer-floating",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r2"
+          ],
+          "note": "25-3 ② 꼬리표 첫 줄(이름 · t3Bold · 6자+…) — 꼬리표 = map-pin-tag(두 줄 · 면 layer-floating · 선 1px · r2 · 안쪽 세로 x1 가로 x2 · 점과 x1)",
+          "contentKey": "screens.map.default.pin-name-bubble"
+        },
+        {
+          "element": "map-pin-tag",
+          "kind": "custom",
+          "component": "PinMarker",
+          "props": {
+            "part": "tag"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r2",
+            "--seed-dimension-x1",
+            "--seed-dimension-x2",
+            "--seed-shadow-s1",
+            "--seed-shadow-s3"
+          ],
+          "note": "25-3 ② 두 줄 꼬리표 · 겹치면 이름 줄부터 숨기고 pin-visits 한 줄 · 그래도 닿으면 방문 수 적은 쪽 숨김 · 선택/대상 핀은 늘 전체 · 눌림 영역에 더하지 않음 · aria-hidden"
+        },
+        {
+          "element": "pin-visits",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t2Medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.map.default.pin-visits",
+          "note": "25-3 ② 꼬리표 둘째 줄 「n번 갔어요」 꼴 · 가운데 정렬 · nowrap · tnum · 도장 없음"
+        },
+        {
+          "element": "pin-sheet-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.map.default.pin-sheet-title",
+          "note": "시트 머리 「n번 방문」 글자만, 행의 도장 없음 (Q-030)"
+        },
+        {
+          "element": "unplaced-bar",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x3",
+            "--seed-dimension-x4",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "지도 칸 아래에 따로 서는 하단 줄(지도 위에 올라타지 않음 · 페이드 없음) · 좌표 없는 식당 n≥1 일 때만 (19-2 · 19-6)"
+        },
+        {
+          "element": "unplaced-line",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-dimension-x13",
+            "--seed-radius-r1",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.map.default.unplaced-line",
+          "note": "보조 neutralWeak · 오른쪽 › (19-6)"
+        },
+        {
+          "element": "unplaced-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.map.default.unplaced-sheet-title",
+          "note": "모달(어둠 있음) · 읽는 곳이라 닫기만 있음 · 본문 60dvh 넘으면 본문만 스크롤 (19-7)"
+        },
+        {
+          "element": "unplaced-sheet-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.map.default.unplaced-sheet-title"
+        },
+        {
+          "element": "unplaced-sheet-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "시트 머리 안내 한 줄(제목 아래 x1) — 「위치를 고르면 지도에 올라가요」 취지(19-7). 읽는 글(› · 면 · 테두리 없음). 두 줄 이하 keep-all. 문구 키는 ux-writer 가 만든다(screens.map.default.unplaced-sheet-note). 줄 버튼 이름이 「다른 식당으로 바꾸기」로 읽히지 않게 하는 이름 바꿈 여부는 ux-writer"
+        },
+        {
+          "element": "unplaced-row",
+          "kind": "custom",
+          "component": "MapListRow",
+          "props": {
+            "trailing": "action"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x1",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "trailing=action · 이름 t5Bold 한 줄 말줄임 + 「n번 방문」 t3Regular muted (19-7)"
+        },
+        {
+          "element": "change-place-from-map",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.map.default.change-place-from-map",
+          "note": "줄에서 눌리는 것은 이 버튼 하나 · 눌림 x12 (19-7)"
+        },
+        {
+          "element": "unplaced-move-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "screens.map.default.unplaced-move-note",
+          "note": "방문 둘 이상 줄에만 · 읽는 글(› · 면 · 테두리 없음) (19-7)"
+        },
+        {
+          "element": "unplaced-divider",
+          "kind": "seed",
+          "component": "Divider",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted"
+          ]
+        },
+        {
+          "element": "cluster-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-radius-r6",
+            "--seed-color-bg-overlay"
+          ],
+          "contentKey": "screens.map.default.cluster-sheet-title",
+          "note": "모달 · 읽는 곳이라 닫기만 있음 · 줄 수 = 묶음 숫자(식당 수) (19-7)"
+        },
+        {
+          "element": "cluster-sheet-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.map.default.cluster-sheet-title"
+        },
+        {
+          "element": "cluster-row",
+          "kind": "custom",
+          "component": "MapListRow",
+          "props": {
+            "trailing": "chevron"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x1",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "trailing=chevron · 줄 전체가 눌림 영역 → 식당 상세 (19-7)"
+        },
+        {
+          "element": "sheet-close",
+          "kind": "seed",
+          "component": "BottomSheetCloseButton",
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.map.default.sheet-close",
+          "note": "unplaced-sheet · cluster-sheet 공유 닫기 · 모달이라 닫기만 있음(19-7) · visit-detail 의 date-sheet-close 와 같은 부품 · 눌림 x12"
+        },
+        {
+          "element": "place-moved-toast",
+          "kind": "seed",
+          "component": "Snackbar",
+          "tokens": [
+            "--seed-color-bg-neutral-inverted",
+            "--seed-color-fg-neutral-inverted",
+            "--seed-dimension-x8",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "contentKey": "screens.map.default.place-moved-toast",
+          "note": "13-4 result-toast 한 종류 · map 한정 자리: 지도 칸 아래 끝 + x8 (19-8). 되돌리기 result-toast-undo"
+        }
       ]
     },
     "revisit-notification": {
@@ -26414,7 +27642,6 @@
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r1",
             "--seed-radius-r2",
-            
             "--seed-dimension-x6",
             "--seed-dimension-x7",
             "--seed-dimension-x12",
@@ -26828,7 +28055,6 @@
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r1",
             "--seed-radius-r2",
-            
             "--seed-dimension-x6",
             "--seed-dimension-x7",
             "--seed-dimension-x12",
@@ -27040,7 +28266,6 @@
             "--seed-color-bg-neutral-weak",
             "--seed-radius-r1",
             "--seed-radius-r2",
-            
             "--seed-dimension-x6",
             "--seed-dimension-x7",
             "--seed-dimension-x12",

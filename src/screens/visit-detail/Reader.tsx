@@ -10,6 +10,7 @@ import { cleanReasons } from "../../lib/reasons.ts";
 import { fmtDateTimeBy, fmtDay, fmtDow, fmtLongDate, fmtMoney, fmtNumber } from "../../lib/format.ts";
 import { attachNote } from "../../lib/attachNote.ts";
 import { firstSave } from "../../lib/firstSave.ts";
+import { consumeVisitMark, hasVisitMark, reducedMotion } from "../../lib/scanResult.ts";
 import { goBack, goToLibrary, navigate, refreshScreen } from "../../lib/router.tsx";
 import type { Rating, ReasonId, VisitDetail, VisitView } from "../../lib/types.ts";
 import { ConfirmDialog } from "../../ui/ConfirmDialog.tsx";
@@ -58,6 +59,11 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
   const [folded, setFolded] = useState(!visit.photo);
   const [nameEl, setNameEl] = useState<HTMLElement | null>(null);
   const unmatched = !visit.placeId;
+  // 방문 도장 쿵 (26-5) — 정리 · 한 장 저장으로 이 방문이 처음 보이고 n번째가 2 이상일 때만 한 번. 표시는 도장이 보이는 순간 소비한다(다시 열어도 반복하지 않음)
+  const [kung] = useState(() => !unmatched && visit.nth >= 2 && hasVisitMark(visit.id) && !reducedMotion());
+  useEffect(() => {
+    if (!unmatched && hasVisitMark(visit.id)) consumeVisitMark(visit.id);
+  }, [unmatched, visit.id]);
   const kept = unmatched && Boolean(visit.kept);
   const auto = Boolean(visit.auto);
   const placeName = visit.placeName ?? t("common.unmatched.title");
@@ -222,7 +228,7 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
             ) : null}
           </VStack>
           {unmatched ? null : (
-            <div data-testid="visit-stamp" style={{ paddingRight: "var(--seed-dimension-x1)" }}>
+            <div data-testid="visit-stamp" className={kung ? "visit-stamp--kung" : undefined} style={{ paddingRight: "var(--seed-dimension-x1)" }}>
               <SealStamp label={visit.nth >= 2 ? t("common.nth.ordinal", { n: visit.nth }) : t("common.nth.first")} />
             </div>
           )}

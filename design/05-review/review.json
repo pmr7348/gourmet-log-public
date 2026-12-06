@@ -1,10 +1,10 @@
 {
-  "round": 1,
-  "track": "qa-d",
-  "roundNote": "QA 2026-12-05 묶음 D + qo-07 1회차 최종 검수 — 기준 design-rules 25절 · 25-9 ⓐ~ⓙ · 계약 screens.json · flows.md 「QA 2026-12-05 묶음 D」. G3 2026-12-06 01:54. 캡처 코드 해시 365403db = 현재 code-hash. 직접 연 캡처(mobile 390×844 · mobile-min 360×800): visit-detail default · first-saved / search results · empty · empty-no-suggestions(증거 캡처) / nearby default / place-detail default / home default / map default · scattered · loading / settings default · signed-in · default.delete-all-confirm · signed-in.delete-all-confirm-signed-in / onboarding page-2, 그리고 빌더 증거 qd-j-*-detail(펼침). 감사 측정(현재 해시): qd1-01 · qd1-02 · qd1-03. 그 밖 화면×상태는 이번 묶음 변경이 닿지 않아 앞 라운드(qa-ov 3) 판정을 이어 쓴다. 앞 review.json 은 history/review-qa-ov-3.json.",
+  "round": 5,
+  "track": "qa-c",
+  "roundNote": "QA 묶음 C + 작은 정리 L 5회차 재검수(qa-c 4 의 Minor qc-19 반영) — 캡처 코드 해시 9c742a59 = 현재 code-hash. 직접 연 캡처(390×844 · 360×800): settings--signed-in--delete-all-confirm-signed-in-detail · settings--signed-in-sync-pending--delete-all-confirm-kept-detail · 접힌 settings--signed-in--delete-all-confirm-signed-in · settings--signed-in-sync-pending--delete-all-confirm-kept (각 @mobile · @mobile-min, 8장). 수치는 빌더 증거 qc-19 --after.json 만 썼다. 범위 밖 화면×상태는 앞 라운드(qa-c 4) 판정을 이어 쓴다. 앞 review.json 은 history/review-qa-c-4.json.",
   "reviewedAt": "2026-12-06",
-  "captureHash": "sha256:365403db59fc14991065722b0205cd5e737a48cebf03e4f28340b60eb25841ab",
-  "currentHash": "sha256:365403db59fc14991065722b0205cd5e737a48cebf03e4f28340b60eb25841ab",
+  "captureHash": "sha256:9c742a592b53b754d79dd6929f0b99d283fa4306f36406e709d97bd088e9bb4d",
+  "currentHash": "sha256:9c742a592b53b754d79dd6929f0b99d283fa4306f36406e709d97bd088e9bb4d",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -21,13 +21,22 @@
     "onboarding.page-3",
     "onboarding.permission-denied",
     "scan.default",
+    "scan.default.app-soon-scan-all",
     "scan.loading",
     "scan.done",
     "scan.done-first-saved",
+    "scan.done-first-saved.export-note-toast",
+    "scan.done-first-saved-revisit",
+    "scan.done-first-saved-revisit.export-note-toast",
+    "scan.done-one",
+    "scan.done-no-revisit",
+    "scan.done-expanded",
     "scan.empty",
     "home.default",
+    "home.default.upload-sheet",
     "home.needs-check",
     "home.demo-edited",
+    "home.demo-edited.demo-exit-confirm",
     "home.login-nudge",
     "home.signed-in",
     "home.logged-out",
@@ -38,7 +47,10 @@
     "home.loading",
     "home.empty",
     "home.error",
+    "home.error.export-now-toast",
     "register-confirm.default",
+    "register-confirm.default.place-set-toast",
+    "register-confirm.default.left-unmatched-toast",
     "register-confirm.loading",
     "register-confirm.empty",
     "register-confirm.empty-recent",
@@ -46,31 +58,67 @@
     "register-confirm.no-candidates",
     "register-confirm.change-no-others",
     "register-confirm.find-place",
-    "register-confirm.find-place-receipt",
-    "register-confirm.find-place-receipt-loading",
     "register-confirm.find-place-loading",
     "register-confirm.find-place-empty",
     "register-confirm.find-place-error",
+    "register-confirm.find-place-receipt",
+    "register-confirm.find-place-receipt-loading",
     "register-confirm.error",
     "visit-detail.default",
+    "visit-detail.default.more-sheet",
+    "visit-detail.default.delete-confirm",
+    "visit-detail.default.delete-done-toast",
+    "visit-detail.default.place-changed-toast",
+    "visit-detail.default.photo-replace-sheet",
+    "visit-detail.default.photo-replaced-toast",
+    "visit-detail.default.photo-removed-toast",
+    "visit-detail.default.photo-restored-toast",
     "visit-detail.auto-decided",
     "visit-detail.rated",
     "visit-detail.rated-with-reasons",
     "visit-detail.photo-unavailable",
+    "visit-detail.photo-unavailable.more-sheet",
+    "visit-detail.photo-unavailable.photo-device-only-sheet",
+    "visit-detail.photo-unavailable.photo-added-toast",
     "visit-detail.no-photo",
+    "visit-detail.no-photo.more-sheet",
+    "visit-detail.no-photo.photo-device-only-sheet",
+    "visit-detail.no-photo.photo-added-toast",
     "visit-detail.photo-add-failed",
     "visit-detail.photo-replace-failed",
+    "visit-detail.photo-replace-failed.more-sheet",
     "visit-detail.unmatched",
+    "visit-detail.unmatched.more-sheet",
+    "visit-detail.unmatched.delete-confirm",
+    "visit-detail.unmatched.keep-without-place-toast",
     "visit-detail.unmatched-first-saved",
+    "visit-detail.unmatched-first-saved.more-sheet",
+    "visit-detail.unmatched-first-saved.delete-confirm",
+    "visit-detail.unmatched-first-saved.export-note-toast",
     "visit-detail.unmatched-kept",
+    "visit-detail.unmatched-kept.more-sheet",
+    "visit-detail.unmatched-kept.delete-confirm",
     "visit-detail.save-blocked",
+    "visit-detail.save-blocked.export-now-toast",
     "visit-detail.save-blocked-export-failed",
+    "visit-detail.save-blocked-export-failed.export-failed-toast",
     "visit-detail.first-saved",
+    "visit-detail.first-saved.export-note-toast",
     "visit-detail.loading",
     "visit-detail.empty",
     "visit-detail.editing",
+    "visit-detail.editing.leave-confirm",
+    "visit-detail.editing.edit-saved-toast",
+    "visit-detail.editing.edit-line-removed-toast",
+    "visit-detail.editing.date-sheet",
+    "visit-detail.editing.time-sheet",
     "visit-detail.editing-no-menu",
+    "visit-detail.editing-no-menu.total-mismatch-confirm",
+    "visit-detail.editing-no-menu.date-sheet",
+    "visit-detail.editing-no-menu.time-sheet",
     "visit-detail.editing-invalid",
+    "visit-detail.editing-invalid.date-sheet",
+    "visit-detail.editing-invalid.time-sheet",
     "receipt.default",
     "receipt.camera",
     "receipt.camera-starting",
@@ -81,42 +129,94 @@
     "receipt.camera-unavailable-unsupported",
     "receipt.loading",
     "receipt.result",
+    "receipt.result.visit-picker",
+    "receipt.result.replace-confirm",
+    "receipt.result.thumb-zoom",
     "receipt.result-for-visit",
+    "receipt.result-for-visit.replace-confirm",
+    "receipt.result-for-visit.receipt-attached-toast",
+    "receipt.result-for-visit.thumb-zoom",
     "receipt.result-row-edit",
+    "receipt.result-row-edit.thumb-zoom",
     "receipt.error",
     "receipt.error-connection",
     "receipt.limit-reached",
+    "receipt.limit-reached.visit-picker",
     "receipt.login-required",
+    "receipt.login-required.visit-picker",
+    "receipt.login-required.login-sheet",
     "search.default",
     "search.results",
     "search.loading",
     "search.empty",
     "search.empty-no-suggestions",
     "place-detail.default",
+    "place-detail.default.share-card",
     "place-detail.loading",
     "place-detail.empty",
     "place-detail.share-fallback",
     "settings.default",
+    "settings.default.export-toast",
+    "settings.default.delete-all-confirm",
+    "settings.default.delete-all-final",
+    "settings.default.app-soon-notification",
+    "settings.default.delete-all-done-toast",
+    "settings.default.export-before-delete-toast",
+    "settings.default.delete-all-confirm-detail",
     "settings.policy-notice",
     "settings.signed-in",
+    "settings.signed-in.logout-confirm",
+    "settings.signed-in.logout-erase-warning",
+    "settings.signed-in.logout-done-toast",
+    "settings.signed-in.delete-account-confirm",
+    "settings.signed-in.delete-account-final",
+    "settings.signed-in.delete-account-done-toast",
+    "settings.signed-in.export-before-delete-account-toast",
+    "settings.signed-in.delete-all-confirm-signed-in",
+    "settings.signed-in.delete-all-final-signed-in",
+    "settings.signed-in.delete-all-done-toast-signed-in",
+    "settings.signed-in.export-toast",
+    "settings.signed-in.delete-all-confirm-signed-in-detail",
     "settings.signed-in-sync-pending",
+    "settings.signed-in-sync-pending.logout-confirm-sync-pending",
+    "settings.signed-in-sync-pending.logout-erase-warning-sync-pending",
+    "settings.signed-in-sync-pending.delete-all-confirm-kept",
+    "settings.signed-in-sync-pending.sync-now-failed-toast",
+    "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
     "settings.signed-in-expired",
     "settings.account-deleted",
+    "settings.account-deleted.export-deleted-toast",
+    "settings.account-deleted.erase-deleted-confirm",
+    "settings.account-deleted.erase-deleted-final",
+    "settings.account-deleted.erase-deleted-done-toast",
+    "settings.account-deleted.export-before-erase-deleted-toast",
+    "settings.account-deleted.erase-deleted-confirm-detail",
     "settings.signed-in-delete-failed",
+    "settings.signed-in-delete-failed.delete-account-failed-toast",
     "policy-document.default",
     "policy-document.notice",
     "policy-document.terms",
     "map.default",
+    "map.default.pin-sheet",
+    "map.default.unplaced-sheet",
+    "map.default.cluster-sheet",
+    "map.default.place-moved-toast",
     "map.scattered",
+    "map.all-shown",
     "map.locate-denied",
+    "map.locate-denied.location-denied",
     "map.locate-unsupported",
+    "map.locate-unsupported.location-unsupported-toast",
     "map.locate-out-of-range",
+    "map.locate-out-of-range.location-out-of-range-toast",
     "map.all-unplaced",
+    "map.all-unplaced.unplaced-sheet",
     "map.loading",
     "map.empty",
     "map.error",
     "revisit-notification.default",
     "revisit-notification.unrated",
+    "revisit-notification.unrated.notification-actions",
     "revisit-notification.rated",
     "nearby.default",
     "nearby.ask-location",
@@ -130,119 +230,34 @@
     "login.cancelled",
     "login.error",
     "login.migrate",
+    "login.migrate.skip-migrate-toast",
     "login.migrating",
     "login.migrate-error",
-    "login.migrate-done",
-    "scan.default.app-soon-scan-all",
-    "scan.done-first-saved.export-note-toast",
-    "home.default.upload-sheet",
-    "home.demo-edited.demo-exit-confirm",
-    "home.error.export-now-toast",
-    "register-confirm.default.place-set-toast",
-    "register-confirm.default.left-unmatched-toast",
-    "visit-detail.default.more-sheet",
-    "visit-detail.default.delete-confirm",
-    "visit-detail.default.delete-done-toast",
-    "visit-detail.default.place-changed-toast",
-    "visit-detail.default.photo-replace-sheet",
-    "visit-detail.default.photo-replaced-toast",
-    "visit-detail.default.photo-removed-toast",
-    "visit-detail.default.photo-restored-toast",
-    "visit-detail.photo-unavailable.more-sheet",
-    "visit-detail.photo-unavailable.photo-device-only-sheet",
-    "visit-detail.photo-unavailable.photo-added-toast",
-    "visit-detail.no-photo.more-sheet",
-    "visit-detail.no-photo.photo-device-only-sheet",
-    "visit-detail.no-photo.photo-added-toast",
-    "visit-detail.photo-replace-failed.more-sheet",
-    "visit-detail.unmatched.more-sheet",
-    "visit-detail.unmatched.delete-confirm",
-    "visit-detail.unmatched.keep-without-place-toast",
-    "visit-detail.unmatched-first-saved.more-sheet",
-    "visit-detail.unmatched-first-saved.delete-confirm",
-    "visit-detail.unmatched-first-saved.export-note-toast",
-    "visit-detail.unmatched-kept.more-sheet",
-    "visit-detail.unmatched-kept.delete-confirm",
-    "visit-detail.save-blocked.export-now-toast",
-    "visit-detail.save-blocked-export-failed.export-failed-toast",
-    "visit-detail.first-saved.export-note-toast",
-    "visit-detail.editing.leave-confirm",
-    "visit-detail.editing.edit-saved-toast",
-    "visit-detail.editing.edit-line-removed-toast",
-    "visit-detail.editing.date-sheet",
-    "visit-detail.editing.time-sheet",
-    "visit-detail.editing-no-menu.total-mismatch-confirm",
-    "visit-detail.editing-no-menu.date-sheet",
-    "visit-detail.editing-no-menu.time-sheet",
-    "visit-detail.editing-invalid.date-sheet",
-    "visit-detail.editing-invalid.time-sheet",
-    "receipt.result.visit-picker",
-    "receipt.result.replace-confirm",
-    "receipt.result.thumb-zoom",
-    "receipt.result-for-visit.replace-confirm",
-    "receipt.result-for-visit.receipt-attached-toast",
-    "receipt.result-for-visit.thumb-zoom",
-    "receipt.result-row-edit.thumb-zoom",
-    "receipt.limit-reached.visit-picker",
-    "receipt.login-required.visit-picker",
-    "receipt.login-required.login-sheet",
-    "place-detail.default.share-card",
-    "settings.default.export-toast",
-    "settings.default.delete-all-confirm",
-    "settings.default.delete-all-final",
-    "settings.default.app-soon-notification",
-    "settings.default.delete-all-done-toast",
-    "settings.default.export-before-delete-toast",
-    "settings.signed-in.logout-confirm",
-    "settings.signed-in.logout-erase-warning",
-    "settings.signed-in.logout-done-toast",
-    "settings.signed-in.delete-account-confirm",
-    "settings.signed-in.delete-account-final",
-    "settings.signed-in.delete-account-done-toast",
-    "settings.signed-in.export-before-delete-account-toast",
-    "settings.signed-in.delete-all-confirm-signed-in",
-    "settings.signed-in.delete-all-final-signed-in",
-    "settings.signed-in.delete-all-done-toast-signed-in",
-    "settings.signed-in.export-toast",
-    "settings.signed-in-sync-pending.logout-confirm-sync-pending",
-    "settings.signed-in-sync-pending.logout-erase-warning-sync-pending",
-    "settings.signed-in-sync-pending.delete-all-confirm-kept",
-    "settings.signed-in-sync-pending.sync-now-failed-toast",
-    "settings.account-deleted.export-deleted-toast",
-    "settings.account-deleted.erase-deleted-confirm",
-    "settings.account-deleted.erase-deleted-final",
-    "settings.account-deleted.erase-deleted-done-toast",
-    "settings.account-deleted.export-before-erase-deleted-toast",
-    "settings.signed-in-delete-failed.delete-account-failed-toast",
-    "map.default.pin-sheet",
-    "map.default.unplaced-sheet",
-    "map.default.cluster-sheet",
-    "map.default.place-moved-toast",
-    "map.locate-denied.location-denied",
-    "map.locate-unsupported.location-unsupported-toast",
-    "map.locate-out-of-range.location-out-of-range-toast",
-    "map.all-unplaced.unplaced-sheet",
-    "revisit-notification.unrated.notification-actions",
-    "login.migrate.skip-migrate-toast"
+    "login.migrate-done"
   ],
   "scores": {
     "hierarchy": {
       "score": 4,
       "evidence": [
         {
-          "at": "visit-detail.default",
-          "where": "이름 묶음 오른쪽 도장 (390 · 360)",
-          "observation": "이름 t7Bold 20px > 일시 13px · 도장은 이름 오른쪽 위 한 곳(52×62 상자, 원 위 = 이름 상자 위 y 311/243.8), 주 버튼 「기록함으로」 하단 고정 첫 화면 안. 측정: design/04-build/evidence/qd-a--visit-detail--default@mobile.json · design/04-build/evidence/qd-a--visit-detail--default@mobile-min.json"
+          "at": "scan.done",
+          "where": "첫 화면 카드 아래 · 하단 바 윗면 (390 · 360)",
+          "observation": "스크롤 전 페이드 0 — 360 「11건 모두 보기」는 바 윗선에 잘린 온전한 버튼, 390 「식당 미정」 줄은 바 위에 선명. 주 버튼 go-home 이 가장 강한 면 그대로. 측정: design/04-build/evidence/qc-04--scan--done@mobile-min--after.json"
         },
         {
           "at": "map.loading",
-          "where": "지도 칸 가운데",
-          "observation": "흐린 핀 자리 ③ 이 도는 표시와 겹쳐 가운데가 얼룩져 보인다(qd-02 Minor). 측정: design/04-build/evidence/qd1-03--map--loading@mobile--audit.json"
+          "where": "세로 큰 길 둘레 (390 · 360)",
+          "observation": "상자와 길 겹침 0(사이 27.8 / 22.4)이지만 핀 ② 가 길을 2.5 / 3.7 파고들고 격자선이 길 한쪽에 붙는다(qc-15 Minor). 측정: design/04-build/evidence/rv-qc2c--map--loading@mobile-min--audit.json"
         },
         {
-          "at": "settings.default",
-          "where": "내 데이터 구역",
-          "observation": "채운 버튼 없음 — 내보내기 줄(ListItem 70 높이) · 지우기 ghost 가 같은 무게 목록으로 선다(25-8 ① 위계). 측정: design/04-build/evidence/qd-j--settings--default@mobile.json"
+          "at": "map.loading",
+          "where": "세로 큰 길 둘레 · 가로 큰 길 위 핀 ③ (390 · 360)",
+          "observation": "핀 ② · ⑤ 가 길에서 28.5 / 24.9 · 28.6 / 25.0 떨어져 qc-15 해소. 핀 ③ 만 가로 길과 9.5 / 8.1 로 붙어 있다(qc-17 Minor). 측정: design/04-build/evidence/qc-15b--map--loading@mobile--after.json"
+        },
+        {
+          "at": "map.loading",
+          "where": "흐린 핀 ③ · 큰 길 · 칸 가장자리 (390 · 360)",
+          "observation": "핀 ③ ↔ 가로 길 33.2 / 30.6 · 다섯 핀 ↔ 길 ≥ 24.9 · 가장자리 16 안 격자 없음, 테는 칸 면과 같은 색이라 이질감 없음(qc-17 해소). 측정: design/04-build/evidence/qc-17--map--loading@mobile--after.json"
         }
       ]
     },
@@ -250,14 +265,19 @@
       "score": 4,
       "evidence": [
         {
-          "at": "map.default",
-          "where": "낱개 핀 꼬리표 (390 · 360)",
-          "observation": "꼬리표 이름 13px 700 대비 16:1 · 「3번 갔어요」 12px 500 대비 5.68:1(≥ 4.5) · 묶음 알약 「n곳」 13px 700 먹 면 위 16:1. 측정: design/04-build/evidence/qd-c--map--default@mobile.json · design/04-build/evidence/qd-c--map--default@mobile-min.json"
+          "at": "scan.done-expanded",
+          "where": "카드 날짜 줄 (360)",
+          "observation": "연도 날짜 「2026년 8월 19일」 등 13px · 대비 5.68:1 · 줄 높이 18 한 줄, 넘침 없음. 측정: design/04-build/evidence/rv-qc2a--scan--done-expanded@mobile-min--audit.json"
         },
         {
-          "at": "settings.signed-in.delete-all-confirm-signed-in",
-          "where": "확인 창 요약 (360)",
-          "observation": "요약이 세 줄로 접힌다(높이 57) — 규칙 두 줄 초과(qd-03 Minor). 측정: design/04-build/evidence/qd1-01--settings--signed-in--delete-all-confirm-signed-in@mobile-min--audit.json"
+          "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+          "where": "「남는 것」 행 (360)",
+          "observation": "세 문장 98 높이 — 읽히지만 남는 것 사이에 안내가 끼어 흐름이 끊긴다(qc-16 Minor)."
+        },
+        {
+          "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+          "where": "「남는 것」 행 (두 폭)",
+          "observation": "남는 것 두 줄 → 안내 한 줄 순으로 읽힌다 · 행 높이 84 / 102(qc-16 해소). 측정: design/04-build/evidence/qc-16b--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile-min--after.json"
         }
       ]
     },
@@ -265,34 +285,34 @@
       "score": 4,
       "evidence": [
         {
-          "at": "search.empty",
-          "where": "안내 묶음 → 최근 검색어 → 자주 간 식당 (360)",
-          "observation": "마지막 줄 아랫면 823 > 800 — 첫 화면에서 셋째 줄 「2번 갔어요」가 잘린다(qd-01 Minor). 측정: design/04-build/evidence/qd1-02--search--empty@mobile-min--audit.json"
+          "at": "scan.done-first-saved-revisit",
+          "where": "안내 상자 ↔ 카드 목록 (390 · 360)",
+          "observation": "머리 묶음 → 목록 x12(26-7) · 카드 3장이 첫 화면에 다 든다. 측정: design/04-build/evidence/qc-01--scan--done-first-saved-revisit@mobile-min--after.json"
         },
         {
-          "at": "search.empty-no-suggestions",
-          "where": "빈 상태 (390 · 360)",
-          "observation": "구역 없음 · 그림 224×168 세로 가운데 · 하단 바 없음(25-7). 측정: design/04-build/evidence/qd-h--search--empty-no-suggestions@mobile.json"
+          "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+          "where": "펼침 → 내보내기 상자 (두 폭)",
+          "observation": "따로 서던 줄이 사라져 창이 한 덩어리로 줄었다 · 행 사이 12 · 문장 사이 4. 측정: design/04-build/evidence/qc-06--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json"
         }
       ]
     },
     "consistency": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "home.default",
-          "where": "첫 카드 도장 ↔ 방문 상세 도장",
-          "observation": "두 화면 도장 회전 외곽 56.2×68.1 같음 · 「3 번째」 18px 700 같은 색(ⓐ). 측정: design/04-build/evidence/qd-reg-home--home--default@mobile--after.json · design/04-build/evidence/qd-a--visit-detail--default@mobile.json"
+          "at": "scan.done-expanded",
+          "where": "카드 11장 날짜 (두 폭)",
+          "observation": "한 목록 안 날짜 형식이 모두 「YYYY년 M월 D일」 하나 · 시작 x 77 같은 선. 측정: design/04-build/evidence/rv-qc2a--scan--done-expanded@mobile-min--audit.json"
         },
         {
-          "at": "nearby.default",
-          "where": "사진 없는 줄 칸 (390 · 360)",
-          "observation": "기록함 · 검색 · 식당 상세 · 방문 상세 이력 48 칸 그릇 24(0.5) · 근처 · 검색 empty 56 칸 그릇 28(0.5) · 모든 자리 같은 바탕(면↔바탕 1.11) · 그릇 가운데(오프셋 0) · 칸 안 글자 없음(ⓑ). 측정: design/04-build/evidence/qd-b--nearby--default@mobile.json · design/04-build/evidence/qd-b--search--results@mobile.json · design/04-build/evidence/qd-b--home--default@mobile.json"
+          "at": "map.loading",
+          "where": "격자 ↔ 세로 큰 길 (390 · 360)",
+          "observation": "두 폭에서 길과 격자선의 관계가 다르다(390 붙음 · 360 좁은 띠, qc-15 Minor)."
         },
         {
-          "at": "map.scattered",
-          "where": "모든 식당 보기 ↔ 현재 위치 버튼",
-          "observation": "가로 가운데 195 = 칸 가운데 · 세로 가운데 699 = 현재 위치 버튼 가운데 699 · 눌림 48 · 버튼 간 가로 45.6(390) / 30.6(360) ≥ 16(ⓖ). 측정: design/04-build/evidence/qd-c--map--scattered@mobile.json · design/04-build/evidence/qd-c--map--scattered@mobile-min.json"
+          "at": "map.loading",
+          "where": "격자 ↔ 큰 길 (390 · 360)",
+          "observation": "두 폭 모두 길 양옆 격자선이 같은 거리로 서서 길 모양이 같다(qc-15 ③ 해소). 핀 ② · ⑤ 새 자리가 26-10 문장(옛 값)과 다르다(qc-17 에 함께)."
         }
       ]
     },
@@ -300,14 +320,19 @@
       "score": 4,
       "evidence": [
         {
-          "at": "search.empty",
-          "where": "최근 검색어 칩 · 자주 간 식당 줄",
-          "observation": "하단 「검색어 지우기」 버튼이 없어지고 다른 말로 다시 찾는 칩 3 · 식당 줄 3(줄 높이 96 ≥ 64 · 칩 36 + 눌림 48)이 선다(U-07). 측정: design/04-build/evidence/qd-h--search--empty@mobile.json"
+          "at": "scan.done-first-saved-revisit",
+          "where": "카드 목록 둘째 · 셋째 줄 (두 폭)",
+          "observation": "「을지면옥 2026년 3월 5일 2번째」 아래 「을지면옥 2025년 11월 12일」 — 연도가 보여 순서 모순이 사라졌다(qc-01 해소). 측정: design/04-build/evidence/qc-01--scan--done-first-saved-revisit@mobile--after.json"
         },
         {
-          "at": "settings.default.delete-all-confirm",
-          "where": "「자세히」 토글 · 먼저 기록 내보내기",
-          "observation": "토글 눌림 59×48 · 「먼저 기록 내보내기」 상자(y 420)와 토글 아래 끝(408) 사이 겹침 0 · 창 높이 308(접힘). 펼침 · 모든 식당 보기 누름 뒤는 계약 밖이라 증거 캡처로만 봄(qd-06). 측정: design/04-build/evidence/qd-j--settings--default--delete-all-confirm@mobile.json"
+          "at": "scan.done-first-saved-revisit.export-note-toast",
+          "where": "하단 바 위 토스트 (두 폭)",
+          "observation": "검수 범위에 들어온 토스트가 주 버튼을 가리지 않는다(qc-14 해소)."
+        },
+        {
+          "at": "settings.signed-in.delete-all-confirm-signed-in-detail",
+          "where": "「남는 것」 행 (390)",
+          "observation": "qc-19(Minor) — 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」 줄이 로그인 전 기록 없는 창에서 빠짐. 과업은 막히지 않아 4 유지."
         }
       ]
     },
@@ -315,14 +340,24 @@
       "score": 4,
       "evidence": [
         {
-          "at": "onboarding.page-2",
-          "where": "본문 두 줄 (390 · 360)",
-          "observation": "「친구가 거기 어땠냐고 물으면」 / 「메뉴와 방문 횟수를 한 장으로 공유해요」 = content.json intro-body · 목적어 덩어리가 한 줄(qo-07 해소). 측정: design/04-build/evidence/qd-reg-body--onboarding--page-2@mobile--after.json"
+          "at": "settings.account-deleted.erase-deleted-confirm-detail",
+          "where": "「남는 것」 값 (360)",
+          "observation": "가운뎃점 매달림 없이 문장 둘(qc-05 해소). 측정: design/04-build/evidence/qc-05--settings--account-deleted--erase-deleted-confirm-detail@mobile-min--after.json"
         },
         {
-          "at": "settings.signed-in.delete-all-confirm-signed-in",
-          "where": "「자세히」 펼침",
-          "observation": "요약의 두 문장이 펼침에 다시 나온다(qd-04 Minor) · 요약 세 줄(qd-03). 증거 캡처: design/04-build/evidence/qd-j--settings--signed-in--delete-all-confirm-signed-in-detail@mobile-min.png"
+          "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+          "where": "「남는 것」 값 (두 폭)",
+          "observation": "남는 것 · 안내 · 남는 것 순서(qc-16 Minor)."
+        },
+        {
+          "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+          "where": "「남는 것」 값 (두 폭)",
+          "observation": "순서는 맞지만 한 키를 코드에서 「. 」로 잘라 첫 줄만 마침표가 남는다(qc-18 Minor)."
+        },
+        {
+          "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+          "where": "「남는 것」 세 줄 (390 · 360)",
+          "observation": "키 셋 순서대로 · 줄 끝 마침표 없음 · 코드 분할 없음(qc-18 해소). 측정: design/04-build/evidence/qc-18--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json"
         }
       ]
     }
@@ -5732,7 +5767,9 @@
       "observation": "25-9 ⓘ 미충족(빌더 「보고만」 항목). 두 구역이 모두 선 search.empty 에서 마지막 줄 아랫면이 360 에서 823(줄 y 727 · 높이 96)으로 화면 아래 800 을 23 넘는다 — 둘째 줄 「삼청동 들기름막국수 / 전문점 본점 별관」이 이름 두 줄이라 그 줄만 118. 첫 화면에서 셋째 줄은 이름 · 「한식 · 수제비」까지 보이고 「2번 갔어요」 줄이 화면 아래 끝에 걸려 잘린다. 줄은 누를 수 있고 스크롤로 끝까지 닿으며 뜻(어느 식당인지)은 잘리지 않는다 — 과업은 막지 않는다. 390 은 마지막 줄 아랫면 831 로 844 안이지만 화면 아래 여백선(spacing-y-screen-bottom) 위에 들지 않는다. 그림은 이미 compact(코드 States.tsx 160 폭)라 25-9 ⓘ 대로 더 줄이지 않았다. 측정: design/04-build/evidence/qd1-02--search--empty@mobile-min--audit.json · design/04-build/evidence/qd1-02--search--empty@mobile--audit.json",
       "suggestion": "규칙 판단 필요(rules-builder): ① 이름 두 줄 줄까지 들어오게 안내 묶음 위 여백 x8 · 그림 ↔ 제목 x6 중 하나를 줄이거나 ② 「360 에서 이름이 두 줄인 줄이 있으면 마지막 줄은 스크롤로 닿아도 된다」를 25-9 ⓘ 예외로 적는다. 구현이 값을 바꾸지 않는다.",
       "owner": "rules-builder",
-      "status": "open"
+      "status": "resolved",
+      "resolvedInRound": "qa-c-1",
+      "resolution": "화면 해소 — 360 마지막 줄 아랫면 787 ≤ 800(옛 823) · 390 795 · 셋째 줄 「2번 갔어요」까지 첫 화면 안. 26-9 ⓘ 의 「800 − screen-bottom」 문구와 합계 28 계산이 어긋나는 것은 qc-11 로 규칙 정리. 측정: design/04-build/evidence/qc--search--empty@mobile-min--after.json"
     },
     {
       "id": "qd-02",
@@ -5747,7 +5784,9 @@
       "observation": "25-5 배치 ③(0.47, 0.47) x8 흐린 핀 자리가 칸 가운데의 도는 표시(map-loading)와 겹친다. 390: 핀 ③ 32×32 at (167.4, 410.4) · 도는 표시 47×47 at (171.5, 426.5) — 두 중심 거리 약 26 으로 반지름 합(16 + 23.5)보다 짧다. 360: 핀 ③ (153.3, 385.4) · 도는 표시 49.1 at (155.5, 399.5) — 중심 거리 약 25. 캡처(map--loading@mobile · @mobile-min)에서 화면에서 가장 눈이 가는 가운데에 흐린 원과 진행 원이 맞물려 한 덩어리 얼룩처럼 보인다. 25-5 는 핀 자리를 로고 띠 · 현재 위치 · 모든 식당 보기 버튼과 띄우라고 정했지만 도는 표시와의 거리는 정하지 않았다. 측정: design/04-build/evidence/qd1-03--map--loading@mobile--audit.json · design/04-build/evidence/qd1-03--map--loading@mobile-min--audit.json",
       "suggestion": "25-5 배치 표에 「도는 표시 상자와 겹침 0」을 더하고 ③ 을 가운데에서 비킨다(예: 0.47 → 0.40 가로, 또는 세로 0.47 → 0.56). 모양 · 개수 · 크기는 그대로.",
       "owner": "rules-builder",
-      "status": "open"
+      "status": "resolved",
+      "resolvedInRound": "qa-c-1",
+      "resolution": "해소 — 핀 ③ (0.47, 0.36) · 도는 표시 상자 72×72 와 핀 면 거리 58(390) · 상자 판이 격자를 가린다. 상자와 세로 큰 길이 맞물리는 새 결함은 qc-02. 측정: design/04-build/evidence/qc--map--loading@mobile--after.json · design/04-build/evidence/qc-a01--map--loading@mobile--audit.json"
     },
     {
       "id": "qd-03",
@@ -5762,7 +5801,9 @@
       "observation": "25-8 ③ 「결과 한 줄 … 두 줄까지」가 360 에서 넘는다. delete-all-confirm-signed-in 요약이 「계정의 기록 14건이」 / 「다른 기기에서도 사라져요.」 / 「되돌릴 수 없어요」 세 줄(높이 57 = 19 × 3, 폭 284) — 문장마다 줄(13-7a)에 첫 문장이 창 폭에 안 들어 두 줄로 접혔다. 같은 일이 delete-all-confirm-kept(「계정의 기록 7건이 다른 기기에서도 사라져요.」) · erase-deleted-confirm(「지워진 계정의 기록 4건이 이 기기에서 지워져요.」)에도 난다(빌더 측정 높이 57). 390 은 세 창 모두 두 줄(38). default 창은 두 폭 모두 두 줄. 「첫 문장 줄이 「…14건이」에서 끊겨 「다른 기기에서도 사라져요」가 따로 서므로」 뜻은 읽힌다. 측정: design/04-build/evidence/qd1-01--settings--signed-in--delete-all-confirm-signed-in@mobile-min--audit.json · design/04-build/evidence/qd-j--settings--signed-in-sync-pending--delete-all-confirm-kept@mobile-min.json · design/04-build/evidence/qd-j--settings--account-deleted--erase-deleted-confirm@mobile-min.json (빌더 측정 · 해시 0f14ab31)",
       "suggestion": "요약 첫 문장을 360 창 글 폭 284 에 한 줄로 들어가게 줄인다(예: 「다른 기기의 기록 14건도 사라져요.」 류 — 문구는 ux-writer). 세 창(signed-in · kept · erase-deleted) 함께.",
       "owner": "ux-writer",
-      "status": "open"
+      "status": "resolved",
+      "resolvedInRound": "qa-c-1",
+      "resolution": "해소 — 세 창 요약이 360 에서 두 줄(38) — 「다른 기기에서도 기록 14건이 사라져요.」 / 「되돌릴 수 없어요」 · kept 7건 · erase-deleted 「지워진 계정의 기록 4건이 사라져요.」 같음. 측정: design/04-build/evidence/qc--settings--signed-in--delete-all-confirm-signed-in-detail@mobile-min--after.json · design/04-build/evidence/qc--settings--account-deleted--erase-deleted-confirm-detail@mobile-min--after.json"
     },
     {
       "id": "qd-04",
@@ -5777,7 +5818,9 @@
       "observation": "펼친 「자세히」가 접힌 요약 줄을 그대로 되풀이한다. 요약 「계정의 기록 14건이 다른 기기에서도 사라져요. 되돌릴 수 없어요」 바로 아래 펼침에 「…다른 기기에서도 사라져요」(지워지는 것)와 「되돌릴 수 없어요」(되돌릴 수 있나)가 다시 서서, 한 창 안에 같은 두 문장이 두 번씩 보인다. 펼침이 더하는 정보는 「사진 7장」 · 「계정 지우기로 계정까지」 뿐이다. 이 펼침 상태는 계약 겹침 화면이 아니라 빌더 증거 캡처로만 봤다(qd-06). 증거 캡처: design/04-build/evidence/qd-j--settings--signed-in--delete-all-confirm-signed-in-detail@mobile-min.png",
       "suggestion": "펼침은 요약에 없는 것만 둔다 — 「되돌릴 수 있나」 칸을 빼거나, 지워지는 것 칸을 「방문 14건 · 사진 7장」처럼 무엇이 지워지는지만으로 줄인다(4창 공통 · 문구는 ux-writer).",
       "owner": "ux-writer",
-      "status": "open"
+      "status": "resolved",
+      "resolvedInRound": "qa-c-1",
+      "resolution": "해소 — 펼침이 요약 문장을 되풀이하지 않는다: 지워지는 것 「계정에 보관한 방문 14건과 이 기기의 사진 7장」 · 되돌릴 수 있나 「사진은 이 기기에만 있어서 지우면 돌아오지 않아요」(요약에 없는 사진 이유). 4창 캡처로 봄. 측정: design/04-build/evidence/qc--settings--signed-in--delete-all-confirm-signed-in-detail@mobile-min--after.json"
     },
     {
       "id": "qd-05",
@@ -5806,7 +5849,375 @@
       "observation": "[빌더 반송 기록] 25-8 ③ 의 확인 창 펼침(delete-all-confirm · delete-all-confirm-signed-in · erase-deleted-confirm · delete-all-confirm-kept 의 「자세히」 펼침)과 25-6 의 show-all-places 누름 뒤 화면이 screens.json overlays 계약에 없어 capture · 검수 범위 밖이다(빌더가 routes.json 에서 뺌 · check-coverage). 이번 검수에서 펼침은 빌더 증거 캡처(qd-j-*-detail)로만, 모든 식당 보기 누름 뒤는 보지 못했다 — 25-9 ⓙ 「펼침 후 하단 두 버튼이 화면 안」은 증거 캡처로는 맞다(360 signed-in 펼침에서 두 버튼이 창 안 · 화면 안).",
       "suggestion": "screens.json 의 해당 상태 overlays 에 「자세히 펼침」(delete-detail-toggle 누름)과 「모든 식당 보기 누름 뒤」(show-all-places 누름 · map.scattered)를 더해 다음 capture · 검수 범위에 넣는다.",
       "owner": "structure-builder",
-      "status": "open"
+      "status": "resolved",
+      "resolvedInRound": "qa-c-1",
+      "resolution": "해소 — 확인 창 펼침 4종(*-detail)과 map.all-shown 이 계약 · 캡처 범위에 들어와 이번에 캡처로 판정했다."
+    },
+    {
+      "dimension": "usability",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-01",
+      "at": "scan.done-first-saved-revisit",
+      "where": "카드 목록 둘째 · 셋째 줄 「을지면옥」 두 장 (390 · 360)",
+      "severity": "Major",
+      "tags": [
+        "usability:정확성",
+        "ui-detail:I",
+        "writing:원칙8"
+      ],
+      "observation": "목록이 「북촌손만두 6월 9일」 → 「을지면옥 3월 5일 2번째」 → 「을지면옥 11월 12일」(번째 없음) 순이다. 데이터는 2026-03-05(2번째)와 2025-11-12(첫 방문)로 날짜 내림차순이 맞지만(src/mocks/data/db.ts v7 · v8), 카드 날짜가 fmtMonthDay(월 · 일)만 보여 연도가 사라진다. 같은 식당 두 장이 붙어 있어 「11월 12일이 3월 5일보다 뒤인데 왜 첫 방문인가 / 목록이 왜 뒤섞였나」로 읽힌다 — 정리 결과를 믿게 하는 화면(피라미드 2)에서 보이는 데이터가 서로 모순돼 보인다. 사진첩 정리는 옛 사진을 한꺼번에 넣는 일이라 해를 넘는 목록이 흔하다. 같은 일이 done · done-expanded(11건)에도 해를 넘는 방문이 섞이면 난다. 측정: design/04-build/evidence/qc--scan--done-first-saved-revisit@mobile--after.json · design/04-build/evidence/qc--scan--done-first-saved-revisit@mobile-min--after.json (found-card[1] 「을지면옥 3월 5일 2번째」 · [2] 「을지면옥 11월 12일」)",
+      "suggestion": "rules-builder: 26-2 날짜 행에 「올해가 아닌 방문은 연도까지(common.format.date-full 「{year}년 {month}월 {day}일」 — 이미 있는 키)」를 더한다(또는 목록이 해를 넘으면 모든 카드에 연도). 360 글 열 폭 ≈ 204 에 「2025년 11월 12일」이 한 줄로 드는지 함께 정한다. prototype-builder: FoundVisitCard 날짜를 그 규칙대로 · done-first-saved-revisit 두 폭 캡처 · measure 로 날짜 한 줄 확인.",
+      "owner": "rules-builder",
+      "cells": [
+        "scan.done-first-saved-revisit",
+        "scan.done",
+        "scan.done-expanded"
+      ],
+      "resolvedInRound": "qa-c-2",
+      "resolution": "날짜가 목록 전체 한 형식(연도 포함)으로 바뀌었다 — first-saved-revisit 「2026년 6월 9일 → 2026년 3월 5일 2번째 → 2025년 11월 12일」, 순서 모순 없음. 날짜 줄 높이 18(한 줄) · 시작 x 77 로 카드마다 같은 선 · 글 열 폭 안(360 날짜 상자 217.9 / 266). done-expanded 11장째 「을지면옥 2025년 11월 12일」 도 한 줄 · 이름 두 줄 카드(삼청동 들기름막국수 전문점 본점 별관, 높이 44)도 날짜 한 줄. 모두 올해인 done-first-saved · done-one · done-no-revisit 는 월 · 일 그대로. 측정: design/04-build/evidence/qc-01--scan--done-first-saved-revisit@mobile-min--after.json · design/04-build/evidence/rv-qc2a--scan--done-expanded@mobile-min--audit.json · design/04-build/evidence/rv-qc2b--scan--done-expanded@mobile-min--audit.json · design/04-build/evidence/rv-qc2b--scan--done-expanded@mobile--audit.json"
+    },
+    {
+      "dimension": "hierarchy",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-02",
+      "at": "map.loading",
+      "where": "칸 가운데 도는 표시 상자 오른쪽 끝 ↔ 세로 큰 길 (390 · 360)",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "law:프래그난츠 법칙"
+      ],
+      "observation": "26-10 판(bg-neutral-weak · r2)이 세로 큰 길(흰 띠 12 폭, 칸 폭 0.6) 위를 일부만 덮는다 — 상자 x 159~231 · 길 227.8~239.8(390, 3.2 겹침) / 상자 144~216 · 길 209.8~221.8(360, 6.2 겹침). 캡처에서 흰 길에 베이지 둥근 모서리 홈이 파여 상자가 「보이지 않는 판」이 아니라 길을 갉아먹은 사각형으로 드러난다. 길의 위 · 아래는 이어지는데 가운데만 패여 이질적이다. 측정: design/04-build/evidence/qc-a01--map--loading@mobile--audit.json · design/04-build/evidence/qc-a01--map--loading@mobile-min--audit.json",
+      "suggestion": "rules-builder: 26-10 에 「상자와 큰 길 사이 ≥ x4(겹침 0) 또는 길 폭 전체를 덮기」를 정하고, 세로 길을 0.6 → 0.66 쪽으로 비키는 식으로 값을 준다(핀 ③ 등 다른 조건 다시 확인). 구현은 값만 바꾼다.",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "도는 표시 상자와 세로 큰 길 겹침 0 — 상자 159~231 · 길 258.8~270.8(390, 사이 27.8) / 상자 144~216 · 길 238.4~250.4(360, 사이 22.4). 캡처에서 길에 홈이 없다. 길 자리를 옮기며 생긴 새 어긋남은 qc-15 로 따로 올렸다. 측정: design/04-build/evidence/qc-02--map--loading@mobile--after.json · design/04-build/evidence/qc-02--map--loading@mobile-min--after.json"
+    },
+    {
+      "dimension": "writing",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-03",
+      "at": "scan.done",
+      "where": "「11건 모두 보기」 누른 뒤 (화면 읽기)",
+      "severity": "Minor",
+      "tags": [
+        "usability:변화제시성",
+        "usability:반응성"
+      ],
+      "observation": "[빌더 반송 ① · 실제 화면 문제] 26-3 「초점」 행 · ⓒ 는 펼친 뒤 「n건을 모두 펼쳤어요」 취지를 aria-live(polite)로 한 번 알리라고 정했지만 content.json 에 키가 없어 구현되지 않았다. 초점은 5번째 카드로 옮겨져(빌더 자체 확인) 카드 내용은 읽히지만, 눌린 버튼이 사라진 이유 · 몇 건이 펼쳐졌는지는 화면 읽기 사용자에게 전달되지 않는다. 보이는 화면에는 영향 없음. 코드: src/screens/scan/Done.tsx(aria-live 없음)",
+      "suggestion": "ux-writer: screens.scan.done 아래 펼침 알림 키(예: 「{n}건을 모두 펼쳤어요」)를 만든다. prototype-builder: 목록 곁 aria-live polite 영역에 펼칠 때 한 번만 넣는다(done-expanded 주소로 열 때는 알리지 않음).",
+      "owner": "ux-writer",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "content.json screens.scan.done.expanded-announce 「{n}건을 모두 펼쳤어요」 추가 · Done.tsx 가 펼칠 때만 aria-live polite 영역에 넣고 done-expanded 주소로 열 때는 빈 채(코드 확인 — 캡처로 볼 수 없는 화면 읽기 동작)."
+    },
+    {
+      "dimension": "hierarchy",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-04",
+      "at": "scan.done",
+      "where": "첫 화면 아래 끝 — 360 「11건 모두 보기」 · 390 「식당 미정 1건은…」 줄",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:L",
+        "ui-detail:M"
+      ],
+      "observation": "첫 화면에서 보조 요소가 하단 바 페이드(x5) 아래에 걸린다. 360: show-all-found 676~724 가 바 윗면 719 를 5 넘고 페이드 699~719 에 덮여 버튼 아래쪽 절반이 바랜다 — 누를 수 있는 버튼이 비활성처럼 보인다. 390: needs-check-line 744~763 이 통째로 페이드 743~763 안이라 글이 흐린 유령 글자로 보인다. ⓕ(카드 2줄)는 지키고 스크롤하면 온전히 보여 과업은 막지 않는다. 측정: design/04-build/evidence/qc--scan--done@mobile-min--after.json · design/04-build/evidence/qc--scan--done@mobile--after.json",
+      "suggestion": "rules-builder 판단: 스크롤 목록 끝에 걸치는 것은 의도된 결과로 26-7 에 적어 닫거나, 첫 화면에 걸칠 때 버튼이 바 윗면 − x3 안에 다 들거나 아예 밑으로 내려가게(목록 위 x12 를 x8 로 등) 값을 준다.",
+      "owner": "rules-builder",
+      "cells": [
+        "scan.done"
+      ],
+      "resolvedInRound": "qa-c-2",
+      "resolution": "첫 화면 페이드가 스크롤 전 0 이라 보조 요소가 흐리지 않다 — 360 show-all-found 676~724 는 바 윗선에 잘린 온전한 버튼(더 있다는 표시), 390 needs-check-line 744~763 은 바 윗면 763 바로 위에 선명하게 선다(26-7 이 걸침을 허용). 측정: design/04-build/evidence/qc-04--scan--done@mobile--after.json · design/04-build/evidence/qc-04--scan--done@mobile-min--after.json"
+    },
+    {
+      "dimension": "readability",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-05",
+      "at": "settings.account-deleted.erase-deleted-confirm-detail",
+      "where": "펼침 「남는 것」 값 (360 · 390)",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙7"
+      ],
+      "observation": "erase-deleted 「남는 것」이 「이 기기의 로그인 전 기록 ·」 / 「로그아웃해 둔 다른 계정의 기록」으로 꺾여 가운뎃점이 첫 줄 끝에 매달린다. signed-in · kept 의 「남는 것」은 「계정과 로그인 · 계정까지 지우려면」 / 「‘계정 지우기’를 눌러 주세요」 — 남는 항목(계정과 로그인)과 다음 행동 안내가 가운뎃점 하나로 이어져 「계정과 로그인 · 계정까지」가 한 덩어리처럼 읽힌다. 26-11 은 「문장마다 줄」이다. 측정: design/04-build/evidence/qc--settings--account-deleted--erase-deleted-confirm-detail@mobile-min--after.json · design/04-build/evidence/qc--settings--signed-in--delete-all-confirm-signed-in-detail@mobile-min--after.json (risk-frame__value[1] 높이 36)",
+      "suggestion": "ux-writer: 「남는 것」 값을 문장(줄) 단위로 나눈다 — 예) 「계정과 로그인은 남아요」 / 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」, erase-deleted 는 두 항목을 두 줄로. 가운뎃점 나열을 쓰면 줄 끝에 남지 않게.",
+      "owner": "ux-writer",
+      "cells": [
+        "settings.account-deleted.erase-deleted-confirm-detail",
+        "settings.signed-in.delete-all-confirm-signed-in-detail",
+        "settings.signed-in-sync-pending.delete-all-confirm-kept-detail"
+      ],
+      "resolvedInRound": "qa-c-2",
+      "resolution": "「남는 것」 값이 문장 둘로 나뉘어 가운뎃점이 줄 끝에 매달리지 않는다(erase-deleted · signed-in · kept 두 폭 캡처). 측정: design/04-build/evidence/qc-05--settings--account-deleted--erase-deleted-confirm-detail@mobile-min--after.json"
+    },
+    {
+      "dimension": "density",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-06",
+      "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+      "where": "「먼저 기록 내보내기」 상자 아래 흐린 두 줄 (360)",
+      "severity": "Minor",
+      "tags": [
+        "law:근접의 법칙",
+        "writing:원칙10"
+      ],
+      "observation": "kept 창만 내보내기 상자와 두 버튼 사이에 「이 기기의 로그인 전 기록 / 3건은 건드리지 않아요」(muted)가 따로 선다. 바로 위 펼침에 「남는 것」 행이 있는데, 남는 것에 대한 이 문장은 그 행이 아니라 내보내기 상자 뒤에 떨어져 있어 같은 종류 정보가 두 곳으로 갈린다. 접힌 상태에서는 요약 아래 쓸모가 있지만 펼친 상태에서는 「남는 것」과 중복 · 분리된다. 캡처: design/04-build/captures/settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile-min.png",
+      "suggestion": "rules-builder: 펼친 kept 창에서는 이 문장을 「남는 것」 행 값으로 옮기고(접힘에서는 지금 자리 유지) 26-11 에 적는다. 문구는 ux-writer.",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "kept 펼침에서 따로 서던 「건드리지 않아요」 줄이 사라지고 「남는 것」 값 셋째 문장으로 합쳐졌다 · 접힘 창은 내보내기 상자 아래에 그대로. 남는 것 행 높이 80(390) / 98(360). 문장 순서 문제는 qc-16 으로 따로 올렸다. 측정: design/04-build/evidence/qc-06--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json · design/04-build/evidence/qc-06--settings--signed-in-sync-pending--delete-all-confirm-kept@mobile-min--after.json"
+    },
+    {
+      "dimension": "consistency",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-07",
+      "at": "scan.done",
+      "where": "「다시 간 식당 n곳」 · 카드 「n번째」 키",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙6"
+      ],
+      "observation": "[빌더 반송 ② · 설계 정리, 화면 문제 아님] seed-map 은 contentKey 를 screens.scan.done.revisit-count · …found-nth 로 적었으나 content.json 은 revisit-line 이고 found-nth 는 없다. 구현은 revisit-line · common.nth.ordinal 로 연결했고 화면 글(「다시 간 식당 3곳」 · 「3번째」)은 맞다.",
+      "suggestion": "rules-builder: seed-map.json 의 두 contentKey 를 실제 키(screens.scan.done.revisit-line · common.nth.ordinal)로 맞춘다 — 문구 · 코드 변경 없음. 키 이름을 바꾸고 싶으면 ux-writer 와 함께.",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "seed-map revisit-count → contentKey screens.scan.done.revisit-line(· done-first-saved-revisit.revisit-line) · found-nth → common.nth.ordinal 로 고쳐 구현과 같다."
+    },
+    {
+      "dimension": "writing",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-08",
+      "at": "scan.done",
+      "where": "content.json screens.scan.done(-first-saved).thumb-more",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙5"
+      ],
+      "observation": "[빌더 반송 ③ · 설계 정리] 썸네일 띠가 카드 목록으로 바뀌어(26-2) thumb-more 두 키와 주석(content.json 1998 · 1999행)이 src 에서 쓰이지 않는다. 화면 영향 없음.",
+      "suggestion": "ux-writer: 두 키와 주석을 지운다(키 삭제는 승인 뒤 변경 판정에 「기존 값 변경」으로 보인다).",
+      "owner": "ux-writer",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "content.json 에 thumb-more 키 0 · src 참조 0 · 26-2 에 「content 키 삭제됨」 표기."
+    },
+    {
+      "dimension": "consistency",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-09",
+      "at": "scan.done",
+      "where": "결과 그림 오른쪽 쪽 도장",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성"
+      ],
+      "observation": "[빌더 반송 ① · 설계 정리, 화면 문제 아님] 26-1 은 scan-done-book-stamped.svg 를 적었으나 구현은 scan-done-book-blank.svg + 인라인 인장(글자 없음)을 겹쳤다. stamped.svg 를 읽어 대조하면 오른쪽 쪽 글줄 없음 · 원 r26 · 테 2.5 · 안쪽 링 · 그릇 · 체크 · −6° 가 같고, 캡처의 도장도 같은 모양이다. 쿵 시작 시각(26-4 ③)을 코드가 쥐려는 바뀜이라 타당하다.",
+      "suggestion": "rules-builder: 26-1 그림 · 도장 자리 행과 14-2 를 「바탕 scan-done-book-blank.svg + SealStamp 계열 인라인 인장」으로 고치고 stamped.svg 를 쓰지 않음으로 적는다.",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "26-1 · 4-1 표가 scan-done-book-blank.svg + 인라인 인장(stamped.svg 안 씀)으로 고쳐져 구현과 같다. 캡처의 인장 모양(글자 없음 · 이중 링 · 그릇 · 체크)도 같다."
+    },
+    {
+      "dimension": "density",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-10",
+      "at": "settings.default.delete-all-confirm-detail",
+      "where": "펼침 행 사이 (ⓚ 「문장 사이 4」)",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "law:근접의 법칙"
+      ],
+      "observation": "[빌더 반송 ② · 설계 정리, 화면 문제 아님] 펼침은 라벨+값 행 2~3개이고 행 안 라벨→값 4 · 행 사이 12(행 300~340 → 352). 캡처에서 「지워지는 것 / 값」 묶음이 또렷이 갈려 읽기 좋다 — 행 사이를 4 로 줄이면 라벨이 위 행 값에 붙어 근접 묶음이 깨진다. ⓚ 「문장 사이 4」가 행 사이까지 뜻하는지 규칙이 모호하다. 측정: design/04-build/evidence/qc--settings--default--delete-all-confirm-detail@mobile-min--after.json",
+      "suggestion": "rules-builder: 26-11 · ⓚ 를 「값 안 문장 사이 x1 · 행 사이 x3」으로 적는다(지금 화면 그대로).",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "26-11 · 26-12 ⓚ 가 「값 안 문장 사이 x1 · 행 사이 x3(12) · 라벨→값 x1」로 나눠 적혀 구현과 같다. 캡처에서 행 묶음이 또렷이 갈린다."
+    },
+    {
+      "dimension": "density",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-11",
+      "at": "search.empty",
+      "where": "26-9 ⓘ 마지막 줄 기준",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C",
+        "ui-detail:M"
+      ],
+      "observation": "[빌더 반송 ③ · 설계 정리] 화면은 360 마지막 줄 아랫면 787 ≤ 800(13 여유) · 390 795 ≤ 844 로 셋째 줄이 첫 화면에 다 든다. 그러나 ⓘ 문구 「≤ 800 − screen-bottom」은 744 를 요구해 43 넘고, 같은 절의 「합계 28(23 + 여유 5)」 계산은 800 기준이다 — 규칙 안에서 기준이 둘이다. 이 화면은 하단 고정 바가 없어 800 기준이 화면과 맞다. 측정: design/04-build/evidence/qc--search--empty@mobile-min--after.json",
+      "suggestion": "rules-builder: 26-9 ⓘ 를 「마지막 줄 아랫면 ≤ 화면 아래(800 · 844)」로 고친다(하단 바 없는 화면).",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "26-9 · ⓘ 기준이 「화면 아래(800 · 844)」 하나로 정리됐다(하단 바 없는 화면). 360 캡처에서 마지막 줄이 첫 화면 안."
+    },
+    {
+      "dimension": "density",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-12",
+      "at": "scan.default",
+      "where": "본문 아래 여백(스크롤 끝)",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C"
+      ],
+      "observation": "[빌더 반송 ④ · 설계 정리] 26-6 은 「바 높이 + x3」인데 구현은 x5 — x3 이면 바 페이드(x5 = 20)가 스크롤 끝 마지막 줄을 덮기 때문이다. 첫 화면에서는 보조 줄 아랫면 513 / 505 가 바 윗면 763 / 719 보다 훨씬 위라 차이가 보이지 않는다. 구현 값이 규칙의 의도(「바 페이드는 줄을 덮지 않는다」)를 지킨다. 측정: design/04-build/evidence/qc--scan--default@mobile--after.json",
+      "suggestion": "rules-builder: 26-6 본문 아래 여백을 「바 높이 + x5(= 페이드)」로 고치고 ⓖ 도 맞춘다.",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "26-6 · ⓖ 본문 아래 여백 = 바 높이 + x5(20, 바 페이드 높이)로 고쳐 구현과 같다."
+    },
+    {
+      "dimension": "consistency",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-13",
+      "at": "scan.done",
+      "where": "ⓐ 도장 지름 ÷ 그림 칸 높이",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A"
+      ],
+      "observation": "[빌더 반송 ⑤ · 설계 정리] measure 의 done-stamp 상자는 52.7 = 48 × (cos 6° + sin 6°) — −6° 로 돌린 48 정사각 상자의 외곽이다. 원 지름은 48 이라 48/160 = 0.30 으로 규칙 값 그대로이고, 외곽으로 재도 0.329 로 허용 안(± 0.03)이다. 화면 문제 아님. 측정: design/04-build/evidence/qc--scan--done@mobile--after.json",
+      "suggestion": "rules-builder: ⓐ 를 「원 지름(회전 전) ÷ 그림 칸 높이」로 적는다.",
+      "owner": "rules-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "26-1 · ⓐ 가 「원 지름(회전 전) ÷ 그림 칸 높이 = 0.30 — −6° 외곽 상자로 재지 않는다」로 정리됐다."
+    },
+    {
+      "dimension": "usability",
+      "status": "resolved",
+      "newInRound": "qa-c-1",
+      "id": "qc-14",
+      "at": "scan.done-first-saved-revisit",
+      "where": "「기록 내보내기」 누른 뒤 토스트 (계약 overlays)",
+      "severity": "Minor",
+      "tags": [
+        "prd",
+        "usability:변화제시성"
+      ],
+      "observation": "[빌더 반송 · 구조, 검수 범위 빈틈] done-first-saved-revisit 화면에도 first-save-note 의 「기록 내보내기」가 있어(캡처) 누르면 export-note-toast 가 뜨지만, screens.json 의 이 상태 overlays 에는 토스트가 없어 캡처 · 검수 범위 밖이다(done-first-saved 에만 있음). 같은 토스트라 모양 위험은 낮지만 이 상태에서는 카드 1~2줄과 겹치는 자리가 달라 따로 봐야 한다.",
+      "suggestion": "structure-builder: done-first-saved-revisit 의 overlays 에 export-note-toast 를 더한다 → prototype-builder 가 routes.json 한 줄 추가 · capture.",
+      "owner": "structure-builder",
+      "resolvedInRound": "qa-c-2",
+      "resolution": "screens.json · routes.json 의 scan.done-first-saved-revisit 에 export-note-toast 가 들어가 캡처됐다. 두 폭 캡처: 토스트가 하단 바 위에 뜨고 주 버튼을 가리지 않는다(셋째 카드 일부를 잠깐 가림 — done-first-saved 토스트와 같은 자리)."
+    },
+    {
+      "dimension": "hierarchy",
+      "status": "resolved",
+      "newInRound": "qa-c-2",
+      "id": "qc-15",
+      "at": "map.loading",
+      "where": "세로 큰 길 둘레 — 흐린 핀 ② · ⑤ 와 격자선 (390 · 360)",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "law:프래그난츠 법칙",
+        "ui-detail:C"
+      ],
+      "observation": "qc-02 로 세로 큰 길을 칸 폭 0.68 로 옮긴 뒤 길 둘레가 새로 어긋난다. ① 흐린 핀 ②(0.64)가 길 왼쪽 끝을 파고든다 — 핀 237.3~261.3 · 길 258.8~(390, 2.5 겹침) / 핀 218.1~242.1 · 길 238.4~(360, 3.7 겹침). 캡처에서 핀의 흰 테가 흰 길에 녹아 원이 한쪽만 이지러져 보인다. ② 핀 ⑤(0.75)는 길 오른쪽 끝과 9.2(390) / 7.1(360) — 핀과 상자 사이 기준(≥ 16)보다 붙어 길에 기댄 모양이다. ③ 격자(간격 x16 = 64, 결 시작 x 1)와 길이 맞물리지 않아 390 은 x 257 격자선이 길 왼쪽 끝(258.8)에 바로 붙어 길 한쪽에만 진한 테두리가 생기고, 360 은 길 오른쪽 끝(250.4)과 다음 격자선(257) 사이에 아주 좁은 베이지 띠가 남는다 — 두 폭에서 길 모양이 다르다. 측정: design/04-build/evidence/rv-qc2c--map--loading@mobile--audit.json · design/04-build/evidence/rv-qc2c--map--loading@mobile-min--audit.json",
+      "suggestion": "rules-builder: 26-10 · ⓙ 에 「큰 길과 흐린 핀 자리 겹침 0 · 사이 ≥ x4」「큰 길 가장자리가 격자선에 붙거나 x2 미만 띠를 남기지 않는다(길 중심을 격자선 위에 두거나 칸 가운데에 둔다)」를 더하고, 두 폭에서 성립하는 길 · 핀 ② · ⑤ 자리를 준다(상자와 길 사이 ≥ x4 는 유지). prototype-builder 는 값만 바꾸고 rv-qc2c 와 같은 선택자로 다시 잰다.",
+      "owner": "rules-builder",
+      "resolution": "qa-c 3: ① 핀 ② ↔ 세로 큰 길 겹침 2.5 / 3.7 → 사이 28.5(390) / 24.9(360) ② 핀 ⑤ ↔ 길 9.2 / 7.1 → 28.6 / 25.0 ③ 격자 시작을 길 중심에 맞춰 두 폭 모두 길 양옆 격자선이 같은 거리로 선다(캡처 확인 — 붙음 · 좁은 띠 없음). 상자 ↔ 길 · 핀 ③ 자리 그대로. 측정: design/04-build/evidence/qc-15b--map--loading@mobile--after.json · design/04-build/evidence/qc-15b--map--loading@mobile-min--after.json"
+    },
+    {
+      "dimension": "writing",
+      "status": "resolved",
+      "newInRound": "qa-c-2",
+      "id": "qc-16",
+      "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+      "where": "「자세히」 펼침 「남는 것」 행 값 (390 · 360)",
+      "severity": "Minor",
+      "tags": [
+        "law:근접의 법칙",
+        "writing:원칙1",
+        "usability:예측가능성"
+      ],
+      "observation": "qc-06 합침으로 「남는 것」 값이 「계정과 로그인은 그대로예요.」 → 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」 → 「이 기기의 로그인 전 기록 3건은 건드리지 않아요」 순이 됐다. 남는 것 두 가지 사이에 다음 행동 안내가 끼어, 셋째 문장이 앞 안내(계정 지우기)의 결과처럼 읽힐 수 있고 같은 종류 정보(남는 것)가 다시 둘로 갈린다. 문장 사이는 모두 같은 간격이라 묶음이 구분되지 않는다(360 은 셋째 문장도 두 줄이라 행이 98 로 길어진다). 측정: design/04-build/evidence/qc-06--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json · design/04-build/evidence/qc-06--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile-min--after.json",
+      "suggestion": "prototype-builder: mergeKept 에서 합칠 문장을 「계정과 로그인은 그대로예요.」 바로 뒤(안내 문장 앞)에 넣어 「남는 것 → 남는 것 → 다음 행동」 순으로. 문구는 그대로(필요하면 ux-writer 가 이어 쓰기 판단).",
+      "owner": "prototype-builder",
+      "resolution": "qa-c 3: 「남는 것」 값이 「계정과 로그인은 그대로예요.」 → 「이 기기의 로그인 전 기록 3건은 건드리지 않아요」 → 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」 순(남는 것 → 남는 것 → 다음 행동)으로 바뀌었다. 행 높이 84(390) / 102(360). 문구 값 변경 없음. 측정: design/04-build/evidence/qc-16b--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json · design/04-build/evidence/qc-16b--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile-min--after.json · 남은 방식 문제는 qc-18."
+    },
+    {
+      "dimension": "hierarchy",
+      "status": "resolved",
+      "newInRound": "qa-c-3",
+      "id": "qc-17",
+      "at": "map.loading",
+      "where": "흐린 핀 ③ ↔ 가로 큰 길 (390 · 360) · 지도 왼쪽 가장자리 격자 (390)",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "law:프래그난츠 법칙",
+        "ui-detail:C"
+      ],
+      "observation": "qc-15 로 핀 ② · ⑤ 는 길에서 떨어졌지만, 26-10 이 (0.47, 0.36) 으로 고정한 핀 ③ 은 아랫면과 가로 큰 길 윗면 사이가 9.5(390) / 8.1(360)이다 — 핀 ③ 355.7 · 길 365.2 / 핀 334.7 · 길 342.8. qc-15 에서 「길에 기댄 모양」으로 본 핀 ⑤ (9.2 / 7.1)와 같은 거리이고, 다섯 핀 가운데 가장 커서 캡처에서 흰 테가 흰 길 바로 위에 얹혀 보인다. 이제 길 둘레에서 이 핀만 붙어 있어 두 폭 모두 눈에 걸린다. (구현 담당이 알린 값과 같음 — 규칙 자리라 구현 잘못은 아니다.) ② 이번 격자 시작 옮김으로 390 에서만 지도 왼쪽 가장자리 바로 옆에 격자선이 하나 지나, 가장자리 테와 겹선처럼 보이는 칸 폭보다 훨씬 좁은 띠가 생겼다(360 은 왼쪽 첫 선이 거의 한 칸 안쪽이라 없음) — qc-15 ③ 에서 본 「좁은 띠」가 가장자리로 옮겨 간 꼴이다. 격자는 배경 그림이라 measure 로 선 자리를 잴 수 없어 캡처로만 판정한다. 측정: design/04-build/evidence/qc-15b--map--loading@mobile--after.json · design/04-build/evidence/qc-15b--map--loading@mobile-min--after.json",
+      "suggestion": "rules-builder: 26-10 에 「흐린 핀 면 ↔ 큰 길(가로 · 세로) 사이 ≥ x4」를 새 조건으로 더하고 핀 ③ y 를 올린다(예: 0.36 → 0.33 — 두 폭에서 길과 사이 ≥ 16 · 핀 ② 와 중심 거리 ≥ x16 · 상자와 ≥ 16 을 함께 확인). 같은 절에 이번에 코드가 먼저 바꾼 값(핀 ② x 0.64 → 0.56 · 핀 ⑤ x 0.75 → 0.80 · 격자 시작을 큰 길 중심에 맞춤)을 적어 규칙과 코드를 맞춘다 — 지금 26-10 · 25-5 문장은 옛 값(0.64 · 0.75)이다. 격자 시작 규칙에 「가장자리와 첫 격자선 사이가 x2 미만이면 그 선을 그리지 않는다(또는 시작 위치를 한 칸 안쪽으로)」 취지를 더해 두 폭에서 가장자리 띠가 없게 한다. prototype-builder 는 값만 바꾸고 qc-15b 와 같은 선택자로 두 폭을 다시 잰다.",
+      "owner": "rules-builder",
+      "resolution": "qa-c 4: 핀 ③ (0.47, 0.33) — 핀 아랫면 ↔ 가로 큰 길 윗면 33.2(390: 332.0 · 365.2) / 30.6(360: 312.2 · 342.8) ≥ x4. 다섯 핀 ↔ 큰 길 최소 거리 390: 핀 ② 오른쪽 230.3 ↔ 세로 길 258.8 = 28.5 · 핀 ⑤ 299.4 ↔ 길 270.8 = 28.6 / 360: 24.9 · 25.0 — 모두 ≥ x4. 도는 표시 상자 ↔ 핀 ③ 82.0 / 75.8 · 상자 ↔ 세로 길 27.8 / 22.4 · 상자 ↔ 가로 길 36.8 / 33.2. 핀 ② ↔ ③ 중심 거리 약 93 / 89(≥ x16). 격자: 칸 네 가장자리 16 안쪽에 선이 없고(두 폭 캡처 — 가로선은 왼 17 · 오른 끝 16 앞에서, 세로선은 위아래 16 안에서 멈춤) 390 왼쪽 가장자리 겹선 띠가 사라졌다. 테(칸 바탕색 x4)는 칸 면과 같은 색이라 테 자체는 보이지 않고 격자만 종이 여백처럼 안으로 들어가 보인다 — 큰 길 두 줄이 테 위로 가장자리까지 이어져 「길은 화면 밖으로, 결은 종이 안」으로 읽혀 이질감 없음. 가장자리 쪽 빈 구역은 가장 좁은 곳이 약 29(360 위) · 34(360 오른쪽)로 x2 이상. 26-10 문장도 코드 값(② 0.56 · ⑤ 0.80 · ③ 0.33 · 격자 시작 · 가장자리 x4)과 맞다. 측정: design/04-build/evidence/qc-17--map--loading@mobile--after.json · design/04-build/evidence/qc-17--map--loading@mobile-min--after.json"
+    },
+    {
+      "dimension": "writing",
+      "status": "resolved",
+      "newInRound": "qa-c-3",
+      "id": "qc-18",
+      "at": "settings.signed-in-sync-pending.delete-all-confirm-kept-detail",
+      "where": "「자세히」 펼침 「남는 것」 행 (390 · 360)",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙10",
+        "usability:예측가능성"
+      ],
+      "observation": "qc-16 순서는 맞게 보이지만, 코드가 문구 키 delete-all-confirm-signed-in-kept 한 값(두 문장)을 「. 」 경계 정규식으로 잘라 그 사이에 다른 키를 끼운다. ① 문장 나눔이 문구 값의 문장부호에 걸려 있어 ux-writer 가 이 값을 고치면(마침표를 빼거나 문장을 더하면) 순서가 말없이 다시 깨진다 — 프로젝트 라이팅 규칙의 「두 문장을 코드에서 잇지 않는다 · 완성 문장 키 하나」와 같은 취지(코드가 문장을 짓거나 쪼개지 않음)에 어긋난다. ② 잘린 결과 세 줄이 따로 서는데 첫 줄만 「그대로예요.」로 마침표가 남고 둘째 · 셋째 줄은 마침표가 없다 — 한 값 안에서 「사이엔 마침표, 끝엔 없음」 규칙이 줄 단위로 바뀌어 한 행 안에 마침표가 섞여 보인다(두 폭 캡처에서 보임). 캡처: design/04-build/captures/settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile.png · @mobile-min.png",
+      "suggestion": "ux-writer: delete-all-confirm-signed-in-kept 를 두 키(남는 것 「계정과 로그인은 그대로예요」 · 다음 행동 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」)로 나누고, 「남는 것」 행에서 세 줄이 따로 설 때의 마침표 처리(줄마다 끝 마침표 없음 등)를 ux-writing.project.md 에 한 줄로 정한다. 접힌 창 · 다른 창에서 이 키를 한 덩어리로 쓰는 곳이 있으면 함께 본다. → prototype-builder 는 정규식 분할을 지우고 키 순서로만 배치한다.",
+      "owner": "ux-writer",
+      "resolution": "qa-c 4: 「남는 것」 행이 키 셋(delete-all-confirm-signed-in-kept 「계정과 로그인은 그대로예요」 · signed-in-sync-pending…-kept-local 「이 기기의 로그인 전 기록 3건은 건드리지 않아요」 · …-kept-next 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」)을 그 순서로 세 줄 세운다 — 정규식 분할 없음(src/screens/settings/index.tsx 392행). 두 폭 캡처에서 세 줄 모두 끝 마침표 없음 · content.json 과 글자 같음. ux-writing.project.md 에 「남는 것 줄이 여럿이면 줄마다 키 · 줄 끝 마침표 없음」 한 줄이 더해졌다. 360 에서 둘째 줄이 「기록 / 3건은」 으로 접히는 것은 앞 회차와 같은 줄바꿈이라 새 지적 아님. 측정: design/04-build/evidence/qc-18--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json · design/04-build/evidence/qc-18--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile-min--after.json"
+    },
+    {
+      "dimension": "usability",
+      "status": "resolved",
+      "newInRound": "qa-c-4",
+      "id": "qc-19",
+      "at": "settings.signed-in.delete-all-confirm-signed-in-detail",
+      "where": "「자세히」 펼침 「남는 것」 행 (390)",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성",
+        "writing:원칙10"
+      ],
+      "observation": "qc-18 로 옛 한 값(「계정과 로그인은 그대로예요. 계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」)을 키 둘로 나눈 뒤, 둘째 키 delete-all-confirm-signed-in-kept-next 는 로그인 전 기록이 남는 창(mergeKept)에서만 붙는다. 그래서 로그인 전 기록이 없는 로그인 창(signed-in · 같은 코드 길을 쓰는 signed-in-expired · signed-in-delete-failed · localKept 0 인 sync-pending)의 「남는 것」 행에는 「계정과 로그인은 그대로예요」 한 줄만 남고, 이전 회차까지 보이던 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」 안내가 사라졌다(캡처 settings--signed-in--delete-all-confirm-signed-in-detail@mobile.png 에서 확인). 계정 지우기 자체는 설정 맨 아래에 있어 과업은 막히지 않지만, 「계정은 남는다 → 그럼 계정은 어떻게 지우나」의 다음 행동 안내가 창마다 달라졌다. 규칙(26-11 · ux-writing.project.md)에 -next 를 kept 창에만 쓰라는 말은 없다 — 키 나눔에 따라온 회귀. 코드 위치: src/screens/settings/index.tsx 140~144행 frame() 의 kept 행은 -kept 키 하나 · 392행에서만 -next 를 붙임.",
+      "suggestion": "prototype-builder: 로그인 창의 kept 행을 늘 [-kept, -next] 두 줄로 세우고, 로그인 전 기록이 남는 창에서만 그 사이에 -kept-local 을 끼운다(순서: 남는 것 → 남는 것 → 다음 행동). 접힌 창 · 다른 로그인 상태(signed-in-expired · delete-failed)도 같은 코드 길이라 함께 맞는지 캡처로 확인한다. 문구 · 규칙 변경 없음.",
+      "owner": "prototype-builder",
+      "resolvedInRound": "qa-c-5",
+      "resolution": "두 폭 캡처에서 확인 — signed-in 펼침 「남는 것」: 「계정과 로그인은 그대로예요」 · 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」 2줄. sync-pending kept 펼침: 「계정과 로그인은 그대로예요」 · 「이 기기의 로그인 전 기록 3건은 건드리지 않아요」 · 「계정까지 지우려면 ‘계정 지우기’를 눌러 주세요」 3줄(남는 것 → 남는 것 → 다음 행동, content.json 과 글자 같음). 「남는 것」 행 높이 signed-in 62 (두 폭) · kept 84(390) · 102(360, kept-local 이 두 줄로 접힘) — 측정: design/04-build/evidence/qc-19--settings--signed-in--delete-all-confirm-signed-in-detail@mobile--after.json · …@mobile-min--after.json · qc-19--settings--signed-in-sync-pending--delete-all-confirm-kept-detail@mobile--after.json · …@mobile-min--after.json. 접힌 창은 원래 모양 그대로: 「남는 것」 행은 DOM 에 있으나 opacity 0 으로 숨고(측정: qc-19--settings--signed-in--delete-all-confirm-signed-in@mobile--after.json · qc-19--settings--signed-in-sync-pending--delete-all-confirm-kept@mobile--after.json 등), 캡처에도 제목 · 요약 2줄 · 「자세히」 · 내보내기 상자 · 두 버튼만 보인다. kept 접힘에만 내보내기 상자 아래 「이 기기의 로그인 전 기록 3건은 건드리지 않아요」 한 줄이 서고 펼치면 그 줄은 「남는 것」 안으로 들어가 따로 서지 않는다(앞 회차와 같음). signed-in-expired 는 같은 코드 길이지만 기록 전체 삭제를 누르면 재로그인으로 가서(flows F18 2-a · guard) 이 창이 뜨지 않는다."
+    },
+    {
+      "dimension": "usability",
+      "status": "open",
+      "newInRound": "qa-c-5",
+      "id": "qc-20",
+      "at": "settings.signed-in-delete-failed",
+      "where": "「기록 전체 삭제」 첫째 확인 창 (계약 겹침 없음 · 두 폭)",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성",
+        "usability:정확성"
+      ],
+      "observation": "구현 담당은 signed-in-expired · signed-in-delete-failed 에 delete-all-confirm 겹침이 계약에 없어 측정하지 못했다고 알렸다. 계약 대조 결과 두 상태가 다르다. (1) signed-in-expired — flows.md F18 2-a 가 「서버가 필요한 행동(로그인 상태의 기록 전체 삭제 포함)을 누르면 「먼저 다시 로그인해 주세요」와 함께 로그인 시트로 간다」고 정했고 코드도 delete-all-button 을 guard(expired → needRelogin)로 감싼다. 삭제 확인 창이 열리지 않으므로 겹침이 없는 것이 맞다 — 영향 없음. (2) signed-in-delete-failed — screens.json 의 이 상태는 계정 지우기 실패 토스트(delete-account-failed-toast)만 겹침으로 적었다. 그러나 이 상태는 로그인 · 만료 아님이고 msw 시나리오도 /api/account/delete 만 503 이라, 같은 화면의 「기록 전체 삭제」를 누르면 delete-all-confirm-signed-in 과 같은 창(접힘 · 「자세히」 펼침)이 열린다. 열 수 있는 창이 계약 overlays 에 빠져 캡처 · 측정 · 검수 범위 밖에 있다. 같은 코드 길이라 signed-in 캡처로 모양은 짐작되지만(qc-19 수정이 그대로 적용될 것으로 보임) 이 상태에서 직접 본 것은 아니다.",
+      "suggestion": "structure-builder: screens.json settings.signed-in-delete-failed 의 overlays 에 delete-all-confirm-signed-in(접힘) · delete-all-confirm-signed-in-detail(펼침)을 signed-in 과 같은 open steps 로 더한다 — 아니면 그 상태에서 기록 전체 삭제를 다루지 않는 이유를 계약에 적는다. signed-in-expired 는 바꿀 것 없음. 추가하면 prototype-builder 가 두 폭 캡처를 더한다.",
+      "owner": "structure-builder"
     }
   ],
   "summary": {
@@ -7553,8 +7964,126 @@
         "Major": 0,
         "Minor": 6
       }
+    },
+    "qaC1": {
+      "new": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 13,
+        "ids": [
+          "qc-01",
+          "qc-02",
+          "qc-03",
+          "qc-04",
+          "qc-05",
+          "qc-06",
+          "qc-07",
+          "qc-08",
+          "qc-09",
+          "qc-10",
+          "qc-11",
+          "qc-12",
+          "qc-13",
+          "qc-14"
+        ]
+      },
+      "resolved": [
+        "qd-01",
+        "qd-02",
+        "qd-03",
+        "qd-04",
+        "qd-06"
+      ],
+      "openBlocking": [
+        "qc-01"
+      ]
+    },
+    "qaC2": {
+      "resolved": [
+        "qc-01",
+        "qc-02",
+        "qc-03",
+        "qc-04",
+        "qc-05",
+        "qc-06",
+        "qc-07",
+        "qc-08",
+        "qc-09",
+        "qc-10",
+        "qc-11",
+        "qc-12",
+        "qc-13",
+        "qc-14"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "qc-15",
+          "qc-16"
+        ]
+      },
+      "carriedOpenOutOfScope": [
+        "qd-05"
+      ],
+      "openBlocking": []
+    },
+    "qaC3": {
+      "resolved": [
+        "qc-15",
+        "qc-16"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "qc-17",
+          "qc-18"
+        ]
+      },
+      "carriedOpenOutOfScope": [
+        "qd-05"
+      ],
+      "openBlocking": []
+    },
+    "qaC4": {
+      "resolved": [
+        "qc-17",
+        "qc-18"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "qc-19"
+        ]
+      },
+      "carriedOpenOutOfScope": [
+        "qd-05"
+      ],
+      "openBlocking": []
+    },
+    "qaC5": {
+      "resolved": [
+        "qc-19"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "qc-20"
+        ]
+      },
+      "carriedOpenOutOfScope": [
+        "qd-05"
+      ],
+      "openBlocking": []
     }
   },
   "verdict": "PASS",
-  "notes": "QA 지적 판정 — D-01 해소: 이름 옆 도장 1개(홈과 같은 56.2×68.1 회전 외곽 · 원 위 = 이름 상자 위 · 오른쪽 x1 안쪽 패딩) · nth-badge 없음 · first-saved 「처음」 도장 1개 · 「첫 기록」 그림 없음 · 긴 이름 두 줄에서도 도장 y 같음(qd-a-longname, 해시 225f7dbc) · 식당 없는 방문은 코드상 도장 없음(Reader.tsx unmatched 분기). D-02 해소: 모든 자리 같은 바탕 · 그릇 0.5 · 가운데 · 글자 0. place-detail 큰 칸(4:3 · 상한 64)은 픽스처가 없어 못 봄 — 코드 PhotoSlot Empty 가 min(50%, x16) 한 식이라 같은 식이 적용됨만 확인. D-03 해소: 알약 48.2×32(가로세로 1.51 — 한 자리 수 「n곳」이 가장 좁은 경우라 자릿수가 늘면 커지기만 해 경계값은 결함 아님) · 먹 면 대비 16:1 · 점 안 글 없음 · 꼬리표 76×44(1px 테두리 2 포함 — 규칙 ≈42 + 테두리, 결함 아님) · 점과 4 간격. 겹침 때 이름 줄부터 숨김은 픽스처로 닿지 않아 화면으로 못 봄 — MapCanvas 의 시도 순서(전체 위 → 전체 아래 → 방문 수만 위 → 아래 → 숨김, 방문 수 많은 순)로 규칙과 같음을 코드로만 확인. U-07 해소(ⓘ 은 qd-01). U-08 해소: 내보내기 줄 70 · 아이콘 24 · 곁글 시작선 53 = 라벨 시작선 · 왼쪽 정렬 · 채운 버튼 0 · 첫째 확인 창 접힘 308~375. M-01: 움직임은 캡처로 볼 수 없어 코드(motion.css 473~488 — 눌림 (s95+s97)/2 · 칩 지연 d1 배수 · 5번째부터 d1×4)로만 대조 — 25-4 의 「5번째 이후 칩은 4번째와 같이」 문장은 같은 절의 「i 상한 4」 · 전체 450ms 계산과 어긋나는 글이고 구현은 계산 쪽을 따랐다(규칙 글 정리 필요 · 결함 아님). M-05 해소(가운데 겹침은 qd-02) · 핀 자리 5개 지름 28/24/32/24/24 · 면↔바탕 1.09~1.21. F-02 해소. qo-07 해소. 회귀: home 카드 도장 · onboarding page-2 · map.default 이상 없음. 범위 밖 open 지적 상태 그대로. 측정 중 빌더 증거 다수는 해시 0f14ab31(현재 365403db 이전) — 현재 해시로 다시 잰 qd1-01~03 은 같은 값."
+  "notes": "qa-c 5 — qc-19 resolved(두 폭 · 펼침 signed-in 2줄 · kept 3항목 · 접힘 원래 모양 확인). 구현 담당 보고 판정: signed-in-expired 는 기록 전체 삭제가 재로그인으로 가로채져 확인 창이 열리지 않음 → 영향 없음 · signed-in-delete-failed 는 확인 창이 열리는데 계약 overlays 에 없음 → 새 Minor qc-20(검수 범위 누락 → structure-builder). 이번 수정으로 생긴 새 시각 문제 없음 — 360 폭 kept 펼침에서 「이 기기의 로그인 전 기록 / 3건은 건드리지 않아요」가 두 줄로 접히는 것은 앞 회차와 같은 문구 · 같은 접힘이라 새 문제가 아니다. 범위 밖 open qd-05(search.results)는 상태 그대로. 미해결 open: Critical 0 · Major 0 · Minor 2(qd-05 · qc-20). 점수 모두 4 이상 → PASS."
 }

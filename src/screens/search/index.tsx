@@ -159,7 +159,7 @@ function Body({ init }: { init: Init }) {
             title={t(`${k}.empty.empty-title`, { query: q })}
             body={t(`${k}.empty.empty-body`)}
             below={
-              <VStack className="swap-in" style={{ paddingTop: "var(--seed-dimension-x8)" }} gap="x12">
+              <VStack className="swap-in" style={{ paddingTop: "var(--seed-dimension-x6)" }} gap="x12">
                 {suggestWords.length ? (
                   <VStack gap="x3" paddingX="spacingX.globalGutter" data-testid="empty-recent-section">
                     <Text textStyle="t4Bold" color="fg.neutral">

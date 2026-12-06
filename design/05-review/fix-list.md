@@ -1,10 +1,14 @@
-해결됨 — 라운드 qa-ov 3 PASS (qo-06 해소 · 남은 open 은 Minor qo-07 하나 — review.json)
+해결됨 — 라운드 qa-c 5 PASS (qc-19 해소 · 남은 open Minor qd-05 · qc-20 은 review.json)
+해결됨 — 라운드 qa-c 3 PASS (qc-15 · qc-16 해소 · 남은 open Minor qd-05 · qc-17 · qc-18 은 review.json)
+해결됨 — 라운드 qa-c 2 PASS (qc-01 · qc-02 · qc-03 해소 · 남은 open Minor qd-05 · qc-15 · qc-16 은 review.json)
 
-# fix-list · 라운드 qa-ov 2 (최대 3라운드)
-- 대상: qa-ov 「온보딩 시각 리듬」 2회차 · 코드 해시 sha256:db25322eb0e491af5b44ff940c32eba5a8e4cfb5f40879120e970c1255bf127d · 검수일 2026-12-06
-- 이번 라운드 해소: qo-01 · qo-02 · qo-04 · 의도된 결과로 닫음(design-rules 24-9): qo-03 · qo-05. 남은 open 은 아래 한 건뿐이다.
-- 앞 트랙(qa-ag) 해결 기록은 history/fix-list-qa-ag-resolved.md 로 옮겼다.
+# fix-list · 라운드 qa-c 1 (최대 3라운드)
+- 대상: QA 2026-12-05 묶음 C + 작은 정리 L 1회차 · 코드 해시 sha256:efd13cf5440f51032c10daba5e57657f83c7838319a5284c53175c9dec56867d · 검수일 2026-12-06
+- 이번 라운드 해소: qd-01 · qd-02 · qd-03 · qd-04 · qd-06. 남은 open 은 review.json 에 있다(Major 1 · Minor 14 — 아래 3건 밖의 Minor 는 다음 라운드로 넘긴다).
+- 앞 트랙(qa-ov) 해결 기록은 history/fix-list-qa-ov-resolved.md 로 옮겼다.
 
 | 순위 | 지적 id | 화면.상태 | 심각도 | 고칠 것 | 담당 | 근거 태그 |
 |---|---|---|---|---|---|---|
-| 1 | qo-06 | onboarding.default (390 · 360) | Major | 1쪽 본문 둘째 문장이 「같은 식당에 다시 가면 사진의」 / 「도장 숫자가 하나씩 늘어요」로 나뉘어 「사진의 도장 숫자」가 줄 끝에서 끊긴다. design-rules 24-1 은 이 문장을 「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」로 정했고, 24-5 는 「-면」 뒤를 덩어리 경계로 삼고 구 가운데 꺾임을 금지한다. src/ui/Copy.tsx `TwoLines` 가 문장 안에 24-5 덩어리 경계(쉼표 뒤 · 「-면」 뒤)가 있으면 그 경계 중에서만 고르고, 없을 때만 낱말 경계 균형으로 나누게 한다(문구 · 키는 그대로). 그 뒤 onboarding.default 두 폭을 다시 캡처하고 measure 로 넷째 줄 글이 「사진의 도장 숫자가 하나씩 늘어요」인지 · 네 줄이 그대로인지 · 360 폭 326 안에 한 줄로 들어가는지 확인한다. `TwoLines` 를 쓰는 2쪽 intro-body 도 두 폭 캡처로 확인한다 | prototype-builder | ui-detail:G · usability:이해가능성 |
+| 1 | qc-01 | scan.done-first-saved-revisit (· done · done-expanded, 390 · 360) | Major | 카드 날짜가 월 · 일만 보여 「을지면옥 3월 5일 2번째」 아래 「을지면옥 11월 12일」(2025년, 첫 방문)이 모순처럼 읽힌다. rules-builder 가 26-2 날짜 행에 「올해가 아닌 방문은 연도까지(이미 있는 common.format.date-full)」를 정하고 360 글 열 ≈ 204 에 한 줄로 드는지 확인 → prototype-builder 가 FoundVisitCard 날짜를 그 규칙대로 바꾸고 두 폭 캡처 · measure | rules-builder → prototype-builder | usability:정확성 · ui-detail:I · writing:원칙8 |
+| 2 | qc-03 | scan.done (「11건 모두 보기」 누른 뒤) | Minor | 26-3 이 정한 펼침 알림(aria-live polite)이 키가 없어 빠졌다. ux-writer 가 「{n}건을 모두 펼쳤어요」 취지의 키를 만들고 → prototype-builder 가 펼칠 때 한 번만 알린다(done-expanded 주소로 열 때는 알리지 않음) | ux-writer → prototype-builder | usability:변화제시성 · usability:반응성 |
+| 3 | qc-02 | map.loading (390 · 360) | Minor | 도는 표시 상자(159~231 / 144~216)가 세로 큰 길(227.8~239.8 / 209.8~221.8)을 3.2 / 6.2 파고들어 흰 길에 둥근 홈이 보인다. rules-builder 가 26-10 에 「상자와 큰 길 겹침 0(사이 ≥ x4)」을 더하고 길 자리 값(예: 0.6 → 0.66)을 준다 → prototype-builder 는 값만 바꾸고 qc-a01 과 같은 선택자로 다시 잰다 | rules-builder → prototype-builder | ui-detail:M · law:프래그난츠 법칙 |

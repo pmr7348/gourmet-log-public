@@ -578,10 +578,10 @@ const carry = { at: 0 };
 /** 흐린 핀 자리 5개 (25-5) — 칸 폭 · 높이 대비 중심 비율 · 낱개 핀 지름 단계와 같은 크기 · 장식 */
 const SKELETON_PINS = [
   { x: 0.22, y: 0.28, d: "var(--seed-dimension-x7)" },
-  { x: 0.64, y: 0.22, d: "var(--seed-dimension-x6)" },
-  { x: 0.47, y: 0.47, d: "var(--seed-dimension-x8)" },
+  { x: 0.56, y: 0.22, d: "var(--seed-dimension-x6)" },
+  { x: 0.47, y: 0.33, d: "var(--seed-dimension-x8)" },
   { x: 0.3, y: 0.66, d: "var(--seed-dimension-x6)" },
-  { x: 0.75, y: 0.62, d: "var(--seed-dimension-x6)" },
+  { x: 0.8, y: 0.62, d: "var(--seed-dimension-x6)" },
 ] as const;
 
 /**
@@ -605,10 +605,13 @@ export function MapFace({ leaving = false, carry: carried = false }: { leaving?:
           <span key={i} className="map-skeleton__pin" data-testid="map-skeleton-pin" style={{ left: `calc(100% * ${p.x})`, top: `calc(100% * ${p.y})`, width: p.d, height: p.d }} />
         ))}
       </div>
-      <ProgressCircle.Root tone="neutral" size="40" data-testid="map-loading" aria-hidden>
-        <ProgressCircle.Track />
-        <ProgressCircle.Range />
-      </ProgressCircle.Root>
+      {/* 도는 표시 상자(26-10) — 표시 사방 x4 를 더한 판을 깔아 상자 안에는 뼈대의 결이 보이지 않는다. 판은 칸 바탕과 같은 면이라 뼈대가 없을 때는 보이지 않는다 */}
+      <div className="map-skeleton__spinner" data-testid="map-loading-box">
+        <ProgressCircle.Root tone="neutral" size="40" data-testid="map-loading" aria-hidden>
+          <ProgressCircle.Track />
+          <ProgressCircle.Range />
+        </ProgressCircle.Root>
+      </div>
     </div>
   );
 }

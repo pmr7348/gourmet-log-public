@@ -139,13 +139,19 @@ const seedNotification = (rated: boolean, rating: Rating | undefined, reasons: R
   });
 };
 
+const DONE_IDS = ["v1", "v2", "v5", "v6", "v9", "v3", "v4", "v7", "v8", "v10", "v11"];
+/** 정리 끝 응답 — 숫자(visits · places · needsCheck)는 화면이 지금 기록에서 다시 읽으므로 자리만 채운다 */
+function doneStatus(seed: string, o: { photos: number; ids: string[]; firstSaved?: boolean; expanded?: boolean; settled?: boolean }) {
+  return http.get("/api/scan/status", () => HttpResponse.json({ phase: "done", photos: o.photos, visits: o.ids.length, places: 0, ids: o.ids, needsCheck: 0, seed, ...(o.firstSaved ? { firstSaved: true } : {}), ...(o.expanded ? { expanded: true } : {}), ...(o.settled ? { settled: true } : {}) }));
+}
+
 /** 폴링할 때마다 한 걸음씩 — 읽는 중 45% → 90% → (100% 머묾) → 완료 (모션 캡처용) */
 function scanProgress() {
   let n = 0;
   return http.get("/api/scan/status", () => {
     n += 1;
     if (n <= 2) return HttpResponse.json({ phase: "running", percent: n === 1 ? 45 : 90, found: n * 3, done: n * 16, total: 42 });
-    return HttpResponse.json({ phase: "done", photos: 42, visits: 11, places: 7, ids: ["v1", "v2", "v5", "v6", "v9", "v3", "v4", "v7", "v8", "v10", "v11"], needsCheck: 1 });
+    return HttpResponse.json({ phase: "done", photos: 42, visits: 11, places: 7, ids: ["v1", "v2", "v5", "v6", "v9", "v3", "v4", "v7", "v8", "v10", "v11"], needsCheck: 1, seed: "loading-to-done" });
   });
 }
 
@@ -341,11 +347,20 @@ export const scenarios = {
     loading: [http.get("/api/scan/status", () => HttpResponse.json({ phase: "running", percent: 64, found: 7, done: 27, total: 42 }))],
     // 모션 재캡처용(계약 상태 아님) — 읽는 중이 차오르다 완료로 이어진다: 45% → 90% → 완료
     "loading-to-done": [scanProgress()],
-    // 식당 수 = 예시 기록에서 방문이 있는 식당 수(7곳 — 방문 없는 카페 제외)
-    // 이번 정리로 만든 방문 id 목록과 그 가운데 식당 빈 방문 수를 함께 내린다 — 결과 화면이 이것으로 썸네일 띠 · 확인 필요 줄을 그린다
-    done: [http.get("/api/scan/status", () => HttpResponse.json({ phase: "done", photos: 42, visits: 11, places: 7, ids: ["v1", "v2", "v5", "v6", "v9", "v3", "v4", "v7", "v8", "v10", "v11"], needsCheck: 1 }))],
-    // 이 브라우저의 첫 기록이 스캔으로 생긴 경우 — 저장 위치 안내 한 줄이 선다
-    "done-first-saved": [http.get("/api/scan/status", () => HttpResponse.json({ phase: "done", photos: 9, visits: 3, places: 3, firstSaved: true, ids: ["v9", "v6", "v5"], needsCheck: 0 }))],
+    // 정리 끝(done 계열) — 이번 정리로 만든 방문 id 목록(최근 날짜 순은 화면이 정한다)을 내리고, 화면이 지금 기록에서 카드 · 숫자 · 「다시 간 식당」을 다시 읽는다.
+    // seed = 같은 정리인지 가르는 이름(탭 세션 저장소 열쇠) · settled = 연출을 이미 마친 모양으로 시작 · expanded = 「모두 보기」를 펼친 모양
+    // done: 방문 11건 · 다시 간 식당 3곳(을지면옥 · 수제비 · 들기름막국수) · 식당 미정 1건 · 사진 없는 방문 4건
+    done: [doneStatus("done", { photos: 42, ids: DONE_IDS })],
+    // 이 브라우저의 첫 기록이 스캔으로 생긴 경우 — 저장 위치 안내 한 줄이 선다. 방문 3건 · 다시 간 0건 · 첫 기록 도장(합계 1)
+    "done-first-saved": [doneStatus("done-first-saved", { photos: 9, ids: ["v9", "v5", "v2"], firstSaved: true })],
+    // 첫 기록 + 같은 식당 2건(을지면옥 v7 · v8) — 도장이 가장 많이 설 수 있는 경우로 합계 1 (대표 도장만 · 「첫 기록」 도장 없음)
+    "done-first-saved-revisit": [doneStatus("done-first-saved-revisit", { photos: 7, ids: ["v9", "v7", "v8"], firstSaved: true })],
+    // 방문 1건 · 첫 방문 · 식당 정해짐 — 카드 1줄 · 도장 없음
+    "done-one": [doneStatus("done-one", { photos: 2, ids: ["v9"] })],
+    // 방문 3건 · 모두 그 식당의 첫 방문 — 도장 없음 · 「다시 간 식당」 줄 없음 · 사진 없는 방문 1건
+    "done-no-revisit": [doneStatus("done-no-revisit", { photos: 8, ids: ["v9", "v5", "v4"] })],
+    // done 과 같은 11건 · 「11건 모두 보기」를 펼친 뒤 모양 — 연출 없이 최종 모양
+    "done-expanded": [doneStatus("done-expanded", { photos: 42, ids: DONE_IDS, expanded: true, settled: true })],
     empty: [http.get("/api/scan/status", () => HttpResponse.json({ phase: "empty" }))],
   },
   home: {
@@ -572,6 +587,8 @@ export const scenarios = {
   map: {
     default: [ui("map", {}), http.get("/api/map/pins", () => HttpResponse.json(pinsFx()))],
     scattered: [ui("map", {}), http.get("/api/map/pins", () => HttpResponse.json(scatteredPins()))],
+    // 「모든 식당 보기」를 누른 뒤 — 흩어진 식당 그대로 지도 범위가 모두 보이게 맞춰진 모양(fitAll) · 「모든 식당 보기」 버튼은 서지 않는다 (26-8)
+    "all-shown": [ui("map", {}), http.get("/api/map/pins", () => HttpResponse.json({ ...scatteredPins(), fitAll: true }))],
     "locate-denied": [ui("map", {}), locationProbe("denied")],
     "locate-unsupported": [ui("map", {}), locationProbe("unsupported")],
     "locate-out-of-range": [ui("map", {}), locationProbe("far")],

@@ -78,11 +78,15 @@
         "nav-title": "고른 사진 정리",
         "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
         "result-detail": "식당 {places}곳",
-        "thumb-more": "+{n}",
         "few-hint": "기록함에서 사진이나 영수증으로 다음 기록을 이어서 남길 수 있어요",
         "go-home": "기록함 보기",
-        "needs-check-line": "식당 미정 {n}건은 기록함에서 정할 수 있어요",
-        "done-illustration-alt": "도장이 찍힌 펼친 책 그림"
+        "needs-check-line": "식당 미정 {n}건은 카드나 기록함에서 정할 수 있어요",
+        "done-illustration-alt": "도장이 찍힌 펼친 책 그림",
+        "revisit-line": "다시 간 식당 {n}곳",
+        "show-all-found": "{n}건 모두 보기",
+        "expanded-announce": "{n}건을 모두 펼쳤어요",
+        "open-found-visit": "{date} {place} 방문 열기",
+        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기"
       },
       "empty": {
         "nav-title": "고른 사진 정리",
@@ -96,11 +100,55 @@
         "nav-title": "고른 사진 정리",
         "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
         "result-detail": "식당 {places}곳",
-        "thumb-more": "+{n}",
         "few-hint": "기록함에서 사진이나 영수증으로 다음 기록을 이어서 남길 수 있어요",
         "go-home": "기록함 보기",
         "first-save-note": "기록은 이 기기에만 저장돼요",
-        "needs-check-line": "식당 미정 {n}건은 기록함에서 정할 수 있어요",
+        "needs-check-line": "식당 미정 {n}건은 카드나 기록함에서 정할 수 있어요",
+        "done-illustration-alt": "도장이 찍힌 펼친 책 그림",
+        "export-from-note": "기록 내보내기",
+        "open-found-visit": "{date} {place} 방문 열기",
+        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기"
+      },
+      "done-one": {
+        "nav-title": "고른 사진 정리",
+        "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
+        "result-detail": "식당 {places}곳",
+        "go-home": "기록함 보기",
+        "open-found-visit": "{date} {place} 방문 열기",
+        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기",
+        "few-hint": "기록함에서 사진이나 영수증으로 다음 기록을 이어서 남길 수 있어요",
+        "done-illustration-alt": "펼친 책 그림"
+      },
+      "done-no-revisit": {
+        "nav-title": "고른 사진 정리",
+        "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
+        "result-detail": "식당 {places}곳",
+        "go-home": "기록함 보기",
+        "open-found-visit": "{date} {place} 방문 열기",
+        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기",
+        "few-hint": "기록함에서 사진이나 영수증으로 다음 기록을 이어서 남길 수 있어요",
+        "done-illustration-alt": "펼친 책 그림"
+      },
+      "done-expanded": {
+        "nav-title": "고른 사진 정리",
+        "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
+        "result-detail": "식당 {places}곳",
+        "go-home": "기록함 보기",
+        "open-found-visit": "{date} {place} 방문 열기",
+        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기",
+        "revisit-line": "다시 간 식당 {n}곳",
+        "needs-check-line": "식당 미정 {n}건은 카드나 기록함에서 정할 수 있어요",
+        "done-illustration-alt": "도장이 찍힌 펼친 책 그림"
+      },
+      "done-first-saved-revisit": {
+        "nav-title": "고른 사진 정리",
+        "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
+        "result-detail": "식당 {places}곳",
+        "go-home": "기록함 보기",
+        "open-found-visit": "{date} {place} 방문 열기",
+        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기",
+        "revisit-line": "다시 간 식당 {n}곳",
+        "first-save-note": "기록은 이 기기에만 저장돼요",
         "done-illustration-alt": "도장이 찍힌 펼친 책 그림",
         "export-from-note": "기록 내보내기"
       }
@@ -1008,7 +1056,7 @@
         "delete-all-confirm-title": "기록을 모두 지울까요?",
         "delete-all-confirm-summary": "이 기기의 로그인 전 기록 {visits}건이 지워져요. 되돌릴 수 없어요",
         "delete-detail-toggle": "자세히",
-        "delete-all-confirm-body": "방문 {visits}건과 사진 {photos}장이 이 기기에서 지워져요",
+        "delete-all-confirm-body": "방문 {visits}건과 사진 {photos}장",
         "delete-all-next": "계속 지우기",
         "delete-all-cancel": "취소",
         "delete-all-final-title": "정말 모두 지울까요?",
@@ -1046,7 +1094,7 @@
         "export-scope-note": "이 기기의 로그인 전 기록 {n}건을 내보내요",
         "export-scope-note-zero": "내보낼 로그인 전 기록이 아직 없어요",
         "delete-all-confirm-kept-hidden": "로그아웃해 둔 계정의 기록은 이 기기에 그대로 남아요",
-        "delete-all-confirm-undo": "되돌릴 수 없어요"
+        "delete-all-confirm-undo": "지우기 전에 파일로 내보내 둔 기록만 남아요"
       },
       "signed-in": {
         "account-name": "{nickname}",
@@ -1059,7 +1107,7 @@
         "delete-account-button": "계정 지우기",
         "logout-title": "로그아웃할까요?",
         "logout-gone": "없어요. 이 기기에서 계정 기록이 보이지 않을 뿐이에요",
-        "logout-kept": "계정의 기록 · 이 기기의 사진",
+        "logout-kept": "계정의 기록과 이 기기의 사진은 그대로예요",
         "logout-kept-unsent": "올리지 못한 기록 {n}건",
         "logout-undo": "계정이 그대로라면 같은 계정으로 다시 로그인할 때 이어서 볼 수 있어요",
         "logout-after-note": "로그아웃하면 기록함에 로그인 전 기록만 보여요",
@@ -1077,7 +1125,7 @@
         "logout-erase-done-toast": "이 기기의 기록도 지웠어요",
         "delete-account-confirm-title": "계정을 지울까요?",
         "delete-account-confirm-gone": "계정과 계정에 보관한 모든 기록 · 이 기기에 있는 계정 기록과 사진",
-        "delete-account-confirm-kept": "이 기기의 로그인 전 기록 · 로그아웃해 둔 다른 계정의 기록",
+        "delete-account-confirm-kept": "이 기기의 로그인 전 기록은 그대로예요. 로그아웃해 둔 다른 계정의 기록도 그대로예요",
         "delete-account-confirm-kept-other-device": "다른 기기에 남은 기록은 그 기기에서 지워야 해요",
         "delete-account-confirm-undo": "되돌릴 수 없어요. 바로 완전히 지워지고, 다시 가입해도 빈 계정이에요",
         "delete-account-next": "계속 지우기",
@@ -1088,11 +1136,12 @@
         "export-before-delete-account": "먼저 기록 내보내기",
         "delete-account-done-toast": "계정과 기록을 지웠어요",
         "delete-all-confirm-signed-in-title": "계정의 기록을 모두 지울까요?",
-        "delete-all-confirm-signed-in-summary": "계정의 기록 {visits}건이 다른 기기에서도 사라져요. 되돌릴 수 없어요",
+        "delete-all-confirm-signed-in-summary": "다른 기기에서도 기록 {visits}건이 사라져요. 되돌릴 수 없어요",
         "delete-detail-toggle": "자세히",
-        "delete-all-confirm-signed-in-gone": "계정에 보관한 방문 {visits}건과 이 기기의 사진 {photos}장 · 다른 기기에서도 사라져요",
-        "delete-all-confirm-signed-in-kept": "계정과 로그인 · 계정까지 지우려면 ‘계정 지우기’를 눌러 주세요",
-        "delete-all-confirm-signed-in-undo": "되돌릴 수 없어요",
+        "delete-all-confirm-signed-in-gone": "계정에 보관한 방문 {visits}건과 이 기기의 사진 {photos}장",
+        "delete-all-confirm-signed-in-kept": "계정과 로그인은 그대로예요",
+        "delete-all-confirm-signed-in-kept-next": "계정까지 지우려면 ‘계정 지우기’를 눌러 주세요",
+        "delete-all-confirm-signed-in-undo": "사진은 이 기기에만 있어서 지우면 돌아오지 않아요",
         "delete-all-final-signed-in-title": "정말 계정의 기록을 모두 지울까요?",
         "delete-all-final-signed-in-body": "되돌릴 수 없어요. 계정에 보관한 기록과 이 기기에 있는 계정 기록이 비워져요",
         "delete-all-final-signed-in-action": "기록 지우기",
@@ -1124,11 +1173,11 @@
         "export-deleted-scope-note": "지워진 계정의 기록만 담아요. ‘기록 내보내기’에는 담기지 않아요",
         "erase-deleted-button": "이 기기에서 지우기",
         "erase-deleted-confirm-title": "이 기기에서 지울까요?",
-        "erase-deleted-confirm-summary": "지워진 계정의 기록 {n}건이 이 기기에서 지워져요. 되돌릴 수 없어요",
+        "erase-deleted-confirm-summary": "지워진 계정의 기록 {n}건이 사라져요. 되돌릴 수 없어요",
         "delete-detail-toggle": "자세히",
-        "erase-deleted-confirm-gone": "지워진 계정의 기록 {n}건과 사진 · 이 기기에서 지워져요",
-        "erase-deleted-confirm-kept": "이 기기의 로그인 전 기록 · 로그아웃해 둔 다른 계정의 기록",
-        "erase-deleted-confirm-undo": "되돌릴 수 없어요. 계정이 이미 없어서 이 기기의 기록이 마지막이에요",
+        "erase-deleted-confirm-gone": "그 기록에 딸린 사진도 함께 지워져요",
+        "erase-deleted-confirm-kept": "이 기기의 로그인 전 기록은 그대로예요. 로그아웃해 둔 다른 계정의 기록도 그대로예요",
+        "erase-deleted-confirm-undo": "계정이 이미 없어서 이 기기의 기록이 마지막이에요",
         "erase-deleted-next": "계속 지우기",
         "erase-deleted-cancel": "취소",
         "erase-deleted-final-title": "정말 지울까요?",
@@ -1251,6 +1300,11 @@
         "current-location-button": "현재 위치",
         "unplaced-line": "지도에 없는 식당 {n}곳 보기",
         "all-unplaced-reason": "식당 위치를 몰라 지도에 핀을 꽂지 못했어요"
+      },
+      "all-shown": {
+        "back-button": "뒤로 가기",
+        "current-location-button": "현재 위치",
+        "unplaced-line": "지도에 없는 식당 {n}곳"
       }
     },
     "revisit-notification": {
@@ -1670,7 +1724,8 @@
       "kept": "남는 것",
       "undo": "되돌릴 수 있나"
     },
-    "format.date-full": "{year}년 {month}월 {day}일"
+    "format.date-full": "{year}년 {month}월 {day}일",
+    "clear-query": "검색어 지우기"
   },
   "notes": {
     "onboarding.default.intro-title": "writing:원칙1 · 질문형 제목을 공감 문장으로 (O-01) · 해요체, 마침표 없음",
@@ -1796,7 +1851,7 @@
     "onboarding.permission-denied.open-photo-settings": "Q-052 · 앱 기준 · 웹에서 닿지 않음 · 권한 다시 켜는 길",
     "scan.default.nav-title": "Q-032 · 웹은 고른 사진만 읽어서 안 되는 기능 이름(사진첩 정리)과 겹치지 않게 지금 하는 일로 · 5개 상태 공통",
     "scan.loading.scan-progress-label": "Q-055 · %가 무엇의 비율인지 장 수로 보충 · 값은 코드가 채움",
-    "scan.done.needs-check-line": "Q-042 · 사실만, 독촉 없음 (design-rules 13-12) · 용어 사전 「식당 미정」 (W-01)",
+    "scan.done.needs-check-line": "writing:원칙9 · 카드와 기록함 두 길에서 정할 수 있다는 뜻 · pc-204",
     "scan.done-first-saved.export-from-note": "Q-056 · 방문 상세 첫 저장과 같은 상자 안 링크",
     "home.needs-check.unmatched-clue": "Q-057 · 두 행을 가르는 단서(시각 · 사진 장수) · 값은 코드가 채움 · 행 배지는 이 보기에서 뺌(Q-030)",
     "home.error.error-banner-body": "Q-006 · writing:원칙9 · 잃는 것 + 할 일 · 두 문장 사이 마침표",
@@ -1940,8 +1995,7 @@
     "common.save-blocked-help": "writing:원칙9 · home.error.error-banner-help 와 같은 말 (common 판)",
     "common.app-soon.title-login": "user-decision 2026-11-08 · 로그인 안내 창 제목 — 공용 title 「앱 출시 준비중이에요」 대신 로그인 창만 이 키(코드) · 준비중 붙여 씀(용어 사전)",
     "visit-detail.unmatched-first-saved.first-save-title": "rv-q67 · first-saved 와 같은 말 — 식당이 없어도 방문을 남긴 사실은 같다 · writing:원칙6",
-    "scan.done.thumb-more": "rv-q03 · 썸네일 띠에 보이지 않는 나머지 방문 수({n}) · 코드: 4칸 + 이 칸",
-    "scan.done-first-saved.thumb-more": "rv-q03 · 썸네일 띠에 보이지 않는 나머지 방문 수({n}) · 코드: 4칸 + 이 칸",
+    "scan.done.expanded-announce": "qc-03 · writing:원칙1 · 화면 읽기 프로그램에 읽어 주는 알림(aria-live polite) · 「n건 모두 보기」를 눌러 펼칠 때 한 번만 · 마침표 없음",
     "map.default.location-denied-body-blocked": "W-04 · 누를 곳 중심",
     "register-confirm.default.change-place-title": "rv-q77 · 식당 바꾸기 길 머리 · 더 보기 항목 「식당 바꾸기」와 같은 이름 · 식당 정하기 길은 nav-title",
     "register-confirm.default.current-place-badge": "rv-q77 · 지금 식당 줄 배지 · 용어 「식당」",
@@ -2299,13 +2353,22 @@
     "map.loading.map-loading": "M-05 · 뼈대 모양이 바뀌어도 기다리는 일(지도를 그리는 중)은 그대로라 문구 변경 없음 · 뼈대는 장식이라 화면 읽기에는 이 한 줄만",
     "settings.default.delete-all-confirm-summary": "pc-188 · U-08 · 접힌 한 줄: 이 기기의 로그인 전 기록이 지워짐 + 되돌릴 수 없음 · default 와 kept(로그아웃해 둔 계정 기록이 남는 모양) 같은 줄 — 「계정 기록은 남는다」는 펼침(delete-all-confirm-kept-hidden) · law:손실 회피 · 「이 기기의 로그인 전 기록」은 용어 사전 · 문장 사이 마침표 · 끝 없음",
     "settings.default.delete-detail-toggle": "pc-188 · 23-10 접힘 토글과 같은 말 「자세히」(privacy-detail-toggle 과 같은 이름) · 펼침 내용은 기존 frame 세 줄(delete-all-confirm-body · -kept-hidden · -undo)을 그대로 씀",
-    "settings.signed-in.delete-all-confirm-signed-in-summary": "pc-188 · pc-70 · 범위(다른 기기에서도)가 이 창을 따로 둔 까닭이라 접힌 줄에서 보임 + 되돌릴 수 없음 · 「계정의 기록」 용어 · law:손실 회피 · 펼침은 -gone · -kept · -undo",
+    "settings.signed-in.delete-all-confirm-signed-in-summary": "writing:원칙5 · qd-03 · 첫 문장 20자 안팎으로 줄여 360 폭 두 줄 안 · 다른 기기 사실은 첫 문장에 둠",
     "settings.signed-in.delete-detail-toggle": "pc-188 · default 와 같은 말(상태마다 키를 따로 둠)",
-    "settings.account-deleted.erase-deleted-confirm-summary": "pc-188 · 접힌 한 줄: 지워진 계정의 기록이 이 기기에서 지워짐 + 되돌릴 수 없음 · 용어 사전 「지워진 계정의 기록」 · 펼침은 -gone · -kept · -undo",
+    "settings.account-deleted.erase-deleted-confirm-summary": "writing:원칙5 · qd-03 · 「이 기기에서」는 제목에 있어 줄임",
     "settings.account-deleted.delete-detail-toggle": "pc-188 · default 와 같은 말(상태마다 키를 따로 둠)",
     "settings.default.export-data": "pc-186 · U-08 · 일반 목록 줄 export-row 의 제목으로 그대로 씀(값 변경 없음 · 용어 사전 「기록 내보내기」) · 범위 안내 export-scope-note 를 줄 설명으로 둘지는 rules 몫",
     "settings.default.export-data-body": "pc-186 · export-row 의 설명 한 줄로 그대로 씀(값 변경 없음) · 360 한 줄(14자)",
     "common.photo.none-label": "pc-192 · D-02 · 사진 없음 칸 no-photo-tile 의 화면 읽기 이름만 — 설명 글은 보이지 않음(원래 없음 · 다른 기기라 못 불러옴이 같은 칸이므로 이유를 단정하지 않음) · 이유는 방문 상세 photo-unavailable-note 한 곳 · usability:일반화 가능성 · 옛 「사진을 불러올 수 없어요」 · 「그림을 불러올 수 없어요」 키 삭제",
-    "common.nth.ordinal": "pc-191 · D-01 · 이름 옆 도장 글은 키를 새로 만들지 않고 common.nth.ordinal 「{n}번째」(2번째부터) · common.nth.first 「처음」(첫 방문)을 쓴다 — 홈 목록과 같은 도장 · 같은 글(writing:원칙6) · 옛 nth-badge 「{n}번째 방문」 · nth-first 「첫 방문」 키는 삭제"
+    "common.nth.ordinal": "pc-191 · D-01 · 이름 옆 도장 글은 키를 새로 만들지 않고 common.nth.ordinal 「{n}번째」(2번째부터) · common.nth.first 「처음」(첫 방문)을 쓴다 — 홈 목록과 같은 도장 · 같은 글(writing:원칙6) · 옛 nth-badge 「{n}번째 방문」 · nth-first 「첫 방문」 키는 삭제",
+    "scan.done.revisit-line": "prd · 대표 도장 옆 글자 · 도장은 n번째가 아니라 정리 대표 · pc-197",
+    "scan.done.show-all-found": "writing:원칙1 · 눌러서 같은 화면에서 펼쳐지는 것을 건수로 알림",
+    "scan.done.open-found-visit": "writing:원칙6 · 카드 접근성 이름 · 날짜+식당+행동 · 식당 미정은 별도 키",
+    "scan.done.found-card-ordinal": "카드 글자 「n번째」는 common.nth.ordinal 재사용 (새 키 없음) · 식당 미정 카드 이름은 common.unmatched.title 재사용",
+    "map.all-shown.*": "scattered 와 같은 식당 · 키 같음 · show-all-places 없음",
+    "settings.default.delete-all-confirm-undo": "writing:원칙5 · qd-04 · 요약의 「되돌릴 수 없어요」를 되풀이하지 않고 남는 방법만",
+    "settings.signed-in.delete-all-confirm-signed-in-undo": "writing:원칙5 · qd-04 · 요약과 겹치지 않는 사실(사진은 기기에만)",
+    "settings.account-deleted.erase-deleted-confirm-undo": "writing:원칙5 · qd-04 · 요약과 겹치는 앞 문장을 빼고 새 사실만",
+    "common.clear-query": "writing:원칙6 · qd-05 · 검색 칸 ✕ 접근성 이름 공통 키 (ClearableField 연결은 prototype-builder)"
   }
 }

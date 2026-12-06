@@ -387,6 +387,53 @@
               "source": "ui-detail:A"
             }
           }
+        },
+        "FoundVisitCard": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          },
+          "hierarchy": {
+            "1": {
+              "slot": "place",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "2": {
+              "slot": "date",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "nth",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "placeToDate": {
+              "value": "--seed-dimension-x1",
+              "source": "ui-detail:B"
+            },
+            "nthGap": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            },
+            "rowPadY": {
+              "value": "--seed-dimension-x2",
+              "source": "ui-detail:B"
+            }
+          }
+        },
+        "Box": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
         }
       },
       "uncataloged": [
@@ -397,29 +444,41 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (qa-ov 반송 · design-rules 24-8)"
+        },
+        {
+          "decision": "「다시 간 식당 n곳」 줄 자리 — 결과 머리 묶음 끝줄(계약 순서)",
+          "value": "t5Bold --seed-color-fg-neutral · 위 --seed-dimension-x3 · 왼쪽 정렬",
+          "reason": "그림 도장 바로 곁이 아니라 제목 · 상세 아래다. 카탈로그에 도장 설명 글자 자리가 없다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 묶음 C · design-rules 26)"
+        },
+        {
+          "decision": "카드 「n번째」 글자 t4Bold 먹",
+          "value": "--seed-color-fg-neutral · 오른쪽 열 가운데",
+          "reason": "이력 줄 nthAsText(t3Bold muted)보다 한 단계 큼 — 카드에서는 이것이 다시 간을 말하는 유일한 표시",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 묶음 C · design-rules 26)"
+        },
+        {
+          "decision": "방문 쿵 · 대표 쿵 값",
+          "value": "대표 1.25배 · x2 · d5 · 번짐 1 / 방문 1.1배 · x1 · d3 · 번짐 0 · 대표 시작 = 카드 올라옴 끝 + d2",
+          "reason": "연달아 열 때 인상이 옅어지지 않게 방문 쿵을 약 40% 무게로. 6장에 이 크기 비 기준 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 묶음 C · design-rules 26)"
+        },
+        {
+          "decision": "정리 끝 그림 칸 높이",
+          "value": "calc(--seed-dimension-x16 * 2.5) · 최소 calc(--seed-dimension-x16 * 2)",
+          "reason": "360×800 첫 화면에 카드 2줄이 들게 하는 값. 카탈로그에 그림 칸 높이 수치 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 묶음 C · design-rules 26)"
         }
       ],
       "rhythm": {
-        "foundStripThumb": {
-          "value": "--seed-dimension-x14",
-          "source": "ui-detail:B"
-        },
-        "foundStripGap": {
-          "value": "--seed-dimension-x2",
-          "source": "ui-detail:B"
-        },
-        "summaryToStrip": {
-          "value": "--seed-dimension-x3",
-          "source": "ui-detail:B"
-        },
-        "stripToNeedsCheckLine": {
-          "value": "--seed-dimension-x3",
-          "source": "ui-detail:B"
-        },
-        "stripRadius": {
-          "value": "--seed-radius-r2",
-          "source": "ds-spec"
-        },
         "noDottedEmptyCell": {
           "value": "점선 칸 없음 — 사진 없는 방문은 그릇 칸",
           "source": "ui-detail:H"
@@ -437,12 +496,68 @@
           "source": "ui-detail:C"
         },
         "primaryButtonPosition": {
-          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (모든 단독 주 행동 같은 자리, 설정만 예외)",
+          "value": "하단 고정 바 안 — 화면 아래 --seed-dimension-spacing-y-screen-bottom 위, 전폭 (scan.default 포함 · 26-6)",
           "source": "ui-detail:F"
         },
         "defaultStepsSameAsOnboarding": {
           "value": "scan-steps 는 온보딩 onboarding-steps 와 같은 부품 · 같은 간격(번호 원 ↔ 글 --seed-dimension-x3 · 항목 사이 --seed-dimension-x3) · 그림은 같은 사진 묶음(compact)",
           "source": "ui-detail:D"
+        },
+        "stampTotal": {
+          "value": "정리 끝 화면 도장 합계 1 이하 — 대표 도장(글자 없는 인장) 하나, 카드 도장 없음",
+          "source": "ui-detail:H"
+        },
+        "heroHeight": {
+          "value": "calc(--seed-dimension-x16 * 2.5) · 최소 calc(--seed-dimension-x16 * 2)",
+          "source": "ui-detail:D"
+        },
+        "heroToTitle": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:B"
+        },
+        "titleToDetail": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "detailToRevisit": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:B"
+        },
+        "headToList": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "cardDivider": {
+          "value": "--seed-color-stroke-neutral-muted 1px · 카드 사이에만",
+          "source": "ui-detail:C"
+        },
+        "listToShowAll": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:B"
+        },
+        "defaultAllRowAbove": {
+          "value": "scan-steps 아래 --seed-dimension-x6 → 구분선 → --seed-dimension-x3 → scan-all-button",
+          "source": "ui-detail:C"
+        },
+        "defaultBodyBottomPad": {
+          "value": "하단 바 높이 + --seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "revisitCount": {
+          "value": "t5Bold --seed-color-fg-neutral · 왼쪽 정렬 · 눌리지 않음",
+          "source": "ui-detail:H"
+        },
+        "foundNth": {
+          "value": "t4Bold --seed-color-fg-neutral · 도장 아님 · 테두리 · 면 없음",
+          "source": "ui-detail:H"
+        },
+        "stampMotion": {
+          "value": "대표 쿵 d5 enter 1.25배 x2 번짐 1 / 방문 쿵 d3 enter 1.1배 x1 번짐 0",
+          "source": "llm-inferred"
+        },
+        "expandMotion": {
+          "value": "--seed-duration-d4 --seed-timing-function-enter (높이) · --seed-duration-d3 (투명도) · 줄 사라짐 --seed-duration-d2 --seed-timing-function-exit",
+          "source": "ds-spec"
         }
       }
     },
@@ -2429,8 +2544,8 @@
           "approvedAt": "2026-11-03"
         },
         {
-          "decision": "안내 묶음 ↔ 첫 구역 간격을 구역 사이(x12)보다 좁은 x8 로",
-          "value": "--seed-dimension-x8",
+          "decision": "안내 묶음 ↔ 첫 구역 간격을 구역 사이(x12)보다 좁은 x6 로 (qd-01 에서 x8 → x6)",
+          "value": "--seed-dimension-x6",
           "reason": "안내와 길(칩 · 식당 줄)을 한 덩어리로 읽히게(근접의 법칙). 카탈로그 C 는 구역 사이만 정한다",
           "source": "llm-inferred",
           "status": "pending",
@@ -2443,6 +2558,14 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "검색 빈 화면 위 여백 · 그림↔제목 줄임(qd-01)",
+          "value": "안내 묶음 위 --seed-dimension-x4 · 그림 ↔ 제목 --seed-dimension-x3",
+          "reason": "360×800 마지막 줄이 화면 아래를 23 넘는 것을 간격으로 푼다. 카탈로그 C 는 구역 사이만 정한다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 묶음 C · design-rules 26)"
         }
       ],
       "rhythm": {
@@ -2491,7 +2614,7 @@
           "source": "ui-detail:C"
         },
         "emptyMessageToFirstSection": {
-          "value": "--seed-dimension-x8",
+          "value": "--seed-dimension-x6",
           "source": "ui-detail:C"
         },
         "emptySectionBetween": {
@@ -2505,6 +2628,22 @@
         "emptySectionHeader": {
           "value": "t4Bold --seed-color-fg-neutral (안내 제목 t5Bold 보다 아래)",
           "source": "ui-detail:A"
+        },
+        "emptyTopPad": {
+          "value": "--seed-dimension-x4",
+          "source": "ui-detail:C"
+        },
+        "emptyImageToTitle": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:B"
+        },
+        "emptyChipRows": {
+          "value": "최대 2줄 · 칩 한 줄 nowrap · 최대 폭 = 구역 폭",
+          "source": "ui-detail:G"
+        },
+        "emptyFrequentName": {
+          "value": "두 줄까지 keep-all · 말줄임",
+          "source": "ui-detail:G"
         }
       }
     },
@@ -3081,6 +3220,30 @@
         "deleteDetailToggleHeight": {
           "value": "--seed-dimension-x12",
           "source": "ui-detail:C"
+        },
+        "detailToggleHit": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:F"
+        },
+        "detailToggleChevron": {
+          "value": "--seed-dimension-x4 · --seed-color-fg-neutral-subtle · 글↔chevron --seed-dimension-x1",
+          "source": "ds-spec"
+        },
+        "detailTextTop": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "detailSentenceGap": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:B"
+        },
+        "detailToExportBefore": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:B"
+        },
+        "detailText": {
+          "value": "t3Regular --seed-color-fg-neutral (결과 한 줄 t4Regular 보다 작음)",
+          "source": "ui-detail:A"
         }
       }
     },
@@ -3361,6 +3524,14 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "지도 로딩 도는 표시 판 · 흐린 핀 ③ 이동",
+          "value": "판 --seed-color-bg-neutral-weak · 핀 ③ (0.47, 0.33)",
+          "reason": "도는 표시와 흐린 핀 겹침 해소(qd-02). 카탈로그에 로딩 겹침 수치 없음",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 묶음 C · design-rules 26)"
         }
       ],
       "rhythm": {
@@ -3487,6 +3658,22 @@
         "pinTagGapToPin": {
           "value": "--seed-dimension-x1",
           "source": "custom-spec"
+        },
+        "allShownRange": {
+          "value": "핀 있는 식당 전부 보이게 · 여백 위 --seed-dimension-x16 · 왼 --seed-dimension-x12 · 오 --seed-dimension-x16 · 아래 --seed-dimension-x16 (19-1)",
+          "source": "ds-spec"
+        },
+        "allShownNoButton": {
+          "value": "show-all-places 없음 · current-location-button · unplaced-bar 자리 불변",
+          "source": "ui-detail:F"
+        },
+        "loadingSpinnerBox": {
+          "value": "map-loading + loading-text 경계 + --seed-dimension-x4 · 뒤 판 --seed-color-bg-neutral-weak · 모서리 --seed-radius-r2 · 핀 자리와 겹침 0",
+          "source": "ui-detail:M"
+        },
+        "loadingPin3": {
+          "value": "(0.47, 0.33)",
+          "source": "llm-inferred"
         }
       }
     },

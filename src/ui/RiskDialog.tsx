@@ -10,7 +10,8 @@ import { dismissResultToast } from "./ResultToast.tsx";
  *  부품은 SEED ContentDialog(설치본에 AlertDialog 는 없다). 틀 · 한 줄 더 · 체크 · 경고는 모두 Body(스크롤) 안이고 Header · Footer 는 고정이다 */
 export type FrameRow = { kind: "gone" | "kept" | "undo"; value: string | string[]; testId: string; bold?: boolean };
 
-export function RiskFrame({ rows, compact = false }: { rows: FrameRow[]; compact?: boolean }) {
+/** small — 확인 창 「자세히」 펼침 안(26-11): 값 글자 t3Regular · 결과 한 줄(t4Regular)보다 한 단계 작게 */
+export function RiskFrame({ rows, compact = false, small = false }: { rows: FrameRow[]; compact?: boolean; small?: boolean }) {
   return (
     <div className={`risk-frame${compact ? " risk-frame--compact" : ""}`}>
       {rows.map((r) => (
@@ -18,7 +19,7 @@ export function RiskFrame({ rows, compact = false }: { rows: FrameRow[]; compact
           <Text textStyle="t3Bold" color="fg.neutralMuted" className="risk-frame__label">
             {t(`common.frame.${r.kind}`)}
           </Text>
-          <Text textStyle={r.bold ? "t4Bold" : "t4Regular"} color="fg.neutral" className="copy risk-frame__value">
+          <Text textStyle={r.bold ? "t4Bold" : small ? "t3Regular" : "t4Regular"} color="fg.neutral" className="copy risk-frame__value">
             {(Array.isArray(r.value) ? r.value : [r.value]).map((v, i) => (
               <span key={i} className="risk-frame__line">
                 <Sentences text={v} />

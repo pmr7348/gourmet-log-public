@@ -23,7 +23,8 @@ import { mapReturn } from "./mapReturn.ts";
 
 type Pin = MapPin & { last: VisitView };
 type Unplaced = { id: string; name: string; visits: number };
-type Body = { pins: Pin[]; unplaced?: Unplaced[] };
+/** fitAll — 지도 범위가 핀 모두가 보이게 이미 맞춰진 모양으로 연다(흩어졌어도 가장 최근 식당 주변으로 좁히지 않는다 · 26-8) */
+type Body = { pins: Pin[]; unplaced?: Unplaced[]; fitAll?: boolean };
 type HereInfo = { source?: "browser"; permission?: string; lat?: number; lng?: number; delayMs?: number; fail?: boolean };
 const k = "screens.map";
 const btn = { width: "100%", borderRadius: "var(--seed-radius-r1)" } as const;
@@ -181,21 +182,21 @@ export default function MapScreen() {
       </Frame>
     );
 
-  return <Ready key={reload} pins={pins} unplaced={unplaced} pinParam={pinParam} onSdkFail={setSdkFail} />;
+  return <Ready key={reload} pins={pins} unplaced={unplaced} pinParam={pinParam} fitAll={Boolean(body?.fitAll)} onSdkFail={setSdkFail} />;
 }
 
 /** 식당이 있다 — 지도 + (좌표 없는 식당이 있으면) 하단 줄. 처음 범위는 한 번만 정한다 */
-function Ready({ pins, unplaced, pinParam, onSdkFail }: { pins: Pin[]; unplaced: Unplaced[]; pinParam: string | null; onSdkFail: (c: SdkCause) => void }) {
+function Ready({ pins, unplaced, pinParam, fitAll, onSdkFail }: { pins: Pin[]; unplaced: Unplaced[]; pinParam: string | null; fitAll: boolean; onSdkFail: (c: SdkCause) => void }) {
   const canvas = useRef<MapHandle>(null);
   const allUnplaced = pins.length === 0;
-  const ns = allUnplaced ? "all-unplaced" : "default";
+  const ns = allUnplaced ? "all-unplaced" : fitAll ? "all-shown" : "default";
   // 처음 범위: 「지도에서 보기」로 왔으면 그 핀 가까이 · 식당 바꾸기로 돌아왔으면 옮긴 식당 · 아니면 핀 모두 · 핀이 없으면 서울 시청 (19-1)
   const first = useRef<{ start: MapStart; focus: string | null; reopen: boolean; target: string | null } | null>(null);
   if (first.current === null) {
     const wanted = pinParam ?? mapReturn.focusId;
     const found = wanted && pins.some((p) => p.id === wanted) ? wanted : null;
     first.current = {
-      start: found ? { kind: "focus", id: found } : allUnplaced ? { kind: "center", lat: SEOUL_HALL.lat, lng: SEOUL_HALL.lng, level: SEOUL_HALL.level } : { kind: "fit", recentId: recentPinId(pins) },
+      start: found ? { kind: "focus", id: found } : allUnplaced ? { kind: "center", lat: SEOUL_HALL.lat, lng: SEOUL_HALL.lng, level: SEOUL_HALL.level } : { kind: "fit", recentId: fitAll ? undefined : recentPinId(pins) },
       focus: pinParam && found === pinParam ? pinParam : null,
       reopen: mapReturn.reopenUnplaced && lastNavKind() !== "push",
       target: !pinParam && found && found === mapReturn.focusId ? found : null,

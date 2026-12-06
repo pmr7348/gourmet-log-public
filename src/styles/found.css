@@ -1,0 +1,220 @@
+/* 사진첩 정리 끝 화면 (design-rules 26절) — 찾은 방문 카드 목록 · 펼침 · 대표 도장 */
+
+/* ── 26-2 찾은 방문 카드 목록 ─────────────────────────────── */
+.found-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.found-item {
+  /* 구분선은 카드 사이에만 — 맨 위 카드에는 없다 */
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.found-list > .found-item:first-child {
+  border-top: 0;
+}
+.found-more > .found-list > .found-item:first-child {
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.found-card {
+  display: grid;
+  grid-template-columns: var(--seed-dimension-x12) minmax(0, 1fr);
+  column-gap: var(--seed-dimension-x3);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--seed-dimension-x16);
+  padding-block: var(--seed-dimension-x2);
+  padding-inline: 0;
+}
+.found-card[data-has-nth] {
+  grid-template-columns: var(--seed-dimension-x12) minmax(0, 1fr) auto;
+}
+.found-card__photo {
+  display: block;
+  width: var(--seed-dimension-x12);
+  height: var(--seed-dimension-x12);
+}
+.found-card__name {
+  text-wrap: balance;
+}
+.found-card:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+.found-card {
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.found-card:active {
+  transition-duration: var(--seed-duration-d1);
+  transition-timing-function: var(--seed-timing-function-enter);
+}
+
+/* ── 26-4 ② 카드 올라옴 — 카드 i 시작 = i × d1 (상한 4), 카드 하나 d3 */
+.found-list--rise > .found-item {
+  animation: mo-rise-in var(--seed-duration-d3) var(--seed-timing-function-enter) backwards;
+}
+.found-list--rise > .found-item:nth-child(2) { animation-delay: var(--seed-duration-d1); }
+.found-list--rise > .found-item:nth-child(3) { animation-delay: calc(var(--seed-duration-d1) * 2); }
+.found-list--rise > .found-item:nth-child(4) { animation-delay: calc(var(--seed-duration-d1) * 3); }
+.found-list--rise > .found-item:nth-child(n + 5) { animation-delay: calc(var(--seed-duration-d1) * 4); }
+
+/* ── 26-3 「n건 모두 보기」 제자리 펼침 — 높이 0 → 자기 높이 d4 enter · 안 글 투명도 d3 */
+.found-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  list-style: none;
+}
+.found-more[data-open] {
+  grid-template-rows: 1fr;
+}
+.found-more > .found-list {
+  min-height: 0;
+  overflow: hidden;
+}
+.found-more--anim {
+  transition: grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+.found-more > .found-list > .found-item {
+  opacity: 0;
+}
+.found-more[data-open] > .found-list > .found-item {
+  opacity: 1;
+}
+.found-more--anim > .found-list > .found-item {
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+/* 펼쳐지는 동안 안 카드는 눌림 · 초점을 받지 않게 하고 싶지만 높이 0 인 채로는 누를 수 없다 */
+.found-more:not([data-open]) {
+  visibility: hidden;
+}
+.found-more[data-open] {
+  visibility: visible;
+}
+
+/* 이 줄(「n건 모두 보기」)은 투명도 d2 로 사라지며 높이도 d4 로 닫힌다 */
+.found-all-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-top: var(--seed-dimension-x3);
+}
+.found-all-wrap > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.found-all-wrap--closing {
+  grid-template-rows: 0fr;
+  padding-top: 0;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--seed-duration-d4) var(--seed-timing-function-enter),
+    padding-top var(--seed-duration-d4) var(--seed-timing-function-enter),
+    opacity var(--seed-duration-d2) var(--seed-timing-function-exit);
+}
+
+/* ── 26-1 · 26-4 ③ 그림 칸과 대표 도장 ───────────────────── */
+.done-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(var(--seed-dimension-x16) * 2.5);
+  background: var(--seed-color-bg-neutral-weak);
+  border-radius: var(--seed-radius-r3);
+  overflow: hidden;
+}
+.done-art--tight {
+  height: calc(var(--seed-dimension-x16) * 2);
+}
+.done-art__book {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 240 / 180;
+}
+.done-art__book > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* 도장 자리 — 그림(240×180)의 오른쪽 쪽 (162, 98) · 지름 약 54/240 */
+.done-stamp {
+  position: absolute;
+  left: 67.5%;
+  top: 54.4%;
+  width: 22.5%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  pointer-events: none;
+}
+.done-stamp > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.done-stamp--kung {
+  animation: done-kung var(--seed-duration-d5) var(--seed-timing-function-enter) backwards;
+}
+.done-stamp--kung::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--seed-radius-full);
+  background: var(--op-brand-weak-pressed);
+  opacity: 0;
+  animation: done-bleed var(--seed-duration-d5) var(--seed-timing-function-enter) backwards;
+  animation-delay: inherit;
+}
+/* 위 x2 에서 1.25배로 내려와 1배로 찍힌다 (대표 쿵 — 6-12 첫 기록 도장과 같은 한 값) */
+@keyframes done-kung {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - var(--seed-dimension-x2))) rotate(-6deg) scale(1.25);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes done-bleed {
+  0% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+/* 첫 화면 안 머리 묶음 — 그림 → 제목 → 상세 → 다시 간 줄 */
+.done-head {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .found-list--rise > .found-item,
+  .done-stamp--kung,
+  .done-stamp--kung::before {
+    animation: none;
+  }
+  .found-more--anim,
+  .found-all-wrap--closing {
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing);
+  }
+  .found-more--anim > .found-list > .found-item {
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing);
+  }
+}
+
+/* ── 26-5 방문 상세의 도장 쿵 — 대표보다 작고 짧게: 1.1배 · 위 x1 · d3 enter · 번짐 없음. 상세 전환(d5)이 끝난 직후 시작 */
+.visit-stamp--kung {
+  animation: visit-kung var(--seed-duration-d3) var(--seed-timing-function-enter) var(--seed-duration-d5) backwards;
+}
+@keyframes visit-kung {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--seed-dimension-x1) * -1), 0) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-stamp--kung {
+    animation: none;
+  }
+}

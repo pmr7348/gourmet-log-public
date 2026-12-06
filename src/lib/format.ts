@@ -16,7 +16,13 @@ export const fmtMonthDay = (iso: string) => {
   const d = new Date(iso);
   return t("common.format.date-short", { month: d.getMonth() + 1, day: d.getDate() });
 };
-export const fmtLongDate = (iso: string) => {
+/** 「○○○○년 ○월 ○일」 — 올해가 아닌 방문이 섞인 목록의 날짜 (26-2 · qc-01) */
+export const fmtFullDate = (iso: string) => {
+  const d = new Date(iso);
+  return t("common.format.date-full", { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() });
+};
+export const isThisYear = (iso: string) => new Date(iso).getFullYear() === new Date().getFullYear();
+export const fmtLongDate =(iso: string) => {
   const d = new Date(iso);
   return t("common.format.date", { month: d.getMonth() + 1, day: d.getDate(), weekday: dowLongF.format(d) });
 };

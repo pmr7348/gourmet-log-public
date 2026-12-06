@@ -60,7 +60,11 @@
         "nearby.default",
         "nearby.no-location",
         "nearby.no-coords",
-        "home.default"
+        "home.default",
+        "scan.done-first-saved-revisit",
+        "scan.done-one",
+        "scan.done-no-revisit",
+        "scan.done-expanded"
       ]
     },
     {
@@ -292,7 +296,7 @@
       "name": "MapCanvas",
       "reason": "카카오맵 JavaScript SDK 지도를 앱의 칸 · 로딩 · 오류 틀에 담는 부품이 SEED 에 없다 (3단계 D · 19절). 정적 바탕 SVG 는 map 에서 더 쓰지 않는다",
       "spec": {
-        "structure": "지도 칸(상단 바 아래 ~ 하단 줄 윗면) 안에 SDK 지도 하나 + 위에 핀 · 묶음 핀 · 현재 위치 점 오버레이 + 오른쪽 아래 현재 위치 버튼. SDK 의 로고 · 저작권 요소는 그대로 두고(숨김 · 이동 · 크기 변경 금지) 지도 칸 아래 끝 x8 띠에 앱 요소를 두지 않는다. loading 은 같은 크기의 면 + ProgressCircle. · [QA 2026-12-05 M-05 · 25-5] 변형 `skeleton`: 지도 결(1px 격자 x16 · 큰 길 2줄 폭 x3) + 흐린 핀 자리 5개 · 첫 타일 뒤 투명도 d3 사라짐 · 움직임 줄이기 즉시",
+        "structure": "지도 칸(상단 바 아래 ~ 하단 줄 윗면) 안에 SDK 지도 하나 + 위에 핀 · 묶음 핀 · 현재 위치 점 오버레이 + 오른쪽 아래 현재 위치 버튼. SDK 의 로고 · 저작권 요소는 그대로 두고(숨김 · 이동 · 크기 변경 금지) 지도 칸 아래 끝 x8 띠에 앱 요소를 두지 않는다. loading 은 같은 크기의 면 + ProgressCircle. · [QA 2026-12-05 M-05 · 25-5] 변형 `skeleton`: 지도 결(1px 격자 x16 · 큰 길 2줄 폭 x3) + 흐린 핀 자리 5개 · 첫 타일 뒤 투명도 d3 사라짐 · 움직임 줄이기 즉시 · [QA 묶음 C · 26-8] map.all-shown = 핀이 있는 식당 모두 보이게 맞춘 뒤 모양(19-1 여백) · [qd-02 · 26-10] skeleton 변형에서 도는 표시 상자 뒤 판(bg-neutral-weak · r2)이 결을 가리고 흐린 핀 ③ 은 (0.47, 0.33)",
         "props": {
           "pins": "{lat,lng,visits,name,id}[]",
           "clusters": "SDK 위 화면 격자(x16)로 계산",
@@ -322,7 +326,9 @@
         "--seed-duration-d3",
         "--seed-duration-d4",
         "--seed-duration-d6",
-        "--seed-timing-function-easing"
+        "--seed-timing-function-easing",
+        "--seed-radius-r2",
+        "--seed-dimension-x4"
       ],
       "usedIn": [
         "map.default",
@@ -331,7 +337,8 @@
         "map.locate-out-of-range",
         "map.all-unplaced",
         "map.loading",
-        "map.scattered"
+        "map.scattered",
+        "map.all-shown"
       ]
     },
     {
@@ -880,7 +887,7 @@
       "name": "PrivacyNote",
       "reason": "한 줄 요약 + 오른쪽 「자세히」 토글 + 같은 자리 안 펼침(자리 안 펼침 · 겹침 화면 아님)이 SEED 에 없다 — Accordion 은 머리가 gutter 안쪽 여백 · 줄 전체 트리거라 안내 상자(Callout) 안 · 한 줄 고지 안에 쓸 수 없고, Callout 은 펼침이 없다. receipt 와 register-confirm 이 한 규칙(pc-169)으로 접어야 하므로 한 부품이다",
       "spec": {
-        "structure": "form=\"box\": Callout tone=neutral 틀(12-4 · 면 bg-neutral-weak · r3) / form=\"line\": 면 없는 한 줄. 두 모양 모두 행 1 = [요약 Text t3Regular~t4Regular(box · line 모두 fg-neutral — ag-07) + 같은 줄 오른쪽 끝 토글 「자세히」(글자 + chevron fg-neutral-subtle · nowrap · 밑줄 없음 · 눌림 x12 투명 패딩)], 행 2 = 펼침 칸 privacy-detail(위 x2 · Text t3Regular fg-neutral). 토글 = button type=button + aria-expanded + aria-controls. 처음엔 접힘 · 상태가 바뀌면 접힌 채로 돌아감 · [QA 2026-12-05 U-08 · 25-8 ③] form=\"dialog\": 지우기 첫째 확인 창 — 결과 한 줄(*-summary t4Regular fg-neutral) 아래 왼쪽에 토글 줄(높이 x12 · 「자세히」 t3Regular muted + chevron subtle), 펼침 delete-detail(t3Regular fg-neutral). 23-10 의 접힘 문법 · 모션 · aria 그대로",
+        "structure": "form=\"box\": Callout tone=neutral 틀(12-4 · 면 bg-neutral-weak · r3) / form=\"line\": 면 없는 한 줄. 두 모양 모두 행 1 = [요약 Text t3Regular~t4Regular(box · line 모두 fg-neutral — ag-07) + 같은 줄 오른쪽 끝 토글 「자세히」(글자 + chevron fg-neutral-subtle · nowrap · 밑줄 없음 · 눌림 x12 투명 패딩)], 행 2 = 펼침 칸 privacy-detail(위 x2 · Text t3Regular fg-neutral). 토글 = button type=button + aria-expanded + aria-controls. 처음엔 접힘 · 상태가 바뀌면 접힌 채로 돌아감 · [QA 2026-12-05 U-08 · 25-8 ③] form=\"dialog\": 지우기 첫째 확인 창 — 결과 한 줄(*-summary t4Regular fg-neutral) 아래 왼쪽에 토글 줄(높이 x12 · 「자세히」 t3Regular muted + chevron subtle), 펼침 delete-detail(t3Regular fg-neutral). 23-10 의 접힘 문법 · 모션 · aria 그대로 · [qd-06 · 26-11] form=\"dialog\" 토글: 눌림 x12 · chevron x4 · 글↔chevron x1 · 눌림 면 weak-pressed r1 · 밑줄 · 테두리 없음 / 펼침: t3Regular fg-neutral · 위 x2 · 문장 사이 x1 · 아래 x3 · 면 · 선 없음",
         "props": {
           "form": "box | line | dialog",
           "summaryKey": "string",
@@ -906,7 +913,12 @@
         "--seed-duration-d4",
         "--seed-timing-function-enter",
         "--seed-timing-function-exit",
-        "--seed-timing-function-easing"
+        "--seed-timing-function-easing",
+        "--seed-dimension-x1",
+        "--seed-dimension-x3",
+        "--seed-dimension-x4",
+        "--seed-radius-r1",
+        "--seed-color-bg-neutral-weak-pressed"
       ],
       "usedIn": [
         "receipt.default",
@@ -931,6 +943,48 @@
         "settings.default",
         "settings.signed-in",
         "settings.account-deleted"
+      ]
+    },
+    {
+      "name": "FoundVisitCard",
+      "reason": "사진첩 정리 끝 화면의 「찾은 방문」 한 줄 — [작은 사진 x12 | 식당 이름 · 날짜 | 오른쪽 글자 「n번째」] 격자에 도장 없이 글자만 두는 행이 SEED List 부품에 없다. 홈 `VisitCard` 는 날짜 열 · 타임라인 점 · 요약 줄 · 도장을 가진 월 목록용이라 구조가 다르고(날짜 열 없음 · 요약 없음 · 오른쪽 글자 열), 한 부품에 갈래를 더하면 홈 카드가 흔들린다",
+      "spec": {
+        "structure": "격자 [PhotoSlot x12(48) r1 | VStack[식당 이름 t5Bold fg-neutral 두 줄까지 keep-all · 날짜 t3Regular fg-neutral-muted 아래 x1] | 글자 「n번째」 t4Bold fg-neutral tnum nowrap]. 열 사이 x3 · 위아래 안쪽 x2 · 최소 높이 x16 · 세로 가운데. 사진 없음은 25-2 no-photo-tile(PhotoSlot empty). 식당 미정은 이름 자리에 흐린 t5Regular fg-neutral-muted(꼬리표 없음). 카드 사이 구분선은 목록(found-list)이 그린다. 줄 전체가 눌림 영역(눌림 바탕 bg-neutral-weak-pressed). 도장 · 평가 · 요약 · chevron 없음. 「n번째」는 그 식당 n번째 2 이상일 때만(없으면 열이 비고 글 열이 넓어진다)",
+        "props": {
+          "place": "string | undecided",
+          "date": "string",
+          "photo": "string?",
+          "nth": "number?",
+          "placeKind": "named | undecided"
+        },
+        "states": [
+          "default",
+          "pressed",
+          "no-photo",
+          "undecided",
+          "no-nth"
+        ]
+      },
+      "tokens": [
+        "--seed-dimension-x12",
+        "--seed-dimension-x16",
+        "--seed-dimension-x3",
+        "--seed-dimension-x2",
+        "--seed-dimension-x1",
+        "--seed-radius-r1",
+        "--seed-color-bg-neutral-weak",
+        "--seed-color-bg-neutral-weak-pressed",
+        "--seed-color-fg-neutral",
+        "--seed-color-fg-neutral-muted",
+        "--seed-dimension-spacing-x-global-gutter"
+      ],
+      "usedIn": [
+        "scan.done",
+        "scan.done-first-saved",
+        "scan.done-first-saved-revisit",
+        "scan.done-one",
+        "scan.done-no-revisit",
+        "scan.done-expanded"
       ]
     }
   ],
@@ -1257,5 +1311,6 @@
   "notes_r3": "quality-r3: 평가 이유 칩은 SEED Chip(outlineWeak small)으로 되어 Custom 신규 등록 없음. 기존 PlaceRow 의 셋째 줄만 이유 글자를 더한다(새 컴포넌트 아님).",
   "notes_f23": "F23(2026-12-03): 새 Custom 없음. 사진 자리 접힘은 SEED Box · Text · ActionButton · PrefixIcon · BottomSheet · Snackbar 와 기존 ScreenTopBar 로 만든다(design-rules 17-6).",
   "notes_qa_2026_12_05": "QA 2026-12-05 묶음 A·G — 새 Custom 3(PickedPhotoBundle · NumberedSteps · PrivacyNote) · 변경 5(ShareCard · SealStamp · PageDots · VisitCard · NotificationPreview). design-rules 23절.",
-  "notes_qa_2026_12_06_d": "QA 2026-12-05 묶음 D — 새 Custom 없음. 변경 6(PhotoSlot · SealStamp · ClusterPin · PinMarker · MapCanvas · PrivacyNote). design-rules 25절."
+  "notes_qa_2026_12_06_d": "QA 2026-12-05 묶음 D — 새 Custom 없음. 변경 6(PhotoSlot · SealStamp · ClusterPin · PinMarker · MapCanvas · PrivacyNote). design-rules 25절.",
+  "notes_qa_2026_12_06_c": "QA 2026-12-05 묶음 C + 작은 정리 L — 새 Custom 1(FoundVisitCard) · 변경 3(PhotoSlot usedIn · MapCanvas · PrivacyNote). design-rules 26절."
 }

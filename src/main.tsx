@@ -5,6 +5,7 @@ import "./styles/brand.css";
 import "./styles/app.css";
 import "./styles/topbar.css";
 import "./styles/motion.css";
+import "./styles/found.css";
 import "./styles/camera.css";
 import "./styles/account.css";
 import "./styles/intro.css";

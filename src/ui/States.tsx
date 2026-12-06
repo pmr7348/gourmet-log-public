@@ -20,7 +20,7 @@ export function EmptyState({ art, image, title, body, action, secondary, tid, ex
   return (
     <>
     <Gutter style={{ flex: top ? "none" : 1, display: "flex", flexDirection: "column" }}>
-      <VStack align="center" justify={top ? "flex-start" : "center"} gap={compact ? "x4" : "x6"} data-testid={tid} data-fold-art={foldArt || undefined} data-fold-body={foldBody ? "" : undefined} style={{ flex: top ? "none" : 1, paddingBlock: top ? "var(--seed-dimension-x8) 0" : compact ? "var(--seed-dimension-x3)" : "var(--seed-dimension-x12)" }}>
+      <VStack align="center" justify={top ? "flex-start" : "center"} gap={compact ? "x4" : top ? "x3" : "x6"} data-testid={tid} data-fold-art={foldArt || undefined} data-fold-body={foldBody ? "" : undefined} style={{ flex: top ? "none" : 1, paddingBlock: top ? "var(--seed-dimension-x4) 0" : compact ? "var(--seed-dimension-x3)" : "var(--seed-dimension-x12)" }}>
         <ContentPlaceholder.Root className="state-art" style={{ width: compact || top ? "calc(var(--seed-dimension-x16) * 2.5)" : "calc(var(--seed-dimension-x16) * 3.5)", height: "auto", aspectRatio: "4 / 3", backgroundColor: "transparent" }}>
           <ContentPlaceholder.Asset>
             <StateArt art={art} image={image} />

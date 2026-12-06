@@ -16,6 +16,7 @@ import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
 import { BlockedBanner } from "../../ui/BlockedBanner.tsx";
 import { PolicyNoticeBand } from "../../ui/PolicyNoticeBand.tsx";
 import { Sentences } from "../../ui/Copy.tsx";
+import { clearScanResult } from "../../lib/scanResult.ts";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
 import { Ico, svgs } from "../../ui/icons.tsx";
 import { EmptyState, SkeletonHomeHead, SkeletonVisitMonths } from "../../ui/States.tsx";
@@ -70,6 +71,8 @@ function HomeBody({ init }: { init: Init }) {
   const fromUrl = new URLSearchParams(window.location.search).get("view") === "needs-check";
   const view: "needs-check" | undefined = init.view ?? (fromUrl ? "needs-check" : undefined);
   const [sheet, setSheet] = useState(false);
+  // 정리 · 한 장 저장의 「아직 안 찍음」 표시는 기록함에 닿으면 모두 지운다 (flows · 표시의 수명)
+  useEffect(() => clearScanResult(), []);
   const data = useRemote<Body>(`/api/visits${view ? `?view=${view}` : ""}`);
   // 계정 상태 — 띠 조건은 목록과 같이 받아 둔 뒤에 그린다(띠가 뒤늦게 서서 목록을 밀어내지 않게 · 17-2)
   const account = useRemote<AccountStatus>("/api/account");
