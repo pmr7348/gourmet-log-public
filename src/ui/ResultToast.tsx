@@ -6,6 +6,7 @@ import { t } from "../lib/content.ts";
 import { lastNavKind } from "../lib/router.tsx";
 import { exportRecords } from "../lib/exportRecords.ts";
 import { dim } from "../lib/kakaoMap.ts";
+import { afterBarShown, barShiftY, holdBarForToast } from "../lib/barAutoHide.ts";
 
 // 결과 토스트 (design-rules 13-4) — 앱 전역 하나. 한 번에 하나, 새 토스트가 이전 것을 바꾼다. 이동해도 이어서 선다.
 let adapter: UseSnackbarAdapterReturn | null = null;
@@ -28,10 +29,11 @@ function measureBar(): number | null {
   // 하단 바 · (지도) 토스트가 피해야 할 떠 있는 버튼(data-toast-avoid) 중 가장 높은 윗면
   const bars = Array.from(document.querySelectorAll<HTMLElement>(".bottom-bar, [data-toast-avoid]")).filter((b) => {
     const r = b.getBoundingClientRect();
-    return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+    const y = barShiftY(b); // 스크롤 숨김의 이동분은 뺀다 — 토스트는 바 높이(레이아웃) 기준 자리에 선다 (28-5)
+    return r.height > 0 && r.top - y < window.innerHeight && r.bottom - y > 0;
   });
   if (bars.length === 0) return null;
-  return Math.max(0, Math.round(window.innerHeight - Math.min(...bars.map((b) => b.getBoundingClientRect().top))));
+  return Math.max(0, Math.round(window.innerHeight - Math.min(...bars.map((b) => b.getBoundingClientRect().top - barShiftY(b)))));
 }
 
 function syncBar() {
@@ -61,6 +63,9 @@ export function showResultToast({ message, undo, bar = false, testId = "result-t
   if (!adapter) return;
   void bar;
   const a = adapter;
+  // 토스트가 떠 있는 동안 홈 하단 바의 숨김 판정을 멈추고, 숨은 바는 먼저 올린 뒤 토스트를 세운다 (28-5)
+  holdBarForToast((timeout ?? (undo ? 6000 : 4000)) + 700);
+  afterBarShown(() => {
   // 하단 바 배치가 끝난 다음 프레임에 높이를 한 번 재서 토스트를 바 위에 세운다 — 자리 잡은 뒤 다시 움직이지 않는다 (6-11 ②)
   a.dismiss();
   window.requestAnimationFrame(() => {
@@ -98,6 +103,7 @@ export function showResultToast({ message, undo, bar = false, testId = "result-t
       window.setTimeout(() => keepAboveToast(keepVisible, testId), 420);
     }
     });
+  });
   });
 }
 

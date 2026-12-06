@@ -375,6 +375,8 @@ export const scenarios = {
       }),
     ],
     // 예시 모드(?demo=1)에서 만든·고친 것이 있는 쪽 — 띠의 「예시 끝내고 내 기록 시작」이 확인 창을 거친다
+    // 스크롤 숨김(qs) — 같은 목록 · 화면이 정해진 자리까지 내려 바를 숨긴 채 연다
+    "scrolled-down": [ui("home", {})],
     "demo-edited": [ui("home", {}), http.get("/api/demo/status", () => HttpResponse.json({ demo: true, edited: true }))],
     "needs-check": [ui("home", { view: "needs-check" }), http.get("/api/visits", ({ request }) => HttpResponse.json(visitsBody(db.visits, new URL(request.url).searchParams.get("view") ?? "needs-check")))],
     loading: [never("/api/visits")],

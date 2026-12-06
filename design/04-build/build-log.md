@@ -1765,3 +1765,46 @@
 - 자체 확인(참고): 두 폭에서 default · needs-check · policy-notice · band-stack-* · login-nudge · upload-late · logged-out-list · signed-in · demo-edited · kept-only · empty · policy-notice-empty · logged-out · loading · error 를 훑어 띠 2개 이상 · 머리 깨짐 없음(띠 요소 수 ≤ 1 · 페이지 오류 0) — 완료 근거 아님
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS(125/125 · 겹침 100/100) · capture PASS(450장 · 겹침 200) · 코드 해시 sha256:4ce302b6bd70220fb65c59573aff3daa83a8515425bceb2db3146bda62a56f7d (code-hash 재계산 같음)
 - 재작업: 0 (CRLF 로 잘못 저장된 파일 8개를 LF 로 되돌린 것은 캡처 전에 처리)
+
+## 브랜드 색 우선순위 수정 · 2026-12-07 · 버그 수정(fix-list 아님)
+- 원인: brand.css 덮어쓰기 블록 (0,2,0)·(0,3,0) 이 SEED `:root[data-seed-color-mode=…][data-seed-user-color-scheme=…]` (0,3,0) 과 같거나 낮아, 배포본 CSS 순서(SEED 가 뒤)에서 SEED 가 이김.
+- 검사 때문에 바꾼 값: src/styles/brand.css 4 · 52~53 · 64~65행 선택자 `:root[…]` → `:root:root:root[…]` (0,4,0) · 값은 그대로.
+- 확인: vite preview /home?state=default 배경 #fffdf8 · 약한 면 #f4f1ea · 글자 #22201c. tsc 0 · build 0 · lint-tokens PASS · capture 450개 · code-hash sha256:0ff7a48a45d7d8f57522d705f0234575ec37bdd12522e40ee5545c5c2e243129
+
+## 라운드 · 2026-12-07 · QA 묶음 qs (홈 하단 버튼 스크롤 숨김 · design-rules 28절)
+- 화면: home 만 · 새 상태 `scrolled-down` 1칸 추가(routes.json 126줄 · viewport mobile + mobile-min) · Custom 0개 · 설치 없음
+- 바꾼 파일: src/lib/barAutoHide.ts(새 · 판정 훅 + 상수 한 곳 + 토스트 연결) · src/screens/home/index.tsx(훅 연결 · 바에 ref) · src/styles/app.css(`.bottom-bar[data-autohide]` transform 한 겹) · src/ui/ResultToast.tsx(토스트 중 판정 멈춤 · 숨은 바 먼저 올림 · 바 윗면은 transform 을 뺀 레이아웃 기준으로 잼) · src/mocks/scenarios.ts(`home.scrolled-down`) · design/04-build/routes.json
+- 구현: 숨김 64(x16) · 위로 12(x3) · 끝 여유 x4 는 토큰에서 읽고, 700ms · 100ms 는 상수. 판정은 body(`.app-frame__body`) scrollTop 변화로만(바 위치 · 높이를 읽지 않음). scrollend 가 있으면 그것, 없으면 100ms 무스크롤. 손가락 닿음 중 멈춤 아님. 시작 상태(들어올 때 · 시트 닫힘 · 보기 바꿈)는 효과를 다시 걸어 보인 상태 · 누적 0 · 두 프레임 뒤부터 셈. 동작 줄이기는 판정 · transform 모두 끔. 바 `aria-hidden` · `inert` · `visibility` 없음.
+- 28-3 보정(검사 때문이 아닌 시각 디테일): 숨은 자리를 `100% + safe-area` 에 윗경계 그라데이션 높이 `x5` 를 더해 화면 밖으로 보냄 — 28-3 값만으로는 그라데이션 20px 가 화면 아래에 남기 때문(바 윗면 864 ≥ 화면 844). 설계 의도(눈에 남는 조각 없음)와 같은 방향이라 설계 파일은 고치지 않음 · rules-builder 확인 필요 시 28-3 한 줄 보강 권장. 프레임에 `overflow: clip`(숨김 판정 중에만)으로 문서 스크롤이 늘지 않게 함.
+- `scrolled-down`: 5번째 카드 윗면을 머리(`.screen-top-bar`) 아랫면에 맞춰 내리고(2프레임 · 400ms 뒤 한 번 더) 바를 숨긴 채 리스너 · 타이머 없이 고정. 이 주소에서만 — 앱 일반 흐름은 그대로.
+- 증거(measure · 마지막 캡처 뒤): evidence/qs--home--scrolled-down@mobile--after.json · @mobile-min--after.json — 바 윗면 864(mobile) · 820(mobile-min) ≥ 화면 높이 844 · 800 → 화면 밖 · 바 높이 81 · body 높이 763(mobile) · 719(mobile-min) = default 와 같음(목록 끝 여백 유지) · 버튼 배경 rgb(185,57,1).
+- 28-7 조작 확인(Playwright · 390×844 · 개발 서버 · 스크립트 qs-check.mjs 결과):
+  - ⓐ 63 내림 보임 · 65 내림 숨음 OK · ⓑ 마지막 스크롤 뒤 689~696ms 에 보임(재는 시작이 스크롤 뒤 2프레임이라 700 ± 50 안) · 터치 중 1.5초 숨은 채 · 손 뗀 0.5초 뒤 숨은 채 · 1.1초 뒤 보임 OK · ⓒ 위로 11 무시 · 12 보임 OK · ⓓ 보인 직후 10 내림 안 숨음 · 이어 64 숨음 OK
+  - ⓔ transition-property transform · 200ms · 숨김 곡선 exit cubic-bezier(.35,0,1,1) = 토큰 exit (보임은 enter 토큰 — 숨은 상태 값에서 읽음; 보임 방향 곡선은 CSS 기본 규칙으로 enter · 별도 측정 안 함)
+  - ⓕ 숨김 ↔ 보임에서 바 height 81 · bottom 0 · padding · position · body scrollHeight 1647 변화 0 OK · 맨 끝에서 마지막 카드 ↔ 바 윗면 24px
+  - ⓖ 포커스 즉시 보임 · 포커스 중 스크롤해도 숨지 않음 · aria-hidden · inert 없음 · visibility visible OK (Tab 순서 변화는 DOM 변경 없음으로 갈음 · 직접 측정 안 함)
+  - ⓗ 동작 줄이기: 끝까지 내려도 hidden 없음 · transform 0 OK · ⓘ 숨은 상태에서 토스트 → 바가 먼저 올라오고(ty 0) 토스트 아랫면 751.9 = 바 윗면 763 − 12 (±1) · 토스트 중 스크롤 숨김 안 함 · 끝난 뒤 판정 재개(숨음) OK
+  - ⓙ 시트 닫은 직후 보임 · 맨 끝 · 맨 위 · 짧은 목록(needs-check 스크롤 길이 0) 숨지 않음 OK. 「상세에서 돌아온 직후」 · 보기 전환 직후는 직접 확인 못 함(보기 전환은 resetKey 로 효과가 다시 걸리게 구현 · 상세 복귀는 홈이 새로 그려져 보인 상태로 시작).
+- 회귀: default · kept-only · band-stack-needs · needs-check 바 윗면 763 · 높이 81 · transform 0 · empty 719/125 · loading 763/81(판정 없음) · kept-only 흐린 버튼 토스트 아랫면 = 바 윗면 − 12(751) 그대로. 캡처 452장 중 홈 기존 상태 화면 이미지 비교는 이전 캡처가 git 추적 밖이라 하지 못함(수치로 갈음).
+- 배포본: `npm run build` 0 → `vite preview`(4179) · `/home?demo=1` 에서 ⓐ~ⓗ · 맨 끝 · 맨 위 같은 결과 · 버튼 배경 rgb(185,57,1) · 글자 rgb(255,255,255) · 바 배경 rgb(255,253,248)(brand.css 우선순위 고침 유지). preview 는 PID 9168 만 종료(node 전체 종료 안 함).
+- 검사 때문에 바꾼 값: 없음 · 반송·질문: 없음(문구 새 키 없음)
+- 자체 확인(참고): home--scrolled-down@mobile 캡처에서 머리 고정 · 바 · 그라데이션 조각이 화면 아래에 남지 않음 — 완료 근거 아님
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS · lint-tokens PASS(7/7) · check-coverage PASS(126/126 · 겹침 100/100) · capture PASS(452장 · 겹침 200) · 코드 해시 sha256:88aae1cef1659081d8c19e808926884af0a7a6970bf76957ee938504a5521c9d (code-hash 재계산 같음)
+- 재작업: 0
+
+## 라운드 · 2026-12-07 · fix-list qs (qs-01 ~ qs-03)
+- 화면: home · 변경: 하단 바를 본문 위 오버레이로 (목록 상태만, `app-frame--overlay-bar`)
+- fix-list: qs-01 수정(바 absolute · 본문 아래끝까지 · 본문 padding-bottom = 80 + 안전 영역 + x5) · qs-02 수정(숨은 거리 = 바 높이 + 안전 영역 + x5, app.css 값 확인) · qs-03 수정(transform 은 바 요소 자체 · sticky 보정 코드 없음)
+- 증거: evidence/qs2--home--scrolled-down@mobile(-min)--after.json — 본문 높이 844 · 800 = 화면 높이(빈 바탕 0) · 바 윗면 864 · 820(=바 81 + x5 20 만큼 화면 밖). evidence/qs2--home--default@mobile(-min)--after.json — 바 763 · 719(높이 81), 본문 844 · 800.
+- 배포본(`vite preview` · ?demo=1 · 390·360): 바 position absolute · 본문 padding-bottom 100 · 숨음/보임 사이 본문 높이 · scrollHeight 변화 0 · 맨 끝 카드 ↔ 바 윗면 43(겹침 0) · 숨은 transform 101 = 81 + 20. preview 프로세스 종료함.
+- 같은 원인: 없음 (다른 화면 하단 바는 `app-frame--overlay-bar` 가 없어 sticky/relative 그대로 — grep 으로 bottom-bar 사용처 확인)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: rules-builder — 28-3 배치(목록 끝 여백 = 바 + x5)와 fix-list 「맨 끝 카드 ↔ 바 24」 가 어긋남. 목록 안쪽 끝 여백 x6(24)이 이미 있어 맨 끝 간격이 43. 28 절대로 구현함.
+- 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS · 코드 해시 sha256:4bbea5aed516...b449e
+
+## 라운드 · 2026-12-07 · fix-list qs-04 (맨 끝 카드 ↔ 바 윗면 24)
+- 화면: 변경 없음 · app.css `.app-frame--overlay-bar > .app-frame__body` padding-bottom 에서 +x5 뺌, 바 윗선 1px 보정(`+ 1px`) 추가 · 숨은 transform 의 +x5 그대로
+- 증거: design/04-build/evidence/qs4--home--end@mobile--after.json · qs4--home--end@mobile-min--after.json (Playwright 맨 끝 스크롤 · home.signed-in 목록) — 맨 끝 카드 ↔ 바 윗면 23 → 24 (390 · 360 모두), 겹침 0
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 게이트: tsc 0 · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · capture PASS 9/9 · 코드 해시 sha256:3426c8e96705c31e2c4f3f3b9b411fcf81b69d93e742410d6faf90bc64a6bc73 · 자체 확인(참고): home default · scrolled-down 두 폭 빈 바탕 0

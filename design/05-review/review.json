@@ -1,10 +1,10 @@
 {
-  "round": 2,
-  "track": "qa-b",
-  "roundNote": "QA 묶음 B 2회차 재검수(좁게 — qb-01 고친 곳만) — 캡처 코드 해시 a3ce5168 = 현재 code-hash. 범위: home.loading 두 폭(qb-01) + 같은 코드 길 회귀 home.default · empty · kept-only · band-stack-needs 두 폭 캡처 직접 열람. qb-02 · qb-03 · qb-04 는 다시 판정하지 않고 상태 그대로(범위 밖). 그 밖 화면 · 상태 · 겹침은 앞 판정 유지. 수치는 qb01 · qb01-base 증거와 이번 검수 측정 rv-qb01b 만 씀.",
+  "round": 3,
+  "track": "qs",
+  "roundNote": "QA 묶음 qs 3회차(고친 곳만) — 캡처 코드 해시 3426c8e9 = 현재 code-hash. 범위: qs-04 해결 여부(evidence qs4--home--end 두 폭 · build-log 「fix-list qs-04」 라운드 · design-rules 28-3 배치 ↔ app.css 500~502). 회귀: home.default · home.scrolled-down 두 폭 캡처(빈 바탕 0 · 바 처음 모습). qb-02 ~ qb-05 는 다시 판정하지 않고 상태 그대로. 그 밖 화면 · 상태 · 겹침은 앞 판정 유지.",
   "reviewedAt": "2026-12-07",
-  "captureHash": "sha256:a3ce5168361d4ca358aea4eb781b4489e59a7388acc91ef4550c38f38d50f343",
-  "currentHash": "sha256:a3ce5168361d4ca358aea4eb781b4489e59a7388acc91ef4550c38f38d50f343",
+  "captureHash": "sha256:3426c8e96705c31e2c4f3f3b9b411fcf81b69d93e742410d6faf90bc64a6bc73",
+  "currentHash": "sha256:3426c8e96705c31e2c4f3f3b9b411fcf81b69d93e742410d6faf90bc64a6bc73",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -33,6 +33,7 @@
     "scan.done-expanded",
     "scan.empty",
     "home.default",
+    "home.scrolled-down",
     "home.default.upload-sheet",
     "home.needs-check",
     "home.demo-edited",
@@ -247,6 +248,11 @@
       "score": 4,
       "evidence": [
         {
+          "at": "home.scrolled-down",
+          "where": "머리 두 줄 · 첫 카드(5번째 카드 「고성막국수」) (390 · 360)",
+          "observation": "머리(로고 줄 · 버튼 줄)가 그대로 서고 아랫선이 생긴 채 5번째 카드가 바로 아래에 온다(28-7 캡처 기준 충족). 주 버튼은 화면 밖 — 정책 collection(open-visit)이라 위계 문제 아님. 측정: design/04-build/evidence/qs--home--scrolled-down@mobile--after.json (주 버튼 y 877 · 높이 52)"
+        },
+        {
           "at": "home.demo-edited",
           "where": "예시 띠 + 식당 미정 띠 (가장 무거운 조합)",
           "observation": "첫 카드 윗선 317(390) · 309(360) — 고치기 전 365 · 357 에서 기준 안으로 들어옴. 측정: design/04-build/evidence/u01-1--home--demo-edited@mobile-min--after.json"
@@ -312,6 +318,11 @@
       "score": 4,
       "evidence": [
         {
+          "at": "home.scrolled-down",
+          "where": "화면 맨 아래 — 숨은 바 자리 (390 · 360)",
+          "observation": "바가 숨으면 목록이 프레임 아래끝까지 이어져 빈 바탕 0(qs-01 해소). 본문 높이 844 / 800 · 바 윗면 864 / 820. 남은 것은 맨 끝 간격 qs-04(Minor). 측정: design/04-build/evidence/qs2--home--scrolled-down@mobile--after.json · design/04-build/evidence/qs2--home--scrolled-down@mobile-min--after.json"
+        },
+        {
           "at": "home.default",
           "where": "머리 아랫줄 (360)",
           "observation": "세 버튼 오른쪽 끝 317.7 ≤ gutter 선 343 · 사이 8 · 첫 버튼 왼쪽 17(= 로고 왼쪽) — 한 줄 · 말줄임 없음. 측정: design/04-build/evidence/q27--home--default@mobile-min--after.json"
@@ -331,6 +342,11 @@
     "consistency": {
       "score": 4,
       "evidence": [
+        {
+          "at": "home.default",
+          "where": "하단 바 윗경계 · 목록 맨 끝 (두 폭)",
+          "observation": "오버레이가 된 바의 처음 모습(윗선 · 페이드 · 버튼 자리 · 색)이 다른 화면 하단 바와 같고 바 763 / 719 · 높이 81 그대로. 페이드가 카드 아랫부분(390 「2026년 6월」 머리 · 360 「삼청동 들기름막국수」 요약 · 도장 글자)을 부드럽게 덮을 뿐 끊긴 조각 · 이중 선이 없다. 맨 끝 간격만 다른 화면 · qs 이전 홈과 어긋남(qs-04 Minor). 측정: design/04-build/evidence/qs2--home--default@mobile--after.json · design/04-build/evidence/rv-qs2a--home--default@mobile--audit.json"
+        },
         {
           "at": "home.loading",
           "where": "제목 이중선 아래 (두 폭)",
@@ -355,12 +371,22 @@
           "at": "home.loading",
           "where": "제목 이중선 아래 ~ 첫 월 머리 (390 · 360)",
           "observation": "띠 칸 0 · 옛 안내 상자 · 근처 줄 없음 — 뼈대 묶음이 이중선 + 12 에서 시작하고 첫 월 머리 윗선 207 / 199 가 띠 없는 실제(kept-only)와 같다(qb-01 해소). 첫 줄만 2 위(qb-05 Minor). 측정: design/04-build/evidence/rv-qb01b--home--loading@mobile--audit.json"
+        },
+        {
+          "at": "home.default",
+          "where": "목록 맨 끝 마지막 카드 ↔ 하단 바 윗면 (390 · 360)",
+          "observation": "맨 끝 간격 24 = x6 — qs 이전 홈과 같아져 qs-04 해소, 겹침 0. 회귀: default 두 폭 캡처의 바 처음 모습(윗선 · 페이드 · 「기록 남기기」 자리 · 색)이 앞 회차와 같고, scrolled-down 두 폭은 목록이 프레임 아래끝까지 이어져 빈 바탕 0(390 「2026년 2월」 다음 카드가 아래끝에서 잘림 · 360 「2026년 3월」 「을지면옥」 줄 아래 월 사이 여백이 아래끝까지). 측정: design/04-build/evidence/qs4--home--end@mobile--after.json · design/04-build/evidence/qs4--home--end@mobile-min--after.json"
         }
       ]
     },
     "usability": {
       "score": 4,
       "evidence": [
+        {
+          "at": "home.kept-only.nearby-faint-toast",
+          "where": "하단 바 위 토스트 (390)",
+          "observation": "토스트가 바 윗선 바로 위(x3 자리)에 그대로 선다 — ResultToast measureBar 가 바 rect.top − 숨김 이동분(barShiftY)으로 레이아웃 윗면을 잡고, 오버레이 바도 bottom 0 이라 보일 때 윗면이 형제 배치 때와 같다(qs2 default 바 y 763). 숨은 상태에서는 holdBarForToast · afterBarShown 으로 바를 먼저 올린 뒤 세운다(28-5). 측정: design/04-build/evidence/qs2--home--default@mobile--after.json"
+        },
         {
           "at": "home.kept-only",
           "where": "머리 아랫줄 근처 버튼 · 토스트 (두 폭)",
@@ -6355,6 +6381,76 @@
       "owner": "prototype-builder",
       "status": "open",
       "newInRound": "qa-b-2"
+    },
+    {
+      "id": "qs-01",
+      "at": "home.scrolled-down",
+      "where": "화면 맨 아래 — 숨은 하단 바가 있던 자리(390 · 360 두 폭)",
+      "dimension": "density",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:M",
+        "law:선택적 주의",
+        "usability:일관성"
+      ],
+      "observation": "바가 숨어도 목록(본문)은 바 자리로 내려오지 않는다. 본문 아랫면 763 · 바 윗면 864(화면 844) → 화면 아래 81 높이가 빈 바탕으로 남고, 목록은 본문 아랫선에서 잘린다 — 390 은 「을지면옥」 카드 썸네일 · 이름이 가로로 반쯤 잘리고, 360 은 「2026년 3월」 월 머리 아래 타임라인 선 조각만 남은 채 끊긴다. 보일 때 경계를 덮던 바 윗경계 그라데이션도 바와 함께 나가서, 잘린 선이 맨살로 드러난다. 숨김의 목적(목록에 주의를 모음 · 읽을 자리)이 화면에서 이뤄지지 않고, 렌더링이 깨진 것처럼 보인다. 28-3 「본문 높이는 숨어도 그대로」를 문자 그대로 따른 결과라 규칙이 원인이다. 측정: design/04-build/evidence/qs--home--scrolled-down@mobile--after.json · design/04-build/evidence/qs--home--scrolled-down@mobile-min--after.json (본문 높이 763 / 719 · 바 윗면 864 / 820 · 바 높이 81)",
+      "suggestion": "28-3 · 13-14 ⑥ 보강(rules-builder): home 목록 상태는 본문이 프레임 아래끝까지 차고 바가 그 위에 겹쳐 서도록(목록 끝 여백 = 바 높이 + x5 를 본문 안에 두어 맨 끝 카드는 그대로 안 가려짐) — 그러면 숨김 · 보임 모두 본문 높이 · scrollHeight 변화 0 을 지키면서 바 자리에 목록이 이어 보인다. 그 뒤 prototype-builder 반영 · 두 폭 scrolled-down 다시 캡처 · 맨 끝 마지막 카드 ↔ 바 윗면 24 유지 측정",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedInRound": "qs-2",
+      "resolution": "scrolled-down 두 폭 캡처에서 목록이 화면 아래끝까지 이어진다 — 390 은 「2026년 2월」 월 머리 · 다음 카드 윗부분이 프레임 아래끝에서 잘리고, 360 은 「을지면옥」 줄 아래 월 사이 여백이 아래끝까지 이어져 빈 띠 · 맨살 잘린 선이 없다. 본문 높이 = 화면 높이(844 / 800) · 바 윗면 864 / 820(화면 밖) · 보일 때 바 763 / 719 · 높이 81. 측정: design/04-build/evidence/qs2--home--scrolled-down@mobile--after.json · design/04-build/evidence/qs2--home--scrolled-down@mobile-min--after.json · design/04-build/evidence/qs2--home--default@mobile--after.json · design/04-build/evidence/qs2--home--default@mobile-min--after.json. 바는 position absolute 오버레이(app.css .app-frame--overlay-bar) · home 목록 상태에만 붙고 empty 는 붙지 않는다(home index 220). 맨 끝 간격은 qs-04 로 따로."
+    },
+    {
+      "id": "qs-02",
+      "at": "home.scrolled-down",
+      "where": "하단 바 숨은 자리 값(28-3 「숨은 모양」 ↔ app.css 499)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "ui-detail:M"
+      ],
+      "observation": "28-3 값 translateY(calc(100% + safe-area))만으로는 바 위로 튀어나온 윗경계 그라데이션(::before · bottom 100% · 높이 x5)이 화면 아래에 남는다. 구현은 x5 를 더해 바 윗면 864 ≥ 화면 844 로 보냈다 — 28-3 의 문장(「윗선 · bottom-bar-fade 포함 바 전체가 화면 밖 · 눈에 남는 조각 없음」)과 같은 방향이라 구현 편차는 받아들인다. 다만 규칙의 값과 문장이 서로 어긋나 있어, 다음 검수 · measure 가 규칙 값대로 재면 구현이 틀린 것으로 읽힌다. 측정: design/04-build/evidence/qs--home--scrolled-down@mobile--after.json (바 rect y 864 · 높이 81)",
+      "suggestion": "28-3 「숨은 모양」 값을 translateY(calc(100% + var(--seed-safe-area-bottom) + var(--seed-dimension-x5)))로 한 줄 보강(그라데이션 높이 x5 가 이유). 구현은 그대로 둔다. qs-01 보강과 같은 라운드에 함께.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedInRound": "qs-2",
+      "resolution": "28-3 「숨은 모양」 값이 translateY(calc(100% + safe-area + x5)) 로 보강되어 app.css 의 [data-hidden] 값과 같다. 28-7 ⓝ 에 이동 거리 확인 기준도 생겼다. 바 윗면 864 / 820 = 화면 높이 + 20 — 측정: design/04-build/evidence/qs2--home--scrolled-down@mobile--after.json · @mobile-min 같은 이름."
+    },
+    {
+      "id": "qs-03",
+      "at": "home.scrolled-down",
+      "where": "하단 바 transform 을 거는 요소(app.css 160~161 · 494~500)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "llm-inferred"
+      ],
+      "observation": "28-3 구현 메모는 「바가 position: sticky 라면 그 자식(안쪽 칸)에 transform」인데, 구현은 sticky 인 .bottom-bar 자신에 transform 을 건다. 이 화면에서 바는 스크롤 칸(.app-frame__body)의 형제라 sticky 가 실제로 일하지 않고, build-log ⓕ(height · bottom · padding · scrollHeight 변화 0)도 영향 없음을 보여 화면에 보이는 문제는 없다. 규칙 메모와 코드가 다르게 적혀 있는 것만 남는다.",
+      "suggestion": "28-3 메모를 「home 바는 본문의 형제라 바 자신에 transform 을 건다」로 실제 구조에 맞추거나(qs-01 로 바가 본문 위에 겹치는 구조가 되면 그 구조 기준으로 다시 적기), 메모대로 안쪽 칸으로 옮긴다 — 앞쪽 권장.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedInRound": "qs-2",
+      "resolution": "28-3 구현 메모가 「home 목록 상태의 바는 position: absolute 오버레이라 transform 은 바 요소 자체에 · sticky 보정 불필요」로 실제 구조에 맞춰졌고, 코드(.bottom-bar[data-autohide] 바 자체 transform)와 같다."
+    },
+    {
+      "id": "qs-04",
+      "at": "home.default",
+      "where": "목록 맨 끝 마지막 카드 아랫면 ↔ 하단 바 윗선 (두 폭 · 맨 끝까지 내렸을 때)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "usability:일관성"
+      ],
+      "observation": "[빌더 반송 판단] 바가 보일 때 맨 끝 간격이 43 이다(build-log 「fix-list qs」 배포본 확인값 — measure 는 맨 끝 스크롤을 잴 수 없어 증거 파일 없음). 원인은 겹치는 두 여백: 목록 묶음 안쪽 끝 여백 x6(home index 290 · 340)이 이미 페이드 높이 x5 보다 커서 카드를 페이드에서 떼어 놓는데, 28-3 「배치」가 본문 padding-bottom 에 바 높이 + 안전 영역 + x5 를 더 얹어(app.css 501) 바 높이를 넘는 만큼(x5 − 윗선 1px)이 한 번 더 들어간다. 비교: qs 이전 홈과 오버레이가 아닌 다른 화면은 바가 본문의 형제라 맨 끝 간격 = 그 목록의 안쪽 끝 여백 하나뿐이다(홈 x6 · scan 본문 끝 x5 — scan index 212 · Done 177). 그래서 홈만 맨 끝에서 한 칸 가까이 더 빈 바탕이 남아, 같은 하단 바 아래 「끝」의 리듬이 화면마다(그리고 qs 전후로) 다르다. 카드 · 바 겹침은 없고 과업 영향도 없다.",
+      "suggestion": "rules-builder: 28-3 「배치」와 28-7 ⓛ 의 목록 끝 여백을 「본문 padding-bottom = 바 높이(80 + 윗선 1px) + 안전 영역 — 페이드 여유는 목록 안쪽 끝 여백 x6 이 이미 맡는다」로 고치고 맨 끝 간격 기준을 x6(= qs 이전 홈)으로 적는다(ⓛ 의 「padding ≥ 바 높이 + x5」 문장도 함께). prototype-builder: app.css .app-frame--overlay-bar > .app-frame__body 의 + x5 를 빼고 윗선 1px 을 더해, 두 폭 맨 끝에서 마지막 카드 아랫면 ↔ 바 윗면 = x6 · 페이드가 카드를 덮지 않음을 재어 남긴다(맨 끝으로 내린 상태를 잴 방법 — 조작 스크립트 결과라도 evidence 에).",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "newInRound": "qs-2",
+      "resolvedInRound": "qs-3",
+      "resolution": "맨 끝까지 내렸을 때 마지막 카드 아랫면 ↔ 바 윗면 = 24(x6, qs 이전 홈과 같음) · 겹침 0 — 390: 카드 739 · 바 763 / 360: 카드 695 · 바 719 · 바 높이 81 · 본문 padding-bottom 81(Playwright 맨 끝 스크롤, home.signed-in 목록 — home.default 와 같은 목록 · 같은 오버레이 바 구조, measure 가 맨 끝 스크롤을 잴 수 없어 조작 스크립트 증거). 28-3 「배치」가 「목록 끝 안쪽 여백 = 바 높이(80, 윗선 1px 별도 — 측정 81) + safe-area · 목록 안쪽 끝 x6 이 맨 끝 간격 24 를 맡음」으로 고쳐졌고 app.css .app-frame--overlay-bar > .app-frame__body 가 x16 + x4 + safe-area + 1px 로 같다. 숨은 transform 의 + x5 는 그대로(qs-02 유지). 측정: design/04-build/evidence/qs4--home--end@mobile--after.json · design/04-build/evidence/qs4--home--end@mobile-min--after.json"
     }
   ],
   "summary": {
@@ -8240,19 +8336,87 @@
       "openBlocking": [],
       "regressionChecks": "home.default · empty · kept-only · band-stack-needs 두 폭 캡처 — 머리 두 줄 · 제목 블록 · 띠 하나 · 목록 · 흐린 버튼 · 하단 주 버튼 앞 회차와 같음(변화 없음)",
       "skeletonDetail": "뼈대 정렬 — 월 머리 막대 왼쪽 = gutter(글 시작과 같음) · 날짜 열 · 타임라인 선과 점 · 썸네일 48 · 두 줄 글 시작점이 실제 목록과 같은 열 · 줄 높이 64 같음 · 두 묶음 사이 간격 실제와 같은 결. 다른 것은 월 머리 줄 2(qb-05) 하나"
+    },
+    "qs1": {
+      "new": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 2,
+        "ids": [
+          "qs-01",
+          "qs-02",
+          "qs-03"
+        ]
+      },
+      "resolved": [],
+      "carriedOpenOutOfScope": [
+        "qb-02",
+        "qb-03",
+        "qb-04",
+        "qb-05"
+      ],
+      "openBlocking": [
+        "qs-01"
+      ],
+      "regressionChecks": "home.default(390) · kept-only(390) · band-stack-needs(360) · loading(360) · empty(390) 캡처 — 머리 두 줄 · 제목 블록 · 띠 · 목록 · 흐린 버튼 · 하단 바/주 버튼 · start-photo-pick 앞 회차와 같음(변화 없음)",
+      "brandSample": "onboarding.default · visit-detail.default · settings.default.delete-all-confirm · map.default(390) — 주 버튼 적갈색 · 위험 버튼 분리 색 · 글자 먹색 · 바탕 그대로, 깨진 곳 없음. 수치는 qs 증거의 주 버튼 rgb(185,57,1) · 바 배경 rgb(255,253,248) 만 씀"
+    },
+    "qs2": {
+      "resolved": [
+        "qs-01",
+        "qs-02",
+        "qs-03"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "qs-04"
+        ]
+      },
+      "carriedOpenOutOfScope": [
+        "qb-02",
+        "qb-03",
+        "qb-04",
+        "qb-05"
+      ],
+      "openBlocking": [],
+      "regressionChecks": "home.default(390 · 360) · kept-only(390) · kept-only.nearby-faint-toast(390) · band-stack-needs(360) · loading(360) · empty(390) 캡처 — 머리 두 줄 · 제목 블록 · 띠 · 목록 · 뼈대 · 흐린 버튼 · 하단 바/주 버튼 앞 회차와 같음. 오버레이 겹침(윗선 1px + 페이드 x5)이 목록 위에서 어색하지 않음 · loading 도 같은 오버레이 모양(숨김 판정 없음) · empty 는 오버레이 클래스 · 하단 바 없이 본문 start-photo-pick 그대로(맞음)",
+      "endGap": "맨 끝 43 = 목록 x6 + (본문 padding 100 − 바 81) — qs 이전 홈 · 다른 화면은 목록 안쪽 끝 여백 하나(x6 · x5)뿐 → qs-04 Minor"
+    },
+    "qs3": {
+      "resolved": [
+        "qs-04"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "carriedOpenOutOfScope": [
+        "qb-02",
+        "qb-03",
+        "qb-04",
+        "qb-05"
+      ],
+      "openBlocking": [],
+      "regressionChecks": "home.default · home.scrolled-down 두 폭 캡처 — default 바 처음 모습 그대로 · scrolled-down 빈 바탕 0 · 머리 두 줄 · 띠 · 목록 앞 회차와 같음",
+      "endGap": "맨 끝 24 = 목록 안쪽 끝 x6 (본문 padding 81 = 바 높이 81) — 390 · 360 같음"
     }
   },
   "verdict": "PASS",
-  "notes": "qa-b 2 — PASS. qb-01 resolved(띠 칸 0 · 첫 월 머리 같은 자리, measure 증거). 새 지적 qb-05 Minor(뼈대 월 머리 줄 20 vs 실제 22 → 첫 줄 2 위). 회귀 없음(default · empty · kept-only · band-stack-needs 두 폭). qb-02 · qb-03 · qb-04 는 범위 밖으로 open 유지 · 다시 판정하지 않음. 고정 점검 파일(design/rules/audit-checks.project.md) 없음 — 건너뜀. 앞 회차 기록: qa-b 1 — FAIL 사유는 qb-01(Major, loading 뼈대가 폐기된 띠 · 근처 줄 자리를 잡음) 하나. 27-6 ⓐ~ⓘ: ⓐ 묶음 96/104 · 윗줄 48/56 · 아랫줄 48 · 버튼 순서 · 왼쪽 17 · 사이 8 · 설정 48×48 · 기어 오른쪽 = gutter 선 — 통과 / ⓑ 높이 48 · 13px · 아이콘 18 · 아이콘↔글 4 · 넘침 없음 — 통과 / ⓒ 10상태 두 폭 통과 / ⓓ 띠 하나 · 위 12 · 높이 48 · chevron 16 · 오른쪽 14 — 통과 / ⓔ ⓕ 흐린 색 · 대비 3.59 · opacity 1 · rect 동일 · 토스트 하단 자리 — 통과(캡처 · q27 증거) / ⓖ 아이콘 파일은 이번에 열지 않음(캡처로 같은 결 확인) / ⓗ start-photo-pick 아랫면 828 ≤ 844 · 784 ≤ 800 — 통과 / ⓘ loading 머리 높이 = 평소는 통과, 띠 칸 0 은 실패(qb-01) · needs-check 띠 0 · error 저장 불가 혼자 — 통과. qd-05 · qc-20 resolved. 범위 밖 open 지적 없음(그대로).",
+  "notes": "qs 3 — PASS. qs-04(Minor) 해소: 맨 끝 카드 ↔ 바 24(x6) 두 폭 · 28-3 배치 문장과 app.css 일치. 회귀 없음(default 바 처음 모습 · scrolled-down 빈 바탕 0, 두 폭). 새 지적 없음. 모든 차원 4 이상 · 미해결 Critical/Major 0. qb-02 ~ qb-05 범위 밖 open 유지. 고정 점검 파일 없음 — 건너뜀. 앞 회차 기록 history/review-qs-2.json. 설계 파일(28-3) 변경분은 라운드 끝 재승인 대상.",
   "qaItems": {
-    "U-01": "풀림 — 띠 칸 하나(band-stack-needs · band-stack-policy 모두 처리방침 띠 하나만 · 캡처) · 첫 카드 윗선 10상태 모두 기준 안(최대 317/309 ≤ 338/320, u01-1 증거)",
-    "U-02": "풀림 — 머리 아랫줄 지도 · 검색 · 근처가 글+아이콘 버튼으로 모든 상태 같은 자리(loading 포함, q27 증거)",
-    "U-03": "풀림 — 하단 주 버튼 「기록 남기기」 + 카메라 아이콘(모든 목록 상태 캡처)",
-    "F-03": "풀림 — 식당 미정 띠가 전체 button · 닫기 없음 · 오른쪽 › (chevron 16 · 오른쪽 14 · 글 대비 14.42, q27 증거). 읽기 이름 차이는 qb-02 Minor"
+    "28-7-capture": "default 맨 위 버튼 보임 · scrolled-down 바(윗선 · 페이드) 화면 밖 · 머리 그대로 · 목록 끝 여백 유지(본문 763/719 = default) — 문자 기준 통과, 다만 빈 바 자리(qs-01)",
+    "28-7-a-i": "빌더 조작 확인(Playwright) ⓐ ⓑ ⓒ ⓓ ⓔ(숨김 곡선) ⓕ ⓖ(포커스 · 속성) ⓗ ⓘ 통과 — build-log 기록 그대로 받아들임",
+    "28-7-unverified": "ⓙ 상세 복귀 · 보기 전환 직후 · ⓖ Tab 순서 · ⓔ 보임 곡선 — 빌더가 직접 재지 않음. 코드 읽기(barAutoHide.ts deps resetKey · 마운트 시 setHidden(false) · 2프레임 뒤 ready · DOM 이동 없음 · 기본 transition enter)로 갈음, 지적 없음",
+    "brand-css": "brand.css :root 겹침(0,4,0)/(0,5,0) — 캡처 표본 깨짐 없음"
   },
   "deviationsJudged": {
-    "1-testid-wrapper": "받아들임 — 화면 · 조작 영향 없음, 계약 기록만(qb-03 Minor)",
-    "2-network-error-settings": "받아들임 — 27-1 문장과 같음, 「옛 그대로」 문구만 정리(qb-04 Minor) · 캡처 없는 상태라 코드로만 확인",
-    "3-needs-band-name": "고칠 것(Minor) — 보이는 글과 읽기 이름 맞추기(qb-02)"
+    "28-3-x5": "받아들임(구현 그대로) — 규칙 문장 의도와 같은 방향. 규칙 값 한 줄 보강 필요 → qs-02 Minor(rules-builder)",
+    "28-3-sticky-memo": "받아들임 — 화면 영향 0(ⓕ). 메모 정리 → qs-03 Minor",
+    "scrolled-down-frozen": "받아들임 — 이 주소에서만 리스너 · 타이머 없이 고정(28-7 「계약과 구현 사이」 그대로)"
   }
 }

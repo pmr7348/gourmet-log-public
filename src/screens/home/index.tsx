@@ -1,5 +1,6 @@
 import { ActionButton, BottomSheet, Box, Callout, HStack, PrefixIcon, SuffixIcon, Text, VStack } from "@seed-design/react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { useBarAutoHide } from "../../lib/barAutoHide.ts";
 import type { ReactNode } from "react";
 import type { AccountStatus } from "../../lib/accountTypes.ts";
 import { api } from "../../lib/api.ts";
@@ -209,11 +210,17 @@ function HomeBody({ init }: { init: Init }) {
   const featureToast = () => showResultToast({ message: t("screens.home.empty.empty-feature-toast"), testId: "empty-feature-toast" });
   const nearbyToast = () => showResultToast({ message: t("screens.home.kept-only.nearby-faint-toast"), testId: "nearby-faint-toast" });
 
+  // 하단 바 스크롤 숨김 (28절) — 목록이 그려진 뒤에만 판정한다. ?state=scrolled-down 은 캡처용으로 숨긴 채 고정
+  const barRef = useRef<HTMLDivElement>(null);
+  const frozen = new URLSearchParams(window.location.search).get("state") === "scrolled-down";
+  useBarAutoHide({ barRef, enabled: Boolean(ready) && !empty, paused: sheet, resetKey: view ?? "all", frozen });
+
   return (
     <Frame
+      className={empty ? undefined : "app-frame--overlay-bar"}
       bottom={
         empty ? null : (
-          <div className="bottom-bar bottom-bar--ledger">
+          <div ref={barRef} className="bottom-bar bottom-bar--ledger">
             <ActionButton variant="brandSolid" size="large" data-testid="upload-button" onClick={() => setSheet(true)} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
               <PrefixIcon svg={svgs.camera} />
               {t("screens.home.default.upload-button")}

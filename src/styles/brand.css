@@ -1,7 +1,8 @@
 /* 브랜드 색 — 정의는 이 파일 한 곳 (design-rules 4-1 · design/stack.json brandFile).
    앱에서 hex 는 아래 --op-… 정의 값 자리에만 쓴다. 값은 custom-registry.json 의 brandTokens(A 팔레트 + 카카오)와 같다.
    SEED 의미 토큰은 이 파일 안에서만 브랜드 변수로 다시 꽂는다 (SEED 컴포넌트가 그대로 브랜드 색으로 그려진다). */
-:root[data-seed-color-mode] {
+/* 우선순위: SEED 선택자는 최대 (0,3,0) — :root 를 겹쳐 (0,4,0) 으로 올려 CSS 순서와 상관없이 이 파일이 이긴다 (배포본 번들 순서 대응) */
+:root:root:root[data-seed-color-mode] {
   --op-ink: #22201C;
   --op-ink-muted: #6B655B;
   --op-ink-subtle: #8C857A;
@@ -49,8 +50,8 @@
 }
 
 /* 위험 버튼 면은 한 색 — SEED 가 라이트·다크 규칙을 따로 갖고 있어 두 모드 선택자를 모두 덮는다 (rv-18 · design-rules 4-1) */
-:root[data-seed-color-mode],
-:root[data-seed-color-mode][data-seed-user-color-scheme] {
+:root:root:root[data-seed-color-mode],
+:root:root:root[data-seed-color-mode][data-seed-user-color-scheme] {
   --seed-color-bg-critical-solid: var(--op-danger);
   --seed-color-bg-critical-solid-pressed: var(--op-danger-pressed);
   /* 오류 · 위험 글자 / 아이콘 / 오류 입력 선은 한 토큰 (design-rules 13-2 · Q-008) */
@@ -61,8 +62,8 @@
 }
 
 /* SEED brand 의미 토큰 7개 재배선 — 라이트 · 다크 선택자 둘 다 (design-rules 4-1 · quality-r2) */
-:root[data-seed-color-mode],
-:root[data-seed-color-mode][data-seed-user-color-scheme] {
+:root:root:root[data-seed-color-mode],
+:root:root:root[data-seed-color-mode][data-seed-user-color-scheme] {
   --seed-color-bg-brand-solid: var(--op-brand);
   --seed-color-bg-brand-solid-pressed: var(--op-brand-pressed);
   --seed-color-bg-brand-weak: var(--op-brand-weak);

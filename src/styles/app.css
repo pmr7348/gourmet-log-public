@@ -489,6 +489,39 @@ body {
   pointer-events: none;
 }
 
+/* 홈 목록 상태 하단 바 — 본문 위에 겹쳐 서는 오버레이 (28-3 배치 · qs-01). 본문은 화면 아래끝까지 차고
+   목록 끝 안쪽 여백 = 바 높이(x16 + x4 = 80) + 안전 영역 (qs-04 · x5 뺌). 다른 화면 하단 바는 이 클래스가 없어 그대로다 */
+.app-frame--overlay-bar > .bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.app-frame--overlay-bar > .app-frame__body {
+  padding-bottom: calc(var(--seed-dimension-x16) + var(--seed-dimension-x4) + var(--seed-safe-area-bottom, 0px) + 1px); /* 바 윗선 1px 보정 → 맨 끝 카드 ↔ 바 윗면 24 */
+}
+
+/* 홈 하단 바 스크롤 숨김 (28절) — transform 만 쓴다. 높이 · 자리 · 목록 끝 여백은 그대로.
+   숨은 자리는 바 높이 + 안전 영역 + 윗경계 그라데이션 높이(x5) — 그라데이션 조각이 화면 아래에 남지 않게 한다 */
+.bottom-bar[data-autohide] {
+  will-change: transform;
+  transition: transform var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+.bottom-bar[data-autohide][data-hidden] {
+  transform: translateY(calc(100% + var(--seed-safe-area-bottom, 0px) + var(--seed-dimension-x5)));
+  transition-timing-function: var(--seed-timing-function-exit);
+}
+.app-frame--bar[data-autohide-frame] {
+  overflow: clip;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-bar[data-autohide],
+  .bottom-bar[data-autohide][data-hidden] {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* 정리 끝 계열(26-7 · qc-04) — 페이드는 본문이 스크롤된 뒤에만. 스크롤 전 첫 화면에는 윗선 1px 만 있다 */
 .bottom-bar[data-fade-on-scroll]::before {
   opacity: 0;

@@ -199,6 +199,16 @@
     },
     {
       "screen": "home",
+      "state": "scrolled-down",
+      "url": "/home?state=scrolled-down",
+      "scenario": "home.scrolled-down",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
       "state": "needs-check",
       "url": "/home?state=needs-check",
       "scenario": "home.needs-check",

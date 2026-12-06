@@ -1,22 +1,11 @@
 {
   "script": "check-rules --draft",
   "gate": "G3",
-  "verdict": "FAIL",
-  "exitCode": 1,
-  "passed": 11,
+  "verdict": "PASS",
+  "exitCode": 0,
+  "passed": 12,
   "total": 12,
-  "failed": [
-    {
-      "label": "seed-map.json 이 계약의 화면×필수 상태를 덮음",
-      "errors": [
-        "scan.done-first-saved-revisit: 매핑 없음",
-        "scan.done-one: 매핑 없음",
-        "scan.done-no-revisit: 매핑 없음",
-        "scan.done-expanded: 매핑 없음",
-        "map.all-shown: 매핑 없음"
-      ]
-    }
-  ],
+  "failed": [],
   "waiting": [],
   "held": [
     {
@@ -32,6 +21,6 @@
       "reason": "시안 검수 전 — ux-auditor /audit preview"
     }
   ],
-  "unverified": 352,
-  "at": "2026-12-06T13:19:09+09:00"
+  "unverified": 403,
+  "at": "2026-12-07T02:14:28+09:00"
 }

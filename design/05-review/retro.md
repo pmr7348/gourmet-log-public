@@ -716,3 +716,18 @@
 | ux-auditor | /audit final (qa-b 1) | 2026-12-07T00:49:48+09:00 | 2026-12-07T00:54:14+09:00 | 4 | check-audit-output PASS · 검수 FAIL (Major 1 qb-01 · Minor 3) |
 | prototype-builder | /build qa-b fix (qb-01 로딩 뼈대) | 2026-12-07T00:54:14+09:00 | 2026-12-07T01:04:38+09:00 | 10 | 코디네이터 확인: code-hash = captures index (a3ce5168) · qb01 measure 4건 |
 | ux-auditor | /audit final (qa-b 2) | 2026-12-07T01:04:38+09:00 | 2026-12-07T01:13:05+09:00 | 8 | check-audit-output PASS · check-review PASS · 검수 PASS (qb-01 해결 · Minor qb-05 새로) |
+| structure-builder | /structure (qs 스크롤 숨김) | 2026-12-07T01:29:02+09:00 | 2026-12-07T01:29:52+09:00 | 1 | check-contract PASS |
+| ux-auditor | /audit precheck (qs 44) | 2026-12-07T01:29:54+09:00 | 2026-12-07T01:32:22+09:00 | 2 | check-audit-output PASS · 사전 점검 PASS (Major 2 · Minor 5) |
+| structure-builder | /structure (qs pc-219~225) | 2026-12-07T01:32:23+09:00 | 2026-12-07T01:33:37+09:00 | 1 | check-contract PASS |
+| ux-auditor | /audit precheck (qs 45 재점검) | 2026-12-07T01:33:37+09:00 | 2026-12-07T01:34:53+09:00 | 1 | check-audit-output PASS · 사전 점검 PASS (pc-219~225 해결 · 새 지적 0) |
+| rules-builder | /rules (qs 28절) | 2026-12-07T01:36:11+09:00 | 2026-12-07T01:38:34+09:00 | 2 | check-rules --draft PASS · lint-copy FAIL (home.scrolled-down 문구 칸 없음 → ux-writer) |
+| ux-writer | /write-copy (qs home.scrolled-down) | 2026-12-07T01:38:34+09:00 | 2026-12-07T01:39:05+09:00 | 1 | lint-copy PASS 126/126 |
+| prototype-builder | /build 배포본 브랜드 색 우선순위 버그 | 2026-12-07T01:33:37+09:00 | 2026-12-07T01:53:19+09:00 | 20 | lint-tokens PASS · capture 450 (재실행 PASS) · vite preview 배포본 색 = 개발 서버 |
+| prototype-builder | /build (qs 스크롤 숨김) | 2026-12-07T01:53:19+09:00 | 2026-12-07T02:10:00+09:00 | 17 | capture PASS 452 · check-coverage PASS 126 · lint-code-copy PASS · lint-tokens PASS |
+| ux-auditor | /audit final (qs 1) | 2026-12-07T02:10:00+09:00 | 2026-12-07T02:13:47+09:00 | 4 | check-audit-output PASS · 검수 FAIL (Major qs-01 · Minor qs-02 · qs-03) |
+| rules-builder | /rules (qs-01~03 28절 오버레이) | 2026-12-07T02:13:47+09:00 | 2026-12-07T02:14:38+09:00 | 1 | check-rules --draft PASS · lint-copy PASS |
+| prototype-builder | /build (qs fix qs-01~03 오버레이) | 2026-12-07T02:15:04+09:00 | 2026-12-07T02:26:50+09:00 | 12 | capture PASS · check-coverage PASS · lint-code-copy PASS · lint-tokens PASS · 반송 1 (끝 간격 43 vs 24) |
+| ux-auditor | /audit final (qs 2) | 2026-12-07T02:26:50+09:00 | 2026-12-07T02:29:48+09:00 | 3 | check-audit-output PASS · check-review PASS · 검수 PASS (qs-01~03 해결 · Minor qs-04 끝 간격 43→24) |
+| rules-builder | /rules (qs-04 끝 여백 24) | 2026-12-07T02:30:00+09:00 | 2026-12-07T02:30:43+09:00 | 1 | check-rules PASS · lint-copy PASS (코디네이터 확인 뒤 옛 +x5 문장 2곳 보강) |
+| prototype-builder | /build (qs-04 끝 여백) | 2026-12-07T02:30:58+09:00 | 2026-12-07T02:42:50+09:00 | 12 | capture PASS · check-coverage PASS · lint-tokens PASS · 끝 간격 24 (qs4 증거) |
+| ux-auditor | /audit final (qs 3) | 2026-12-07T02:42:50+09:00 | 2026-12-07T02:43:57+09:00 | 1 | check-audit-output PASS · check-review PASS · 검수 PASS (qs-04 해결 · 새 지적 0) |
