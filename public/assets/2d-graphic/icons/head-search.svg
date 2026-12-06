@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" color="#22201C">
+  <!-- 검색 — 돋보기(기록장 결 · 선 1.25 · 둥근 끝) + 렌즈 안 인주 점 하나 -->
+  <circle cx="11" cy="11" r="7"/>
+  <path d="m20 20-3.5-3.5"/>
+  <circle cx="11" cy="11" r="1.4" fill="#B93901" stroke="none"/>
+</svg>

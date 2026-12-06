@@ -22,6 +22,8 @@ type Props = {
   right?: ReactNode;
   /** plain-search: 같은 고정 묶음에 둘 검색 칸 */
   search?: ReactNode;
+  /** home: 같은 고정 묶음의 아랫줄 칸 `head-button-row` (지도 · 검색 · 근처 — 27-1) */
+  lower?: ReactNode;
   /** photo-detail: 사진 칸 요소 — 아랫면이 바 아랫면 위로 올라가면 「사진 지난 뒤」 */
   photoEl?: HTMLElement | null;
   /** photo-detail: 본문 식당 이름 줄의 글자 요소(Text) — 이 요소가 바 아래로 지나간 뒤에 바 제목이 나타난다 (6-9 · Q2-007) */
@@ -61,7 +63,7 @@ function EndKeepTitle({ text }: { text: string }) {
  * 두 상태(맨 위 / 스크롤 중)는 본문 첫 줄 앞 1px 감시 요소를 IntersectionObserver 로 본다. 전환은 즉시(transition 없음).
  * photo-detail 은 사진이 화면 맨 위에서 시작하고 바가 그 위에 겹친다 — 사진을 지나면 종이 바탕 + 구분선 + 제목.
  */
-export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId = "back-button", backLabel, right, search, photoEl, titleEl, nameEl, folded = false }: Props) {
+export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId = "back-button", backLabel, right, search, lower, photoEl, titleEl, nameEl, folded = false }: Props) {
   const sentinel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -201,6 +203,11 @@ export function ScreenTopBar({ variant, title, left, noBack, onBack, backTestId 
           <div className="screen-top-bar__title">{showTitle && title ? <EndKeepTitle text={title} /> : null}</div>
           {right}
         </div>
+        {lower ? (
+          <div className="screen-top-bar__lower head-button-row" data-testid="head-button-row">
+            {lower}
+          </div>
+        ) : null}
         {search ? <div className="screen-top-bar__search">{search}</div> : null}
       </header>
     </>

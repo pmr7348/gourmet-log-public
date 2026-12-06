@@ -152,31 +152,6 @@ export function SkeletonPlaceRows({ count = 5 }: { count?: number }) {
   );
 }
 
-/** 기록함 위쪽 두 자리 — 확인 필요 안내 상자(제목 + 두 줄 + 링크)와 「근처에서 가본 곳」 줄. 실제 순서 · 높이와 같게 둬 다 불러와도 목록이 밀리지 않는다 (rv-r2-20) */
-export function SkeletonHomeHead() {
-  return (
-    <>
-      <Gutter style={{ paddingBottom: "var(--seed-dimension-x3)" }}>
-        <HStack gap="x3" align="center" style={{ borderRadius: "var(--seed-radius-r3)", background: "var(--seed-color-bg-neutral-weak)", padding: "var(--seed-dimension-x4)" }}>
-          <VStack gap="x2" flexGrow={1}>
-            <Skeleton width="calc(var(--seed-dimension-x16) * 2)" height="x4" radius="8" />
-            <Skeleton width="calc(var(--seed-dimension-x16) * 3)" height="x3" radius="8" />
-          </VStack>
-          <Skeleton width="x12" height="x4" radius="8" />
-        </HStack>
-      </Gutter>
-      <Box style={{ borderTop: "1px solid var(--seed-color-stroke-neutral-muted)", borderBottom: "1px solid var(--seed-color-stroke-neutral-muted)" }}>
-        <Gutter>
-          <HStack gap="x2" align="center" style={{ minHeight: "var(--seed-dimension-x12)" }}>
-            <Skeleton width="x5" height="x5" radius="8" />
-            <Skeleton width="calc(var(--seed-dimension-x16) * 2.5)" height="x4" radius="8" />
-          </HStack>
-        </Gutter>
-      </Box>
-    </>
-  );
-}
-
 /** 기록함 로딩 뼈대 (13-7 Skeleton 일치 · rv-q14) — 월 머리 줄(글자 + 가는 선) · 날짜 열 · 타임라인 선과 점 · 썸네일 · 두 줄 글을 실제 목록과 같은 자리 · 같은 높이로 */
 export function SkeletonVisitMonths({ rows = 3, rail = true, groups }: { rows?: number; rail?: boolean; groups?: number[] }) {
   return (

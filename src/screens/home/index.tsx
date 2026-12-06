@@ -19,22 +19,27 @@ import { Sentences } from "../../ui/Copy.tsx";
 import { clearScanResult } from "../../lib/scanResult.ts";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
 import { Ico, svgs } from "../../ui/icons.tsx";
-import { EmptyState, SkeletonHomeHead, SkeletonVisitMonths } from "../../ui/States.tsx";
+import { showResultToast } from "../../ui/ResultToast.tsx";
+import { EmptyState, SkeletonVisitMonths } from "../../ui/States.tsx";
 import { VisitMonths, useInit } from "../../ui/lists.tsx";
 
 type Body = { visits: VisitView[]; total: number; needsCheck: number; hasPlaces: boolean };
 type Init = { view?: "needs-check"; blocked?: boolean };
 
-const hit = { minWidth: "var(--seed-dimension-x12)", minHeight: "var(--seed-dimension-x12)" } as const;
 
 
-type BandKind = "account-deleted" | "upload-late" | "logged-out" | "nudge";
-/** 보조 띠 한 번에 하나 — 계정 지워짐 > 올리지 못한 기록 > 로그아웃 안내 > 권유 (17-2) */
-function pickBand(a: AccountStatus | null): BandKind | null {
+type BandKind = "account-deleted" | "policy" | "logged-out" | "needs" | "upload-late" | "nudge";
+/**
+ * 띠 칸은 하나 — 저장 불가(칸을 혼자 씀) > 계정 지워짐 · 처리방침 · 로그아웃 안내(닫기 전일 때) > 식당 미정 > 올리지 못한 기록 > 로그인 권유 (27-3 · flows U-01).
+ * 밀려난 띠는 닫은 것으로 세지 않는다. 종류는 목록이 처음 그려질 때 한 번 정한다(아래 HomeBody)
+ */
+function pickBand(a: AccountStatus | null, policy: boolean, needsCheck: number): BandKind | null {
   if (!a) return null;
   if (a.bands.accountDeleted) return "account-deleted";
-  if (a.bands.uploadLate) return "upload-late";
+  if (policy) return "policy";
   if (a.bands.loggedOut === "band") return "logged-out";
+  if (needsCheck > 0) return "needs";
+  if (a.bands.uploadLate) return "upload-late";
   if (a.bands.nudge) return "nudge";
   return null;
 }
@@ -78,11 +83,8 @@ function HomeBody({ init }: { init: Init }) {
   const account = useRemote<AccountStatus>("/api/account");
   const acct = account.status === "ready" ? account.data : null;
   const [bandClosed, setBandClosed] = useState(false);
-  // 접기 (21-3) — 기존 보조 띠 → 근처 진입 순. 변경 안내 띠 · 계정 지워짐 한 줄은 접지 않는다
-  const [foldBand, setFoldBand] = useState(false);
-  const [foldNear, setFoldNear] = useState(false);
-  const slotRef = useRef<HTMLDivElement>(null);
-  const nearRef = useRef<HTMLDivElement>(null);
+  // 띠 종류는 목록이 처음 그려질 때 한 번 정하고 이 화면을 떠날 때까지 바꾸지 않는다(숫자 · 대상만 데이터를 따른다 · 27-3)
+  const kindRef = useRef<{ view: boolean; kind: BandKind | null } | null>(null);
   // 변경 안내 띠의 대상 건 — 이 열기에서 한 번 정한다(닫은 직후 다음 건은 이 열기 동안 서지 않는다 · pc-140)
   const [noticeView] = useState<NoticeView | null>(() => pickBandNotice());
   const [noticeClosing, setNoticeClosing] = useState(false);
@@ -103,7 +105,13 @@ function HomeBody({ init }: { init: Init }) {
 
   // ── 보조 띠 (17-2) ─────────────────────────────────────
   const [bandClosing, setBandClosing] = useState(false);
-  const band: BandKind | null = view || bandClosed || !ready || empty ? null : pickBand(acct);
+  const noticeAvail = Boolean(noticeView) && acct?.mode !== "demo";
+  if (ready && !empty && (kindRef.current === null || kindRef.current.view !== Boolean(view))) {
+    kindRef.current = { view: Boolean(view), kind: view || init.blocked ? null : pickBand(acct, noticeAvail, ready.needsCheck) };
+  }
+  const kind = kindRef.current?.kind ?? null;
+  const band: BandKind | null = ready && !empty ? kind : null;
+  const mainBand = band && band !== "policy" && !bandClosed && !(band === "needs" && ready !== null && ready.needsCheck === 0) ? band : null;
   const dismiss = (b: BandKind) => {
     void api("/api/account/dismiss", { method: "POST", body: { band: b } });
     // 닫기: 투명도 d2 100ms → 높이 접힘 d4 200ms (접히는 동안 누름 안 받음). 같은 화면에서는 다른 띠가 이어 서지 않는다
@@ -125,7 +133,8 @@ function HomeBody({ init }: { init: Init }) {
     }
   };
   // ── 변경 안내 띠 (21-1 ~ 21-4) — 서는 곳: 목록이 보이는 전체 보기 · 빈 기록함. 확인 필요 보기 · 예시 모드 · loading · error 에는 서지 않는다
-  const noticeStands = Boolean(noticeView) && !noticeClosed && !view && acct?.mode !== "demo" && !init.blocked && ready !== null;
+  // 빈 기록함은 종류를 따로 정하지 않는다 — 계정 지워짐 띠가 서 있으면 처리방침 띠는 서지 않는다(띠 하나)
+  const noticeStands = Boolean(noticeView) && !noticeClosed && !view && acct?.mode !== "demo" && !init.blocked && ready !== null && (empty ? !(acct?.bands.accountDeleted && !bandClosed) : band === "policy");
   const closeNotice = (after: () => void) => {
     // 읽은 것으로 저장(저장이 안 돼도 이 열기 동안은 접힌다)
     if (noticeView) markSeen(noticeView.notice.id);
@@ -148,7 +157,7 @@ function HomeBody({ init }: { init: Init }) {
   const noticeKeys = empty ? "screens.home.policy-notice-empty" : "screens.home.policy-notice";
   const noticeEl =
     noticeStands && noticeView ? (
-      <div className={band === "account-deleted" ? "band-slot band-slot--tight" : "band-slot"} data-testid="policy-notice-slot" data-closing={noticeClosing ? "" : undefined}>
+      <div className="band-slot" data-testid="policy-notice-slot" data-closing={noticeClosing ? "" : undefined}>
         <Gutter>
           <PolicyNoticeBand
             text={t(`${noticeKeys}.policy-notice-text-${noticeView.notice.document === "terms" ? "terms-" : ""}${noticeView.phase}`, { date: dateShort(noticeView.notice.effectiveDate) })}
@@ -160,32 +169,6 @@ function HomeBody({ init }: { init: Init }) {
         </Gutter>
       </div>
     ) : null;
-
-  // 360×800 접는 규칙 (pc-79 · 21-3) — 첫 방문 카드 아랫면이 하단 「올리기」 바 윗면 위에 들어와야 한다.
-  // 순서: ① 기존 보조 띠(계정 지워짐 제외) ② 근처 진입 ③ 그래도 안 들어오면 받아들인다. 닫은 것으로 세지 않는다.
-  // 첫 그림 전에 판단한다(useLayoutEffect — 보였다 사라지는 깜빡임 없음 · 모션 없음)
-  useLayoutEffect(() => {
-    if (!ready || empty || view) return;
-    const check = () => {
-      const card = document.querySelector<HTMLElement>('[data-testid^="visit-"]');
-      const bar = document.querySelector<HTMLElement>(".bottom-bar");
-      if (!card) return;
-      const els = [slotRef.current, nearRef.current];
-      const was = els.map((el) => el?.hasAttribute("data-folded") ?? false);
-      for (const el of els) el?.removeAttribute("data-folded"); // 같은 동기 구간에서 펴 보고 되돌린다 — 그려지지 않는다
-      const limit = window.innerHeight - (bar?.getBoundingClientRect().height ?? 0);
-      const natural = card.getBoundingClientRect().bottom + window.scrollY;
-      const hBand = slotRef.current?.offsetHeight ?? 0;
-      els.forEach((el, i) => was[i] && el?.setAttribute("data-folded", ""));
-      const nextBand = natural > limit && hBand > 0;
-      const nextNear = natural - (nextBand ? hBand : 0) > limit && nearRef.current !== null;
-      setFoldBand(nextBand);
-      setFoldNear(nextNear);
-    };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, [band, ready, empty, view, noticeStands, noticeClosed, bandClosed]);
 
   // 앞 칸이 기록함 기본이면 그 칸으로 돌아가고, 아니면 기록함 기본으로 바꿔 연다 (pc-60)
   const backToAll = () => {
@@ -202,15 +185,17 @@ function HomeBody({ init }: { init: Init }) {
     else void navigate("/home?view=needs-check");
   };
 
-  // 기존 보조 띠 한 칸 — 위 간격: 묶음 맨 위는 x3, 그 아래 띠는 x2 (21-2). 계정 지워짐 한 줄은 접지 않는다
-  const bandSlot = (foldable: boolean, order: number) => (
-    <div ref={foldable ? slotRef : undefined} className={order > 0 ? "band-slot band-slot--tight" : "band-slot"} data-testid="band-slot" data-folded={foldable && foldBand ? "" : undefined} data-closing={bandClosing ? "" : undefined}>
+  // 띠 칸 — 한 번에 하나. 위 간격은 제목 블록 아래 x3 가 맡는다(칸 자체의 위 여백 없음 · 27-3)
+  const bandSlot = (
+    <div className="band-slot" data-testid="band-slot" data-closing={bandClosing ? "" : undefined}>
       <Gutter>
-        {band === "account-deleted" ? (
+        {mainBand === "needs" ? (
+          <NeedsBand n={ready?.needsCheck ?? 0} onOpen={openNeeds} />
+        ) : mainBand === "account-deleted" ? (
           <Band text={t("screens.home.default.account-deleted-band", { n: acct?.deletedBundle ?? 0 })} action={t("screens.home.default.account-deleted-band-action")} openLabel={t("screens.home.default.account-deleted-open")} dismissLabel={t("screens.home.default.account-deleted-dismiss")} openId="account-deleted-open" dismissId="account-deleted-dismiss" onOpen={() => openBand("account-deleted")} onDismiss={() => dismiss("account-deleted")} closing={bandClosing} />
-        ) : band === "upload-late" ? (
+        ) : mainBand === "upload-late" ? (
           <Band text={t(acct?.expired ? "screens.home.upload-late.upload-late-band-expired" : "screens.home.upload-late.upload-late-band", { n: acct?.unsent ?? 0 })} action={t(acct?.expired ? "screens.home.upload-late.upload-late-band-expired-action" : "screens.home.upload-late.upload-late-band-action")} openLabel={t("screens.home.upload-late.upload-late-open")} dismissLabel={t("screens.home.upload-late.upload-late-dismiss")} openId="upload-late-open" dismissId="upload-late-dismiss" onOpen={() => openBand("upload-late")} onDismiss={() => dismiss("upload-late")} closing={bandClosing} />
-        ) : band === "logged-out" ? (
+        ) : mainBand === "logged-out" ? (
           <Band text={t("screens.home.logged-out-list.logged-out-band")} action={t("screens.home.logged-out-list.logged-out-band-action")} openLabel={t("screens.home.logged-out-list.login-open")} dismissLabel={t("screens.home.logged-out-list.logged-out-dismiss")} openId="login-open" dismissId="logged-out-dismiss" onOpen={() => openBand("logged-out")} onDismiss={() => dismiss("logged-out")} closing={bandClosing} />
         ) : (
           <Band text={t("screens.home.login-nudge.login-nudge-banner")} action={t("screens.home.login-nudge.login-nudge-banner-action")} openLabel={t("screens.home.login-nudge.login-nudge-open")} dismissLabel={t("screens.home.login-nudge.login-nudge-dismiss")} openId="login-nudge-open" dismissId="login-nudge-dismiss" onOpen={() => openBand("nudge")} onDismiss={() => dismiss("nudge")} closing={bandClosing} />
@@ -218,6 +203,11 @@ function HomeBody({ init }: { init: Init }) {
       </Gutter>
     </div>
   );
+  // 머리 아랫줄 흐림 (27-4) — (가) 기록이 없음: 셋 다 · (나) 식당이 정해진 방문도 식당 미정도 없음: 근처만
+  const faintAll = empty;
+  const faintNear = ready !== null && !empty && !ready.hasPlaces && ready.needsCheck === 0;
+  const featureToast = () => showResultToast({ message: t("screens.home.empty.empty-feature-toast"), testId: "empty-feature-toast" });
+  const nearbyToast = () => showResultToast({ message: t("screens.home.kept-only.nearby-faint-toast"), testId: "nearby-faint-toast" });
 
   return (
     <Frame
@@ -232,27 +222,28 @@ function HomeBody({ init }: { init: Init }) {
         )
       }
     >
-      {/* 상단 영역(고정): 워드마크 lockup(높이 x9) + 지도 · 검색 · 설정 (아이콘 밑에 짧은 글자). 확인 필요 보기에서는 뒤로 가기 */}
+      {/* 상단 영역(고정) 두 줄 (27-1): 윗줄 = 워드마크 lockup(높이 x9) + 설정(아이콘만) · 아랫줄 head-button-row = 지도 · 검색 · 근처(아이콘 + 글자). 아랫줄은 전체 실패를 뺀 모든 상태에서 같은 자리 */}
       <ScreenTopBar
         variant="home"
         left={<img src="/assets/2d-graphic/logo/lockup-a.svg" alt={t("screens.revisit-notification.default.app-name")} style={{ display: "block", height: "var(--seed-dimension-x9)", width: "auto" }} />}
         right={
-          data.status === "failed" ? null : (
-            <HStack gap="x0_5" style={{ marginInlineEnd: "calc(var(--seed-dimension-x3) * -1)", marginInlineStart: "auto" }}>
-              {empty ? null : (
-                <>
-                  <HeadIcon label={t("screens.home.default.map-button")} svg={svgs.map} tid="map-button" onPress={() => void navigate("/map")} />
-                  <HeadIcon label={t("screens.home.default.search-button")} svg={svgs.search} tid="search-button" onPress={() => void navigate("/search")} />
-                </>
-              )}
-              <HeadIcon label={t("screens.home.default.settings-button")} svg={svgs.gear} tid="settings-button" onPress={() => void navigate("/settings")} />
-            </HStack>
+          <ActionButton variant="ghost" size="small" layout="iconOnly" aria-label={t("screens.home.default.settings-button")} data-testid="settings-button" onClick={() => void navigate("/settings")} className="head-settings">
+            <Ico svg={svgs.gear} size="x5" color="fg.neutralMuted" />
+          </ActionButton>
+        }
+        lower={
+          data.status === "failed" ? undefined : (
+            <>
+              <HeadButton label={t("screens.home.default.map-button")} svg={svgs.headMap} tid="map-button" faint={faintAll} onPress={() => void navigate("/map")} onFaint={featureToast} />
+              <HeadButton label={t("screens.home.default.search-button")} svg={svgs.headSearch} tid="search-button" faint={faintAll} onPress={() => void navigate("/search")} onFaint={featureToast} />
+              <HeadButton label={t("screens.home.default.nearby-entry")} svg={svgs.headNearby} tid="nearby-entry" faint={faintAll || faintNear} onPress={() => void navigate("/nearby")} onFaint={faintAll ? featureToast : nearbyToast} />
+            </>
           )
         }
       />
 
       {/* 제목 줄: 제목 + 합계(먹색) · 부제 · 이중 먹선. 부제는 목록 줄이 그려지는 상태에만 서고, loading 은 글자 없이 같은 높이 자리만 잡는다 (23-6) */}
-      <VStack gap="x2" paddingX="spacingX.globalGutter" paddingTop="x3" paddingBottom="x4">
+      <VStack gap="x2" paddingX="spacingX.globalGutter" paddingTop="x2" paddingBottom="x3">
         <div>
         <HStack justify="space-between" className="baseline">
           <Text textStyle="t8Bold" color="fg.neutral" id="home-title" tabIndex={-1} style={{ outline: "none" }}>
@@ -289,7 +280,6 @@ function HomeBody({ init }: { init: Init }) {
       {loading ? (
         // 앱 머리 · 제목 줄 · 하단 올리기 바는 로딩에도 실물이고, 월 머리 줄과 타임라인 선·점도 실물과 같은 자리 (13-7)
         <div role="status" aria-busy="true" aria-label={t("screens.home.loading.loading-text")}>
-          {view ? null : <SkeletonHomeHead />}
           <Box style={{ paddingTop: "var(--seed-dimension-x5)", paddingBottom: "var(--seed-dimension-x6)" }}>
             <SkeletonVisitMonths />
           </Box>
@@ -336,40 +326,11 @@ function HomeBody({ init }: { init: Init }) {
             </Gutter>
           ) : null}
 
-          {/* 확인 필요는 목록 위 안내 상자 한 곳에서만 — 종이 톤 면 + 먹 글씨 (인주 빨강 없음) */}
-          {ready.needsCheck > 0 ? (
-            <Gutter style={{ paddingBottom: "var(--seed-dimension-x3)" }}>
-              <Callout.Root tone="neutral" data-testid="needs-check-bundle" onClick={view ? undefined : openNeeds} style={{ borderRadius: "var(--seed-radius-r3)", cursor: view ? undefined : "pointer" }}>
-                <Callout.Content>
-                  <Callout.Title className="copy">{t(`${k}.needs-check-bundle`, { n: ready.needsCheck })}</Callout.Title>
-                  <Callout.Description className="copy">
-                    <Sentences text={t(`${k}.needs-check-bundle-body`)} />
-                  </Callout.Description>
-                </Callout.Content>
-                {view ? null : <Callout.Link className="nowrap">{t("screens.visit-detail.unmatched.set-place")}</Callout.Link>}
-              </Callout.Root>
-            </Gutter>
-          ) : null}
+          {/* 띠 칸은 하나 (27-3) — 계정 지워짐 · 처리방침 · 로그아웃 안내 > 식당 미정 > 올리지 못한 기록 > 권유. 목록과 같은 응답에서 정해 처음 그림에 포함한다 */}
+          {band === "policy" ? noticeEl : null}
+          {mainBand ? bandSlot : null}
 
-          {/* 근처 진입 — 식당이 정해진 방문이 1건 이상일 때만 */}
-          {ready.hasPlaces && !view ? (
-            <Box ref={nearRef} className="fold-slot" data-folded={foldNear ? "" : undefined} style={{ borderTop: "1px solid var(--seed-color-stroke-neutral-muted)", borderBottom: "1px solid var(--seed-color-stroke-neutral-muted)" }}>
-              <Gutter>
-                <ActionButton variant="ghost" size="medium" data-testid="nearby-entry" onClick={() => void navigate("/nearby")} style={{ width: "100%", justifyContent: "flex-start", minHeight: "var(--seed-dimension-x12)", paddingInline: 0 }}>
-                  <PrefixIcon svg={svgs.pin} />
-                  <span style={{ flexGrow: 1, textAlign: "start" }}>{t("screens.home.default.nearby-entry")}</span>
-                  <SuffixIcon svg={svgs.chevron} />
-                </ActionButton>
-              </Gutter>
-            </Box>
-          ) : null}
-
-          {/* ④ 보조 띠 묶음 (21-2) — 위에서부터 계정 지워짐 한 줄 > 변경 안내 띠 > 나머지 기존 띠 하나(pickBand). 목록과 같은 응답에서 정해 처음 그림에 포함한다 */}
-          {band === "account-deleted" ? bandSlot(false, 0) : null}
-          {noticeEl}
-          {band && band !== "account-deleted" ? bandSlot(true, noticeEl ? 1 : 0) : null}
-
-          <Box style={{ paddingTop: "var(--seed-dimension-x5)", paddingBottom: "var(--seed-dimension-x6)" }}>
+          <Box style={{ paddingTop: (band === "policy" && noticeStands) || mainBand !== null ? "var(--seed-dimension-x3)" : "var(--seed-dimension-x5)", paddingBottom: "var(--seed-dimension-x6)" }}>
             <VisitMonths visits={ready.visits} onOpen={openVisit} unmatchedBadge={view ? undefined : t("screens.home.default.unmatched-badge")} clue={Boolean(view)} sealMax={2} />
           </Box>
         </>
@@ -396,15 +357,36 @@ function HomeBody({ init }: { init: Init }) {
   );
 }
 
-/** 머리 아이콘 — 아이콘 밑에 짧은 글자 (rv-02). 누르는 영역 x12 이상 */
-function HeadIcon({ label, svg, tid, onPress }: { label: string; svg: ReactNode; tid: string; onPress: () => void }) {
+/**
+ * 머리 아랫줄 버튼 (27-1 · 27-4) — 아이콘 + 글자 · 요소 높이 x12 · 보이는 면은 ::before(x10).
+ * 흐린 때는 disabled 가 아니라 aria-disabled 로 둔다(초점이 가고 Enter · Space 가 같은 토스트를 띄운다). 이름은 평소와 같다.
+ * testid 는 감싸개(span)에 둔다 — Playwright 의 click 은 aria-disabled 단추를 「눌 수 없음」으로 보고 기다리다 끝나, 캡처가 이 단추를 눌러 토스트를 띄울 수 없기 때문이다(감싸개를 누르면 안쪽 단추가 받는다)
+ */
+function HeadButton({ label, svg, tid, faint, onPress, onFaint }: { label: string; svg: ReactNode; tid: string; faint: boolean; onPress: () => void; onFaint: () => void }) {
   return (
-    <ActionButton variant="ghost" size="small" aria-label={label} data-testid={tid} onClick={onPress} style={{ ...hit, height: "auto", flexDirection: "column", gap: 0, paddingInline: "var(--seed-dimension-x2)", paddingBlock: "var(--seed-dimension-x1)" }}>
-      <Ico svg={svg} size="x5" color="fg.neutralMuted" />
-      <Text textStyle="t1Regular" color="fg.neutralMuted" className="nowrap">
-        {label}
+    <span className="head-btn-slot" data-testid={tid} aria-disabled={faint ? true : undefined}>
+      <ActionButton variant="ghost" size="small" layout="withText" className="head-btn" aria-disabled={faint ? true : undefined} onClick={faint ? onFaint : onPress}>
+        <Ico svg={svg} size="x4_5" color={faint ? "fg.neutralSubtle" : "fg.neutral"} />
+        <Text textStyle="t3Regular" color={faint ? "fg.neutralSubtle" : "fg.neutral"} className="nowrap head-btn__label">
+          {label}
+        </Text>
+      </ActionButton>
+    </span>
+  );
+}
+
+/** 식당 미정 띠 (27-3 · F-03) — 띠 전체가 button 하나. 닫기 없음 · 오른쪽 chevron · 1건이면 그 방문의 식당 정하기, 여러 건이면 식당 미정 보기 */
+function NeedsBand({ n, onOpen }: { n: number; onOpen: () => void }) {
+  const one = n === 1;
+  return (
+    <button type="button" className="needs-band" data-testid="needs-check-bundle" aria-label={t(`screens.home.default.needs-check-bundle-label-${one ? "one" : "many"}`, { n })} onClick={onOpen}>
+      <Text textStyle="t3Regular" color="fg.neutral" className="copy tnum needs-band__text">
+        {t("screens.home.default.needs-check-bundle", { n })}
+        <span className="home-band__sep" aria-hidden />
+        {t(`screens.home.default.needs-check-bundle-body-${one ? "one" : "many"}`)}
       </Text>
-    </ActionButton>
+      <Ico svg={svgs.chevron} size="x4" color="fg.neutralMuted" />
+    </button>
   );
 }
 

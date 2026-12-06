@@ -388,7 +388,10 @@ export const scenarios = {
     "upload-late": [ui("home", {})],
     // 처리방침 변경 안내(f8-07) — 고정 시계는 fixtures.ts 가 세운다
     "policy-notice": [ui("home", {})],
-    "policy-notice-empty": [http.get("/api/visits", () => HttpResponse.json({ visits: [], total: 0, needsCheck: 0, hasPlaces: false }))],
+    "policy-notice-empty": [http.get("/api/visits", () => HttpResponse.json({ visits: [], total: 0, needsCheck: 0, hasPlaces: false }))],    // 묶음 B — 띠 하나 · 근처만 흐림 (가짜 세션 픽스처는 fixtures.ts)
+    "band-stack-needs": [ui("home", {})],
+    "band-stack-policy": [ui("home", {})],
+    "kept-only": [ui("home", {})],
   },
   "register-confirm": {
     default: [

@@ -303,6 +303,50 @@
     },
     {
       "screen": "home",
+      "state": "band-stack-needs",
+      "url": "/home?state=band-stack-needs",
+      "scenario": "home.band-stack-needs",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "band-stack-policy",
+      "url": "/home?state=band-stack-policy",
+      "scenario": "home.band-stack-policy",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
+      "state": "kept-only",
+      "url": "/home?state=kept-only",
+      "scenario": "home.kept-only",
+      "overlays": [
+        {
+          "id": "nearby-faint-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "nearby-entry"
+              }
+            ],
+            "waitFor": "nearby-faint-toast"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "home",
       "state": "loading",
       "url": "/home?state=loading",
       "scenario": "home.loading",
@@ -316,6 +360,20 @@
       "state": "empty",
       "url": "/home?state=empty",
       "scenario": "home.empty",
+      "overlays": [
+        {
+          "id": "empty-feature-toast",
+          "kind": "toast",
+          "open": {
+            "steps": [
+              {
+                "click": "map-button"
+              }
+            ],
+            "waitFor": "empty-feature-toast"
+          }
+        }
+      ],
       "viewport": [
         "mobile",
         "mobile-min"
@@ -2133,6 +2191,33 @@
               }
             ],
             "waitFor": "result-toast"
+          }
+        },
+        {
+          "id": "delete-all-confirm-signed-in",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              }
+            ],
+            "waitFor": "delete-all-dialog"
+          }
+        },
+        {
+          "id": "delete-all-confirm-signed-in-detail",
+          "kind": "dialog",
+          "open": {
+            "steps": [
+              {
+                "click": "delete-all-button"
+              },
+              {
+                "click": "delete-detail-toggle"
+              }
+            ],
+            "waitFor": "delete-detail"
           }
         }
       ],

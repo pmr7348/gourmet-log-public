@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" color="#22201C">
+  <!-- 미식 지도 — 접은 종이 지도(기록장 결 · 선 1.25 · 둥근 끝) + 가운데 칸에 인주 점 하나 -->
+  <path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/>
+  <path d="M9 4v14M15 6v14"/>
+  <circle cx="12" cy="11" r="1.4" fill="#B93901" stroke="none"/>
+</svg>

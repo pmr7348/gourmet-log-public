@@ -1734,3 +1734,34 @@
 - 자체 확인(참고): 없음
 - 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS · 코드 해시 sha256:9c742a592b53b754d79dd6929f0b99d283fa4306f36406e709d97bd088e9bb4d
 - 재작업: 0
+
+## 라운드 · 2026-12-07 · 처음 구현 (QA 묶음 B 홈 정리 · design-rules 27절)
+- 화면: home 1개 변경 · 화면×필수 상태 125칸(새 3칸: band-stack-needs · band-stack-policy · kept-only) · Custom 신규 0개(ScreenTopBar 에 아랫줄 칸 `lower`만 더함)
+- 설치: 없음
+- 한 일: 머리 두 줄(윗줄 로고 + 설정 아이콘만 · 아랫줄 `head-button-row` 지도 · 검색 · 근처) · 아이콘 3개 `svgs.headMap/headSearch/headNearby` 인라인(원본 head-*.svg 와 같은 경로) · 띠 하나(`pickBand` 7단 · 종류는 목록이 처음 그려질 때 ref 로 한 번 정함) · 식당 미정 띠 전체 button(`NeedsBand` · 닫기 없음 · chevron · 1건 → register-confirm · 여러 건 → ?view=needs-check) · 흐린 버튼 `aria-disabled` + 토스트 둘(`empty-feature-toast` · `nearby-faint-toast` · 기존 `showResultToast` · role=status 영역) · 옛 `foldBand` · `foldNear` · `band-slot--tight` · `fold-slot` · `data-folded` · 확인 필요 보기 안 띠 삭제 · routes.json 3줄 + `home.empty` 겹침 + `settings.signed-in-delete-failed` 겹침 둘(qc-20) · 픽스처 3개 · `upload-late` 픽스처는 식당 미정 0건으로 바꿈(식당 미정 띠가 올리지 못한 기록 띠를 가리므로)
+- 검사 때문에 바꾼 값: 없음
+- 설계와 다른 점(보고만 · design/02·03 미수정):
+  - 흐린 버튼의 `data-testid` 를 단추가 아니라 감싸개 span 에 두고 `aria-disabled` 를 둘 다에 둠 — capture 의 `page.click` 이 `aria-disabled` 단추를 「눌 수 없음」으로 보고 10초 기다리다 FAIL 해서(겹침 3칸을 열 수 없음). 안쪽 단추는 aria-disabled · disabled 속성 없음 · 초점 · Enter · Space 그대로
+  - 전체 실패(network-error)에서 설정 아이콘을 남기고 아랫줄만 뺌(27-1 문장 따름 · 옛 코드는 오른쪽 전체를 뺐음)
+  - 식당 미정 띠 읽기 이름은 content 의 `needs-check-bundle-label-one/many`(「식당 미정 1건 · 식당 정하기」)라 보이는 글(「…이 방문의 식당을 정해 주세요」)과 다름
+  - 빈 계열: 접기 판단(foldArt · foldBody)은 두 폭 모두 접지 않고 끝남(startBottom 784 ≤ 800 · 828 ≤ 844)
+- 반송·질문: 없음
+- 증거: 첫 카드 윗선 y(`[data-testid^="visit-"]` 첫 요소) 고치기 전 u01-1--home--{state}@{폭}--before.json → 후 --after.json (360 / 390)
+| 상태 | 전 360 → 후 | 전 390 → 후 | 기준 ≤320 / ≤338 |
+|---|---|---|---|
+| default(식당 미정 띠) | 373 → 261 | 381 → 269 | 통과 |
+| policy-notice | 433 → 265 | 441 → 273 | 통과 |
+| login-nudge | 295 → 265 | 303 → 273 | 통과 |
+| upload-late | 369 → 261 | 377 → 269 | 통과 |
+| logged-out-list | 295 → 265 | 303 → 273 | 통과 |
+| signed-in | 309 → 261 | 317 → 269 | 통과 |
+| demo-edited(예시 띠 포함) | 357 → 309 | 365 → 317 | 통과 |
+| needs-check | 238 → 200 | 246 → 208 | 통과 |
+| band-stack-needs · band-stack-policy(새 · 전 없음) | 265 | 273 | 통과 |
+  - 머리(evidence/q27--home--default@{mobile-min|mobile}--after.json): 묶음 96 / 104 · 윗줄 48 / 56 · `head-button-row` 높이 48 · 버튼 높이 48 · 글자 13px · 한 줄 · 아이콘 18×18 · 아이콘↔글자 4 · 버튼 사이 8 · 첫 버튼 왼쪽 = gutter 16 · `scrollWidth` 358 ≤ `clientWidth` 358 · 설정 눌림 48×48 · 기어 오른쪽 끝 ↔ gutter 선 16 · 면 40 · 모서리 8 · 면 rgb(244,241,234) · 점 rgb(185,57,1)
+  - 띠(default): 제목 이중선 아랫선 ↔ 띠 12 · 띠 높이 48 · 띠 ↔ 첫 월 머리 아래 34(= 목록 위 12 + 월 머리 22) · chevron 16×16 · chevron 오른쪽 ↔ 띠 오른쪽 14 · 글 대비 14.42:1
+  - 흐린(empty · evidence/q27--home--empty@…): 세 버튼 `aria-disabled=true` · `disabled` 없음 · opacity 1 · 글 · 점 rgb(140,133,122) · 이름 평소와 같음 · Tab 순서에 듦 · 토스트 1개 role=status · 아랫면 = 하단 바 윗면 − 12 · 4초 뒤 사라짐 · Enter · Space 도 같은 토스트 · kept-only 는 근처만 `aria-disabled`
+- 같은 원인: 없음 (fix-list 라운드 아님)
+- 자체 확인(참고): 두 폭에서 default · needs-check · policy-notice · band-stack-* · login-nudge · upload-late · logged-out-list · signed-in · demo-edited · kept-only · empty · policy-notice-empty · logged-out · loading · error 를 훑어 띠 2개 이상 · 머리 깨짐 없음(띠 요소 수 ≤ 1 · 페이지 오류 0) — 완료 근거 아님
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS(125/125 · 겹침 100/100) · capture PASS(450장 · 겹침 200) · 코드 해시 sha256:4ce302b6bd70220fb65c59573aff3daa83a8515425bceb2db3146bda62a56f7d (code-hash 재계산 같음)
+- 재작업: 0 (CRLF 로 잘못 저장된 파일 8개를 LF 로 되돌린 것은 캡처 전에 처리)

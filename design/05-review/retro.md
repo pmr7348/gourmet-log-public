@@ -703,3 +703,16 @@
 | ux-auditor | /audit final (qa-c 5) | 2026-12-06T15:49:57+09:00 | 2026-12-06T15:52:11+09:00 | 2 | check-audit-output PASS · check-review PASS · Minor 1 (qc-20 검수 범위 누락) |
 
 - qa-c 요약 (코디네이터): precheck 2회(41 FAIL → 42 PASS) · G2 3회 · G3 3회 · 최종 검수 5회차 PASS (1회차 FAIL Major 1 → 이후 Minor 연쇄 수정 · 회귀 1건 qc-19) · G5 2026-12-06 · 남김 qc-20(검수 범위 누락 · 다음 묶음) · 편집 범위 이탈 1건(ux-writer 가 src 수정 → 구현이 인수 검토)
+
+### QA 묶음 B 홈 정리 (qa-b · 2026-12-06) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (qa-b · U-01 · U-02 · F-03 · U-03 · qc-20) | 2026-12-06T22:37:27+09:00 | 2026-12-06T23:49:52+09:00 | 72 | check-contract PASS · 1차 실행 600초 멈춤으로 끊김 → 이어서 완료 |
+| ux-auditor | /audit precheck (qa-b 회차 43) | 2026-12-06T23:49:53+09:00 | 2026-12-06T23:56:47+09:00 | 7 | check-audit-output PASS · 검수 PASS · Major 3 (사용자 결정 3) · Minor 6 |
+| structure-builder | /structure (qa-b 회차 43 반영 · 사용자 결정 2) | 2026-12-06T23:57:39+09:00 | 2026-12-07T00:02:53+09:00 | 5 | check-contract PASS · 재점검 생략(토큰 절약 · 사용자 요청) |
+| ux-writer | /write-copy (qa-b) | 2026-12-07T00:04:03+09:00 | 2026-12-07T00:04:52+09:00 | 1 | lint-copy PASS |
+| rules-builder | /rules (qa-b · 27절 · 아이콘 3) | 2026-12-07T00:04:03+09:00 | 2026-12-07T00:13:46+09:00 | 10 | check-rules PASS |
+| prototype-builder | /build (qa-b) | 2026-12-07T00:24:21+09:00 | 2026-12-07T00:49:47+09:00 | 25 | capture PASS 450 · check-coverage PASS · lint-code-copy PASS · 반송 없음 |
+| ux-auditor | /audit final (qa-b 1) | 2026-12-07T00:49:48+09:00 | 2026-12-07T00:54:14+09:00 | 4 | check-audit-output PASS · 검수 FAIL (Major 1 qb-01 · Minor 3) |
+| prototype-builder | /build qa-b fix (qb-01 로딩 뼈대) | 2026-12-07T00:54:14+09:00 | 2026-12-07T01:04:38+09:00 | 10 | 코디네이터 확인: code-hash = captures index (a3ce5168) · qb01 measure 4건 |
+| ux-auditor | /audit final (qa-b 2) | 2026-12-07T01:04:38+09:00 | 2026-12-07T01:13:05+09:00 | 8 | check-audit-output PASS · check-review PASS · 검수 PASS (qb-01 해결 · Minor qb-05 새로) |

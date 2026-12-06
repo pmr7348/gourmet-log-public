@@ -2,7 +2,7 @@
 // 실제 카카오 · 서버 없이 메모리에만 둔다(저장하지 않는다). 주소 뒤 `&fx=이름` 으로 같은 상태의 다른 모양을 연다.
 import { contentHash, stamp } from "../../lib/merge.ts";
 import { CANDIDATE_WAIT_MS, dropCandidate, startCandidate } from "../../lib/receiptCandidate.ts";
-import { db, extraUnmatched, memVaults, placeRecs, setSource, visitRecs } from "./db.ts";
+import { db, extraUnmatched, keptVisit, memVaults, placeRecs, setSource, visitRecs } from "./db.ts";
 import { RECEIPT_STORE } from "../handlers.ts";
 import { fixtureClock, setNoticeClock } from "../../lib/policy-notices.ts";
 import type { VisitRec } from "./db.ts";
@@ -134,7 +134,8 @@ export const fixtureSeeds: Record<string, Record<string, () => void>> = {
     "signed-in": () => seedFixture({ session: "active", account: synced(clone(ALL)) }),
     "logged-out": () => seedFixture({ pre: [], hidden: synced(clone(ALL)) }),
     "logged-out-list": () => seedFixture({ pre: clone(THREE), hidden: synced(clone(ALL)) }),
-    "upload-late": () => seedFixture({ session: "active", account: [...unsent(clone(["v1", "v2"]), 30), ...synced(clone(ALL.filter((i) => !["v1", "v2"].includes(i))))] }),
+    // 식당 미정이 있으면 그 띠가 올리지 못한 기록 띠를 가린다(27-3) — 이 상태는 식당 미정 0건이어야 자기 띠가 선다
+    "upload-late": () => seedFixture({ session: "active", account: [...unsent(clone(["v1", "v2"]), 30), ...synced(clone(NO_UNMATCHED.filter((i) => !["v1", "v2"].includes(i))))] }),
     // 빈 기록함의 여러 모양 — 가짜 세션 픽스처 (flows 캡처 시나리오)
     empty: emptyFixture,
     // 처리방침 변경 안내 (f8-07 · flows F21) — 시계는 고정 시계 한 곳. fx: after-effective · before-effective-stack · before-effective-no-fold
@@ -150,6 +151,19 @@ export const fixtureSeeds: Record<string, Record<string, () => void>> = {
       noticeClock();
       emptyFixture();
     },
+    // 묶음 B — 띠 하나 (27-3 · flows 새 상태): 조건이 여럿 겹쳐도 한 가지만 선다
+    // 로그인 중 + 식당 미정 2건 + 처리방침 변경 기간(닫기 전) + 올리지 못한 기록(하루 넘음) → 처리방침 띠 하나
+    "band-stack-needs": () => {
+      noticeClock();
+      seedFixture({ session: "active", account: [...unsent(clone(["v1", "v2"]), 30), ...synced(clone(ALL.filter((i) => !["v1", "v2"].includes(i)))), ...synced([structuredClone(extraUnmatched)])] });
+    },
+    // 게스트(로그인한 적 없음) + 로그인 전 기록 3건 이상 + 식당 미정 0건 + 처리방침 변경 기간 + 권유 조건 → 처리방침 띠 하나
+    "band-stack-policy": () => {
+      noticeClock();
+      seedFixture({ pre: clone(NO_UNMATCHED) });
+    },
+    // 「식당 없이 둔 방문」만 있는 목록 — 식당 정해진 방문도 식당 미정도 없다 → 근처만 흐림 · 띠 없음
+    "kept-only": () => seedFixture({ pre: [structuredClone(keptVisit)] }),
     // 확인 필요 보기는 식당 빈 방문 둘(v3 · v13)로 연다 — 「전체 보기」로 기록함에 돌아가도 같은 두 건이 남는다 (rv-r2-40)
     "needs-check": () => {
       seedTimeSource(RECEIPT_VISIT);

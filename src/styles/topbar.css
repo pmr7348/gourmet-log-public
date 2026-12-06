@@ -196,3 +196,92 @@
 .app-frame [aria-invalid="true"] {
   scroll-margin-top: calc(var(--seed-dimension-x14) + var(--seed-safe-area-top, 0px) + var(--seed-dimension-x2));
 }
+
+/* ── 홈 머리 두 줄 (27-1) — 윗줄 로고 + 설정(아이콘만) · 아랫줄 head-button-row ───────── */
+/* 구분선은 묶음 맨 아래(.screen-top-bar::after 가 이미 머리 맨 아랫면) */
+.screen-top-bar__lower {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--seed-dimension-x12);
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter);
+  gap: var(--seed-dimension-x2);
+}
+/* 설정 — 눌림 48×48 · 보이는 기어 오른쪽 끝이 오른쪽 gutter 선에 닿도록 안쪽 여백(x3_5)만큼 내민다 */
+.screen-top-bar__row .head-settings.head-settings {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--seed-dimension-x12);
+  min-width: var(--seed-dimension-x12);
+  height: var(--seed-dimension-x12);
+  min-height: var(--seed-dimension-x12);
+  margin-inline: auto calc(var(--seed-dimension-x3_5) * -1);
+  padding: 0;
+  --seed-box-padding-left: 0px;
+  --seed-box-padding-right: 0px;
+  --seed-box-padding-top: 0px;
+  --seed-box-padding-bottom: 0px;
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.screen-top-bar__row .head-settings.head-settings:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+  transition-duration: var(--seed-duration-d1);
+}
+.head-btn-slot {
+  display: flex;
+  flex: none;
+}
+/* 세 버튼 — 요소 높이 48 · 보이는 면은 ::before(높이 40 · 위아래 투명 x1) */
+.screen-top-bar__lower .head-btn.head-btn {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  box-sizing: border-box;
+  height: var(--seed-dimension-x12);
+  min-width: var(--seed-dimension-x12);
+  min-height: var(--seed-dimension-x12);
+  padding: 0 var(--seed-dimension-x1_5);
+  gap: var(--seed-dimension-x1);
+  background: transparent;
+  --seed-box-padding-left: var(--seed-dimension-x1_5);
+  --seed-box-padding-right: var(--seed-dimension-x1_5);
+  --seed-box-padding-top: 0px;
+  --seed-box-padding-bottom: 0px;
+}
+.screen-top-bar__lower .head-btn.head-btn::before {
+  content: "";
+  position: absolute;
+  inset: var(--seed-dimension-x1) 0;
+  z-index: -1;
+  border-radius: var(--seed-radius-r2);
+  background: var(--seed-color-bg-neutral-weak);
+  box-shadow: inset 0 0 0 1px var(--seed-color-stroke-neutral-muted);
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.screen-top-bar__lower .head-btn.head-btn:active::before {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+  transition-duration: var(--seed-duration-d1);
+}
+.head-btn .head-btn__label {
+  font-weight: var(--seed-font-weight-medium);
+}
+.head-dot {
+  fill: var(--seed-color-fg-brand);
+}
+/* 흐린 모양 (27-4) — 채움 없음 · 윤곽 남김 · 글 · 아이콘 · 점 모두 fg-neutral-subtle (opacity 로 흐리지 않는다) */
+.screen-top-bar__lower .head-btn.head-btn[aria-disabled="true"]::before {
+  background: var(--seed-color-bg-transparent);
+}
+.screen-top-bar__lower .head-btn.head-btn[aria-disabled="true"]:active::before {
+  background: var(--seed-color-bg-neutral-weak);
+}
+.head-btn[aria-disabled="true"] .head-dot {
+  fill: var(--seed-color-fg-neutral-subtle);
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-top-bar__row .head-settings.head-settings,
+  .screen-top-bar__lower .head-btn.head-btn::before {
+    transition: none;
+  }
+}

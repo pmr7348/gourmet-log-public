@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" color="#22201C">
+  <!-- 근처에서 가본 곳 — 핀 + 바닥 타원(내 둘레라는 뜻) · 선 1.25 · 둥근 끝 + 핀 안 인주 점 하나 -->
+  <path d="M12 18.5s5.5-4.6 5.5-8.75a5.5 5.5 0 0 0-11 0C6.5 13.9 12 18.5 12 18.5Z"/>
+  <ellipse cx="12" cy="20.75" rx="5" ry="1.25"/>
+  <circle cx="12" cy="9.75" r="1.6" fill="#B93901" stroke="none"/>
+</svg>

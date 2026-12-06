@@ -251,16 +251,7 @@
 /* ── 기록함 보조 띠 (17-2) — Callout tone=neutral 한 문법 ─────────── */
 .band-slot {
   flex: none; /* 본문이 세로 flex 라 줄어들지 않게 */
-  padding-top: var(--seed-dimension-x3); /* 앞 요소와 x3 · 아래는 목록의 기존 위 여백 x5 그대로 */
-}
-/* 360×800 에서 첫 카드가 바 아래로 밀리면 접는다 (닫은 것으로 세지 않는다 · 모션 없음) */
-.band-slot[data-folded],
-.fold-slot[data-folded] {
-  display: none;
-}
-/* 보조 띠 묶음 (21-2) — 묶음 위 x3 · 띠와 띠 사이 x2 (한 덩어리로 읽힌다). 간격은 각 칸의 위 여백이고 접히면 함께 사라진다 */
-.band-slot.band-slot--tight {
-  padding-top: var(--seed-dimension-x2);
+  /* 띠 칸은 하나(27-3) — 위 간격은 제목 블록 아래 x3 가 맡고 아래는 목록 위 여백(x3)이 맡는다 */
 }
 /* 닫기: 투명도 d2 → 높이 접힘 d4 (exit), 접히는 동안 누름 안 받음 */
 .band-slot[data-closing] {
@@ -447,3 +438,50 @@
   color: var(--seed-color-fg-neutral-muted);
 }
 
+
+/* ── 식당 미정 띠 (27-3 · F-03) — 띠 전체가 button · 닫기 없음 · 오른쪽 chevron ───────── */
+.needs-band {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  width: 100%;
+  min-height: var(--seed-dimension-x12);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--seed-dimension-x2) var(--seed-dimension-x3_5);
+  border: 0;
+  border-radius: var(--seed-radius-r3);
+  background: var(--seed-color-bg-neutral-weak);
+  color: var(--seed-color-fg-neutral);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.needs-band:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+  transition-duration: var(--seed-duration-d1);
+}
+.needs-band:focus-visible {
+  outline: var(--seed-dimension-x0_5) solid var(--seed-color-stroke-neutral-contrast);
+  outline-offset: var(--seed-dimension-x0_5);
+}
+.needs-band .needs-band__text {
+  flex: 1 1 0;
+  min-width: 0;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.needs-band .home-band__sep::before {
+  content: " \0000b7\0000a0";
+}
+.needs-band > .seed-icon,
+.needs-band > span:last-child {
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .needs-band {
+    transition: none;
+  }
+}
