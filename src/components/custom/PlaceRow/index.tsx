@@ -26,7 +26,7 @@ type Props = {
 };
 
 /** 근처 식당 한 줄 — 모든 상태 같은 형식: 사진 · 식당명 / 지난 메뉴 / n번 방문 + 평가 배지 / 오른쪽 거리 + › (13-12) */
-export function PlaceRow({ name, photo, category, lastMenu, rating, noRating, visits, reasons, reasonsLabel, distance, onPress, testId }: Props) {
+export function PlaceRow({ name, photo, lastMenu, rating, noRating, visits, reasons, reasonsLabel, distance, onPress, testId }: Props) {
   const list = rating && reasons && reasons.length ? reasons : undefined;
   const inlineRef = useRef<HTMLSpanElement>(null);
   const measureRef = useRef<HTMLSpanElement>(null);
@@ -39,7 +39,7 @@ export function PlaceRow({ name, photo, category, lastMenu, rating, noRating, vi
       onClick={onPress}
       style={{ alignItems: "center", gap: "var(--seed-dimension-x3)", paddingInline: "var(--seed-dimension-spacing-x-global-gutter)", paddingBlock: "var(--seed-dimension-x3)", minHeight: "var(--seed-dimension-x16)" }}
     >
-      <PhotoSlot src={photo} alt={photo ? name : ""} width="var(--seed-dimension-x14)" radius="r2" category={category} />
+      <PhotoSlot src={photo} alt={photo ? name : ""} width="var(--seed-dimension-x14)" radius="r2" />
       <VStack gap="x1" flexGrow={1} style={{ minWidth: 0 }}>
         <Text textStyle="t5Bold" color="fg.neutral" maxLines={2} className="copy">
           {name}

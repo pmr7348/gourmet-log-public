@@ -468,3 +468,32 @@ html[data-body-fade] .app-frame__body > :not(.screen-top-bar):not(.top-sentinel)
     display: none;
   }
 }
+
+/* ── 25-4 평가 칩 모션 — ① 눌림 0.96 ② 채워짐 d2 ③ 이유 줄 펼침(d2 뒤) + 이유 칩 차례로 올라옴(간격 d1 · 상한 4) ───────── */
+.seed-chip__root.rating-chip:not(:is(:disabled, [disabled], [data-disabled])):is(:active, [data-active]) {
+  scale: calc((var(--seed-scale-s95) + var(--seed-scale-s97)) / 2);
+}
+.seed-chip__root.seed-chip__root.rating-chip,
+.seed-chip__root.seed-chip__root.rating-chip:is(:hover, :active, [data-active]) {
+  transition-duration: var(--seed-duration-d2), var(--seed-duration-d2), var(--seed-duration-d2), var(--seed-duration-d2), var(--seed-duration-d2), var(--seed-duration-pressed-scale);
+  transition-timing-function: var(--seed-timing-function-easing), var(--seed-timing-function-easing), var(--seed-timing-function-easing), var(--seed-timing-function-easing), var(--seed-timing-function-easing), var(--seed-timing-function-pressed-scale);
+}
+.reasons-chips--rise .reason-chip {
+  animation: mo-rise-in var(--seed-duration-d3) var(--seed-timing-function-enter) backwards;
+}
+/* 칩 i(0부터) 시작 = i × d1 — 5번째 이후는 4번째와 같은 시각(상한 4) */
+.reasons-chips--rise .reason-chip:nth-child(2) { animation-delay: var(--seed-duration-d1); }
+.reasons-chips--rise .reason-chip:nth-child(3) { animation-delay: calc(var(--seed-duration-d1) * 2); }
+.reasons-chips--rise .reason-chip:nth-child(4) { animation-delay: calc(var(--seed-duration-d1) * 3); }
+.reasons-chips--rise .reason-chip:nth-child(n + 5) { animation-delay: calc(var(--seed-duration-d1) * 4); }
+@media (prefers-reduced-motion: reduce) {
+  .seed-chip__root.seed-chip__root.rating-chip,
+  .seed-chip__root.seed-chip__root.rating-chip:is(:hover, :active, [data-active]) {
+    transition: none !important;
+  }
+  .reasons-chips--rise .reason-chip {
+    animation-name: mo-fade-in;
+    animation-duration: var(--seed-duration-d2);
+    animation-delay: 0s !important;
+  }
+}

@@ -13,6 +13,7 @@ import { useRemote } from "../../lib/useApi.ts";
 import { AppSoonDialog } from "../../ui/AppSoonDialog.tsx";
 import type { SoonFeature } from "../../ui/AppSoonDialog.tsx";
 import { EraseOption, RiskAction, RiskDialog, RiskFrame, RiskNotes } from "../../ui/RiskDialog.tsx";
+import { PrivacyNote } from "../../components/custom/PrivacyNote/index.tsx";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
 import { Sentences } from "../../ui/Copy.tsx";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
@@ -26,7 +27,6 @@ const ks = "screens.settings.signed-in";
 const kp = "screens.settings.signed-in-sync-pending";
 const ke = "screens.settings.signed-in-expired";
 const kx = "screens.settings.account-deleted";
-const btn = { width: "100%", borderRadius: "var(--seed-radius-r1)" } as const;
 /** 처리방침 · 약관 줄 아래 변경 안내 보조 문구 (21-5) — 그 문서의 변경 건이 기간 안일 때만. 접음과 무관 */
 function hintFor(doc: "privacy" | "terms"): string | undefined {
   const v = pickDocumentNotice(doc);
@@ -162,22 +162,28 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
               {t(`${k}.section-title`)}
             </Text>
             <StorageSummary a={a} onSync={() => void syncNow()} syncing={syncing} onMigrateLater={openMigrateLater} onExportDeleted={() => void exportWithToast("deleted")} onEraseDeleted={() => setDlg("erase-deleted")} />
-            <VStack gap="x2" style={{ paddingTop: "var(--seed-dimension-x1)" }}>
-              <ActionButton variant="brandSolid" size="large" data-testid="export-button" onClick={exportData} style={btn}>
-                <Ico svg={svgs.download} size="x5" color="fg.neutralInverted" />
-                {t(`${k}.export-data`)}
-              </ActionButton>
-              <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" style={{ textAlign: "center" }}>
-                <Sentences text={t(`${k}.export-data-body`)} />
-              </Text>
-              <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid="export-scope-note" style={{ textAlign: "center" }}>
-                <Sentences text={t(`${a.signedIn ? ks : k}.export-scope-note${s.visits > 0 ? "" : "-zero"}`, { n: fmtNumber(s.visits) })} />
-              </Text>
-              {a.signedIn && a.localKept > 0 ? (
-                <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid="export-scope-kept-note" style={{ textAlign: "center" }}>
-                  <Sentences text={t(`${kp}.export-scope-kept-note`)} />
+            <VStack gap="x1">
+              <List.Root style={{ marginInline: "calc(var(--seed-dimension-spacing-x-global-gutter) * -1)" }}>
+                <List.Item role="button" tabIndex={0} className="row-press" data-testid="export-row" onClick={exportData} onKeyDown={keyPress(exportData)} style={{ minHeight: "var(--seed-dimension-x16)" }}>
+                  <List.Prefix style={{ paddingRight: "var(--seed-dimension-x3)" }}>
+                    <Ico svg={svgs.download} size="x6" color="fg.neutral" />
+                  </List.Prefix>
+                  <List.Content>
+                    <List.Title>{t(`${k}.export-data`)}</List.Title>
+                    <List.Detail style={{ paddingTop: "var(--seed-dimension-x1)" }}>{t(`${k}.export-data-body`)}</List.Detail>
+                  </List.Content>
+                </List.Item>
+              </List.Root>
+              <VStack gap="x1" className="export-scope" style={{ paddingLeft: "calc(var(--seed-dimension-x6) + var(--seed-dimension-x3))" }}>
+                <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid="export-scope-note">
+                  <Sentences text={t(`${a.signedIn ? ks : k}.export-scope-note${s.visits > 0 ? "" : "-zero"}`, { n: fmtNumber(s.visits) })} />
                 </Text>
-              ) : null}
+                {a.signedIn && a.localKept > 0 ? (
+                  <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid="export-scope-kept-note">
+                    <Sentences text={t(`${kp}.export-scope-kept-note`)} />
+                  </Text>
+                ) : null}
+              </VStack>
             </VStack>
             <HStack justify="center" style={{ borderTop: "1px solid var(--seed-color-stroke-neutral-muted)", paddingTop: "var(--seed-dimension-x3)" }}>
               <ActionButton variant="ghost" size="medium" data-testid="delete-all-button" onClick={guard(() => setDlg("delete-all"))} style={{ minHeight: "var(--seed-dimension-x12)" }}>
@@ -364,17 +370,28 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
             actionTestId="delete-all-next"
             onAction={() => setDlg("delete-all-final")}
           >
-            {a.signedIn ? (
-              <RiskFrame rows={frame("delete-all-confirm-signed-in", { visits: fmtNumber(s.visits), photos: fmtNumber(s.photos) })} />
-            ) : (
-              <RiskFrame
-                rows={[
-                  { kind: "gone", value: t(`${k}.delete-all-confirm-body`, { visits: fmtNumber(s.visits), photos: fmtNumber(s.photos) }), testId: "delete-all-confirm-body" },
-                  ...(a.hiddenAccount > 0 ? [{ kind: "kept" as const, value: t(`${k}.delete-all-confirm-kept-hidden`), testId: "delete-all-confirm-kept-hidden" }] : []),
-                  { kind: "undo", value: t(`${k}.delete-all-confirm-undo`), testId: "delete-all-confirm-undo" },
-                ]}
-              />
-            )}
+            {/* 첫째 확인 — 결과 한 줄 + 「자세히」 접힘 (25-8 ③) · 둘째 최종 확인은 그대로 */}
+            <PrivacyNote
+              form="dialog"
+              testId="delete-all-summary-note"
+              summaryKey={a.signedIn ? `${ks}.delete-all-confirm-signed-in-summary` : `${k}.delete-all-confirm-summary`}
+              summaryText={t(a.signedIn ? `${ks}.delete-all-confirm-signed-in-summary` : `${k}.delete-all-confirm-summary`, { visits: fmtNumber(s.visits) })}
+              toggleKey={a.signedIn ? `${ks}.delete-detail-toggle` : `${k}.delete-detail-toggle`}
+              detail={
+                a.signedIn ? (
+                  <RiskFrame rows={frame("delete-all-confirm-signed-in", { visits: fmtNumber(s.visits), photos: fmtNumber(s.photos) })} />
+                ) : (
+                  <RiskFrame
+                    rows={[
+                      { kind: "gone", value: t(`${k}.delete-all-confirm-body`, { visits: fmtNumber(s.visits), photos: fmtNumber(s.photos) }), testId: "delete-all-confirm-body" },
+                      ...(a.hiddenAccount > 0 ? [{ kind: "kept" as const, value: t(`${k}.delete-all-confirm-kept-hidden`), testId: "delete-all-confirm-kept-hidden" }] : []),
+                      { kind: "undo", value: t(`${k}.delete-all-confirm-undo`), testId: "delete-all-confirm-undo" },
+                    ]}
+                  />
+                )
+              }
+            />
+            {exportLink(t(`${k}.export-before-delete`), "export-before-delete")}
             <RiskNotes
               notes={
                 a.signedIn
@@ -384,7 +401,6 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
                   : []
               }
             />
-            {exportLink(t(`${k}.export-before-delete`), "export-before-delete")}
           </RiskDialog>
           <RiskDialog
             open={dlg === "delete-all-final"}
@@ -458,7 +474,14 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
             actionTestId="erase-deleted-next"
             onAction={() => setDlg("erase-deleted-final")}
           >
-            <RiskFrame rows={frame("erase-deleted-confirm", { n: fmtNumber(a.deletedBundle) }, kx)} />
+            <PrivacyNote
+              form="dialog"
+              testId="erase-deleted-summary-note"
+              summaryKey={`${kx}.erase-deleted-confirm-summary`}
+              summaryText={t(`${kx}.erase-deleted-confirm-summary`, { n: fmtNumber(a.deletedBundle) })}
+              toggleKey={`${kx}.delete-detail-toggle`}
+              detail={<RiskFrame rows={frame("erase-deleted-confirm", { n: fmtNumber(a.deletedBundle) }, kx)} />}
+            />
             {exportLink(t(`${kx}.export-before-erase-deleted`), "export-before-erase-deleted", "deleted")}
           </RiskDialog>
           <RiskDialog

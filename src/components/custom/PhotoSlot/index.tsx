@@ -1,4 +1,4 @@
-import { Box, ImageFrame, Text, VStack } from "@seed-design/react";
+import { Box, ImageFrame } from "@seed-design/react";
 import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { t } from "../../../lib/content.ts";
@@ -15,11 +15,7 @@ type Props = {
   radius?: keyof typeof RADIUS;
   /** print: 등록 확인 인화 — 흰 여백 · 테이프 · s3 그림자 · 살짝 기울기 */
   frame?: "none" | "print";
-  /** 큰 칸에서 그림을 못 불러왔을 때 글자도 함께 (작은 칸은 아이콘만) */
-  showReason?: boolean;
   caption?: ReactNode;
-  /** 분류 문자열(「한식 · 냉면」) — 사진이 없을 때 그릇 그림 네 종 중 하나를 고른다 (13-12) */
-  category?: string;
   /** 폭 390 미만에서 16:10 으로 낮춘다 (13-7) */
   responsive?: boolean;
   testId?: string;
@@ -28,24 +24,8 @@ type Props = {
 
 const RATIO = { "1/1": 1, "4/3": 4 / 3, "3/2": 3 / 2, "4/5": 4 / 5 } as const;
 
-/** 분류 → 그릇 그림 네 종 (없으면 기본) */
-function bowlOf(category?: string) {
-  const c = category ?? "";
-  if (/면|국수|수제비|라멘|파스타/.test(c)) return "noodle";
-  if (/탕|국|찌개|전골/.test(c)) return "soup";
-  if (/고기|육회|구이|갈비|삼겹/.test(c)) return "meat";
-  return "default";
-}
-
-function Bowl({ category, size }: { category?: string; size: string }) {
-  const [step, setStep] = useState(0);
-  const srcs = [`/assets/2d-graphic/icons/photoslot-empty-bowl-${bowlOf(category)}.svg`, "/assets/2d-graphic/icons/bowl-a.svg"];
-  if (step >= srcs.length) return null;
-  if (size === "contain") return <img src={srcs[step]} alt={""} onError={() => setStep(step + 1)} style={{ display: "block", maxWidth: "60%", maxHeight: "100%", width: "auto", height: "auto", objectFit: "contain" }} />;
-  return <img src={srcs[step]} alt={""} onError={() => setStep(step + 1)} className={size === "fill" ? "bowl-fill" : undefined} style={size === "fill" ? { display: "block", height: "auto" } : { display: "block", width: size, height: "auto" }} />;
-}
-
-function Empty({ ratio, radius, width, reason, category, responsive }: { ratio: keyof typeof RATIO; radius: keyof typeof RADIUS; width?: string; reason?: boolean; category?: string; responsive?: boolean }) {
+/** 사진 없음 칸 — 한 가지 (25-2): 바탕 bg.neutralWeak · 그릇 한 장 · 그림 폭 = min(칸 폭 1/2, x16) · 칸 안 글자 없음 */
+function Empty({ ratio, radius, width, responsive }: { ratio: keyof typeof RATIO; radius: keyof typeof RADIUS; width?: string; responsive?: boolean }) {
   return (
     <Box
       flexShrink={0}
@@ -53,23 +33,24 @@ function Empty({ ratio, radius, width, reason, category, responsive }: { ratio: 
       display="flex"
       alignItems="center"
       justifyContent="center"
+      role="img"
+      aria-label={t("common.photo.none-label")}
       data-photo-slot="empty"
       className={responsive ? "photo-responsive" : undefined}
       style={{ width: width ?? "calc(100%)", aspectRatio: ratio.replace("/", " / "), borderRadius: RADIUS[radius], boxSizing: "border-box", overflow: "hidden" }}
     >
-      <VStack align="center" gap="x2" style={{ width: "100%", padding: "var(--seed-dimension-x1)", boxSizing: "border-box" }}>
-        <Bowl category={category} size={reason ? "var(--seed-dimension-x8)" : "fill"} />
-        {reason ? (
-          <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" style={{ textAlign: "center" }}>
-            {t("common.photo.unreadable")}
-          </Text>
-        ) : null}
-      </VStack>
+      <img
+        src="/assets/2d-graphic/icons/photoslot-empty-bowl-default.svg"
+        alt={""}
+        aria-hidden
+        data-photo-slot-bowl=""
+        style={{ display: "block", width: "min(50%, var(--seed-dimension-x16))", aspectRatio: "1 / 1", objectFit: "contain" }}
+      />
     </Box>
   );
 }
 
-export function PhotoSlot({ src, alt = "", ratio = "1/1", width, radius = "r1", frame = "none", showReason = false, caption, category, responsive = false, testId, style }: Props) {
+export function PhotoSlot({ src, alt = "", ratio = "1/1", width, radius = "r1", frame = "none", caption, responsive = false, testId, style }: Props) {
   const [failed, setFailed] = useState(false);
   const inner =
     src && !failed ? (
@@ -79,7 +60,7 @@ export function PhotoSlot({ src, alt = "", ratio = "1/1", width, radius = "r1", 
         </div>
       </Box>
     ) : (
-      <Empty ratio={ratio} radius={radius} width={width} reason={Boolean(src) && showReason} category={category} responsive={responsive} />
+      <Empty ratio={ratio} radius={radius} width={width} responsive={responsive} />
     );
 
   if (frame === "none") return <div data-testid={testId} style={{ display: "contents" }}>{inner}</div>;

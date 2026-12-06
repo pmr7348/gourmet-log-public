@@ -8,6 +8,8 @@ export const MAX_ZOOM_LEVEL = 1;
 export const FIT_MIN_LEVEL = 3;
 export const SINGLE_LEVEL = 3;
 export const HERE_LEVEL = 3;
+/** 흩어짐 기준(25-6) — 핀이 있는 식당 전체를 한 화면에 맞춘 결과의 지도 수준이 이 값 이상이면(화면 폭 약 6km 이상) 가장 최근 방문한 식당 주변으로 연다. 사용자 확인 대기(llm-inferred) */
+export const SCATTER_LEVEL = 7;
 export const SEOUL_HALL = { lat: 37.5663, lng: 126.9779, level: 4 } as const;
 /**
  * 풀리지 않는 묶음 기준 (19-1) — 수준 1 로 확대했을 때 묶음 안 모든 쌍의 화면 거리가 재합침 거리(`--seed-dimension-x14`)보다 가까우면 확대로 풀리지 않는다.

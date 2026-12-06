@@ -1500,6 +1500,16 @@
       ]
     },
     {
+      "screen": "search",
+      "state": "empty-no-suggestions",
+      "url": "/search?state=empty-no-suggestions",
+      "scenario": "search.empty-no-suggestions",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
       "screen": "place-detail",
       "state": "default",
       "url": "/place-detail?state=default",
@@ -1565,7 +1575,7 @@
           "open": {
             "steps": [
               {
-                "click": "export-button"
+                "click": "export-row"
               }
             ],
             "waitFor": "export-toast"
@@ -1818,7 +1828,7 @@
           "open": {
             "steps": [
               {
-                "click": "export-button"
+                "click": "export-row"
               }
             ],
             "waitFor": "export-toast"
@@ -2108,6 +2118,16 @@
           }
         }
       ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "map",
+      "state": "scattered",
+      "url": "/map?state=scattered",
+      "scenario": "map.scattered",
       "viewport": [
         "mobile",
         "mobile-min"

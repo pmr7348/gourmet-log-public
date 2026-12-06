@@ -1214,3 +1214,102 @@ html[data-modal-clip] #root {
 .photo-sample-pick--sheet {
   position: absolute;
 }
+
+/* 검색 비었을 때 최근 검색어 칩 (25-7) — 줄바꿈 간격 가로 칩 사이 · 세로 x2, 눌림 영역은 칩 위아래로 넓혀 높이 x12 */
+.suggest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--seed-dimension-x2) var(--seed-dimension-spacing-x-between-chips);
+}
+.seed-chip__root.suggest-chip {
+  position: relative;
+}
+.seed-chip__root.suggest-chip::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--seed-dimension-x1_5) * -1) 0;
+}
+
+/* ── 지도 로딩 뼈대 map-skeleton (25-5) — 면은 처음부터 · 결 · 핀 자리는 d4 넘게 기다릴 때만 d3 로 나타난다 · 타일이 뜨면 면째 d3 로 걷힌다 ─── */
+.map-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--seed-color-bg-neutral-weak);
+  transition: opacity var(--seed-duration-d3) var(--seed-timing-function-easing);
+}
+.map-skeleton[data-leaving] {
+  opacity: 0;
+  pointer-events: none;
+}
+.map-skeleton__decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* 1px 격자 — 가로 · 세로 같은 선, 간격 x16 */
+  background-image: linear-gradient(to right, var(--seed-color-stroke-neutral-muted) 1px, transparent 1px), linear-gradient(to bottom, var(--seed-color-stroke-neutral-muted) 1px, transparent 1px);
+  background-size: var(--seed-dimension-x16) var(--seed-dimension-x16);
+  animation: mo-fade-in var(--seed-duration-d3) var(--seed-timing-function-easing) backwards;
+  animation-delay: var(--seed-duration-d4);
+}
+.map-skeleton[data-carried] .map-skeleton__decor {
+  animation: none;
+}
+.map-skeleton__road {
+  position: absolute;
+  background: var(--seed-color-bg-layer-default);
+}
+.map-skeleton__road--h {
+  left: 0;
+  right: 0;
+  top: calc(100% * 0.4);
+  height: var(--seed-dimension-x3);
+  transform: translateY(-50%);
+}
+.map-skeleton__road--v {
+  top: 0;
+  bottom: 0;
+  left: calc(100% * 0.6);
+  width: var(--seed-dimension-x3);
+  transform: translateX(-50%);
+}
+.map-skeleton__pin {
+  position: absolute;
+  box-sizing: border-box;
+  border: var(--seed-dimension-x0_5) solid var(--seed-color-bg-layer-default);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-bg-neutral-weak-pressed);
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-skeleton {
+    transition: none;
+  }
+  .map-skeleton__decor {
+    animation: none;
+  }
+}
+
+/* ── 「지도의 모든 식당 보기」 show-all-places (25-6) — 나타남 d3 enter 올라옴 x1 · 사라짐 d2 exit 투명도만 */
+.show-all-places[data-shown] {
+  animation: show-all-rise var(--seed-duration-d3) var(--seed-timing-function-enter) both;
+}
+@keyframes show-all-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--seed-dimension-x1);
+  }
+}
+.show-all-places[data-hiding] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-exit), visibility 0s linear var(--seed-duration-d2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .show-all-places[data-shown] {
+    animation: mo-fade-in var(--seed-duration-d2) linear both;
+  }
+}

@@ -30,3 +30,6 @@ line-height: --seed-line-height-t1 · --seed-line-height-t10 · --seed-line-heig
 --seed-radius-full · --seed-radius-r0_5 · --seed-radius-r1 · --seed-radius-r1_5 · --seed-radius-r2 · --seed-radius-r2_5 · --seed-radius-r3 · --seed-radius-r3_5 · --seed-radius-r4 · --seed-radius-r5 · --seed-radius-r6
 ### 그림자·모션·안전 영역
 --seed-shadow-s1 · --seed-shadow-s2 · --seed-shadow-s3 · --seed-duration-color-transition · --seed-duration-d1 · --seed-duration-d2 · --seed-duration-d3 · --seed-duration-d4 · --seed-duration-d5 · --seed-duration-d6 · --seed-duration-pressed-scale · --seed-timing-function-easing · --seed-timing-function-enter · --seed-timing-function-enter-expressive · --seed-timing-function-exit · --seed-timing-function-exit-expressive · --seed-timing-function-linear · --seed-timing-function-pressed-scale · --seed-safe-area-bottom · --seed-safe-area-left · --seed-safe-area-right · --seed-safe-area-top
+
+### 눌림 크기 (`--seed-scale-…`)
+--seed-scale-s95 · --seed-scale-s97 · --seed-scale-s98 (`@seed-design/css` 2.9.2 all.css 983~985행 · QA 묶음 D M-01 에서 사용: 평가 칩 눌림 = s95 · s97 평균)

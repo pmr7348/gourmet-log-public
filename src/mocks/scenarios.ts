@@ -265,6 +265,13 @@ const pinsFx = () => {
   if (fx === "cluster-mixed") return shift("p-hadong", 37.5823, 126.9801);
   return body;
 };
+/** 흩어진 지도(F-02) — 서울 4곳 + 경북 1곳. 가장 최근 방문한 식당(삼청동)은 서울이다. 좌표만 바꾼 응답이라 화면은 상태 이름을 모른다 */
+const scatteredPins = () => {
+  const body = pinsBody();
+  const five = [...body.pins].sort((a, b) => (a.last.at < b.last.at ? 1 : -1)).slice(0, 5);
+  const spots = [null, { lat: 37.4979, lng: 127.0276 }, { lat: 37.5446, lng: 127.0557 }, { lat: 37.5663, lng: 126.925 }, { lat: 35.8562, lng: 129.2247 }];
+  return { ...body, pins: five.map((p, i) => (spots[i] ? { ...p, ...spots[i] } : p)) };
+};
 /** 위치 허용이 이미 된 것을 알 수 있는가 · 위치는 언제 오는가 — all-unplaced 의 처음 범위 (19-9 · pc-114) */
 const hereFx = () => {
   const fx = fxName();
@@ -529,6 +536,11 @@ export const scenarios = {
     results: [ui("search", { query: "냉면" })],
     loading: [ui("search", { query: "냉면" }), never("/api/search")],
     empty: [ui("search", { query: "없는글자" })],
+    // 최근 검색어 0 + 방문 2번 이상 식당 0 — 안내만 서고 길은 입력칸뿐이다 (U-07)
+    "empty-no-suggestions": [
+      ui("search", { query: "없는글자" }),
+      http.get("/api/search", () => HttpResponse.json({ visits: [], places: [], recent: [], recentWords: [], frequentPlaces: [], persist: false })),
+    ],
   },
   "place-detail": {
     default: [
@@ -559,6 +571,7 @@ export const scenarios = {
   },
   map: {
     default: [ui("map", {}), http.get("/api/map/pins", () => HttpResponse.json(pinsFx()))],
+    scattered: [ui("map", {}), http.get("/api/map/pins", () => HttpResponse.json(scatteredPins()))],
     "locate-denied": [ui("map", {}), locationProbe("denied")],
     "locate-unsupported": [ui("map", {}), locationProbe("unsupported")],
     "locate-out-of-range": [ui("map", {}), locationProbe("far")],

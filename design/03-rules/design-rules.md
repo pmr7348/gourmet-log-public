@@ -136,6 +136,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 - 로딩 표현은 **Skeleton(`tone=neutral`) · ProgressCircle(`tone=neutral`)** 만 쓴다. `LoadingIndicator` 는 쓰지 않는다(seed-map 은 ProgressCircle). `tone=brand`·`magic`은 푸른/주황 계열이라 쓰지 않는다. 회색 palette 토큰 재배선은 brand.css 한 곳에서만 하고, 같은 palette 를 쓰는 비활성 면(`bg-disabled` 등)도 종이 톤이 되는 것은 의도한 결과다. 물결(shimmer)은 SEED 기본 흰색 반투명을 그대로 둔다.
 - **informative 계열은 인주로 재배선하지 않는다(먹/중립)**: `stroke-informative-solid` · `bg-informative-solid`(`-pressed`) · `fg-informative-contrast` 는 재배선 대상에서 뺀다. Callout · Badge 등 SEED 컴포넌트는 `tone: informative` 를 쓰지 않고 `tone: neutral`(종이 톤 면 `--op-paper-weak` + 먹 글씨)로 쓴다. informative 계열은 재배선하지 않는다 — SEED 기본값이 나오므로 쓰지 않는다. 도장(SealStamp · ShareCard · NotificationPreview 안의 도장)은 SEED informative 가 아니라 Custom 부품 안에서 `--op-brand`(테 · 글자) · `--op-brand-weak-pressed`(바탕)을 직접 쓴다. (user-decision 2026-11-03)
 - `brandSolid` 면이 `#B93901` 로 나오는지는 P4 가 설치된 SEED 로 다시 확인한다 — `.seed-action-button--variant_brandSolid` 는 `--seed-color-bg-brand-solid`(눌림 `-pressed`)와 흰 글자 `--seed-color-palette-static-white` 를 쓴다(설치본 `recipes/action-button.css` 확인). 값이 다르면 값이 우선이고 보고한다. 먹 면 변수(`bg-neutral-inverted`)는 토스트 · 촬영 화면 바탕에 남는다.
+- [25-1] visit-detail 읽기 화면의 도장은 이름 옆 1 + 이력 줄 0(글자) = 합계 1 — 옛 「이력 줄 도장 최대 2」 폐지.
 - 도장 강조는 한 화면 1~2곳. 브랜드 색은 도장 밖 글자에 쓰지 않는다(user-decision 2026-11-03 → 2026-11-08 에 인주와 통합). 도장 안 글자는 도장 바탕(`--op-brand-weak-pressed`) 또는 종이(`--op-paper`) 위, 브랜드 면 위 흰 글자 5.76:1. **브랜드 색 사용처는 셋뿐**: ① 채운 주 버튼(화면당 하나) ② 도장 · 지도 핀 · 그림 속 포인트 한 점(화면 도장 합계 2 이하 — 주 버튼은 이 합계에 세지 않는다) ③ SEED 부품 기본값(위 재배선 표)이 새지 않게 하는 안전망. 선택 칩 · 진행 바 · 토스트 · 타임라인 점은 먹을 유지한다.
 - 브랜드 색은 독촉·압박 색이 아니다(위 「금지」). **「확인 필요」 안내 상자에는 쓰지 않는다** (7). 위험(`--op-danger`)과 섞어 쓰지 않는다 — 한 항목에서 오류는 위험 색, 행동은 브랜드 색으로 가른다.
 - 사진 위 글자: 사진 아래쪽 스크림(`--seed-color-palette-static-black-alpha-900` → `…-300` → 투명) 위에서 `--seed-color-fg-neutral-inverted`(종이색). 뒤로 가기 같은 사진 위 아이콘은 반투명 어두운 원 바탕(`…-alpha-700`).
@@ -331,7 +332,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 - **같은 목적의 두 경로(F-REC, 사용자 결정 2026-11-08)**: 영수증 읽기를 시작하는 길이 둘(`take-receipt` 찍기 · `pick-receipt` 고르기 / camera-unavailable 에서는 `use-phone-camera` · `pick-receipt`)인 상태는 주 행동 정책이 collection 이다. 두 버튼은 **같은 폭 · 같은 높이로 나란히** 서고 왼쪽 = 테두리(`neutralOutline`), 오른쪽 = 채운 메인(`brandSolid`) — 채운 버튼은 화면에 하나(13-16). (ui-detail:F · usability:융통성)
 - 설정 내보내기 알림(export-toast)은 SEED `Snackbar`(면 `--seed-color-bg-neutral-inverted` = 먹, 글자 `--seed-color-fg-neutral-inverted`)로 한다. 성공 색 변형(`fg-positive` 등 초록)은 쓰지 않는다.
 - **확인 상자·알림 색은 A 팔레트 안에서만**: 모든 확인·안내 상자(예: revisit-notification.rated 의 「평가를 남겼어요」)는 `Callout tone=neutral`(종이 톤 면 `--seed-color-bg-neutral-weak` + 글자 `--seed-color-fg-neutral`)로 한다. `positive`(초록·민트) · `warning` · `critical` 면과 `informative` 는 쓰지 않는다(재배선하지 않은 SEED 색이 그대로 나옴, rv-11). 가능하면 고른 평가(좋음 등)를 함께 보인다. (이전 규칙 7의 확인 필요 상자와 같은 모양)
-- **도장 개수 — 목록·검색은 셀 기준**: 인주 도장(SealStamp)은 한 화면 1~2곳(4-1, 규칙 이미 분명). 목록형 화면(register-confirm.find-place · search.results · nearby · home 월 목록)에서는 **행/셀마다 도장을 붙이지 않는다**. 방문 수는 먹 글자(`--seed-color-fg-neutral-muted`) 「n번 갔어요」 텍스트(식당 단위 횟수는 도장이 아니라 글자 — 23-8)로 쓰고, 도장은 화면 전체에서 가장 중요한 한 곳(예: 방문 행의 재방문 도장 최대 1~2개 또는 상세 머리)에만 쓴다. 같은 정보를 도장과 글자로 두 번 강조하지 않는다(rv-06). 도장 수는 행 수와 상관없이 화면당 2를 넘지 않는다.
+- **도장 개수 — 목록·검색은 셀 기준**: 인주 도장(SealStamp)은 한 화면 1~2곳(4-1, 규칙 이미 분명). 목록형 화면(register-confirm.find-place · search.results · nearby · home 월 목록)에서는 **행/셀마다 도장을 붙이지 않는다**. 방문 수는 먹 글자(`--seed-color-fg-neutral-muted`) 「n번 갔어요」 텍스트(식당 단위 횟수는 도장이 아니라 글자 — 23-8)로 쓰고, 도장은 화면 전체에서 가장 중요한 한 곳(예: 방문 행의 재방문 도장 최대 1~2개 또는 상세 머리)에만 쓴다. 같은 정보를 도장과 글자로 두 번 강조하지 않는다(rv-06). 도장 수는 행 수와 상관없이 화면당 2를 넘지 않는다. (visit-detail 은 25-1 로 1.)
 - **로그인 버튼 크기(quality-r1: 13-3 의 SocialLoginButton 세 개가 같은 크기)** — **백엔드 1단계로 대체됨(17-1: 카카오 버튼 하나 · 높이 `--seed-dimension-x13`)**: 옛 규칙 — 로그인 시트의 카카오 버튼(`KakaoLoginButton`)은 곁 버튼(Apple · Google `ActionButton`)보다 **작지 않다**. 세 버튼은 높이 `--seed-dimension-x12` · 글자 크기 같은 textStyle(`t4Bold` 등 하나)을 공유하고, 카카오가 주 행동이므로 곁 버튼의 높이·글자 크기를 카카오보다 크게 하지 않는다. 곁 버튼이 `ActionButton size=large`(높이 x13)로 더 커지면 곁 버튼을 같은 높이로 맞춘다(Custom 버튼이 작아지는 방향 금지). 카카오 면과 종이 바탕 대비가 낮으므로 시트 면과 맞닿는 곳에 `--seed-color-stroke-neutral-muted` 1px 선을 둘 수 있다 (rv-08).
 - 정보 태그(「n번째」)는 `Badge variant=weak` — 버튼처럼 보이지 않게 테두리·눌림 없음 (ui-detail:H).
 
@@ -2375,3 +2376,161 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 - **qo-05** 1쪽 브랜드 줄(아이콘 32 + 시스템 글꼴 「먹었지」 t5Bold)이 홈 로고 그림(lockup-a)과 모양이 다름: 24-3 이 1쪽 제목(t7)이 가장 크도록 이름을 t5 로 정한 결과이며 아이콘 왼쪽 선 · 윗줄 가운데 정렬은 맞아 있다(review.json qo-05). 근거 `usability:일반화 가능성`.
 
 **qo-04(1쪽 본문)** 는 24-1 본문 행 · 24-5 줄바꿈 행으로 정리했다 — 두 문장을 키 하나 `intro-body` 로 합치고 문장 사이 마침표가 경계를 맡는다(별도 문단 간격 없음).
+
+## 25. QA 2026-12-05 묶음 D 규칙 (rules-builder 2026-12-06 · G2 2026-12-06T01:41 · 계약 screens.json · flows.md 「QA 2026-12-05 묶음 D」 · ux-precheck 회차 39 · 40 · 방향 A 확정이라 시안 없음, 기존 화면 확장)
+> 범위: D-01 · D-02 · D-03 · M-01 · M-05 · F-02 · U-07 · U-08. **이 절이 겹치는 값을 이긴다**: 4-1 · 7 의 도장 개수 · 6-6 · 6-14 · 12-6 · 13-12 의 settings 단독 주 행동 예외 · 14-1 16행 · 14-3 `first-record` 도장 · 16-4 · 19-3 · 19-4 · 23-8 · 23-10 중 겹치는 줄. 새 SEED 토큰 없음 — 눌림 크기 `--seed-scale-s95` · `--seed-scale-s97`(설치본 `@seed-design/css` 2.9.2 `all.css` 983~985행에서 확인, seed-inventory 에 한 줄 더했다) · 모든 값은 SEED 토큰 이름이거나 `calc()`(1px 헤어라인은 기존 문법 그대로). **새 수치마다 25-9 에 측정 기준을 붙였다.** U-06(PrivacyNote 접힘)은 계약대로 바뀐 것이 없다.
+
+### 25-1. D-01 방문 상세 이름 옆 도장 `visit-stamp` (pyramid-3 · usability:일반화 가능성 · law:유사의 법칙)
+옛 「n번째 방문」 배지(`nth-badge` — `Badge variant=weak`)를 지우고 **홈 목록 카드와 같은 도장**을 식당 이름 옆에 둔다. 도장 모양 · 크기 · 기울임 · 말은 새로 만들지 않는다(같은 부품 · 같은 값 = 일반화).
+| 항목 | 값 | 근거 |
+|---|---|---|
+| 부품 · 크기 | `SealStamp` 기본 모양 그대로 — `size=x12`(`--seed-dimension-x12`) · `stack=below`(「번째」가 원 아래 `t2Bold`) · -8도 기울임 · 원 테 `--seed-dimension-x0_5` `--op-brand` · 바탕 `--op-brand-weak-pressed`. **홈 `VisitCard` 의 도장과 같은 prop**(바꾸면 둘이 같이 바뀐다) | 홈 = 기준값 |
+| 말 | 방문이 2번째 이상 `common.nth.ordinal`(「n번째」) · 첫 방문 `common.nth.first`(「처음」) — 23-8 의 두 말뿐. 식당 총 횟수(「n번 갔어요」)는 도장 밖 글자 | 23-8 |
+| 서는 상태 | 식당이 정해진 읽기 상태 전부(default · auto-decided · rated · rated-with-reasons · save-blocked · save-blocked-export-failed · first-saved · photo-unavailable · no-photo · photo-add-failed · photo-replace-failed). **식당 없는 방문(unmatched · unmatched-first-saved · unmatched-kept)에는 없다**(셀 식당이 없어 「n번째」가 성립하지 않음 — 옛 배지도 같았다). editing 계열 · loading · empty 도 없다 | 계약 |
+| 자리 | 이름 묶음 위쪽을 **2열**로 둔다: 왼쪽 열(`minmax(0, 1fr)`) = 이름(`t7Bold`) · 일시 · 곁글 / 오른쪽 열(자동) = 도장. 열 사이 `--seed-dimension-x3`. 도장 오른쪽 끝은 화면 오른쪽 여백선(`--seed-dimension-spacing-x-global-gutter`)에서 안쪽 `--seed-dimension-x1`(기울어진 원 잉크가 여백선을 넘지 않게). 이름 묶음의 위 여백 `--seed-dimension-x5` · 묶음 안 간격 `--seed-dimension-x2` · 옛 배지 줄(24 + x2)은 없어진다. 자동으로 정한 방문의 `auto-badge` 줄은 이름 **위**에 그대로 두고(도장은 이름 줄 옆) 도장과 같은 줄에 두지 않는다 | ui-detail:B · D |
+| 세로 정렬 | **도장 원 윗면 = 이름 첫 줄 상자 윗면**(±`--seed-dimension-x1`). 크기가 다른 글자(`t7` 줄 높이 `--seed-line-height-t7`)와 원의 기준선을 억지로 맞추지 않는다 — 원 가운데선이 **이름 첫 줄 가운데선과 일시 줄 가운데선 사이**에 들면(한 줄 이름 기준 이름 13.5 · 원 24 · 일시 44) 도장이 두 줄을 한 묶음으로 읽게 한다 | ui-detail:A |
+| 줄바꿈 | 이름 열 폭 = 본문 폭 − `--seed-dimension-x12` − `--seed-dimension-x3` − `--seed-dimension-x1`(360: 약 272). 이름은 낱말 단위(`keep-all` · `.copy`)로 열 안에서 두 줄 이상으로 접히고 **도장은 늘 첫 줄 옆(오른쪽 위)에 머문다**(이름이 길어도 아래로 내려가거나 이름 밑으로 돌아 들어오지 않음). 일시 · 곁글은 이름이 끝난 아래 왼쪽 열에서 시작한다 | ui-detail:G |
+| 높이 | 한 줄 이름 · 「번째」 있는 도장이면 도장 묶음(원 + x0_5 + `t2` 줄)이 이름 + x2 + 일시보다 약 13 높다 — 묶음 높이 = 둘 중 큰 쪽이고 다음 요소(평가 칩)까지 `--seed-dimension-x2`. 옛 배지 줄(24 + x2 = 32)이 빠지므로 이름 윗면은 옛보다 위로 올라온다. 「처음」 도장(`t2Bold` 한 말 · 아래 줄 없음, 원 높이 48)은 이름 + 일시(53)보다 낮아 왼쪽 열이 높이를 정한다 | — |
+| 눌림 | 도장은 읽는 표시 — 눌림 면 · 포커스 · 테두리 없음(ui-detail:H) | ui-detail:H |
+| 상단 바 제목 | `place-name` 글자 요소를 감시하는 6-9 규칙은 그대로(도장은 그 요소 밖이라 영향 없음) | 6-9 |
+**도장 개수(4-1 · 7 개정)**: visit-detail 읽기 화면 = **이름 옆 도장 1 + 이력 줄 0 = 합계 1**. 같은 식당 이력 줄(`same-place-visit` · `history-{id}`)은 모두 `nthAsText`(글자 `Text t3Bold` `--seed-color-fg-neutral-muted` · `tnum` · `nowrap`, 「n번째」 · 「처음」) — 옛 「이력 줄 도장 최대 2」 규칙(`sealIds`)은 폐지. 한 화면 도장 ≤ 2 규칙은 그대로이며 visit-detail 은 1이다(홈 · 목록의 셀 기준 규칙은 바뀌지 않는다). 같은 정보를 도장과 글자로 두 번 강조하지 않는다는 원칙에 맞게, 이름 옆 도장이 「이 방문이 n번째」를 말하고 이력 줄의 글자가 각 줄의 n번째를 말한다. **first-saved**: 「첫 기록」 도장(`visit-detail-first-saved-first-record-stamp.svg` · SealStamp variant `first-record`)은 쓰지 않고 이름 옆 도장 하나(「처음」)만 둔다 — 저장 위치 안내 글(`first-save-note`)은 그대로 아래에 선다. 14-3 의 그 그림 행은 이 절이 대신한다(그림 쓰지 않음).
+
+### 25-2. D-02 사진 없음 칸 `no-photo-tile` — 한 가지 (usability:일반화 가능성 · law:유사의 법칙)
+**목록 · 식당 상세 · 근처 · 기록함 카드의 사진 없는 칸을 한 모양**으로 한다. 이유 설명 글 없음(원래 없음 · 다른 기기라 못 불러옴 · 불러오기 실패가 모두 같은 칸 — `PhotoSlot` 의 `showReason` 글자는 이 칸에서 쓰지 않는다). 방문 상세 큰 사진 자리(「사진 추가」 접힘 줄 · 17-6)는 이번 범위가 아니라 그대로다.
+| 항목 | 값 |
+|---|---|
+| 바탕 | `--seed-color-bg-neutral-weak`(= `--op-paper-weak`, 4절 「사진 없는 칸」과 같은 토큰) — **모든 자리 같은 토큰** · 테두리 · 그림자 · 점선 없음(Q-027) |
+| 그림 | **그릇 한 가지** `icons/photoslot-empty-bowl-default.svg`(기존 파일 · 새 그림 제작 없음). 칸 가운데(가로 · 세로 오프셋 ≤ 1). 분류별 그림 3종(`-noodle` · `-soup` · `-meat`)은 **폐기**하고 `PhotoSlot` 의 `category` 로 그림을 고르는 갈래를 없앤다(14-1 16행 · 13-12 의 「분류별 4종」을 이 행이 대신) |
+| 그림 크기 (비율) | **그림 폭 = `min(칸 폭 × 1/2, --seed-dimension-x16)`** — 작은 정사각 칸은 정확히 1/2, 큰 칸은 상한 x16(64)에서 멈춘다(큰 칸에 거대한 그릇이 서지 않게). 그림은 가로세로 같은 비율(정사각 상자) |
+| 모서리 · 비율 | 자리의 기존 값 그대로(아래 표). 사진이 있는 칸과 **같은 크기 · 같은 모서리**여서 줄 높이 · 시작선이 달라지지 않는다 |
+| 읽기 | 화면 읽기 이름만 `common.photo.none-label`(`role="img"` + `aria-label` — 보이는 글자 없음). 눌림 면 없음(줄 전체가 누르는 곳이다) |
+| 모양 판정 | 같은 바탕 · 같은 그림 · 같은 비율. **음식별 그림 · 칸마다 다른 면 · 칸 안 글자는 없다** |
+| 자리 | 칸 | 모서리 | 그림 폭 |
+|---|---|---|---|
+| 기록함 카드 · 검색 방문 줄(`VisitCard`) · 식당 상세 방문 이력 줄 · 방문 상세 같은 식당 이력 | `--seed-dimension-x12`(48) 정사각 | `--seed-radius-r1` | `--seed-dimension-x6`(24) = 1/2 |
+| 검색 결과 식당 줄 · 근처 줄(`PlaceRow`) · 영수증 · 스캔 썸네일 | `--seed-dimension-x14`(56) 정사각 | `--seed-radius-r2` | `--seed-dimension-x7`(28) = 1/2 |
+| 식당 상세 큰 사진 자리(`place-photo`) | 폭 전체 · 4:3(폭 390 미만 16:10) | `--seed-radius-r0` | 상한 `--seed-dimension-x16`(64) |
+- 색 대비: 그릇 먹 선(`--op-ink`)은 칸 바탕 위 ≥ 7:1, 김 표시 선(`#8C857A`)은 ≥ 3:1(3.2:1) — 장식이라도 비텍스트 3:1 이상. 
+- 같은 칸이 사진 불러오기 실패(`src` 는 있는데 못 불러옴)에도 서고, 옛 설명 글 키(`common.photo.unreadable` · `photo-unreadable`)는 content.json 에서 삭제되었고 이 칸은 보이는 글이 없다.
+
+### 25-3. D-03 지도 핀 둘 — 묶음 「n곳」 알약 · 낱개 핀 꼬리표 (law:유사의 법칙 · law:선택적 주의 · pyramid-3)
+**도장은 쓰지 않는다**(결정 pc-187 · 4-1 · 23-8 · 23-3 그대로 — 핀은 식당 단위라 「이 방문」이 없다). 두 핀은 **색 · 모양 · 글**이 모두 달라 한눈에 갈린다. 19-3 · 19-4 의 값 중 아래 것을 이 절이 대신한다.
+**① 묶음 핀 알약 `ClusterPin`(`map-cluster` · `map-cluster-same`)**
+| 항목 | 값 |
+|---|---|
+| 모양 | 알약 — 모서리 `--seed-radius-full` · **높이 `--seed-dimension-x8`(고리 포함, border-box)** · 안쪽 여백 가로 `--seed-dimension-x3` · 세로 0(가운데 정렬). 식당 수 3단계 지름(옛 x10 · x12 · x14)은 **폐지** — 가로가 자릿수로 늘어 수를 말한다. 가로 상한: 100곳 이상 「99+곳」 약 64 = `--seed-dimension-x16`(격자 한 칸) |
+| 글 | 「n곳」 한 덩어리 `Text t3Bold`(`tnum` · `nowrap`) — 숫자와 「곳」 굵기 같음 · 100 이상 「99+곳」. 문구 키는 content 몫(`map-cluster-label` 은 이름표 그대로) |
+| 색 | 면 `--seed-color-bg-neutral-solid`(먹) · 글 `--seed-color-fg-neutral-inverted` — **대비 15.7:1**(기준 ≥ 7:1 — 지도 위 13px 굵은 글) · 가장자리 종이 고리 `--seed-dimension-x0_5`(`--seed-color-bg-layer-default`) + 그림자 `--seed-shadow-s1`(핀과 같은 처리, 19-4) |
+| 눌림 | 눌림 상자 높이 `--seed-dimension-x12` · 가로 `max(알약 가로, --seed-dimension-x12)` · 알약은 가운데 · 눌림 동작은 19-4 그대로 |
+| 변형 | `map-cluster-same` = 먹 고리 한 겹 더(`--seed-dimension-x0_5` 바깥 · 선 `--seed-color-stroke-neutral-contrast`, 알약 윤곽을 따라감) · selected = 바깥 브랜드 고리 `--seed-color-stroke-brand-solid` + `--seed-shadow-s3` (19-4 그대로) |
+| 닻 | 알약 가운데 = 묶음 중심 좌표 |
+**② 낱개 핀 `PinMarker`(`map-pin`) + 꼬리표 `map-pin-tag`**
+| 항목 | 값 |
+|---|---|
+| 점 | 지름 방문 수 4단계(x6 · x7 · x8 · x10 — 19-3 그대로) · 면 `--seed-color-bg-brand-solid` · **숫자 없음**(점 안 숫자 폐지 · 옛 `--seed-color-palette-static-white` 글) · 종이 고리 · 그림자 · 눌림 `--seed-dimension-x12` · 닻 = 점 중심(19-3 그대로) |
+| 꼬리표 | 점 **위**(기본) · 이웃에 닿으면 점 **아래**(19-3 「대상 말풍선 기준점」 규칙 그대로 이어받음 — 옛 `pin-name-bubble` 의 자리를 이 꼬리표가 쓴다) · 점의 눈에 보이는 원과 꼬리표 사이 `--seed-dimension-x1` · 가로 가운데 = 점 중심 |
+| 모양 | 면 `--seed-color-bg-layer-floating` · 선 `--seed-color-stroke-neutral-muted` 1px · 모서리 `--seed-radius-r2` · 안쪽 여백 세로 `--seed-dimension-x1` · 가로 `--seed-dimension-x2` · 그림자 `--seed-shadow-s1`(선택된 핀은 `--seed-shadow-s3`). 높이 ≈ x1 × 2 + `--seed-line-height-t3` + `--seed-line-height-t2`(≈ 42) |
+| 글 자리 | **두 줄, 왼쪽 정렬이 아니라 가운데 정렬**: ① 이름 `Text t3Bold` `--seed-color-fg-neutral` 최대 6자 + 말줄임(19-3 · 13-9 그대로) ② **`pin-visits`** `Text t2Medium` `--seed-color-fg-neutral-muted`(종이 위 5.7:1 ≥ 4.5:1) `tnum` · `nowrap` — 「n번 갔어요」 꼴(용어 사전 · 문구는 content 몫). 두 줄 사이 간격 0(줄 높이로만) |
+| 겹침 처리 | 꼬리표가 이웃 꼬리표 · 이웃 점과 면이 닿으면 ① **이름 줄부터 숨긴다**(`pin-visits` 한 줄 꼬리표 — 높이 ≈ x1 × 2 + t2 줄) ② 그래도 닿으면 방문 수가 적은 쪽 꼬리표를 숨긴다(같으면 아래쪽) — 방문 횟수는 **점 크기 4단계**가 계속 말한다. 선택된 핀 · 「식당 바꾸기」 대상 핀은 늘 두 줄 전체(19-3) |
+| 눌림 · 읽기 | 꼬리표는 눌림 영역에 더하지 않는다(눌림 영역끼리 겹침 0 — 19-1) · 화면 읽기는 핀 이름표 한 곳(`aria-hidden`) · 눌림 동작 · 시트는 19-3 그대로 |
+**③ 두 핀의 구분 (측정 기준 25-9 ⓓ)**
+| 구분 축 | 묶음 알약 | 낱개 핀 |
+|---|---|---|
+| 색 | 먹 면(밝기 L\* ≈ 9) | 브랜드 면(밝기 L\* ≈ 42) — 색차 큼 · 회색조로 바꿔도 휘도 대비 **약 2.8:1** |
+| 모양 | 알약(가로 ÷ 세로 ≥ 1.5) | 원(1.0) + 흰 꼬리표 |
+| 글 | 「n곳」 | 점 안 글 없음 · 꼬리표에 이름 + 「n번 갔어요」 |
+→ 세 축 중 **하나만 가려져도** 나머지 둘로 갈린다. 지도 위 색 대비: 알약 먹 면 ↔ 지도 타일 대표색(밝은 종이 · 연한 녹지) ≥ 3:1(비텍스트) · 낱개 점 브랜드 면 ↔ 타일 ≥ 3:1(기존 · 19-3).
+
+### 25-4. M-01 평가 칩 모션 (usability:변화제시성 · law:도허티 임계)
+**시간 · 이징 · 순차 간격은 모두 6장 토큰**이다. 계약의 「채워짐 120ms」는 6장에 120 이 없어 **가장 가까운 `--seed-duration-d2`(100ms)** 로 둔다(새 시간 단계 없음 — 6-1 원칙). 순서: ① 눌림 → ② 채워짐 → ③ 이유 줄 펼침과 이유 칩 순차 올라옴. 16-4 의 이유 줄 높이 펼침(d4 `enter`)은 값은 그대로이고 **시작만 ② 가 끝난 뒤로** 늦춘다.
+| 단계 | 움직임 | 시간 · 이징 |
+|---|---|---|
+| ① 눌림 | 평가 칩(`rating-chips`)이 눌린 동안 `scale` `calc((var(--seed-scale-s95) + var(--seed-scale-s97)) / 2)`(= 0.96 — 설치본 SEED 칩의 눌림 크기는 `--seed-feedback-scale` 1 이라 움직임이 없고, 평가 칩은 이 앱의 가장 큰 행동이라 한 단계 더 또렷하게) · 뗀 뒤 1 로 복귀 | 줄임 `--seed-duration-pressed-scale`(= d3) · `--seed-timing-function-pressed-scale` — 6-10 「크기 줄임은 SEED 버튼 · 칩에만」의 칩 값 그대로 |
+| ② 채워짐 | 눌린 칩의 면이 채워진다(선택 상태 면 · 체크 아이콘 칸 폭 열림 — 16-4 값) | **d2 100ms · `--seed-timing-function-easing`**(옛 d3 에서 한 단계 빠르게 — 눌림 반응이 100ms 안에 보이도록, 6-6) |
+| ③ 이유 줄 펼침 | 16-4 그대로: 투명도 0 → 1 + 높이 펼침. **시작 = ② 끝 = 선택 확정 + d2** | 높이 **d4 200ms · `enter`** · 투명도 d4(16-4 그대로) |
+| ③ 이유 칩 올라옴 | 이유 칩 하나하나가 `mo-rise-in`(아래 `--seed-dimension-x2` 에서 투명도 0 → 1)으로 **차례로** 올라온다. 칩 i(0부터, **상한 4**)의 시작 = ③ 시작 + i × **`--seed-duration-d1`**(50ms). 5번째 이후 칩은 4번째와 같이 시작 | 칩 하나 **d3 150ms · `--seed-timing-function-enter`**(= 6-3 작은 요소 · `.result-in` 클래스와 같은 값) · `animation-fill-mode: backwards`(시작 전 안 보임) |
+- **전체 길이** = d2 + 4 × d1 + d3 = **450ms** 이내(선택 확정 기준). 높이 펼침(d4)과 칩 올라옴은 같은 시작에 돌지만 **움직이는 덩어리는 이유 줄 하나**다(6-11 — 칩의 올라옴은 줄 안의 투명도 순차이고 줄의 위치는 높이 펼침 하나가 정한다). 평가를 **바꿀 때**(좋음 → 별로)와 **풀 때**는 16-4 의 크로스페이드 · 접힘이 그대로이고 **순차 올라옴은 처음 펼칠 때(평가 없음 → 있음)만** 쓴다.
+- **움직임 줄이기(6-14)**: 눌림 크기 줄임 끔(`scale` 1 유지) · 올라옴의 이동 끔 · **순차 시작 간격 0**(칩 전체가 함께) · 이유 줄 높이 즉시 · 투명도만 **d2** · 채워짐(색)은 즉시. 눌림 ↔ 채워짐 ↔ 펼침의 순서(②가 먼저)는 유지한다(동작 보조).
+- 구현 방법: `scale` 은 기존 `.seed-chip__root.…:active` 규칙 가까이에서 평가 칩에만 덮는다(전역 칩은 바꾸지 않는다) · 순차는 칩에 `animation-delay: calc(var(--seed-duration-d1) * i)`(i 는 상한 4 로 자른 인덱스 — 로컬 CSS 변수가 막히면 칩 순서별 `:nth-child` 선택자) · 이유 줄 시작 지연은 `transition-delay` 가 아니라 펼침 클래스를 붙이는 시점 한 곳(d2 뒤)에서 정한다.
+
+### 25-5. M-05 지도 로딩 뼈대 `map-skeleton` (law:도허티 임계 · usability:반응성)
+`map.loading`(기존 상태 · 주 행동 none)의 회색 바탕 + 돌아가는 아이콘을 **지도 결 뼈대 + 흐린 핀 자리**로 바꾼다. 새 상태 · 새 겹침 없음. 부품은 기존 `MapCanvas` 의 새 변형 `skeleton`(등록부에 명세를 더했다).
+| 항목 | 값 |
+|---|---|
+| 바탕 | 지도 칸과 같은 크기 — 면 `--seed-color-bg-neutral-weak`(처음부터 서 있고 깜빡이지 않는다 · 6-6 「자리를 먼저 깐다」) |
+| 지도 결 | ① 격자 선 가로 · 세로 모두 1px `--seed-color-stroke-neutral-muted`, 간격 `--seed-dimension-x16`(= 반복 그라디언트 한 칸) ② **큰 길 두 줄** — 폭 `--seed-dimension-x3`, 면 `--seed-color-bg-layer-default`(종이색 길): 가로 한 줄은 칸 높이의 `calc(100% * 0.4)` 위치 · 세로 한 줄은 칸 폭의 `calc(100% * 0.6)` 위치 · 둘은 직선(기울임 없음) ③ 그 밖의 그림 · 글자 없음 |
+| 흐린 핀 자리 | **5개** · 낱개 핀 지름 단계와 같은 크기(x6 ×3 · x7 ×1 · x8 ×1) · 면 `--seed-color-bg-neutral-weak-pressed` · 종이 고리 `--seed-dimension-x0_5`(`--seed-color-bg-layer-default`) · 그림자 없음 · **글 · 숫자 · 꼬리표 없음** · 장식(`aria-hidden` · `pointer-events: none`) |
+| 배치 (칸 폭 · 높이 대비 중심 비율, 고정 — 실제 식당 위치를 흉내 내지 않는다) | ① (`calc(100% * 0.22)`, `calc(100% * 0.28)`) x7 ② (0.64, 0.22) x6 ③ (0.47, 0.47) x8 ④ (0.30, 0.66) x6 ⑤ (0.75, 0.62) x6. 서로 중심 거리 ≥ x16 · 카카오 로고 띠(아래 x8) · 현재 위치 버튼 자리(오른쪽 아래 x10 위) · 모든 식당 보기 버튼 자리(아래 가운데 x10 위 · 25-6)와 겹치지 않는다(가장 아래 핀 중심은 칸 아래에서 칸 높이의 34% 위) |
+| 도는 표시 | 기존 `map-loading`(`ProgressCircle`) · 「불러오는 중」 글(`loading-text`)은 그대로 칸 가운데에 뼈대 **위층**으로 둔다(대기를 알리는 것은 이 둘이다 — 뼈대는 모양만) |
+| 보이기 전 기다림 · 최소 표시 | 6-6 그대로 — 뼈대 결 · 핀 자리는 **d4(200ms) 넘게 기다릴 때만** 투명도 d3 로 나타나고(그 안에 지도가 오면 보이지 않는다) 한 번 보이면 **d6(300ms)** 이상 머문다. 면(바탕)은 처음부터 선다 |
+| 타일이 뜰 때 | 지도 객체가 만들어지고 **첫 타일이 그려지면(SDK `tilesloaded`)** 뼈대(결 · 핀 자리 · 도는 표시)가 투명도 1 → 0 **`--seed-duration-d3`(150ms) · `--seed-timing-function-easing`** 으로 사라지며 아래 지도가 드러난다(6-6 「뼈대 → 본문」과 같은 값 · 크로스페이드). 끝나면 `visibility: hidden`(눌림 · 읽기 제외). 이 순간 낱개 핀 · 묶음 핀은 즉시 서고(19-3 「나타남 모션 없음」) 뼈대 페이드 d3 동안 그 위에 겹쳐 보인다 |
+| 움직임 줄이기 | **바로 바뀐다**(페이드 없음 — 계약 「움직임 줄이기면 바로 바뀐다」. 6-14 의 투명도 d2 유지 항목의 예외: 이 교체는 내용 도착이 아니라 같은 자리 덮개 치우기라 d2 도 두지 않는다). 뼈대에는 반복 움직임이 없다 |
+| 오류 길 | SDK 를 못 불러오는 error 로 가는 길(pc-112 · 19-1 10초)은 그대로 — 뼈대는 error 로 바뀔 때 투명도 d3 로 사라지지 않고 error 화면이 대신 선다(화면 교체 6-4 ③) |
+
+### 25-6. F-02 「모든 식당 보기」 버튼 `show-all-places` (usability:예측가능성 · law:선택적 주의)
+| 항목 | 값 |
+|---|---|
+| 부품 | SEED `ActionButton variant=neutralWeak size=small layout=withText`(글자만 · 아이콘 없음) · 면 `--seed-color-bg-layer-floating`(지도 위에서 읽히게 — `current-location-button` 과 **같은 면 · 같은 그림자 `--seed-shadow-s2`**) · 모서리 SEED 기본 · 글자 `--seed-color-fg-neutral`. 눌림 영역 높이 `--seed-dimension-x12`(투명 패딩 · 13-6) · 가로 ≥ `--seed-dimension-x12` |
+| 고정 자리 | **지도 칸 아래 가운데**: 가로 가운데(칸 가운데 ±1) · **세로 가운데선 = `current-location-button` 가운데선**(±1 — 두 눌림 상자의 아래 끝을 같게 지도 칸 아래 끝에서 `--seed-dimension-x10` 위에 둔다, 19-2) · 카카오 로고 · 저작권 띠(아래 `--seed-dimension-x8`)를 가리지 않는다. 오른쪽 아래 `current-location-button` · 아래 `unplaced-bar`(지도 칸 아래에 따로 선다)와 **눌림 상자끼리 겹치지 않는다**(가로 거리 ≥ `--seed-dimension-x4`) — 두 요소를 밀지 않고 이 버튼이 서고 사라져도 그 둘의 자리는 바뀌지 않는다. 왜 아래 가운데인가: 위쪽은 첫 범위에서 꼬리표 두 줄이 지도 윗면 가까이에 서고(위 여백 x16), 왼쪽 아래는 카카오 로고 띠와 좌표 없는 식당 줄에 가깝다 · 흩어진 첫 범위는 최근 방문 핀이 가운데에 서 가운데 아래가 가장 비어 있다 |
+| 겹침 순서 | 19-2 의 「현재 위치 버튼」과 같은 층(지도 · 점 · 핀 · 묶음 · 선택 핀 · 대상 말풍선 **위** · 시트 · 토스트 · 창 **아래**). 시트가 지도 아래쪽을 덮는 동안은 시트에 가려진다 |
+| 서는 때 · 사라지는 때 | 계약(F-02): 지금 화면에 핀이 다 보이지 않을 때만 서고, **지도 움직임이 멈춘 뒤 한 번 판정**한다(끄는 동안 깜빡임 없음). 누르면 모든 핀이 보이게 맞춘다(첫 범위 여백 19-1 그대로) |
+| 나타남 | 투명도 0 → 1 + 아래 `--seed-dimension-x1` 에서 올라옴(`mo-rise-in-x1`) · **d3 150ms · `--seed-timing-function-enter`**(6-3 작은 요소) |
+| 사라짐 | 투명도 1 → 0 만(이동 없음) · **d2 100ms · `--seed-timing-function-exit`**(닫힘이 열림보다 빠르다) · 끝나면 `visibility: hidden`(눌림 · 읽기 제외) · 사라지는 d2 + d1 동안 누름 받지 않음 |
+| 움직임 줄이기 | 올라옴 이동 끔 · 투명도만 **d2**(6-14) |
+| 첫 범위 · 흩어짐 기준 값 | **흩어짐 = 핀이 있는 식당 전체를 한 화면에 맞춘 결과의 지도 수준이 7 이상**(화면 폭 약 6km 이상 — 한 동네 · 구를 넘는 범위. 카카오 수준 숫자가 클수록 축소). 흩어지면 **가장 최근 방문한 식당**(핀이 있는 식당 중 가장 최근)을 가운데 **지도 수준 3**(19-1 「한 점」 값과 같음)로 연다. 수준 6 이하(삼청동 픽스처)는 지금처럼 전체. `llm-inferred` — 사용자 확인(visual-spec `uncataloged` pending) |
+- 「핀이 다 보인다」 = 지도에 핀이 있는 식당 전부가 지도 칸 안(왼쪽 · 위 · 오른쪽 · 아래 여백 안, 19-1)에 있다 — 좌표 없는 식당은 세지 않는다. 구현 상수 한 곳(19-1 표 옆)에 둔다.
+
+### 25-7. U-07 검색 empty — 다른 말로 다시 찾는 길 (pyramid-2 · usability:오류회복성 · law:힉스의 법칙)
+`search.empty` · `search.empty-no-suggestions`(새). 주 버튼 「검색어 지우기」(`clear-query` · 하단 고정 바)를 **지운다** — 하단 바 · 바 페이드 · 주 버튼 자리가 이 두 상태에는 없다(채운 버튼 없음).
+| 항목 | 값 |
+|---|---|
+| 짜임(위 → 아래) | 안내 묶음(그림 → 제목 `t5Bold` → 본문 `t4Regular` muted — 13-12 빈 상태 짜임 그대로, **가운데 정렬**) → 최근 검색어 구역(`empty-recent-section`) → 자주 간 식당 구역(`empty-frequent-section`). 구역은 **있는 쪽만** 선다 |
+| 안내 묶음 크기 | 제안(구역)이 하나라도 있으면 그림을 `compact`(폭 `--seed-dimension-x16` × 2.5)로 줄이고 안내 묶음을 **위에서부터**(세로 가운데 아님) 쌓는다 — 위 여백 `--seed-dimension-x8`. 360×800 에서 두 구역이 모두 서도 스크롤 없이 마지막 줄까지 들어오게 한다(25-9 ⓘ). 제안이 없으면(empty-no-suggestions) 지금의 빈 상태 짜임 그대로(그림 크기 · 세로 가운데 · 하단 바 없음) |
+| 안내 묶음 ↔ 첫 구역 | `--seed-dimension-x8`(구역 사이 x12 보다 좁게 — 안내와 길이 한 덩어리로 읽힘 · law:근접의 법칙) |
+| 구역 머리 | `Text t4Bold` `--seed-color-fg-neutral`(default 의 `recent-title` · `recent-visit-title` 과 같은 단계 — 안내 제목 `t5Bold` 보다 한 단계 아래 = 위계 제목 > 구역 머리). 왼쪽 시작 = 화면 좌우 여백선(`--seed-dimension-spacing-x-global-gutter`). 머리 ↔ 내용 `--seed-dimension-x3`. 구역 사이 `--seed-dimension-x12`(ui-detail:C) |
+| 최근 검색어 칩 | default 의 `recent-chip` 과 **같은 칩**(SEED `Chip variant=outlineWeak size=medium` · 같은 모양 · 같은 개수 상한 · 같은 글). **× · 모두 지우기 없음**(default 에만). 줄바꿈 간격 가로 `--seed-dimension-spacing-x-between-chips` · 세로 `--seed-dimension-x2`. 눌림 영역 칩 높이 ≥ `--seed-dimension-x12`(칩 아래 투명 패딩) · 누르면 입력칸이 그 말로 바뀌고 곧바로 다시 찾는다. 지금 입력한 말은 칩에 없다 |
+| 자주 간 식당 줄 | 기존 `PlaceRow` 재사용(사진 칸 `no-photo-tile` 25-2 포함) · 도장 없음 · 총 횟수는 글자 「n번 갔어요」(23-8) · 줄 높이 `--seed-dimension-x16` 이상 · **구역 안 줄 구분선은 기본 목록과 같게**(기존 결과 줄 문법) · 최대 3곳 · 누르면 식당 상세 |
+| 좌우 시작선 | 칩 · 줄 · 구역 머리 모두 같은 여백선에서 시작(안내 묶음만 가운데) |
+| 눌림 · 모션 | 칩 · 줄 눌림은 6-10 · 구역이 처음 서는 순간은 본문 나타남(`d3 150ms · easing`, 6-6) |
+- 근거: 채운 버튼이 다음 행동을 돕지 않았다(U-07). 입력칸 ✕ 가 지우기를 맡는다.
+
+### 25-8. U-08 설정 — 내보내기 줄 · 구역 순서 · 확인 창 「자세히」 (pyramid-2 · law:힉스의 법칙 · law:인지 부하 · law:손실 회피)
+**① 내보내기 줄 `export-row`** (옛 맨 위 꽉 찬 `brandSolid` `export-data` 버튼 · 안 `export-button` testid 를 대신한다)
+| 항목 | 값 |
+|---|---|
+| 부품 | SEED `ListItem`(설정의 다른 목록 줄 · `location-permission-row`(12-6)와 같은 부품 · 같은 줄 높이 `min-height --seed-dimension-x16`) · 눌림 바탕 `--seed-color-bg-neutral-weak-pressed`(13-8) · 줄 전체가 눌림 영역(≥ x12) · 누르는 동작 그대로(그 자리에서 내려받고 토스트 `export-toast`) |
+| 줄 안 짜임 | **앞 아이콘 + 라벨 + 한 줄 설명**: 아이콘 `svgs.download` 크기 `--seed-dimension-x6`(24 칸 · 선 아이콘) `--seed-color-fg-neutral` · 아이콘 ↔ 글 `--seed-dimension-x3` · 라벨 `Text t5Regular` `--seed-color-fg-neutral`(다른 줄 라벨과 같음) · 설명 `Text t3Regular` `--seed-color-fg-neutral-muted` 한 줄(줄 라벨 아래 `--seed-dimension-x1`) = **`export-data-body`**(무엇을 받는지). 오른쪽 chevron 없음(이동이 아니라 바로 실행하는 줄이라 › 를 쓰지 않는다 · 13-8 「눌림 표시」 구분) |
+| 범위 안내 `export-scope-note` | 줄 **아래 곁글**로 둔다(줄 설명에 합치지 않음 — 설명은 「무엇」, 범위는 「몇 건 · 어디까지」로 상태마다 달라 한 줄에 못 담는다). `Text t3Regular` `--seed-color-fg-neutral-muted` · **왼쪽 정렬**(가운데 정렬 폐지) · 시작선 = 라벨 글 시작선(`calc(--seed-dimension-x6 + --seed-dimension-x3)` 안쪽) · 줄과 `--seed-dimension-x1`. 로그인 · 계정 지움 상태의 추가 곁글(`export-scope-kept-note` · `export-deleted-scope-note`)도 같은 시작선 · 같은 간격 |
+| 위계 | 설정에는 **채운 버튼이 없다**(28 주 행동 모두 none — 단독 주 행동 예외 13-12 폐지). 같은 무게의 목록 화면 |
+**② 구역 순서 (12-6 위에서 아래)** — 데이터 구역 `section-title` → **저장 요약**(`StorageSummary` · `local-storage-note`) → **내보내기 줄**(+ 범위 곁글) → 구분선(위 `--seed-dimension-x3`) → **모두 지우기**(`delete-all-button` ghost · 위험 글자 그대로) · 권한 구역 · 서비스 구역 · 계정 구역(12-6 · 12-2 그대로). 줄 사이 간격: 요약 ↔ 내보내기 줄 `--seed-dimension-x3`(구역 `gap`) · 줄 ↔ 곁글 `--seed-dimension-x1` · 곁글 ↔ 구분선 `--seed-dimension-x3`. **내보내기가 지우기 바로 앞**에 있는 순서는 유지한다(되돌릴 수 없는 일 앞에 백업 길 — usability:사전방지성).
+**③ 확인 창 「자세히」 접힘** (`delete-all-confirm` · `delete-all-confirm-signed-in` · `delete-all-confirm-kept` · `erase-deleted-confirm` 네 창의 **첫째 확인**만. 둘째 최종 확인 · 계정 지우기 · 로그아웃 창은 바뀌지 않는다)
+| 항목 | 값 |
+|---|---|
+| 부품 | 23-10 의 `PrivacyNote` 문법을 그대로 재사용 — 등록부 `PrivacyNote` 에 `form="dialog"` 를 더한다(새 부품 아님). 토글 `delete-detail-toggle` · 펼침 `delete-detail` · `button type=button` + `aria-expanded` + `aria-controls` · 키보드 Enter · Space · 창이 열릴 때마다 **접힌 채** |
+| 짜임(위 → 아래) | 창 제목 → **결과 한 줄**(`Text t4Regular` `--seed-color-fg-neutral` — 무엇이 지워지고 **되돌릴 수 없다**까지 한 덩어리, 두 줄까지 · 계약 pc-188 의 접힌 한 줄 내용) → 토글 줄 → (펼침 `delete-detail`) → **「먼저 기록 내보내기」**(`export-before-delete` — 접히지 않는 자리) → 안내 → 하단 두 버튼(13-1). 결과 한 줄 ↔ 토글 줄 간격 0(토글 줄 자체가 높이를 가짐) |
+| 토글 줄 | **한 줄 요약 옆이 아니라 요약 아래 왼쪽**(창 폭이 좁아 요약이 두 줄이면 23-10 의 「같은 줄 오른쪽 끝」이 성립하지 않는다 — 23-10 문법은 글 · chevron · 눌림 · aria 가 같고 자리만 다름). 글자 「자세히」 `Text t3Regular` `--seed-color-fg-neutral-muted`(종이 위 5.7:1) + chevron `--seed-color-fg-neutral-subtle`(접힘 ▾ · 펼침 ▴) · 밑줄 없음 · `nowrap`. 줄 높이는 **`--seed-dimension-x12`**(눌림 영역 = 실제 높이 — 아래 「먼저 기록 내보내기」 눌림과 겹치지 않게 음수 여백을 쓰지 않는다) · 왼쪽 시작 = 요약 글 시작선 |
+| 펼침 | `Text t3Regular` `--seed-color-fg-neutral`(요약보다 크지 않고 굵지 않음 · 23-10) · 문장마다 줄(13-7a) · 위 간격 `--seed-dimension-x2`. 지워지는 것 · 남는 것 · 되돌릴 수 있나의 자세한 말을 둔다(kept 의 「계정 기록은 남는다」 포함) |
+| 모션 | 23-10 그대로 — 펼침: 높이 **d4 200ms · `enter`** + 글 투명도 0 → 1 **d3 `easing`** / 접힘: 글 투명도 **d2** → 높이 **d4 `exit`** · chevron 180° **d4 `enter`**. 움직임 줄이기: 높이 · chevron 즉시 + 투명도 d2(6-14). 창은 가운데 고정이라 펼치면 위 · 아래로 반씩 늘어난다 — **토글이 버튼 위에 있고 펼침은 버튼을 아래로 밀어 손가락에서 멀어지게** 한다(되돌릴 수 없는 일 쪽으로 가까워지지 않음 · 안전 방향) |
+| 요약 줄 규칙 | 접힌 한 줄에 꼭 들어가는 것 — signed-in: 계정 기록 지워짐 · **다른 기기에서도 사라짐** · 되돌릴 수 없음 / default · kept: 이 기기의 로그인 전 기록 지워짐 · 되돌릴 수 없음 / erase-deleted: 지워진 계정의 이 기기 기록 지워짐 · 되돌릴 수 없음(계약). 문구는 content 몫 |
+| 눌림 · 읽기 | 토글 눌림 가로 · 세로 ≥ `--seed-dimension-x12` · 펼침 칸 `aria-live` 없음(사용자가 눌러 연 것) |
+| 효과 | 4~6줄 설명이 결과 한 줄 + 토글 줄(≈ x12)로 줄어 창이 짧아진다(25-9 ⓙ) |
+
+### 25-9. 측정 기준 (measure 가능 · 구현 뒤 `design/04-build/evidence/` · 390×844 · 360×800 두 폭)
+ⓐ **D-01**: `visit-stamp` 크기 = 홈 카드 도장과 같음(원 지름 48 · 「번째」 줄 포함 높이 같음) · 도장 오른쪽 끝 ↔ 오른쪽 여백선 ≥ x1 · 원 윗면 ↔ 이름 첫 줄 상자 윗면 차 ≤ x1 · 원 가운데선이 이름 첫 줄 가운데선 ~ 일시 줄 가운데선 사이(한 줄 이름) · 이름 열과 도장 사이 가로 간격 ≥ x3(긴 이름에서도 글자가 도장에 닿지 않음) · 두 줄 이름에서 도장 y 가 한 줄 이름과 같음 · 같은 화면 도장 수 = 1(이력 줄 0 · 이력 줄 `nth` 는 글자) · first-saved 도장 수 1 · 옛 `nth-badge` · 「첫 기록」 그림 없음 · 식당 없는 방문 도장 0.
+ⓑ **D-02**: 모든 자리의 칸 바탕 토큰 일치(`--seed-color-bg-neutral-weak`) · 그림 폭 ÷ 칸 폭 = 0.5 ±0.02(정사각 칸 x12 · x14) · 큰 칸 그림 폭 = x16 · 그림 가운데 오프셋 ≤ 1 · 사진 있는 줄과 같은 칸 크기 · 모서리 · 칸 안 글자 0 · 그릇 파일 한 가지(네트워크 · 렌더에서 `-noodle` · `-soup` · `-meat` 요청 0).
+ⓒ **D-03**: 묶음 알약 높이 = x8 · 가로 ÷ 세로 ≥ 1.5 · 가로 ≤ x16 · 글 ↔ 면 대비 ≥ 7:1 · 알약 면 ↔ 지도 타일 ≥ 3:1 · 낱개 점 안 글 0 · 점 지름이 방문 수 단계와 같음(x6 · x7 · x8 · x10) · 꼬리표 두 줄 `pin-visits` 글자 ↔ 면 대비 ≥ 4.5:1 · 꼬리표 ↔ 점 간격 ≤ x1(+ 고리) · 꼬리표가 자기 점에 가장 가깝고(거리 < 이웃 점 거리) 이웃 꼬리표와 면이 닿지 않음 · 겹침일 때 이름 줄이 먼저 숨고 `pin-visits` 줄이 남음 · 눌림 영역끼리 겹침 0(19-1 — 알약 가로가 길어져 이 값이 깨지면 구현이 값을 바꾸지 말고 보고).
+ⓓ **두 핀 구분**: 같은 지도 캡처에서 묶음 면 ↔ 낱개 점 면 **색차 ΔE ≥ 40**(먹 ↔ 브랜드) · 회색조 휘도 대비 ≥ 2.5:1 · 모양 가로 ÷ 세로(알약 ≥ 1.5 · 점 1.0 ±0.05) · 글(알약 「곳」 포함 · 점 안 글 없음). 세 축 중 둘 이상이 달라야 한다.
+ⓔ **M-01**: 평가 칩 눌림 중 `scale` ≈ 0.96(±0.005) · 눌림 → 채워짐 순서와 채워짐 100ms · 이유 칩 시작 간격 50ms(i = 0~4) · 5번째 이후 칩이 4번째와 같은 시각 · 전체 ≤ 450ms · 평가를 바꿀 때 순차 올라옴 없음 · 움직임 줄이기에서 `scale` 1 · 이동 0 · 간격 0(칩 동시) · 투명도 d2.
+ⓕ **M-05**: 뼈대 핀 자리 5개 · 지름 x6 ×3 · x7 · x8 · 글 0 · `aria-hidden` · 눌림 0 · 핀 자리가 카카오 로고 띠(아래 x8) · 현재 위치 · 모든 식당 보기 버튼 상자와 겹침 0 · 핀 자리 면 ↔ 칸 바탕 대비 1.05~1.5:1(**흐림**: 눈에 띄되 정보로 읽히지 않음) · 뼈대 보이기 전 기다림 200ms · 최소 표시 300ms · 타일 후 페이드 150ms · 움직임 줄이기 즉시 · 도는 표시가 뼈대 위층.
+ⓖ **F-02**: 버튼 가로 가운데 = 칸 가운데 ±1 · 세로 가운데선 = 현재 위치 버튼 가운데선 ±1 · 눌림 상자 ≥ 48 · `current-location-button` · `unplaced-bar` 와 눌림 상자 간격 ≥ x4 · 서고 사라질 때 두 요소 y · x 변화 0 · 로고 띠 가림 0 · 나타남 150ms(올라옴 x1) · 사라짐 100ms · 지도를 끄는 동안 서고 사라짐 횟수 0 · 흩어짐 픽스처(서울 4 + 경북 1)에서 서 있고 삼청동 픽스처에서 없음.
+ⓗ **U-07**: empty 에 하단 고정 바 · `clear-query` 0 · 구역 머리 `t4Bold` · 안내 제목 `t5Bold` · 안내 ↔ 첫 구역 x8 · 구역 사이 x12 · 머리 ↔ 내용 x3 · 칩 · 줄 · 머리 왼쪽 x 같음(여백선) · 칩 눌림 높이 ≥ 48 · 줄 높이 ≥ 64 · 칩에 × 없음 · empty-no-suggestions 에 구역 0 · 도장 0 · 자주 간 식당 ≤ 3.
+ⓘ **360×800 한 화면**: search.empty(두 구역 모두 · 칩 두 줄 · 식당 3곳)의 마지막 줄 아랫면 ≤ 화면 아래 − `--seed-dimension-spacing-y-screen-bottom` · 안 들어오면 칩 줄 수가 아니라 안내 그림을 더 줄이지 말고 **보고**한다(그림 `compact` 보다 작게 하지 않음).
+ⓙ **U-08**: 설정 default · signed-in 등 7상태에 채운 `brandSolid` 0 · `export-row` 높이 ≥ 64 · 아이콘 칸 24 · 라벨 가운데선 줄 가운데 · 곁글 시작선 = 라벨 시작선 ±1 · 곁글 가운데 정렬 아님 · 지우기 위에 내보내기가 있음 · 첫째 확인 창 4종 높이가 옛 값보다 낮음(접힘 상태) · 토글 눌림 ≥ 48 · 토글 ↔ `export-before-delete` 눌림 상자 겹침 0 · 펼침 후 하단 두 버튼이 화면 안(스크롤 없이 닿음) · 접힌 한 줄에 「되돌릴 수 없」 취지 글이 있음(문구 키 확인) · 움직임 줄이기에서 높이 즉시.
+
+### 25-10. 구현 필요 · 사용자 확인 · 변경 기록 (rules-builder 2026-12-06)
+- **구현 필요(prototype-builder)**: ① `visit-detail/Reader.tsx` 이름 묶음 2열 + `visit-stamp`(SealStamp) · `nth-badge` 삭제 · 이력 줄 `nthAsText` 전부(`sealIds` 삭제) · first-saved 「첫 기록」 그림 삭제 ② `PhotoSlot` `Empty` 를 25-2 로(`category` 갈래 · `showReason` 글자 삭제) · `VisitCard` · `PlaceRow` · place-detail 큰 칸 ③ `ClusterPin` 알약(지름 3단계 삭제) · `PinMarker` 점 안 숫자 삭제 + 꼬리표 `map-pin-tag` 두 줄(`pin-visits`) · 겹침 처리 2단계 ④ 평가 칩 `scale` · 순차 올라옴(`mo-rise-in` + `animation-delay`) · 이유 줄 시작 지연 ⑤ `MapCanvas` 변형 `skeleton` · `tilesloaded` 페이드 ⑥ `show-all-places` · 흩어짐 판정(수준 7) · `?state=scattered` 픽스처 · routes.json ⑦ search `empty` · `empty-no-suggestions` · msw `frequentPlaces` ⑧ settings `export-row` · 곁글 정렬 · `PrivacyNote form="dialog"` · routes.json 의 `export-button` → `export-row`. 모두 시안 코드 없음(기존 화면 확장).
+- **ux-writer 에게**: 「n곳」 키 · `pin-visits` 「n번 갔어요」 꼴 · 최근 검색어 · 자주 간 식당 구역 머리 · empty 안내 · `export-row` 라벨 · `export-data-body` 줄 설명 · 확인 창 결과 한 줄 · 「자세히」 토글 · 평가 칩 모션은 문구 없음. 키는 content.json 에 반영됨(삭제: `search.empty.clear-query` · visit-detail `nth-badge` · `nth-first` · `common.photo.unreadable` · `photo-unreadable` / 새: `common.nth.ordinal` · `common.nth.first` · `common.photo.none-label` · `map.default.cluster-pill` · `show-all-places` · `search.empty-recent-*` · `empty-frequent-*` · settings `*-summary` · `delete-detail-toggle`).
+- **사용자 확인(visual-spec `uncataloged`, status pending)**: ① 채워짐 120ms → d2 100ms(6장에 120 없음) · 평가 칩 눌림 0.96(= s95 · s97 평균) ② 사진 없음 칸의 그릇 그림(기존 `-default` 한 장, 먹 선 — 더 조용한 선 아이콘 `svgs.image` 안도 있음) · 그림 폭 1/2 · 상한 x16 ③ 묶음 알약 높이 x8 · 지름 3단계 폐지 · 알약 가로 상한 x16 ④ 낱개 핀 모든 점에 두 줄 꼬리표(옛 선택 · 2회 이상만) ⑤ 지도 뼈대 격자 · 큰 길 · 핀 자리 5개 · 지도 뼈대 움직임 줄이기 즉시(6-14 예외) ⑥ 「모든 식당 보기」 아래 가운데 자리 · 흩어짐 수준 7 · 첫 범위 수준 3 ⑦ 설정 내보내기 줄 위계 · 곁글 시작선 ⑧ 확인 창 토글 줄 자리(요약 아래) · 높이 x12.
+- **수치 확인이 어긋나면**: 알약 가로가 19-1 재합침 거리 x14 에서 눌림 겹침을 만들면(「99+곳」 같은 큰 묶음 이웃) 구현이 값을 바꾸지 말고 보고한다. 지도 위 첫 범위 위 여백 x16 에서 꼬리표 두 줄이 지도 윗면을 넘으면 19-1 의 위 여백만 `--seed-dimension-x16` 에서 늘리는 별도 재승인이 필요하다(여기서는 바꾸지 않았다).
+- **이번에 하지 않은 것**: U-06 · qo-07(문구 다듬기는 ux-writer — 문구를 그대로 두려면 24-5 에 2쪽 본문 예외 한 줄이 필요하다는 계약의 선택지는 아직 열려 있음) · register-confirm `find-place-empty` 지우기 단추(pc-193 다음 묶음).
+- 변경 파일: design-rules.md(25절 · 4-1 도장 줄 한 줄 · 334행 한 줄) · seed-map.json(visit-detail · search · settings · map · nearby · place-detail · home 요소, 새 상태 `search.empty-no-suggestions` · `map.scattered`) · custom-registry.json(PhotoSlot · SealStamp · ClusterPin · PinMarker · MapCanvas · PrivacyNote 변경) · visual-spec.json(7화면) · seed-inventory.md(눌림 크기 토큰 한 줄).

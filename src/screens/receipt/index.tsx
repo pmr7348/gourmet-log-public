@@ -132,7 +132,7 @@ function VisitPickerSheet({ open, onOpenChange, visits, nearestMark, manualPhase
                   style={{ alignItems: "center", gap: "var(--seed-dimension-x3)", minHeight: "var(--seed-dimension-x14)" }}
                 >
                   <div style={{ width: "var(--seed-dimension-x12)", flex: "none" }}>
-                    <PhotoSlot src={v.photo} ratio="1/1" radius="r2" category={v.category} />
+                    <PhotoSlot src={v.photo} ratio="1/1" radius="r2" />
                   </div>
                   <VStack gap="x1" flexGrow={1} align="flex-start" style={{ minWidth: 0 }}>
                     <Text textStyle="t5Bold" color="fg.neutral" maxLines={1}>

@@ -7,11 +7,15 @@ import { svgs } from "../../../ui/icons.tsx";
 
 type Props = {
   /** box: 안내 상자(Callout tone=neutral 틀) · line: 면 없는 한 줄 */
-  form: "box" | "line";
+  form: "box" | "line" | "dialog";
   /** 한 줄 요약 문구 키 */
   summaryKey: string;
   toggleKey: string;
-  detailKey: string;
+  detailKey?: string;
+  /** dialog: 이미 채운 결과 한 줄 글자(summaryKey 대신) */
+  summaryText?: string;
+  /** dialog: 펼침 칸 안 — 기존 틀(지워지는 것 · 남는 것 · 되돌릴 수 있나) */
+  detail?: ReactNode;
   /** 바깥 요소 testid — 옛 고지 testid 를 그대로 잇는다 */
   testId: string;
 };
@@ -20,9 +24,34 @@ type Props = {
  * 개인정보 고지 접힘 (design-rules 23-10) — 한 줄 요약 + 같은 줄 오른쪽 끝 「자세히」 토글 + 같은 자리 안 펼침.
  * 시트 · 팝업이 아니다(겹침 화면 아님). 처음엔 접힘 · 상태가 바뀌면 접힌 채로 돌아간다(화면이 새로 그려진다).
  */
-export function PrivacyNote({ form, summaryKey, toggleKey, detailKey, testId }: Props) {
+export function PrivacyNote({ form, summaryKey, toggleKey, detailKey, summaryText, detail, testId }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  if (form === "dialog") {
+    // 확인 창 첫째 확인 (25-8 ③) — 결과 한 줄 → 토글(아래 왼쪽 · 높이 x12) → 펼침. 창이 열릴 때마다 접힌 채(상태가 새로 만들어진다)
+    return (
+      <div className="privacy privacy--dialog" data-testid={testId}>
+        <Text textStyle="t4Regular" color="fg.neutral" className="copy" data-testid="delete-summary">
+          <Sentences text={summaryText ?? t(summaryKey)} />
+        </Text>
+        <button type="button" className="privacy__toggle privacy__toggle--below focusable" data-testid="delete-detail-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
+          <Text textStyle="t3Regular" color="fg.neutralMuted" className="nowrap">
+            {t(toggleKey)}
+          </Text>
+          <span className="privacy__chevron" aria-hidden>
+            {svgs.chevronDown}
+          </span>
+        </button>
+        <div className="privacy__panel" id={panelId} data-open={open ? "" : undefined} aria-hidden={!open} inert={!open}>
+          <div className="privacy__panel-inner">
+            <div className="privacy__detail privacy__detail--dialog" data-testid="delete-detail">
+              {detail}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   const body: ReactNode = (
     <>
       <div className="privacy__row">
@@ -41,7 +70,7 @@ export function PrivacyNote({ form, summaryKey, toggleKey, detailKey, testId }: 
       <div className="privacy__panel" id={panelId} data-open={open ? "" : undefined} aria-hidden={!open} inert={!open}>
         <div className="privacy__panel-inner">
           <Text textStyle="t3Regular" color="fg.neutral" className="copy privacy__detail" data-testid="privacy-detail">
-            <Sentences text={t(detailKey)} />
+            <Sentences text={t(detailKey ?? "")} />
           </Text>
         </div>
       </div>

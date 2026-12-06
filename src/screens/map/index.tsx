@@ -11,6 +11,7 @@ import { HERE_OPTIONS, SEOUL_HALL, inKorea, staysBroken } from "../../lib/kakaoM
 import type { LatLng, SdkCause } from "../../lib/kakaoMap.ts";
 import { goBack, lastNavKind, navigate, useLoc } from "../../lib/router.tsx";
 import type { VisitView } from "../../lib/types.ts";
+import { tokenMs } from "../../lib/tokenMs.ts";
 import { useRemote } from "../../lib/useApi.ts";
 import { ConfirmDialog, NoticeDialog } from "../../ui/ConfirmDialog.tsx";
 import { Frame } from "../../ui/Frame.tsx";
@@ -18,7 +19,6 @@ import { Ico, svgs } from "../../ui/icons.tsx";
 import { showResultToast } from "../../ui/ResultToast.tsx";
 import { SheetClose } from "../../ui/SheetClose.tsx";
 import { EmptyState } from "../../ui/States.tsx";
-import { Spinner } from "../../ui/Spinner.tsx";
 import { mapReturn } from "./mapReturn.ts";
 
 type Pin = MapPin & { last: VisitView };
@@ -35,6 +35,40 @@ const dowLong = new Intl.DateTimeFormat("ko-KR", { weekday: "short" });
 function pinDate(iso: string) {
   const d = new Date(iso);
   return t(`${k}.default.pin-visit-date`, { month: d.getMonth() + 1, day: d.getDate(), weekday: dowLong.format(d) });
+}
+
+/** 핀이 있는 식당 중 가장 최근 방문한 식당 — 흩어진 지도의 첫 범위가 이 핀 주변이다 (25-6) */
+const recentPinId = (pins: Pin[]) => [...pins].sort((a, b) => (a.last.at < b.last.at ? 1 : -1))[0]?.id;
+
+/** 「지도의 모든 식당 보기」 — 지도 움직임이 멈춘 뒤 핀이 다 보이지 않을 때만 선다. 나타남 d3 · 사라짐 d2 (25-6) */
+function ShowAllPlaces({ spread, onPress }: { spread: boolean; onPress: () => void }) {
+  const [phase, setPhase] = useState<"off" | "shown" | "hiding">("off");
+  useEffect(() => {
+    if (spread) {
+      setPhase("shown");
+      return;
+    }
+    setPhase((p) => (p === "shown" ? "hiding" : p));
+    const id = window.setTimeout(() => setPhase((p) => (p === "hiding" ? "off" : p)), tokenMs("--seed-duration-d2") + tokenMs("--seed-duration-d1"));
+    return () => window.clearTimeout(id);
+  }, [spread]);
+  if (phase === "off") return null;
+  return (
+    <ActionButton
+      variant="neutralWeak"
+      size="small"
+      layout="withText"
+      className="show-all-places"
+      data-testid="show-all-places"
+      data-shown={phase === "shown" ? "" : undefined}
+      data-hiding={phase === "hiding" ? "" : undefined}
+      inert={phase === "hiding"}
+      onClick={onPress}
+      style={{ position: "absolute", left: "50%", bottom: "var(--seed-dimension-x10)", transform: "translateX(-50%)", zIndex: 3, minWidth: "var(--seed-dimension-x12)", minHeight: "var(--seed-dimension-x12)", boxShadow: "var(--seed-shadow-s2)", background: "var(--seed-color-bg-layer-floating)", color: "var(--seed-color-fg-neutral)" }}
+    >
+      {t(`${k}.default.show-all-places`)}
+    </ActionButton>
+  );
 }
 
 /** 현재 위치 한 번 — 기기 안에서만 쓴다(카카오 · 서버로 보내지 않는다). 옵션은 19-1 */
@@ -73,11 +107,7 @@ export default function MapScreen() {
     return (
       <Frame>
         {topBar("loading", t(`${k}.default.screen-title`))}
-        <div data-toast-map style={{ position: "relative", flex: "1 1 0", minHeight: 0, background: "var(--seed-color-bg-neutral-weak)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div role="status" aria-busy="true" aria-label={t(`${k}.loading.map-loading`)} data-testid="map-loading">
-            <Spinner />
-          </div>
-        </div>
+        <MapCanvas variant="skeleton" pins={[]} start={{ kind: "fit" }} testId="map-skeleton" />
       </Frame>
     );
 
@@ -165,7 +195,7 @@ function Ready({ pins, unplaced, pinParam, onSdkFail }: { pins: Pin[]; unplaced:
     const wanted = pinParam ?? mapReturn.focusId;
     const found = wanted && pins.some((p) => p.id === wanted) ? wanted : null;
     first.current = {
-      start: found ? { kind: "focus", id: found } : allUnplaced ? { kind: "center", lat: SEOUL_HALL.lat, lng: SEOUL_HALL.lng, level: SEOUL_HALL.level } : { kind: "fit" },
+      start: found ? { kind: "focus", id: found } : allUnplaced ? { kind: "center", lat: SEOUL_HALL.lat, lng: SEOUL_HALL.lng, level: SEOUL_HALL.level } : { kind: "fit", recentId: recentPinId(pins) },
       focus: pinParam && found === pinParam ? pinParam : null,
       reopen: mapReturn.reopenUnplaced && lastNavKind() !== "push",
       target: !pinParam && found && found === mapReturn.focusId ? found : null,
@@ -185,6 +215,9 @@ function Ready({ pins, unplaced, pinParam, onSdkFail }: { pins: Pin[]; unplaced:
   const [sameIds, setSameIds] = useState<string[] | null>(null);
   const [unplacedOpen, setUnplacedOpen] = useState(f.reopen);
   const [me, setMe] = useState<LatLng | null>(null);
+  // 지금 화면에 핀이 다 보이지 않는가 — 한 식당에 맞춰 연 지도(지도에서 보기 · 식당 바꾸기 돌아옴)는 사용자가 움직이기 전에는 세지 않는다 (25-6)
+  const [spread, setSpread] = useState(false);
+  const quiet = f.start.kind === "focus";
   // 위치 거부 창 — "again" 은 닫기 + 다시 시도, "blocked" 는 브라우저가 다시 묻지 않는 거부라 한 버튼 창 (13-15 · rv-q75)
   const [denied, setDenied] = useState<"again" | "blocked" | null>(null);
   const sel = pins.find((p) => p.id === selected) ?? null;
@@ -309,6 +342,7 @@ function Ready({ pins, unplaced, pinParam, onSdkFail }: { pins: Pin[]; unplaced:
         targetId={target}
         me={me}
         onReady={() => setReady(true)}
+        onAllVisible={(all) => setSpread(!all && (!quiet || Boolean(canvas.current?.userMoved())))}
         onError={onSdkFail}
         onPinPress={(id) => {
           setTarget(null);
@@ -332,6 +366,7 @@ function Ready({ pins, unplaced, pinParam, onSdkFail }: { pins: Pin[]; unplaced:
         >
           <Ico svg={svgs.locate} size="x6" />
         </ActionButton>
+        <ShowAllPlaces spread={spread} onPress={() => canvas.current?.showAll()} />
       </MapCanvas>
       {unplaced.length === 0 ? <div style={{ flex: "none", height: "var(--seed-safe-area-bottom, 0px)" }} /> : null}
 

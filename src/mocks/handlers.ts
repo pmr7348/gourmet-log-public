@@ -562,8 +562,15 @@ export const handlers: RequestHandler[] = [
     const visits = views.filter((v) => (v.placeName ?? "").includes(q) || v.menus.some((m) => m.includes(q)));
     const placeIds = [...new Set(visits.map((v) => v.placeId).filter((x): x is string => Boolean(x)))];
     const places = placeIds.map((id) => placeView(findPlace(id)!));
+    // 자주 간 식당(U-07) — 방문이 2번 이상인 식당 중 방문 많은 순 상위 3 (같으면 최근 방문이 가까운 쪽). 지금 보이는 묶음의 기록만
+    const frequentPlaces = [...new Set(views.map((x) => x.placeId).filter((x): x is string => Boolean(x)))]
+      .map((id) => placeView(findPlace(id)!))
+      .filter((p) => p.visits >= 2)
+      .sort((a, b) => b.visits - a.visits || (a.lastAt! < b.lastAt! ? 1 : -1))
+      .slice(0, 3)
+      .map((p) => ({ id: p.id, name: p.name, category: p.category, visits: p.visits, photo: p.photo }));
     // 실제 기록 모드에서는 처음 최근 검색어가 비어 있다 (이 브라우저에서 찾은 말만 쌓인다)
-    return HttpResponse.json({ visits, places, recent: views.slice(0, 3), recentWords: db.mode === "real" ? [] : ["냉면", "막국수", "수제비"], persist: db.mode === "real" });
+    return HttpResponse.json({ visits, places, recent: views.slice(0, 3), frequentPlaces, recentWords: db.mode === "real" ? [] : ["냉면", "막국수", "수제비"], persist: db.mode === "real" });
   }),
 
   http.get("/api/scan/status", () => {

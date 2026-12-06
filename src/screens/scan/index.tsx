@@ -218,7 +218,7 @@ export default function Scan() {
             {found && found.length ? (
               <HStack gap="x2" data-testid="found-thumbs" style={{ paddingTop: "var(--seed-dimension-x3)" }}>
                 {found.slice(0, 4).map((v) => (
-                  <PhotoSlot key={v.id} src={v.photo} ratio="1/1" width="var(--seed-dimension-x14)" radius="r2" category={v.category} />
+                  <PhotoSlot key={v.id} src={v.photo} ratio="1/1" width="var(--seed-dimension-x14)" radius="r2" />
                 ))}
                 {found.length > 4 ? (
                   <Box display="flex" alignItems="center" justifyContent="center" background="bg.neutralWeak" data-testid="thumb-more" style={{ width: "var(--seed-dimension-x14)", height: "var(--seed-dimension-x14)", borderRadius: "var(--seed-radius-r2)", flexShrink: 0 }}>

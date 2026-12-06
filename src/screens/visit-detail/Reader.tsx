@@ -2,6 +2,7 @@ import { ActionButton, Badge, BottomSheet, Box, Callout, Chip, Divider, HStack, 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ReceiptTable } from "../../components/custom/ReceiptTable/index.tsx";
+import { SealStamp } from "../../components/custom/SealStamp/index.tsx";
 import { VisitCard } from "../../components/custom/VisitCard/index.tsx";
 import { api } from "../../lib/api.ts";
 import { t, tOpt } from "../../lib/content.ts";
@@ -11,7 +12,6 @@ import { attachNote } from "../../lib/attachNote.ts";
 import { firstSave } from "../../lib/firstSave.ts";
 import { goBack, goToLibrary, navigate, refreshScreen } from "../../lib/router.tsx";
 import type { Rating, ReasonId, VisitDetail, VisitView } from "../../lib/types.ts";
-import { Art, art } from "../../ui/Art.tsx";
 import { ConfirmDialog } from "../../ui/ConfirmDialog.tsx";
 import { ScreenTopBar, TopIconButton } from "../../components/custom/ScreenTopBar/index.tsx";
 import { BlockedBanner } from "../../ui/BlockedBanner.tsx";
@@ -33,8 +33,6 @@ const btn = { width: "100%", borderRadius: "var(--seed-radius-r1)" } as const;
 const k = "screens.visit-detail";
 
 export function Reader({ visit, history, init, onEdit, reload, signedIn = false }: { visit: VisitDetail; history: VisitView[]; init: ReadInit; onEdit: () => void; reload: () => void; signedIn?: boolean }) {
-  // 도장은 한 화면 2곳까지 (design-rules 7) — 이력 앞 두 곳만 도장, 나머지는 글자
-  const sealIds = new Set(history.filter((h) => nthLabel(h)).slice(0, 2).map((h) => h.id));
   const [more, setMore] = useState(false);
   // 사진 자리가 더 보기의 사진 줄을 정한다 — 시트를 여는 순간 읽고, 열려 있는 동안 줄이 바뀌지 않는다 (17-11 ①)
   const photoApi = useRef<PhotoApi | null>(null);
@@ -191,41 +189,44 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
       {/* 사진은 화면 맨 위에서 시작하고 상단 바가 그 위에 겹친다 (13-14 ④). 이 기기에 보여 줄 사진이 없으면 큰 칸 없이 접힌 자리 + 「사진 추가」 (17-6) */}
       <PhotoArea visit={visit} init={init} placeName={placeName} reload={reload} setAreaEl={setPhotoEl} onFolded={setFolded} apiRef={photoApi} />
 
-      {/* 제목 묶음 — 배지 · 상호 · 일시 · (평가) */}
+      {/* 제목 묶음 — (자동 배지) · 이름 열 + 도장 열 · 평가. 도장은 이름 옆(25-1) */}
       <VStack gap="x2" paddingX="spacingX.globalGutter" style={{ paddingTop: "var(--seed-dimension-x5)" }}>
-        {!unmatched ? (
+        {!unmatched && auto ? (
           <HStack gap="x2" align="center" wrap>
-            {auto ? (
-              <Badge variant="weak" tone="neutral" size="medium" className="nowrap" data-testid="auto-badge">
-                {t(`${k}.auto-decided.auto-badge`)}
-              </Badge>
-            ) : (
-              <Badge variant="weak" tone="neutral" size="medium" className="nowrap" data-testid="nth-badge">
-                {visit.nth >= 2 ? t(`${k}.default.nth-badge`, { n: visit.nth }) : t(`${k}.default.nth-first`)}
-              </Badge>
-            )}
+            <Badge variant="weak" tone="neutral" size="medium" className="nowrap" data-testid="auto-badge">
+              {t(`${k}.auto-decided.auto-badge`)}
+            </Badge>
           </HStack>
         ) : null}
-        <Text ref={setNameEl} textStyle="t7Bold" color="fg.neutral" className="copy" data-testid="place-name">
-          {unmatched ? tx("place-name") : placeName}
-        </Text>
-        <Text textStyle="t3Regular" color="fg.neutralMuted" className="tnum" data-testid="visit-datetime">
-          {/* 찍은 시각을 믿을 수 없는 방문은 날짜만 — 시 · 분 · 「촬영」 · 값 없음 표시 없음 (pl-06 · 19-11) */}
-          {visit.timeUncertain ? t(`${k}.default.visit-datetime-date-only`, { date: fmtLongDate(visit.at) }) : fmtDateTimeBy(visit.at, visit.timeSource)}
-        </Text>
-        {unmatched ? (
-          <Text textStyle="t3Regular" color="fg.neutralMuted" className={`copy ${swapCls}`} data-testid="unmatched-note">
-            {tx("unmatched-note")}
-          </Text>
-        ) : null}
-        {visit.timeUncertain ? (
-          <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy">
-            {tx("time-note")}{" "}
-            <button type="button" className="inline-link focusable" data-testid="time-note-link" onClick={onEdit}>
-              {tOpt(`${k}.${sk}.time-note-link`) ?? t(`${k}.default.edit-menu-item`)}
-            </button>
-          </Text>
-        ) : null}
+        <div data-testid="name-block" style={{ display: "grid", gridTemplateColumns: unmatched ? "minmax(0, 1fr)" : "minmax(0, 1fr) auto", columnGap: "var(--seed-dimension-x3)", alignItems: "start" }}>
+          <VStack gap="x2" style={{ minWidth: 0 }}>
+            <Text ref={setNameEl} textStyle="t7Bold" color="fg.neutral" className="copy" data-testid="place-name">
+              {unmatched ? tx("place-name") : placeName}
+            </Text>
+            <Text textStyle="t3Regular" color="fg.neutralMuted" className="tnum" data-testid="visit-datetime">
+              {/* 찍은 시각을 믿을 수 없는 방문은 날짜만 — 시 · 분 · 「촬영」 · 값 없음 표시 없음 (pl-06 · 19-11) */}
+              {visit.timeUncertain ? t(`${k}.default.visit-datetime-date-only`, { date: fmtLongDate(visit.at) }) : fmtDateTimeBy(visit.at, visit.timeSource)}
+            </Text>
+            {unmatched ? (
+              <Text textStyle="t3Regular" color="fg.neutralMuted" className={`copy ${swapCls}`} data-testid="unmatched-note">
+                {tx("unmatched-note")}
+              </Text>
+            ) : null}
+            {visit.timeUncertain ? (
+              <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy">
+                {tx("time-note")}{" "}
+                <button type="button" className="inline-link focusable" data-testid="time-note-link" onClick={onEdit}>
+                  {tOpt(`${k}.${sk}.time-note-link`) ?? t(`${k}.default.edit-menu-item`)}
+                </button>
+              </Text>
+            ) : null}
+          </VStack>
+          {unmatched ? null : (
+            <div data-testid="visit-stamp" style={{ paddingRight: "var(--seed-dimension-x1)" }}>
+              <SealStamp label={visit.nth >= 2 ? t("common.nth.ordinal", { n: visit.nth }) : t("common.nth.first")} />
+            </div>
+          )}
+        </div>
         {/* 한 줄 평가 — 식당 이름 묶음 안에 서서 첫 화면에서 누른 결과가 보인다 (Q-092) */}
         {unmatched ? null : (
           <div>
@@ -240,7 +241,7 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
             </HStack>
             <HStack gap="x2" data-testid="rating-chips" role="group">
               {RATINGS.map((r) => (
-                <Chip.Root key={r} variant="outlineStrong" size="medium" aria-pressed={rating === r} data-checked={rating === r ? "" : undefined} onClick={() => rate(r)} data-testid={`rating-${r}`} style={{ flex: 1, minHeight: "var(--seed-dimension-x12)" }}>
+                <Chip.Root key={r} variant="outlineStrong" size="medium" className="rating-chip" aria-pressed={rating === r} data-checked={rating === r ? "" : undefined} onClick={() => rate(r)} data-testid={`rating-${r}`} style={{ flex: 1, minHeight: "var(--seed-dimension-x12)" }}>
                   <Chip.Label data-checked={rating === r ? "" : undefined}>{t(`${k}.default.rating-${r}`)}</Chip.Label>
                 </Chip.Root>
               ))}
@@ -262,7 +263,6 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
       {showFirst ? (
         <Gutter style={{ paddingTop: "var(--seed-dimension-x4)" }}>
           <Callout.Root tone="neutral" data-testid="first-save-note" style={{ borderRadius: "var(--seed-radius-r3)", alignItems: "flex-start" }}>
-            <Art src={art("icons/visit-detail-first-saved-first-record-stamp.svg")} style={{ display: "block", flex: "none", width: "var(--seed-dimension-x12)", height: "var(--seed-dimension-x12)" }} />
             <Callout.Content>
               {tOpt(`${k}.${sk}.first-save-title`) ? (
                 <Callout.Title className="copy" data-testid="first-save-title" style={{ display: "block" }}>
@@ -375,7 +375,7 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
               <VStack key={g.key}>
                 <MonthHeader iso={g.iso} />
                 {g.items.map((h) => (
-                  <VisitCard key={h.id} nthAsText={sealIds.has(h.id) ? undefined : true} testId={`history-${h.id}`} place={summaryOf(h)} day={fmtDay(h.at)} dow={fmtDow(h.at)} summary={h.menus.length && h.total !== null ? fmtMoney(h.total) : ""} nth={nthLabel(h)} photo={h.photo} rail={false} onPress={() => void navigate(`/visit-detail/${h.id}`)} />
+                  <VisitCard key={h.id} nthAsText testId={`history-${h.id}`} place={summaryOf(h)} day={fmtDay(h.at)} dow={fmtDow(h.at)} summary={h.menus.length && h.total !== null ? fmtMoney(h.total) : ""} nth={nthLabel(h)} photo={h.photo} rail={false} onPress={() => void navigate(`/visit-detail/${h.id}`)} />
                 ))}
               </VStack>
             ))}

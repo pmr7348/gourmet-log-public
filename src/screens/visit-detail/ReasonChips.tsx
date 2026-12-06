@@ -2,6 +2,7 @@ import { Chip, Text } from "@seed-design/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Ico, svgs } from "../../ui/icons.tsx";
 import { REASONS } from "../../lib/reasons.ts";
+import { tokenMs } from "../../lib/tokenMs.ts";
 import type { Rating, ReasonId } from "../../lib/types.ts";
 
 type Snap = { rating: Rating; reasons: ReasonId[] };
@@ -68,11 +69,17 @@ export function ReasonChips({ rating, reasons, title, groupLabel, label, onToggl
   useEffect(() => {
     if (rating) {
       setMounted(true);
+      // 처음 펼칠 때(평가 없음 → 있음)는 평가 칩 채워짐(d2)이 끝난 뒤에 펼친다 — 눌림 → 채워짐 → 펼침 순서 (25-4)
       let b = 0;
-      const a = window.requestAnimationFrame(() => {
-        b = window.requestAnimationFrame(() => setOpen(true));
-      });
+      let a = 0;
+      const wait = armed && !open ? tokenMs("--seed-duration-d2") : 0;
+      const id = window.setTimeout(() => {
+        a = window.requestAnimationFrame(() => {
+          b = window.requestAnimationFrame(() => setOpen(true));
+        });
+      }, wait);
       return () => {
+        window.clearTimeout(id);
         window.cancelAnimationFrame(a);
         window.cancelAnimationFrame(b);
       };
@@ -139,7 +146,7 @@ export function ReasonChips({ rating, reasons, title, groupLabel, label, onToggl
           {title}
         </Text>
         <div className="reasons-stage">
-          <ChipGroup key={shown.rating} fade={armed && open} rating={shown.rating} items={items} on={on} label={label} groupLabel={groupLabel} onToggle={onToggle} />
+          <ChipGroup key={shown.rating} fade={armed && open} rise={armed && !open} rating={shown.rating} items={items} on={on} label={label} groupLabel={groupLabel} onToggle={onToggle} />
           {ghost ? <ChipGroup key={`ghost-${ghost.rating}`} ghost rating={ghost.rating} items={REASONS[ghost.rating]} on={new Set<string>(ghost.reasons)} label={label} groupLabel={groupLabel} onToggle={onToggle} /> : null}
         </div>
       </div>
@@ -147,11 +154,13 @@ export function ReasonChips({ rating, reasons, title, groupLabel, label, onToggl
   );
 }
 
-function ChipGroup({ rating, items, on, label, groupLabel, onToggle, fade = false, ghost = false }: { rating: Rating; items: ReasonId[]; on: Set<string>; label: (id: ReasonId) => string; groupLabel: string; onToggle: (id: ReasonId) => void; fade?: boolean; ghost?: boolean }) {
+function ChipGroup({ rating, items, on, label, groupLabel, onToggle, fade = false, rise = false, ghost = false }: { rating: Rating; items: ReasonId[]; on: Set<string>; label: (id: ReasonId) => string; groupLabel: string; onToggle: (id: ReasonId) => void; fade?: boolean; rise?: boolean; ghost?: boolean }) {
   // 만들어질 때 한 번만 정한다 — 이미 서 있는 줄에 나중에 겹침 효과가 걸려 다시 깜빡이지 않게
   const [fadeIn] = useState(fade);
+  // 처음 펼칠 때만 칩이 차례로 올라온다 (25-4 · 상한 4) — 평가를 바꿀 때는 겹쳐 바뀜(fadeIn)만
+  const [riseIn] = useState(rise);
   return (
-    <div className={`reasons-chips${fadeIn ? " swap-in" : ""}${ghost ? " reasons-chips--ghost" : ""}`} role={ghost ? undefined : "group"} aria-label={ghost ? undefined : groupLabel} aria-hidden={ghost ? true : undefined} data-testid={ghost ? undefined : "rating-reasons"} data-rating={rating}>
+    <div className={`reasons-chips${fadeIn ? " swap-in" : ""}${riseIn ? " reasons-chips--rise" : ""}${ghost ? " reasons-chips--ghost" : ""}`} role={ghost ? undefined : "group"} aria-label={ghost ? undefined : groupLabel} aria-hidden={ghost ? true : undefined} data-testid={ghost ? undefined : "rating-reasons"} data-rating={rating}>
       {items.map((id) => {
         const checked = on.has(id);
         return (

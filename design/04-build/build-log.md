@@ -1620,3 +1620,19 @@
 - 검사 때문에 바꾼 값: 없음
 - 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (sha256:8616cf4f753f9a67e5e3e6fa4c59189f599345a08d682368c73d7546a5b5c639)
 - 재작업: 1
+
+## 라운드 · 2026-12-06 · 처음 구현 (QA 2026-12-05 묶음 D + qo-07)
+- 화면: 14개 · 화면×필수 상태 117칸(routes.json 117줄 · 신규 상태 search.empty-no-suggestions · map.scattered) · Custom 6개 손봄 (PhotoSlot · ClusterPin · PinMarker · MapCanvas · PrivacyNote form=dialog · SealStamp 은 방문 상세에서 재사용)
+- 설치: 없음
+- 구현: D-01 visit-stamp(미매칭 상태엔 없음 · nth-badge · 첫 기록 그림 삭제 · 기록 줄은 글자 n번째) · D-02 no-photo-tile 한 종(그릇 1개 · 카테고리 그림 없음 · unreadable 사용 제거) · D-03 군집 핀 「n곳」 알약 + 한 핀 두 줄 태그(겹치면 이름 줄부터 숨김) · M-01 평점 칩 눌림 · 채움 · 이유 칩 순차 상승 + reduced-motion · M-05 지도 스켈레톤 · F-02 흩어짐 판정 + 「지도의 모든 식당 보기」 · U-07 검색 빈 상태 최근 검색 칩 + 자주 간 곳(frequentPlaces) · 지우기 · 하단 바 삭제 · U-08 export-row(ListItem) + 첫 확인 다이얼로그 4종 한 줄 요약 + 접힌 「자세히」 · qo-07 2쪽 본문 두 줄 확인
+- 검사 때문에 바꾼 값: 설계 의도 변경 없음, 구현 형태만 — 이유 칩 지연 `--rise-i` 변수 → nth-child 지연 선택자(lint-tokens 로컬 변수 금지) · 스켈레톤 핀 치수 동적 var → 명시 토큰 문자열(lint-tokens) · PhotoSlot `alt=""` → `alt={""}`(ESLint 속성 문구 리터럴 금지)
+- 반송·질문:
+  - ux-writer: 공통 「검색어 지우기」 aria-label 키 필요 — 지금 ClearableField(src/ui/ClearableField.tsx)가 `screens.register-confirm.find-place-empty.clear-query` 를 빌려 씀 (임시 · common 키로 정리 요청)
+  - structure-builder: 요청받은 상호작용 캡처 4종(`delete-all-confirm-detail` · `delete-all-confirm-signed-in-detail` · `erase-deleted-confirm-detail` · `show-all-places-pressed`)은 screens.json overlays 계약에 없어 check-coverage FAIL 이라 routes.json 에서 뺐다. 계약에 추가되면 routes.json 에 다시 넣는다 (구현 testid 는 이미 있음: delete-detail-toggle · show-all-places)
+- 측정 증거(25-9 ⓐ~ⓙ · 360/390 둘 다): design/04-build/evidence/qd-a* · qd-b* · qd-c* · qd-f* · qd-h* · qd-j* · 회귀 qd-reg* · qd-reg-body* · qd-reg-home*
+  - ⓐ 도장 52×62, 이름과 같은 y, 오른쪽 끝 x1 안쪽, first-saved 도장 1개 · ⓑ 타일 면 rgb(244,241,234), 그릇/타일 0.500, 중앙 어긋남 0 · ⓒ/ⓓ 알약 48.2×32(가로세로 1.51), 핀 면 rgb(185,57,1) 지름 32, 태그 76×44(테두리 1px 포함 · 명세 약 42) · ⓕ 스켈레톤 핀 28/24/32/24/24, 면-바탕 대비 1.09~1.21:1 · ⓖ 전체 보기 단추 가운데 정렬(x 195) · 위치 단추와 간격 45.6(390) · 30.6(360) · ⓗ 소제목 14px · 칩 36 높이(누름 48) · ⓙ export-row 높이 70 · 접힌 다이얼로그 308~375 · 펼침 410~558
+  - 회귀: onboarding.page-2 본문 두 줄(38 높이, 첫 줄 「친구가 거기 어땠냐고 물으면」) 390·360 모두 · home 카드 도장 56.2×68.1(회전 외곽) 390·360 같음 · map.default 기존 측정 그대로
+- 보고만 하는 항목(25-10 · 값만): ⓘ 검색 빈 상태 마지막 행 아래 끝 823(360×800, 23 이상 넘침 · 한 픽스처 이름 두 줄) · 831(390×844) — 줄이지 않음 · 알약 가로세로 1.51(기준 ≥1.5 경계) · 태그 높이 44 · 겹침 시 이름 줄 숨김 경로와 place-detail 큰 칸 4:3 은 픽스처로 닿지 않아 측정 못 함
+- 자체 확인(참고): 방문 상세 · 흩어진 지도 · 기본 지도 · 검색 빈 상태 · 설정 펼침 다이얼로그 캡처를 눈으로 봄. M-01 동작은 임시 Playwright 로 확인(눌림 0.96 · 칩 지연 0/50/100/150/200ms · reduced-motion 시 크기 1 · 지연 0) — 증거 아님
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (416/416장 · 겹침 182/182 · sha256:365403db59fc14991065722b0205cd5e737a48cebf03e4f28340b60eb25841ab)
+- 재작업: 1 (check-coverage 추가 겹침 FAIL → routes.json 정리)

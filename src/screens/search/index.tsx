@@ -1,5 +1,6 @@
 import { ActionButton, Box, Chip, HStack, SegmentedControl, Text, TextField, VStack } from "@seed-design/react";
 import { useEffect, useState } from "react";
+import { PlaceRow } from "../../components/custom/PlaceRow/index.tsx";
 import { CandidateRow } from "../../components/custom/CandidateRow/index.tsx";
 import { api } from "../../lib/api.ts";
 import { peekPrefetched } from "../../lib/prefetch.ts";
@@ -15,7 +16,8 @@ import { EmptyState, SkeletonSearchResults } from "../../ui/States.tsx";
 import { VisitMonths, useInit } from "../../ui/lists.tsx";
 
 type Init = { query?: string };
-type Res = { visits: VisitView[]; places: PlaceView[]; recent: VisitView[]; recentWords: string[]; persist?: boolean };
+type Frequent = { id: string; name: string; category: string; visits: number; photo?: string };
+type Res = { visits: VisitView[]; places: PlaceView[]; recent: VisitView[]; recentWords: string[]; frequentPlaces?: Frequent[]; persist?: boolean };
 type Filter = "all" | "place" | "menu";
 
 const k = "screens.search";
@@ -78,6 +80,9 @@ function Body({ init }: { init: Init }) {
   }, [q]);
 
   const typed = q !== "";
+  // 비었을 때 다시 찾는 길(U-07) — 최근 검색어(지금 입력한 말 자신은 뺌) · 자주 간 식당(최대 3)
+  const suggestWords = words.filter((w) => w !== q);
+  const frequent = (res?.frequentPlaces ?? []).slice(0, 3);
   const visits = res?.visits ?? [];
   const places = res?.places ?? [];
   // 식당 필터: 식당 이름이 맞는 결과 · 메뉴 필터: 메뉴 이름이 맞는 결과
@@ -145,17 +150,50 @@ function Body({ init }: { init: Init }) {
       ) : null}
 
       {typed && !pending && res && total === 0 ? (
-        <EmptyState
-          art="empty-records"
-          image="illustrations/search-empty-magnifier-blank-note.svg"
-          title={t(`${k}.empty.empty-title`, { query: q })}
-          body={t(`${k}.empty.empty-body`)}
-          action={
-            <ActionButton variant="brandSolid" size="large" data-testid="clear-query" onClick={() => setQuery("")} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
-              {t(`${k}.empty.clear-query`)}
-            </ActionButton>
-          }
-        />
+        suggestWords.length || frequent.length ? (
+          <EmptyState
+            top
+            tid="search-empty"
+            art="empty-records"
+            image="illustrations/search-empty-magnifier-blank-note.svg"
+            title={t(`${k}.empty.empty-title`, { query: q })}
+            body={t(`${k}.empty.empty-body`)}
+            below={
+              <VStack className="swap-in" style={{ paddingTop: "var(--seed-dimension-x8)" }} gap="x12">
+                {suggestWords.length ? (
+                  <VStack gap="x3" paddingX="spacingX.globalGutter" data-testid="empty-recent-section">
+                    <Text textStyle="t4Bold" color="fg.neutral">
+                      {t(`${k}.empty.empty-recent-title`)}
+                    </Text>
+                    <div className="suggest-chips">
+                      {suggestWords.map((w) => (
+                        <Chip.Root key={w} variant="outlineWeak" size="medium" className="suggest-chip" data-testid={`empty-recent-chip-${w}`} onClick={() => setQuery(w)}>
+                          <Chip.Label>{t(`${k}.empty.empty-recent-chip`, { query: w })}</Chip.Label>
+                        </Chip.Root>
+                      ))}
+                    </div>
+                  </VStack>
+                ) : null}
+                {frequent.length ? (
+                  <VStack gap="x3" data-testid="empty-frequent-section">
+                    <Gutter>
+                      <Text textStyle="t4Bold" color="fg.neutral">
+                        {t(`${k}.empty.empty-frequent-title`)}
+                      </Text>
+                    </Gutter>
+                    <VStack>
+                      {frequent.map((p) => (
+                        <PlaceRow key={p.id} testId={`empty-frequent-row-${p.id}`} name={p.name} photo={p.photo} lastMenu={p.category} visits={t(`${k}.empty.empty-frequent-visits`, { n: p.visits })} onPress={() => open(`/place-detail/${p.id}`)} />
+                      ))}
+                    </VStack>
+                  </VStack>
+                ) : null}
+              </VStack>
+            }
+          />
+        ) : (
+          <EmptyState art="empty-records" image="illustrations/search-empty-magnifier-blank-note.svg" title={t(`${k}.empty-no-suggestions.empty-title`, { query: q })} body={t(`${k}.empty-no-suggestions.empty-body`)} />
+        )
       ) : null}
 
       {typed && !pending && res && total > 0 ? (
@@ -205,7 +243,7 @@ function Body({ init }: { init: Init }) {
           ) : null}
         </VStack>
       ) : null}
-      {typed && !pending && res && total === 0 ? null : <div className="screen-bottom" />}
+      {typed && !pending && res && total === 0 && !(suggestWords.length || frequent.length) ? null : <div className="screen-bottom" />}
     </Frame>
   );
 }

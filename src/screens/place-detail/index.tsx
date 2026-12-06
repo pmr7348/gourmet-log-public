@@ -210,7 +210,7 @@ function Inner({ id, init }: { id?: string; init: Init }) {
     >
       <ScreenTopBar variant="photo-detail" title={place.name} backLabel={t(`${k}.default.back-button`)} photoEl={photoEl} nameEl={nameEl} />
       <div ref={setPhotoEl}>
-        <PhotoSlot src={place.photo} alt={place.photo ? place.name : ""} ratio="4/3" radius="r0" showReason responsive category={place.category} testId="place-photo" />
+        <PhotoSlot src={place.photo} alt={place.photo ? place.name : ""} ratio="4/3" radius="r0" responsive testId="place-photo" />
       </div>
 
       <VStack gap="x2" paddingX="spacingX.globalGutter" style={{ paddingTop: "var(--seed-dimension-x5)" }}>

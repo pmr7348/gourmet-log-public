@@ -30,7 +30,7 @@ export function ClearableField({ value, onChange, placeholder, ariaLabel, testId
       {value ? (
         <button
           type="button"
-          aria-label={t("screens.search.empty.clear-query")}
+          aria-label={t("screens.register-confirm.find-place-empty.clear-query")}
           data-testid={`${testId}-clear`}
           className="field-clear focusable"
           onMouseDown={(e) => e.preventDefault()}

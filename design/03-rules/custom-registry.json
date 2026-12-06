@@ -4,7 +4,7 @@
       "name": "PhotoSlot",
       "reason": "사진이 없는 방문에서도 같은 크기·같은 자리를 유지하는 빈 사진 칸이 SEED 에 없다. ImageFrame 은 src 가 있어야 서고 fallback 만으로는 비율·아이콘 규격을 통일할 수 없다 (PRD 품질 기준 「그림 없음 상태」 · cmp-11)",
       "spec": {
-        "structure": "비율 고정 칸(약한 배경) 가운데 그릇 그림(분류별 4종, 칸 폭 60%). 점선·테두리 없음(Q-027). 사진이 있으면 같은 칸을 ImageFrame 이 채운다 · [2026-12-03 F23] 방문 상세(visit-detail)에서는 `empty` 를 더 쓰지 않는다 — 보여 줄 사진이 없으면 칸 없이 접고(design-rules 17-6) 칸은 사진이 있을 때(`photo`)만 선다. 목록 카드 · 식당 상세 · 근처 · 스캔 등은 기존 `empty` 그대로",
+        "structure": "비율 고정 칸(약한 배경) 가운데 그릇 그림(분류별 4종, 칸 폭 60%). 점선·테두리 없음(Q-027). 사진이 있으면 같은 칸을 ImageFrame 이 채운다 · [2026-12-03 F23] 방문 상세(visit-detail)에서는 `empty` 를 더 쓰지 않는다 — 보여 줄 사진이 없으면 칸 없이 접고(design-rules 17-6) 칸은 사진이 있을 때(`photo`)만 선다. 목록 카드 · 식당 상세 · 근처 · 스캔 등은 기존 `empty` 그대로 · [QA 2026-12-05 D-02 · 25-2] 사진 없는 칸 `no-photo-tile` 한 가지 — 바탕 bg-neutral-weak + 그릇 `photoslot-empty-bowl-default.svg` 한 장(그림 폭 = min(칸 폭×1/2, x16)), 분류별 3종(noodle·soup·meat) 폐기, 설명 글 없음(showReason 글자 삭제), 화면 읽기 이름 common.photo.none-label",
         "props": {
           "ratio": "1/1 | 4/3",
           "width": "SEED 간격 토큰",
@@ -14,24 +14,27 @@
         },
         "states": [
           "photo",
-          "empty (방문 상세 제외 — 17-6)"
+          "empty = no-photo-tile (방문 상세 큰 사진 자리 제외 — 17-6)"
         ]
       },
       "tokens": [
+        "--seed-color-bg-neutral-inverted",
         "--seed-color-bg-neutral-weak",
+        "--seed-color-fg-neutral-inverted",
         "--seed-color-fg-neutral-subtle",
+        "--seed-dimension-x1",
+        "--seed-dimension-x12",
+        "--seed-dimension-x14",
+        "--seed-dimension-x16",
+        "--seed-dimension-x4",
+        "--seed-dimension-x6",
+        "--seed-dimension-x7",
+        "--seed-radius-full",
+        "--seed-radius-r1",
         "--seed-radius-r2",
         "--seed-radius-r3",
         "--seed-radius-r4",
-        "--seed-dimension-x16",
-        "--seed-radius-r1",
-        "--seed-shadow-s3",
-        "--seed-color-bg-neutral-inverted",
-        "--seed-color-fg-neutral-inverted",
-        "--seed-radius-full",
-        "--seed-dimension-x6",
-        "--seed-dimension-x4",
-        "--seed-dimension-x1"
+        "--seed-shadow-s3"
       ],
       "usedIn": [
         "register-confirm.default",
@@ -52,7 +55,12 @@
         "visit-detail.unmatched-kept",
         "receipt.result-for-visit",
         "receipt.result-row-edit",
-        "visit-detail.photo-replace-failed"
+        "visit-detail.photo-replace-failed",
+        "search.results",
+        "nearby.default",
+        "nearby.no-location",
+        "nearby.no-coords",
+        "home.default"
       ]
     },
     {
@@ -284,7 +292,7 @@
       "name": "MapCanvas",
       "reason": "카카오맵 JavaScript SDK 지도를 앱의 칸 · 로딩 · 오류 틀에 담는 부품이 SEED 에 없다 (3단계 D · 19절). 정적 바탕 SVG 는 map 에서 더 쓰지 않는다",
       "spec": {
-        "structure": "지도 칸(상단 바 아래 ~ 하단 줄 윗면) 안에 SDK 지도 하나 + 위에 핀 · 묶음 핀 · 현재 위치 점 오버레이 + 오른쪽 아래 현재 위치 버튼. SDK 의 로고 · 저작권 요소는 그대로 두고(숨김 · 이동 · 크기 변경 금지) 지도 칸 아래 끝 x8 띠에 앱 요소를 두지 않는다. loading 은 같은 크기의 면 + ProgressCircle.",
+        "structure": "지도 칸(상단 바 아래 ~ 하단 줄 윗면) 안에 SDK 지도 하나 + 위에 핀 · 묶음 핀 · 현재 위치 점 오버레이 + 오른쪽 아래 현재 위치 버튼. SDK 의 로고 · 저작권 요소는 그대로 두고(숨김 · 이동 · 크기 변경 금지) 지도 칸 아래 끝 x8 띠에 앱 요소를 두지 않는다. loading 은 같은 크기의 면 + ProgressCircle. · [QA 2026-12-05 M-05 · 25-5] 변형 `skeleton`: 지도 결(1px 격자 x16 · 큰 길 2줄 폭 x3) + 흐린 핀 자리 5개 · 첫 타일 뒤 투명도 d3 사라짐 · 움직임 줄이기 즉시",
         "props": {
           "pins": "{lat,lng,visits,name,id}[]",
           "clusters": "SDK 위 화면 격자(x16)로 계산",
@@ -293,18 +301,28 @@
           "onClusterPress": "(members)=>void"
         },
         "states": [
-          "loading",
+          "loading (skeleton)",
           "ready",
           "error"
         ]
       },
       "tokens": [
+        "--seed-color-bg-layer-default",
         "--seed-color-bg-neutral-weak",
+        "--seed-color-bg-neutral-weak-pressed",
         "--seed-color-stroke-neutral-muted",
-        "--seed-dimension-x8",
+        "--seed-dimension-x0_5",
         "--seed-dimension-x10",
         "--seed-dimension-x12",
-        "--seed-dimension-x16"
+        "--seed-dimension-x16",
+        "--seed-dimension-x3",
+        "--seed-dimension-x6",
+        "--seed-dimension-x7",
+        "--seed-dimension-x8",
+        "--seed-duration-d3",
+        "--seed-duration-d4",
+        "--seed-duration-d6",
+        "--seed-timing-function-easing"
       ],
       "usedIn": [
         "map.default",
@@ -312,14 +330,15 @@
         "map.locate-unsupported",
         "map.locate-out-of-range",
         "map.all-unplaced",
-        "map.loading"
+        "map.loading",
+        "map.scattered"
       ]
     },
     {
       "name": "PinMarker",
       "reason": "방문 수에 따라 크기만 달라지는 지도 핀이 SEED 에 없다 (vis-08 · 기능명세 F7). 카카오맵 CustomOverlay 로 실제 좌표에 올린다 (19-3)",
       "spec": {
-        "structure": "원형 핀, 지름 = 방문 수 네 단계(1회 x6 · 2회 x7 · 3회 x8 · 4회 이상 x10, 화면 px 고정), 가운데 방문 수 글자. 눌림 영역 x12. 원의 중심이 식당 좌표. 둘레 종이 고리 x0_5 + 그림자 s1(선택은 s3). 선택된 핀 · 2회 이상 핀 · 대상 핀 위에 상호 말풍선(겹치면 방문 수 큰 쪽만, 선택 · 대상은 항상). 면 브랜드 색, 숫자 흰색.",
+        "structure": "원형 점(지름 방문 수 4단계 x6·x7·x8·x10, 면 브랜드, **안 숫자 없음**) + 두 줄 꼬리표 `map-pin-tag`(이름 t3Bold 6자+… · `pin-visits` t2Medium muted 「n번 갔어요」 꼴 · 면 layer-floating · 선 1px · r2 · 안쪽 세로 x1 가로 x2 · 점과 x1 · 겹치면 이름 줄부터 숨기고 그래도 닿으면 방문 수 적은 쪽 숨김 · 선택/대상 핀은 늘 전체). 눌림 x12(꼬리표는 눌림에 더하지 않음 · aria-hidden). 닻 = 점 중심. 도장 없음.",
         "props": {
           "visits": "number",
           "lat": "number",
@@ -333,18 +352,20 @@
       },
       "tokens": [
         "--seed-color-bg-brand-solid",
-        "--seed-color-palette-static-white",
-        "--seed-radius-full",
-        "--seed-dimension-x6",
-        "--seed-dimension-x8",
-        "--seed-dimension-x7",
+        "--seed-color-bg-layer-default",
+        "--seed-color-bg-layer-floating",
+        "--seed-color-fg-neutral-muted",
+        "--seed-color-stroke-neutral-muted",
+        "--seed-dimension-x0_5",
+        "--seed-dimension-x1",
         "--seed-dimension-x10",
         "--seed-dimension-x12",
-        "--seed-color-bg-layer-floating",
-        "--seed-color-stroke-neutral-muted",
+        "--seed-dimension-x2",
+        "--seed-dimension-x6",
+        "--seed-dimension-x7",
+        "--seed-dimension-x8",
+        "--seed-radius-full",
         "--seed-radius-r2",
-        "--seed-color-bg-layer-default",
-        "--seed-dimension-x0_5",
         "--seed-shadow-s1",
         "--seed-shadow-s3"
       ],
@@ -352,7 +373,8 @@
         "map.default",
         "map.locate-denied",
         "map.locate-unsupported",
-        "map.locate-out-of-range"
+        "map.locate-out-of-range",
+        "map.scattered"
       ]
     },
     {
@@ -433,11 +455,11 @@
       "name": "SealStamp",
       "reason": "n번째 인주 도장(둥근 테 · 숫자 · 기울기)은 SEED Badge 로 만들 수 없다 — Badge 는 알약형이고 기울기·이중 테 없음. 앱 이름과 맞는 기록장 대표 요소(vis-07 · law:피크엔드)",
       "spec": {
-        "structure": "둥근 칸(테 1.5 실선 인주 · 연한 인주 바탕) 안에 숫자 t6Bold tabular + 번 t2Bold 한 줄, 칸 아래 번째 글자(칸과 함께 -6도 기울임). aria-label 에 n번째 방문 전체. 색은 SEED informative 가 아니라 brand.css 의 --op-brand(테·글자) · --op-brand-weak-pressed(바탕)을 부품 안에서 직접 쓴다(tokens 칸은 --seed-… 만 받는다; user-decision 2026-11-03) · 변형 first-record(「첫 기록」, size x12)와 rated-check(체크, 축소판) 를 같은 부품의 variant 로 둔다 (Q-043 · Q-117) · [QA 2026-12-05 · 23-8] 도장 안에 들어가는 말은 「n번째」 · 「처음」 둘뿐(식당 단위 횟수 「n번 갔어요」는 도장이 아니라 글자). 얹는 판(bg-layer-default · r3 · x2 · s2)과 함께 쓸 수 있다(온보딩 1쪽 · 재방문 알림 사진 위) · [qa-ov 2라운드 · 24-9] 변형 stack=inside — 원 지름 x12 안에 숫자 t4Bold + 「번째」 t1Bold 를 간격 0 으로 세로로 쌓고(묶음을 위로 x0_5 올림 · 글 잉크가 점선 원 안쪽 면에서 x0_5 이상 = 반지름 ≤ 15) 판 전체가 64×64 정사각(3쪽 체크 판과 같은 모양)이 된다",
+        "structure": "둥근 칸(테 1.5 실선 인주 · 연한 인주 바탕) 안에 숫자 t6Bold tabular + 번 t2Bold 한 줄, 칸 아래 번째 글자(칸과 함께 -6도 기울임). aria-label 에 n번째 방문 전체. 색은 SEED informative 가 아니라 brand.css 의 --op-brand(테·글자) · --op-brand-weak-pressed(바탕)을 부품 안에서 직접 쓴다(tokens 칸은 --seed-… 만 받는다; user-decision 2026-11-03) · 변형 first-record(「첫 기록」, size x12)와 rated-check(체크, 축소판) 를 같은 부품의 variant 로 둔다 (Q-043 · Q-117) · [QA 2026-12-05 · 23-8] 도장 안에 들어가는 말은 「n번째」 · 「처음」 둘뿐(식당 단위 횟수 「n번 갔어요」는 도장이 아니라 글자). 얹는 판(bg-layer-default · r3 · x2 · s2)과 함께 쓸 수 있다(온보딩 1쪽 · 재방문 알림 사진 위) · [qa-ov 2라운드 · 24-9] 변형 stack=inside — 원 지름 x12 안에 숫자 t4Bold + 「번째」 t1Bold 를 간격 0 으로 세로로 쌓고(묶음을 위로 x0_5 올림 · 글 잉크가 점선 원 안쪽 면에서 x0_5 이상 = 반지름 ≤ 15) 판 전체가 64×64 정사각(3쪽 체크 판과 같은 모양)이 된다 · [QA 2026-12-05 D-01 · 25-1] visit-detail 이름 옆 `visit-stamp`(size x12 · stack below — 홈 카드와 같은 prop). 변형 `first-record`(「첫 기록」)는 쓰지 않는다(first-saved 도 이름 옆 「처음」 도장 하나)",
         "props": {
           "n": "number",
           "size": "SEED 간격 토큰 (기본 x16)",
-          "variant": "nth | first-record | rated-check",
+          "variant": "nth | rated-check (first-record 폐기 — 25-1)",
           "label": "「n번째」 | 「처음」 만 (common.nth.ordinal · common.nth.first)",
           "stack": "below | inside — below(기본): 「번째」 가 도장 아래 · inside: 「번째」 t1Bold 가 원 안 숫자(t4Bold) 아래(간격 0 · 묶음 위로 x0_5)(온보딩 1쪽 64×64 판 · 24-9)"
         },
@@ -448,9 +470,11 @@
       "tokens": [
         "--seed-color-bg-layer-default",
         "--seed-dimension-x0_5",
+        "--seed-dimension-x1",
         "--seed-dimension-x12",
         "--seed-dimension-x16",
         "--seed-dimension-x2",
+        "--seed-dimension-x3",
         "--seed-radius-full",
         "--seed-radius-r3",
         "--seed-shadow-s2"
@@ -462,7 +486,18 @@
         "onboarding.default",
         "revisit-notification.default",
         "revisit-notification.rated",
-        "revisit-notification.unrated"
+        "revisit-notification.unrated",
+        "visit-detail.default",
+        "visit-detail.auto-decided",
+        "visit-detail.rated",
+        "visit-detail.rated-with-reasons",
+        "visit-detail.save-blocked",
+        "visit-detail.save-blocked-export-failed",
+        "visit-detail.first-saved",
+        "visit-detail.photo-unavailable",
+        "visit-detail.no-photo",
+        "visit-detail.photo-add-failed",
+        "visit-detail.photo-replace-failed"
       ]
     },
     {
@@ -681,9 +716,9 @@
     },
     {
       "name": "ClusterPin",
-      "reason": "가까운 핀을 숫자(식당 수)로 합치는 묶음 핀이 SEED 에 없다. 핀(방문 수 크기 · 브랜드 색)과 색 · 모양이 달라야 방문 수와 식당 수가 헷갈리지 않는다 (19-4)",
+      "reason": "가까운 핀을 숫자(식당 수)로 합치는 묶음 핀이 SEED 에 없다. 핀(방문 수 크기 · 브랜드 색)과 색 · 모양이 달라야 방문 수와 식당 수가 헷갈리지 않는다 (19-4) · [D-03] 숫자 동그라미 → 「n곳」 알약",
       "spec": {
-        "structure": "먹 면 원 + 가운데 식당 수 숫자(t3Bold · 100 이상은 99+) · 종이 고리 x0_5 + 그림자 s1. 지름 = 식당 수 3단계(2~4곳 x10 · 5~9곳 x12 · 10곳+ x14), 눌림 최소 x12. sameSpot=true 는 바깥에 먹 고리 한 겹 더(겹겹). selected 는 바깥 브랜드 고리 + 그림자 s3.",
+        "structure": "먹 면 알약(높이 x8 고리 포함 · 안쪽 가로 x3 · 모서리 full) + 「n곳」 t3Bold(inverted · tnum · 100 이상 「99+곳」) · 종이 고리 x0_5 + 그림자 s1. 가로 ÷ 세로 ≥ 1.5 · 가로 상한 x16. 식당 수 3단계 지름 폐지. 눌림 높이 x12 · 가로 max(알약, x12). sameSpot=true 는 윤곽을 따라 먹 고리 한 겹 더. selected 는 바깥 브랜드 고리 + 그림자 s3. 도장 없음(pc-187)",
         "props": {
           "count": "number",
           "sameSpot": "boolean",
@@ -699,9 +734,10 @@
         "--seed-color-bg-neutral-solid",
         "--seed-color-fg-neutral-inverted",
         "--seed-radius-full",
-        "--seed-dimension-x10",
+        "--seed-dimension-x8",
+        "--seed-dimension-x3",
         "--seed-dimension-x12",
-        "--seed-dimension-x14",
+        "--seed-dimension-x16",
         "--seed-color-bg-layer-default",
         "--seed-dimension-x0_5",
         "--seed-shadow-s1",
@@ -713,7 +749,8 @@
         "map.default",
         "map.locate-denied",
         "map.locate-unsupported",
-        "map.locate-out-of-range"
+        "map.locate-out-of-range",
+        "map.scattered"
       ]
     },
     {
@@ -843,9 +880,9 @@
       "name": "PrivacyNote",
       "reason": "한 줄 요약 + 오른쪽 「자세히」 토글 + 같은 자리 안 펼침(자리 안 펼침 · 겹침 화면 아님)이 SEED 에 없다 — Accordion 은 머리가 gutter 안쪽 여백 · 줄 전체 트리거라 안내 상자(Callout) 안 · 한 줄 고지 안에 쓸 수 없고, Callout 은 펼침이 없다. receipt 와 register-confirm 이 한 규칙(pc-169)으로 접어야 하므로 한 부품이다",
       "spec": {
-        "structure": "form=\"box\": Callout tone=neutral 틀(12-4 · 면 bg-neutral-weak · r3) / form=\"line\": 면 없는 한 줄. 두 모양 모두 행 1 = [요약 Text t3Regular~t4Regular(box · line 모두 fg-neutral — ag-07) + 같은 줄 오른쪽 끝 토글 「자세히」(글자 + chevron fg-neutral-subtle · nowrap · 밑줄 없음 · 눌림 x12 투명 패딩)], 행 2 = 펼침 칸 privacy-detail(위 x2 · Text t3Regular fg-neutral). 토글 = button type=button + aria-expanded + aria-controls. 처음엔 접힘 · 상태가 바뀌면 접힌 채로 돌아감",
+        "structure": "form=\"box\": Callout tone=neutral 틀(12-4 · 면 bg-neutral-weak · r3) / form=\"line\": 면 없는 한 줄. 두 모양 모두 행 1 = [요약 Text t3Regular~t4Regular(box · line 모두 fg-neutral — ag-07) + 같은 줄 오른쪽 끝 토글 「자세히」(글자 + chevron fg-neutral-subtle · nowrap · 밑줄 없음 · 눌림 x12 투명 패딩)], 행 2 = 펼침 칸 privacy-detail(위 x2 · Text t3Regular fg-neutral). 토글 = button type=button + aria-expanded + aria-controls. 처음엔 접힘 · 상태가 바뀌면 접힌 채로 돌아감 · [QA 2026-12-05 U-08 · 25-8 ③] form=\"dialog\": 지우기 첫째 확인 창 — 결과 한 줄(*-summary t4Regular fg-neutral) 아래 왼쪽에 토글 줄(높이 x12 · 「자세히」 t3Regular muted + chevron subtle), 펼침 delete-detail(t3Regular fg-neutral). 23-10 의 접힘 문법 · 모션 · aria 그대로",
         "props": {
-          "form": "box | line",
+          "form": "box | line | dialog",
           "summaryKey": "string",
           "toggleKey": "string",
           "detailKey": "string",
@@ -890,7 +927,10 @@
         "register-confirm.find-place-loading",
         "register-confirm.find-place-error",
         "register-confirm.find-place-receipt",
-        "register-confirm.find-place-receipt-loading"
+        "register-confirm.find-place-receipt-loading",
+        "settings.default",
+        "settings.signed-in",
+        "settings.account-deleted"
       ]
     }
   ],
@@ -1216,5 +1256,6 @@
   },
   "notes_r3": "quality-r3: 평가 이유 칩은 SEED Chip(outlineWeak small)으로 되어 Custom 신규 등록 없음. 기존 PlaceRow 의 셋째 줄만 이유 글자를 더한다(새 컴포넌트 아님).",
   "notes_f23": "F23(2026-12-03): 새 Custom 없음. 사진 자리 접힘은 SEED Box · Text · ActionButton · PrefixIcon · BottomSheet · Snackbar 와 기존 ScreenTopBar 로 만든다(design-rules 17-6).",
-  "notes_qa_2026_12_05": "QA 2026-12-05 묶음 A·G — 새 Custom 3(PickedPhotoBundle · NumberedSteps · PrivacyNote) · 변경 5(ShareCard · SealStamp · PageDots · VisitCard · NotificationPreview). design-rules 23절."
+  "notes_qa_2026_12_05": "QA 2026-12-05 묶음 A·G — 새 Custom 3(PickedPhotoBundle · NumberedSteps · PrivacyNote) · 변경 5(ShareCard · SealStamp · PageDots · VisitCard · NotificationPreview). design-rules 23절.",
+  "notes_qa_2026_12_06_d": "QA 2026-12-05 묶음 D — 새 Custom 없음. 변경 6(PhotoSlot · SealStamp · ClusterPin · PinMarker · MapCanvas · PrivacyNote). design-rules 25절."
 }

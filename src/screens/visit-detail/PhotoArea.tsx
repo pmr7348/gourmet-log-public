@@ -564,10 +564,10 @@ export function PhotoArea({ visit, init, placeName, reload, setAreaEl, onFolded,
       {photoShown ? (
         <div ref={photoRef} className="photo-area__photo" data-abs={phase === "expanding" || phase === "collapsing" ? "" : undefined}>
           <div ref={slotRef} className="photo-area__slot">
-            <PhotoSlot src={src} alt={src ? placeName : ""} ratio="4/3" radius="r0" showReason responsive category={visit.category} testId="visit-photo" />
+            <PhotoSlot src={src} alt={src ? placeName : ""} ratio="4/3" radius="r0" responsive testId="visit-photo" />
             {overlay ? (
               <div ref={layerRef} className="photo-cross" style={{ opacity: 0 }} aria-hidden>
-                <PhotoSlot src={overlay} ratio="4/3" radius="r0" responsive category={visit.category} />
+                <PhotoSlot src={overlay} ratio="4/3" radius="r0" responsive />
               </div>
             ) : null}
           </div>

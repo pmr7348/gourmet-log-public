@@ -453,6 +453,15 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+/* 확인 창 「자세히」 — 요약 아래 왼쪽, 눌림 = 실제 높이 x12 (음수 여백 없음 · 25-8 ③) */
+.privacy__toggle.privacy__toggle--below {
+  justify-content: flex-start;
+  margin-block: 0;
+  gap: var(--seed-dimension-x1);
+}
+.privacy__detail.privacy__detail--dialog {
+  padding-top: var(--seed-dimension-x2);
+}
 .privacy__chevron {
   display: block;
   width: var(--seed-dimension-x4);

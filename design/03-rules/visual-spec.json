@@ -686,6 +686,14 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (f8-07 2026-12-02)"
+        },
+        {
+          "decision": "사진 없음 칸 no-photo-tile — 그릇 한 가지 · 그림 폭 = 칸 폭 1/2(상한 x16)",
+          "value": "--seed-color-bg-neutral-weak · photoslot-empty-bowl-default.svg · min(칸 폭 × 1/2, --seed-dimension-x16)",
+          "reason": "음식별 3종 폐기(D-02). 그림 비율 · 상한은 카탈로그에 없다. 먹 선 그릇이 목록에서 조용한지 확인(대안 svgs.image 선 아이콘)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
         }
       ],
       "rhythm": {
@@ -1429,6 +1437,13 @@
           "internal": {
             "source": "ds-spec"
           }
+        },
+        "SealStamp": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec",
+            "note": "25-1 홈 카드와 같은 prop"
+          }
         }
       },
       "uncataloged": [
@@ -1551,6 +1566,22 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (F23-e) — 실측 반영 2026-12-05"
+        },
+        {
+          "decision": "이름 옆 도장 자리 — 이름 첫 줄 윗면에 도장 원 윗면 · 줄바꿈해도 도장은 첫 줄 옆",
+          "value": "열 간격 --seed-dimension-x3 · 오른쪽 안쪽 --seed-dimension-x1 · 크기 --seed-dimension-x12",
+          "reason": "카탈로그에 글 옆 도장 정렬 룰이 없다. 크기가 다른 글과 원의 기준선을 억지로 맞추지 않고 원 가운데선이 이름 · 일시 두 줄 가운데선 사이에 들게 했다(ui-detail:A 묶음 읽힘)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "평가 칩 눌림 scale 0.96 · 채워짐 d2(100ms) · 이유 칩 순차 d1 간격",
+          "value": "calc((--seed-scale-s95 + --seed-scale-s97) / 2) · --seed-duration-d2 · --seed-duration-d1 × i(상한 4)",
+          "reason": "계약의 120ms 가 6장 시간 단계에 없어 가장 가까운 d2 로 두었다. 0.96 은 토큰이 아니라 s95 · s97 평균",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
         }
       ],
       "rhythm": {
@@ -1845,6 +1876,18 @@
         "moreSheetDeleteRowColor": {
           "value": "--seed-color-fg-critical",
           "source": "ds-spec"
+        },
+        "titleStampGap": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:B"
+        },
+        "titleStampRightInset": {
+          "value": "--seed-dimension-x1",
+          "source": "ui-detail:D"
+        },
+        "titleStampTop": {
+          "value": "원 윗면 = 이름 첫 줄 상자 윗면 ±--seed-dimension-x1",
+          "source": "ui-detail:D"
         }
       }
     },
@@ -2352,6 +2395,27 @@
           "internal": {
             "source": "custom-spec"
           }
+        },
+        "PlaceRow": {
+          "kind": "custom",
+          "hierarchy": {
+            "1": {
+              "slot": "name",
+              "value": "--seed-color-fg-neutral",
+              "source": "ui-detail:A"
+            },
+            "3": {
+              "slot": "visits",
+              "value": "--seed-color-fg-neutral-muted",
+              "source": "ui-detail:A"
+            }
+          },
+          "spacing": {
+            "thumbToMeta": {
+              "value": "--seed-dimension-x3",
+              "source": "ui-detail:B"
+            }
+          }
         }
       },
       "uncataloged": [
@@ -2363,6 +2427,22 @@
           "status": "approved",
           "approvedBy": "user-decision",
           "approvedAt": "2026-11-03"
+        },
+        {
+          "decision": "안내 묶음 ↔ 첫 구역 간격을 구역 사이(x12)보다 좁은 x8 로",
+          "value": "--seed-dimension-x8",
+          "reason": "안내와 길(칩 · 식당 줄)을 한 덩어리로 읽히게(근접의 법칙). 카탈로그 C 는 구역 사이만 정한다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "사진 없음 칸 no-photo-tile — 그릇 한 가지 · 그림 폭 = 칸 폭 1/2(상한 x16)",
+          "value": "--seed-color-bg-neutral-weak · photoslot-empty-bowl-default.svg · min(칸 폭 × 1/2, --seed-dimension-x16)",
+          "reason": "음식별 3종 폐기(D-02). 그림 비율 · 상한은 카탈로그에 없다. 먹 선 그릇이 목록에서 조용한지 확인(대안 svgs.image 선 아이콘)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
         }
       ],
       "rhythm": {
@@ -2409,6 +2489,22 @@
         "topBarTouch": {
           "value": "버튼 눌림 가로 · 세로 --seed-dimension-x12",
           "source": "ui-detail:C"
+        },
+        "emptyMessageToFirstSection": {
+          "value": "--seed-dimension-x8",
+          "source": "ui-detail:C"
+        },
+        "emptySectionBetween": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "emptySectionHeaderToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        },
+        "emptySectionHeader": {
+          "value": "t4Bold --seed-color-fg-neutral (안내 제목 t5Bold 보다 아래)",
+          "source": "ui-detail:A"
         }
       }
     },
@@ -2574,6 +2670,14 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (3라운드 상단 영역 — 고정 · 상태 구성은 사용자 결정 2026-11-08, 아래 값은 규칙 제안)"
+        },
+        {
+          "decision": "사진 없음 칸 no-photo-tile — 그릇 한 가지 · 그림 폭 = 칸 폭 1/2(상한 x16)",
+          "value": "--seed-color-bg-neutral-weak · photoslot-empty-bowl-default.svg · min(칸 폭 × 1/2, --seed-dimension-x16)",
+          "reason": "음식별 3종 폐기(D-02). 그림 비율 · 상한은 카탈로그에 없다. 먹 선 그릇이 목록에서 조용한지 확인(대안 svgs.image 선 아이콘)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
         }
       ],
       "rhythm": {
@@ -2803,6 +2907,22 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (f8-07 2026-12-02)"
+        },
+        {
+          "decision": "확인 창 「자세히」 토글을 요약 아래 왼쪽에 · 줄 높이 x12",
+          "value": "--seed-dimension-x12 · t3Regular --seed-color-fg-neutral-muted",
+          "reason": "23-10 은 요약 줄 오른쪽 끝이지만 창 폭이 좁아 요약이 두 줄이면 성립하지 않는다. 문법(글 · chevron · aria · 모션)은 그대로",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "내보내기 줄 앞 아이콘 + 한 줄 설명 · chevron 없음(바로 실행)",
+          "value": "svgs.download --seed-dimension-x6 · t5Regular + t3Regular muted",
+          "reason": "다른 설정 줄에는 아이콘이 없다 — 이 한 줄만 아이콘으로 실행을 말한다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
         }
       ],
       "rhythm": {
@@ -2823,7 +2943,7 @@
           "source": "ui-detail:H"
         },
         "singleActionException": {
-          "value": "export-data 는 내 데이터 구역 안(목록형 화면 예외)",
+          "value": "폐지(25-8) — 설정에 채운 주 버튼 없음 · 7상태 주 행동 none",
           "source": "ui-detail:F"
         },
         "bottomBarPadTop": {
@@ -2949,6 +3069,18 @@
         "locationTag": {
           "value": "허용됨 Badge solid neutral · 허용 안 함 weak neutral · 막힘 weak neutral + 도움 줄(t3Regular muted · --seed-dimension-x1) · 알 수 없음 outline neutral — 색 구분 없음 · nowrap",
           "source": "ui-detail:H"
+        },
+        "exportRow": {
+          "value": "ListItem min-height --seed-dimension-x16 · 앞 아이콘 --seed-dimension-x6 · 아이콘↔글 --seed-dimension-x3 · 채운 버튼 없음",
+          "source": "ui-detail:F"
+        },
+        "exportScopeNote": {
+          "value": "줄 아래 --seed-dimension-x1 · 왼쪽 정렬 · 시작선 = 라벨 글",
+          "source": "ui-detail:D"
+        },
+        "deleteDetailToggleHeight": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
         }
       }
     },
@@ -3197,6 +3329,38 @@
           "approvedBy": "user-decision",
           "approvedAt": "2026-11-24",
           "note": "사용자 확정 — 카카오 정책 확인은 출시 전 확인 목록 (19-13 #5)"
+        },
+        {
+          "decision": "묶음 알약 「n곳」 높이 x8 · 지름 3단계 폐지 · 가로 상한 x16",
+          "value": "--seed-dimension-x8 · --seed-dimension-x3 · --seed-dimension-x16",
+          "reason": "낱개 핀 점과 색(먹 ↔ 브랜드) · 모양(가로÷세로 ≥ 1.5) · 글(곳)로 갈린다. 100곳 이상 이웃에서 19-1 재합침 x14 와 눌림이 겹칠 수 있어 측정 후 보고",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "낱개 핀 모든 점에 두 줄 꼬리표(이름 + pin-visits) · 겹치면 이름 줄부터 숨김",
+          "value": "--seed-color-bg-layer-floating · --seed-dimension-x1 · t3Bold + t2Medium",
+          "reason": "방문 횟수가 점 안 숫자에서 꼬리표 글로 옮겨 간다(pc-187). 옛 말풍선은 선택 · 2회 이상만이었다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "지도 로딩 뼈대 — 1px 격자 x16 · 큰 길 2줄 x3 · 흐린 핀 자리 5개 · 움직임 줄이기 즉시",
+          "value": "--seed-dimension-x16 · --seed-dimension-x3 · x6/x7/x8 · --seed-duration-d3 · d4 · d6",
+          "reason": "카탈로그에 지도 뼈대 룰이 없다. 움직임 줄이기 즉시는 6-14 투명도 d2 유지 항목의 계약 예외",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "「모든 식당 보기」 자리 아래 가운데 · 흩어짐 = 전체 맞춤 지도 수준 7 이상 · 첫 범위 수준 3",
+          "value": "--seed-dimension-x10 위 · 수준 7 · 수준 3",
+          "reason": "카탈로그에 지도 위 보조 버튼 자리가 없다. 수준 7(화면 폭 약 6km)은 llm-inferred — 실측 후 조정",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
         }
       ],
       "rhythm": {
@@ -3307,6 +3471,22 @@
         "errorSecondary": {
           "value": "error-open-home ghost medium 전폭 · retry-map 아래 --seed-dimension-x2 · 눌림 --seed-dimension-x12 · 채운 버튼은 retry-map 하나",
           "source": "ui-detail:F"
+        },
+        "clusterPillHeight": {
+          "value": "--seed-dimension-x8",
+          "source": "custom-spec"
+        },
+        "clusterPillPaddingX": {
+          "value": "--seed-dimension-x3",
+          "source": "custom-spec"
+        },
+        "showAllPlacesBottom": {
+          "value": "지도 칸 아래 끝에서 --seed-dimension-x10 위 · 가로 가운데",
+          "source": "ui-detail:D"
+        },
+        "pinTagGapToPin": {
+          "value": "--seed-dimension-x1",
+          "source": "custom-spec"
         }
       }
     },
@@ -3603,6 +3783,14 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (qa-ag 1 · design-rules 23-14 ⑥)"
+        },
+        {
+          "decision": "사진 없음 칸 no-photo-tile — 그릇 한 가지 · 그림 폭 = 칸 폭 1/2(상한 x16)",
+          "value": "--seed-color-bg-neutral-weak · photoslot-empty-bowl-default.svg · min(칸 폭 × 1/2, --seed-dimension-x16)",
+          "reason": "음식별 3종 폐기(D-02). 그림 비율 · 상한은 카탈로그에 없다. 먹 선 그릇이 목록에서 조용한지 확인(대안 svgs.image 선 아이콘)",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
         }
       ],
       "rhythm": {

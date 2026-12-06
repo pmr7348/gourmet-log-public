@@ -656,3 +656,22 @@
 - 재작업: G2 3회 · G3 5회 승인. 그중 G2 1회 · G3 1회는 빌더의 git stash/pop 줄바꿈 변화 때문(내용 변경 없음) — 하네스 개선 근거: 빌더 금지 명령에 git stash 추가 · 해시 비교 시 줄바꿈 정규화 검토.
 - 문구 지적(qo-04)이 lint §4.4(키 끝 마침표 금지)와 키 분리 구조 때문에 문구만으로 안 풀려 구조 → 문구 → 규칙 → 구현으로 번짐 — 문장 둘을 한 덩어리로 보여 주는 곳은 처음부터 한 키로 두는 편이 싸다.
 - 빌더가 즉석 스크립트로만 잰 라운드가 있어 검수가 measure 를 다시 돎 — 배정 프롬프트에 「measure 증거 파일 필수」를 명시할 것.
+
+### QA 묶음 D + qo-07 (qa-d · 2026-12-06) — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| structure-builder | /structure (qa-d D 9건 + qo-07) | 2026-12-06T01:17:42+09:00 | 2026-12-06T01:22:49+09:00 | 5 | check-contract PASS |
+| ux-auditor | /audit precheck (qa-d 회차 39) | 2026-12-06T01:22:49+09:00 | 2026-12-06T01:28:20+09:00 | 6 | check-audit-output PASS · 판정 PASS · 새 Major 3 · Minor 6 |
+| structure-builder | /structure (qa-d pc-186~194 반영) | 2026-12-06T01:28:20+09:00 | 2026-12-06T01:31:32+09:00 | 3 | check-contract PASS |
+| ux-auditor | /audit precheck (qa-d 회차 40) | 2026-12-06T01:31:32+09:00 | 2026-12-06T01:33:55+09:00 | 2 | check-audit-output PASS · 9건 resolved · 새 Minor 2 |
+| structure-builder | /structure (qa-d pc-195 · 196) | 2026-12-06T01:33:55+09:00 | 2026-12-06T01:34:27+09:00 | 1 | check-contract PASS |
+| ux-writer | /write-copy (qa-d 문구 · qo-07) | 2026-12-06T01:41:02+09:00 | 2026-12-06T01:50:26+09:00 | 9 | lint-copy PASS 6/6 |
+| rules-builder | /rules (qa-d 25절) | 2026-12-06T01:41:02+09:00 | 2026-12-06T01:54:06+09:00 | 13 | check-rules · lint-copy PASS |
+| prototype-builder | /build (qa-d D 9건 + qo-07) | 2026-12-06T01:54:48+09:00 | 2026-12-06T02:25:23+09:00 | 31 | capture PASS 416 · 게이트 PASS · 반송 2 |
+| ux-auditor | /audit final (qa-d 1라운드) | 2026-12-06T02:25:23+09:00 | 2026-12-06T02:31:43+09:00 | 6 | check-audit-output PASS · check-review PASS 11/11 · 검수 PASS (Minor 6) |
+
+#### qa-d 묶음 정리 (G5 2026-12-06)
+- 최종 검수 1라운드 PASS (Minor 6 → 다음 C 묶음 설계 때 「작은 정리 L」로 합침).
+- 사전 점검 2회(회차 39 Major 3 → 승인 전 일괄 수정 · 회차 40 Minor 2 → 승인 전 수정) — 승인 뒤 재승인 0회. 「작은 지적도 승인 전에 모아 고치기」가 재작업을 줄임.
+- 빌더에게 처음부터 measure 증거 · git stash 금지를 명시 → 측정 재작업 0회. 다만 빌더 증거 다수가 중간 해시에서 재져 검수가 핵심값을 현재 해시로 다시 잼 — 마지막 캡처 뒤 증거 재측정을 빌더 마무리 단계에 넣을 것.
+- 조작 캡처(확인 창 펼침 · 버튼 누른 뒤)는 구조 계약 overlays 에 먼저 있어야 함 — 구조 단계 체크리스트 후보.
