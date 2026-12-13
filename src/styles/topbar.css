@@ -31,7 +31,20 @@
 
 /* 예시 띠 바로 아래에 붙는다 (문서가 스크롤하는 화면 — 하단 바 화면은 틀 안에서 스크롤해 띠 밖) */
 .demo-on .app-frame:not(.app-frame--bar) .screen-top-bar {
-  top: var(--seed-dimension-x12);
+  top: calc(var(--seed-dimension-x12) + var(--seed-safe-area-top, 0px));
+}
+
+/* 예시 띠가 있으면 상태바 아래 자리는 띠가 차지한다 — 바는 안전 영역 위 여백을 또 두지 않는다 */
+.demo-on .screen-top-bar {
+  padding-top: 0;
+}
+.demo-on .screen-top-bar[data-variant="photo-detail"] {
+  margin-bottom: calc(var(--seed-dimension-x14) * -1);
+}
+@media (max-width: 389px) {
+  .demo-on .screen-top-bar[data-variant="photo-detail"] {
+    margin-bottom: calc(var(--seed-dimension-x12) * -1);
+  }
 }
 
 .screen-top-bar[data-scrolled="true"]::after {

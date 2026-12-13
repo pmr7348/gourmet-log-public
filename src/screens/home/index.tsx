@@ -68,7 +68,8 @@ function Band({ text, action, openLabel, dismissLabel, openId, dismissId, onOpen
 
 export default function Home() {
   const init = useInit<Init>("home");
-  if (!init) return null;
+  // 처음 모습을 받는 짧은 사이도 빈 종이색 대신 같은 뼈대 모양을 이어 보인다 (21-11)
+  if (!init) return <HomeBoot />;
   return <HomeBody init={init} />;
 }
 
@@ -371,7 +372,7 @@ function HomeBody({ init }: { init: Init }) {
  */
 function HeadButton({ label, svg, tid, faint, onPress, onFaint }: { label: string; svg: ReactNode; tid: string; faint: boolean; onPress: () => void; onFaint: () => void }) {
   return (
-    <span className="head-btn-slot" data-testid={tid} aria-disabled={faint ? true : undefined}>
+    <span className="head-btn-slot" data-testid={tid}>
       <ActionButton variant="ghost" size="small" layout="withText" className="head-btn" aria-disabled={faint ? true : undefined} onClick={faint ? onFaint : onPress}>
         <Ico svg={svg} size="x4_5" color={faint ? "fg.neutralSubtle" : "fg.neutral"} />
         <Text textStyle="t3Regular" color={faint ? "fg.neutralSubtle" : "fg.neutral"} className="nowrap head-btn__label">
@@ -386,7 +387,7 @@ function HeadButton({ label, svg, tid, faint, onPress, onFaint }: { label: strin
 function NeedsBand({ n, onOpen }: { n: number; onOpen: () => void }) {
   const one = n === 1;
   return (
-    <button type="button" className="needs-band" data-testid="needs-check-bundle" aria-label={t(`screens.home.default.needs-check-bundle-label-${one ? "one" : "many"}`, { n })} onClick={onOpen}>
+    <button type="button" className="needs-band" data-testid="needs-check-bundle" onClick={onOpen}>
       <Text textStyle="t3Regular" color="fg.neutral" className="copy tnum needs-band__text">
         {t("screens.home.default.needs-check-bundle", { n })}
         <span className="home-band__sep" aria-hidden />
@@ -529,5 +530,63 @@ function EmptyHome({ noticeEl, acct, bandClosed, bandClosing, onDismiss, onOpenB
       }
     />
     </>
+  );
+}
+
+/**
+ * 시작 준비 중 첫 그림 (design-rules 21-11) — 저장 되살림 · 사진 이전이 끝나기 전에 빈 종이색 대신 home.loading 과 같은 모양을 먼저 그린다.
+ * 머리 · 제목 줄 · 하단 올리기 바는 실물과 같은 자리이고, 뼈대는 6-6 규칙(html[data-skeleton-wait] 동안 숨김 · 200ms 뒤 보임)을 그대로 따른다.
+ * 누를 곳은 모두 반응하지 않는다(준비가 끝나면 진짜 화면이 이 자리를 대신한다). 새 문구 없음 — 로딩 상태의 기존 키만 쓴다.
+ */
+export function HomeBoot() {
+  const k = "screens.home.default";
+  const noop = () => {};
+  return (
+    <Frame
+      className="app-frame--overlay-bar"
+      bottom={
+        <div className="bottom-bar bottom-bar--ledger">
+          <ActionButton variant="brandSolid" size="large" onClick={noop} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
+            <PrefixIcon svg={svgs.camera} />
+            {t(`${k}.upload-button`)}
+          </ActionButton>
+        </div>
+      }
+    >
+      <ScreenTopBar
+        variant="home"
+        left={<img src="/assets/2d-graphic/logo/lockup-a.svg" alt={t("screens.revisit-notification.default.app-name")} style={{ display: "block", height: "var(--seed-dimension-x9)", width: "auto" }} />}
+        right={
+          <ActionButton variant="ghost" size="small" layout="iconOnly" aria-label={t(`${k}.settings-button`)} className="head-settings" onClick={noop}>
+            <Ico svg={svgs.gear} size="x5" color="fg.neutralMuted" />
+          </ActionButton>
+        }
+        lower={
+          <>
+            <HeadButton label={t(`${k}.map-button`)} svg={svgs.headMap} tid="boot-map-button" faint={false} onPress={noop} onFaint={noop} />
+            <HeadButton label={t(`${k}.search-button`)} svg={svgs.headSearch} tid="boot-search-button" faint={false} onPress={noop} onFaint={noop} />
+            <HeadButton label={t(`${k}.nearby-entry`)} svg={svgs.headNearby} tid="boot-nearby-entry" faint={false} onPress={noop} onFaint={noop} />
+          </>
+        }
+      />
+      <VStack gap="x2" paddingX="spacingX.globalGutter" paddingTop="x2" paddingBottom="x3">
+        <div>
+          <HStack justify="space-between" className="baseline">
+            <Text textStyle="t8Bold" color="fg.neutral">
+              {t("screens.home.loading.screen-title")}
+            </Text>
+          </HStack>
+          <Text textStyle="t3Regular" color="fg.neutralMuted" className="home-head__sub" aria-hidden>
+            {" "}
+          </Text>
+        </div>
+        <div className="rule-double" aria-hidden />
+      </VStack>
+      <div role="status" aria-busy="true" aria-label={t("screens.home.loading.loading-text")} data-testid="boot-skeleton">
+        <Box style={{ paddingTop: "var(--seed-dimension-x5)", paddingBottom: "var(--seed-dimension-x6)" }}>
+          <SkeletonVisitMonths />
+        </Box>
+      </div>
+    </Frame>
   );
 }

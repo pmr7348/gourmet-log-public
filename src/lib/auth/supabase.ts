@@ -2,11 +2,13 @@
 // - 브라우저에는 공개 키(anon/publishable)만 둔다. 비밀 키(service_role)는 어디에도 없다.
 // - 로그인은 PKCE 흐름: 앱 → 수퍼베이스 → 카카오 → 앱(/login?code=…). 돌아온 확인값은 앱이 /login 에서 직접 처리한다(detectSessionInUrl: false).
 // - 서버 표(visits · places · account_tombs)와 함수(delete_my_account · my_account_state)는 supabase/migrations/0001_account.sql 에 있다.
+import { Capacitor } from "@capacitor/core";
 import { createClient } from "@supabase/supabase-js";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { loginPending } from "./fake.ts";
 import type { AuthClient, LoginReturn, RemotePlace, RemoteRecord, RemoteStore } from "./types.ts";
 import { AuthError } from "./types.ts";
+import { openNativeKakaoLogin } from "./nativeAuth.ts";
 
 let client: SupabaseClient | null = null;
 const sb = (): SupabaseClient => {
@@ -71,6 +73,11 @@ function nicknameOf(user: User): string {
 export const supabaseAuth: AuthClient = {
   startLogin() {
     loginPending.set();
+    // 앱(Capacitor)은 맞춤 탭 + 앱 전용 돌아올 주소로 — nativeAuth.ts. 웹은 아래 그대로
+    if (Capacitor.isNativePlatform()) {
+      void openNativeKakaoLogin(sb());
+      return;
+    }
     // 브라우저가 수퍼베이스 → 카카오 화면으로 나간다. 돌아올 주소는 /login (결과는 ?code= · ?error= 로 실린다)
     void sb().auth.signInWithOAuth({ provider: "kakao", options: { redirectTo: `${window.location.origin}/login` } });
   },

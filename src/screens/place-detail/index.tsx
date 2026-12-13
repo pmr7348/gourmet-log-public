@@ -2,12 +2,12 @@ import { ActionButton, Badge, BottomSheet, Callout, HStack, PrefixIcon, Skeleton
 import { useState } from "react";
 import { PhotoSlot } from "../../components/custom/PhotoSlot/index.tsx";
 import { ShareCard } from "../../components/custom/ShareCard/index.tsx";
-import { t } from "../../lib/content.ts";
+import { IS_APP, t, tOpt } from "../../lib/content.ts";
 import { fmtMonthDay } from "../../lib/format.ts";
 import { goBack, navigate } from "../../lib/router.tsx";
 import { pickFiles, preparePicked } from "../../lib/upload.ts";
 import { SheetClose } from "../../ui/SheetClose.tsx";
-import { canShareFile, downloadBlob, renderShareCard } from "../../lib/shareImage.ts";
+import { canShareFile, renderShareCard, saveBlob } from "../../lib/shareImage.ts";
 import type { PlaceView, VisitView } from "../../lib/types.ts";
 import { useRemote } from "../../lib/useApi.ts";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
@@ -133,8 +133,11 @@ function Inner({ id, init }: { id?: string; init: Init }) {
     if (busy) return;
     setBusy(true);
     try {
-      downloadBlob(await makeImage(), `${place.name}.png`);
-      showResultToast({ message: t(`${k}.share-fallback.share-saved-toast`) });
+      if (await saveBlob(await makeImage(), `${place.name}.png`)) showResultToast({ message: t(`${k}.share-fallback.share-saved-toast`) });
+    } catch {
+      // 쓰기 · 공유 실패 — 실패 문구 키(share-save-failed-toast)가 생기면 그것을 보여 준다 (아직 없으면 성공 토스트만 띄우지 않는다)
+      const failed = tOpt(`${k}.share-fallback.share-save-failed-toast`);
+      if (failed) showResultToast({ message: failed });
     } finally {
       setBusy(false);
     }
@@ -146,6 +149,15 @@ function Inner({ id, init }: { id?: string; init: Init }) {
     setBusy(true);
     try {
       const blob = await makeImage();
+      if (IS_APP) {
+        // 앱 — 대체 화면을 거치지 않고 바로 기기 공유 창으로 (ac-13). 공유 창을 못 연 경우(오류)만 아래 catch 에서 대체 화면으로
+        const sent = await saveBlob(blob, `${place.name}.png`);
+        if (sent) {
+          setSheet(false);
+          showResultToast({ message: t(`${k}.share-fallback.share-saved-toast`) });
+        }
+        return; // 공유 창을 닫기만 했으면 시트 그대로
+      }
       const file = new File([blob], `${place.name}.png`, { type: "image/png" });
       if (canShareFile(file)) {
         await navigator.share({ files: [file], title: place.name });
@@ -171,7 +183,7 @@ function Inner({ id, init }: { id?: string; init: Init }) {
         bottom={
           <div className="bottom-bar">
             <ActionButton variant="brandSolid" size="large" data-testid="save-image" onClick={() => void saveImage()} style={btn}>
-              <PrefixIcon svg={svgs.download} />
+              <PrefixIcon svg={IS_APP ? svgs.share : svgs.download} />
               {t(`${k}.share-fallback.save-image`)}
             </ActionButton>
           </div>

@@ -10,12 +10,12 @@
       "label": "G3 👤 G3 승인 기록",
       "errors": [
         "승인 뒤 G3 산출물이 바뀜 — 다시 /approve G3",
-        "바뀐 파일: design/03-rules/design-rules.md — 내용 변경"
+        "바뀐 파일: design/03-rules/content.json — 기존 값 변경 11개 (screens/home/default/needs-check-bundle-label-one, screens/home/default/needs-check-bundle-label-many, screens/home/scrolled-down/needs-check-bundle-label-one, screens/home/scrolled-down/needs-check-bundle-label-many, screens/home/demo-edited/needs-check-bundle-label-one 외 6개) · 키 추가 4개 (screens/place-detail/share-fallback/save-image-app, screens/place-detail/share-fallback/nav-title-app, notes/place-detail.share-fallback.save-image-app, notes/place-detail.share-fallback.nav-title-app)"
       ]
     }
   ],
   "waiting": [],
   "held": [],
   "unverified": 0,
-  "at": "2026-12-05T01:09:51+09:00"
+  "at": "2026-12-12T14:53:21+09:00"
 }

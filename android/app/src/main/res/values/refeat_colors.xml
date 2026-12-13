@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- src/styles/brand.css 의 op-paper 토큰 -->
+    <color name="refeat_paper">#FFFDF8</color>
+</resources>

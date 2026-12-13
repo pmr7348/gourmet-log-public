@@ -285,19 +285,19 @@ body {
   justify-content: space-between;
   gap: var(--seed-dimension-x2);
   width: 100%;
-  height: var(--seed-dimension-x12);
-  padding: var(--seed-dimension-x2) var(--seed-dimension-spacing-x-global-gutter);
+  height: calc(var(--seed-dimension-x12) + var(--seed-safe-area-top, 0px));
+  padding: calc(var(--seed-dimension-x2) + var(--seed-safe-area-top, 0px)) var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x2);
   background: var(--seed-color-bg-neutral-weak);
   border-bottom: 1px solid var(--seed-color-stroke-neutral-muted);
 }
 
 /* 띠가 서 있으면 화면 높이에서 띠 높이를 뺀다 — 하단 고정 줄이 화면 밖으로 밀리지 않게 */
 .demo-on .app-frame {
-  min-height: calc(100dvh - var(--seed-dimension-x12));
+  min-height: calc(100dvh - var(--seed-dimension-x12) - var(--seed-safe-area-top, 0px));
 }
 
 .demo-on .app-frame--bar {
-  height: calc(100dvh - var(--seed-dimension-x12));
+  height: calc(100dvh - var(--seed-dimension-x12) - var(--seed-safe-area-top, 0px));
   min-height: 0;
 }
 

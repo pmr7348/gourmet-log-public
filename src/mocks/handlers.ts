@@ -3,6 +3,7 @@ import type { RequestHandler } from "msw";
 import { cleanReasons } from "../lib/reasons.ts";
 import type { MenuLine, Rating, ReasonId, TimeSource } from "../lib/types.ts";
 import { peekPending, takePending } from "../lib/upload.ts";
+import { photoUrl, putPhoto } from "../lib/photoStore.ts";
 import { useRealPlaces } from "../lib/places.ts";
 import type { KakaoPlace } from "../lib/places.ts";
 import { dropCandidate } from "../lib/receiptCandidate.ts";
@@ -75,6 +76,15 @@ const uploaded = () => {
   return p ? { photo: p.photo, takenAt: p.takenAt, gps: p.gps, takenAtKnown: p.takenAtKnown } : { photo: UPLOAD.photo as string | undefined, takenAt: UPLOAD.takenAt, gps: undefined, takenAtKnown: undefined };
 };
 
+/** 실제 기록 모드에서는 사진 그림을 기기 보관소(photoStore)에 두고 기록에는 참조만 적는다. 예시 · 캡처 모드는 그대로.
+ * 보관소가 막혀 있으면(full 이 아닌 이유) 예전 방식(기록 안 그림)으로 두고, 공간이 없으면 full 을 알린다 */
+const keepPhotoFile = async (photo: string | undefined): Promise<{ photo: string | undefined } | { full: true }> => {
+  if (!photo || db.mode !== "real" || !photo.startsWith("data:")) return { photo };
+  const r = await putPhoto(photo);
+  if (r.ok) return { photo: r.ref };
+  return r.reason === "full" ? { full: true } : { photo };
+};
+
 /** 카카오 장소를 골랐으면 식당 기록으로 담는다(같은 장소 번호는 같은 id 라 하나로 묶인다) */
 const keepKakao = (placeId: string | null | undefined, k: (KakaoRef & { name: string; category: string }) | undefined) => {
   if (!placeId || !k) return;
@@ -115,7 +125,7 @@ export const candidatesBody = (empty: boolean | "no-candidates" = false, visitId
     // 지도 시트에서 연 식당 단위 길(scope=place)은 좌표 없는 식당을 후보로 내지 않는다 — 골라도 지도에 핀이 생기지 않으므로 (pc-116)
     const near = pt ? placeRecs.filter((p) => p.id !== rec.placeId && (scope !== "place" || hasCoords(p))).map((p) => ({ p, d: meters(pt, p) })).sort((a, b) => a.d - b.d).slice(0, 3) : [];
     return {
-      photo: rec.photo,
+      photo: photoUrl(rec.photo),
       takenAt: rec.at,
       ...(sourceOf(rec) === "unknown" ? { timeUncertain: true } : {}),
       timeSource: sourceOf(rec),
@@ -266,7 +276,7 @@ async function askLocation(): Promise<boolean> {
 }
 
 /** 사진첩 정리 결과를 기록으로 만든다 — 찍은 때가 3시간 안이면 한 방문으로 묶고, 식당은 자동으로 정한다 (목업 인식) */
-function createFromScan(items: ScanItem[]) {
+async function createFromScan(items: ScanItem[]) {
   const sorted = [...items].sort((a, b) => (a.takenAt < b.takenAt ? -1 : 1));
   const groups: ScanItem[][] = [];
   for (const it of sorted) {
@@ -280,14 +290,15 @@ function createFromScan(items: ScanItem[]) {
   const wasEmpty = db.mode === "real" && db.slot === "pre" && db.visits.length === 0;
   const used = new Set<string>();
   const ids: string[] = [];
-  groups.forEach((g, i) => {
+  for (const [i, g] of groups.entries()) {
     const seed = Number(g[0].takenAt.replace(/\D/g, "").slice(-6)) + i;
     const place = pool[seed % pool.length];
     used.add(place.id);
     const id = newVisitId();
     ids.push(id);
-    db.visits.unshift({ id, placeId: place.id, at: g[0].takenAt, photo: g.find((x) => x.photo)?.photo, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, timeSource: "photo" });
-  });
+    const kept = await keepPhotoFile(g.find((x) => x.photo)?.photo);
+    db.visits.unshift({ id, placeId: place.id, at: g[0].takenAt, photo: "photo" in kept ? kept.photo : undefined, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, timeSource: "photo" });
+  }
   touch();
   // 이번 정리로 만든 방문 id 와 그 가운데 식당 빈 방문 수 — 결과 화면의 썸네일 띠 · 확인 필요 줄이 이것으로 그려진다 (rv-q03)
   return { photos: items.length, visits: groups.length, places: used.size, firstSaved: wasEmpty, ids: ids.reverse(), needsCheck: 0 };
@@ -338,7 +349,7 @@ export const notificationBody = (rated = false) => {
     place,
     nth: NOTIFICATION.nth,
     // 그 식당의 지난 방문 사진(이 기기에 넣은 사진 포함) — 방문이 없으면(실제 기록 모드의 예시 알림) 고정 예시 사진
-    photo: last ? last.photo : NOTIFICATION.photo,
+    photo: last ? photoUrl(last.photo) : NOTIFICATION.photo,
     lockAt: NOTIFICATION.lockAt,
     visitId: last?.id ?? "v6",
     visitAt: last?.at ?? NOTIFICATION.lockAt,
@@ -397,7 +408,8 @@ export const handlers: RequestHandler[] = [
     const where = db.mode === "real" ? (up.gps ? { gps: up.gps } : { noLocation: true }) : {};
     // 찍은 시각을 읽지 못한 사진(파일 날짜)은 방문에 「시각 모름」을 남긴다 — 일시는 날짜만 보인다 (pl-06)
     // 시각 출처(F-8): at 를 받은 새 방문(지금 시각으로 사용자가 보고 저장하는 길 · pc-124)은 manual · 사진은 시각을 읽었으면 photo, 못 읽었으면 unknown
-    const rec: VisitRec = { id, placeId: body.placeId, at: up.takenAt, photo: up.photo, hasPhoto: Boolean(up.photo), lines: [], total: null, ...where };
+    const kept = await keepPhotoFile(up.photo);
+    const rec: VisitRec = { id, placeId: body.placeId, at: up.takenAt, photo: "photo" in kept ? kept.photo : undefined, hasPhoto: Boolean(up.photo), lines: [], total: null, ...where };
     setSource(rec, body.at ? "manual" : up.takenAtKnown === false ? "unknown" : "photo");
     db.visits.unshift(rec);
     if (db.slot === "pre") noteNewPreRecord();
@@ -421,8 +433,11 @@ export const handlers: RequestHandler[] = [
     const { photo, replace } = (await request.json()) as { photo: string; replace?: boolean };
     const before = { ...photoSnap(rec), blocked: db.blocked };
     // 바꾸기(F23-e)는 지금 사진을 이전 칸으로 옮기고 새 사진을 넣는다 · 넣기는 이전 칸을 건드리지 않는다. 어느 쪽이든 「이 기기에서 뺌」 표시는 지운다
+    // 실제 기록: 그림은 기기 보관소에 두고 기록에는 참조만 — 공간이 없으면 아무것도 바꾸지 않고 full(507)
+    const kept = await keepPhotoFile(photo);
+    if ("full" in kept) return new HttpResponse(JSON.stringify({ reason: "full" }), { status: 507 });
     if (replace && rec.photo) rec.photoPrev = rec.photo;
-    rec.photo = photo;
+    rec.photo = kept.photo;
     rec.hasPhoto = true;
     delete rec.photoRemoved;
     // 되돌리기 토스트가 서 있는 동안은 표시를 계정에 올리지 않는다(올라간 참은 합칠 때 이겨 되돌릴 수 없다)
@@ -470,7 +485,7 @@ export const handlers: RequestHandler[] = [
       photoRestore(rec, before);
       return new HttpResponse(null, { status: 500 });
     }
-    return HttpResponse.json({ ok: true, photo: back, wasEmpty: !before.photo, before });
+    return HttpResponse.json({ ok: true, photo: photoUrl(back), wasEmpty: !before.photo, before });
   }),
   // 토스트 되돌리기(F23-e) — 파일 · 표시 · 이전 사진 칸을 동작 전 모습으로 함께 돌린다
   http.put("/api/visits/:id/photo/state", async ({ params, request }) => {
@@ -574,7 +589,7 @@ export const handlers: RequestHandler[] = [
     return HttpResponse.json({ visits, places, recent: views.slice(0, 3), frequentPlaces, recentWords: db.mode === "real" ? [] : ["냉면", "막국수", "수제비"], persist: db.mode === "real" });
   }),
 
-  http.get("/api/scan/status", () => {
+  http.get("/api/scan/status", async () => {
     if (!db.scan.started) {
       // 새로고침으로 이 탭의 서버 기억이 비었어도 이번 정리의 결과는 탭 세션 저장소에서 이어 연다 (flows pc-200)
       const kept = readResult();
@@ -585,7 +600,7 @@ export const handlers: RequestHandler[] = [
     if (db.scan.percent >= 100) {
       if (!db.scan.created) {
         db.scan.created = true;
-        if (db.scan.items.length) Object.assign(db.scan, createFromScan(db.scan.items));
+        if (db.scan.items.length) Object.assign(db.scan, await createFromScan(db.scan.items));
         else {
           const all = sortedViews();
           Object.assign(db.scan, { photos: 42, visits: all.length, places: new Set(all.map((v) => v.placeId).filter(Boolean)).size, ids: all.map((v) => v.id), needsCheck: all.filter((v) => !v.placeId && !v.kept).length });

@@ -6,9 +6,10 @@ import { PrivacyNote } from "../../components/custom/PrivacyNote/index.tsx";
 import { ShutterButton } from "../../components/custom/ShutterButton/index.tsx";
 import { grabFrame, openCamera, stopStream } from "../../lib/camera.ts";
 import type { CameraMock, CameraWhy } from "../../lib/camera.ts";
-import { t } from "../../lib/content.ts";
+import { IS_APP, t } from "../../lib/content.ts";
 import { goBack, navigate } from "../../lib/router.tsx";
 import { pickFiles, preparePicked } from "../../lib/upload.ts";
+import { Sentences } from "../../ui/Copy.tsx";
 import { Frame } from "../../ui/Frame.tsx";
 import { Ico, svgs } from "../../ui/icons.tsx";
 import { ocrImageOf } from "../../lib/receiptOcr.ts";
@@ -149,8 +150,10 @@ export function ReviewStep({ id, fixturePhoto }: { id?: string; fixturePhoto?: s
 /** camera-unavailable(막아 둠) · -dismissed · -no-device · -unsupported — 카메라를 쓸 수 없음 (밝은 화면, 같은 짜임 · 같은 자리) */
 export function UnavailableStep({ id, why }: { id?: string; why: CameraWhy }) {
   const state = why === "blocked" ? "camera-unavailable" : why === "dismissed" ? "camera-dismissed" : why === "no-device" ? "camera-unavailable-no-device" : "camera-unavailable-unsupported";
+  // 앱: 「휴대폰으로 찍기」(파일 입력 capture)는 안드로이드 앱 안에서 카메라 대신 사진 고르기 창이 떠서 숨기고, 「사진에서 고르기」 하나를 주 버튼으로 (ac-01)
+  const only = why === "no-device" || (IS_APP && why !== "dismissed");
   const pick = (
-    <ActionButton variant={why === "no-device" ? "brandSolid" : "neutralOutline"} size="large" data-testid="pick-receipt" onClick={() => void choose("unavail", id)} style={btn}>
+    <ActionButton variant={only ? "brandSolid" : "neutralOutline"} size="large" data-testid="pick-receipt" onClick={() => void choose("unavail", id)} style={btn}>
       {t(`${rk}.default.pick-receipt`)}
     </ActionButton>
   );
@@ -159,7 +162,7 @@ export function UnavailableStep({ id, why }: { id?: string; why: CameraWhy }) {
       bottom={
         <div className="bottom-bar">
           <VStack gap="x2">
-            {why === "no-device" ? (
+            {only ? (
               pick
             ) : (
               <div className="two-buttons">
@@ -190,7 +193,7 @@ export function UnavailableStep({ id, why }: { id?: string; why: CameraWhy }) {
         <VStack gap="x3" align="center" style={{ width: "100%" }}>
           <div role="status" aria-live="polite" style={{ textAlign: "center", maxWidth: "calc(var(--seed-dimension-x16) * 5)" }}>
             <Text textStyle="t4Regular" color="fg.neutral" className="copy" data-testid="camera-unavailable-note">
-              {t(`${rk}.${state}.camera-unavailable-note`)}
+              {IS_APP ? <Sentences text={t(`${rk}.${state}.camera-unavailable-note`)} /> : t(`${rk}.${state}.camera-unavailable-note`)}
             </Text>
           </div>
           <div style={{ width: "100%" }}>

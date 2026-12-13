@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import content from "../../design/03-rules/content.json";
 
 type Params = Record<string, string | number>;
@@ -17,20 +18,37 @@ function walk(cur: unknown, parts: string[]): string | undefined {
   return undefined;
 }
 
+/** 앱 여부 — 모듈 로드 때 한 번만 판정. 개발 서버에서만 주소 `?platform=app` 으로 앱 문구를 미리 볼 수 있다 (배포 빌드에는 남지 않는다) */
+export const IS_APP: boolean =
+  Capacitor.isNativePlatform() ||
+  (import.meta.env.DEV && new URLSearchParams(window.location.search).get("platform") === "app");
+
+/** 앱일 때는 `${path}-app` 키가 있으면 그 값을 먼저, 없으면 원래 키로 돌아간다 */
 function lookup(path: string): string | undefined {
+  if (IS_APP) {
+    const app = walk(content, `${path}-app`.split("."));
+    if (app !== undefined) return app;
+  }
   return walk(content, path.split("."));
 }
 
 /** 짧은 관형어 · 부사 · 이음말은 뒤 낱말과 한 덩어리 — 「이 / 브라우저」 「올린 / 시각」처럼 구 가운데서 줄이 꺾이지 않게 (13-7a · rv-r2-27). 문구 값은 그대로 두고 그릴 때만 묶는다 */
-const BIND_WORDS = /(?<![^\s])(이|그|저|각|새|한|두|세|더|꼭|및|또|가장|아직|올린|다시|모두|바로|함께|먼저|또는|매우|직접|미리|즉시) (?=\S)/g;
+const BIND_WORDS = /(?<![^\s(\[\u2018\u201C\x27\x22])(이|그|저|각|새|한|두|세|더|꼭|및|또|가장|아직|올린|다시|모두|바로|함께|먼저|또는|매우|직접|미리|즉시) (?=\S)/g;
 /** 앞 낱말이 뒤 낱말과 짝인 구(「남겨 둔」 「로그인 전」 「둘 다」 「옮기지 않은」 「정하지 못한」 — 본용언 + 부정 보조 용언 · 「평평하게 놓고」 「평평하게 찍을수록」 — 용언을 낱말 묶음(BIND_WORDS)에 넣으면 「놓고 다시 찍거나」처럼 연쇄로 묶여 구가 갈리므로 짝으로만 묶는다 · aa-24 · rv-r2-61) — 앞 낱말만 따로 보면 낱말이 아니라서 짝일 때만 묶는다 (aa-13) */
-const BIND_PAIRS = /(?<![^\s])(?:(남겨|로그아웃해) (?=둔(?![^\s]))|(로그인) (?=전(?![^\s]))|(둘) (?=다(?![^\s]))|(지금) (?=위치)|(옮기지) (?=않은(?![^\s]))|(정하지) (?=(?:못한|않고)(?![^\s]))|(평평하게) (?=(?:놓고|찍을수록)(?![^\s])))/g;
+const BIND_PAIRS = /(?<![^\s])(?:(남겨|로그아웃해) (?=둔(?![^\s]))|(로그인) (?=전(?![^\s]))|(둘) (?=다(?![^\s]))|(지금) (?=위치)|(옮기지) (?=않은(?![^\s]))|(정하지) (?=(?:못한|않고)(?![^\s]))|(평평하게) (?=(?:놓고|찍을수록)(?![^\s]))|(쓸) (?=수(?![^\s]))|(사라질) (?=수(?![^\s]))|(수) (?=없어요(?![^\s]))|(만) (?=14세(?![^\s]))|(때만) (?=써요(?![^\s]))|(프로필) (?=사진)|(휴대폰) (?=설정(?![^\s]))|(볼) (?=수(?![^\s]))|(마쳐) (?=주세요(?![^\s])))/g;
+/** 경로 화살표(「휴대폰 설정 → 앱 → 먹었지 → 권한에서」)는 화살표 앞만 묶어 화살표가 줄머리에 오지 않게 한다 — 뒤는 일반 공백이라 긴 문단에서 경로 전체가 한 덩어리가 되어 앞 줄이 짧아지지 않는다. 자리표시 {…} 가 붙은 화살표(「{step1} → {step2}」)는 길이를 몰라 묶지 않는다 (ac-03 · ac-16) */
+const ARROW = /(?<=[^\s}]) → (?=[^\s{])/g;
+/** 따옴표 속 기능 이름(‘기록 모두 지우기’)은 한 덩어리 — 안쪽 공백을 묶고, 닫는 따옴표 뒤 조사(‘…’를 · ‘…’에서)가 줄머리에 홀로 서지 않게 이어 붙인다 (ac-16) */
+const QUOTED = /\u2018([^\u2019\n]{1,24})\u2019/g;
 /** 붙여 쓴 가운뎃점(카카오·Apple)은 줄머리에 홀로 서지 않게 앞뒤를 묶는다 */
 const MIDDOT = /(?<=[^\s])·(?=[^\s])/g;
 const bindPhrases = (text: string) =>
   text
     .replace(BIND_WORDS, (_whole, w: string) => w + "\u00A0")
     .replace(BIND_PAIRS, (whole: string) => whole.slice(0, -1) + "\u00A0")
+    .replace(ARROW, "\u00A0→ ")
+    .replace(QUOTED, (_whole: string, inner: string) => `\u2018${inner.replace(/ /g, "\u00A0")}\u2019`)
+    .replace(/\u2019(?=[\uAC00-\uD7A3])/g, () => "\u2019\u2060")
     .replace(MIDDOT, "\u2060·\u2060");
 
 function fill(raw: string, params?: Params) {

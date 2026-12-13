@@ -731,3 +731,41 @@
 | rules-builder | /rules (qs-04 끝 여백 24) | 2026-12-07T02:30:00+09:00 | 2026-12-07T02:30:43+09:00 | 1 | check-rules PASS · lint-copy PASS (코디네이터 확인 뒤 옛 +x5 문장 2곳 보강) |
 | prototype-builder | /build (qs-04 끝 여백) | 2026-12-07T02:30:58+09:00 | 2026-12-07T02:42:50+09:00 | 12 | capture PASS · check-coverage PASS · lint-tokens PASS · 끝 간격 24 (qs4 증거) |
 | ux-auditor | /audit final (qs 3) | 2026-12-07T02:42:50+09:00 | 2026-12-07T02:43:57+09:00 | 1 | check-audit-output PASS · check-review PASS · 검수 PASS (qs-04 해결 · 새 지적 0) |
+
+## 안드로이드 Capacitor 1·2단계 — 에이전트 실행 기록
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| prototype-builder | 포장 작업 (Capacitor 1·2단계) | 2026-12-11T00:12:46+09:00 | 2026-12-11T00:18:31+09:00 | 6 | lint-code-copy PASS · lint-tokens PASS · typecheck · build 통과(코디네이터 재확인) · cap sync 성공 · 앱 실행 미검증(Android Studio 없음) |
+| prototype-builder | 포장 작업 (첫 빌드 FAIL 수정 — XML 주석 `--`) | 2026-12-11T00:34:40+09:00 | 2026-12-11T00:36:27+09:00 | 2 | gradle assembleDebug 1회차 FAIL(코디네이터 실행) → 수정 뒤 BUILD SUCCESSFUL |
+| prototype-builder | 포장 작업 (앱 상단 안전 영역 — 온보딩 · 예시 띠) | 2026-12-11T00:38:57+09:00 | 2026-12-11T01:23:40+09:00 | 45 | lint-tokens PASS · lint-code-copy PASS · capture PASS(452장) · 에뮬레이터 증거 design/04-build/evidence/android/ |
+| prototype-builder | 포장 작업 (4단계 카카오 로그인 — 맞춤 탭 · 딥링크) | 2026-12-11T01:42:00+09:00 | 2026-12-11T01:54:31+09:00 | 13 | lint-tokens PASS · lint-code-copy PASS · capture PASS · 에뮬레이터 딥링크 · 맞춤 탭 · 취소 확인(evidence/android/) · 실제 계정 로그인 미확인 |
+| ux-writer | /write-copy (앱용 문구 -app 키 · 처리방침·약관 앱 병기) | 2026-12-11T02:54:38+09:00 | 2026-12-11T02:56:19+09:00 | 2 | lint-copy PASS (1회차 FAIL 「삭제」 금지 표기 → 수정) |
+| ux-writer | /write-copy (앱 저장 막힘 도움말 4키 → 저장 공간 부족 기준) | 2026-12-12T03:07:47+09:00 | 2026-12-12T03:08:36+09:00 | 1 | lint-copy PASS 126/126 |
+| ux-writer | /write-copy (사진 넣기·바꾸기 저장 막힘 앱 문구 2키 → 저장 공간 기준) | 2026-12-12T03:08:43+09:00 | 2026-12-12T03:09:06+09:00 | 0 | lint-copy PASS |
+| prototype-builder | /build 수정 (앱용 문구 연결 — content.ts 앱 분기 · ?platform=app 개발 스위치) | 2026-12-12T03:11:47+09:00 | 2026-12-12T04:00:58+09:00 | 49 | lint-code-copy PASS · lint-tokens PASS · capture PASS · 앱 문구 증거 evidence/app-copy/ · 에뮬레이터 설치 OK(로그인 상태라 로그인 전 저장 안내는 기기 미확인) |
+| ux-auditor | /audit final (앱용 문구 라운드 1) | 2026-12-12T04:01:14+09:00 | 2026-12-12T04:07:18+09:00 | 6 | check-audit-output PASS · 검수 FAIL (Major 2 · Minor 14) |
+| prototype-builder | /build 수정 (fix-list app-copy 1 — ac-02 공유 창 · ac-01 버튼 · ac-03 묶기) | 2026-12-12T04:07:29+09:00 | 세션 끊김 — 결과 확인 2026-12-12T12:58:15+09:00 | — | lint-code-copy PASS · lint-tokens PASS · capture PASS · 기기 확인: 고치기 전 파일 안 남음 → 공유 창 |
+| ux-writer | /write-copy (검수 app-copy 1 문구 — 공유 창 토스트 · 영수증 앱 안내 · 저장 공간 통일 · 처리방침 ac-06~10) | 2026-12-12T12:58:37+09:00 | 2026-12-12T13:00:32+09:00 | 2 | lint-copy PASS 126/126 |
+| prototype-builder | /build 수정 (app-copy 1 마무리 — 새 문구 확인 · 공유 카드 빈 그림 수정) | 2026-12-12T13:05:13+09:00 | 2026-12-12T13:28:33+09:00 | 23 | lint-code-copy PASS · lint-tokens PASS(1회차 FAIL → 고정 표) · capture PASS · 기기 공유 창 · 토스트 확인 |
+| ux-auditor | /audit final (앱용 문구 라운드 2) | 2026-12-12T13:28:40+09:00 | 2026-12-12T13:35:19+09:00 | 7 | check-audit-output PASS · 검수 FAIL (Major 1 ac-13 · Minor 8) |
+| ux-writer | /write-copy (검수 app-copy 2 문구 — 공유 토스트 확정 말 빼기 · 대체 화면 앱 안내 · 처리방침 「앱」 4곳) | 2026-12-12T13:35:23+09:00 | 2026-12-12T13:36:22+09:00 | 1 | lint-copy PASS 126/126 |
+| prototype-builder | /build 수정 (fix-list app-copy 2 — ac-13 공유 직행 · ac-15 공유 카드 · ac-16 묶기) | 2026-12-12T13:35:23+09:00 | 2026-12-12T13:55:57+09:00 | 21 | lint-code-copy PASS · lint-tokens PASS · capture PASS · check-coverage FAIL(G3 재승인 대기) · 기기 공유 직행 확인 |
+| ux-auditor | /audit final (앱용 문구 라운드 3) | 2026-12-12T14:32:53+09:00 | 2026-12-12T14:39:03+09:00 | 6 | check-audit-output PASS · 검수 PASS · check-review PASS 11/11 (Minor 8 다음 묶음) |
+| ux-writer | /write-copy (출시 전 정리 — ac-18 대체 화면 앱 버튼 · ac-19 「앱」 뜻 · qb-02 읽기 이름) | 2026-12-12T14:51:46+09:00 | 2026-12-12T14:52:53+09:00 | 2 | lint-copy PASS (1회차 FAIL 「준비 중」 금지 표기 → 수정) |
+| prototype-builder | /build 수정 (출시 전 정리 — 앱 아이콘 · 시작 화면 · ac-16 · ac-17 · qb-05 · qb-02 후속) | 2026-12-12T14:51:46+09:00 | 2026-12-12T15:11:52+09:00 | 20 | lint-code-copy PASS(1회차 FAIL 오탐 → 콜백) · lint-tokens PASS · check-coverage PASS · capture PASS · 기기 아이콘 · 시작 화면 확인 |
+| ux-auditor | /audit final (출시 전 정리 release-prep 1) | 2026-12-12T15:11:57+09:00 | 2026-12-12T15:17:57+09:00 | 6 | check-audit-output PASS · 검수 PASS · check-review PASS 11/11 (Minor 6 다음 묶음) |
+| ux-writer | /write-copy (작은 문제 정리 minor-cleanup · rs-02) | 2026-12-12T16:44:04+09:00 | 2026-12-12T16:44:47+09:00 | 1 | lint-copy PASS (키 추가 1) |
+| rules-builder | /rules (작은 문제 정리 minor-cleanup · qb-03 · qb-04) | 2026-12-12T16:44:04+09:00 | 2026-12-12T16:44:57+09:00 | 1 | check-rules PASS |
+| prototype-builder | /build (작은 문제 정리 minor-cleanup · rs-01 · rs-03 · rs-04 · qb-03) | 2026-12-12T16:44:04+09:00 | 2026-12-12T17:05:50+09:00 | 22 | lint-code-copy · lint-tokens · capture PASS · check-coverage FAIL (G3 재승인 대기) |
+| ux-auditor | /audit final (작은 문제 정리 minor-cleanup 1) | 2026-12-12T17:14:46+09:00 | 2026-12-12T17:19:01+09:00 | 4 | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS 11/11 |
+| prototype-builder | /build (앱 저장 보강 storage-native) | 2026-12-12T17:31:08+09:00 | 2026-12-12T17:45:51+09:00 | 15 | lint-code-copy · lint-tokens · check-coverage · capture PASS (기기 강제 종료 시험 150ms 이상 남음) |
+| ux-auditor | /audit final (앱 저장 보강 storage-native 1) | 2026-12-12T17:46:06+09:00 | 2026-12-12T17:47:10+09:00 | 1 | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS 11/11 |
+| prototype-builder | /build (출시용 서명 빌드 release-build) | 2026-12-12T18:20:14+09:00 | 2026-12-12T18:34:00+09:00 | 14 | lint-code-copy · lint-tokens · check-coverage PASS · .aab 서명 확인 · 새 AVD 기기 확인 6가지 (저장 한도 약 70~100건 발견) |
+| prototype-builder | /build (사진 분리 저장 photo-store) | 2026-12-12T20:14:33+09:00 | 2026-12-12T20:37:49+09:00 | 23 | lint-code-copy · lint-tokens · check-coverage · capture PASS (웹 120건 · 앱 150건 저장 실패 0) |
+| ux-auditor | /audit final (사진 분리 저장 photo-store 1 · release-build 포함) | 2026-12-12T20:38:24+09:00 | 2026-12-12T20:41:05+09:00 | 3 | check-audit-output PASS · 검수 PASS (Minor 1 ps-01) · check-review PASS 11/11 |
+| ux-writer | /write-copy (처리방침·약관 새 판 policy-2026-12-21 · 5절 국외 이전 · 변경 건별 요약) | 2026-12-12T22:21:36+09:00 | 2026-12-12T22:24:07+09:00 | 3 | lint-copy PASS |
+| rules-builder | /rules (policy-2026-12-21 · 21-6·21-7·21-8 변경 건별 요약 · 21-11 ps-01 시작 준비) | 2026-12-12T22:24:10+09:00 | 2026-12-12T22:25:28+09:00 | 1 | check-rules(--draft) PASS |
+| prototype-builder | /build (policy-2026-12-21 · 변경 건 2개 · 약관 요약 · ps-01 시작 화면 유지) | 2026-12-12T22:25:28+09:00 | 2026-12-12T22:51:17+09:00 | 26 | lint-code-copy PASS · lint-tokens PASS · capture PASS · check-coverage FAIL(G3 재승인 대기) |
+| ux-auditor | /audit final (policy-2026-12-21 1 · ps-01 재확인) | 2026-12-12T22:51:18+09:00 | 2026-12-12T22:55:34+09:00 | 4 | check-audit-output PASS · 검수 PASS (Minor 1 p21-01 · ps-01 해결) · check-review FAIL(G3 재승인 대기) |
+| prototype-builder | /build (fix policy-2026-12-21 2 · p21-01 「사라질 수」 묶기) | 2026-12-12T23:03:43+09:00 | 2026-12-12T23:16:11+09:00 | 12 | lint-code-copy PASS · lint-tokens PASS · capture PASS · check-coverage PASS |
+| ux-auditor | /audit final (policy-2026-12-21 2 · p21-01 재검수) | 2026-12-13T00:53:29+09:00 | 2026-12-13T00:55:13+09:00 | 2 | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS 11/11 |

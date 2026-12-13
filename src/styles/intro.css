@@ -18,9 +18,9 @@
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
-  height: var(--seed-dimension-x14);
+  height: calc(var(--seed-dimension-x14) + var(--seed-safe-area-top, 0px));
   min-height: 0;
-  padding: var(--seed-dimension-x2) var(--seed-dimension-spacing-x-global-gutter) 0;
+  padding: calc(var(--seed-dimension-x2) + var(--seed-safe-area-top, 0px)) var(--seed-dimension-spacing-x-global-gutter) 0;
 }
 .onb-top > :only-child {
   margin-inline-start: auto;

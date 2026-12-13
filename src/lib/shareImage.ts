@@ -12,14 +12,42 @@ export type ShareCardData = {
   brandName: string;
 };
 
+import { Capacitor } from "@capacitor/core";
+import { Directory, Filesystem } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
+
 const W = 1080;
 const H = 1350;
 
 const cssVar = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-// 화면 카드와 같은 글자 크기 — 토큰 값(--seed-font-size-tN)을 읽어 그림 폭에 맞게 키운다 (직접 크기 없음)
+// 화면 카드와 같은 글자 크기 — 토큰(--seed-font-size-tN)은 clamp(…rem…) 식이라 숫자로 바로 못 읽는다.
+// 안 보이는 요소에 그 토큰을 걸어 브라우저가 계산한 px 값을 읽고, 그림 폭에 맞게 키운다 (직접 크기 없음)
 const SCALE = W / 390;
-const fontOf = (weight: string, token: string, family: string) => `${weight} ${Math.round(parseFloat(cssVar(`--seed-font-size-${token}`)) * SCALE)}px ${family}`;
-const sizeOf = (token: string) => Math.round(parseFloat(cssVar(`--seed-font-size-${token}`)) * SCALE);
+const FONT_TOKEN = {
+  t3: "var(--seed-font-size-t3)",
+  t4: "var(--seed-font-size-t4)",
+  t5: "var(--seed-font-size-t5)",
+  t8: "var(--seed-font-size-t8)",
+  t12: "var(--seed-font-size-t12)",
+} as const;
+const sizeOf = (token: keyof typeof FONT_TOKEN) => {
+  const probe = document.createElement("span");
+  probe.style.cssText = `position:absolute;visibility:hidden;font-size:${FONT_TOKEN[token]}`;
+  document.body.appendChild(probe);
+  const px = parseFloat(getComputedStyle(probe).fontSize);
+  probe.remove();
+  return Math.round((Number.isFinite(px) ? px : 16) * SCALE);
+};
+// 화면 카드 서비스 이름 띠의 치수 — 같은 토큰(dimension · radius)을 브라우저가 계산한 px 로 읽어 그림 폭에 맞게 키운다
+const lenOf = (token: string) => {
+  const probe = document.createElement("span");
+  probe.style.cssText = `position:absolute;visibility:hidden;width:var(${token})`;
+  document.body.appendChild(probe);
+  const px = probe.getBoundingClientRect().width;
+  probe.remove();
+  return Math.round(px * SCALE);
+};
+const fontOf = (weight: string, token: keyof typeof FONT_TOKEN, family: string) => `${weight} ${sizeOf(token)}px ${family}`;
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
@@ -60,9 +88,14 @@ export async function renderShareCard(d: ShareCardData): Promise<Blob> {
   if (!ctx) throw new Error("canvas");
   const ink = cssVar("--op-ink");
   const paper = cssVar("--op-paper");
-  const family = getComputedStyle(document.body).fontFamily || "sans-serif";
+  // 화면 글자(SEED Text)와 같은 글꼴 — body 에는 글꼴이 걸려 있지 않아(브라우저 기본 명조꼴) 토큰 값을 읽는다
+  const family = cssVar("--seed-font-family") || "sans-serif";
+  // 웹 글꼴이 아직 안 불러와졌으면 그림에 다른 글꼴이 박히므로 기다린다
+  await document.fonts?.ready;
+  await Promise.all(["400", "500", "700"].map((w) => document.fonts?.load(`${w} ${sizeOf("t4")}px ${family}`, d.visitsLabel + d.place + (d.metaLine ?? "")).catch(() => [])));
 
   const photo = d.photo ? await loadImage(d.photo) : null;
+  const logo = await loadImage("/assets/2d-graphic/logo/lockup-a.svg");
   const hasPhoto = photo !== null;
   ctx.fillStyle = hasPhoto ? ink : paper;
   ctx.fillRect(0, 0, W, H);
@@ -86,7 +119,7 @@ export async function renderShareCard(d: ShareCardData): Promise<Blob> {
   const textColor = hasPhoto ? paper : ink;
   const subColor = hasPhoto ? paper : cssVar("--op-ink-muted");
   ctx.textBaseline = "alphabetic";
-  const pad = 72;
+  const pad = lenOf("--seed-dimension-x5"); // 화면 카드 안쪽 여백(x5)과 같게
   let y = H - pad;
 
   // 아래에서 위로 쌓는다: 메타 줄 → 메뉴 → 식당 → 큰 숫자
@@ -121,15 +154,28 @@ export async function renderShareCard(d: ShareCardData): Promise<Blob> {
   ctx.fillText(lead, pad, y);
   const leadW = ctx.measureText(lead).width;
   ctx.font = fontOf("700", "t5", family);
-  ctx.fillText(rest, pad + leadW + 16, y);
+  ctx.fillText(rest, pad + leadW, y); // 화면 카드처럼 숫자와 단위를 붙인다 (gap 0)
 
-  // 맨 위 왼쪽 서비스 이름 띠
+  // 맨 위 왼쪽 서비스 로고 띠 — 화면 카드와 같은 로고(lockup-a) · 같은 칸(위·왼쪽 x4 · 안쪽 x1 x2 · 모서리 r2)
+  const chipX = lenOf("--seed-dimension-x4");
+  const chipY = lenOf("--seed-dimension-x4");
+  const padX = lenOf("--seed-dimension-x2");
+  const padY = lenOf("--seed-dimension-x1");
+  const logoH = lenOf("--seed-dimension-x6");
+  const logoW = logo ? Math.round((logoH * logo.width) / logo.height) : 0;
   ctx.font = fontOf("700", "t4", family);
-  const nameW = ctx.measureText(d.brandName).width;
+  const innerW = logo ? logoW : ctx.measureText(d.brandName).width;
+  const chipW = innerW + padX * 2;
+  const chipH = logoH + padY * 2;
   ctx.fillStyle = paper;
-  ctx.fillRect(pad - 24, pad - 24, nameW + 48, 80);
-  ctx.fillStyle = ink;
-  ctx.fillText(d.brandName, pad, pad + 32);
+  ctx.beginPath();
+  ctx.roundRect(chipX, chipY, chipW, chipH, lenOf("--seed-radius-r2"));
+  ctx.fill();
+  if (logo) ctx.drawImage(logo, chipX + padX, chipY + padY, logoW, logoH);
+  else {
+    ctx.fillStyle = ink;
+    ctx.fillText(d.brandName, chipX + padX, chipY + padY + logoH * 0.7);
+  }
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("blob"))), "image/png"));
 }
@@ -144,6 +190,31 @@ export function downloadBlob(blob: Blob, name: string) {
   a.click();
   a.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const toBase64 = (blob: Blob) =>
+  new Promise<string>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1] ?? "");
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+
+/** 파일을 내보낸다 — 웹은 그대로 내려받기, 앱(안드로이드)은 앱 캐시에 쓴 뒤 기기 공유 창으로 넘긴다 (WebView 는 내려받기를 처리하지 않는다).
+ *  true = 내보냄 · false = 공유 창을 닫음(취소 — 조용히). 쓰기 · 공유 실패는 던진다 */
+export async function saveBlob(blob: Blob, name: string, title?: string): Promise<boolean> {
+  if (!Capacitor.isNativePlatform()) {
+    downloadBlob(blob, name);
+    return true;
+  }
+  const written = await Filesystem.writeFile({ path: name.replace(/[\\/:*?"<>|]/g, "_"), data: await toBase64(blob), directory: Directory.Cache });
+  try {
+    await Share.share({ title: title ?? name, files: [written.uri] });
+    return true;
+  } catch (e) {
+    if (/cancel/i.test(String((e as { message?: string })?.message ?? e))) return false;
+    throw e;
+  }
 }
 
 /** 기기 공유 창으로 그림 파일을 보낼 수 있는가 */

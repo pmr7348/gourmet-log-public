@@ -5,6 +5,7 @@ import { AROUND_LIMIT, AROUND_RADIUS_M, NEARBY_LIMIT, NEARBY_RADIUS_M, PlaceSear
 import type { Coords, KakaoPlace } from "../lib/places.ts";
 import type { PlaceView } from "../lib/types.ts";
 import { peekPending } from "../lib/upload.ts";
+import { photoUrl } from "../lib/photoStore.ts";
 import { db, findPlace, placeView, savedKakaoPlaces, sourceOf } from "./data/db.ts";
 import type { PlaceRec } from "./data/db.ts";
 
@@ -45,7 +46,7 @@ export async function realCandidates(q: URLSearchParams) {
   const visitId = q.get("visitId");
   const rec = visitId ? db.visits.find((v) => v.id === visitId) : undefined;
   const up = pend();
-  const photo = rec ? rec.photo : up?.photo;
+  const photo = rec ? photoUrl(rec.photo) : up?.photo;
   const takenAt = rec ? rec.at : (up?.takenAt ?? "");
   const head = {
     photo,

@@ -158,7 +158,7 @@ export function SkeletonVisitMonths({ rows = 3, rail = true, groups }: { rows?: 
     <VStack gap="x6">
       {(groups ?? [rows, 2]).map((n, g) => (
         <VStack key={g}>
-          <HStack gap="x3" align="center" paddingX="spacingX.globalGutter" paddingBottom="x1">
+          <HStack gap="x3" align="center" paddingX="spacingX.globalGutter" paddingBottom="x1" style={{ minHeight: "calc(var(--seed-dimension-x4) + var(--seed-dimension-x0_5) + var(--seed-dimension-x1))", boxSizing: "border-box" }}>
             <Skeleton width="x16" height="x4" radius="8" />
             <div style={{ flexGrow: 1, height: "1px", background: "var(--seed-color-stroke-neutral-muted)" }} />
           </HStack>

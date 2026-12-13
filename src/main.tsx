@@ -12,6 +12,11 @@ import "./styles/intro.css";
 import App from "./App.tsx";
 import { setBeforeNavigate } from "./lib/router.tsx";
 import { preloadIcons } from "./lib/preload.ts";
+import { setupNativeBack } from "./lib/nativeBack.ts";
+import { setupNativeAuthReturn } from "./lib/auth/nativeAuth.ts";
+import { initNativeStore } from "./lib/nativeStore.ts";
+import { Capacitor } from "@capacitor/core";
+import { HomeBoot } from "./screens/home/index.tsx";
 
 // msw 워커: 개발·운영 모두 켠다. 데이터 층(기록을 어디에 두는가)은 mocks/browser.ts 의 initStore 가 주소로 정한다.
 //  - 개발 서버의 ?state= 는 시나리오(캡처·검수용), 운영 빌드는 ?state= 를 무시하고 항상 정상 흐름
@@ -30,11 +35,51 @@ async function enableMocking() {
   }
 }
 
-enableMocking().then(() => {
-  createRoot(document.getElementById("root")!).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
-  preloadIcons();
-});
+// 시작 준비(저장 되살림 · 사진 이전)가 끝날 때까지 빈 종이색 화면을 보이지 않는다 (design-rules 21-11 · ps-01)
+//  - 앱: 시작 화면(스플래시)을 유지하다가 첫 화면을 그린 뒤 숨긴다 (@capacitor/splash-screen · launchAutoHide: false). 10초가 지나도 못 숨기면 안전하게 숨긴다
+//  - 웹: 기록함으로 열리는 주소면 준비 중 첫 그림부터 home.loading 과 같은 뼈대(HomeBoot)를 그린다. 뼈대는 6-6 대로 200ms 뒤에 보인다
+const native = Capacitor.isNativePlatform();
+const rootEl = createRoot(document.getElementById("root")!);
+
+function hideSplash() {
+  if (!native) return;
+  void import("@capacitor/splash-screen").then((m) => m.SplashScreen.hide({ fadeOutDuration: 0 })).catch((e) => console.error("[splash]", e));
+}
+if (native) window.setTimeout(hideSplash, 10_000);
+
+function opensHome(): boolean {
+  const { pathname, search } = window.location;
+  const q = new URLSearchParams(search);
+  if (q.has("state") || q.get("demo") === "1") return false;
+  if (pathname === "/home") return true;
+  if (pathname !== "/" && pathname !== "") return false;
+  try {
+    return Boolean(window.localStorage.getItem("gl.records.v1"));
+  } catch {
+    return false;
+  }
+}
+
+let bootTimer = 0;
+if (!native && opensHome()) {
+  rootEl.render(<HomeBoot />);
+  bootTimer = window.setTimeout(() => document.documentElement.removeAttribute("data-skeleton-wait"), 200);
+}
+
+// 앱(Capacitor)에서만: 네이티브 저장소 거울을 먼저 맞춘 뒤(기록 읽기 전에) msw · 첫 렌더를 시작한다
+initNativeStore()
+  .catch((e) => console.error("[nativeStore]", e))
+  .then(enableMocking)
+  .then(() => {
+    window.clearTimeout(bootTimer);
+    rootEl.render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    );
+    preloadIcons();
+    void setupNativeBack();
+    void setupNativeAuthReturn();
+    // 첫 그림이 그려진 뒤 시작 화면을 걷는다
+    requestAnimationFrame(() => requestAnimationFrame(hideSplash));
+  });

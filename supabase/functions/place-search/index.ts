@@ -20,7 +20,7 @@
 // 새로 뜨면 0 으로 돌아간다). 정확한 전역 제한이 필요하면 표(table)나 외부 저장소를 써야 한다. 기기 표지(deviceId)는 앱이 만든 무작위 값이라
 // 마음먹으면 바꿀 수 있어서 IP 별 상한(기기 상한의 10배)을 함께 건다.
 
-const ALLOWED_ORIGINS = new Set(["https://refeat-xi.vercel.app", "http://localhost:5279"]);
+const ALLOWED_ORIGINS = new Set(["https://refeat-xi.vercel.app", "http://localhost:5279", "https://localhost"]);
 const KAKAO = "https://dapi.kakao.com/v2/local/search";
 const WINDOW_MS = 60_000;
 const DEVICE_LIMIT = 30;

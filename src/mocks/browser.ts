@@ -83,6 +83,12 @@ export function resolveLanding(devState: boolean): string | null {
 
 /** 워커를 켠다 — 개발·운영 모두 같은 워커 파일(public/mockServiceWorker.js) */
 export async function startMocking() {
+  // 실제 기록 모드(initStore 와 같은 판정)에서만: 사진 보관소를 열고 옛 기록의 사진 그림을 옮긴다 — 기록을 읽기 전에
+  const q = new URLSearchParams(window.location.search);
+  if (q.get("demo") !== "1" && !(import.meta.env.DEV && q.has("state")) && !hasDemoMark()) {
+    const { startPhotos } = await import("./data/photoMigrate.ts");
+    await startPhotos().catch((e) => console.error("[photoStore] 시작 실패", e));
+  }
   const { devState } = initStore();
   autoSyncHooks.onSent = () => refreshScreen(); // 자동 올리기가 올린 뒤 계정 상태(설정 요약 · 기록함 띠)를 다시 읽는다 (b3-04)
   await worker.start({

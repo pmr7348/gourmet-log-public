@@ -34,7 +34,7 @@
 //     bad-request    400  요청 모양이 틀림(사진이 너무 큼 포함)
 //     forbidden      403  허용하지 않은 주소(CORS)
 
-const ALLOWED_ORIGINS = new Set(["https://refeat-xi.vercel.app", "http://localhost:5279"]);
+const ALLOWED_ORIGINS = new Set(["https://refeat-xi.vercel.app", "http://localhost:5279", "https://localhost"]);
 const WINDOW_MS = 60_000;
 const DEVICE_LIMIT = 5; // 규칙 20-1: 한 기기 60초 5회
 const IP_LIMIT = DEVICE_LIMIT * 10;

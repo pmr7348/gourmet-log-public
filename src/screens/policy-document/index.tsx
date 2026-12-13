@@ -113,15 +113,18 @@ function Doc({ terms }: { terms: boolean }) {
 function ChangeSummary({ view }: { view: NonNullable<ReturnType<typeof pickDocumentNotice>> }) {
   const k = "screens.policy-document.notice";
   const { phase, notice } = view;
-  const items = [1, 2, 3].map((n) => t(`${k}.policy-change-item-${n}`));
+  // 건의 copyKey 접두어로 문구를 고르고, 항목은 content 에 있는 item-N 개수만큼 (21-6)
+  const p = `${k}.${notice.copyKey}-policy-change`;
+  const items: string[] = [];
+  for (let n = 1; tOpt(`${p}-item-${n}`) !== undefined; n++) items.push(t(`${p}-item-${n}`));
   return (
     <Callout.Root tone="neutral" className="policy-change-summary" data-testid="policy-change-summary" style={{ borderRadius: "var(--seed-radius-r3)" }}>
       <Callout.Content className="policy-change-summary__content">
         <Callout.Title className="copy" data-testid="policy-change-title">
-          {t(`${k}.policy-change-title`)}
+          {t(`${p}-title`)}
         </Callout.Title>
         <Callout.Description className="copy tnum policy-change-summary__lead" data-testid="policy-change-lead">
-          {t(`${k}.policy-change-lead-${phase}`, { date: dateShort(notice.effectiveDate) })}
+          {t(`${p}-lead-${phase}`, { date: dateShort(notice.effectiveDate) })}
         </Callout.Description>
         {items.map((it, i) => (
           <Callout.Description key={i} className="copy copy--pretty policy-change-summary__item" data-testid="policy-change-item">
@@ -129,8 +132,8 @@ function ChangeSummary({ view }: { view: NonNullable<ReturnType<typeof pickDocum
           </Callout.Description>
         ))}
         <div className="policy-change-summary__foot" data-testid="policy-change-footnote">
-          {phase === "before" ? <Callout.Description className="copy">{t(`${k}.policy-change-current-before`)}</Callout.Description> : null}
-          <Callout.Description className="copy">{t(`${k}.policy-change-request-${phase}`)}</Callout.Description>
+          {phase === "before" ? <Callout.Description className="copy">{t(`${p}-current-before`)}</Callout.Description> : null}
+          <Callout.Description className="copy">{t(`${p}-request-${phase}`)}</Callout.Description>
         </div>
       </Callout.Content>
     </Callout.Root>

@@ -26,3 +26,10 @@ supabase/.temp
 # QA 이전 → 이후 캡처 — 검수 캡처와 같이 내 컴퓨터에만 둔다
 design/qa/**/*.png
 design/04-build/checks/**/*.png
+
+# 안드로이드 앱(Capacitor) — 빌드 산출물은 android/.gitignore 가 다룬다. 여기는 서명 키·로컬 설정만
+*.jks
+*.keystore
+keystore.properties
+android/local.properties
+android/.idea

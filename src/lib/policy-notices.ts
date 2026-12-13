@@ -18,7 +18,11 @@ export type PolicyNotice = {
   copyKey: string;
 };
 
-export const NOTICES: PolicyNotice[] = [{ id: "privacy-2026-12", document: "privacy", effectiveDate: "2026-12-09", noticeDays: 7, copyKey: "privacy" }];
+// policy-2026-12-21 — 처리방침 · 이용약관 두 건 (같은 시행일). 옛 `privacy-2026-12` 는 끝난 건이라 뺐다 (21-7)
+export const NOTICES: PolicyNotice[] = [
+  { id: "privacy-2026-12-21", document: "privacy", effectiveDate: "2026-12-21", noticeDays: 7, copyKey: "privacy-2026-12-21" },
+  { id: "terms-2026-12-21", document: "terms", effectiveDate: "2026-12-21", noticeDays: 7, copyKey: "terms-2026-12-21" },
+];
 
 /** 시행일 뒤에도 보이는 날 수(포함) */
 export const NOTICE_AFTER_DAYS = 7;

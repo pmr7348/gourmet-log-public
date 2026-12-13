@@ -1808,3 +1808,194 @@
 - 검사 때문에 바꾼 값: 없음
 - 반송·질문: 없음
 - 게이트: tsc 0 · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · capture PASS 9/9 · 코드 해시 sha256:3426c8e96705c31e2c4f3f3b9b411fcf81b69d93e742410d6faf90bc64a6bc73 · 자체 확인(참고): home default · scrolled-down 두 폭 빈 바탕 0
+
+## 안드로이드 Capacitor 1·2단계 (플랫폼 포장 — 화면 디자인 변경 없음)
+- 설치: @capacitor/core · android · app 9.x (dependencies) · @capacitor/cli 9.x (dev) · appId com.refeat.app · appName 먹었지 · webDir dist
+- 새 파일: capacitor.config.ts · android/ (cap add) · src/lib/nativeBack.ts (네이티브일 때만 뒤로 가기 리스너) · android 쪽 refeat_colors.xml
+- 바뀐 파일: src/main.tsx(리스너 호출 2줄) · package.json(cap:sync · android:open) · .gitignore · .vercelignore · eslint.config.js(android/ 제외) · AndroidManifest(위치·카메라 권한) · styles.xml(windowBackground) · supabase 함수 2개 ALLOWED_ORIGINS 에 https://localhost (배포 안 함)
+- msw 워커: Capacitor 9 가 서비스 워커 요청을 로컬 서버로 넘기는 연결을 기본 켬(resolveServiceWorkerRequests 기본 true, Bridge.java) — MainActivity 수정 없음
+- 안전 영역: Capacitor 9 SystemBars 기본(native)이 옛 웹뷰는 패딩, 새 웹뷰(140+)는 env(safe-area-inset-*) 로 값을 줌 — 앱 CSS 는 그대로
+- 문구 요청: 없음 · 화면 CSS 변경: 없음
+- 게이트: tsc 0 · build 0 · lint 0 · lint-code-copy PASS · lint-tokens PASS · cap sync 성공 · capture 재실행 안 함(화면 변화 없음)
+- 첫 gradle 빌드 실패(XML 주석 안 두 하이픈 · refeat_colors.xml · styles.xml) → 주석 문구 수정 · assembleDebug BUILD SUCCESSFUL (APK android/app/build/outputs/apk/debug/app-debug.apk)
+- 안드로이드 상단 안전 영역(실기기 확인 뒤 수정): 온보딩 맨 윗줄(intro.css .onb-top)과 예시 띠(app.css .demo-banner · demo-on 높이 · topbar.css 예시 중 바)에 var(--seed-safe-area-top, 0px) 더함 — 웹은 값 0 이라 그대로. 증거: design/04-build/evidence/android/onboarding-1~3.png · home-after-skip.png · settings.png. capture PASS · 코드 해시 sha256:5d28d020…
+- 안드로이드 카카오 로그인(4단계): 앱은 맞춤 탭(@capacitor/browser)으로 수퍼베이스 → 카카오를 열고 돌아올 주소를 com.refeat.app://login 으로 둔다(AndroidManifest intent-filter · singleTask). appUrlOpen 이 오면 /login?code= 로 다시 열어 기존 처리를 탄다. 탭만 닫으면 1.5초 뒤 취소 상태. 코드: src/lib/auth/nativeAuth.ts · supabase.ts startLogin 의 네이티브 분기 · main.tsx. 웹 경로 코드는 그대로. 증거: evidence/android/deeplink-*.png · kakao-custom-tab-2.png · after-tab-close-2.png. 게이트: tsc · lint · build 통과 · lint-tokens · lint-code-copy PASS · capture PASS 해시 sha256:267cd547…
+
+## 라운드 · 2026-12-12 · 수정 — 앱용 문구 연결 (content.json `-app` 변형 키)
+- 화면: 변경 없음 · Custom 변경 없음 · 설치: 없음
+- 바뀐 파일: src/lib/content.ts 한 곳. `t()` · `tOpt()` 가 쓰는 `lookup()` 에서 앱이면 `${path}-app` 키를 먼저 보고 없으면 원래 키로 돌아간다. 앱 판정은 모듈 로드 때 한 번(`Capacitor.isNativePlatform()`). 개발 서버(`import.meta.env.DEV`)에서만 주소 `?platform=app` 으로 앱 문구를 미리 본다 — `platform` 은 기존 쿼리(state · fx · view · q · pin · doc · from · page · demo · account · at · visitId)와 겹치지 않고, 배포 빌드(dist)에는 이 분기가 남지 않는다(dist 에서 `get("platform")` 검색 0건).
+- 화면에서 `-app` 키를 직접 부르는 코드: 없음 (src/ 전체 검색) — 정리할 이중 처리 없음. 「이 브라우저에서는 위치를 쓸 수 없어요」류는 앱 키가 없어 원래 값으로 돌아간다.
+- 처리방침·약관 18개 값: 코드 변경 없음, 렌더만 확인(policy-document default · notice · terms 캡처가 바뀜 — 정상).
+- 검사 때문에 바꾼 값: 없음 · 반송·질문: 없음
+- 앱 문구 증거: design/04-build/evidence/app-copy/ (measure.json · 화면×크기 png, 390 · 360). 줄 수는 DOM Range 로 쟀다(measure.mjs 는 주소에 `?platform=app` 을 못 붙여 별도 스크립트). 사진 넣기 · 바꾸기 실패 안내(blocked 앱 문구)는 390 · 360 모두 3줄, 넘침 · 잘림 없음. 지도 위치 막힘 창은 `?state=` 로는 blocked 창이 안 떠서 브라우저 권한 거부를 흉내 내 열었다.
+- 에뮬레이터: cap:sync · installDebug 성공(exit 0), 앱 실행 · 설정 화면 스크린샷 evidence/android/settings-app-copy.png. 단 이 기기는 실제 로그인 상태(계정에 5건 보관)라 설정이 로그인 판이어서 「앱을 지우거나 앱 데이터를 지우면 함께 사라져요」(로그인 전 판)는 보이지 않음 — 로그아웃은 하지 않았다.
+- 웹 회귀: 같은 코드로 다시 찍어도 loading · map · 일부 겹침 캡처가 달라지는 잡음이 있다(HEAD 코드 vs 이 변경 vs 이 변경 재촬영 비교). 세 번 모두 같은 뜻의 차이만 따로 가렸다 — 이 변경으로 생긴 차이는 없음.
+- 게이트: tsc 0 · build 통과 · eslint 통과 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS 해시 sha256:f1745c30fce12d49cdf2b8ede4ba59d67f45786319f086214abfa8da954a96a6
+- 재작업: 0
+
+## 라운드 · 2026-12-12 · fix-list app-copy 1 (ac-02 · ac-01 · ac-03)
+- 화면: 변경은 앱 분기뿐 · Custom 변경 없음
+- 설치: @capacitor/filesystem@9.0.0 · @capacitor/share@9.0.2 (dependencies · cap sync 로 안드로이드에 연결됨). 새 권한 추가 없음(AndroidManifest 그대로 — 기존 FileProvider 의 cache-path 를 Share 플러그인이 씀)
+- 바뀐 파일: src/lib/shareImage.ts(`saveBlob` 추가 — 웹은 기존 `downloadBlob` 그대로, 앱은 Filesystem 으로 앱 캐시에 쓰고 Share 공유 창) · src/lib/exportRecords.ts(`saveBlob` 사용 · 공유 창 닫음이면 null) · src/ui/ResultToast.tsx(`exportWithToast`: null 이면 토스트 없이 false) · src/screens/place-detail/index.tsx(이미지로 저장 `saveBlob` · 닫음이면 토스트 없음 · 실패는 `share-save-failed-toast` 키가 생기면 그것을 보임, 아직 없으면 성공 토스트만 안 띄움) · src/screens/receipt/Camera.tsx(앱: 「휴대폰으로 찍기」 숨김 + 「사진에서 고르기」 주 버튼 · 앱 안내문은 문장마다 줄 나눔 `Sentences`) · src/lib/content.ts(`IS_APP` 내보냄 · 묶기 규칙 추가)
+- 안드로이드 빌드 설정(편집 범위 밖이지만 빌드에 필요해 한 곳만): android/build.gradle 끝에 `capacitor-filesystem` 의 Kotlin 도구 모음(JDK 21 고정)을 실행 중 JDK(이 PC 는 Android Studio JDK 25)로 맞추는 6줄. 안 하면 installDebug 가 "Java 21 not found"로 실패. 다른 PC 에 JDK 21 이 있으면 지워도 됨. capacitor.build.gradle · capacitor.settings.gradle 변경은 cap sync 가 자동 갱신.
+- 기기 확인(에뮬레이터 Medium_Phone_API_37.0 · 로그인 상태 유지, 로그아웃·데이터 삭제 없음)
+  - 고치기 전 코드: 설정 「기록 내보내기」 → 「내려받기 폴더에 저장했어요 (gourmet-log-export.json)」 성공 토스트가 떴지만 `adb shell ls /sdcard/Download` · `/sdcard/Documents` 모두 빈 목록 — 파일이 남지 않음. 같은 `downloadBlob` 을 쓰는 이미지로 저장도 같은 길(따로 재현은 안 함).
+  - 고친 뒤: 설정 내보내기 → 안드로이드 공유 창 「Sharing 1 file · gourmet-log-export.json」(Quick Share · Drive · Gmail) — design/04-build/evidence/android/export-share-sheet.png. place-detail(실제 기록 k-1116548501) 이미지로 저장 → 공유 창 「Sharing image」 — evidence/android/image-share-sheet.png. 공유 창을 뒤로 가기로 닫으면 토스트 없음(성공·실패 모두 안 뜸) 확인.
+  - 참고(범위 밖 발견): 공유 미리보기의 카드 그림이 거의 비어 보임(맨 위 「먹었지」와 맨 아래 작은 글자만). 식당 이름·방문 수 글자가 안 보임 — 사진 없는 기록일 때 글자색이 바탕과 같거나 큰 글자가 안 그려지는 것으로 의심. 이번 항목 밖이라 고치지 않음 — 확인 필요.
+- ac-01 확인: ① 앱에서 `camera-unavailable-unsupported`(why=unsupported)는 `cameraSupported()`(mediaDevices · secure context)가 앱 WebView 에서 참이라 거의 생기지 않음(에뮬레이터에서 mediaDevices=true · isSecureContext=true). 앱에서 생기는 쪽은 권한을 막은 `camera-unavailable`(blocked). ② 그 화면 「휴대폰으로 찍기」 = `pickFiles(false, capture=true)` 파일 입력 capture. 에뮬레이터에서 누르면 카메라 권한 묻기 → 허용해도 카메라가 아니라 **사진 고르기 창(Photopicker)** 이 뜸. 원인: Capacitor `showImageCapturePicker` 가 `resolveActivity(IMAGE_CAPTURE)` 로 카메라 앱을 찾는데 안드로이드 11+ 은 AndroidManifest `<queries>` 없이는 null → 사진 고르기로 대체. 즉 앱에서는 동작하지 않음(안내 「사진에서 골라 주세요」와는 맞지만 버튼 이름 「휴대폰으로 찍기」가 거짓). → 앱에서 버튼 숨김 · 「사진에서 고르기」 brandSolid 하나(no-device 와 같은 짜임). 웹은 그대로. (찍는 길을 되살리려면 AndroidManifest 에 `<queries>` 의 IMAGE_CAPTURE 인텐트 한 줄이 필요 — 사용자 판단 사항으로 남김)
+- ac-03·04·11·12 묶기(src/lib/content.ts): 화살표 앞뒤 공백을 줄바꿈 없는 공백으로(자리표시 `{…}` 에 붙은 화살표는 제외 — `steps.line-format` 보호) · 쓸/수/없어요 짝 · 「만 14세」 · 「때만 써요」 짝. 영수증 앱 안내는 `Sentences` 로 문장 단위(앱만). 문구 값은 그대로.
+- 웹 회귀(변경 전 캡처 453장 ↔ 이번 캡처, 파일 해시 비교): 달라진 74장 중 이번 변경 때문인 것: settings 계열 34장(settings--default · signed-in · account-deleted · policy-notice · 확인 창들 · login 시트 뒤 설정) — 권한 줄 「근처에서 가본 곳을 찾을 때만 써요」가 「찾을 때만 / 써요」→「찾을 / 때만 써요」로 줄 바뀜(약 30px 한 줄 · 다른 곳 같음) · policy-document default · notice · terms 5장(「설정 → 앱 → 먹었지 → 권한에서」 · 「만 14세」 줄 바뀜). 나머지(loading 계열 · map · login · register-confirm 작은 점 · 겹침 애니메이션 · edit-saved-toast)는 같은 코드로 다시 찍어도 달라지는 잡음(앞 라운드 기록과 같음) — 영역 비교로 글자 줄 변화 없음 확인(register-confirm 32×20px · photo-replace-sheet 72×8px · edit-saved-toast 상단 시각).
+- 앱 문구 증거 갱신: design/04-build/evidence/app-copy/ (390 · 360 · measure.json) — 줄 수 변화 없음(경로 줄 「휴대폰 설정 → 앱 → 먹었지 → 권한에서」 화살표 줄끝 0 — receipt--camera-unavailable@mobile-min.png · settings--location-blocked@mobile-min.png). 영수증 blocked 앱 화면은 3줄(문장 단위) + 「사진에서 고르기」 단일 버튼.
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문:
+  - ux-writer (ac-02 앱 성공 토스트 — 새 동작: 앱은 안드로이드 공유 창으로 파일을 보냄. 「저장했어요」가 아니라 보냈다/공유 창에서 고른 곳으로 가는 동작. 공유 창을 닫으면 토스트 없음):
+    - `common.toast.exported-app` (설정·홈 오류·저장 막힘·기록 내보내기 링크 전부 — 지금 「내려받기 폴더에 저장했어요 ({file})」 · `{file}` 자리 있음. `-app` 우선 조회가 이미 있어 키만 생기면 바뀜)
+    - `screens.place-detail.share-fallback.share-saved-toast-app` (이미지로 저장 — 지금 「이미지를 저장했어요」)
+    - 새 키(실패 안내, 지금은 코드가 있으면 보여 줌): `screens.place-detail.share-fallback.share-save-failed-toast` (이미지로 저장 실패 — 웹·앱 공통). 내보내기 실패는 기존 `common.toast.export-failed` 가 이미 있음 — 앱 값이 필요하면 `common.toast.export-failed-app`
+    - 참고: fix-list 가 지적한 home.error.export-now-toast 등은 모두 `exportWithToast` 한 곳 → 위 `common.toast.exported-app` 하나로 해결(키 이름이 화면별이 아님)
+  - ux-writer (ac-01): 앱 영수증 `camera-unavailable-note-app`(blocked)은 「…허용하면 여기서 바로 찍을 수 있어요」지만 앱에서 이 화면에 찍기 버튼이 없음(숨김). 앱 값을 「…허용한 뒤 다시 열어 주세요」류로 정하거나(문구 판단) 찍는 길을 살리려면 매니페스트 `<queries>` 결정이 먼저 — 위 ac-01 확인 참조. `camera-unavailable-unsupported-app` 은 앱에서 거의 안 뜸.
+  - rules-builder/사용자: AndroidManifest `<queries>` IMAGE_CAPTURE 추가 여부(권한 아님 · 한 줄)
+- 자체 확인(참고): 공유 창 두 장 스크린샷 · 앱 문구 캡처 두 장을 눈으로 봄
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS · lint-tokens PASS 7/7 · check-coverage PASS 8/8 · capture PASS 9/9 · 코드 해시 sha256:7c04edff42bbff7d117336c85eedc1e7fd281d2442027cad7d6cfa81526de629
+- 재작업: 1 (첫 gradle 빌드가 JDK 21 없음으로 실패 → android/build.gradle 6줄)
+
+## 라운드 · 2026-12-12 · 수정 — app-copy 1 마무리 (새 문구 연결 · 공유 카드 글자 크기)
+- 화면: 변경 없음 · Custom 변경 없음 · 설치: 없음
+- 새 문구 연결: 코드 변경 없이 읽힘 확인. `common.toast.exported-app` 은 `lookup()` 의 `-app` 우선 조회로, `share-saved-toast-app` 도 같은 길(앱은 `t()` 가 `-app` 먼저), `share-save-failed-toast` 는 place-detail `saveImage` 의 `tOpt(...)` 가 키 생기면 보임(이제 키가 있어 실패 시 토스트가 뜸). 기기에서 내보내기 토스트 「고른 곳으로 보냈어요 (gourmet-log-export.json)」 확인(Drive 열기 뒤 취소하고 돌아옴 — 안드로이드 공유 플러그인은 대상을 골랐는지만 알 수 있고 그 뒤 성공 여부는 모름). 공유 창을 뒤로 가기로 닫으면 내보내기 · 이미지 모두 토스트 없음 확인. 실패 토스트는 기기에서 일부러 실패시키지 못해 코드 경로로만 확인.
+- 공유 카드 거의 빈 문제 — 원인: `renderShareCard` 가 글자 크기를 `parseFloat(getComputedStyle(root).getPropertyValue("--seed-font-size-tN"))` 로 읽는데, SEED 의 이 변수는 `clamp(calc(…) , calc(.875rem * 1), …)` 식이라 숫자가 아니라 NaN. `ctx.font` 가 무효 값이라 기본 10px 로 남고, `y -= sizeOf(..)` 가 NaN 이 되어 그 아래 줄(방문 수·식당·메뉴)이 아예 안 그려짐. **앱만의 문제가 아니라 웹(개발 서버)에서 만든 png 도 똑같이 비어 있었다**(evidence/share-card/web-before.png). 글꼴 미로딩·글자색 문제는 아님.
+- 고친 방법(src/lib/shareImage.ts): 보이지 않는 span 에 `font-size: var(--seed-font-size-tN)` 을 걸고 브라우저가 계산한 px 를 읽는 `sizeOf`(허용 토큰 t3·t4·t5·t8·t12 를 고정 표로 — 직접 크기 없음), 그림 그리기 전 `document.fonts.ready` 대기. 문구·좌표·색 로직은 그대로. 웹 카드는 의도한 모양으로 바뀜(**요청의 「웹 결과 그대로」는 불가 — 이전 웹 그림이 깨져 있었음**): evidence/share-card/web-before.png → web-after.png.
+- 기기 확인: place-detail 이미지로 저장 → 공유 창 미리보기에 「먹었지 · 1번 갔어요 · 식당 이름 · 메뉴 · 마지막 방문/평가」 모두 보임 — evidence/android/image-share-sheet.png. 앱에서 만든 png 를 `run-as` 로 꺼냄 — evidence/android/share-card-app.png. 내보내기 토스트 — evidence/android/export-sent-toast.png.
+- 검사 때문에 바꾼 값: shareImage.ts `var(--seed-font-size-${token})` → 고정 표(`FONT_TOKEN`) · lint-tokens 가 `var(--seed-font-size-)` 를 토큰 목록에 없다고 FAIL(shareImage.ts:28) → 통과. 설계 값은 그대로.
+- 웹 회귀: 달라진 캡처 중 이번 코드(shareImage.ts) 때문인 것 없음 — 이 코드는 버튼을 눌러야만 실행되고 place-detail 캡처(share-card · share-fallback) 파일은 안 바뀜. 달라진 것은 loading 계열 · map · 겹침 잡음(앞 라운드와 같음)과 content.json 값 변경분(policy-document default · notice, register-confirm locate-denied, settings 로그아웃 경고 등).
+- 앱 문구 증거: design/04-build/evidence/app-copy/ 다시 만듦(390 · 360 · measure.json · `?platform=app`). 영수증 camera-unavailable(blocked) 앱 화면 포함.
+- 반송·질문: 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS · lint-tokens PASS(첫 실행 FAIL 1회 → 위 수정) · check-coverage PASS · capture PASS 9/9 · 코드 해시 sha256:b22ba6de0eabeec84135ee7f1dd6846c1e31ff5e502a58e404ff803381a78c9b
+- 재작업: 1
+
+## 라운드 · 2026-12-12 · fix-list app-copy 2 (ac-13 · ac-15 · ac-16)
+- 화면: 변경 없음 · Custom 변경 없음 · 설치: 없음 · fix-list: ac-13 → 수정 · ac-15 → 수정 · ac-16 → 수정 (ac-14 는 ux-writer 몫 — 이번 배정에서 코드 변경 없음)
+- ac-13: place-detail 시트 「공유하기」(`send`) — 앱(IS_APP)이면 대체 화면을 거치지 않고 `saveBlob`(Capacitor Share)로 바로 공유 창. 보냄 → 시트 닫고 `share-fallback.share-saved-toast`(앱 값 우선) · 공유 창만 닫음 → 시트 그대로 · 공유 창을 못 연 경우(오류)만 대체 화면. 웹 흐름 그대로. 같은 길 「이미지로 저장」(`saveImage`)은 이 항목에 없어 손대지 않음(앱에서도 공유 창을 연다).
+- 기기 확인(Medium_Phone_API_37.0 · 로그인 유지): 홈 → 미식 지도 → 핀 → 식당 상세 보기 → 「한 장으로 공유하기」 → 시트 「공유하기」 → 바로 기기 공유 창(Sharing image · 카드 미리보기 · Quick Share · Drive · Gmail) — evidence/android/share-direct-sheet.png. 공유 창은 뒤로가기로 닫음.
+- ac-15 (src/lib/shareImage.ts): ① 원인 — 앱 body 에는 글꼴이 걸려 있지 않아(`getComputedStyle(body).fontFamily` = "Times New Roman") 그림 글꼴이 명조꼴 → SEED 글꼴 토큰 `--seed-font-family` 를 읽고 `document.fonts.load` 로 쓰는 글꼴 불러옴 ② 왼쪽 위 글자 「먹었지」 → 화면 카드와 같은 로고(`/assets/2d-graphic/logo/lockup-a.svg` · 기존 프로젝트 에셋)를 같은 띠(위·왼쪽 x4 · 안쪽 x1 x2 · 모서리 r2 · 높이 x6)로 그림(로고를 못 불러오면 글자로). 화면 카드에는 도장 SealStamp 가 없고(식당 단위 카드) 지적의 「도장 표시」는 이 로고 표식으로 봄 ③ 숫자와 단위 간격 16px → 0(화면 카드 gap 0) ④ 안쪽 여백 72 → x5(화면 카드와 같게).
+- 증거: evidence/share-card/web-after.png(갱신) · evidence/share-card/web-screen-card.png(같은 데이터의 화면 카드) · evidence/android/share-card-app.png(run-as 로 꺼낸 앱 그림 갱신 · 1080×1350). 그림 수치는 measure 대상이 아님(자체 확인 · 참고).
+- ac-16 (src/lib/content.ts 묶기): ① BIND_WORDS 앞 조건에 여는 괄호·대괄호·따옴표 허용 → 「(이\u00A0브라우저나」 ② BIND_PAIRS 에 「휴대폰 설정」 · 「볼 수」 추가. 렌더 결과 확인: 1절 「(이_브라우저나」 · 9절 「볼_수 있습니다」 · 7절 「휴대폰_설정_→_앱」.
+- 같은 원인: ac-15 → 글꼴 읽는 곳이 shareImage.ts 한 곳(Grep: `fontFamily`) · 없음 / ac-16 → 묶기 정규식 한 곳이라 전 화면 문구에 적용됨(목록: 괄호 뒤 짧은 낱말 · 「휴대폰 설정」 · 「볼 수」가 든 키 — onboarding · home.logged-out* · register-confirm.locate-denied · receipt.camera-dismissed · settings · map · login · policy-document)
+- 검사 때문에 바꾼 값: content.ts:36 `‘“'"` 리터럴 → `\u2018\u201C\x27\x22` (lint-code-copy 가 한글 오검출 · 줄 36) · shareImage.ts `16px`(글꼴 불러오기용) → `sizeOf("t4")px` (lint-tokens 크기 직접값 · shareImage.ts:95). 설계 값 그대로.
+- 앱 문구 증거: design/04-build/evidence/app-copy/ 다시 만듦(?platform=app · 390 · 360 · measure.json · 토스트 · share-fallback 포함 28장). 줄 수: share-fallback 2 · 내보내기 토스트 2 · photo-replace-failed-blocked-app 5(문구가 길어짐 — ux-writer 값, 넘침 없음).
+- 웹 회귀: 캡처 파일은 git 추적 밖이라 전후 픽셀 비교 불가. 코드상 이번 변경이 닿는 것은 묶기 규칙(위 같은 원인 목록)뿐이고 shareImage.ts 는 버튼을 눌러야만 실행되어 캡처에 영향 없음. content.json 값 변경분(ux-writer)과 구분해 감사가 확인.
+- 반송·질문: 없음. 참고: check-coverage 는 G3 산출물 변경(content.json 기존 값 변경 10개 — ux-writer) 때문에 FAIL — 다시 /approve G3 필요(내 변경 아님).
+- 자체 확인(참고): 웹 그림 · 앱 그림 · 공유 창 스크린샷을 눈으로 봄
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS(첫 실행 FAIL 1회 → 위 수정) · lint-tokens PASS(FAIL 1회 → 위 수정) · check-coverage FAIL(7/8 · G3 해시) · capture PASS 9/9 (452장) · 코드 해시 sha256:c8823d1fdd4090824d092f8acc51b20714feab8e501c28c316508b15eb495db4
+- 재작업: 1
+
+## 라운드 · 2026-12-12 · 수정 — 출시 전 정리 (앱 아이콘 · 시작 화면 · ac-16 · ac-17 · qb-05)
+- 화면: 변경 없음 · Custom 0개 추가
+- 설치: 없음 (아이콘 그림은 node_modules 의 playwright 로 scratchpad 스크립트에서 렌더 — sharp 없음, devDependency 추가 안 함)
+- 앱 아이콘: mark-a.svg 도형 그대로. 적응형 = 배경 단색 #B93901(values/ic_launcher_background.xml) + 전경 벡터(drawable-v24/ic_launcher_foreground.xml · 그릇·김·체크만, 108dp 중 마크 64좌표를 1.1배 → 44dp, 안전 영역 66dp 안) + monochrome 같은 전경. mipmap-anydpi-v26 ic_launcher · ic_launcher_round 가 @drawable 전경을 가리킴. 레거시 mipmap-*dpi ic_launcher(둥근 사각) · ic_launcher_round(원) 48/72/96/144/192, ic_launcher_foreground 108/162/216/324/432 png 갱신. 옛 기본 drawable/ic_launcher_background.xml 삭제. 스토어용 evidence/android/store-icon-512.png (꽉 찬 #B93901).
+- 시작 화면: drawable/splash.xml(종이색 + 가운데 마크) · drawable/splash_icon.xml(mark-a 전체 벡터, 108 캔버스에 52) 로 기본 splash.png 10개(drawable · port · land) 삭제·대체. styles.xml AppTheme.NoActionBarLaunch 에 windowSplashScreenBackground=@color/refeat_paper · AnimatedIcon=splash_icon · postSplashScreenTheme=AppTheme.NoActionBar.
+- 기기 확인(Medium_Phone_API_37.0): cap:sync · installDebug 성공, 로그인 유지. evidence/android/launcher-icon.png · splash.png · after-splash-home.png
+- ac-16: src/lib/content.ts — 경로 화살표는 앞만 묶음(「휴대폰 설정 →」, 뒤는 일반 공백) · 따옴표 ‘…’ 안 공백 묶음 + 닫는 따옴표 뒤 한글에 WORD JOINER(조사 줄머리 방지)
+- ac-17: BIND_PAIRS 에 「마쳐 주세요」
+- qb-05: src/ui/States.tsx SkeletonVisitMonths 월 머리 줄 높이 20 → 22. 증거: evidence/qb05-skeleton-month-head--after.txt (줄 높이 22 · 다음 줄 윗선 229 / 221 = 실제 첫 카드). measure.mjs 는 이 줄을 잡을 선택자가 없어 playwright 직접 측정.
+- qb-02: home/index.tsx NeedsBand aria-label 제거(보이는 글을 그대로 읽음 · ux-writer 협의)
+- 웹 줄꺾임 영향 후보(캡처 png 는 git 미추적이라 전후 대조 불가 — 문구 값으로 추림): onboarding.default/page-2 · register-confirm.locate-denied · receipt.camera-dismissed · place-detail.default/share-fallback · settings.default/signed-in/account-deleted · map.default · policy-document.default/terms · common.steps.line-format · home loading/kept-only(뼈대)
+- 앱 문구 증거: evidence/app-copy/measure.json 다시 씀 — 가장 안쪽 글 요소만 측정(사진 영역 잡는 오류 수정), photo-replace-failed 390 · 360 모두 3줄
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS(첫 시도 content.ts "$1" 통화 오탐 FAIL → 콜백으로 바꿔 통과) · lint-tokens PASS · check-coverage PASS · capture PASS · 코드 해시 sha256:a41394392d1a9c1deba966c062d880a4890249efffaf262c53c7f8f8ab7e5052 · 452장
+- 재작업: 1
+
+## 라운드 minor-cleanup · 2026-12-12 · 작은 문제 정리 (rs-01 · rs-02 · rs-03 · rs-04 · qb-03)
+- 화면: 변경 3개 (place-detail · home · 문구 헬퍼) · 화면×필수 상태 126칸 변동 없음 · Custom 0개
+- 설치: 없음
+- rs-01: 수정 — place-detail 대체 화면 주 버튼 아이콘 `IS_APP ? svgs.share : svgs.download` (앱 갈래 공유 아이콘, 웹 그대로). 증거 evidence/minor-cleanup/share-fallback-icon.json (웹 download 경로 / 앱 share 경로 · 앱 버튼 이름 「공유 창 다시 열기」)
+- rs-02: 코드 변경 없음 — saveImage 실패 토스트가 tOpt(`…share-save-failed-toast`) 라 content.ts lookup 이 앱에서 `-app` 키를 먼저 찾음. 키 없으면 default 값, 둘 다 없으면 토스트 생략. ux-writer 가 `share-fallback.share-save-failed-toast-app` 추가함 → 자동으로 쓰임
+- rs-03: 수정 — BIND_PAIRS 에 `(프로필) (?=사진)` 추가 (처음엔 「사진」 뒤 경계를 요구해 「사진·이메일」에 안 걸려 고침)
+- rs-04: 수정 — `(쓸) (?=수 없어요…)` → `(쓸) (?=수…)` (「볼 수」와 같은 방식)
+- qb-03: 수정 — home HeadButton 감싸개 span 의 aria-disabled 제거 (안쪽 button 그대로). CSS 는 `.head-btn[aria-disabled]` 만 쓰므로 영향 없음
+- 증거: evidence/minor-cleanup/policy-linebreaks-r1.json (프로필 묶기 전) · policy-linebreaks-after.json (뒤) — 390·360 에서 줄 수·줄 끝 낱말. 개인정보 1절 「프로필」이 줄 끝에 남던 것이 사라짐(390 · 360). 새 어색한 꺾임: 약관 「이어서 쓸 수 / 있게」(390) · 처리방침 10절 「읽고 쓸 수 / 있게」(390) — 「수」가 짝 「있게」와 갈림(경미). 3절 「이용할 수 / 없는」은 390 에선 한 줄 안, 360 에선 여전히 갈림(이번 범위 밖 · 「이용할」 묶기는 안 했음)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음 (참고: check-coverage 는 G3 산출물 변경(design-rules · seed-map · content.json 키 추가)으로 재승인 대기)
+- 자체 확인(참고): 앱 갈래는 개발 서버 `?platform=app` 에서 확인
+- 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage 아래 보고 · capture 아래 보고
+- 재작업: 1 (프로필 묶기 정규식)
+- 최종 게이트(minor-cleanup): capture PASS · 452장 · 코드 해시 sha256:96b5f217e39eea90343928c790903dcadfbff4f7addcd396f6eaf66d48fe5899 · check-coverage FAIL(7/8 — 항목: G3 승인 뒤 산출물 변경(design-rules.md · seed-map.json 내용 변경 · content.json 키 추가만 1개) → `/approve G3` 재승인 필요 · 나머지 7개 통과)
+
+## 라운드 storage-native · 2026-12-12 · 앱 저장 보강 (코드 작업 · 화면 · 문구 변화 없음)
+- 화면: 변경 0 · 화면×필수 상태 126칸 변동 없음 · Custom 0개
+- 설치: @capacitor/preferences@9.0.2 (+ npx cap sync · android/ 변경 2파일)
+- 설계: src/lib/nativeStore.ts 신설 — 앱(Capacitor.isNativePlatform)에서만 Storage.prototype 의 setItem · removeItem · clear 를 감싸 localStorage 쓰기가 성공했을 때 Preferences(SharedPreferences)에 즉시 거울 기록. 키별 호출부(db · vault · supabase 기본 저장소 · 최근 검색어 등)를 고치지 않아 한 곳에서 전부(기록 · 계정 슬롯 · 세션 · sb-… 로그인 토큰)를 덮는다. 읽기는 그대로 동기(localStorage). 쓰기 예외(QuotaExceeded 등)는 원래대로 호출자에게 가므로 db 의 full · blocked 판정 의미 유지.
+- 정본 기준: 처음 한 번(마커 gl.native.migrated.v1 없음)은 localStorage → Preferences 로 옮김(기존 카카오 세션 유지). 그 뒤에는 Preferences 가 정본 — 시작 때 다르거나 빠진 값은 되살리고, Preferences 에 없는 localStorage 키는 지운다(지운 로그인 · 기록이 되살아나지 않게). 첫 렌더 · msw 전에 await(main.tsx).
+- 수퍼베이스 세션: storage 옵션을 따로 주지 않음 — 기본 localStorage 쓰기가 위 거울에 걸리므로 같은 효과 · 이전도 키 통째 복사(결정 이유: 옵션 교체는 이전 시 세션 키 형식 불일치 위험).
+- 백그라운드: visibilitychange(hidden) · pagehide · @capacitor/app pause · appStateChange(비활성) 때 localStorage 전체를 Preferences 로 한 번 더 흘려 씀.
+- 사진: 코드에 IndexedDB 사용 없음(grep) — 사진 파일은 이 저장소 층에 없고(예시 경로·표시 필드뿐), localStorage 에 들어가는 것은 거울에 같이 간다.
+- 바꾼 파일: src/lib/nativeStore.ts(신설) · src/main.tsx(initNativeStore 먼저 await) · package.json · package-lock.json · android/app/capacitor.build.gradle · android/capacitor.settings.gradle(둘 다 cap sync 가 쓴 플러그인 등록 줄)
+- 증거(evidence/storage-native/): before-old.json (옛 앱 · 시험 키 쓴 뒤 강제 종료 6/6 사라짐 · 1.7초 뒤 종료도 사라짐) · after-new.json (새 앱 · 쓴 직후 강제 종료 5/6 사라짐) · delay-series.txt (쓴 뒤 0ms 사라짐 · 150 · 400 · 1000ms 종료 모두 남음 · localStorage · Preferences 둘 다) · after-new-300ms.json (300ms 뒤 종료 5/5 남음) · remove-and-login-after-restart.txt (지운 키 재시작 뒤에도 없음 · 로그인 세션 유지) · restore-from-preferences.txt (localStorage 쪽이 지워져도 재시작 때 Preferences 에서 되살림) · after-restart-login-kept.png (재시작 뒤 홈 · 로그인 계정 기록 5건 그대로)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 시험은 시험 키(gl.test.*)로 한 것 — 기록 저장 경로(db.save)를 거치는 실제 저장은 만들지 않음(실제 계정 기록 보호). 시험 키는 모두 지움. pm clear · 로그아웃 · 삭제 안 함.
+- 게이트: tsc 0 · build 0 · eslint(변경 파일) 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS(8/8) · capture PASS(452장 · 코드 해시 sha256:47a66f26a558ef1c63b65342ac35ef7a0b1aa863a50a8eaa1b4581ea437040f6)
+- 재작업: 0
+
+## 라운드 release-build · 2026-12-12 · 안드로이드 출시용 서명 빌드
+- 화면: 변경 없음 (src · content.json · 설계 파일 미수정) · Custom 0개 구현
+- 설치: 없음 (새 AVD Refeat_Release_API_37 생성 · 시험용 에뮬레이터, 끝나고 종료 · 삭제 안 함)
+- 업로드 키: (내 컴퓨터 · 저장소 밖 폴더) (저장소 밖 · alias upload · RSA 2048 · PKCS12 · 유효 2054-04-29까지 · DN CN=Refeat, O=Refeat, C=KR)
+  - SHA-1 E3:10:22:05:B6:5C:ED:04:93:C6:C5:87:28:32:25:F7:94:07:72:78
+  - SHA-256 57:93:83:7A:75:69:64:DB:65:DE:F4:ED:33:CB:5F:58:63:A5:86:CB:E4:1C:21:0A:A3:13:06:9D:31:77:AE:C1
+  - keystore.properties 는 같은 폴더 · 경로는 ~/.gradle/gradle.properties 의 REFEAT_UPLOAD_PROPS (저장소 밖)
+- 바꾼 파일: android/app/build.gradle (signingConfigs.release · buildTypes.release 연결 — REFEAT_UPLOAD_PROPS 가 없거나 파일이 없으면 서명 없이 진행). proguard-rules.pro 는 보강 불필요(아래)
+- 산출물: android/app/build/outputs/bundle/release/app-release.aab 3,289,115 B · apk/release/app-release.apk 2,738,459 B · apksigner verify 서명자 SHA-1 이 업로드 키와 일치 · jarsigner -verify (aab) jar verified
+- R8: app · browser · filesystem · share · preferences 5개 플러그인이 release 에서 등록됨(window.Capacitor.Plugins) · 지도 · 검색 · 내보내기 · 카카오 열기 · 저장 · 거울 저장 동작 확인
+- 기기 확인(새 AVD · 증거 design/04-build/evidence/release-build/): 1 시작→온보딩→홈 OK · 2 로그인 없이 저장→재시작 뒤 남음 OK · 3 지도(카카오 타일)·장소 검색 OK · 4 내보내기 공유 창 OK · 5 카카오 로그인 페이지(크롬 맞춤 탭 accounts.kakao.com)까지 열림 OK (입력 안 함) · 6 성능은 perf-storage.json · perf-device.json
+- 성능 확인용으로만 webContentsDebuggingEnabled 를 켠 임시 APK 를 새 AVD 에만 설치. capacitor.config.ts 는 되돌렸고 최종 aab/apk 는 다시 sync · 빌드함(assets 에 플래그 없음 확인)
+- 검사 때문에 바꾼 값: 없음 · 반송·질문: 없음
+- 자체 확인(참고): 스크린샷으로 화면 확인(증거 png)
+- 게이트: lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · tsc/build/capture 는 웹 코드 변경이 없어 생략(cap:sync 안의 npm run build 는 성공) · 코드 해시 captures/index.json sha256:47a66f26… 그대로
+- 재작업: 0
+
+## 라운드 photo-store · 2026-12-12 · 사진을 기록에서 분리해 기기 파일로 저장
+- 화면: 변경 없음 (화면 · 문구 · 설계 파일 미수정) · Custom 0개 구현 · 새 문구 필요 없었음
+- 설치: 없음 (@capacitor/filesystem 은 이미 설치돼 있음)
+- 문제: 사진 data URL(약 5만 자)이 기록 묶음 한 키에 들어가 localStorage 한도(약 524만 자)로 70~100건에서 저장이 막힘 (evidence/release-build/perf-storage.json)
+- 설계 요지
+  - 사진 보관 인터페이스 `src/lib/photoStore.ts` (PhotoBackend): 앱 = Directory.Data/photos/{id}.jpg · 웹 = IndexedDB(gl-photos). 기록에는 `photo: "ph:{id}"` · `photoPrev: "ph:{id}"` 참조만 둔다
+  - 읽는 쪽은 안 바꿨다: msw 응답을 만드는 자리(toView · placeView · 후보 · 알림 · 되살리기)에서 `photoUrl(ref)` 로 주소를 바꿔 내려 준다. 앱은 `Capacitor.convertFileSrc`(시작 때 목록을 읽어 동기), 웹은 시작 때 만든 object URL 표(동기) → 화면은 여전히 동기 주소를 받아 사진 칸 모양 · 깜빡임이 그대로
+  - 쓰기: 실제 기록 모드의 `POST /api/visits/:id/photo` · 새 방문 · 사진첩 정리 3곳이 `keepPhotoFile` 로 보관소에 쓰고 **다시 읽어 확인한 뒤에만** 참조를 적는다. 공간 부족(ENOSPC · QuotaExceeded)은 기존 507 → 「사진 넣기 실패 full」, 그 밖은 예전 방식(기록 안 그림)으로 두어 기존 blocked 판정 길을 그대로 탄다. 예시 · 캡처 모드는 그대로(예시 사진 주소)
+  - 옛 기록 이전 `src/mocks/data/photoMigrate.ts`: 시작 때 기록을 읽기 전에 모든 묶음(로그인 전 · 계정별)의 data URL 사진 · 이전 사진을 보관소로 옮기고, 확인된 것만 참조로 바꿔 24장마다 묶음을 다시 쓴다. 이미 옮긴 건 건드리지 않아 몇 번 돌려도 같고 중간에 끊겨도 남은 것을 다음 시작에 이어 한다
+  - 고아 파일 정리: 「어떤 묶음도 가리키지 않는 파일」을 지우는 한 길(`collectGarbage`). 시작 때 즉시, 저장 · 묶음 지우기 뒤에는 3초 뒤 한 번 보고 연달아 고아일 때만(25초 뒤) 지운다(되돌리기 토스트가 같은 참조를 되살릴 수 있어서). 기록 삭제 · 사진 빼기 · 바꾸기 · 전체 지우기 · 이 기기에서 지우기 · 합치기가 모두 이 길로 정리된다. 저장소를 못 읽으면 아무것도 지우지 않는다
+  - 서버 경계: contentHash · toRemote · merge 는 손대지 않았다(hasPhoto 만 읽고 photo 문자열은 지문에 안 섞임). 서버로 사진 원본 안 올림. 내보내기(photo: undefined)와 공유 카드(주소로 그림)는 결과 동일
+  - 나중에 서버 저장(수퍼베이스 스토리지)을 끼우는 법: PhotoBackend(init · put · remove · url · list)를 구현한 serverBackend 를 만들어 photoStore.ts 의 `pickBackend()` 가 돌려주게 한다(url 은 서명 주소를 init · put 때 미리 받아 둔 표에서 동기로). 기록의 참조 · 이전 · 정리 · 서버 지문 쪽은 그대로. 기기 파일 → 서버 옮기기는 photoMigrate 와 같은 모양(확인 뒤 교체)
+- 바꾼 파일: src/lib/photoStore.ts(신규) · src/mocks/data/photoMigrate.ts(신규) · src/mocks/data/db.ts · src/mocks/handlers.ts · src/mocks/realPlaces.ts · src/mocks/browser.ts
+- 검사 때문에 바꾼 값: 없음 (tsc 에러 1건은 내 코드 문법 수정 — erasableSyntaxOnly 로 생성자 매개변수 속성 → 필드로)
+- 반송·질문: 없음
+- 웹 확인(개발 서버 real 모드, 로그인 없이 · evidence/photo-store/web-test.json · web-gc.json): 사진 기록 120건 저장 실패 0 · 1건 평균 16.6ms · 기록 묶음 46,824자(이전 방식이면 약 700만 자) · 새로고침 뒤 120건 모두 사진 로딩 · 옛 형식 60건(399만 자) 이전 → 묶음 11,928자 · data URL 0 · 참조 66(이전 사진 6 포함) · 60장 로딩 · 보관소의 고아 120개는 시작 정리로 삭제 · 삭제/빼기/바꾸기/전체 지우기 뒤 파일 수가 참조 수와 같아짐(7→5→0)
+- 앱 확인(새 AVD Refeat_Release_API_37 · release 서명 · 기존 Medium_Phone AVD 는 읽기만): 옛 형식 60건(329만 자) 심은 뒤 새 빌드 덮어 설치 → 이전 완료(묶음 13,188자 · 파일 66 · 60장 https://localhost/_capacitor_file_ 로 로딩 · Preferences 거울도 13,188자 data URL 0) · 150건까지 저장 실패 0(디스크 사진 156장 5.8MB · 묶음 60,016자) · 저장 1건(방문 만들기+사진) 약 100~150ms · 거울 쓰기(await) 3~7ms(이전 방식 60건에서 2.1초) · 앱 시작 am -W 1.0초(151건) · 저장 직후 강제 종료 → 재시작 뒤 151건 · 방금 사진 로딩 OK (app-perf-150.json · app-kill-test.json · app-after-migrate.json)
+- 앱 확인(기존 debug AVD Medium_Phone · installDebug 대신 assembleDebug + adb install -r · 시험 기록 안 만듦): 계정 기록 5건 그대로(지문 3cff09193b4b 전후 같음) · 로그인 active 유지 · 사진 파일 0 · 이전 대상 없음 (app-debug-before/after.json)
+- 자체 확인(참고): 스크린샷(web-home-after-migrate.png · app-after-kill.png)에서 사진 칸 모양 그대로
+- 성능 측정용 webContentsDebuggingEnabled 는 임시로 켰다가 capacitor.config.ts 원복 · 최종 aab/apk 재생성: assets · aab 에 플래그 없음 · apksigner 서명자 SHA-1 e3102205b65c…(업로드 키) · jarsigner aab verified (app-release.apk 2,741,322 B · aab 3,292,072 B)
+- 게이트: tsc 0 · build 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS(9/9) · 코드 해시 sha256:80c3ad75… (이전 47a66f26…)
+- 한계: 캡처 PNG 는 git 에 없고 덮어써서 바이트 비교는 못 함(예시 모드는 photoUrl 이 그대로 통과 · 코드상 결과 동일) · 웹 시크릿 창 등 IndexedDB 가 막히면 예전 방식(기록 안 그림)으로 돌아감 · 앱 삭제 시 사진 파일도 함께 사라짐(기존 기록과 같음) · 사진첩 정리에서 공간이 모자라면 해당 방문은 사진 표시만 남고 파일 없음
+- 재작업: 0
+
+## 라운드 policy-2026-12-21 · 2026-12-12 · 처음 구현 (처리방침 · 이용약관 새 판 변경 안내 + ps-01 시작 준비 중 빈 화면 — design-rules 21-6 · 21-7 · 21-8 · 21-11 · content.json 새 키)
+- 화면: 변경 3개(home · settings · policy-document 이 읽는 값) · 화면×필수 상태 126칸(routes.json 126줄, 줄 수 변화 없음) · Custom 0개 구현
+- 설치: @capacitor/splash-screen@^9.0.2 (앱 시작 화면 유지용 · `npx cap sync android` 실행 · android/capacitor.settings.gradle · app/capacitor.build.gradle 자동 갱신)
+- 변경 건 데이터(`src/lib/policy-notices.ts`): `privacy-2026-12-21`(privacy) · `terms-2026-12-21`(terms) — 둘 다 effectiveDate 2026-12-21 · noticeDays 7 · copyKey = id. 옛 `privacy-2026-12` 는 뺐다(21-7). `fixtureClock` 은 건들의 가장 이른 시행일에서 셈하므로 코드 변경 없이 맞음(before = 12-18 · after = 12-23 · outside = 10-22). 띠: 같은 날 두 건이라 접지 않은 건 하나씩(처리방침 → 약관 순, 안정 정렬). 배포 전 확인: 배포일 + 7 ≤ 2026-12-21(= 배포일 12-14 이전) — 두 칸 같이 고친다
+- 요약 상자(`policy-document` ChangeSummary): 문구를 `notice.${copyKey}-policy-change-*` 로 고르고 항목은 `tOpt` 로 있는 `item-N` 개수만큼 그린다(지금 3). 약관(`?doc=terms`)에도 `pickDocumentNotice('terms')` 로 같은 상자 · 시행일 줄 `{date}` 는 `documentEffectiveDate` 가 채움(코드 기존 구조 그대로 — 2026년 12월 21일). 5절 국외 이전 `item-6..11` 은 기존 항목 렌더(1부터 끊길 때까지)로 다 나옴 — 고칠 것 없음. 띠 · 설정 보조 문구는 document 에 따라 terms 문구 키(`policy-notice-text-terms-*`)를 이미 골라 코드 변경 없음(설정 보조 문구 `policy-notice-hint-*` 는 문서 공통 문구)
+- ps-01(21-11): 앱 = 기존 시작 화면은 Android 12 SplashScreen API(`Theme.SplashScreen` · core-splashscreen)이나 `installSplashScreen` 호출이 없어 첫 프레임에 걷혔다 → `@capacitor/splash-screen`(config `launchAutoHide:false · launchShowDuration:1 · launchFadeOutDuration:0`)로 `installSplashScreen` + 「JS 가 hide() 할 때까지 유지」로 바꾸고, `main.tsx` 가 시작 준비(initNativeStore · enableMocking = startPhotos 사진 이전) 뒤 첫 렌더 + rAF 2번 뒤 `hide({fadeOutDuration:0})` 호출. 10초 안전 타이머(못 숨기는 사고 방지). 웹 = `main.tsx` 가 기록함으로 열리는 주소(`/home`, 또는 `/` + 실제 기록 있음, `?state=`·`?demo=1` 제외)에서 준비 전 첫 그림부터 `HomeBoot`(home.loading 과 같은 머리 · 제목 줄 · 뼈대 · 올리기 바, 새 문구 없음)을 그리고, 뼈대는 6-6 대로 200ms 뒤에 보이게 `data-skeleton-wait` 를 푼다. `Home` 은 처음 모습(init)을 받는 사이도 `null` 대신 `HomeBoot`(웹에서 보인 25ms 빈 프레임 제거). 평상시 시작 시간은 늘지 않는다(숨기는 시점이 첫 렌더 직후일 뿐 추가 대기 없음)
+- 증거(measure · design/04-build/evidence/policy-2026-12-21/p21-{privacy|terms}-{before|after}--policy-document--notice@{mobile|mobile-min}--after.json · .png · fx 변형은 f8-07 때처럼 routes.json 해당 줄 주소에 `&doc=terms&fx=` 를 잠깐 붙였다 되돌려 쟀다 — 복원 확인 · 최종 126줄 그대로): ⓖ 목차 머리 윗면 y(360 · 390) 처리방침 before 349 · 357 · after 349 · 339 / 약관 before 367 · 375 · after 367 · 357 → 모두 < 800 · 844 · 항목 줄 수 처리방침 1 · 1 · 1 / 약관 1 · 1 · 2(≤ 2) · 끝 안내 줄 수 before 2줄 · after 1~2줄(≤ 2) · 제목→lead 4 · lead→첫 항목 12 · 항목 사이 8 · 끝 안내 위 12 · lead 대비 5.12:1 · 항목 대비 14.42:1 · 시행일 줄 5.68:1 ⓘ 날짜 12월 21일 · 시행일 줄 2026년 12월 21일 (처리방침 · 약관 · before · after 8조합 모두). 5절: 처리방침 `#doc-section-5 li` 에 국외 이전 줄(item-6 ~)이 기존 항목 모양으로 렌더됨(측정 상한 10개까지 확인 — item-11 은 상한 밖 · 항목 렌더가 끊길 때까지 도는 기존 코드라 개수 고정 없음). 이 측정 파일의 codeHash(b4d92afc…)는 이후 Home 의 init 대기 변경 전 코드라 최종 캡처 해시와 다르다(상자 · 문서 화면 코드는 그 뒤 불변)
+- ps-01 증거(웹 · vite preview 배포본 · 사진 든 기록 60건 이전 · design/04-build/checks/p21/ps01.mjs → evidence/policy-2026-12-21/ps-01/after-timeline.json · after-t150ms.png · after-t400ms.png · after-settled.png): root 첫 내용 t=123ms 가 `boot=true`(뼈대 머리 · 「기록함」 · 올리기 바) → t=316 앱 렌더 → 이후 빈 root 없음 · 60장 모두 이전(data URL 남음 0). 앱(시험용 AVD Refeat_Release_API_37 · release 서명 · 옛 형식 60건 3,607,696자 심음 · evidence/.../ps-01/app2/f*.png · times.txt): 795ms 시작 화면 → 4.5초까지 시작 화면 유지(47,027B 같은 프레임 7장) → 5.1초 home.loading 뼈대 → 5.6초 기록 60건 목록 — 중간 종이색 빈 화면 프레임 0. 이전 끝난 뒤 평상시 시작: `am start -W` TotalTime 1549 · 1485 · 1729ms (시작 화면 → 약 2.7초 내용)
+- 에뮬레이터: Medium_Phone_API_37.0(5554)은 건드리지 않았다(설치 · 지우기 없음). 시험은 Refeat_Release_API_37(5556)에서만, 시험 중 `webContentsDebuggingEnabled` 를 임시로 켰다가 capacitor.config.ts 원복 후 cap sync · release 재빌드(assets 에 플래그 없음 확인). 내가 켠 5556 은 끔
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음 (필요한 content 키 모두 있음)
+- 알려 둔 것: ① 앱 첫 이전(60장)은 에뮬레이터에서 약 4.5초 — 예전에도 같은 시간 동안 빈 화면이었고 이제는 시작 화면이 이어진다(이전은 한 번뿐) ② 웹 `HomeBoot` 의 하단 올리기 단추 · 머리 단추는 누르면 반응하지 않는다(준비가 끝나면 진짜 화면이 대신함) ③ 사용자 가이드: 시험용 release APK 가 아니라 `android/app/build/outputs/apk/release/app-release.apk`(플래그 없는 재빌드)를 쓸 것 · 출시용 aab 는 `bundleRelease` 로 다시 만들어야 이 변경이 들어감
+- 자체 확인(참고): 앱 스크린샷 f3(시작 화면) · f9(뼈대) · f10(목록), 웹 after-t150ms/t400ms/settled 에서 빈 종이색 화면 없음
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-code-copy PASS(1/1) · lint-tokens PASS(7/7) · check-coverage FAIL(7/8 — G3 승인 뒤 산출물 변경: design-rules.md 내용 변경 · seed-map.json 내용 변경 · content.json 기존 값 변경 2개(policy-document/default/doc-section-5-body · policy-document/terms/doc-effective-date) · 키 추가 32개 → 다시 /approve G3 필요 · 나머지 7개 항목 통과, routes 126/126칸) · capture PASS(9/9 · 452장 · 겹침 200/200 · 코드 해시 sha256:1a668843d7f7492d0796c5d1a73cc4eea4c8c75f418e198a7d4748cc15158250)
+- 바꾼 파일: src/lib/policy-notices.ts · src/screens/policy-document/index.tsx · src/screens/home/index.tsx(HomeBoot 추가 · init 대기 중 HomeBoot) · src/main.tsx · capacitor.config.ts · package.json · package-lock.json · android/capacitor.settings.gradle · android/app/capacitor.build.gradle(자동 갱신) · design/04-build/checks/p21/{ps01,app-seed}.mjs
+- 재작업: 1(ps-01 웹에서 25ms 빈 프레임 발견 → Home 의 init 대기도 HomeBoot 으로)
+
+## 라운드 policy-2026-12-21 · 2026-12-12 · fix-list r2 (p21-01)
+- fix-list: p21-01 → 수정 · src/lib/content.ts BIND_PAIRS 에 `(사라질) (?=수…)` 한 쌍 추가(rs-04 「쓸 수」와 같은 방식) · content.json 불변
+- 증거(measure · design/04-build/evidence/policy-2026-12-21/p21-01/p21-01-{before|after}--policy-document--notice@{mobile|mobile-min}--after.json · .png · fx=before/after-effective 는 routes.json 줄에 `&doc=terms&fx=` 를 잠깐 붙였다 되돌려 쟀다 — 복원 diff 없음): 약관 요약 셋째 항목 4조합(360·390 × 시행 전·후) 모두 높이 36(2줄 · ≤2) · 상자 폭 356·326 안 · 넘침 없음. 4조합 캡처 확인으로 「사라질 수 있어요」가 둘째 줄에 함께 놓임(자체 확인 · 참고).
+- 같은 원인: 「사라질 수」가 든 다른 문구는 약관 6절 본문(doc-section-6-body) 하나 — 390·360 화면에서 새 어색한 꺾임·넘침 없음(자체 확인 · 참고). 처리방침에는 없음(content.json grep).
+- 검사 때문에 바꾼 값: 없음 · 반송: 없음
+- 게이트: tsc 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS 9/9 (2026-12-12T23:15:49+09:00)

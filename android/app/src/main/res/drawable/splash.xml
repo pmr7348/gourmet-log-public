@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 12 미만 · 창 배경용 시작 화면: 종이색 바탕 + 가운데 마크 (139dp = 108 캔버스 52 가 288dp 상자에 놓일 때와 같은 크기) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/refeat_paper"/>
+    <item android:width="288dp" android:height="288dp" android:gravity="center" android:drawable="@drawable/splash_icon"/>
+</layer-list>

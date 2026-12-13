@@ -1,4 +1,5 @@
 import { cleanReasons } from "../../lib/reasons.ts";
+import { photoRefId, photoUrl, schedulePhotoGc } from "../../lib/photoStore.ts";
 import type { MenuLine, PlaceView, Rating, ReasonId, TimeSource, VisitDetail, VisitView } from "../../lib/types.ts";
 
 const P = "/assets/photo/";
@@ -65,7 +66,7 @@ export const NOTIFICATION = { photo: `${P}fixture-food-deulgireum.webp`, placeId
  */
 export type Mode = "fixture" | "demo" | "real";
 
-const REAL_KEY = "gl.records.v1";
+export const REAL_KEY = "gl.records.v1";
 const DEMO_KEY = "gl.demo.v1";
 const DEMO_MARK = "gl.demo.active";
 
@@ -99,6 +100,30 @@ export const hooks: { beforeSave?: () => void; afterSave?: () => void; onActivat
 
 export const ACCT_KEY = (id: string) => `gl.acct.v1.${id}`;
 export const SESSION_KEY = "gl.session.v1";
+/** 기록이 가리키는 사진 참조 id 전부 — 지금 묶음(메모리) + 이 기기에 저장된 모든 묶음. 저장소를 못 읽으면 null (이때는 파일을 지우지 않는다) */
+export function referencedPhotoIds(): Set<string> | null {
+  const out = new Set<string>();
+  for (const v of db.visits) for (const r of [v.photo, v.photoPrev]) {
+    const id = photoRefId(r);
+    if (id) out.add(id);
+  }
+  try {
+    const st = window.localStorage;
+    for (let i = 0; i < st.length; i++) {
+      const k = st.key(i);
+      if (k !== REAL_KEY && !k?.startsWith("gl.acct.v1.")) continue;
+      const raw = st.getItem(k!);
+      if (raw) for (const m of raw.matchAll(/"ph:([0-9a-f-]{36})"/gi)) out.add(m[1]);
+    }
+  } catch {
+    return null;
+  }
+  return out;
+}
+const gcLater = () => {
+  if (db.mode === "real") schedulePhotoGc(referencedPhotoIds);
+};
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** 새 기록 id — 실제 기록은 기기가 만드는 UUID(결정 10), 예시 · 캡처 모드는 v + 번호 */
@@ -142,6 +167,10 @@ export const saveState: { failure?: "blocked" | "full" } = {};
 const isQuota = (e: unknown) => e instanceof DOMException && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014);
 
 function save() {
+  saveNow();
+  gcLater();
+}
+function saveNow() {
   saveState.failure = undefined;
   if (db.mode === "fixture") {
     memVaults[db.slot] = { visits: db.visits, tombs: db.tombs, nextId: db.nextId };
@@ -296,10 +325,12 @@ export function writeVault(slot: string, v: VaultBody) {
   } catch {
     db.blocked = true;
   }
+  gcLater();
 }
 
 /** 묶음 지우기 (이 기기에서 지우기 · 계정 지우기) — 사용자가 직접 고른 때만 부른다 */
 export function dropVault(slot: string) {
+  gcLater();
   if (slot === db.slot) {
     db.visits = [];
     db.tombs = [];
@@ -453,7 +484,7 @@ export function toView(v: VisitRec, all: VisitRec[] = db.visits): VisitView {
     placeName: p?.name ?? null,
     category: p?.category ?? "",
     at: v.at,
-    photo: v.photo,
+    photo: photoUrl(v.photo),
     menus: v.lines.map((l) => l.name),
     total: v.total,
     nth: nthOf(v, all),
@@ -486,7 +517,7 @@ export function placeView(p: PlaceRec, all: VisitRec[] = db.visits, withDistance
     lastMenu: last?.lines[0]?.name,
     rating: ratedVisit?.rating,
     rating_reasons: cleanReasons(ratedVisit?.rating, ratedVisit?.ratingReasons),
-    photo: mine.find((v) => v.photo)?.photo,
+    photo: mine.map((v) => photoUrl(v.photo)).find(Boolean),
     ...(p.address ? { address: p.address } : {}),
     ...(typeof p.lat === "number" && typeof p.lng === "number" ? { located: true } : {}),
     ...(withDistance ? { distance: p.distance } : {}),

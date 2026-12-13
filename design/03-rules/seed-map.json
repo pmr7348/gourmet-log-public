@@ -2105,7 +2105,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -2136,7 +2136,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -2167,7 +2167,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -2551,7 +2551,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -2582,7 +2582,7 @@
           ],
           "contentKey": "screens.home.needs-check.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -2613,7 +2613,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -2828,7 +2828,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -2859,7 +2859,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -2890,7 +2890,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -3045,7 +3045,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headMap"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headMap · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -3074,7 +3074,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headSearch"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headSearch · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -3103,7 +3103,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -3405,7 +3405,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -3436,7 +3436,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -3467,7 +3467,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -3721,7 +3721,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -3752,7 +3752,7 @@
           ],
           "contentKey": "screens.home.demo-edited.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -3783,7 +3783,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -4172,7 +4172,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -4203,7 +4203,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -4234,7 +4234,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -4533,7 +4533,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -4564,7 +4564,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -4595,7 +4595,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -4844,7 +4844,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -4875,7 +4875,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -4906,7 +4906,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -5205,7 +5205,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -5236,7 +5236,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -5267,7 +5267,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -5564,7 +5564,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headMap"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headMap · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -5593,7 +5593,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headSearch"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headSearch · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -5622,7 +5622,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -5857,7 +5857,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -5888,7 +5888,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -5919,7 +5919,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -6316,7 +6316,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headMap"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headMap · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -6345,7 +6345,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headSearch"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headSearch · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -6374,7 +6374,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -6737,7 +6737,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -6768,7 +6768,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -6799,7 +6799,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -7198,7 +7198,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -7229,7 +7229,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -7260,7 +7260,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -7659,7 +7659,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -7690,7 +7690,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -7719,7 +7719,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby"
+          "note": "머리 아랫줄 — 흐린 모양(27-4): 글 · 아이콘 · 점 모두 fg-neutral-subtle(종이 위 3.59:1) · 면 투명 + 안쪽 선 1px · opacity 1 · 크기 · 자리 평소와 같음 · aria-disabled=\"true\"(disabled 속성 없음 · 포커스 가능) · 누르면 이동 없이 토스트 · 읽기 이름 평소와 같음 · 아이콘 svgs.headNearby · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -8047,7 +8047,7 @@
           ],
           "contentKey": "screens.home.default.map-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headMap 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "search-button",
@@ -8078,7 +8078,7 @@
           ],
           "contentKey": "screens.home.default.search-button",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headSearch 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "nearby-entry",
@@ -8109,7 +8109,7 @@
           ],
           "contentKey": "screens.home.default.nearby-entry",
           "inHeadRow": true,
-          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1)"
+          "note": "머리 아랫줄 — 요소 높이 48(눌림) · 보이는 면 ::before 40 · 면 bg-neutral-weak + 안쪽 선 1px · 글 t3Regular(13px) medium fg-neutral · 아이콘 svgs.headNearby 18(선 fg-neutral · 인주 점 fg-brand 하나) · 안쪽 좌우 x1_5 · 아이콘↔글 x1 (27-1) · data-testid 는 감싸개 span, 누름 요소는 안쪽 ActionButton(button) (qb-03)"
         },
         {
           "element": "settings-button",
@@ -32396,7 +32396,7 @@
             "--seed-dimension-x3"
           ],
           "contentKey": "screens.policy-document.notice.policy-change-title",
-          "note": "「바뀌는 점」 요약 상자 — 시행일 줄 아래 → 구분선 → 목차 순서 (21-6) · 20-20 상자와 같은 모양"
+          "note": "「바뀌는 점」 요약 상자 — 시행일 줄 아래 → 구분선 → 목차 순서 (21-6) · 20-20 상자와 같은 모양 · 문구는 건 copyKey 접두어({copyKey}-policy-change-*)로 고르고 항목 수는 item 개수만큼 · 약관(?doc=terms)에도 같은 Callout 이 같은 자리에 섬(새 요소 없음)"
         },
         {
           "element": "policy-change-title",

@@ -264,6 +264,7 @@ function Region() {
 export async function exportWithToast(scope?: "deleted"): Promise<boolean> {
   try {
     const name = await exportRecords(scope);
+    if (name === null) return false; // 앱 공유 창을 닫기만 함 — 조용히
     showResultToast({ message: t("common.toast.exported", { file: name.replace(/-/g, "-\u2060") }), testId: "export-toast", layer: "dialog", pretty: true });
     return true;
   } catch {

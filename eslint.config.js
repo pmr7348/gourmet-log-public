@@ -12,7 +12,7 @@ const TEXT_PROPS = "/^(aria-label|aria-description|aria-placeholder|aria-roledes
 const TEXT_PROP_MESSAGE = "사람이 읽는 속성의 문구는 content.json 키로만 — t(\"…\")";
 
 export default defineConfig([
-  globalIgnores(["dist/", "node_modules/", "public/", "design/", "src/preview/"]),
+  globalIgnores(["dist/", "node_modules/", "public/", "design/", "src/preview/", "android/"]),
   {
     files: ["src/**/*.{ts,tsx}"],
     languageOptions: {
