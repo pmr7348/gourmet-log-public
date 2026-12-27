@@ -1999,3 +1999,188 @@
 - 같은 원인: 「사라질 수」가 든 다른 문구는 약관 6절 본문(doc-section-6-body) 하나 — 390·360 화면에서 새 어색한 꺾임·넘침 없음(자체 확인 · 참고). 처리방침에는 없음(content.json grep).
 - 검사 때문에 바꾼 값: 없음 · 반송: 없음
 - 게이트: tsc 0 · lint-code-copy PASS · lint-tokens PASS · check-coverage PASS · capture PASS 9/9 (2026-12-12T23:15:49+09:00)
+
+## 라운드 revisit-notify · 2026-12-17 · 처음 구현 (G3 승인 2026-12-17T22:46 · SCR-11 재방문·근처 알림 — 안드로이드 앱 실제 기능)
+- 화면: 16개(새 화면 2: notification-settings · notification-disclosure) · 화면×필수 상태 138칸(routes.json 138줄 · 기존 126 + 12) · 겹침 202장 · Custom 신규 0(기존 NotificationPreview · VisitCard 에 `variant`/`kindLabel`/`highlight` 추가)
+- 새 칸: notification-settings × 7(default · off · permission-denied · location-while-in-use · no-places · error · unsupported) · notification-disclosure × 2(default · always-guide) · settings.app · place-detail.revisit-arrival · revisit-notification.passing — 모두 `?state=` 로 열림(scenarios.ts) · place-detail.revisit-arrival 은 share-card 겹침 포함(screens.json 대로)
+- 설치: `com.google.android.gms:play-services-location:21.3.0`(안드로이드 · 무료) 하나 · npm 패키지 없음. 유료 플러그인 없음(transistorsoft 등 안 씀)
+- 네이티브(자체 플러그인 `RevisitNotify` · android/app/src/main/java/com/refeat/app/notify/): `RevisitNotifyPlugin`(상태 읽기 · 권한 요청 단계 · 기기 설정 열기 · 동기화 · 알림 열림 이벤트) · `NotifyEngine`(GeofencingClient · 알림 규칙) · `GeofenceReceiver`(ENTER · DWELL · EXIT) · `BootReceiver`(BOOT_COMPLETED · MY_PACKAGE_REPLACED → 감시 다시 걸기) · `NotifyStore`(기기 SharedPreferences) · `ic_stat_bowl.xml`. 매니페스트: ACCESS_BACKGROUND_LOCATION · POST_NOTIFICATIONS · RECEIVE_BOOT_COMPLETED · 수신기 둘
+  - 규칙 구현(NotifyEngine.onTransition): ENTER=근처 알림 · DWELL=재방문 알림 · 같은 식당 하루 1번(식당 단위 · 종류 합쳐) · 근처만 하루 3개(NEARBY_DAILY_LIMIT) · 재방문은 상한 밖 · 오후 10시~오전 8시 건너뜀(quietHours) · 종류별 끄기(앱 토글 + 기기 알림 채널) · 근처가 떠 있으면 같은 알림 id 를 재방문으로 조용히 갱신(setOnlyAlertOnce · 채널은 근처 그대로 · 머리 보조 글 setSubText 가 재방문으로) · 이미 열었거나 밀어 지웠으면 다시 안 띄움(getActiveNotifications) · 재방문이 꺼져 있으면(토글 · 채널) 갱신 안 함
+  - 감시 100곳: 기기 한도가 앱 하나에 100곳이라 **식당 99곳 + 기준 1곳**(반경 1500m · EXIT)으로 했다. 기준 반경을 벗어나면(크게 이동) 가까운 99곳을 다시 고른다. 기록이 바뀌면 · 앱을 열 때 · 숨길 때 · 60초마다 목록 서명이 달라졌을 때 다시 넘긴다(notify.ts syncIfChanged). 재부팅 · 업데이트 뒤는 BootReceiver
+  - 값(구현이 정함 · **사용자 확인 필요**): 진입 반경 150m(RADIUS_M) · 머문 시간 5분(DWELL_MS · 이 뒤에 재방문 알림) · 기준 반경 1500m
+  - 권한 순서: 고지 동의 → 알림(POST_NOTIFICATIONS) → 정밀 위치(사용 중에만까지) → 「항상 허용」은 기기 설정 안내(always-guide). 안드로이드 10 은 한 창에서 「항상 허용」까지 고를 수 있어 location+background 를 함께 요청. 고지 전에는 어떤 권한도 요청하지 않음(setKind: 동의 기록 없으면 'disclosure' 만 돌려줌 · lib/notify.ts)
+  - 알림 탭: PendingIntent → MainActivity(extras) → 플러그인 `notificationOpen` 이벤트(앱이 켜지는 중이면 JS 가 들을 때까지 보관) → `/place-detail/{식당}?arrival={방문 id}` (냉시동이면 먼저 기록함이 깔려 뒤로 가기=기록함)
+- JS: `src/lib/notify.ts`(사실 읽기 · 상태 정하기 deriveState = unsupported > error > 막힘(켜 둔 토글 있을 때만 · pc-246) > 사용 중에만 > no-places > default/off · 켜기/끄기/고지 동의/다시 시도 · 식당 목록 + 알림 문구 만들기) · `GET /api/notification-settings`(handlers.ts · 앱=네이티브 사실, 웹=쓸 수 없음 · 시나리오는 사실만 바꿈) · `/api/settings` 에 앱일 때만 `notify`(알림 줄 요약) · 웹은 기존 「준비중」 줄 + 앱 출시 준비중 안내 그대로
+  - 웹/캡처 주소에서 토글 · 버튼은 기기 기능 대신 기존 `AppSoonDialog`(feature notification) — pc-240
+  - 알림 문구는 content.json 키만: 제목=식당 이름 · 본문=`revisit-notification.default|passing.*-sentence*`(평가 있으면 메뉴·평가·첫째 이유, 없으면 지난 메뉴) · 머리 보조 글=`kind-label` 둘 · 채널 이름=같은 `kind-label` 둘. 시스템 알림용으로 줄 안 끊김 · 붙임 기호(NBSP · U+2060)만 걷음. **새 키 필요 없음**
+- 위치 서버 전송 없음 — 코드 근거(pc-229 배포 선행 조건 ①):
+  - src/lib/notify.ts 1~4행(머리말) · 사용자 위치를 읽는 코드 없음(`navigator.geolocation` · `watchPosition` grep 0) · 네트워크 호출 없음(`fetch(` · `api(` · supabase grep 0) · 좌표는 기록한 식당 좌표(`findPlace(...).lat/lng` · buildPlaces 120~145행 부근)뿐이고 네이티브 플러그인(`sync`)으로만 넘어감
+  - android/app/src/main/java/com/refeat/app/notify/ 전체: `fetch` · HttpURLConnection · OkHttp · URL · WebSocket 사용 0(grep). 기기 위치는 NotifyEngine.java 149행(getCurrentLocation) · 155행(getLastLocation)에서 가장 가까운 식당을 고르는 데만 쓰고, 179행 setCenter → NotifyStore.java 58~59행 기기 SharedPreferences 에만 저장(서버 · JS 로 나가지 않음). 지오펜스 판정은 기기의 Google Play 서비스가 함(고지 문구도 「먹었지로 보내지 않아요」까지만 말함 · pc-229)
+  - **알려 둘 것(반송 아님 · 사용자 판단)**: 기존 「식당 찾기」(src/lib/places.ts 85~89행 place-search 함수 호출)는 사용자가 검색을 시작할 때 그 순간 좌표를 먹었지 수퍼베이스 함수로 보낸다(기존 기능 · 별도 위치 전송 고지 있음). 알림 기능의 위치와는 길이 다르지만, 고지의 「이 위치는 먹었지로 보내지 않아요」가 앱 전체로 읽히지 않게 처리방침 위치 항목과 같은 날 맞춰야 한다(flows F24 머리 조건 ②는 이 에이전트 범위 밖)
+- 화면 상태 · 시각: 모든 새 화면은 SEED 토큰만(lint-tokens PASS) · 토글 줄=SEED Switch(size 32 · tone neutral) 줄 전체가 라벨 · x14 · 「멈춤」=Badge weak neutral · 모자란 권한 줄=읽기 줄(눌림 · › 없음 · 줄 사이 1px) · 하단 바 brandSolid 하나 · 사전 고지 줄 아이콘은 첫 줄 가운데선(높이 `--seed-line-height-t4` 칸 안 가운데) · 강조 줄 d3(enter) → 1500ms → d6(easing) · 움직임 줄이기는 전환 없음(CSS)
+  - **unsupported**: seed-map 이 요소를 top-bar + 사실 한 줄 상자로만 정했다(토글 · 방식 안내 없음). screens.json purpose 는 「토글이 꺼진 채 눌리지 않고」라고 쓰고 있어 둘이 다르다 → seed-map 대로 구현(토글 없음). 맞출지는 rules-builder/사용자 판단
+  - 시안 고정: `place-detail.revisit-arrival` 은 `/api/ui/place-detail` 응답 `arrivalHold:true` 로 강조를 켠 채 둔다(캡처 3.5초 뒤에도 보이게). 실제 알림으로 열 때는 한 번 켜졌다 꺼짐
+- (5) receipt.result-row-edit: `forVisit` 이면 `row-edit-hint` · 기록함 길이면 `row-edit-hint-pick` (src/screens/receipt/index.tsx 477행)
+- (6) 버전: android/app/build.gradle versionCode 1→2 · versionName 1.0→1.1.0 · package.json version 1.0.0→1.1.0(설정 화면 버전 줄이 이 값을 읽음). 출시 서명 설정 · 키는 건드리지 않음
+- 안드로이드 빌드: `npm run cap:sync` exit 0 → `./gradlew assembleDebug` BUILD SUCCESSFUL(JAVA_HOME=Android Studio jbr) → android/app/build/outputs/apk/debug/app-debug.apk (병합 매니페스트 versionCode 2 · versionName 1.1.0 · 수신기 · 권한 확인). **실기기 · 에뮬레이터에서 지오펜스가 실제로 울리는 것은 아직 시험하지 않았다**(위치 모의 시험 필요)
+- fix-list: 해당 없음(처음 구현)
+- 증거(measure · 참고용 첫 기록 · design/04-build/evidence/): revisit-notify--notification-settings--permission-denied@mobile--after.json · @mobile-min--after.json(하단 버튼 폭 356/326 · 높이 52 · 글자 흰색 · 면 rgb(185,57,1) · 대비 5.66:1) · revisit-notify--place-detail--revisit-arrival@mobile--after.json(강조 줄 높이 64 · 면 rgb(251,235,227) · 글자 rgb(34,32,28))
+- 같은 원인: 해당 없음
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: ux-writer 없음(새 키 불필요) · rules-builder: ① unsupported 의 토글 유무(seed-map ↔ screens.json 문장) ② 위치 「항상 허용」 고지 문구와 기존 식당 찾기의 위치 전송이 함께 있는 점 · 사용자 확인: 반경 150m · 머문 시간 5분 · 감시 99곳+기준 1곳
+- 자체 확인(참고): 390×844 · 360×800 로 새 화면 7+2+1+1 장을 눈으로 훑음 — 줄 정렬 한 선 · 토글 줄 · 「멈춤」 · 읽기 줄 구분선 · 사전 고지 아이콘 정렬 · passing 카드에 도장 줄 없음 · 강조 줄 위치(가려지면 가운데로) 확인. 완료 근거 아님
+- 게이트: tsc exit 0 · build exit 0 · eslint exit 0 · lint-tokens PASS(7/7) · lint-code-copy PASS(1/1) · check-coverage PASS(8/8 · 138/138칸 · 겹침 202) · capture PASS(9/9 · 478장 · 겹침 202/202 · 코드 해시 sha256:a61f8e95fe74c6a6d04989fecd20caab2e5bdbaa15707765cd4f843b311f9112) · gradle assembleDebug BUILD SUCCESSFUL
+- 바꾼 파일: src/lib/notify.ts(신규) · src/screens/notification-settings/index.tsx(신규) · src/screens/notification-disclosure/index.tsx(신규) · src/screens/settings/index.tsx · src/screens/place-detail/index.tsx · src/screens/revisit-notification/index.tsx · src/screens/receipt/index.tsx · src/components/custom/{NotificationPreview,VisitCard}/index.tsx · src/ui/lists.tsx · src/mocks/{handlers,scenarios}.ts · src/App.tsx · src/main.tsx · src/styles/app.css · package.json · design/04-build/routes.json · android/app/build.gradle · AndroidManifest.xml · MainActivity.java · android/app/src/main/java/com/refeat/app/notify/*(신규 5) · res/drawable/ic_stat_bowl.xml(신규)
+- 재작업: 1(모자란 권한 줄 글자 크기 · 구분선을 설계 대로 고침 · 강조 줄 스크롤 칸 · 시안 고정)
+
+## 라운드 revisit-notify 1 · 2026-12-18 · fix-list r1 (revisit-notify)
+- 화면: 16개 · 화면×필수 상태 138칸 (캡처 478장) · Custom 변경 없음
+- 설치: 없음
+- fix-list: rn-r1-01 → 수정(처리방침 변경 건 privacy-notify 추가 · 본문 새 키는 항목 목록 루프가 자동 표시) · rn-r1-03 → 수정(content 로더 앱 모드가 `-app` 키를 먼저 보므로 코드 변경 없이 연결 · 캡처 주소에 platform=app 을 붙여 확인) · rn-r1-04 → ux-writer 가 조사를 없앰, 코드는 값만 채움 · rn-r1-05 · 06 · 07 · 08 · 12 → 수정
+- 시행일 근거: 상수 `NOTIFY_RELEASE_DATE`(src/lib/policy-notices.ts) = 2026-12-18 로 가정, 시행일 = addDays(배포일, 7) = 2026-12-25. 빌드 시각을 쓰지 않은 이유: 다시 빌드할 때마다 시행일이 밀리면 안 됨. 기존 방식(한 칸이 유일한 출처 · 공지 시작일 · 문서 시행일 줄이 함께 움직임)과 같다. 배포가 미뤄지면 이 상수 한 칸만 고친다. 질문: 실제 배포일 확정 필요.
+- 증거: before 측정은 고친 뒤에야 돌려 없음 — 대신 검수의 audit 측정을 수정 전 값으로 쓴다.
+  - rn-r1-05 → evidence/rn-r1-05--settings--app@mobile--after.json · 알림 값 글자색 rgb(34,32,28) → rgb(107,101,91)(audit.json 대비)
+  - rn-r1-06 → evidence/rn-r1-06--notification-settings--permission-denied@mobile--after.json · 구분선은 ::before 라 측정 불가, 캡처로 참고 확인(구분선이 글자 시작선 안쪽)
+  - rn-r1-07 → evidence/rn-r1-07--notification-disclosure--always-guide@mobile-min--after.json
+  - rn-r1-08 → evidence/rn-r1-08--receipt--result-row-edit@mobile-min--after.json · 힌트 높이 36 · 두 줄, 이름 한 덩어리
+- 같은 원인: rn-r1-07·08 → 낫표 이름·조사 줄 갈림(content.ts 한 곳에서 처리라 모든 화면에 함께 적용 · 478장 재캡처로 반영). rn-r1-05/06 → 목록: 같은 모양 없음 (Grep: notification-value · notify-read-row)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 배포일 확정(시행일 12-25 는 가정). policy-document.notice 캡처는 새 건이 보이도록 고정 시계를 새 건 시행 3일 전(12-22)으로 옮겨, 앞 건(Vercel · 12-21)의 요약은 이 캡처에 나오지 않음
+- 자체 확인(참고): 360 고지 항목 1 세 줄 · 앱 설정 위치 줄 새 설명 · 처리방침 요약 4줄 · 새 본문 항목이 캡처에 보임
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (478/478 · sha256:a0937ba21e569e67a9600ab8534f961928c68b4f3aab801fddad775195408a55) · cap:sync 0 · assembleDebug BUILD SUCCESSFUL (JAVA_HOME = Android Studio jbr · ANDROID_HOME 환경변수 지정)
+- 재작업: 0
+
+## 라운드 · 2026-12-18 · fix-list revisit-notify r2 (rn-r2-01 · rn-r2-02 남은 Minor)
+- 화면: 변경 2곳(settings.app · policy-document) · 새 화면·상태 없음 · Custom 0개 변경
+- 설치: 없음
+- fix-list: rn-r2-02 → 수정 · rn-r2-01 → 수정
+- 증거: rn-r2-01 → design/04-build/evidence/rn-r2-01--settings--app@mobile-min--after.json (위치 줄 detail 높이 36 = 2줄 · 「켜 둔 / 알림에 써요」로 「알림에 써요」가 한 덩어리) · rn-r2-02 → evidence/rn-r2-02--policy-document--default@mobile-min--after.json (시행일 줄 「시행일 2026년 12월 28일」). before 는 이전 라운드 audit 증거(rn-r2-a1 · rn-r2-a2)가 기준
+- 같은 원인: rn-r2-01 → 줄 끝 한 글자·조사 짝이 BIND_PAIRS 에 없음 · 함께 고침: 위치 줄 · 처리방침 7절 같은 문구(같은 짝 규칙이라 전 화면 적용) · 목록만: 없음 (BIND_PAIRS 는 t() 한 곳이라 전체 적용)
+- 시행일 겹침 확인(코드): NOTIFY_RELEASE_DATE 2026-12-21 → privacy-notify 시행일 12-28 · 공지 12-21~(시행 후 7일) 01-04. Vercel 건(privacy·terms-2026-12-21)은 시행일 12-21 · 공지 12-14~12-28. 시행일은 서로 겹치지 않음(12-21 먼저 · 12-28 뒤). 공지 기간은 12-21~12-28 에 겹치나 대상 고르기(pickBandNotice)가 시행 전 건을 먼저 고르므로 그 기간 띠는 알림용 건을 보여 줌 — 이전 라운드(12-25 시행)와 같은 구조. 문서 시행일 줄은 가장 늦은 건 12-28 로 표시(캡처 확인)
+- 캡처 고정 시계: fixtureClock 은 시행일에서 셈해 따라 움직임 — before=12-18 · after=12-23 · notify-before=12-25 · outside=10-22. 코드 변경 없이 새 시행일과 맞음
+- 검수 때문에 바꾼 값: 없음 · 바꾼 파일: src/lib/policy-notices.ts(NOTIFY_RELEASE_DATE "2026-12-18" → "2026-12-21") · src/lib/content.ts(BIND_PAIRS 에 (끌)(수) · (알림에)(써요) 추가)
+- 반송·질문: 없음
+- 자체 확인(참고): 설정 위치 줄 캡처에서 「알림에 써요」 한 줄로 묶임
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (sha256:405c17a269f9721670e96e517610c9fef3941fe16c2d124b3e60fc23dae97a3e · 478 항목) · cap:sync 0 · assembleDebug 성공(JAVA_HOME=Android Studio jbr · ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk 지정)
+- 재작업: 0
+
+## 라운드 resume-hang 1 · 2026-12-18 · 처음 구현이 아닌 수정 (에뮬레이터 실기 시험 결함 1건)
+- 화면: 16개 · 화면×필수 상태 138칸 (캡처 478장) · Custom 변경 없음
+- 설치: 없음
+- 원인: 앱이 약 3분 이상 백그라운드에 있다 돌아오는 순간 보낸 첫 읽기 요청(fetch)이 서비스 워커(msw)가 다시 뜨는 사이에 영영 끝나지 않는다. useRemote 가 그 요청을 기다리며 걸어 둔 뼈대 숨김(hold · data-skeleton-wait)이 풀리지 않아 빈 화면(또는 notification-settings 의 머리줄만)이 된다. 같은 탭에서 새로 부른 요청은 정상이므로 첫 요청만 끝나지 않는 문제 — 요청 함수에 끝을 보장하는 장치가 없었다. (증상 진단은 코디네이터 실기 시험 기록)
+- 수정: src/lib/api.ts — 읽기(GET) 요청에 시간 제한 8초 · 끊고 다시 시도 최대 3번(초과하면 ApiError(0) 로 실패 → useRemote 가 failed 로 정리하고 hold 해제). 화면이 다시 보일 때(visibilitychange · pageshow · Capacitor App appStateChange isActive) 끝나지 않은 읽기 요청을 시도 횟수를 쓰지 않고 다시 보낸다. 쓰기(POST 등)는 중복 위험이 있어 그대로. useRemote 는 api 가 반드시 끝나므로 hold 가 영구히 남지 않아 수정 없음. src/lib/notify.ts — notificationOpen 이동은 화면이 보인 뒤(visible 이면 다음 틱 · 아니면 visibilitychange 후) 한다.
+- 근거: 읽기 응답이 정상이면 경로가 그대로라(첫 시도 성공 시 동작 동일) 그려진 화면은 변하지 않는다 — 캡처 478/478 PASS · 코드 해시만 바뀜. 웹도 같은 코드: 정상 응답에서는 시간 제한이 걸리지 않음. 에뮬레이터 재현 확인은 코디네이터.
+- 유의: msw 'loading' 시나리오(delay infinite)는 이제 약 24초(8초×3) 뒤 실패 화면으로 바뀐다 — 캡처는 그 전에 찍히므로 영향 없음(캡처 PASS).
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 없음 (측정 증거 대상 아님 — 시각 변경 없음)
+- 게이트: tsc 0 · build 0 · eslint(api.ts · notify.ts) 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (478/478 · sha256:2773bb509ac338f1272187059668ca3050b0f0e7747d83346086e31c48b55c83) · cap:sync 0 · assembleDebug BUILD SUCCESSFUL (JAVA_HOME=Android Studio jbr · ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk) → android/app/build/outputs/apk/debug/app-debug.apk
+- 재작업: 캡처 3회 재실행 (처음 2회: 개발 서버 첫 컴파일이 30초 넘어 onboarding 4장 goto 시간 초과 · 서버를 미리 데운 뒤 478/478 PASS — 코드 문제 아님)
+
+## 라운드 · 2026-12-18 · 수정 — /audit final revisit-notify 4회차 Minor 2건
+- 화면: 변경 없음 (화면 코드 · 문구 · 모양 그대로) · Custom 0개
+- 설치: 없음
+- rn-r4-01 → 수정. 원인: api.ts 읽기 제한(8초×3회)이 서버 안쪽 카카오 장소 검색 제한(places.ts 8초)과 겹쳐, 느린 검색이면 바깥이 먼저 끊고 다시 보내 카카오 호출이 늘 수 있었다. 수정: src/lib/api.ts — `/api/candidates` · `/api/places`(바깥 서비스로 나가는 검색)는 바깥 제한 12초(안쪽 8초보다 길게) · 다시 시도 1번(=시도 횟수 1)으로 줄임. 다른 읽기는 8초×3회 그대로.
+- rn-r4-02 → 수정. 원인: `/api/scan/status` 마지막 응답이 방문을 만들고(created 표시를 먼저 세운 뒤 await) 같은 요청이 겹쳐 오면 만드는 중인 결과 없이 「0장 · 0건」을 돌려줄 수 있었다. 수정 두 겹: (1) src/lib/api.ts — 부수효과 있는 읽기(`/api/scan/status`)는 시간 초과로 다시 보내지 않음(시도 1번 · 화면 복귀 때만 다시 보냄) (2) src/mocks/handlers.ts — 만드는 작업을 `scanJobs`(WeakMap)에 담고 겹친 요청도 그 작업을 기다려 같은 결과를 돌려줌(중복 생성 · 빈 결과 없음).
+- 같은 원인: 부수효과 있는 GET 은 `/api/scan/status` 한 곳뿐(Grep: `http.get(` 핸들러 중 db 변경 — 다른 것은 읽기만). 바깥 서비스 호출 GET 은 candidates · places 두 주소(places/:id 는 안쪽 조회라 제외).
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 없음 (시각 변경 없음 — 측정 증거 대상 아님)
+- 게이트: tsc 0 · build 0 · eslint(api.ts · handlers.ts) 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS (9/9 · 478/478 · 겹침 202/202 · sha256:99e2b0c8f560504cfa104db106992bc670374af0576056f97ff9605b598108e8) · cap:sync 0 · assembleDebug BUILD SUCCESSFUL (JAVA_HOME=Android Studio jbr · ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk)
+- 재작업: 캡처 5회 재실행 (개발 서버 첫 컴파일이 30초 넘어 onboarding 4장 goto 시간 초과 · 포트 겹침 · 서버를 --host 0.0.0.0 으로 미리 데워 뒤 478/478 PASS — 코드 문제 아님)
+
+## 라운드 · 2026-12-21 · 버그 수정 (사용자 신고 — 방문 날짜 휠 연도 미적용)
+- 화면: visit-detail Editor 의 「방문 날짜」 시트만 · 화면×필수 상태 칸 변화 없음 · Custom 0개
+- 설치: 없음
+- 원인: SEED DatePicker 휠은 내부 wheelViewDate 만 바꾸고 value 는 안 바꾼다. 휠 값을 알려 주는 공개 콜백이 없다 (onViewDateChange 는 휠을 닫을 때만 · 확인은 draftDate 만 씀)
+- 고침: src/screens/visit-detail/Editor.tsx — 휠 열림 중 연·월 스핀버튼의 aria-valuetext 를 MutationObserver 로 읽어 draftDate 에 반영 (일 유지 · 그 달 마지막 날 · 오늘로 자름 · withYearMonth), 휠이 열린 채 「확인」이면 200ms(휠 확정 대기) 뒤 최신 휠 값을 읽어 반영. DatePicker 는 이 화면 한 곳뿐 (다른 곳 없음). node_modules 미수정
+- 한계: 휠이 열려 있는 동안 헤더 라벨(2020년 12월)은 SEED 내부 상태라 휠 값을 따라가지 않음 (공개 API 없음) — 닫으면 맞춰짐
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음 (새 문구 없음)
+- 자체 확인(참고): Playwright 3가지 — a) 2020-12-20 → 휠 2026 → 휠 열린 채 확인 → 선택 2026-12-20 · b) 휠 2024 → 헤더로 닫기 → 확인 → 2024-12-20 · c) 2025-01-31 → 휠 2월 → 확인 → 2월 28일. 마크업·스타일 추가 0 (감싸는 div 는 스타일 없음)
+- 게이트: tsc 0 · build 0 · eslint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS (138/138) · capture PASS (478/478 · 겹침 202/202 · sha256:c178d2b6c7c0b70df52f4ca538f80dda2d05cf1beff4653cc76a8502abdbca57)
+- 재작업: 캡처 3회 실행 (앞 2회는 개발 서버 첫 컴파일 시간 초과 · 포트 겹침 — 서버를 미리 데운 뒤 PASS · 코드 문제 아님)
+
+## 라운드 · 2026-12-21 · fix-list datepicker-wheel (Minor dp-02)
+- 화면: visit-detail 1곳 수정 (Editor.tsx 방문 날짜 시트)
+- 설치: 없음
+- fix-list: dp-02 → 수정 (dp-01 은 이번에 손대지 않음)
+- 원인·수정: 휠을 펼치는 순간의 휠 값을 draftDate 에 넣던 것 → 휠이 열릴 때의 연·월을 `wheelBase` 에 기억하고, 그 값에서 달라졌을 때만 draftDate · 확인 반영 (`wheelChanged`)
+- 증거(Playwright · 개발 서버 5190 · design/04-build/checks/dp02-verify.mjs): 시작 8월 19일 → ① 7월로 구경 후 휠 열었다 닫기 → 확인 = 8월 19일 유지 · ② 휠 월 1칸 → 7월 19일 · ③ 열린 채 2칸 → 6월 19일 · ④ 연 1칸 → 2025-08-19 · 회귀 31일 → 휠 2월 → 2월 28일
+- 같은 원인: 없음 (readWheel 사용처는 Editor.tsx 한 곳)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 마우스 휠·터치는 안 해 봄 — 키보드(ArrowUp)로 휠 값 변경
+- 게이트: tsc 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture FAIL (devPort 5279 을 프로젝트 표시 없는 다른 서버가 쓰는 중 — 남의 서버라 끄지 않음 · 캡처 못 함 · G4 미충족) · build 안 돌림
+- 재작업: 0
+
+## 라운드 3 · 2026-12-21 · fix-list r2 (datepicker-wheel dp-03)
+- 화면: 변경 1곳(visit-detail Editor 날짜 시트) · Custom 0 구현
+- 설치: 없음
+- fix-list: dp-03 → 수정
+- 증거: design/04-build/checks/dp03-verify.mjs (키보드 ArrowUp/Down · 개발 서버 5190 · 시나리오마다 새 페이지) — ① 8월 19일 유지 · ② 7월 19일 · ③ 6월 19일 · ⑤ 월 되돌림 8월 19일 · ⑥ 연 되돌림 8월 19일 · ⑦ 열린 채 되돌림 8월 19일 · ⑧ 즉시 확인 7월 19일 · 회귀 31일→2월 28일 · 2020-12-20→2026 열린 채 확인 2026년 12월
+- 원인/고침: wheelBase 고정 비교 → wheelDirty ref(한 번이라도 달라지면 되돌림 포함 매번 반영) · draftRef 로 확인 시점 최신 draftDate 사용 (setTimeout 클로저의 옛 값 문제)
+- 같은 원인: 없음 (wheelBase · draftDate 를 Grep — Editor.tsx 한 곳)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 자체 확인(참고): 마우스 휠·터치는 안 해 봄
+- 게이트: tsc 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture 안 돌림(코디네이터가 실행)
+- 재작업: 0
+
+## 라운드 notify-fix · 2026-12-22 · 수정 라운드 (12-22 실기 시험 결과)
+- 화면: 영향 화면 3개(notification-settings · home 로딩 · scan) · 화면×필수 상태 139칸 (scan.done-all-unmatched 1칸 추가) · Custom 0개 새로 구현
+- 설치: 없음
+- 고친 것:
+  1. 알림 밤 시간 제한 삭제 — NotifyEngine.java 의 quietHours()와 호출 · 쓰지 않게 된 import 제거 · notification-settings 의 delivery-rule-night 줄 제거 (notify.ts 에는 조용한 시간 로직이 없었고 주석 한 줄뿐)
+  2. 권한이 바뀐 뒤 감시 재등록 — notify.ts 동기화 서명에 getStatus 의 권한 상태(알림 · 위치 단계 · 정확한 위치 · 채널 둘)를 넣고, 앱 되돌아옴(appStateChange)에서도 syncIfChanged 를 부른다
+  3. 홈 로딩 뼈대 멈춤 — api.ts 읽기 요청이 text/html 응답이면 msw 워커를 stop→start 로 다시 켜고 다시 보냄. 마지막 시도도 HTML 이면 새로고침 1회(30초 안 반복 금지) 뒤 실패 처리
+  4. 사진 자동 정리 식당 배정(F1-f) — 실제 기록 모드는 사진 GPS 로 실제 장소 검색(searchNearby) 후 「확실」할 때만 식당 연결, 아니면 placeId 비움(식당 미정 · 위치 없음 표시). 데모·캡처 모드는 기존 가짜 식당 유지. scan.done-all-unmatched 시나리오 · routes 등록 · Done.tsx 가 모두 식당 미정이면 done-all-unmatched 키로 그림
+- 「확실함」 기준값 (사용자 확인 필요 · src/lib/places.ts): 가장 가까운 후보가 사진 위치에서 100m 이내(AUTO_ASSIGN_MAX_M=100) 이고, 다음 후보와의 거리 차가 40m 이상(AUTO_ASSIGN_GAP_M=40). 후보가 하나뿐이면 거리만 본다. 검색 반경 200m · 후보 최대 5곳. 장소 조회 실패 · 위치 없음도 식당 미정
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문:
+  - 사용자 확인: 위 기준값(100m · 40m)
+  - rules-builder / ux-writer: seed-map.json done-all-unmatched 의 result-detail 이 가리키는 키 screens.scan.done-all-unmatched.result-detail 이 content.json 에 없고 대신 unmatched-explain 이 있음. 코드는 그 자리에 unmatched-explain 을 썼다 — seed-map 의 contentKey 를 unmatched-explain 으로 맞춰야 함 (코드에서 문구를 지어 넣지 않음)
+- 자체 확인(참고): 해당 없음 (캡처는 코디네이터가 5279 우회로 돌림 · 이번 배정에서 capture 미실행)
+- 게이트: tsc/build 0 (npm run build) · eslint src 0 · lint-tokens PASS (7/7) · lint-code-copy PASS · check-coverage PASS (139/139) · capture 미실행 · cap sync android 0 · gradle assembleDebug BUILD SUCCESSFUL (android/app/build/outputs/apk/debug/app-debug.apk)
+- 재작업: 1 (handlers.ts import 중복 오류 수정)
+
+## 라운드 · 2026-12-22 · fix-list notify-fix r1 (nf-02)
+- 화면: 변경 1개(scan Done) · 화면×필수 상태 칸 수 변화 없음 · Custom 0개
+- 설치: 없음
+- fix-list: nf-02 → 수정 (src/screens/scan/Done.tsx tt(): 상태 키 → done → done-first-saved → common 순으로 찾아 키 이름이 노출되지 않게 함)
+- 같은 원인: tt() 쓰는 10개 키를 content.json 과 전 상태 대조 — 빠진 조합 없음(unmatched-explain 은 all-unmatched 에서만 쓰임)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 게이트: tsc 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage FAIL(G3 승인 뒤 content.json unmatched-explain 변경 — 재승인 필요, 코드 문제 아님) · capture 코디네이터 몫
+- 앱: cap sync android 0 · assembleDebug BUILD SUCCESSFUL
+
+## 라운드 · 2026-12-22 · 수정 dp-01 (review.json Minor)
+- 화면: visit-detail 편집 날짜 시트 1곳 · 새 필수 상태 없음 · Custom 0개
+- 설치: 없음
+- 고친 것: SEED DatePicker 공식 `actionsRef`(`navigateToDate`)로, 연·월 휠 값이 바뀐 뒤 350ms(휠 멈춤) 지나면 달력 머리 라벨을 선택 연·월로 이동. 즉시 호출하면 연→월을 연달아 돌릴 때 휠이 튀어 2020→2021 로 어긋나 디바운스로 바꿈
+- 바꾼 파일: src/screens/visit-detail/Editor.tsx
+- 검증: dp02-verify · dp03-verify 통과(고치기 전 결과와 동일, 단 c2_hdr 「2026년 8월」→「2026년 7월」로 라벨이 휠 값을 따라감)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 없음
+- 게이트: build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage FAIL(G3 승인 뒤 design-rules 변경 — 예상됨) · capture 미실행(코디네이터) · 디버그 APK assembleDebug 0
+
+## 라운드 · 2026-12-24 · 배포일 확정 (사용자 결정 — versionCode 2 를 12-24 에 올림)
+- 화면: 새 화면·상태 0 · Custom 0개. 날짜만 바뀜(home 공지 띠 · 설정 보조 문구 · 처리방침 요약·시행일 줄)
+- 설치: 없음
+- 고친 것: src/lib/policy-notices.ts `NOTIFY_RELEASE_DATE` 2026-12-21 → 2026-12-24 (주석 기록 포함). privacy-notify 시행일 12-28 → 12-31 · 공지 12-24 ~ 2027-01-07. privacy/terms-2026-12-21 은 그대로
+- 확인(함수 실행 · vite preview): 오늘(12-24) 띠 「개인정보 처리방침이 12월 31일부터 바뀌어요」 · 처리방침 「시행일 2026년 12월 31일」 · 「12월 31일부터 이렇게 바뀌어요」 · 이용약관 시행일 12-21 유지
+- 캡처 시계: 모두 상수 고정(오늘 날짜를 쓰지 않음) — before 12-18 · after 12-23 · notify-before 12-28. 시행 뒤(after) 픽스처는 전에는 12-23 이 privacy-notify 공지(12-21 시작)에 겹쳐 「시행 전 알림용 위치 건」이 골라졌고, 이제는 12-21 건의 「바뀌었어요」가 골라짐 → 해당 캡처 그림이 달라짐(의도한 상태와 일치)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 웹 재배포 여부(사용자 허락 필요) — 웹 처리방침의 시행일은 배포해야 12-31 로 바뀜
+- 게이트: tsc 0 · build 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(139/139) · capture 미실행(코디네이터)
+- 앱: cap sync android 0 · gradle bundleRelease assembleDebug BUILD SUCCESSFUL · AAB jarsigner jar verified (CN=Refeat) · versionCode 2 / 1.1.0
+- 재작업: 0
+
+## 라운드 · 2026-12-27 · 링크 공유 미리보기 카드 (og 태그)
+- 화면: 화면·상태·문구 변화 없음 · Custom 0개
+- 설치: 없음
+- 고친 것: index.html head 에 og 태그 11개 · twitter:card(summary_large_image). vite.config.ts 자리표시 치환을 replace → replaceAll(함수 치환)로 · public/assets/2d-graphic/og/og-refeat.jpg 추가(marketing/link-preview 원본 복사)
+- 확인: dist/index.html 에 `__META_` 0건 · dist 이미지 원본과 같음 · vite preview 200 image/jpeg
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문: 웹 배포 여부(사용자 허락 필요)
+- 게이트: build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(139/139) · capture 미실행(화면 변화 없음 · 게이트가 요구하지 않음. captures 코드 해시는 이 변경 전부터 현재 코드와 다름)

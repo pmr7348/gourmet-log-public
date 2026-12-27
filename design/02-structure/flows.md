@@ -542,12 +542,12 @@
 
 원인 처리 (pc-112): SDK 파일 불러오기 실패는 브라우저가 원인을 알려 주지 않는 일이 많다 — **원인을 가를 수 없으면 네트워크 문제로 본다.** 네트워크(원인 모름 포함)는 「다시 시도」가 서버를 실제로 다시 부른다. 다시 눌러도 낫지 않는 원인(키 · 등록하지 않은 도메인 · 사용량 한도)은 누르면 서버를 다시 부르지 않고 안내를 갱신해 반응한다(안내 줄이 잠깐 다시 강조됨 · pc-107 과 같은 방식 · 단추는 막지 않는다). 사용량 한도는 다음 날까지 낫지 않으므로 「오늘은 지도를 열 수 없어요」 취지 문구를 쓴다(문구 /write-copy). 어느 원인이든 상단 뒤로가 기록함으로 나가는 길이다.
 
-## F8 · 재방문 알림으로 지난 평가 떠올리기 — 목업 (prd: SCR-11 재방문 알림 · SCR-05 방문 상세 · UF-04 · UF-06 · Layer 3 회상 · 사용자 결정 2026-12-03)
-지난 방문에 평가가 있으면 알림이 메뉴와 평가를 함께 보여 주고 다시 묻지 않는다(F8). 평가가 없을 때만 평가 액션 3종으로 묻는다(F8-e). 웹에서 닿지 않는 앱 기준 목업이다 — `?state=` 로만 연다. 알림에는 도장이 늘 있고 그 도장은 지난 방문이 n번째였는지를 말하며 지난 방문 날짜 줄과 붙어 있다 — 지금 도착한 이번 방문의 수가 아니다(pc-168).
+## F8 · 재방문 알림으로 지난 평가 떠올리기 (prd: SCR-11 재방문 알림 · SCR-05 방문 상세 · UF-04 · UF-06 · Layer 3 회상 · 사용자 결정 2026-12-03)
+지난 방문에 평가가 있으면 알림이 메뉴와 평가를 함께 보여 주고 다시 묻지 않는다(F8). 평가가 없을 때만 평가 액션 3종으로 묻는다(F8-e). [2026-12-17 사용자 결정] 이 알림은 이제 안드로이드 앱의 실제 기능이다(F24 · F25) — 이 장의 상태는 실제 알림이 따를 모양의 시안이며 웹에서는 닿지 않는다(`?state=` 로만 연다). 알림에는 도장이 늘 있고 그 도장은 지난 방문이 n번째였는지를 말하며 지난 방문 날짜 줄과 붙어 있다 — 지금 도착한 이번 방문의 수가 아니다(pc-168).
 | 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
 |---|---|---|---|---|
 | 1 | revisit-notification | default | 잠금화면 알림의 한 문장에서 지난 메뉴와 그때 남긴 평가(이유가 있으면 최대 1개 — 여럿이면 SCR-12 근처 목록과 같은 정해진 순서의 첫째)를 읽는다 — 평가 액션 3종은 없다 (평가가 있는 방문 = 그 식당의 가장 최근 방문 · 근처 목록 줄과 같은 방문) | revisit-notification |
-| 2 | revisit-notification | default | 알림을 탭한다 (F8-a) | visit-detail |
+| 2 | revisit-notification | default | 알림을 탭한다 (F8-a) | place-detail |
 
 ## F8-e · 지난 방문에 평가가 없을 때 알림에서 바로 평가 (prd: SCR-11 · F6 ② 알림에서 바로 응답 · UF-06)
 | 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
@@ -556,12 +556,14 @@
 | 2 | revisit-notification | unrated | 알림을 펼쳐(`notification-expand`) 나온 평가 액션(좋음·보통·별로) 중 하나를 누른다. 액션이 「지난 방문」에 대한 평가임이 안내로 밝혀져 있다 | revisit-notification |
 | 3 | revisit-notification | rated | 저장 확인을 본다 (unrated 에서만 닿는다) | - |
 
-## F8-a · 알림을 탭해 방문 상세로 (prd: SCR-11 · UF-04)
+## F8-a · 알림을 탭해 식당 상세로 (prd: SCR-11 · UF-04)
 | 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
 |---|---|---|---|---|
-| 1a | revisit-notification | default | 평가가 있는 방문의 알림을 탭한다 (주 행동 open-notification) | visit-detail |
-| 1b | revisit-notification | unrated | 평가가 없는 방문의 알림을 탭한다 (주 행동 open-notification) | visit-detail |
-| 1c | revisit-notification | rated | 방금 평가를 남긴 뒤 알림을 탭한다 (보조 행동 — rated 의 주 행동은 없음 · 같은 방문을 가리킨다) | visit-detail |
+[2026-12-17] 알림을 탭하면 식당 상세로 간다(옛 목업의 방문 상세 직행을 바꿈 — 실제 알림은 식당 단위이고, 지난 방문 하나를 보려면 식당 상세의 지난 방문 줄을 누른다). 1a~1c 는 같은 도착이다.
+| 1a | revisit-notification | default | 평가가 있는 방문의 알림을 탭한다 (주 행동 open-notification) | place-detail |
+| 1b | revisit-notification | unrated | 평가가 없는 방문의 알림을 탭한다 (주 행동 open-notification) | place-detail |
+| 1c | revisit-notification | rated | 방금 평가를 남긴 뒤 알림을 탭한다 (보조 행동 — rated 의 주 행동은 없음 · 같은 식당을 가리킨다) | place-detail |
+| 1d | place-detail | revisit-arrival | 지난 방문 줄이 보이는 위치로 열린 식당 상세에서 그 줄(알림이 말한 방문)을 탭한다 | visit-detail |
 | 2a | visit-detail | rated-with-reasons | 출발이 default(평가 있는 방문)이고 이유가 있을 때 — 과거 메뉴와 평가 · 이유를 본다 | - |
 | 2a' | visit-detail | rated | 출발이 default(평가 있는 방문)이고 평가만 있을 때 — 과거 메뉴와 평가를 본다(이유 없음) | - |
 | 2b | visit-detail | default | 출발이 unrated(평가 없는 방문)일 때 — 과거 메뉴를 보고 평가는 비어 있다 | - |
@@ -1351,6 +1353,20 @@ Q-023 통일 규칙 (user-decision 2026-11-08): **「준비중」 요소는 모�
 - **첫 화면(pc-203)**: 360×800 첫 화면에 그림(대표 도장) · 결과 제목 · 「다시 간 식당」 줄 · 카드 2줄 이상(done-first-saved 계열은 안내 줄 포함 1줄 이상) · 하단 주 버튼이 든다. 안 들면 그림을 줄인다(값은 rules · measure).
 - **결과 유지 · 반영(pc-200 · pc-201)**: 유지하는 것은 「이번 정리로 생긴 방문 id 목록 + 펼침 여부」(탭 세션 저장소)이고 카드 내용 · 제목 숫자 · 「n건 모두 보기」 · 「식당 미정 n건」 · 「n번째」 · 「다시 간 식당 n곳」은 지금 기록에서 다시 읽는다. 지운 방문은 카드에서 빠지고 숫자는 지금 남은 수로 줄어 보이는 카드 수와 같다(거짓 숫자 없음) — 지운 카드를 눌러 「없는 방문」으로 가는 일이 없다. 식당을 정하면 카드 이름 · 미정 줄이 바로 바뀐다. 바뀐 카드 · 줄은 연출하지 않는다. 모두 지워졌거나 저장소가 비면 기록함으로 replace(Q-045 이력 규칙). 대표 도장은 이미 찍힌 뒤라 숫자만 지금 값으로 바뀌고 다시 찍지 않는다.
 
+## F1-f · 사진 자동 정리의 식당 배정 — 실제 기록 모드 (사용자 결정 2026-12-22 · 실기기 시험 결함 · usability:정확성 · usability:오류회복성)
+실제 기록 모드의 자동 정리(scan · 「사진 고르기 → 자동 정리」)는 **데모 식당을 무작위로 붙이지 않는다.** 방문마다 이렇게 정한다.
+- 사진에 위치(EXIF GPS)가 있다 → 실제 장소 검색(F2 와 같은 검색)의 후보 중 **가장 가까운 한 곳**을 붙인다. 단 **확실할 때만**이다 — 가장 가까운 후보가 기준 거리보다 멀거나, 후보가 여럿이 비슷하게 가까워 하나를 고를 수 없으면 붙이지 않는다. 기준 거리 값 · 「비슷하다」의 기준은 구현이 정하고 사용자에게 확인한다(예: 가장 가까운 곳이 약 100m 안이고 다음 후보와 거리 차가 뚜렷할 때).
+- 확실하지 않거나 장소 조회가 실패하거나 · 사진에 위치가 없다 → **식당 빈 방문**(placeId 비움 · 위치 없음 표시)으로 만든다. 거짓 식당을 붙이지 않는다.
+- 식당 빈 방문은 기존 흐름을 그대로 쓴다 — scan.done 의 「식당 미정 n건」 줄 · 카드 「식당 미정」 · 기록함의 식당 미정 띠 · 방문 상세 unmatched 의 「식당 정하기」(F5-c · F5-d). 새 행동 · 새 겹침 없음. 방문이 모두 식당 빈 방문이면 scan.done-all-unmatched 로 보인다(새 상태 · 주 행동 `go-home` 그대로).
+- 데모 · 캡처(fixture · `?demo=1` · `?state=`) 모드는 지금처럼 가짜 식당을 붙인다. 이 규칙은 실제 기록 모드에만 적용된다.
+- 사용자 확인 필요: 기준 거리 값 · 비슷한 후보의 판정 기준.
+
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1 | scan | done-all-unmatched | 사진 위치가 없거나 확실하지 않아 모두 식당 미정으로 저장된 결과를 읽고 카드 · 「식당 미정 3건」 줄로 식당을 정하러 가거나 주 버튼으로 기록함에 간다 | visit-detail |
+| 2 | visit-detail | unmatched-first-saved | (로그인 전 첫 기록이면 안내 줄과 함께, 아니면 unmatched) 「식당 정하기」를 누른다 | register-confirm |
+
+
 ## F1-e · 도장이 처음 보이는 방문 상세 (prd: SCR-04 등록 확인 · SCR-05 방문 상세 · QA 2026-12-05 M-02 · law:피크엔드 법칙 · usability:예측가능성)
 | 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
 |---|---|---|---|---|
@@ -1375,6 +1391,7 @@ Q-023 통일 규칙 (user-decision 2026-11-08): **「준비중」 요소는 모�
 | scan.done-first-saved-revisit (새) | `?state=done-first-saved-revisit` | 방문 3건 중 같은 식당 2건(다시 간 1곳) · 로그인 전 첫 기록 · 대표 도장 1 · 첫 기록 도장 없음 — 도장이 가장 많이 설 수 있는 경우로 합계 1 확인 | single `go-home` |
 | scan.done-one (새) | `?state=done-one` | 방문 1건 · 첫 방문 · 식당 정해짐 | single `go-home` |
 | scan.done-no-revisit (새) | `?state=done-no-revisit` | 방문 3건 · 모두 그 식당의 첫 방문 | single `go-home` |
+| scan.done-all-unmatched (새) | `?state=done-all-unmatched` | 실제 기록 모드에서 사진 위치가 없거나 가장 가까운 후보를 믿기 어려워 **방문 3건이 모두 식당 빈 방문**인 결과 · 카드 이름 자리는 모두 「식당 미정」 · 「식당 미정 3건」 사실 한 줄 · 다시 간 0건(대표 도장 · 「다시 간 식당」 줄 없음) | single `go-home` |
 | scan.done-expanded (새) | `?state=done-expanded` | done 과 같은 11건 · 펼친 뒤 모양 · 연출 없이 최종 모양 | single `go-home` |
 | settings.default (바뀜) | `?state=default` | `scan-all-row` 없음 · 겹침 4종의 「자세히」 펼침(`*-detail`) 추가분은 유지 | none |
 | map.scattered (바뀜) | `?state=scattered` | 겹침 없음 · 「모든 식당 보기」 보임 | collection `open-pin` |
@@ -1523,3 +1540,73 @@ Q-023 통일 규칙 (user-decision 2026-11-08): **「준비중」 요소는 모�
 
 확인 기준: 캡처 (1) default 맨 위에서 `upload-button` 이 보인다. (2) `?state=scrolled-down` — 「목록을 정해진 위치(위에서 다섯 번째 카드가 머리 아래에 오는 자리)까지 내린 위치 · 버튼 숨음 · 재노출 타이머 멈춤」으로 고정해 여는 상태. 버튼이 숨고 머리는 그대로다. (4) 맨 끝에서 버튼이 보이고 마지막 카드가 가려지지 않는다. (5) empty · loading · error 에 숨김이 없다. 측정 · 조작 확인(캡처 아님 · prototype-builder build-log 또는 measure): (3) 대기 뒤 · 위로 스크롤 뒤 다시 보인다 · 다시 보인 뒤 숨김 거리를 새로 센다 · (6) 버튼 포커스 시 숨지 않고 숨은 동안 Tab · 읽기에서 빠지지 않는다 · (7) 동작 줄이기에서 늘 보인다 · (8) kept-only 토스트 + 스크롤에서 숨지 않고 숨은 상태의 토스트 전에 버튼이 먼저 보인다 · (9) 숨어도 목록 끝 여백 높이가 변하지 않는다.
 인계: prototype-builder — 상태 `scrolled-down` 주소(진입 시 위 위치로 내려 숨은 상태 · 타이머 멈춤) · routes.json 갱신. rules-builder — 거리 · 대기 시간 · 움직임 값.
+
+## F24 · 알림 켜기 — 사전 고지 → 권한 → 켜짐 (prd: SCR-09 · SCR-11 · 사용자 결정 2026-12-17 · 구글 플레이 백그라운드 위치 사전 고지 · usability:사전방지성 · usability:사용자 주도권)
+앱 전용이다. 웹은 설정의 알림 줄이 「준비중」 배지 + 앱 출시 준비중 안내(F10)로 그대로이며 이 흐름이 없다. 웹에서 주소(`?state=`)로 두 화면이 열려도 캡처 전용이고, 토글 · 버튼을 누르면 기존 앱 출시 준비중 안내(app-soon-dialog)가 뜬다(pc-240). 시스템 권한 창(알림 · 위치)은 앱 화면이 아니라 표에 단계로 적되 계약 화면은 아니다.
+**배포 선행 조건(pc-229)**: 이 기능을 내보내기 전에 ① /build 가 위치가 먹었지 서버로 가지 않는 것을 코드로 확인한다(아니면 실제 보내는 곳을 고지에 적는다) ② 고지 글(「먹었지 서버로 보내지 않는다」)과 처리방침의 위치 항목 갱신을 같은 날 맞춘다. 둘 중 하나라도 안 맞으면 알림 기능은 열지 않는다.
+**권한 요청 순서(사용자 결정 2026-12-17 · pc-244)**: 고지 동의 → 알림 권한 → 정확한 위치(「앱 사용 중에만」까지) → 「항상 허용」 안내(always-guide). 한 고지가 두 종류(재방문 · 근처)를 함께 풀이한다.
+**상태 우선순위(pc-234 · pc-246)**: unsupported > error > permission-denied > location-while-in-use > no-places > default · off. 단 막힘 상태(permission-denied · location-while-in-use)는 켜 둔 토글이 하나 이상일 때만 선다 — 둘 다 꺼져 있으면 권한과 상관없이 off 가 먼저다(고지 전에 기기 설정으로 보내지 않는다). 「멈춤」 · 모자란 줄도 켜 둔 종류에만 선다. 막힘 상태의 토글은 켜진 모양 + 곁의 「멈춤」 표시(pc-228), 설정 첫 화면 요약 값은 「권한 필요」 · 「쓸 수 없음」으로 같은 사실을 말한다.
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1 | settings | app | 알림 줄(`notification-row` · 요약 값이 보이는 이동 줄)을 누른다 | notification-settings |
+| 2 | notification-settings | off | 두 토글 중 하나(`revisit-toggle` 또는 `nearby-toggle`)를 켠다. 고지 동의 기록이 없으면 권한이 이미 있어도 고지를 한 번은 거친다(pc-231). 동의 기록이 있고 권한도 모두 있으면 고지 없이 바로 켜져 default 가 된다 | notification-disclosure |
+| 3 | notification-disclosure | default | 위치를 왜 · 어떻게 쓰는지 읽고 `agree-and-continue` 를 누른다 (이 화면 전에는 어떤 권한도 요청하지 않는다). 거부해도 기록은 평소대로라는 범위 줄이 버튼 곁에 있다. 누르면 시스템 창이 알림 허용 → 정확한 위치 허용(사용 중에만까지) 순서로 뜬다 — 앱 화면이 아니라 계약 밖. 이미 권한이 있는 것은 건너뛴다 | notification-settings |
+| 4a | notification-disclosure | always-guide | 위치가 「사용 중에만」으로 끝났을 때(안드로이드 11+) — 「항상 허용」을 기기 설정에서 골라야 한다는 안내를 읽고 `open-os-settings` 를 누른다. 지금 하지 않으려면 보조 `later-always`(나중에)를 눌러 돌아간다(pc-230) | notification-settings |
+| 4a' | notification-settings | location-while-in-use | `later-always` 로 돌아오면 이 상태 — 토글은 켜진 모양 + 「멈춤」 · 「항상 허용 전에는 알림이 오지 않아요」 줄과 `open-os-settings` 가 언제든 다시 열 수 있게 남는다 | notification-settings |
+| 4b | notification-settings | default | 모두 허용되고 돌아오면 켠 토글이 켜진 채 있다. 알림이 오는 방식(`delivery-rules`)을 읽는다 | - |
+| 4c | notification-settings | location-while-in-use | 「항상 허용」으로 바꾸지 않고 돌아오면 이 상태 — 「항상 허용 전에는 알림이 오지 않아요」 줄 + `open-os-settings`. 켜 둔 토글 곁에 「멈춤」(앱을 켜 둔 동안에도 오지 않는다 — pc-228) | notification-settings |
+| 4d | notification-settings | permission-denied | 알림 · 위치를 거부하거나, 「정확한 위치」 없이 「대략」만 허용했거나(pc-227), 그 종류의 기기 알림 채널이 꺼져 있으면 이 상태 — 거부해도 앱은 평소대로 쓴다. 모자란 것마다 줄(`missing-permission-row`) + `open-os-settings`. 토글은 켜진 모양 + 「멈춤」 | notification-settings |
+
+## F24-a · 사전 고지에서 「나중에」 (prd: SCR-11 · usability:사용자 주도권)
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1 | notification-disclosure | default | 보조 `decline-disclosure` 를 누른다 — 권한을 요청하지 않는다 | notification-settings |
+| 2 | notification-settings | off | 토글이 꺼진 채 돌아온다 — 권한이 아직 없어도 permission-denied 가 아니라 off 다(pc-246). 불이익 · 독촉 문구 없음, 언제든 다시 켤 수 있다 | - |
+
+## F24-b · 권한이 모자란 알림 설정 (prd: SCR-09 · usability:오류회복성 · usability:변화제시성)
+기기 설정에서 권한을 끈 뒤 알림 설정에 다시 들어온 경우도 같다. 모자란 것은 알림 권한 · 위치 권한 · 정확한 위치 · 기기 알림 채널(재방문 · 근처 두 채널 따로) 넷이고, 켜 둔 토글이 하나 이상일 때만 이 상태가 선다(둘 다 꺼져 있으면 off · 채널 줄은 켜 둔 종류에만 · pc-246). 모두 permission-denied 의 `missing-permission-row` 한 줄 모양으로 받는다.
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1a | notification-settings | permission-denied | 모자란 줄을 읽고 `open-os-settings` 를 누른다 | notification-settings |
+| 1b | notification-settings | location-while-in-use | 「사용 중에만」이면 「항상 허용 전에는 알림이 오지 않아요」 줄을 읽고 `open-os-settings` 를 누른다 | notification-settings |
+| 1c | notification-settings | permission-denied | 권한을 두 번 거부해 시스템이 더는 권한 창을 띄우지 못하는 경우 — 고지 동의 기록이 있으면 토글을 켜도 고지를 다시 보이지 않고 이 상태로 바로 오며, 풀 길은 `open-os-settings` 뿐이다(헛도는 길 없음 · pc-232) | notification-settings |
+| 2 | notification-settings | default | 기기 설정에서 허용하고 돌아오면 앱이 권한을 다시 읽어 default 가 된다 | - |
+
+## F24-c · 알림 받을 식당이 없음 (prd: SCR-09 · usability:오류회복성 · ux-11 빈 화면 = 사실 + 다음 행동)
+위치가 있는 기록이 하나도 없다(사진에 위치가 없어 식당을 이름으로만 정한 기록뿐이거나 기록 0건).
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1 | notification-settings | no-places | 알림 받을 식당이 아직 없다는 사실 한 줄을 읽는다. 토글은 켜 둘 수 있다 | notification-settings |
+| 2 | notification-settings | no-places | 주 행동 `start-photo-pick`(사진으로 기록 남기기)을 누른다. 한 장이면 등록 확인, 두 장 이상이면 정리(F2-c 와 같은 장수 규칙) | register-confirm |
+
+## F24-d · 알림을 켜지 못함 (prd: SCR-09 · usability:오류회복성 · usability:변화제시성)
+원인을 둘로 가른다(pc-235). 등록 실패는 다시 하면 낫는 일이라 error(`retry`), 이 기기에서 쓸 수 없는 경우(Google Play 서비스 없음 등)는 다시 해도 낫지 않으므로 unsupported(다시 시도 없음).
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1 | notification-settings | error | 위치 감시 등록에 실패했다는 안내를 읽는다 — 실패한 토글만 꺼진 채 되돌아와(다른 종류는 그대로 · pc-234) 켜진 것처럼 보이지 않는다 | notification-settings |
+| 2 | notification-settings | error | `retry` 를 누른다. 성공하면 default | notification-settings |
+| 3 | notification-settings | unsupported | 이 기기에서는 알림을 쓸 수 없다는 사실 한 줄을 읽는다 — 토글 없이 사실 한 줄만 보이고 다시 시도 · 독촉이 없다 | - |
+
+## F24-e · 알림 끄기 (prd: SCR-09 · usability:사용자 주도권)
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1 | notification-settings | default | 켜진 토글을 끈다 — 확인 창 없이 즉시, 그 종류의 감시만 멈춘다 | notification-settings |
+| 2 | notification-settings | off | 둘 다 끄면 off 가 된다. 권한은 그대로 두고(기기 설정에서만 바뀜) 위치 감시만 모두 해제한다 | - |
+
+## F25 · 알림을 받고 식당으로 — 재방문 · 근처 (prd: SCR-11 · SCR-08 · UF-04 · UF-10 · 사용자 결정 2026-12-17)
+앱 전용. 보내는 규칙(사용자 확인 2026-12-17): **같은 식당 하루 1번은 식당 단위로 센다(재방문 · 근처 합쳐) · 하루 최대 3개는 근처 알림에만 걸고 재방문 알림은 상한 밖이다**(사용자 결정 2026-12-17 · pc-245 — 근처가 3개를 먼저 다 써도 재방문은 온다) · 시간 제한은 두지 않는다(밤에도 보낸다 — 사용자 결정 2026-12-22 · 근처 · 재방문 모두) · 앱은 지금 위치에서 가까운 100곳만 감시. 반경 · 머문 시간 값은 구현이 정하고 사용자에게 확인한다(반경 예 150m).
+**근처 → 재방문 갱신(사용자 결정 · pc-226)**: 근처 알림(ENTER)이 나간 같은 식당에서 이어 머물러 재방문(DWELL)이 되면 새 알림을 울리지 않고 같은 알림 자리(식당마다 알림 하나)의 내용을 재방문 모양으로 조용히 갱신한다. 횟수(하루 1번 · 근처 3개)는 갱신으로 늘지 않는다. 그 알림을 이미 열었거나 밀어 지웠으면 다시 띄우지 않는다. 재방문만 켠 사람은 DWELL 때 처음 보내고(근처 상한과 무관), 근처만 켠 사람은 갱신 없이 근처로 남는다.
+**갱신 뒤 머리 · 채널(pc-247)**: 갱신하면 알림 머리의 종류 표시가 재방문으로 바뀐다 — 같은 알림 자리라 종류는 채널 이름이 아니라 알림 안의 짧은 보조 글로 밝힌다(문구 /write-copy). 재방문이 꺼져 있으면(앱 재방문 토글 꺼짐 · 기기 설정에서 재방문 알림 채널 꺼짐) 갱신하지 않고 근처 알림으로 남는다 — 끈 종류의 내용이 근처 알림을 타고 도착하지 않는다.
+**감시 다시 걸기(pc-242)**: 가까운 100곳은 크게 이동했을 때 · 새 기록이 생기거나 지워졌을 때 다시 고르고, 기기를 다시 켠 뒤 · 앱을 업데이트한 뒤에는 감시를 다시 건다(구현 규칙 — /build).
+**알림 머리(pc-236)**: 알림 머리(알림 안의 짧은 보조 글 · 채널 이름이 아님 · pc-247)에 재방문 · 근처 중 어느 종류인지 밝힌다(문구 /write-copy).
+**알림에서 바로 평가는 이번 범위 밖(확정 · pc-239)**: 실제 알림에는 평가 액션을 달지 않는다. unrated 의 notification-actions · rated 는 시안으로만 캡처 · 검수하고 구현 대상이 아니다.
+| 단계 | 화면 id | 상태 | 사용자 행동 | 다음 화면 id |
+|---|---|---|---|---|
+| 1a | revisit-notification | default | (재방문 · DWELL — 기록한 식당 가까이에 머물 때) 알림의 지난 메뉴 + 평가 한 문장을 읽고 탭한다 | place-detail |
+| 1b | revisit-notification | unrated | (재방문 · 지난 방문에 평가 없음) 지난 메뉴 한 문장을 읽고 탭한다. 실제 알림에는 평가 액션을 달지 않는다(확정 — 위) | place-detail |
+| 1c | revisit-notification | passing | (근처 · ENTER — 기록한 식당 반경 안으로 들어올 때) 식당 이름 + 지난 메뉴 한 문장을 읽고 탭한다. 이어 머물면 이 알림이 1a · 1b 모양으로 바뀐다 | place-detail |
+| 2a | place-detail | revisit-arrival | 두 종류 모두 — 알림이 가리킨 방문 줄(지난 메뉴)이 보이는 위치로 열리고 그 줄이 한 번 알려진다(오늘 방문을 먼저 기록했어도 알림이 가리킨 방문 줄 · pc-237). 줄을 누르면 방문 상세(F8-a 1d) | visit-detail |
+| 2c | place-detail | empty | 알림에 든 식당 기록이 이미 지워졌다 — 기존 빈 화면 `go-home` 로 기록함으로 간다 | home |
+
+- 알림으로 앱이 새로 켜졌을 때 뒤로 가기는 기록함이다. 이미 앱이 열려 있으면 그 위에 식당 상세가 쌓인다.
+- 알림이 오지 않는 경우(권한 모자람 · 상한 · 위치 없는 기록)는 앱이 아무것도 보이지 않는다 — 안내는 알림 설정(F24-b · F24-c)이 한 곳에서 말한다.

@@ -474,7 +474,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
                       {t("screens.receipt.result.low-confidence-summary", { n: lowCount })}
                     </Text>
                     <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid={editing !== null ? "row-edit-hint" : "low-confidence-hint"}>
-                      {editing !== null ? t("screens.receipt.result-row-edit.row-edit-hint") : t("screens.receipt.result.low-confidence-hint")}
+                      {editing !== null ? t(forVisit ? "screens.receipt.result-row-edit.row-edit-hint" : "screens.receipt.result-row-edit.row-edit-hint-pick") : t("screens.receipt.result.low-confidence-hint")}
                     </Text>
                   </>
                 ) : null}

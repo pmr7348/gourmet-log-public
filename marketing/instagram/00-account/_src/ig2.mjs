@@ -18,7 +18,7 @@ const b = await chromium.launch();
 const shot = async (html, w, h, out) => { const p = await b.newPage({ viewport: { width: w, height: h } }); await p.setContent(html); await p.waitForTimeout(400); await p.screenshot({ path: out }); await p.close(); };
 const base = `*{margin:0;box-sizing:border-box}body{font-family:Pretendard,'Malgun Gothic',sans-serif;}`;
 for (const [i, [k]] of hl.entries()) {
-  await shot(`<html><style>${base}</style><body style="width:1080px;height:1920px;background:${C.weak};display:flex;align-items:center;justify-content:center">${svgIcon(k, 600)}</body></html>`, 1080, 1920, `${D}instagram-highlight-0${i+1}-${k}.png`);
+  await shot(`<html><style>${base}</style><body style="width:1080px;height:1920px;background:${C.weak};display:flex;align-items:center;justify-content:center">${svgIcon(k, 600)}</body></html>`, 1080, 1920, `${D}00-account/highlight/instagram-highlight-0${i+1}-${k}.png`);
 }
 const img = f => 'data:image/webp;base64,' + fs.readFileSync(A + 'photo/' + f).toString('base64');
 const lockup = 'data:image/svg+xml;base64,' + fs.readFileSync(A + '2d-graphic/logo/lockup-a.svg').toString('base64');
@@ -44,12 +44,12 @@ h1 em{font-style:normal;color:${C.brand}}
 <div class="plate"><div class="ph"><div class="seal"><div class="c"><b>3</b></div><i>번째</i></div></div></div>
 <div class="steps"><span><span class="n">1</span>사진 고르기</span><span class="ar">→</span><span><span class="n">2</span>자동 정리</span><span class="ar">→</span><span><span class="n">3</span>기록함에 저장</span></div>
 <div class="cta">프로필 링크에서 바로 써 볼 수 있어요</div></div></body></html>`;
-await shot(post, 1080, 1350, D + 'instagram-post-01-intro.png');
+await shot(post, 1080, 1350, D + 'feed/post-01-intro/instagram-post-01-intro.png');
 // preview: profile header mock with highlights + post
 const pv = `<html><style>${base} body{background:#fff;padding:32px;width:1100px}.row{display:flex;gap:28px;margin-top:28px}.h{text-align:center;font-size:15px;color:#222}.h div{width:86px;height:86px;border-radius:50%;padding:3px;border:1px solid #dbdbdb}.h img{width:100%;height:100%;border-radius:50%;object-fit:cover}</style><body>
-<div style="display:flex;align-items:center;gap:40px"><img src="file:///${D}instagram-profile-a-brick.png" style="width:150px;border-radius:50%"><div><b style="font-size:26px">iatelog</b><div style="margin-top:10px;font-size:16px">게시물 1 &nbsp; 팔로워 0 &nbsp; 팔로우 0</div><div style="margin-top:10px;font-size:15px"><b>먹었지</b><br>음식 사진으로 쌓는 내 식당 기록장</div></div></div>
-<div class="row">${hl.map(([k,l],i)=>`<div class="h"><div><img src="file:///${D}instagram-highlight-0${i+1}-${k}.png"></div><p style="margin-top:6px">${l}</p></div>`).join('')}</div>
-<div style="margin-top:28px;border-top:1px solid #eee;padding-top:4px"><img src="file:///${D}instagram-post-01-intro.png" style="width:340px"></div></body></html>`;
+<div style="display:flex;align-items:center;gap:40px"><img src="file:///${D}00-account/profile/instagram-profile-a-brick.png" style="width:150px;border-radius:50%"><div><b style="font-size:26px">iatelog</b><div style="margin-top:10px;font-size:16px">게시물 1 &nbsp; 팔로워 0 &nbsp; 팔로우 0</div><div style="margin-top:10px;font-size:15px"><b>먹었지</b><br>음식 사진으로 쌓는 내 식당 기록장</div></div></div>
+<div class="row">${hl.map(([k,l],i)=>`<div class="h"><div><img src="file:///${D}00-account/highlight/instagram-highlight-0${i+1}-${k}.png"></div><p style="margin-top:6px">${l}</p></div>`).join('')}</div>
+<div style="margin-top:28px;border-top:1px solid #eee;padding-top:4px"><img src="file:///${D}feed/post-01-intro/instagram-post-01-intro.png" style="width:340px"></div></body></html>`;
 fs.writeFileSync(D + '_pv.html', pv);
 const p = await b.newPage({ viewport: { width: 1160, height: 900 } }); await p.goto('file:///' + D + '_pv.html'); await p.waitForTimeout(600);
-await p.screenshot({ path: D + 'instagram-set-preview.png', fullPage: true }); await b.close(); fs.unlinkSync(D + '_pv.html');
+await p.screenshot({ path: D + '00-account/instagram-set-preview.png', fullPage: true }); await b.close(); fs.unlinkSync(D + '_pv.html');

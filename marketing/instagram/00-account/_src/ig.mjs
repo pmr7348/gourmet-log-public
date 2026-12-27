@@ -1,7 +1,7 @@
 import { createRequire } from 'module';
 const require = createRequire('~/Downloads/Gourmet Log/package.json');
 const { chromium } = require('playwright'); const fs = require('fs');
-const D = '~/Downloads/Gourmet Log/marketing/instagram/';
+const D = '~/Downloads/Gourmet Log/marketing/instagram/00-account/profile/';
 const names = ['instagram-profile-a-brick','instagram-profile-b-paper','instagram-profile-c-seal'];
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1080 } });
 for (const n of names) { await p.goto('file:///' + D + n + '.svg'); await p.screenshot({ path: D + n + '.png' }); }

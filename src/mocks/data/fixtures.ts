@@ -207,7 +207,8 @@ export const fixtureSeeds: Record<string, Record<string, () => void>> = {
     "signed-in-delete-failed": () => seedFixture({ session: "active", account: synced(clone(ALL)) }),
   },
   "policy-document": {
-    notice: noticeClock,
+    // 처리방침 요약 — 알림용 위치 변경 건(privacy-notify)이 시행 전으로 서는 날 (앞 건은 시행된 뒤)
+    notice: () => setNoticeClock(fixtureClock("notify-before")),
   },
   login: {
     default: () => seedFixture({ pre: [] }),

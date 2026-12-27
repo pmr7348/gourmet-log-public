@@ -1,5 +1,5 @@
 import { ActionButton, Badge, BottomSheet, Callout, HStack, PrefixIcon, Skeleton, Text, VStack } from "@seed-design/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PhotoSlot } from "../../components/custom/PhotoSlot/index.tsx";
 import { ShareCard } from "../../components/custom/ShareCard/index.tsx";
 import { IS_APP, t, tOpt } from "../../lib/content.ts";
@@ -18,7 +18,7 @@ import { showResultToast } from "../../ui/ResultToast.tsx";
 import { EmptyState, SkeletonVisitMonths } from "../../ui/States.tsx";
 import { VisitMonths, useInit } from "../../ui/lists.tsx";
 
-type Init = { share?: "fallback" };
+type Init = { share?: "fallback"; arrival?: string; /** 시안 주소에서만 — 강조를 켠 채로 둔다 */ arrivalHold?: boolean };
 type Body = { place: PlaceView; visits: VisitView[]; menus: { name: string; count: number }[] };
 const k = "screens.place-detail";
 const btn = { width: "100%", borderRadius: "var(--seed-radius-r1)" } as const;
@@ -31,6 +31,24 @@ export default function PlaceDetail({ id }: { id?: string }) {
 
 function Inner({ id, init }: { id?: string; init: Init }) {
   const data = useRemote<Body>(`/api/places/${id ?? "default"}`);
+  // 알림이 가리킨 방문 — 알림으로 열면 주소의 ?arrival= · 시안 주소는 응답(init)이 정한다. 지워진 방문이면 강조 없이 열린다 (pc-237)
+  const arrival = init.arrival ?? new URLSearchParams(window.location.search).get("arrival") ?? undefined;
+  const arrivalShown = data.status === "ready" && arrival !== undefined && data.data.visits.some((v) => v.id === arrival) ? arrival : undefined;
+  useEffect(() => {
+    if (!arrivalShown) return;
+    // 줄이 상단 바 아래 ~ 하단 바 위에 온전히 보이면 움직이지 않고, 가려지면 보이는 영역의 세로 가운데로 즉시 옮긴다 (29-12)
+    const el = document.querySelector(`[data-testid="history-${arrivalShown}"]`);
+    if (!el) return;
+    const bar = document.querySelector(".screen-top-bar")?.getBoundingClientRect().bottom ?? 0;
+    const foot = document.querySelector(".bottom-bar")?.getBoundingClientRect().top ?? window.innerHeight;
+    const r = el.getBoundingClientRect();
+    if (r.top >= bar && r.bottom <= foot) return;
+    const delta = r.top + r.height / 2 - (bar + foot) / 2;
+    // 하단 바가 있는 화면은 본문 칸(.app-frame__body)이 스크롤한다
+    const scroller = el.closest(".app-frame__body");
+    if (scroller) scroller.scrollBy({ top: delta, behavior: "instant" });
+    else window.scrollBy({ top: delta, behavior: "instant" });
+  }, [arrivalShown]);
   const [sheet, setSheet] = useState(false);
   const [fallback, setFallback] = useState(init.share === "fallback");
   const [busy, setBusy] = useState(false);
@@ -274,7 +292,7 @@ function Inner({ id, init }: { id?: string; init: Init }) {
             {t(`${k}.default.history-title`)}
           </Text>
         </Gutter>
-        <VisitMonths visits={visits} onOpen={(v) => void navigate(`/visit-detail/${v.id}`)} unmatchedBadge={t("common.needs-check")} tidPrefix="history" sealMax={1} menuTitle />
+        <VisitMonths visits={visits} onOpen={(v) => void navigate(`/visit-detail/${v.id}`)} unmatchedBadge={t("common.needs-check")} tidPrefix="history" sealMax={1} menuTitle arrivalId={arrivalShown} arrivalLabel={t(`${k}.revisit-arrival.arrival-row-label`)} arrivalHold={init.arrivalHold} />
       </VStack>
       {/* 본문 끝 아래 여백을 바 바뀜 구간(x14)만큼 더 둔다 — 짧은 화면에서도 스크롤 끝에서 바 바뀜이 1 에 닿는다 (rv-r2-12) */}
       <div className="screen-bottom" style={{ height: "calc(var(--seed-dimension-spacing-y-screen-bottom) + var(--seed-dimension-x14))" }} />

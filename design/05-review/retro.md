@@ -769,3 +769,58 @@
 | ux-auditor | /audit final (policy-2026-12-21 1 · ps-01 재확인) | 2026-12-12T22:51:18+09:00 | 2026-12-12T22:55:34+09:00 | 4 | check-audit-output PASS · 검수 PASS (Minor 1 p21-01 · ps-01 해결) · check-review FAIL(G3 재승인 대기) |
 | prototype-builder | /build (fix policy-2026-12-21 2 · p21-01 「사라질 수」 묶기) | 2026-12-12T23:03:43+09:00 | 2026-12-12T23:16:11+09:00 | 12 | lint-code-copy PASS · lint-tokens PASS · capture PASS · check-coverage PASS |
 | ux-auditor | /audit final (policy-2026-12-21 2 · p21-01 재검수) | 2026-12-13T00:53:29+09:00 | 2026-12-13T00:55:13+09:00 | 2 | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS 11/11 |
+| structure-builder | /structure (revisit-notify 수정 라운드 · SCR-11 실제 알림) | 2026-12-17T20:06:54+09:00 | 2026-12-17T20:09:52+09:00 | 3 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (revisit-notify 회차 46) | 2026-12-17T20:10:00+09:00 | 2026-12-17T20:14:15+09:00 | 4 | check-audit-output PASS · 사전 점검 PASS (Critical 0 · Major 5 · Minor 14) |
+| structure-builder | /structure (revisit-notify 2차 · pc-226~244 반영) | 2026-12-17T21:57:16+09:00 | 2026-12-17T22:00:02+09:00 | 3 | check-contract PASS 9/9 |
+| structure-builder | /structure (revisit-notify 3차 · prdRef 정리) | 2026-12-17T22:00:16+09:00 | 2026-12-17T22:00:38+09:00 | 0 | check-contract PASS 9/9 |
+| ux-auditor | /audit precheck (revisit-notify 회차 47 재점검) | 2026-12-17T22:00:41+09:00 | 2026-12-17T22:03:28+09:00 | 3 | check-audit-output PASS · 사전 점검 PASS (회차 46 19건 해결 · 새 Major 1 · Minor 3) |
+| structure-builder | /structure (revisit-notify 4차 · pc-245~248) | 2026-12-17T22:06:47+09:00 | 2026-12-17T22:08:10+09:00 | 1 | check-contract PASS |
+| ux-auditor | /audit precheck (revisit-notify 회차 48 재점검) | 2026-12-17T22:08:13+09:00 | 2026-12-17T22:09:18+09:00 | 1 | check-audit-output PASS · 사전 점검 PASS (pc-245~248 해결 · 새 Minor 1 pc-249) |
+| structure-builder | /structure (revisit-notify 5차 · pc-249 글자 정리) | 2026-12-17T22:09:21+09:00 | 2026-12-17T22:09:41+09:00 | 0 | check-contract PASS |
+| ux-writer | /write-copy (revisit-notify) | 2026-12-17T22:17:32+09:00 | 2026-12-17T22:22:41+09:00 | 5 | lint-copy PASS 6/6 |
+| rules-builder | /rules (revisit-notify 새 요소) | 2026-12-17T22:22:41+09:00 | 2026-12-17T22:30:48+09:00 | 8 | check-rules PASS 15/15 |
+| ux-writer | /write-copy (revisit-notify · 라이팅 보강 반영: 시각 오전/오후 · 문장 속 UI 이름) | 2026-12-17T22:43:03+09:00 | 2026-12-17T22:44:17+09:00 | 1 | lint-copy PASS 6/6 · 문체 경고 3건(법정 본문 · notes 사유) · check-rules PASS |
+| prototype-builder | /build (revisit-notify · 지오펜스 네이티브 · 알림 설정·고지 화면 · versionCode 2) | 2026-12-17T22:46:20+09:00 | 2026-12-17T23:12:43+09:00 | 26 | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS(478장) |
+| ux-auditor | /audit final (revisit-notify 1회차) | 2026-12-17T23:13:00+09:00 | 2026-12-17T23:21:27+09:00 | 8 | check-audit-output PASS · 검수 FAIL (Major 3 · Minor 10) |
+| ux-writer | /write-copy (revisit-notify 1회차 fix: rn-r1-01·02·03·04·09·10·11) | 2026-12-17T23:32:25+09:00 | 2026-12-17T23:35:23+09:00 | 3 | lint-copy 5/6 FAIL — G2 승인 뒤 산출물 변경(구조 수정과 같은 라운드 · 재승인 대기) |
+| structure-builder | /structure (rn-r1-13 unsupported 문장) | 2026-12-17T23:32:25+09:00 | 2026-12-17T23:35:23+09:00 | 3 | check-contract PASS 9/9 |
+| prototype-builder | /build (revisit-notify 1회차 fix: rn-r1-01 후속·03·05·06·07·08·12) | 2026-12-18T01:42:49+09:00 | 2026-12-18T01:57:15+09:00 | 14 | lint-tokens · lint-code-copy · check-coverage · capture PASS(478장) |
+| ux-auditor | /audit final (revisit-notify 2회차) | 2026-12-18T01:57:33+09:00 | 2026-12-18T02:05:37+09:00 | 8 | check-audit-output PASS · 검수 PASS (Minor 2) · check-review PASS 11/11 |
+| prototype-builder | /build (revisit-notify 2회차 Minor: rn-r2-01 · rn-r2-02 배포일 12-21) | 2026-12-18T02:23:12+09:00 | 2026-12-18T02:35:27+09:00 | 12 | lint-tokens · lint-code-copy · check-coverage · capture PASS(478장) |
+| ux-auditor | /audit final (revisit-notify 3회차) | 2026-12-18T02:35:38+09:00 | 2026-12-18T02:37:35+09:00 | 2 | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS 11/11 |
+| prototype-builder | /build (에뮬레이터 시험 결함: 백그라운드 복귀 직후 이동 시 빈 화면 — 읽기 요청 시간 제한·재시도 · 알림 이동은 화면이 보인 뒤) | 2026-12-18T14:04:30+09:00 | 2026-12-18T14:41:02+09:00 | 37 | lint-tokens · lint-code-copy · check-coverage · capture PASS(478장) |
+| ux-auditor | /audit final (revisit-notify 4회차 · 회귀) | 2026-12-18T14:59:56+09:00 | 2026-12-18T15:03:52+09:00 | 4 | check-audit-output PASS · 검수 PASS (Minor 2 — rn-r4-01 · 02) · check-review PASS 11/11 |
+| prototype-builder | /build (revisit-notify 4회차 Minor: rn-r4-01 장소 검색 제한 · rn-r4-02 사진 정리 상태 중복) | 2026-12-18T15:03:58+09:00 | 2026-12-18T15:47:01+09:00 | 43 | lint-tokens · lint-code-copy · check-coverage · capture PASS(478장) |
+| ux-auditor | /audit final (revisit-notify 5회차) | 2026-12-18T15:47:21+09:00 | 2026-12-18T15:48:34+09:00 | 1 | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS 11/11 |
+| prototype-builder | /build (사용자 신고: 방문 날짜 연·월 휠 미반영) | 2026-12-21T00:44:01+09:00 | 2026-12-21T01:13:33+09:00 | 30 | lint-tokens · lint-code-copy · check-coverage · capture PASS(478장) |
+| ux-auditor | /audit final (datepicker-wheel 1회차) | 2026-12-21T01:13:51+09:00 | 2026-12-21T01:16:30+09:00 | 3 | check-audit-output PASS · 검수 PASS (Minor dp-01 · dp-02) · check-review PASS 11/11 |
+| prototype-builder | /build (datepicker-wheel dp-02 · capture 는 코디네이터가 서버 띄운 뒤 재실행) | 2026-12-21T01:16:34+09:00 | 2026-12-21T01:35:23+09:00 | 19 | lint-tokens · lint-code-copy · check-coverage PASS · capture PASS(478장, 코디네이터 실행) |
+| ux-auditor | /audit final (datepicker-wheel 2회차) | 2026-12-21T01:35:29+09:00 | 2026-12-21T01:37:25+09:00 | 2 | check-audit-output PASS · 검수 FAIL (Major dp-03) · check-review FAIL 9/11 |
+| prototype-builder | /build (datepicker-wheel dp-03 · capture 는 코디네이터 실행) | 2026-12-21T01:37:34+09:00 | 2026-12-21T01:51:36+09:00 | 14 | lint-tokens · lint-code-copy · check-coverage PASS · capture PASS(478장, 코디네이터 실행) |
+| ux-auditor | /audit final (datepicker-wheel 3회차) | 2026-12-21T01:51:39+09:00 | 2026-12-21T01:53:01+09:00 | 1 | check-audit-output PASS · 검수 PASS (Minor dp-01 열림) · check-review PASS 11/11 |
+| ux-writer | /write-copy (밤 시간 제한 근처 알림만 — 뒤에 사용자 정정으로 삭제) | 2026-12-22T03:38:04+09:00 | 2026-12-22T03:38:44+09:00 | 1 | lint-copy PASS 6/6 |
+| ux-writer | /write-copy (정정: 밤 시간 제한 문구 삭제) | 2026-12-22T03:38:51+09:00 | 2026-12-22T03:39:09+09:00 | 0 | lint-copy PASS 6/6 |
+| structure-builder | /structure (밤 제한 삭제 · 자동 정리 실제 식당 배정 F1-f · scan done-all-unmatched) | 2026-12-22T03:38:04+09:00 | 2026-12-22T03:39:30+09:00 | 1 | check-contract PASS 9/9 |
+| ux-writer | /write-copy (scan done-all-unmatched 문구 7개) | 2026-12-22T03:39:34+09:00 | 2026-12-22T03:40:10+09:00 | 1 | lint-copy FAIL (G2 재승인 필요 — 문구 문제 아님) |
+| rules-builder | /rules (seed-map: night 줄 제거 · scan done-all-unmatched 매핑 · 29-3 · 26절) | 2026-12-22T03:39:34+09:00 | 2026-12-22T03:40:37+09:00 | 1 | check-rules FAIL 14/15 · lint-copy FAIL 5/6 (둘 다 G2 재승인 필요) |
+| prototype-builder | /build notify-fix (밤 제한 코드 삭제 · 권한 변경 뒤 지오펜스 재등록 · 복귀 뒤 홈 멈춤 · 자동 정리 F1-f · done-all-unmatched) | 배정 시각 미측정 — 세션 기록으로 채움 | 2026-12-22T12:51:33+09:00 | — | lint-tokens PASS 7/7 · lint-code-copy PASS · check-coverage PASS 139/139 · assembleDebug 성공 · seed-map 키 반송 1건 |
+| rules-builder | /rules (seed-map done-all-unmatched contentKey → unmatched-explain) | 2026-12-22T12:51:33+09:00 | 2026-12-22T12:52:50+09:00 | 1 | check-rules PASS 15/15 (G3 재승인 필요) |
+| ux-auditor | /audit final notify-fix 라운드 1 | 2026-12-22T13:01:13+09:00 | 2026-12-22T13:04:58+09:00 | 4 | check-audit-output PASS · 검수 FAIL (Major nf-01 · nf-02, Minor nf-03 — nf-03 은 검수 전 12:52 에 이미 고쳐짐) |
+| ux-writer | /write-copy nf-01 (unmatched-explain 문구) | 2026-12-22T13:05:02+09:00 | 2026-12-22T13:05:34+09:00 | 0 | lint-copy PASS 6/6 |
+| rules-builder | /rules (design-rules 2906행 깨진 문장) | 2026-12-22T13:05:02+09:00 | 2026-12-22T13:05:31+09:00 | 0 | check-rules PASS 15/15 |
+| prototype-builder | /build nf-02 (Done.tsx 키 찾기 순서) | 2026-12-22T13:05:34+09:00 | 2026-12-22T13:06:48+09:00 | — | lint-tokens PASS · lint-code-copy PASS · check-coverage FAIL (G3 재승인 필요 — design-rules.md · content.json 기존 값 변경 1) · assembleDebug 성공 |
+| ux-auditor | /audit final notify-fix 라운드 2 | 2026-12-22T13:37:05+09:00 | 2026-12-22T13:39:38+09:00 | — | check-audit-output PASS · 검수 PASS (Major 0 · Minor dp-01 · nf-04) · check-review PASS 11/11 |
+| rules-builder | /rules nf-04 (design-rules 26 첫 정리+모두 미정 도장 1) | 2026-12-22T14:13:41+09:00 | 2026-12-22T14:14:20+09:00 | — | check-rules PASS |
+| prototype-builder | /build dp-01 (날짜 휠 머리 라벨 · navigateToDate) | 2026-12-22T14:13:41+09:00 | 2026-12-22T14:20:13+09:00 | — | lint-tokens PASS · lint-code-copy PASS · check-coverage FAIL (G3 재승인 대기) · dp02·dp03 검증 통과 · assembleDebug 성공 |
+| ux-auditor | /audit final minor-cleanup 1 (dp-01 · nf-04) | 2026-12-22T14:31:01+09:00 | 2026-12-22T14:33:50+09:00 | — | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS |
+| prototype-builder | /build 처리방침 알림 건 시행일 12-31 (NOTIFY_RELEASE_DATE 12-24) | 2026-12-24T18:44:24+09:00 | 2026-12-24T18:46:39+09:00 | — | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · AAB·APK 빌드 · 서명 확인 |
+| ux-auditor | /audit final policy-date-1224 1 | 2026-12-24T18:56:18+09:00 | 2026-12-24T18:59:45+09:00 | — | check-audit-output PASS · 검수 PASS (열린 지적 0) · check-review PASS |
+| prototype-builder | /build 링크 미리보기 og 태그 · 이미지 | 2026-12-27T14:20:39+09:00 | 2026-12-27T14:22:01+09:00 | 1 | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS |
+
+### revisit-notify 라운드 요약 (2026-12-17 ~ 12-18 · G5 2026-12-18T13:17:39)
+- 범위: SCR-11 재방문·근처 알림을 안드로이드 실제 기능으로 (지오펜스 자체 플러그인 · 알림 설정 · 권한 사전 고지 · 처리방침 시행 12-28 · versionCode 2)
+- 게이트 첫 통과: G2 precheck 3회차(46~48)에 PASS · G3 첫 통과 · P5 final 1회차 FAIL(Major 3 — 처리방침 알림용 위치 누락 · 값 뒤 고정 조사 · 앱 위치 설명) → 2회차 PASS(Minor 2) → 3회차 PASS(열린 지적 0)
+- 재작업: 구조 5라운드 · 문구 3회 · 빌드 3회 · G2·G3 재승인 각 1회
+- 하네스에 남길 것: ① 처리방침 같은 법정 문서 반영을 G2 배포 선행 조건이 아니라 /build 체크 항목으로도 걸 것(1회차 Major 원인) ② 값 뒤 조사는 캡처 고정 예시로는 안 보임 — lint-copy 에 `}를` · `}을` 같은 고정 조사 경고 후보 ③ 실기기 지오펜스 시험은 아직 — 게이트 밖 수동 확인 항목
+- 12-18 추가: 에뮬레이터 실기 시험(고지→권한 순서 · 근처 알림 · 5분 뒤 재방문 갱신 · 알림 탭 이동 · 재부팅 재등록 모두 통과)에서 「백그라운드 3분+ 복귀 직후 이동 시 빈 화면」 결함 발견 → 수정 · 4·5회차 PASS · G5 재승인 2026-12-18T16:01:49. 하네스에 남길 것 ④ 캡처 게이트는 앱 복귀 · 백그라운드 같은 생명주기를 못 본다 — 앱 빌드 라운드는 에뮬레이터 생명주기 시험을 체크 항목으로
+- 12-21 추가: 사용자 신고 버그(방문 날짜 연·월 휠 미반영) — build 3회 · audit 3회(1 PASS+Minor dp-02 → 2 FAIL Major dp-03 → 3 PASS) · G5 재승인. 하네스에 남길 것 ⑤ 수정이 새 결함을 낳음(dp-02 고치며 dp-03) — 상태 기반 수정은 「갔다 되돌리기 · 즉시 확인」 경우를 빌더 확인 목록에 기본으로 ⑥ capture 의 vite 자동 기동이 실패 — 코디네이터가 서버를 띄워 우회, capture.mjs 서버 기동 점검 필요

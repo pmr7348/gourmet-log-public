@@ -8,6 +8,7 @@ import { loginOrigin } from "../../lib/auth/fake.ts";
 import { t } from "../../lib/content.ts";
 import { fmtNumber } from "../../lib/format.ts";
 import { dateShort, documentPath, pickDocumentNotice } from "../../lib/policy-notices.ts";
+import type { Summary } from "../../lib/notify.ts";
 import { navigate } from "../../lib/router.tsx";
 import { useRemote } from "../../lib/useApi.ts";
 import { AppSoonDialog } from "../../ui/AppSoonDialog.tsx";
@@ -21,7 +22,7 @@ import { Ico, svgs } from "../../ui/icons.tsx";
 import { exportWithToast, queueResultToast, showResultToast } from "../../ui/ResultToast.tsx";
 import { SkeletonRows } from "../../ui/States.tsx";
 
-type Body = { locationState: "allowed" | "ask" | "blocked" | "unknown"; visits: number; photos: number };
+type Body = { locationState: "allowed" | "ask" | "blocked" | "unknown"; visits: number; photos: number; /** 앱(안드로이드)에서만 — 알림 줄이 알림 설정으로 가는 이동 줄이 되고 요약 값이 선다. 없으면 웹의 「준비중」 줄 */ notify?: { app: boolean; summary: Summary } };
 const k = "screens.settings.default";
 const ks = "screens.settings.signed-in";
 const kp = "screens.settings.signed-in-sync-pending";
@@ -235,7 +236,11 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
             </Gutter>
             <List.Root>
               <NavRow tid="replay-onboarding-row" title={t(`${k}.replay-onboarding-row`)} onPress={replay} />
-              <SoonRow tid="notification-row" title={t(`${k}.notification-row`)} detail={t(`${k}.notification-row-body`)} onPress={() => setSoon("notification")} />
+              {s.notify?.app ? (
+                <NotifyRow summary={s.notify.summary} onPress={() => void navigate("/notification-settings")} />
+              ) : (
+                <SoonRow tid="notification-row" title={t(`${k}.notification-row`)} detail={t(`${k}.notification-row-body`)} onPress={() => setSoon("notification")} />
+              )}
             </List.Root>
           </VStack>
 
@@ -673,6 +678,36 @@ function SoonRow({ tid, title, detail, onPress }: { tid: string; title: string; 
         <Badge variant="outline" tone="neutral" size="medium" className="nowrap" data-testid="soon-badge">
           {t("common.soon-badge")}
         </Badge>
+      </List.Suffix>
+    </List.Item>
+  );
+}
+
+/** 앱 기준 알림 줄 (29-11) — 보통 이동 줄 · 설명이 있어 줄 높이 x14 · 오른쪽에 요약 값 + › */
+function NotifyRow({ summary, onPress }: { summary: Summary; onPress: () => void }) {
+  return (
+    <List.Item role="button" tabIndex={0} className="row-press" data-testid="notification-row" onClick={onPress} onKeyDown={keyPress(onPress)} style={{ minHeight: "var(--seed-dimension-x14)" }}>
+      <List.Content>
+        <List.Title>{t(`${k}.notification-row`)}</List.Title>
+        <List.Detail data-testid="notification-row-body">{t("screens.settings.app.notification-row-body")}</List.Detail>
+      </List.Content>
+      <List.Suffix>
+        <HStack align="center" gap="x2">
+          {summary === "blocked" ? (
+            <Badge variant="weak" tone="neutral" size="medium" className="nowrap" data-testid="notification-value" data-summary={summary}>
+              {t("screens.settings.app.notification-value-blocked")}
+            </Badge>
+          ) : summary === "unsupported" ? (
+            <Badge variant="outline" tone="neutral" size="medium" className="nowrap" data-testid="notification-value" data-summary={summary}>
+              {t("screens.settings.app.notification-value-unsupported")}
+            </Badge>
+          ) : (
+            <Text textStyle="t4Regular" color="fg.neutralMuted" className="nowrap" data-testid="notification-value" data-summary={summary}>
+              {t(`screens.settings.app.notification-value-${summary}`)}
+            </Text>
+          )}
+          <Ico svg={svgs.chevron} size="x5" color="fg.neutralSubtle" />
+        </HStack>
       </List.Suffix>
     </List.Item>
   );

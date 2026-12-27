@@ -2893,6 +2893,22 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "알림 도착 강조 = 그 방문 줄 바탕만 brand-weak 로 d3 에 켜짐 → 1500ms 머묾 → d6 에 꺼짐, 줄 크기 · 글자 · 위치 변화 없음",
+          "value": "--seed-color-bg-brand-weak · --seed-duration-d3 · --seed-duration-d6",
+          "reason": "카탈로그에 일시 강조 룰이 없다. 한 번만 눈에 띄고 남지 않는다(계약). 머묾 1500ms 는 SEED 토큰이 아니라 판정 값. 움직임 줄이기에서는 전환 없이 켰다 끈다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "강조 줄 위치 — 이미 상단 바 아래에 온전히 보이면 스크롤하지 않고, 가려지면 보이는 영역(바 아랫면 ~ 화면 아랫면)의 세로 가운데로 즉시(전환 없이) 옮겨 연다",
+          "value": "--seed-dimension-x14 · --seed-dimension-x3",
+          "reason": "알림이 가리킨 방문이 첫 화면에 보여야 한다(pc-237). 열린 위치라 부드러운 스크롤을 쓰지 않는다 — 화면이 열리고 나서 움직이면 무엇이 바뀌었는지 놓친다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
         }
       ],
       "rhythm": {
@@ -2969,6 +2985,10 @@
         "shareCardNoStamp": {
           "value": "공유 카드 도장 없음 · 큰 글자 「n번 갔어요」 t12Bold + t5Bold · 마지막 방문 · 평가 줄 최대 두 줄 · 식당 상세 메타 줄 「n번 갔어요」(t4Regular muted)",
           "source": "ui-detail:H"
+        },
+        "arrivalHighlight": {
+          "value": "brand-weak 바탕 · 줄 높이 변화 없음 · 낭독 글 1줄(VisuallyHidden)",
+          "source": "llm-inferred"
         }
       }
     },
@@ -3138,6 +3158,14 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (QA 2026-12-05 묶음 D · design-rules 25)"
+        },
+        {
+          "decision": "앱 알림 줄 = 이름 + 한 줄 설명(왼쪽) · 요약 값 + › (오른쪽), 줄 높이 x14",
+          "value": "--seed-dimension-x14 · t4Regular muted + ›(fg-neutral-subtle)",
+          "reason": "다른 이동 줄(x12)과 달리 설명 줄이 있어 한 칸 키운다(처리방침 두 줄 줄 선례). 요약 값은 글자만 — 「권한 필요」는 약한 면 배지, 「쓸 수 없음」은 테두리 배지로 알림 설정 화면과 같은 모양",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
         }
       ],
       "rhythm": {
@@ -3320,6 +3348,10 @@
         "detailText": {
           "value": "t3Regular --seed-color-fg-neutral (결과 한 줄 t4Regular 보다 작음)",
           "source": "ui-detail:A"
+        },
+        "appNotificationRow": {
+          "value": "x14 · 값 nowrap · 설명은 낱말 단위 줄바꿈(copy)",
+          "source": "llm-inferred"
         }
       }
     },
@@ -3805,6 +3837,11 @@
               "slot": "sentence-menu-reason",
               "value": "t4Regular · --seed-color-fg-neutral-inverted (굵기로만 구분 · 색을 따로 만들지 않음)",
               "source": "ui-detail:A"
+            },
+            "5": {
+              "slot": "kind-label",
+              "value": "t3Regular · --seed-color-fg-neutral-muted · 앱 이름 오른쪽 · 앞에 작은 점",
+              "source": "ui-detail:A"
             }
           }
         },
@@ -3853,6 +3890,22 @@
           "source": "llm-inferred",
           "status": "pending",
           "note": "사용자 확인 필요 (QA 2026-12-05 묶음 A·G · design-rules 23-13)"
+        },
+        {
+          "decision": "카드 머리 종류 글 = 앱 이름 오른쪽 t3Regular muted + 작은 점, 종류 글은 줄지 않고 앱 이름이 먼저 말줄임",
+          "value": "--seed-color-fg-neutral-muted · --seed-dimension-x1 · --seed-dimension-x2",
+          "reason": "알림 머리에서 어느 종류인지 알아야 끌 것을 안다(pc-236 · pc-247). OS 알림 머리의 「앱 · 종류」 문법을 따른다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "passing 은 도장 줄(n번째 + 날짜 줄)을 내지 않음",
+          "value": "—",
+          "reason": "날짜 줄 없는 「n번째」는 이번 방문 수로 읽혀 거짓 정보가 된다(23-8 · pc-168). 식당 이름 + 한 문장만으로 지나가며 보는 알림에 맞춘다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
         }
       ],
       "rhythm": {
@@ -3914,6 +3967,10 @@
         },
         "ratedNoteLines": {
           "value": "저장 확인 문장 두 줄 이하(360) · 메뉴 12자 초과 · 없음이면 날짜 문장으로 · 줄이지(말줄임) 않음",
+          "source": "ui-detail:G"
+        },
+        "kindLabel": {
+          "value": "머리 한 줄 · 종류 글 flex none",
           "source": "ui-detail:G"
         }
       }
@@ -4563,6 +4620,254 @@
           "note": "사용자 확인 필요 (f8-07 2026-12-02)"
         }
       ]
+    },
+    "notification-settings": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Switch": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Badge": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Callout": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ListItem": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "Divider": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "토글 줄 = 이름(t5Regular) + 한 줄 설명(t3Regular muted) + 오른쪽 스위치, 줄 높이 x14 이상 · 줄 전체가 눌림 영역",
+          "value": "--seed-dimension-x14 · --seed-dimension-x4 · --seed-dimension-x1",
+          "reason": "카탈로그에 토글 줄 룰이 없다 — 25-8 내보내기 줄(이름 + 설명)과 처리방침 두 줄 줄(x14)의 문법을 그대로 따른다",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "스위치 켜짐 색은 브랜드 색이 아니라 먹(tone=neutral)",
+          "value": "Switch tone=neutral size=32",
+          "reason": "브랜드 색은 행동(채운 주 버튼)과 강조 점에만 쓰는 규칙(4절). 켜짐 · 꺼짐은 손잡이 위치로도 구분된다 — 색에만 기대지 않는다",
+          "source": "prd",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "「멈춤」 표시 = 켜 둔 종류의 이름 줄 끝 약한 면 배지(위험색 · 경고색 없음)",
+          "value": "Badge weak neutral medium · 이름과 x2",
+          "reason": "켜 둔 뜻은 남기고 지금 오지 않음만 알린다 — 막힘은 오류가 아니다(23-11). 설정 줄의 「권한 필요」와 같은 모양",
+          "source": "llm-inferred",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "모자란 권한 읽기 줄 — 눌림 면 · › 없음, 줄 사이 1px 구분선, 이름 t4Regular · 줄 높이 x12(설명 있으면 x14)",
+          "value": "--seed-dimension-x12 · --seed-dimension-x14 · --seed-color-stroke-neutral-muted",
+          "reason": "읽기 줄이 버튼처럼 보이면 안 된다(ui-detail:H) — receipt attach-target 읽기 줄(Q-002)과 같은 문법",
+          "source": "ui-detail:H",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "방식 안내 줄 사이 x3, 「재방문은 상한 밖」 덧말만 앞 줄에 x1 로 붙임",
+          "value": "--seed-dimension-x3 · --seed-dimension-x1",
+          "reason": "덧말이 앞 줄의 뜻을 보충하므로 가까이(근접). 줄 앞 점 · 아이콘은 두지 않는다(눌리는 줄로 읽히지 않게)",
+          "source": "ui-detail:B",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        }
+      ],
+      "rhythm": {
+        "toggleRowHeight": {
+          "value": "--seed-dimension-x14",
+          "source": "llm-inferred"
+        },
+        "toggleGroupToCallout": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        },
+        "calloutToFirstMissingRow": {
+          "value": "--seed-dimension-x2",
+          "source": "ui-detail:B"
+        },
+        "bottomBar": {
+          "value": "26-6 하단 고정 바(위 x3 · 아래 x4 + screen-bottom · 1px 윗선 · 페이드 x5)",
+          "source": "ui-detail:F"
+        },
+        "contentBottomPad": {
+          "value": "바 높이 + --seed-dimension-x4 (바가 있는 상태만)",
+          "source": "ui-detail:C"
+        }
+      }
+    },
+    "notification-disclosure": {
+      "rulesApplied": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "section": {
+        "between": {
+          "value": "--seed-dimension-x12",
+          "source": "ui-detail:C"
+        },
+        "headerToContent": {
+          "value": "--seed-dimension-x3",
+          "source": "ui-detail:C"
+        }
+      },
+      "alignment": {
+        "left": {
+          "value": "--seed-dimension-spacing-x-global-gutter",
+          "source": "ui-detail:D"
+        },
+        "exceptions": []
+      },
+      "components": {
+        "Text": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ListItem": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ActionButton": {
+          "kind": "seed",
+          "internal": {
+            "source": "ds-spec"
+          }
+        },
+        "ScreenTopBar": {
+          "kind": "custom",
+          "internal": {
+            "source": "custom-spec"
+          }
+        }
+      },
+      "uncataloged": [
+        {
+          "decision": "읽는 줄 3개 = 앞 아이콘(x6 · 먹 계열) + 글 t4Regular, 줄 사이 x5, 눌림 면 없음",
+          "value": "--seed-dimension-x6 · --seed-dimension-x3 · --seed-dimension-x5",
+          "reason": "고지 항목이 서로 다른 뜻 셋이라 아이콘으로 훑어 읽게 한다(번호 아님 — 순서가 없다). 아이콘이 버튼처럼 보이지 않게 면 · 테두리 없음",
+          "source": "ui-detail:H",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "범위 한 줄(scope-note)을 두 버튼 바로 위, 하단 고정 바 안에 둠",
+          "value": "t3Regular muted · 주 버튼과 --seed-dimension-x3",
+          "reason": "「거부해도 기록은 평소대로」는 누르기 직전에 읽혀야 한다(usability:사용자 주도권). 곁에 두면 눌림 영역과 섞이지 않는다",
+          "source": "ui-detail:C",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "보조 글자 버튼 「나중에」 = ghost large 전폭, 주 버튼 아래 x1",
+          "value": "ActionButton ghost large · --seed-dimension-x1",
+          "reason": "채운 버튼은 하나(F) · 보조도 눌림 영역 48 이상으로 크게 — 거절이 숨지 않게(불이익 없음)",
+          "source": "ui-detail:F",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        },
+        {
+          "decision": "그림 없이 글 + 아이콘만, 고지 본문 아래 빈 면은 그대로 둠",
+          "value": "—",
+          "reason": "공급된 에셋에 이 화면 그림이 없다(M 룰 — 에셋 정책상 생성하지 않음). 필요하면 그림 제작은 별도 배정",
+          "source": "ui-detail:M",
+          "status": "pending",
+          "note": "사용자 확인 필요 (revisit-notify 2차 · design-rules 29)"
+        }
+      ],
+      "rhythm": {
+        "titleTop": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        },
+        "titleToList": {
+          "value": "--seed-dimension-x6",
+          "source": "ui-detail:C"
+        },
+        "itemGap": {
+          "value": "--seed-dimension-x5",
+          "source": "ui-detail:B"
+        },
+        "bottomBar": {
+          "value": "26-6 하단 고정 바",
+          "source": "ui-detail:F"
+        }
+      }
     }
   },
   "note": "uncataloged 항목은 모두 status approved · approvedBy user-decision (사용자 승인 2026-11-03; source 칸은 check-rules 허용값만 써서 승인 근거는 approvedBy 에 둔다). 승인 목록: 인주 도장 기울기 · 이중 먹선 · 인화 틀 기울기 · 테이프 · 공책 줄 · 월 묶음 간격 x6 · B 순간 사진 스크림 · 카카오 노랑 · 지도 타일 · 잠금화면 목업 [quality-r1] 화면별 rhythm 블록과 policy-document 화면 추가. 새 uncataloged 는 status pending(사용자 확인 필요), 카카오 노랑 두 건은 superseded, 지도 정적 지도는 user-decision 2026-11-08. [quality-r2] 최상위 motion(모션 체계 6절) · color(브랜드 메인 컬러 #B93901) 블록과 receipt 촬영 rhythm 추가. quality-r2 uncataloged 는 모두 approved(user-decision 2026-11-08). [백엔드 1단계 2026-11-21] login · settings · home · visit-detail 에 17절 수치와 uncataloged 를 더했다(모두 status pending — 사용자 확인). 카카오 노랑 항목은 이전 superseded 를 대체한다.",

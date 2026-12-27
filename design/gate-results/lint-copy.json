@@ -9,5 +9,15 @@
   "waiting": [],
   "held": [],
   "unverified": 0,
-  "at": "2026-12-12T23:03:05+09:00"
+  "warnings": [
+    {
+      "label": "문체 점검 (§3 원칙 2 · 3 · 5 · §4.4 · §4.5 · §5.1)",
+      "lines": [
+        "screens.policy-document.default.doc-section-1-body: \"하기 위해\" — 번역투 '-하기 위해' → '-하려면 · -하도록' (§3 원칙 5 표)",
+        "screens.policy-document.default.doc-section-7-body: \"버튼을\" — 문장 속 UI 이름만 쓰고 '버튼'·'클릭·터치'는 빼기 — '누르다' (§4.4 문장 속 UI 이름)",
+        "screens.policy-document.terms.doc-section-7-body: \"하기 위해\" — 번역투 '-하기 위해' → '-하려면 · -하도록' (§3 원칙 5 표)"
+      ]
+    }
+  ],
+  "at": "2026-12-22T14:30:57+09:00"
 }

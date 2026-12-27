@@ -18,10 +18,19 @@ export type PolicyNotice = {
   copyKey: string;
 };
 
+/**
+ * 안드로이드 업데이트(versionCode 2) 배포일 — 알림용 위치 처리방침 변경 건(privacy-notify)의 기준일.
+ * 시행일 = 배포일 + 7일(사용자 결정 2026-12-17 · 배포일 2026-12-24 로 확정 2026-12-24 · 공지 7일). 빌드 시각이 아니라 상수로 둔다 — 다시 빌드할 때마다 시행일이 밀리면 안 되기 때문.
+ * 배포가 미뤄지면 이 한 칸만 고친다 (시행일 · 공지 시작일 · 문서 시행일 줄이 함께 움직인다).
+ */
+export const NOTIFY_RELEASE_DATE = "2026-12-24";
+
 // policy-2026-12-21 — 처리방침 · 이용약관 두 건 (같은 시행일). 옛 `privacy-2026-12` 는 끝난 건이라 뺐다 (21-7)
 export const NOTICES: PolicyNotice[] = [
   { id: "privacy-2026-12-21", document: "privacy", effectiveDate: "2026-12-21", noticeDays: 7, copyKey: "privacy-2026-12-21" },
   { id: "terms-2026-12-21", document: "terms", effectiveDate: "2026-12-21", noticeDays: 7, copyKey: "terms-2026-12-21" },
+  // 알림용 위치 — 처리방침 1 · 2 · 7절 (rn-r1-01). 시행일은 배포일 + 7일
+  { id: "privacy-notify", document: "privacy", effectiveDate: addDays(NOTIFY_RELEASE_DATE, 7), noticeDays: 7, copyKey: "privacy-notify" },
 ];
 
 /** 시행일 뒤에도 보이는 날 수(포함) */
@@ -143,7 +152,8 @@ export function pickDocumentNotice(doc: PolicyDocument, today = nowKst()): Notic
 export const documentPath = (doc: PolicyDocument) => (doc === "terms" ? "/policy-document?doc=terms" : "/policy-document");
 
 /** 캡처 · 검수 픽스처의 고정 시계 값 — 시행일에서 셈해 시행일이 바뀌어도 단계가 유지된다 */
-export function fixtureClock(kind: "before" | "after" | "outside"): string {
+export function fixtureClock(kind: "before" | "after" | "outside" | "notify-before"): string {
+  if (kind === "notify-before") return addDays(NOTICES.find((n) => n.id === "privacy-notify")!.effectiveDate, -3);
   const first = NOTICES.map((n) => n.effectiveDate).sort()[0];
   if (kind === "before") return addDays(first, -3);
   if (kind === "after") return addDays(first, 2);

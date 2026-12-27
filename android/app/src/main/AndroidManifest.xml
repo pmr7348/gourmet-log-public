@@ -41,6 +41,15 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <!-- 재방문 · 근처 알림: 지오펜스 전환 수신 · 재부팅 / 앱 업데이트 뒤 감시 다시 걸기 -->
+        <receiver android:name=".notify.GeofenceReceiver" android:exported="false" />
+        <receiver android:name=".notify.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
     <!-- Permissions -->
@@ -49,6 +58,10 @@
     <!-- 주변 식당 찾기 (navigator.geolocation) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- 재방문 · 근처 알림: 앱을 닫아 둔 동안에도 기록한 식당 가까이에 있는지 알기 위한 위치 「항상 허용」 (사전 고지 화면을 거친 뒤에만 요청 · 위치는 기기 밖으로 보내지 않음) -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- 영수증 촬영 (getUserMedia) -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />

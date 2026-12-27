@@ -107,7 +107,7 @@ export default function Scan() {
     return () => window.clearTimeout(id);
   }, [fetched, tick]);
 
-  const begin = async (items: { takenAt: string; photo?: string }[]) => {
+  const begin = async (items: { takenAt: string; photo?: string; gps?: { lat: number; lng: number } }[]) => {
     await api("/api/scan/start", { method: "POST", body: { items } });
     setTick((n) => n + 1);
   };

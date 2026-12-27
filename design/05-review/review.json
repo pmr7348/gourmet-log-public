@@ -1,10 +1,10 @@
 {
-  "round": 2,
-  "track": "policy-2026-12-21",
-  "roundNote": "처리방침 · 이용약관 새 판(시행 2026-12-21) 2회차(fix) — 캡처 코드 해시 dbbf2a96 = 현재 code-hash · 452장 · 화면×상태+겹침 226칸은 1회차 reviewed 와 같음(빠짐 0). 재검수는 고친 곳만: ① p21-01 — src/lib/content.ts BIND_PAIRS 에 (사라질) (?=수(?![^\\s])) 추가. 증거 design/04-build/evidence/policy-2026-12-21/p21-01/ 의 약관 notice 시행 전·후 × 390·360 png 4장을 모두 직접 열어 봄(+ 요약 상자 부분 확대 2장) ② 회귀: 「사라질 수」가 든 다른 문구 doc-section-6-body — 현재 캡처 policy-document--terms@mobile · @mobile-min 6절. 그 밖 지적 · 점수는 1회차 그대로. 앞 노트: history/review-policy-2026-12-21-1.json",
-  "reviewedAt": "2026-12-13",
-  "captureHash": "sha256:dbbf2a96772dd56992386396ae03ce876f06e21c66955e27c2109e276f93a56a",
-  "currentHash": "sha256:dbbf2a96772dd56992386396ae03ce876f06e21c66955e27c2109e276f93a56a",
+  "round": 1,
+  "track": "policy-date-1224",
+  "roundNote": "policy-date-1224 1회차 — src/lib/policy-notices.ts NOTIFY_RELEASE_DATE 2026-12-21 → 2026-12-24 한 칸 변경 검수. 처리방침·약관 공지가 나오는 화면만 다시 봄(home.policy-notice · policy-notice-empty · band-stack-policy · band-stack-needs · settings.policy-notice · policy-document.default · notice · terms, 360·390 모두). 캡처 코드 해시 a0629c5c = 현재 code-hash. 나머지 칸은 이전 판정(history/review-minor-cleanup-1222-1.json 과 그 앞) 그대로.",
+  "reviewedAt": "2026-12-24",
+  "captureHash": "sha256:a0629c5cd679922c939b08b66dd1997f1a2c7919af53c0871cbb9aa5ba9f51eb",
+  "currentHash": "sha256:a0629c5cd679922c939b08b66dd1997f1a2c7919af53c0871cbb9aa5ba9f51eb",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -31,10 +31,11 @@
     "scan.done-one",
     "scan.done-no-revisit",
     "scan.done-expanded",
+    "scan.done-all-unmatched",
     "scan.empty",
     "home.default",
-    "home.scrolled-down",
     "home.default.upload-sheet",
+    "home.scrolled-down",
     "home.needs-check",
     "home.demo-edited",
     "home.demo-edited.demo-exit-confirm",
@@ -45,8 +46,13 @@
     "home.upload-late",
     "home.policy-notice",
     "home.policy-notice-empty",
+    "home.band-stack-needs",
+    "home.band-stack-policy",
+    "home.kept-only",
+    "home.kept-only.nearby-faint-toast",
     "home.loading",
     "home.empty",
+    "home.empty.empty-feature-toast",
     "home.error",
     "home.error.export-now-toast",
     "register-confirm.default",
@@ -59,11 +65,11 @@
     "register-confirm.no-candidates",
     "register-confirm.change-no-others",
     "register-confirm.find-place",
+    "register-confirm.find-place-receipt",
+    "register-confirm.find-place-receipt-loading",
     "register-confirm.find-place-loading",
     "register-confirm.find-place-empty",
     "register-confirm.find-place-error",
-    "register-confirm.find-place-receipt",
-    "register-confirm.find-place-receipt-loading",
     "register-confirm.error",
     "visit-detail.default",
     "visit-detail.default.more-sheet",
@@ -153,6 +159,8 @@
     "search.empty-no-suggestions",
     "place-detail.default",
     "place-detail.default.share-card",
+    "place-detail.revisit-arrival",
+    "place-detail.revisit-arrival.share-card",
     "place-detail.loading",
     "place-detail.empty",
     "place-detail.share-fallback",
@@ -164,6 +172,7 @@
     "settings.default.delete-all-done-toast",
     "settings.default.export-before-delete-toast",
     "settings.default.delete-all-confirm-detail",
+    "settings.app",
     "settings.policy-notice",
     "settings.signed-in",
     "settings.signed-in.logout-confirm",
@@ -194,6 +203,8 @@
     "settings.account-deleted.erase-deleted-confirm-detail",
     "settings.signed-in-delete-failed",
     "settings.signed-in-delete-failed.delete-account-failed-toast",
+    "settings.signed-in-delete-failed.delete-all-confirm-signed-in",
+    "settings.signed-in-delete-failed.delete-all-confirm-signed-in-detail",
     "policy-document.default",
     "policy-document.notice",
     "policy-document.terms",
@@ -219,6 +230,16 @@
     "revisit-notification.unrated",
     "revisit-notification.unrated.notification-actions",
     "revisit-notification.rated",
+    "revisit-notification.passing",
+    "notification-settings.default",
+    "notification-settings.off",
+    "notification-settings.permission-denied",
+    "notification-settings.location-while-in-use",
+    "notification-settings.no-places",
+    "notification-settings.error",
+    "notification-settings.unsupported",
+    "notification-disclosure.default",
+    "notification-disclosure.always-guide",
     "nearby.default",
     "nearby.ask-location",
     "nearby.loading",
@@ -234,48 +255,36 @@
     "login.migrate.skip-migrate-toast",
     "login.migrating",
     "login.migrate-error",
-    "login.migrate-done",
-    "home.band-stack-needs",
-    "home.band-stack-policy",
-    "home.kept-only",
-    "home.kept-only.nearby-faint-toast",
-    "home.empty.empty-feature-toast",
-    "settings.signed-in-delete-failed.delete-all-confirm-signed-in",
-    "settings.signed-in-delete-failed.delete-all-confirm-signed-in-detail"
+    "login.migrate-done"
   ],
   "scores": {
     "hierarchy": {
       "score": 5,
       "evidence": [
         {
-          "at": "home.loading",
-          "where": "웹 시작 첫 그림 HomeBoot (after-t150ms.png ↔ home--loading@mobile.png)",
-          "observation": "머리 · 칩 3 · 「기록함」 · 이중선 · 하단 「기록 남기기」 주 버튼 자리가 home.loading 과 같은 자리 — 준비 중에도 주 행동이 같은 곳에 보이고 본문으로 바뀔 때 자리 이동 없음(after-t400ms · after-settled)."
-        },
-        {
           "at": "policy-document.notice",
-          "where": "문서 머리 → 요약 상자 → 구분선 → 목차 (처리방침 · 약관 · 390 · 360)",
-          "observation": "policy-2026-12-21-1: 제목 → 시행일 줄 → 「바뀌는 점」 상자 → 구분선 → 목차 순서가 두 문서에서 같음(21-6). 목차 머리가 두 폭 첫 화면 안 — 측정: design/04-build/evidence/policy-2026-12-21/p21-privacy-before--policy-document--notice@mobile-min--after.json 외 8조합(builder measure ⓖ)."
+          "where": "제목 아래 시행일 줄 · 바뀌는 점 상자 (390 · 360)",
+          "observation": "policy-date-1224 — 날짜만 바뀌고 자리 · 줄바꿈은 그대로: 굵은 제목 「개인정보 처리방침」 → 흐린 「시행일 2026년 12월 31일」 → 상자 「바뀌는 점 / 12월 31일부터 이렇게 바뀌어요」 → 항목 넷 → 흐린 끝 두 줄. 360 에서도 한 줄 늘어난 곳 없음(셋째 항목 두 줄은 이전과 같음)"
         },
         {
-          "at": "home.default",
-          "where": "안드로이드 시작 화면(기기 증거 evidence/android/splash.png) → 첫 화면 머리(after-splash-home.png)",
-          "observation": "release-prep-1: 시작 화면 종이색 바탕 가운데 mark-a 하나만 — 주목점 하나. 이어지는 첫 화면(after-splash-home.png)도 같은 종이색 바탕 · 같은 둥근 사각 마크(머리 왼쪽)라 바탕색이 바뀌는 깜빡임이 보이지 않는다. 마크는 가운데 큰 것 → 머리 왼쪽 작은 것으로 자리가 바뀌지만 안드로이드 기본 시작 화면 흐름 그대로라 이질감 없음."
+          "at": "scan.done-all-unmatched",
+          "where": "그림 아래 결과 제목 · 하단 고정 버튼",
+          "observation": "notify-fix 2회차 — 위→아래 도장 없는 기록장 그림 → 굵은 두 줄 제목 「사진 2장에서 / 방문 2건이 저장됐어요」 → 흐린 설명 한 줄 「사진 위치로 찾지 못해 식당 미정이에요」 → 카드 2줄 → 흐린 미정 안내 한 줄 → 하단 채운 「기록함 보기」 하나. 설명이 한 줄로 줄어 제목 아래가 가벼워짐. 주 행동이 가장 크고 진한 조작 요소 · 제목이 그다음. 390 · 360 모두 그림 · 제목 · 카드 2줄 · 버튼이 첫 화면 안"
         },
         {
-          "at": "place-detail.share-fallback",
-          "where": "앱 대체 화면 (390 · 360)",
-          "observation": "카드 → 「금액은 넣지 않았어요」 → 안내 상자 2줄 → 하단 고정 주 버튼 「이미지로 저장」 하나 — 주 행동이 가장 크고 진한 조작 요소로 첫 화면 안. 안내 2줄 — 측정: design/04-build/evidence/app-copy/measure.json"
+          "at": "notification-settings.default",
+          "where": "토글 두 줄 → 「알림이 오는 방식」",
+          "observation": "밤 시간 제한 줄이 빠진 뒤에도 토글 묶음 → 넓은 사이 → 굵은 소제목 → 읽기 줄 셋(둘째 줄에 덧말이 붙은 묶음) 순서 그대로. 막힘 상태(permission-denied · location-while-in-use · no-places · error)의 하단 주 행동 하나도 그대로"
         },
         {
-          "at": "home.error.export-now-toast",
-          "where": "하단 토스트 (앱 · 두 폭)",
-          "observation": "토스트가 「기록 남기기」 고정 버튼 바로 위에 2줄로 떠 버튼을 가리지 않음 — 측정: design/04-build/evidence/app-copy/measure.json"
+          "at": "visit-detail.editing.date-sheet",
+          "where": "하단 확인 버튼",
+          "observation": "datepicker-wheel 2회차 회귀 확인 — 날짜 시트 6장(390 · 360) 모양 1회차와 같음: 손잡이 → 「방문 날짜」 + 닫기 → 「2026년 8월 ⌄」 + 이전 · 다음 → 요일 → 격자(선택 동그라미 19 · 12) → 채운 「확인」. 이번 수정은 화면 모양을 건드리지 않음. 채운 「확인」이 시트에서 가장 크고 진한 조작 요소"
         },
         {
-          "at": "place-detail.share-fallback",
-          "where": "하단 고정 주 버튼 (웹 · 360)",
-          "observation": "「이미지로 저장」 brand 꽉 찬 버튼이 화면에서 가장 크고 진한 조작 요소 · 아이콘↔글 배치 그대로. 앱 갈래는 아이콘 모양만 공유로 바뀜(같은 PrefixIcon) — 위계 변화 없음."
+          "at": "settings.app",
+          "where": "서비스 구역 알림 줄 값",
+          "observation": "rn-r1-05 해소 — 값 「재방문 · 근처」 muted rgb(107, 101, 91) · 대비 5.68, 이름(먹 16px)보다 약함. 측정: design/04-build/evidence/rn-r1-05--settings--app@mobile--after.json"
         }
       ]
     },
@@ -283,34 +292,29 @@
       "score": 5,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "약관 요약 상자 셋째 항목 (시행 전·후 · 390 · 360)",
-          "observation": "p21-01 해결 — 「…기록이」 / 「사라질 수 있어요」 2줄 · 둘째 줄이 첫 줄 글자 시작에 맞음 · 항목 높이 36 · 간격 8 고름 — 측정: design/04-build/evidence/policy-2026-12-21/p21-01/p21-01-after--policy-document--notice@mobile--after.json 외 3조합. 6절 본문 「사라질 수 있으니」도 두 폭 한 덩어리(policy-document--terms 캡처)."
+          "at": "home.policy-notice",
+          "where": "기록함 머리 아래 처리방침 띠 (390 · 360)",
+          "observation": "「개인정보 처리방침이 / 12월 21일부터 바뀌어요」 두 줄 — 주어 뒤에서 끊겨 날짜와 서술어가 한 줄에 함께 있음 · 「보기」 · 닫기 X 자리 그대로. 날짜 글자 수가 같아 폭 변화 없음"
         },
         {
-          "at": "policy-document.default",
-          "where": "7절 · 9절 · 3절 본문 (390 · 360)",
-          "observation": "release-prep-1: 경로는 화살표 앞만 묶이고 따옴표 이름은 조사와 한 덩어리 — 짧은 앞 줄 · 조사 줄머리 · 이름 갈림 해결(ac-16). 남은 것 360 10절 「쓸 / 수 있게」(rs-04) · 로그인 시트 「프로필 / 사진은」(rs-03) — Minor 만."
+          "at": "notification-settings.permission-denied",
+          "where": "「알림이 오는 방식」 읽기 줄 (360)",
+          "observation": "남은 줄 셋 모두 한 줄 또는 덧말 두 줄로 끊기며 고아 없음 · 마지막 줄이 하단 버튼 위에 가리지 않고 보인다"
         },
         {
-          "at": "policy-document.default",
-          "where": "7절 본문 (390) · 9절 동의 철회 (360 · 390) · 3절 (390)",
-          "observation": "경로 전체가 한 덩어리가 되어 앞 줄이 짧게 끊기고(「설정에서, 앱에서는」 · 「앱에서는」 한 낱말 줄), 조사 「를」 · 「에서」가 줄머리에 홀로 서며, ‘기록 모두 지우기’가 줄에서 갈림 — ac-16 Minor. 넘침 · 잘림 없음."
+          "at": "scan.done-all-unmatched",
+          "where": "흐린 설명 한 줄",
+          "observation": "nf-01 해소 — 설명 줄이 390 · 360 모두 한 줄(오른쪽 끝 여유 있음) · 꺾임 없음 · 흐린 본문 글자로 제목과 구분됨"
         },
         {
-          "at": "home.error.export-now-toast",
-          "where": "토스트 (앱 · 두 폭)",
-          "observation": "「마쳐 / 주세요」 꺾임 — ac-17 Minor. 2줄 — 측정: design/04-build/evidence/app-copy/measure.json"
+          "at": "settings.app",
+          "where": "권한 위치 줄 설명 360",
+          "observation": "rn-r2-01 해소 — 「…찾을 때와 켜 둔」 / 「알림에 써요」, 고아 없음. 측정: design/04-build/evidence/rn-r2-01--settings--app@mobile-min--after.json"
         },
         {
-          "at": "login.default",
-          "where": "시트 본문 (두 폭)",
-          "observation": "「볼 수 있어요」 묶기 뒤에도 「기록을 계정에 보관해 두면」 / 「다른 기기에서도 볼 수 있어요」로 자연스럽게 꺾임 — 묶기 규칙 영향 후보(onboarding · home.logged-out · home.logged-out-list · receipt.camera-dismissed · login.migrate · map.locate-denied) 두 폭에서 새로 생긴 어색한 꺾임 없음(‘다시 시도’가 한 덩어리로 묶임)."
-        },
-        {
-          "at": "login.default",
-          "where": "카카오 버튼 아래 안내 (390 · 360)",
-          "observation": "「이메일과」 / 「프로필 사진은 카카오 화면에서 고를 수 있어요」 — 낱말 갈림 없이 2줄(rs-03 해결). 처리방침 10절 360 「쓸 수 있게 막아 둡니다」(rs-04 해결) · 약관 2절 · 3절 새 꺾임은 「수」 뒤 띄어쓰기 자리라 자연스러움."
+          "at": "notification-disclosure.always-guide",
+          "where": "제목 360",
+          "observation": "rn-r1-07 해소 — 낫표 이름 + 조사 한 줄"
         }
       ]
     },
@@ -318,19 +322,24 @@
       "score": 5,
       "evidence": [
         {
+          "at": "notification-settings.default",
+          "where": "읽기 줄 사이 (390 · 360 · 7상태)",
+          "observation": "줄이 빠진 자리에 빈칸이 남지 않음 — 「같은 식당은…」 → 「근처 알림은… / 재방문 알림은…」(덧말이 바짝 붙은 한 묶음) → 「기록한 식당 중…」 사이가 고르고, 코드도 VStack gap x3 · 덧말 x1 그대로(notification-settings/index.tsx 190~205행). unsupported 는 읽기 줄 없이 한 줄 상자뿐이라 영향 없음"
+        },
+        {
+          "at": "scan.done-all-unmatched",
+          "where": "카드 2줄 · 아래 빈 공간",
+          "observation": "done-no-revisit · done-one 과 같은 간격 · 같은 카드 높이. 카드가 적어 아래가 비지만 이웃 상태와 같은 모양"
+        },
+        {
+          "at": "visit-detail.editing.date-sheet",
+          "where": "시트 전체 (390 · 360)",
+          "observation": "datepicker-wheel 2회차 회귀 확인 — 날짜 시트 6장(390 · 360) 모양 1회차와 같음: 손잡이 → 「방문 날짜」 + 닫기 → 「2026년 8월 ⌄」 + 이전 · 다음 → 요일 → 격자(선택 동그라미 19 · 12) → 채운 「확인」. 이번 수정은 화면 모양을 건드리지 않음. "
+        },
+        {
           "at": "policy-document.notice",
-          "where": "5절 처리 위탁과 국외 이전 목록 (390 · 360)",
-          "observation": "위탁 5줄 뒤 국외 이전 6줄이 같은 점 목록 모양으로 이어짐 — 항목 사이 간격 · 들여쓰기 같음, 마지막 항목(item-11)은 3줄 · 높이 59 — 측정: design/04-build/evidence/pd-s5--policy-document--notice@mobile--audit.json · @mobile-min--audit.json. 아코디언 안이라 첫 화면 높이에 영향 없음."
-        },
-        {
-          "at": "visit-detail.photo-replace-failed",
-          "where": "사진 아래 빨간 안내 (앱 · 두 폭)",
-          "observation": "캡처에서 3줄(「저장이 막혀 있어 사진을 바꾸지 못했어요.」 / 「휴대폰 저장 공간이 부족할 수 있어요.」 / 「다른 파일을 정리한 뒤 다시 바꿔 주세요」)이고 식당 이름 · 평가 줄을 밀어내지 않음. measure.json 의 lines 5 는 box 가 사진 영역(화면 폭 × 위 사진 높이, top 0)으로 잡혀 문구 상자가 아닌 넓은 덩어리를 잰 값이라 이 판정에 쓰지 않음(측정 대상 오류). 측정: design/04-build/evidence/app-copy/measure.json"
-        },
-        {
-          "at": "policy-document.default",
-          "where": "1절 계정 정보 항목 · 10절 접근 규칙 (390 · 360)",
-          "observation": "묶기 변경 뒤에도 줄 수 그대로(1절 4줄 · 10절 2줄, 증거 policy-linebreaks-r1 · after 대조) — 문단 길이 · 여백 변화 없음."
+          "where": "「바뀌는 점」 상자",
+          "observation": "요약 4줄 · 360 에서 줄마다 두 줄 이하 · 목차가 첫 화면 안(390 · 360 캡처)"
         }
       ]
     },
@@ -338,34 +347,34 @@
       "score": 5,
       "evidence": [
         {
-          "at": "settings.policy-notice",
-          "where": "정보 묶음 처리방침 · 이용약관 줄 (360)",
-          "observation": "두 줄 모두 같은 보조 문구 모양 「12월 21일부터 바뀌어요」 · 같은 › — 문서마다 같은 규칙(21-7). 약관 요약 상자도 처리방침 상자와 같은 면 · 모서리 · 들여쓰기(p21-terms 증거 png)."
+          "at": "policy-document.notice",
+          "where": "시행일 줄 ↔ 요약 머리 날짜",
+          "observation": "같은 화면 두 날짜가 같은 건(privacy-notify)을 가리킨다 — 「시행일 2026년 12월 31일」(긴 꼴) · 「12월 31일부터 이렇게 바뀌어요」(짧은 꼴). policy-document.default 시행일 줄도 2026년 12월 31일 · terms 는 2026년 12월 21일 그대로. home · settings 픽스처(시행 전 12-18 고정 시계)는 12-21 건만 기간 안이라 띠 · 설정 보조 문구 모두 12월 21일로 서로 같음"
         },
         {
-          "at": "place-detail.share-fallback",
-          "where": "앱 대체 화면 주 버튼 아이콘",
-          "observation": "release-prep-1: 이름은 「공유 창 다시 열기」인데 아이콘은 내려받기 모양 — 식당 상세 공유 버튼(공유 모양)과 다름(rs-01 Minor). 앱 아이콘 · 시작 화면 · 첫 화면 머리 로고는 같은 mark-a(그릇 · 김 · 체크 · #B93901 바탕)로 이어짐."
+          "at": "scan.done-all-unmatched",
+          "where": "그림 · 카드 · 버튼",
+          "observation": "이웃 상태와 같은 틀 — 다시 간 0 이라 도장 점 없는 그림(done-one · done-no-revisit 와 같은 파일), 「식당 미정」 카드는 done 의 미정 카드와 같은 흐린 이름 · 같은 날짜 꼴(모두 올해라 월 · 일), 맨 아래 미정 안내 줄은 done 과 같은 키 · 같은 자리, 주 버튼 「기록함 보기」 같음. 「식당 n곳」 줄 대신 설명 줄이 같은 자리 · 같은 글자 꼴로 선다"
         },
         {
-          "at": "place-detail.default.share-card",
-          "where": "공유 카드 그림 ↔ 화면 카드",
-          "observation": "웹 그림 · 앱 그림 · 화면 카드가 로고 띠 · 돋움꼴 숫자 · 「n번 갔어요」 붙음 · 네 줄 순서로 같다(evidence/share-card/web-after.png ↔ web-screen-card.png · evidence/android/share-card-app.png) — ac-15 해결."
+          "at": "scan.done-all-unmatched",
+          "where": "계약 seed-map · design-rules 26 합계 표",
+          "observation": "nf-03 해소 — seed-map 요소 · contentKey 가 코드와 같은 unmatched-explain. 남은 계약 빈칸: nf-04(Minor · 첫 정리 + 모두 미정 조합의 도장 개수가 design-rules 합계 표에 없음, 코드는 1)"
         },
         {
-          "at": "register-confirm.locate-denied",
-          "where": "위치 거부 본문 (앱)",
-          "observation": "「휴대폰 설정 → 앱 → 먹었지 → 권한에서」 / 「위치를 허용으로 바꾼 뒤 다시 열어 주세요」 — settings · map 창과 같은 꼴(두 폭 2줄 — 측정: design/04-build/evidence/app-copy/measure.json)."
+          "at": "scan.done",
+          "where": "done · done-one · done-no-revisit · done-expanded · done-first-saved · done-first-saved-revisit · 토스트 2종 (390 · 360)",
+          "observation": "notify-fix 2회차 회귀 — done · done-one · done-no-revisit · done-expanded · done-first-saved · done-first-saved-revisit · 토스트 2종(390 · 360) 1회차와 같은 모양: 같은 그림 · 도장 자리 · 제목 · 「식당 n곳」 줄 · 다시 간 줄 · 첫 기록 안내 상자(「기록은 이 기기에만 저장돼요」 + 밑줄 「기록 내보내기」) · 카드 · 하단 버튼. tt() 순서 변경이 이 상태들의 문구를 바꾸지 않음(모든 이름이 자기 상태 키 또는 1회차와 같은 done 으로 잡힘)"
         },
         {
-          "at": "login.default",
-          "where": "카카오 버튼 아래 안내 (웹)",
-          "observation": "「앱에는 닉네임만 보여요」 — 처리방침의 「앱」 한 뜻 정리와 어긋남 — ac-19 Minor."
+          "at": "visit-detail.editing-invalid.date-sheet",
+          "where": "달력 · 확인 버튼",
+          "observation": "datepicker-wheel 2회차 회귀 확인 — 날짜 시트 6장(390 · 360) 모양 1회차와 같음: 손잡이 → 「방문 날짜」 + 닫기 → 「2026년 8월 ⌄」 + 이전 · 다음 → 요일 → 격자(선택 동그라미 19 · 12) → 채운 「확인」. 이번 수정은 화면 모양을 건드리지 않음. "
         },
         {
-          "at": "place-detail.share-fallback",
-          "where": "앱 대체 화면 주 버튼 아이콘 · home 머리 아랫줄 계약",
-          "observation": "앱에서 같은 공유 창을 여는 두 버튼이 같은 svgs.share(rs-01 해결) · seed-map note 가 감싸개 span / 안쪽 button 구조를 적고 span aria-disabled 제거(qb-03 해결) · 27-1 문장 정리(qb-04 해결)."
+          "at": "scan.done-all-unmatched",
+          "where": "그림 칸 도장 (첫 정리 + 모두 미정 조합 · 코드 판정)",
+          "observation": "minor-cleanup-1222-1: nf-04 해소 — design-rules 26 합계 표 · 26-12 ⓐ 와 Done.tsx(stamped · 그림 · first-save-note · alt)가 맞음. 열린 지적 0 이라 5"
         }
       ]
     },
@@ -374,43 +383,33 @@
       "evidence": [
         {
           "at": "home.policy-notice",
-          "where": "기록함 띠 (390 · 360)",
-          "observation": "같은 날 두 건: 띠는 처리방침 건 하나만 「개인정보 처리방침이 12월 21일부터 바뀌어요」 + 「보기」 · X. 닫거나 「보기」로 읽음 표시되면 다음에 기록함을 열 때 약관 건 「이용약관이 12월 21일부터 바뀌어요」가 선다(코드 pickBandNotice · 같은 시행일 안정 정렬 → NOTICES 순서 처리방침 → 약관 · 문구 키 policy-notice-text-terms-{phase} · 보기 → /policy-document?doc=terms). 약관 띠는 캡처 칸이 없어 화면으로는 못 봄 — 코드 확인."
+          "where": "띠 → 문서 이동 (코드 판정)",
+          "observation": "fx=after-effective(고정 시계 12-23)는 이제 privacy-notify 공지(12-24 시작) 밖이라 12-21 건의 「바뀌었어요」가 골라진다 — 픽스처 이름의 의도(시행 뒤 7일 안)와 맞음. 전에는 같은 픽스처에서 시행 전 건(12-28)이 골라져 이름과 어긋났음. 실제 시계 12-24 ~ 12-28 에는 아직 시행 전 건이 먼저라 띠 · 설정 처리방침 줄은 12월 31일, 약관 줄은 12월 21일 「바뀌었어요」 — 문서 시행일 줄과 요약도 12-31 로 같음"
         },
         {
-          "at": "home.loading",
-          "where": "앱 시작(app2 f1~f10) · 웹 시작(after-timeline.json)",
-          "observation": "ps-01 해결 — 업데이트 뒤 첫 시작(사진 60장 이전)에도 시작 화면 → 뼈대 → 목록으로 이어지고 빈 종이색 프레임 없음."
+          "at": "scan.done-all-unmatched",
+          "where": "첫 기록 안내 상자 (코드 판정)",
+          "observation": "nf-02 해소 — tt() 대체 순서(상태 → done → done-first-saved → common)로 첫 정리 + 모두 미정 조합의 안내 상자가 「기록은 이 기기에만 저장돼요 · 기록 내보내기」로 선다. 10개 이름 × 7상태 70칸 모두 키가 잡혀 키 이름이 화면에 나올 길 없음(코드 · content.json 대조). 열린 Minor: dp-01(날짜 휠 머리 라벨)"
         },
         {
-          "at": "place-detail.share-fallback",
-          "where": "앱 대체 화면 제목 · 안내 · 주 버튼",
-          "observation": "release-prep-1: 실패 사실 + 다시 해 볼 일이 한 말(공유 창)로 맞아 회복 길이 분명해짐(ac-18 해결)."
+          "at": "scan.done-all-unmatched",
+          "where": "하단 「기록함 보기」 · 카드",
+          "observation": "주 행동 하나(screens.json single) · 카드를 누르면 식당 빈 방문 상세로 가 식당을 정할 길이 있다 — 다음 행동은 분명"
         },
         {
-          "at": "place-detail.default.share-card",
-          "where": "시트 「공유하기」 (앱 · 기기)",
-          "observation": "누르면 대체 화면 없이 바로 기기 공유 창(evidence/android/share-direct-sheet.png) — ac-13 Major 해결. 공유 창만 닫으면 시트가 남아 다시 고를 수 있음(코드 send)."
+          "at": "visit-detail.editing.date-sheet",
+          "where": "연·월 휠",
+          "observation": "열린 Minor dp-01 유지(이번 라운드 대상 아님)"
         },
         {
-          "at": "place-detail.share-fallback",
-          "where": "앱 대체 화면 주 버튼",
-          "observation": "공유 창 실패 뒤의 회복 버튼이 같은 공유 창 열기를 다시 부르고 이름은 「이미지로 저장」 — ac-18 Minor(드문 오류 길 · 뒤로 가기 있음)."
+          "at": "policy-document.default",
+          "where": "1 · 2 · 7 · 9절",
+          "observation": "rn-r1-01 해소 — 알림용 위치 사용 · 휴대폰에서 판정 · 서버 미전송 · 끄는 법이 처리방침에 있고 고지와 같은 사실. 측정: design/04-build/evidence/rn-r2-a1--policy-document--default@mobile-min--audit.json"
         },
         {
-          "at": "home.error.export-now-toast",
-          "where": "토스트 (앱)",
-          "observation": "「고른 앱으로 넘겼어요. 그 앱에서 저장을 마쳐 주세요」 — 백업이 끝났다고 확정하지 않고 남은 일을 알림 — ac-14 해결."
-        },
-        {
-          "at": "place-detail.share-fallback",
-          "where": "앱 — 공유 창 다시 실패 토스트 (content · 코드)",
-          "observation": "다시 실패하면 「공유 창을 열지 못했어요. 잠시 뒤 다시 눌러 주세요」 — 무슨 일 + 다음 행동이 있음 · 뒤로 가기도 그대로."
-        },
-        {
-          "at": "home.loading",
-          "where": "업데이트 뒤 첫 시작(옛 사진 이전) — 첫 렌더 전",
-          "observation": "photo-store-1: 이전이 첫 렌더 앞에서 돌아 종이색 빈 바탕만 2초 남짓(앱 fcp 3,696ms · 웹 대기 4,057ms — evidence/photo-store/app-after-migrate.json · web-test.json) · 진행 표시 없음 → ps-01 Minor. 평소 시작 · 사진 넣기 실패 full · photo-unavailable 이어짐은 앞 판정 그대로."
+          "at": "visit-detail.editing.date-sheet",
+          "where": "달력 머리 「2026년 8월 ⌄」 라벨 ↔ 연·월 휠 (코드 판정)",
+          "observation": "minor-cleanup-1222-1: dp-01 해소 — 휠이 멈추고 350ms 뒤 SEED actions.navigateToDate 로 라벨이 휠 값을 따라감. 확인 · 저장 날짜 경로는 디바운스와 무관. 열린 지적 0 이라 5"
         }
       ]
     },
@@ -418,34 +417,29 @@
       "score": 5,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "요약 상자 · 시행일 줄 · 5절 (처리방침 · 약관)",
-          "observation": "화면 문구가 content.json 의 privacy-2026-12-21-* · terms-2026-12-21-* · doc-section-5-item-6~11 · doc-effective-date 「시행일 {date}」→「시행일 2026년 12월 21일」과 글자 단위로 같음. 5절 본문에 「[법률 검토 필요]」 없음. 법률 표현의 적합성(국외 이전 해당 여부 · 보유 기간 · 거부 효과)은 검수 범위 밖 — llm-inferred 메모(notes)."
+          "at": "settings.policy-notice",
+          "where": "정보 묶음 처리방침 · 이용약관 줄 보조 문구 (390 · 360)",
+          "observation": "두 줄 모두 「12월 21일부터 바뀌어요」 — content.json policy-notice 문구의 {date} 자리만 채워짐 · 해요체 · 날짜 꼴(○월 ○일) 띠와 같음"
         },
         {
-          "at": "login.default",
-          "where": "카카오 버튼 아래 안내 · 약관 3절",
-          "observation": "release-prep-1: 「먹었지에는 닉네임만 보여요」 · 「아직 준비중이라 쓸 수 없을 수 있으며」로 「앱」 뜻 갈림 해결(ac-19). 앱 대체 화면 다시 실패 토스트는 아직 「저장」 말(rs-02 Minor)."
+          "at": "scan.done-all-unmatched",
+          "where": "결과 제목 아래 설명 줄",
+          "observation": "nf-01 해소 — 「사진 위치로 찾지 못해 식당 미정이에요」: 용어 사전 「식당 미정」 그대로 · 카드 이름 자리 · 맨 아래 미정 안내 줄과 한 표기 · 「식당」 한 번 · 「비워 두다」 계열 없음 · 해요체 · 원인(사진 위치로 못 찾음)과 결과(식당 미정)가 한 문장. lint-copy PASS"
         },
         {
-          "at": "policy-document.default",
-          "where": "1 · 3 · 6절 (두 폭)",
-          "observation": "서비스 뜻 「앱」이 모두 「먹었지」로 바뀌어 문서 안 「앱」은 안드로이드 앱 한 뜻 — ac-08 해결. notice 는 같은 본문."
+          "at": "notification-settings.default",
+          "where": "읽기 줄",
+          "observation": "밤 시간 제한 문구가 화면 · 코드 어디에도 남지 않음(content.json default 키에 delivery-rule-night 없음). 남은 줄 문구 content.json 과 글자 단위로 같음"
         },
         {
-          "at": "place-detail.share-fallback",
-          "where": "안내 상자 (앱)",
-          "observation": "「공유 창을 열지 못했어요. 이미지로 저장을 누르면 고른 앱으로 넘겨요」 — 일어난 일 + 누르면 생길 일. 제목 · 버튼 이름의 「저장」과는 갈림(ac-18)."
+          "at": "scan.done-all-unmatched",
+          "where": "제목 · 미정 안내 줄 · 버튼",
+          "observation": "「사진 2장에서 방문 2건이 저장됐어요」 · 「식당 미정 2건은 카드나 기록함에서 정할 수 있어요」 · 「기록함 보기」 content.json 과 같음"
         },
         {
-          "at": "login.default",
-          "where": "시트 안내 (웹) · 약관 3절",
-          "observation": "「앱」 두 뜻 · 앱 안에서 읽는 「앱 출시 뒤에」 — ac-19 Minor."
-        },
-        {
-          "at": "place-detail.share-fallback",
-          "where": "앱 실패 토스트 (content.json share-save-failed-toast-app)",
-          "observation": "제목 「공유 창 열기」 · 안내 · 버튼 「공유 창 다시 열기」와 실패 토스트가 모두 「공유 창」 한 낱말(rs-02 해결) · 해요체 · 끝 마침표 없음."
+          "at": "revisit-notification.passing",
+          "where": "실제 알림 문장 키",
+          "observation": "rn-r1-04 해소 — 「지난번엔 {menu} 드셨어요」 · 프로젝트 규칙(ux-writing.project.md 174행) 대로"
         }
       ]
     }
@@ -6907,6 +6901,446 @@
       "owner": "prototype-builder",
       "resolvedInRound": "policy-2026-12-21-2",
       "resolution": "BIND_PAIRS 에 (사라질) (?=수(?![^\\s])) 추가(content.ts 38행). 증거 png 4장(p21-01-{before|after}--policy-document--notice@{mobile|mobile-min}--after.png) 모두에서 셋째 항목이 「앱 데이터를 지우면 계정 없는 기록이」 / 「사라질 수 있어요」 2줄 — 「사라질 수」 한 줄 안 · 줄머리 「수」 없음. 둘째 줄 시작이 첫 줄 글자 시작과 같은 자리(매달린 들여쓰기 그대로) · 넘침 · 잘림 없음 · 21-6 ⓑ 두 줄 안. 항목 높이 36(2줄) · 글자 13px · 항목 사이 간격 8 로 세 항목 같음(390: y 196/222/248 · 360: y 188/214/240) · 상자 너비 356(390)/326(360) — 측정: design/04-build/evidence/policy-2026-12-21/p21-01/p21-01-after--policy-document--notice@mobile--after.json 외 3조합. 회귀: 6절 본문(doc-section-6-body) 현재 캡처 policy-document--terms@mobile 「앱을 지우면 기록이 사라질 수 있으니, 필요한 기록은」 한 줄 · @mobile-min 「사라질 수 있으니, 필요한 기록은 ‘기록 내보내기’로」 줄머리부터 한 덩어리 — 꺾임 · 넘침 없음. 참고: 증거 measure 의 codeHash(b89028cc · ccf5d2a9)는 캡처 해시와 다름 — 6절 캡처(dbbf2a96)가 같은 BIND_PAIRS 효과를 보여 판정에는 영향 없음."
+    },
+    {
+      "id": "rn-r1-01",
+      "newInRound": "revisit-notify-1",
+      "at": "policy-document.default",
+      "where": "처리방침 7절 「위치 정보의 이용」 본문 · 1절 위치 정보 항목 · 2절 이용 목적",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "prd",
+        "usability:정확성",
+        "writing:원칙8",
+        "pyramid-2"
+      ],
+      "observation": "앱이 이제 알림을 위해 백그라운드 위치(「항상 허용」)를 요청하는데, 처리방침 7절은 여전히 「식당 후보를 찾을 때, 근처에서 가본 곳을 찾을 때, 지도에서 ‘현재 위치’ 버튼을 누를 때만 … 위치 허용을 요청합니다」라고 적고 있다(content.json screens.policy-document.default.doc-section-7-body). 알림용 위치 사용 · 기기 안 처리 · 끄는 법은 어느 절에도 없다. flows F24 머리 「배포 선행 조건(pc-229) ②」는 고지 글과 처리방침 위치 항목을 같은 날 맞추고, 하나라도 어긋나면 알림 기능을 열지 않는다고 정했다. 구글 플레이 백그라운드 위치 정책도 처리방침에 그 사용을 밝히도록 요구한다. 지금은 고지 화면(notification-disclosure.default)과 처리방침이 서로 다른 말을 한다.",
+      "suggestion": "ux-writer: 처리방침 1절(위치 정보) · 2절(이용 목적) · 7절에 앱 알림의 위치 사용을 더한다 — 무엇(앱을 닫아 둔 동안에도 기록한 식당 반경 안에 들어왔는지 판정) · 어디서(휴대폰 안 · 위치 판정은 휴대폰의 구글 위치 서비스가 거든다 — 「기기 안에서만」으로 넓혀 말하지 않는다, pc-229) · 서버로 보내지 않음 · 끄는 법(앱 알림 설정 · 휴대폰 설정 → 앱 → 먹었지 → 권한). 7절 「~때만 요청합니다」 목록에 알림을 켤 때를 더한다. 처리방침이 바뀌므로 시행일 · 변경 안내(policy-notices 건 추가)는 prototype-builder 가 이어서 하고, 시행일은 사용자가 정한다. 고지 문구(rn-r1-02)와 같은 날 나가게 묶는다.",
+      "owner": "ux-writer (뒤이어 prototype-builder · 시행일은 사용자 결정)",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 처리방침 1절 item-10(알림용 위치 정보) · item-11(휴대폰에서 판정 · 서버로 보내지 않음 · 기준 위치 하나만 기기에 남김) · item-3(현재 위치 미보관에 알림용 예외) · 2절 item-9(목적) · 7절(「~때만」 목록에 「앱에서 알림을 켤 때」 · 항상 허용 · 서버 미전송 · 설정의 ‘알림’에서 끄기) · 9절 item-5(동의 철회에 알림 끄기)가 360 캡처에 그려지고 content.json 과 같음. 「기기 안에서만」으로 넓힌 말 없음(pc-229). 고지 item-2 「알림에 쓰는 위치는 먹었지 서버로 보내지 않아요」와 같은 사실. 변경 건 privacy-notify 요약 4줄 · 시행일 줄 2026년 12월 25일(notice 390 · 360). 측정: design/04-build/evidence/rn-r2-a1--policy-document--default@mobile-min--audit.json. 배포일과 겹치는 기간 문제는 rn-r2-02"
+    },
+    {
+      "id": "rn-r1-02",
+      "newInRound": "revisit-notify-1",
+      "at": "notification-disclosure.default",
+      "where": "읽는 줄 둘째 (자물쇠 아이콘 줄)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "writing:원칙8",
+        "prd"
+      ],
+      "observation": "「이 위치는 먹었지로 보내지 않아요」. 코드로 확인한 사실과는 맞다 — 알림용 위치는 src/lib/notify.ts 가 식당 좌표만 기기 쪽 플러그인에 넘기고, android/…/notify/ 의 GeofenceReceiver · NotifyEngine 에는 네트워크 호출이 없다. 그러나 ① 계약 문장은 「먹었지 서버로」인데 화면은 「먹었지로」라 앱 자체로도 읽힌다 ② 기존 「식당 찾기」(src/lib/places.ts 85~89행 place-search)는 사용자가 시작할 때 현재 좌표를 먹었지 서버 함수(Supabase)를 거쳐 카카오로 보낸다. 「이 위치」가 알림용 위치만 가리킨다는 범위가 글에 없어 앱 전체 약속으로 읽힐 수 있다 — 빌더가 남긴 어긋남 2 의 판정: 코드 수정은 필요 없고, 글의 범위를 좁혀야 한다.",
+      "suggestion": "ux-writer: 범위를 글에 넣는다 — 예) 「알림에 쓰는 위치는 먹었지 서버로 보내지 않아요」. 「기기 안에서만」으로 넓히지 않는다(pc-229). rn-r1-01(처리방침)과 같은 날 바꾼다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 「알림에 쓰는 위치는 먹었지 서버로 보내지 않아요」(390 한 줄 · 360 두 줄). 범위가 알림용 위치로 좁혀짐 · 처리방침 요약 item-3 과 같은 문장"
+    },
+    {
+      "id": "rn-r1-03",
+      "newInRound": "revisit-notify-1",
+      "at": "settings.app",
+      "where": "권한 구역 「위치」 줄 설명 (값 꼬리표 왼쪽)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:정확성",
+        "writing:원칙8",
+        "pyramid-2"
+      ],
+      "observation": "앱 설정의 위치 줄 설명이 「근처에서 가본 곳을 찾을 때만 써요」다(content.json settings.default.permission-location-body · 앱용 -app 키 없음). 앱에서는 이제 알림을 켜면 앱을 닫아 둔 동안에도 위치를 쓰므로 「~때만」은 사실과 다르다. 같은 화면 아래 알림 줄은 「재방문 · 근처」로 켜져 있어 한 화면 안에서 두 말이 어긋난다.",
+      "suggestion": "ux-writer: permission-location-body-app 을 더해 앱에서는 알림에도 쓰는 사실을 말한다(예: 「근처에서 가본 곳을 찾을 때와 알림을 켰을 때 써요」). 값 꼬리표(location-state-*)도 앱에서 「항상 허용」 · 「사용 중에만」을 구분해 말해야 하는지 함께 정한다 — 구분이 필요하면 prototype-builder 가 상태 읽기를 잇는다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 앱 설정 위치 줄 「근처에서 가본 곳을 찾을 때와 켜 둔 알림에 써요」(permission-location-body-app) · 값 「허용됨」이 알림 값 「재방문 · 근처」와 맞음. 360 마지막 줄 「써요」 홀로는 rn-r2-01"
+    },
+    {
+      "id": "rn-r1-04",
+      "newInRound": "revisit-notify-1",
+      "at": "revisit-notification.passing",
+      "where": "알림 문장 (평가 없는 지난 방문 · 메뉴 있음)",
+      "dimension": "writing",
+      "severity": "Major",
+      "tags": [
+        "writing:원칙8",
+        "usability:정확성",
+        "prd"
+      ],
+      "observation": "평가 없는 방문의 실제 알림 문장이 content.json revisit-notification.passing.passing-sentence 「지난번엔 {menu}를 드셨어요」다. 조사 「를」이 값에 박혀 있어 받침 있는 메뉴(예: 비빔밥 · 냉면 · 갈비탕)는 「비빔밥를」처럼 틀린 조사가 잠금화면에 그대로 나간다. src/lib/notify.ts 151행이 재방문 · 근처 두 종류의 실제 알림 문장(nearbyText · revisitText)에 이 키를 쓴다. 캡처에서는 보이지 않는다 — unrated 시안 문장은 common.notification.repeat 의 고정값 「들기름막국수를」(받침 없음)이고 passing 캡처는 평가가 있는 방문이다.",
+      "suggestion": "ux-writer: 조사가 메뉴 받침에 기대지 않는 문장으로 바꾼다(예: 「지난번 메뉴는 {menu}」처럼 조사가 앞에 오는 꼴 · 또는 명사형). 문장을 유지하려면 prototype-builder 가 을/를을 받침으로 고르는 자리(예: {menu:을를})를 content 로더에 더한다. 고친 뒤 받침 있는 메뉴 · 없는 메뉴 · 숫자 · 영문으로 끝나는 메뉴를 한 번씩 확인한다.",
+      "owner": "ux-writer (조사 고르기를 택하면 prototype-builder)",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — passing-sentence 「지난번엔 {menu} 드셨어요」. 값 뒤 받침 조사가 없어 받침 있는 · 없는 · 숫자 · 영문 메뉴 모두 같은 꼴. ux-writing.project.md 174행 「값이 들어가는 자리의 조사」 규칙이 이 입말을 정했고 프로젝트 규칙이 core 원칙 5.3(조사 생략)보다 우선 — 받아들임. notify.ts 151행이 이 키를 그대로 채움. 다른 알림 문장 키에 값 뒤 받침 조사 없음(content.json 확인)"
+    },
+    {
+      "id": "rn-r1-05",
+      "newInRound": "revisit-notify-1",
+      "at": "settings.app",
+      "where": "서비스 구역 「알림」 줄 오른쪽 값 「재방문 · 근처」",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A",
+        "usability:일관성"
+      ],
+      "observation": "켜진 값 글자가 줄 이름(「알림」)과 같은 먹색이다 — 값 rgb(34, 32, 28) 14px · 이름 rgb(34, 32, 28) 16px · 같은 화면 「앱 버전」 값 1.1.0 은 rgb(107, 101, 91). design-rules 29-11 은 값(꺼짐/켜짐)을 --seed-color-fg-neutral-muted 로 정했다(src/screens/settings/index.tsx 705행이 fg.neutral). 값이 이름보다 먼저 눈에 띈다. 측정: design/04-build/evidence/rn-r1-05--settings--app@mobile--audit.json",
+      "suggestion": "prototype-builder: 705행 Text color 를 fg.neutralMuted 로(29-11). 「권한 필요」 · 「쓸 수 없음」 배지 갈래는 그대로.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 값 글자 rgb(107, 101, 91) · 14px · 대비 5.68(29-11 muted). 측정: design/04-build/evidence/rn-r1-05--settings--app@mobile--after.json"
+    },
+    {
+      "id": "rn-r1-06",
+      "newInRound": "revisit-notify-1",
+      "at": "notification-settings.permission-denied",
+      "where": "안내 상자 아래 모자란 권한 줄 셋의 구분선",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D",
+        "usability:일관성"
+      ],
+      "observation": "모자란 권한 줄(li)이 화면 끝까지 차서 줄 사이 구분선도 화면 왼쪽 끝부터 오른쪽 끝까지 그어진다 — 줄 x 1 · 폭 388, 바로 위 안내 상자 x 17 · 폭 356. 글자 시작선(17)과 구분선 시작이 어긋나고, 같은 앱의 설정 「기록 내보내기」 아래선 · 영수증 표 줄선은 글자 시작선 안쪽에 선다(캡처 settings--app@mobile · receipt--result-row-edit@mobile). 측정: design/04-build/evidence/rn-r1-06--notification-settings--permission-denied@mobile--audit.json",
+      "suggestion": "prototype-builder: 구분선을 gutter 안쪽(글자 시작선 ~ 오른쪽 gutter)으로 — li 의 borderTop 대신 안쪽 선, 또는 목록을 gutter 안에 둔다. 29-5 「구분선은 한 종류」에 맞춘다. 줄 높이 · 글자 자리는 그대로.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 구분선이 글자 시작선(x 17)에서 오른쪽 gutter 까지(390 · 360 캡처). 선은 ::before 라 measure 가 재지 못해 캡처로 확인"
+    },
+    {
+      "id": "rn-r1-07",
+      "newInRound": "revisit-notify-1",
+      "at": "notification-disclosure.always-guide",
+      "where": "제목 (360×800)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙10"
+      ],
+      "observation": "360 에서 제목이 「위치를 「항상 허용」」 / 「으로 바꿔 주세요」로 꺾여 조사 「으로」가 줄머리에 선다(캡처 notification-disclosure--always-guide@mobile-min). 390 에서는 한 줄. 29-8 · 29-10 은 「항상 허용」이 줄 가운데서 끊기지 않게만 정해, 닫는 낫표 뒤 조사가 갈리는 경우가 빠졌다.",
+      "suggestion": "prototype-builder: 줄 묶기(src/lib/content.ts)에 「」 + 바로 붙은 조사(으로 · 을 · 를 · 이 · 가 등)를 한 덩어리로 묶는 규칙을 더한다(rn-r1-08 과 같은 원인). 고친 뒤 360 제목이 「위치를」 / 「「항상 허용」으로 바꿔 주세요」처럼 낫표 이름과 조사가 같은 줄에 있는지 본다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 360 제목 「위치를 「항상 허용」으로」 / 「바꿔 주세요」 · 높이 54(두 줄). 측정: design/04-build/evidence/rn-r1-07--notification-disclosure--always-guide@mobile-min--after.json"
+    },
+    {
+      "id": "rn-r1-08",
+      "newInRound": "revisit-notify-1",
+      "at": "receipt.result-row-edit",
+      "where": "썸네일 오른쪽 힌트 「다 고쳤으면 「이 방문에 붙이기」를 눌러 주세요」 (390 · 360)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙10"
+      ],
+      "observation": "누를 곳 이름 「이 방문에 붙이기」가 「이 방문에」 / 「붙이기」를」로 두 줄에 갈린다(캡처 receipt--result-row-edit@mobile · @mobile-min · 두 겹침 캡처 모두). ux-writing §4.4 는 문장 속 UI 이름을 화면에 보이는 이름 그대로 한 덩어리로 가리키게 한다 — 갈리면 아래 버튼 이름과 한눈에 맞춰 보기 어렵다. 문구 값과 길별 키(forVisit = row-edit-hint · 기록함 길 = row-edit-hint-pick)는 맞다.",
+      "suggestion": "prototype-builder: 「…」 안 공백을 줄 안 끊김으로 그려 이름을 한 덩어리로(rn-r1-07 과 같은 규칙). 두 줄 안에 「다 고쳤으면」 / 「「이 방문에 붙이기」를 눌러 주세요」로 드는지 390 · 360 에서 본다. 「붙일 방문 고르기」 길도 같은 확인.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 힌트 「다 고쳤으면」 / 「「이 방문에 붙이기」를 눌러 주세요」(390 · 360) · 높이 36 두 줄. 측정: design/04-build/evidence/rn-r1-08--receipt--result-row-edit@mobile-min--after.json"
+    },
+    {
+      "id": "rn-r1-09",
+      "newInRound": "revisit-notify-1",
+      "at": "notification-settings.permission-denied",
+      "where": "안내 상자 설명 · 아래 범위 한 줄 (사전 고지 범위 한 줄과 대조)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙6",
+        "writing:원칙8"
+      ],
+      "observation": "① 상자 설명 「휴대폰 설정에서 아래를 허용으로 바꾼 뒤 돌아와 주세요」인데 아래 줄은 「정확한 위치가 꺼져 있어요」 · 「재방문 알림이 휴대폰 설정에서 꺼져 있어요」처럼 켜는 일이다 — 알림 채널은 「허용」이 아니라 켜기라 동사가 줄과 맞지 않는다. ② 같은 사실(거절해도 기록은 그대로)을 알림 설정은 「허용하지 않아도 기록은 평소대로 쓸 수 있어요」, 사전 고지는 「거부해도 기록은 평소대로 쓸 수 있어요」로 다르게 말한다. 고지 화면의 선택지는 「나중에」라 「거부」는 그 화면에 없는 말이다.",
+      "suggestion": "ux-writer: ① 「휴대폰 설정에서 아래를 켠 뒤 돌아와 주세요」처럼 줄의 「꺼져 있어요」와 짝이 맞는 동사로 ② 범위 한 줄을 두 화면에서 한 말로(예: 「알림을 켜지 않아도 기록은 평소대로 쓸 수 있어요」).",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 상자 설명 「휴대폰 설정에서 아래를 켠 뒤 돌아와 주세요」 · 범위 줄 두 화면 모두 「알림을 켜지 않아도 기록은 평소대로 쓸 수 있어요」"
+    },
+    {
+      "id": "rn-r1-10",
+      "newInRound": "revisit-notify-1",
+      "at": "notification-settings.default",
+      "where": "「알림이 오는 방식」 둘째 줄",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙5"
+      ],
+      "observation": "「근처 알림은 하루에 최대 3개까지 보내요」 — 「최대」와 「까지」가 같은 뜻을 두 번 말한다(원칙 5 중복). 다른 상태(off · permission-denied · location-while-in-use · no-places · error)에도 같은 줄이 선다.",
+      "suggestion": "ux-writer: 「근처 알림은 하루에 3개까지 보내요」.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 「근처 알림은 하루에 3개까지 보내요」(permission-denied · location-while-in-use 캡처)"
+    },
+    {
+      "id": "rn-r1-11",
+      "newInRound": "revisit-notify-1",
+      "at": "notification-disclosure.default",
+      "where": "읽는 줄 첫째 (위치 아이콘 줄)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙3",
+        "writing:원칙7",
+        "usability:이해가능성"
+      ],
+      "observation": "「앱을 닫아 둔 동안에도 기록한 식당 가까이에 있는지 알려면 위치를 「항상 허용」으로 써요」 — 쓰는 목적(알려면)과 휴대폰 설정의 선택지(「항상 허용」)가 「위치를 … 으로 써요」 한 술어에 섞여 「무엇을 왜 쓰는지」가 한 번에 읽히지 않는다. 「알려면」의 주어(앱이 아는지 · 사용자에게 알리는지)도 흐리다. 고지는 플레이 정책상 이 화면의 핵심 문장이다.",
+      "suggestion": "ux-writer: 두 사실로 나눈다 — 예) 「앱을 닫아 둔 동안에도 기록한 식당 가까이에 왔는지 알아보려고 위치를 써요. 그래서 「항상 허용」이 필요해요」. 360 에서 세 줄 안(29-8)인지 함께 본다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 「앱을 닫아 둔 동안에도 기록한 식당 가까이에 왔는지 알아보려고 위치를 써요. 그래서 「항상 허용」이 필요해요」 — 목적과 필요한 선택지가 두 문장으로 나뉨 · 360 세 줄(29-8 상한 안) · 하단 바 위 첫 화면 안"
+    },
+    {
+      "id": "rn-r1-12",
+      "newInRound": "revisit-notify-1",
+      "at": "settings.app",
+      "where": "캡처 전체 — 내 데이터 안내 상자 · 권한 「위치」 값",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:I",
+        "usability:일관성"
+      ],
+      "observation": "앱 기준 상태인데 캡처 주소(routes.json /settings?state=app)에 앱 문구 표시(&platform=app)가 없어 웹 문구가 찍혔다 — 안내 상자가 「브라우저 데이터를 지우면 함께 사라져요」(앱에서는 local-storage-note-app 「앱을 지우거나 앱 데이터를 지우면…」). 또 픽스처끼리 맞지 않는다: 알림 값은 「재방문 · 근처」(권한이 충분할 때만 서는 값 · 29-11)인데 위치 값은 「허용 안 함 · 필요할 때 물어요」. 검수가 실제 앱 화면을 볼 수 없다.",
+      "suggestion": "prototype-builder: 앱 전용 상태(settings.app · notification-settings 7 · notification-disclosure 2)의 routes.json 주소에 &platform=app 을 붙여 다시 캡처하고, settings.app 픽스처의 위치 값을 알림 값과 맞춘다(허용됨). 배포 빌드에는 platform 주소가 남지 않으므로 앱 문구 확인용으로만 쓴다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — 앱 전용 칸 주소에 &platform=app(captures index url) · settings.app 안내 상자 앱 문구(local-storage-note-app) · 위치 값 「허용됨」과 알림 값이 맞음"
+    },
+    {
+      "id": "rn-r1-13",
+      "newInRound": "revisit-notify-1",
+      "at": "notification-settings.unsupported",
+      "where": "화면 전체 (빌더 보고 계약 어긋남 1)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "ui-detail:L"
+      ],
+      "observation": "screens.json notification-settings purpose 와 flows F24-d 3단계는 unsupported 를 「두 토글 모두 꺼진 채 눌리지 않고 사실 한 줄만」이라 적었고, design-rules 29-7 · seed-map 은 「토글 · 방식 안내 · 버튼 · 하단 바 없음」이다. 구현(캡처)은 seed-map 을 따라 안내 상자 한 줄만 있다. 판정: 구현이 맞다 — 누를 수 없는 꺼진 토글은 눌러 볼 수 있는 것처럼 보였다가 반응이 없어 헷갈리게 하고(ui-detail:L), 다시 해도 낫지 않는 원인이라 사실 한 줄이 목적에 맞는다. 고칠 것은 계약 문장이다. 사용자에게 보이는 결함은 없다.",
+      "suggestion": "structure-builder: screens.json purpose 의 unsupported 문장과 flows F24-d 3단계를 「토글 · 방식 안내 없이 사실 한 줄만」으로 고쳐 29-7 · seed-map · 구현과 맞춘다. 화면 코드는 그대로.",
+      "owner": "structure-builder",
+      "status": "resolved",
+      "resolvedInRound": "revisit-notify-2",
+      "resolution": "해소 — screens.json notification-settings purpose 「토글 없이 사실 한 줄만 읽는다」 · flows.md 1573행 F24-d 3단계 「토글 없이 사실 한 줄만」 — 29-7 · seed-map · 구현과 같음"
+    },
+    {
+      "id": "rn-r2-01",
+      "newInRound": "revisit-notify-2",
+      "at": "settings.app",
+      "where": "권한 「위치」 줄 설명 (360×800) · 같은 원인: policy-document.default 7절 끝 문장(360)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "writing:원칙10"
+      ],
+      "observation": "360 에서 새 앱 설명 「근처에서 가본 곳을 찾을 때와 켜 둔 알림에」 / 「써요」로 꺾여 마지막 줄에 두 글자만 남는다(설명 높이 36 · 두 줄 · 390 은 한 줄). 29-11 「마지막 줄에 한두 글자만 남지 않는다」 위반. 웹 문구 「…찾을 때만 써요」는 BIND_PAIRS 의 (때만)(써요) 짝으로 묶였지만 새 문구 「알림에 써요」는 짝이 없다. 같은 묶기 빈틈: 처리방침 7절 새 끝 문장이 360 에서 「…언제든 끌」 / 「수 있습니다.」로 「끌 수」 가운데서 꺾인다 — 「쓸 수」 · 「볼 수」 · 「사라질 수」는 이미 묶는데(rs-04 · p21-01) 「끌 수」만 빠졌다(고지 item-3 · 요약 item-4 「끌 수 있어요」는 지금 한 줄이라 보이지 않을 뿐). 측정: design/04-build/evidence/rn-r2-a2--settings--app@mobile-min--audit.json",
+      "suggestion": "prototype-builder: src/lib/content.ts BIND_PAIRS 에 (알림에)(써요) · (끌)(수) 짝을 더한다(기존 「쓸 수」와 같은 방식 · 문구 값 그대로). 고친 뒤 settings.app 360 설명이 「근처에서 가본 곳을 찾을 때와」 / 「켜 둔 알림에 써요」처럼 두 줄로 나뉘는지, 처리방침 7절 끝 줄 · 「끌 수」가 든 다른 문구(고지 disclosure-item-3 · 요약 privacy-notify item-4)에 새 꺾임 · 넘침이 없는지 390 · 360 에서 본다. 묶기가 마땅치 않으면 ux-writer 가 설명을 줄이는 길도 있다",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolution": "revisit-notify-3 해소 — BIND_PAIRS 에 (끌)(수) · (알림에)(써요) 추가(content.ts 38행). settings.app 360: 설명이 「근처에서 가본 곳을 찾을 때와 켜 둔」 / 「알림에 써요」 두 줄 — 마지막 줄 다섯 글자로 두 글자 고아 없음(설명 높이 36 · 두 줄 그대로 · 측정: design/04-build/evidence/rn-r2-01--settings--app@mobile-min--after.json). 390 은 한 줄 그대로. 처리방침 7절 끝(캡처 직접 확인): 360 · 390 모두 「…설정의 ‘알림’에서 언제든」 / 「끌 수 있습니다.」 — 「끌 수」가 한 덩어리. 회귀: 고지 disclosure-item-3(360) · 처리방침 notice 요약 item-1 「…위치를 알림에 써요」 · item-4 「…끌 수 있어요」(360) 모두 한 줄 · 넘침 없음"
+    },
+    {
+      "id": "rn-r2-02",
+      "newInRound": "revisit-notify-2",
+      "at": "policy-document.default",
+      "where": "머리 시행일 줄 ↔ 「바뀌는 점」 요약 상자 (실제 날짜 2026-12-18 ~ 12-20 사이 · 캡처 밖)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "prd",
+        "pyramid-2"
+      ],
+      "observation": "캡처 고정 시계를 12-22 로 옮긴 것 자체는 문제가 아니다 — 그날 Vercel 건(12-21)은 시행 뒤 단계라 choose() 가 시행 전 건(privacy-notify)을 먼저 고르는 규칙(pc-140)대로이고, Vercel 건은 12-14 ~ 12-20 에 이미 알렸다. 문제는 캡처가 보여 주지 않는 겹침 기간이다: NOTIFY_RELEASE_DATE 2026-12-18 이면 privacy-notify 공지 시작이 12-18 이라 12-18 ~ 12-20 에는 두 처리방침 건이 모두 시행 전이다. 그동안 ① 문서 머리 시행일 줄은 documentEffectiveDate(가장 늦은 건 · policy-notices.ts 88행) = 「2026년 12월 25일」인데 같은 화면 요약 상자는 pickDocumentNotice → choose()(128행 · 시행일이 가장 이른 건) = Vercel 건 「12월 21일부터 이렇게 바뀌어요」라 한 화면에서 시행일이 둘로 읽힌다(pc-142 「한 칸에서 띠 · 보조 문구 · 요약 · 문서 시행일 줄이 같은 날짜」가 깨짐) ② 문서 요약 · 설정 보조 문구에 알림용 위치 변경이 공지 7일 중 앞 3일 동안 나오지 않는다(기록함 띠는 Vercel 띠를 접은 뒤에만 나옴). 코드로 판정 — fixtureClock('before') 도 12-18 이지만 이 조합의 계약 캡처는 없다. 배포가 12-21 이후면 겹침이 생기지 않는다",
+      "suggestion": "배포일 확정과 묶어 고른다(사용자 결정): ① 실제 배포를 12-21 이후로 하고 NOTIFY_RELEASE_DATE 를 그날로 맞춘다(시행일 = 배포일 + 7 — 겹침 없음, 코드 변경 없음) ② 12-20 이전에 배포하면 prototype-builder 가 겹침 기간의 시행일 줄 · 요약을 맞춘다(예: 시행 전 건이 둘이면 요약 상자에 두 건을 날짜순으로 함께 · 시행일 줄은 rules-builder 가 21-7 에 둘 중 무엇을 쓸지 한 줄로 정함). 어느 쪽이든 policy-document · settings.policy-notice 를 fx 시계 12-19 로 한 번 재어 확인한다",
+      "owner": "prototype-builder (배포일은 사용자 결정 · 겹침을 남기면 rules-builder 21-7 보강)",
+      "status": "resolved",
+      "resolution": "revisit-notify-3 해소 — 사용자 결정으로 NOTIFY_RELEASE_DATE 2026-12-21(policy-notices.ts 26행) → privacy-notify 시행일 12-28 · 공지 12-21 ~ 12-27. 코드로 날짜별 판정: 12-21 ~ 12-27 Vercel 건은 시행 뒤 · privacy-notify 만 시행 전 → choose() 가 privacy-notify(12-28) · documentEffectiveDate 도 12-28 — 같음. 12-28 둘 다 시행 뒤 → 늦은 건 12-28 — 같음. 12-29 ~ 01-04 privacy-notify 만 → 같음. 두 처리방침 건이 함께 시행 전인 날 0. 캡처: policy-document.default · notice(360) 시행일 줄 「2026년 12월 28일」 = 요약 「12월 28일부터」(측정: design/04-build/evidence/rn-r2-02--policy-document--default@mobile-min--after.json). 남는 조건: 이 코드가 웹 · 앱 어디든 12-21 이전에 배포되면 12-14 ~ 12-20 에 시행일 줄 12-28 ↔ 요약 12-21 로 갈린다(documentEffectiveDate 가 오늘과 무관하게 가장 늦은 건) — 배포일 지키기는 notes 참고"
+    },
+    {
+      "id": "rn-r4-01",
+      "newInRound": "revisit-notify-4",
+      "at": "register-confirm.find-place-loading",
+      "where": "식당 찾기 목록 뼈대 (실제 기록 모드 · 느린 망 · 캡처 밖)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:반응성",
+        "usability:오류감지성",
+        "law:도허티 임계"
+      ],
+      "observation": "코드 판정. 카카오 장소 검색(/api/candidates · /api/places — realPlaces.ts → places.ts call())은 가짜 서버 안에서 이미 8초 제한(PLACE_RESPONSE_MS 8_000 · places.ts 17·82행)이 있어, 전에는 8초에 응답 안 error(server)로 화면 「식당을 불러오지 못했어요 + 다시 시도」가 섰다. 이번 바깥 제한(api.ts 11·61행)도 8초이고 먼저 시작하므로 늘 먼저 끊는다 → 안쪽 실패 응답은 버려지고 카카오를 다시 부른다. 그래서 카카오가 8초 넘게 느리면 실패 화면까지 약 24초(8초×3) 뼈대만 보이고, 한 번 찾기에 카카오 호출이 최대 3번 나가 서버 요청 수 제한(rate-limited)에 더 빨리 닿을 수 있다. 끝에 보이는 화면은 useApi failed → reason server 로 전과 같은 문구라 문구 회귀는 없다. 응답이 8초 안이면(보통) 동작이 전과 같다. 계정 동기화 · 로그인 · 처리방침 받기 · 영수증 읽기(receiptOcr.ts 직접 fetch) · 쓰기 요청은 이 제한을 거치지 않거나(POST · 직접 fetch) 기기 안 응답이라 영향 없음",
+      "suggestion": "바깥 제한을 안쪽 제한보다 길게 둔다(예: 바깥 12초) — 또는 이미 자체 제한이 있는 장소 검색 GET 은 다시 시도 1번으로. 그러면 느린 망에서도 8초 즈음 기존 실패 화면이 서고 카카오 호출이 늘지 않는다",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "revisit-notify-5",
+      "resolution": "코드 확인. api.ts OUTER_TIMEOUT_MS 12000 · isOuterSearch = /^\\/api\\/(candidates|places)(\\?|$)/ → 이 두 주소는 시간 제한 12초 · maxTries 1. 안쪽 places.ts 8초보다 길어 안쪽 실패 응답(server)이 먼저 도착해 기존 실패 화면이 8초 즈음 선다 · 카카오 재호출 없음. /api/places/:id · /api/places/:id/move-plan 은 정규식에 걸리지 않아(다음 글자 '/') 8초×3 그대로 — 안쪽 조회라 맞음. 화면 복귀(restart)는 tries 를 되돌려 한 번 더 보낼 수 있으나 앱을 내렸다 올린 경우만이라 남길 지적 아님"
+    },
+    {
+      "id": "rn-r4-02",
+      "newInRound": "revisit-notify-4",
+      "at": "scan.loading",
+      "where": "고른 사진 정리 → 완료 화면 요약 줄 (캡처 밖)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "pyramid-2"
+      ],
+      "observation": "코드 판정. GET /api/scan/status 는 부작용이 있는 읽기다 — 마지막 응답에서 db.scan.created=true 로 먼저 바꾼 뒤 createFromScan(묶음마다 keepPhotoFile 로 사진 파일 저장)을 기다린다(handlers.ts 600~609행). 이 마지막 요청이 8초를 넘기거나(사진이 많을 때) 그사이 앱을 내렸다 돌아오면(api.ts restart) 다시 보낸 요청은 created 가 이미 true 라 아직 채워지지 않은 db.scan(photos 0 · visits 0 · ids [])으로 phase done 을 돌려준다 → 완료 화면 요약이 0장 · 0건으로 서고 썸네일 띠가 빈다. 방문은 실제로 만들어져 기록함에는 있으므로 데이터 손실은 아니나, 사용자가 실패로 알고 다시 정리해 중복 방문을 만들 수 있다. 발생 조건(마지막 단계 8초 초과 또는 그 순간 백그라운드)이 드물다고 보아 Major 에서 한 단계 내림",
+      "suggestion": "가짜 서버 쪽에서 진행 중인 생성 약속(promise)을 db.scan 에 두고 다음 요청이 그것을 기다리게 하거나, api 의 재전송 대상에서 /api/scan/status 를 뺀다(제한만 걸고 다시 보내지 않음)",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "revisit-notify-5",
+      "resolution": "코드 확인. api.ts isSideEffectRead('/api/scan/status') → maxTries 1 · 시간 초과 시 다시 보내지 않고 실패(화면 복귀 때만 다시 보냄). handlers.ts 368·598~623행: 마지막 단계에서 created 를 세우며 생성 약속을 scanJobs(WeakMap, 키 = 이번 db.scan)에 담고, 모든 요청이 await scanJobs.get(db.scan) 뒤에 값을 읽어 겹친 요청도 채워진 결과(photos · visits · ids)를 돌려준다 → 0장 · 0건 응답 경로 없음. scan/start 가 db.scan 을 새 객체로 바꿔 이전 작업과 섞이지 않음"
+    },
+    {
+      "id": "dp-01",
+      "newInRound": "datepicker-wheel-1",
+      "at": "visit-detail.editing.date-sheet",
+      "where": "달력 머리 「2026년 8월 ⌄」 라벨 ↔ 펼친 연·월 휠 (휠이 열린 동안 · 캡처 밖)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "usability:변화제시성",
+        "llm-inferred"
+      ],
+      "observation": "알려진 한계(코드 · 보고로 판정, 휠 조작 캡처 없음). 휠을 돌려 다른 연·월을 골라도 휠이 열린 동안 머리 라벨은 옛 연·월을 보인다(SEED DatePicker 내부 상태). 한 시트 안에 연·월 표시가 둘로 갈려 「골랐는데 안 바뀌었다」고 읽힐 수 있다. 그러나 ① 휠 가운데 강조 줄이 고른 값을 바로 보이고 ② 휠을 닫으면 라벨이 맞춰지며 ③ 휠을 연 채 확인을 눌러도 최신 휠 값이 날짜로 들어가 결과(저장되는 날짜)는 틀리지 않는다 — 과업 · 데이터에 영향 없는 일시 표시 어긋남이라 Minor. 신고된 원래 버그(고른 연·월이 날짜에 안 들어감)와 달리 잘못 저장되는 길이 없다",
+      "suggestion": "지금은 그대로 둬도 된다(출시 막지 않음). 고친다면 prototype-builder: 휠이 열린 동안 라벨을 휠 값으로 맞추는 공식 방법이 SEED 에 있는지(제어형 focusedValue · visibleMonth 류 prop) 먼저 확인해 쓰고, 없으면 라이브러리 내부를 건드리지 말고 SEED 업데이트 때 다시 본다",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "minor-cleanup-1222-1",
+      "resolution": "코드 판정(휠 조작 캡처 없음). Editor.tsx: DatePicker 에 SEED 공식 actionsRef 를 달고, 휠 값 변화(MutationObserver · aria-valuetext)마다 350ms 디바운스 뒤 actions.navigateToDate(draftRef 의 날짜)를 부른다. SEED 소스(react-date-picker useDatePicker.ts 512행) 확인 — navigateToDate 는 setFocusedDate · setViewDate 만 바꾸고 value(선택 날짜) · 휠 값(wheelViewDate, 1150행)은 건드리지 않으므로 머리 라벨(viewDate)만 휠을 따라간다. 라이브러리 내부 수정 없음. 저장 날짜와 디바운스: 선택 값 draftRef 는 관찰자 안에서 디바운스 없이 바로 바뀌고(setDraftDate), 확인은 휠이 열려 있으면 200ms 뒤 휠을 직접 다시 읽어 resolveDate(wheelDirty && 휠 → withYearMonth(draftRef, 휠 연·월))로 정한다 — 350ms 타이머는 라벨 이동에만 쓰여 확인 · 저장 경로에 끼지 않는다. 그래서 휠을 연 채 바로 확인해도 날짜가 틀어지지 않는다(dp03-verify ⑧ 즉시 확인 7월 19일 — build-log 2162행: 고치기 전과 결과 같음). 타이머가 시트를 닫은 뒤 터져도 actionsRef 는 언마운트 때 비고(?. 로 막힘), 남아 있어도 라벨만 움직여 값에 영향 없음. navigateToDate 의 범위 검사는 withYearMonth 가 미래를 오늘로 자르고 monthLimit 이 draftDate 를 범위에 넣어 걸리지 않음. 회귀: dp02-verify · dp03-verify 결과가 고치기 전과 같고 c2_hdr 만 「2026년 8월」→「2026년 7월」로 휠을 따라감(build-log 2162행, 빌더 실행 · 검수자 재실행 안 함). 날짜 시트 캡처(editing · editing-invalid · editing-no-menu × 390 · 360) 열어 봄 — 마크업 · 모양 변화 없음. 남는 것: 휠이 멈춘 뒤 라벨이 따라오기까지 0.35초 늦음 — 휠 가운데 줄이 바로 값을 보여 지적 아님"
+    },
+    {
+      "id": "dp-02",
+      "newInRound": "datepicker-wheel-1",
+      "at": "visit-detail.editing.date-sheet",
+      "where": "이전 · 다음 화살표로 다른 달을 본 뒤 휠을 펼칠 때 (코드 판정 · 캡처 밖)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성",
+        "llm-inferred"
+      ],
+      "observation": "코드 판정, 실제 동작은 손으로 확인 안 함. MutationObserver 가 aria-expanded 변화에도 반응해(attributeFilter aria-expanded) 휠을 펼치는 순간 readWheel 이 휠의 현재 연·월(= 지금 보이는 달)을 읽어 draftDate 를 그 달로 옮긴다. 그래서 「<」로 7월을 구경만 하다 휠을 열었다 그냥 닫으면, 사용자가 날짜를 누르지 않았는데 선택이 8월 19일 → 7월 19일로 바뀐다. 화살표는 구경만, 휠은 펼치기만 해도 선택 — 두 길의 결과가 다르다. 선택 동그라미가 보이고 필드는 확인 전에는 안 바뀌어 되돌릴 수 있으므로 Minor",
+      "suggestion": "prototype-builder: 휠 값 반영을 「펼칠 때」가 아니라 「휠 값이 바뀔 때」(aria-valuetext 변화)만으로 좁힌다 — 펼친 순간의 값을 기억해 두고 그와 다를 때만 setDraftDate. 고친 뒤 ① 화살표로 다른 달 → 휠 열고 닫기 → 선택 그대로 ② 휠로 연·월 바꾸기 → 그 달 같은 일 선택 ③ 휠 연 채 확인 → 최신 휠 값 저장을 손으로 확인",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolution": "datepicker-wheel 2회차: 휠을 펼치는 순간의 연·월은 wheelBase 에 기억만 하고(451행) 반영하지 않음 — 화살표로 7월 구경 → 휠 열고 닫기 → 선택 8월 19일 유지(빌더 확인 ①). 휠로 바꾼 경우 반영(②~④)도 유지"
+    },
+    {
+      "id": "dp-03",
+      "newInRound": "datepicker-wheel-2",
+      "at": "visit-detail.editing.date-sheet",
+      "where": "연·월 휠 — 다른 달로 돌렸다가 처음 달로 되돌릴 때 (코드 판정 · 캡처 밖)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:정확성",
+        "pyramid-2",
+        "prd"
+      ],
+      "observation": "dp-02 수정이 새로 만든 길. wheelChanged 는 휠 값을 「펼친 순간의 값(wheelBase)」과만 비교하고 wheelBase 는 휠이 닫힐 때까지 그대로다(451 · 452 · 476행). 그래서 8월 19일 선택 → 휠 열기(기준 8월) → 7월로 돌림(다르니 반영: 7월 19일) → 다시 8월로 돌림(기준과 같으니 반영 안 함)이면 휠은 8월인데 선택은 7월 19일로 남는다. 휠을 닫으면 8월 격자에 선택 동그라미가 없고, 확인을 누르면 「7월 19일」이 날짜 칸에 들어간다(476행도 같은 비교라 열린 채 확인해도 같음). 연 휠(2026→2025→2026)도 같다. 사용자가 신고한 원래 버그(휠로 고른 연·월이 날짜에 안 들어감)와 같은 결과가 되돌리기 길에서 다시 난다. 빌더 확인 ①~④·회귀 두 건에는 「바꿨다가 되돌리기」가 없다. 날짜 칸에 보이고 저장 전이라 되돌릴 수는 있어 Critical 은 아님",
+      "suggestion": "prototype-builder: 반영할 때마다 기준을 그 값으로 옮긴다 — 452행에서 setDraftDate 뒤 wheelBase.current = w (그러면 「되돌린 달」도 기준과 달라 반영되고, 펼치기만 한 경우는 여전히 반영 안 됨). 476행 확인도 같은 기준을 쓰므로 그대로 맞는다. dp02-verify.mjs 에 ⑤ 월 휠 ArrowUp 1 → ArrowDown 1 → 닫기 → 확인 = 8월 19일 · ⑥ 연 휠 1칸 갔다 되돌리기 · ⑦ 되돌린 채 열린 상태로 확인 을 더하고 ①~④ · 회귀 두 건이 그대로인지 함께 본다",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "datepicker-wheel-3",
+      "resolution": "코드 확인: 휠을 펼친 첫 읽기는 wheelBase 에 기준만 두고(456행) 반영 안 함 → dp-02 길 유지. 기준과 한 번이라도 달라지면 wheelDirty=true(457행), 그 뒤엔 기준과 같은 값(되돌림)이어도 매번 withYearMonth 로 반영(458행) → 7월로 갔다 8월로 돌아오면 8월 19일. 휠을 닫으면 기준 · dirty 초기화(455행)라 다음 펼침도 같은 규칙. 확인은 휠이 열려 있으면 200ms 뒤 resolveDate(dirty 면 최신 휠 연·월 + draftRef 의 일)로 계산(102 · 482행) — 닫힌 채 확인과 같은 결과. 빌더 확인 ① 8월 19일 유지 · ② 7월 19일 · ③ 6월 19일 · ⑤ 월 되돌림 8월 19일 · ⑥ 연 되돌림 8월 19일 · ⑦ 열린 채 되돌림 확인 8월 19일 · ⑧ 즉시 확인 7월 19일 · 회귀 31일→2월 28일 · 2020→2026 열린 채 확인 2026년 12월(build-log 2117~). 코디네이터 마우스 휠 손 확인: 2024 선택 후 휠 열린 채 확인 → 2024-08-19(월) 저장"
+    },
+    {
+      "id": "nf-01",
+      "newInRound": "notify-fix-1",
+      "at": "scan.done-all-unmatched",
+      "where": "결과 제목 아래 회색 설명 줄 「사진 위치로 식당을 확실히 / 찾지 못해 식당은 비워 뒀어요」 (390 · 360 같음)",
+      "dimension": "writing",
+      "severity": "Major",
+      "tags": [
+        "writing:원칙6",
+        "prd",
+        "usability:이해가능성"
+      ],
+      "observation": "같은 방문을 한 화면에서 두 말로 부른다 — 설명 줄은 「식당은 비워 뒀어요」, 바로 아래 카드 이름 자리와 맨 아래 줄은 「식당 미정」. 게다가 「비워 뒀어요 / 뒀어요」 꼴은 용어 사전(ux-writing.project.md 28행)에서 사용자가 일부러 고른 「식당 없이 둔 방문」(토스트 「식당 없이 뒀어요」 · 꼬리표 · 독촉 없음)의 말이라, 정해 주길 기다리는 「식당 미정」(27행)과 뜻이 갈린다. 한 문장 안에 「식당을 … 식당은」이 겹치고, 360 · 390 모두 「확실히」와 「찾지」 사이에서 줄이 꺾여 부사와 동사가 갈린다",
+      "suggestion": "ux-writer: unmatched-explain 을 용어 사전 「식당 미정」에 맞춰 다시 쓴다 — 원인(사진 위치만으로 식당을 고르지 못함)과 결과(식당 미정으로 저장됨)를 「식당」 한 번으로. 예: 「사진 위치만으로는 식당을 고르지 못해 식당 미정으로 저장했어요」 꼴. 「비워 두다 · 없이 두다」 계열 말은 쓰지 않는다. 맨 아래 needs-check-line 은 모두 미정인 이 상태에서는 「카드를 눌러 식당을 정할 수 있어요」처럼 숫자 없이 줄여도 된다(같은 2건을 두 번 세지 않게). 고친 뒤 360 줄 꺾임(「확실히 / 찾지」 같은 갈림)이 없는지 캡처로 다시 본다",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "notify-fix-2",
+      "resolution": "content.json screens.scan.done-all-unmatched.unmatched-explain = 「사진 위치로 찾지 못해 식당 미정이에요」. 캡처 390 · 360 모두 설명 줄이 한 줄로 서고 줄 꺾임 없음(「확실히 / 찾지」 갈림 사라짐). 용어 사전 「식당 미정」(ux-writing.project.md 27행)과 같은 말이라 바로 아래 카드 이름 자리 · 맨 아래 미정 안내 줄과 한 표기로 맞음 · 「비워 두다 · 없이 두다」 말꼴 없음 · 「식당」 한 번. 해요체 · 마침표 없음 · 한자어 · 공급자 말 없음. lint-copy PASS(13:37, scan 쪽 경고 0). 맨 아래 needs-check-line 의 숫자 줄이기는 선택이었고 그대로 둠 — 지적 아님"
+    },
+    {
+      "id": "nf-02",
+      "newInRound": "notify-fix-1",
+      "at": "scan.done-all-unmatched",
+      "where": "첫 기록 안내 상자 자리(first-save-note · export-from-note) — 캡처 밖 · 코드 판정",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:정확성",
+        "pyramid-2",
+        "prd"
+      ],
+      "observation": "실제 기록 모드에서 로그인 전 첫 정리(handlers.ts 314행 wasEmpty → firstSaved=true)의 방문이 모두 식당 미정이면, Done.tsx 의 상태 키 dk 가 done-all-unmatched 가 되지만 첫 기록 안내 상자는 firstSaved 로 그대로 선다. 안내 문구는 tt(\"first-save-note\") · tt(\"export-from-note\") — done-all-unmatched 에 키가 없어 done 으로 넘어가는데 screens.scan.done 에도 이 두 키가 없다(있는 곳은 done-first-saved · done-first-saved-revisit 뿐). t() 는 없는 키에서 키 이름을 그대로 돌려주므로 상자에 「screens.scan.done.first-save-note」 · 「screens.scan.done.export-from-note」 글자가 보인다. 새 사용자가 처음 실기기에서 사진 정리를 하고 GPS 매칭이 안 되는 — 이번 실기 시험과 같은 — 길이라 드문 경우가 아니다. 또 「이 기기에만 저장돼요 · 기록 내보내기」 안내가 깨져 저장 위치를 알리는 신뢰 정보가 사라진다",
+      "suggestion": "prototype-builder: 첫 기록 안내 두 키는 상태 키(dk)와 상관없이 done-first-saved 의 키를 읽게 한다(예: firstSaved 일 때 first-save-note · export-from-note 는 screens.scan.done-first-saved.* 로 고정) — 문구를 새로 짓지 않는다. 도장은 design-rules 26절 합계 표에 이 조합(첫 기록 + 모두 미정)이 없으니, 지금 코드처럼 「첫 기록」 도장 1을 둘지 0으로 둘지 structure-builder · rules-builder 가 한 줄 정한다(제안: done-first-saved 와 같게 1 — 첫 기록이라는 사실은 그대로라서). 이 조합을 msw 시나리오 · ?state= 로 열 수 있게 해 캡처로 확인한다(상태를 늘리는 결정은 structure-builder)",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "notify-fix-2",
+      "resolution": "코드 확인(Done.tsx 103~107행): tt() 가 tOpt(상태 키) → tOpt(done) → tOpt(done-first-saved) → t(common) 순으로 찾는다. tt 를 쓰는 10개 이름(result-summary · result-detail · unmatched-explain · revisit-line · first-save-note · export-from-note · needs-check-line · open-found-visit · open-found-visit-unmatched · go-home) × 상태 키 7개(done · done-one · done-no-revisit · done-expanded · done-first-saved · done-first-saved-revisit · done-all-unmatched)를 content.json 과 대조 — 70칸 모두 키가 잡힌다. 빈 곳은 unmatched-explain 하나(상태 키가 done-all-unmatched 가 아닐 때)인데, 그 이름은 allUnmatched 일 때만 부르고 allUnmatched 면 상태 키가 반드시 done-all-unmatched(99행 첫 갈래)라 닿지 않는다. 신고된 조합(첫 정리 + 모두 미정)은 first-save-note · export-from-note 가 done-first-saved 의 「기록은 이 기기에만 저장돼요」 · 「기록 내보내기」로 잡힌다(문구 새로 짓지 않음). t() 로 직접 부르는 show-all-found · done-illustration-alt(done · done-one · done-all-unmatched)도 키가 있다. 이 조합의 도장 개수 결정은 nf-04 로 따로 둔다"
+    },
+    {
+      "id": "nf-03",
+      "newInRound": "notify-fix-1",
+      "at": "scan.done-all-unmatched",
+      "where": "계약 파일 — seed-map.json done-all-unmatched 의 result-detail 요소 (화면 밖)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "llm-inferred"
+      ],
+      "observation": "seed-map 의 result-detail 이 가리키는 contentKey screens.scan.done-all-unmatched.result-detail 이 content.json 에 없고, 코드는 그 자리에 unmatched-explain 을 쓴다(build-log notify-fix 반송). 화면은 맞게 보이지만 계약과 코드가 다른 키를 말해 다음 수정 때 어긋날 수 있다",
+      "suggestion": "rules-builder: seed-map.json done-all-unmatched 의 그 요소 contentKey 를 screens.scan.done-all-unmatched.unmatched-explain 으로 맞춘다(nf-01 로 키 이름이 바뀌면 그 이름으로)",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedIn": "notify-fix-2",
+      "resolution": "seed-map.json done-all-unmatched 의 요소가 element unmatched-explain · contentKey screens.scan.done-all-unmatched.unmatched-explain 으로 바뀜(2108행) · done-all-unmatched.result-detail 참조 0건. 키 이름은 nf-01 뒤에도 같아 그대로 맞음"
+    },
+    {
+      "id": "nf-04",
+      "newInRound": "notify-fix-2",
+      "at": "scan.done-all-unmatched",
+      "where": "그림 칸 도장 — 첫 정리 + 모두 식당 미정 조합(캡처 밖 · 코드 판정)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일반화 가능성",
+        "llm-inferred"
+      ],
+      "observation": "nf-02 에서 함께 정하기로 한 남은 한 줄. 코드는 stamped = 다시 간 식당 있음 || firstSaved(Done.tsx 96행)라 첫 정리 + 모두 미정이면 상태 키는 done-all-unmatched 인데 도장 1개 · 도장 있는 그림(scan-done-book-blank) · 그림 설명 「도장이 찍힌 펼친 책 그림」으로 선다. 화면 안에서는 도장 · 설명 · 첫 기록 안내가 서로 맞고 1회차 제안(1)과도 같아 사용자에게 틀린 것은 없다. 다만 design-rules 26절 합계 표 · 26-12 ⓐ 는 done-all-unmatched 를 도장 0 으로만 적고 이 조합이 없으며, ?state= 로 열 수 없어 캡처로 확인할 수 없다 — 다음 수정 때 「규칙대로 0」으로 고쳐질 수 있는 계약 빈칸",
+      "suggestion": "rules-builder: design-rules 26 합계 표에 「첫 정리 + 모두 미정(상태 키 done-all-unmatched · firstSaved): 1 — 「첫 기록」 도장 · first-save-note 상자」 한 줄을 더한다. 이 조합을 캡처로 열 상태로 둘지는 structure-builder 가 정한다(열면 prototype-builder 가 msw 시나리오 · ?state= 추가). 출시를 막지 않음",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedIn": "minor-cleanup-1222-1",
+      "resolution": "design-rules.md 26 합계 표(2561행)에 「첫 정리 + 모두 식당 미정(상태 키 done-all-unmatched · firstSaved): 1 — 「첫 기록」 도장 1 · scan-done-book-blank · first-save-note 상자 · 캡처로 열지 않는 조합」 한 줄, 26-12 ⓐ(2696행)에 「done-all-unmatched = 0(단 firstSaved 조합은 1 — 캡처로 열지 않음)」이 더해짐. Done.tsx 와 대조: stamped = revisitPlaces>0 || firstSaved(96행) → 도장 1 · 그림 scan-done-book-blank · firstSaved 면 first-save-note 상자(tt 대체로 done-first-saved 키 — nf-02 에서 확인) · 모두 미정이면 placeId 가 없어 revisitPlaces 0 → revisit-count 없음 — 규칙 줄과 다 맞음. 그림 설명(alt): stamped 면 screens.scan.done.done-illustration-alt 「도장이 찍힌 펼친 책 그림」 — 이 조합 그림에 도장이 실제로 있으니 맞는 설명이고, 같은 도장 그림인 done-first-saved · done-first-saved-revisit 의 alt 와 같은 말이라 일관됨. done-all-unmatched 고유 alt 「펼친 책 그림」을 쓰면 도장이 보이는데 설명엔 없어 오히려 틀림. seed-map 의 done-all-unmatched alt 키(2081행)는 도장 없는 기본 조합 설명이라 어긋남 아님. 캡처로 열 상태로 두지 않은 결정은 규칙 줄에 적혀 있음"
     }
   ],
   "summary": {
@@ -9100,10 +9534,253 @@
       "openIds": [],
       "regressionChecks": "BIND_PAIRS 한 줄 추가뿐 — 「사라질 수」가 든 문구는 약관 요약 셋째 항목 · 6절 본문 둘(content.json grep). 둘 다 두 폭에서 꺾임 · 넘침 없음. 그 밖은 1회차 판정 유지.",
       "scoreNote": "열린 지적 0 — 가독성 5(p21-01 해결) · 나머지 1회차 그대로 5. 통과 기준 충족."
+    },
+    "revisitNotify1": {
+      "new": {
+        "Critical": 0,
+        "Major": 3,
+        "Minor": 10,
+        "ids": [
+          "rn-r1-01",
+          "rn-r1-02",
+          "rn-r1-03",
+          "rn-r1-04",
+          "rn-r1-05",
+          "rn-r1-06",
+          "rn-r1-07",
+          "rn-r1-08",
+          "rn-r1-09",
+          "rn-r1-10",
+          "rn-r1-11",
+          "rn-r1-12",
+          "rn-r1-13"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 3,
+        "Minor": 10
+      }
+    },
+    "revisitNotify2": {
+      "resolved": [
+        "rn-r1-01",
+        "rn-r1-02",
+        "rn-r1-03",
+        "rn-r1-04",
+        "rn-r1-05",
+        "rn-r1-06",
+        "rn-r1-07",
+        "rn-r1-08",
+        "rn-r1-09",
+        "rn-r1-10",
+        "rn-r1-11",
+        "rn-r1-12",
+        "rn-r1-13"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "rn-r2-01",
+          "rn-r2-02"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      },
+      "openMinor": [
+        "rn-r2-01",
+        "rn-r2-02"
+      ],
+      "hashCheck": "code-hash 현재 sha256:a0937ba21e569e67a9600ab8534f961928c68b4f3aab801fddad775195408a55 = captures/index.json codeHash · 478장 · reviewed 239칸 = 캡처 화면×상태 · 겹침 239칸",
+      "measuredByAuditor": [
+        "design/04-build/evidence/rn-r2-a1--policy-document--default@mobile-min--audit.json",
+        "design/04-build/evidence/rn-r2-a2--settings--app@mobile-min--audit.json"
+      ],
+      "builderEvidenceUsed": "rn-r1-05 · 06 · 07 · 08 --after.json — 모두 캡처와 같은 해시 a0937ba2",
+      "fixtureClockJudgement": "policy-document.notice 고정 시계 12-22 — 캡처로서는 문제 없음(pc-140 규칙대로 시행 전 건 우선 · Vercel 건은 12-14 ~ 12-20 에 이미 공지). 실제 날짜 겹침 기간(배포 12-18 ~ 12-20)은 rn-r2-02",
+      "regressionScan": "BRACKETED 묶기는 「」 든 문구 6개(content.json 전체)에만 걸림 — 그 화면 모두 봄(receipt.result-row-edit · notification-settings.location-while-in-use · notification-disclosure 두 상태). 새 꺾임 · 넘침 없음"
+    },
+    "revisitNotify4": {
+      "resolved": [],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "rn-r4-01",
+          "rn-r4-02"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      },
+      "openMinor": [
+        "rn-r4-01",
+        "rn-r4-02"
+      ],
+      "hashCheck": "code-hash 현재 sha256:2773bb509ac338f1272187059668ca3050b0f0e7747d83346086e31c48b55c83 = captures/index.json codeHash · 478장(모두 이번 실행 14:29~14:38 에 찍힘) · reviewed 239칸",
+      "visualSame": "3회차 PNG 는 캡처 스크립트가 지우고 다시 찍어(clearOld) 픽셀 비교는 불가 — 이번 캡처를 직접 열어 3회차 판정 기록과 대조. 본 칸에서 모양 · 문구 · 배치 변화 없음. build-log 근거(첫 시도 성공 시 경로 동일)와 코드 변경 범위(api.ts · notify.ts — 그리는 코드 없음)로 나머지 칸도 같다고 판정",
+      "loadingTiming": "capture.mjs 는 goto(load) 뒤 settleMs 3500(config.json) 기다려 찍는다 — 첫 시간 초과 8초 · 실패 약 24초보다 이르다. 8초 재시도도 화면을 바꾸지 않음(restart 는 상태를 건드리지 않음). 열어 본 loading 12칸 모두 뼈대 · 진행 표시(scan.loading 은 고정 running 응답이라 제한과 무관)",
+      "realServiceRisk": "GET 이 api() 를 거치는 외부 호출은 카카오 장소 검색(/api/candidates · /api/places)뿐 — rn-r4-01. 계정 동기화(/api/account/sync)는 POST 라 제외. 영수증 읽기는 receiptOcr.ts 직접 fetch 라 제외. 부작용 있는 GET /api/scan/status — rn-r4-02. notify.ts 이동 지연은 보이는 화면 변화 없음"
+    },
+    "revisitNotify5": {
+      "resolved": [
+        "rn-r4-01",
+        "rn-r4-02"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      },
+      "openMinor": [],
+      "hashCheck": "code-hash 현재 sha256:99e2b0c8f560504cfa104db106992bc670374af0576056f97ff9605b598108e8 = captures/index.json codeHash · 478장 · reviewed 239칸",
+      "regression": "다른 GET 은 TIMEOUT_MS 8000 · MAX_TRIES 3 그대로(isOuterSearch · isSideEffectRead 에 걸리지 않는 주소). 쓰기 요청 경로 변경 없음. scan.done@mobile(42장 · 11건 · 식당 7곳 · 다시 간 3곳 · 목록 4줄 · 기록함 보기) · scan.done-one@mobile(2장 · 1건 · 1곳) 캡처를 열어 4회차 판정 기록과 같음 확인 — 요약 수가 0 으로 바뀌지 않음",
+      "limits": "느린 망 · 실제 겹친 요청 재현은 검수 범위 밖 — 코드 경로로 판정"
+    },
+    "datepicker-wheel-1": {
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "dp-01",
+          "dp-02"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      }
+    },
+    "datepicker-wheel-3": {
+      "resolved": [
+        "dp-03"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1
+      },
+      "openMinor": [
+        "dp-01"
+      ],
+      "hashCheck": "code-hash 현재 sha256:878e77f15061c535c500a5ce5ccb6d631813cbbdc31735e5211f35f93e3fed0e = captures/index.json codeHash",
+      "regression": "날짜 시트 캡처 6장 직접 열어 봄 — 변화 없음",
+      "edgeNote": "되돌림 때 일은 draftRef 의 일을 쓰므로 31일 → 2월(28일) → 8월로 돌아오면 28일로 남는다. 휠로 달을 바꿀 때 일을 그 달 끝으로 자르는 1회차부터의 정해진 동작이고, 선택 동그라미 · 확인 뒤 날짜 칸에 보여 바로 고칠 수 있어 지적으로 올리지 않음",
+      "limits": "실제 손가락 스크롤 관성은 검수 범위 밖 — 코드 경로 · 빌더 키보드 확인 · 코디네이터 마우스 휠 확인으로 판정"
+    },
+    "notifyFix1": {
+      "new": {
+        "Critical": 0,
+        "Major": 2,
+        "Minor": 1,
+        "ids": [
+          "nf-01",
+          "nf-02",
+          "nf-03"
+        ]
+      },
+      "resolved": [],
+      "openTotal": {
+        "Critical": 0,
+        "Major": 2,
+        "Minor": 2
+      },
+      "regressionChecks": "scan.done 계열 8상태 · 토스트 2종 390 · 360 모양 변화 없음 · notification-settings 7상태 × 2 정렬 · 간격 이상 없음",
+      "codeCopyCheck": "notify.ts · api.ts · handlers.ts · places.ts · NotifyEngine.java 새 코드의 화면 문구는 content.json 키(t()) 로만 — 한글 글자는 주석 · console 로그 · 데모 고정 데이터뿐. 알림 제목은 식당 이름, 본문은 notify.ts 가 t() 로 만든 문장을 넘김"
+    },
+    "notifyFix2": {
+      "resolved": [
+        "nf-01",
+        "nf-02",
+        "nf-03"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "nf-04"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      },
+      "carriedOpenMinor": [
+        "dp-01"
+      ],
+      "regressionChecks": "scan.done 계열 7상태 × 390 · 360 · 내보내기 토스트 2종 × 390 · 360 모두 열어 봄 — 1회차와 모양 · 문구 같음. done-all-unmatched 는 설명 줄만 한 줄로 바뀜",
+      "codeCheck": "Done.tsx tt() 10개 이름 × 7상태 = 70칸 content.json 대조, 빈칸이 닿는 길 0"
+    },
+    "minor-cleanup-1222-1": {
+      "resolved": [
+        "dp-01",
+        "nf-04"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      },
+      "hashCheck": "code-hash 현재 sha256:95de27c0274a50c30f7889662741528c3ea421447b2ce88b8368f4fc35eb52b1 = captures/index.json codeHash",
+      "regressionChecks": "visit-detail editing · editing-invalid 날짜 시트(390) · editing 날짜 시트(360) · editing-no-menu 날짜 시트(360) · editing 기본(390) · scan.done-first-saved(390) · done-all-unmatched(360) · done(360) 직접 열어 봄 — 이전 회차와 모양 · 문구 같음. 이번 코드 변경은 Editor.tsx 날짜 시트 스크립트뿐(감싸는 div 스타일 없음 · Done.tsx 변경 없음)",
+      "limits": "휠 손가락 스크롤 · 라벨 이동은 캡처 밖 — SEED 소스 · 코드 경로 · 빌더 키보드 확인(build-log)으로 판정. 검증 스크립트는 검수자가 다시 돌리지 않음(개발 서버 실행이 편집 범위 밖)"
+    },
+    "policyDate1224": {
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      },
+      "checked": [
+        "home.policy-notice",
+        "home.policy-notice-empty",
+        "home.band-stack-policy",
+        "home.band-stack-needs",
+        "settings.policy-notice",
+        "policy-document.default",
+        "policy-document.notice",
+        "policy-document.terms"
+      ]
     }
   },
   "verdict": "PASS",
-  "notes": "policy-2026-12-21 2 — PASS. p21-01 해결(약관 「바뀌는 점」 셋째 항목 「사라질 수」 묶임 · 증거 4장 직접 확인 · 6절 회귀 없음). 열린 지적 0. 새 지적 없음. 확인 한계: 약관 notice 는 index.json 캡처 칸이 없어 builder measure 증거 png(코드 해시 b89028cc · ccf5d2a9)로 판정 — 현재 해시 캡처의 6절에서 같은 규칙 효과를 확인함. 법률 판단 메모(1회차와 같음 · llm-inferred · 판정 밖)는 history/review-policy-2026-12-21-1.json notes 참고. 이전 노트: history/review-policy-2026-12-21-1.json",
+  "notes": "policy-date-1224 1회차 PASS — 새 지적 0 · 열린 지적 0. 날짜 대조(캡처): 띠 · 설정 보조 문구 12월 21일(시행 전 픽스처) · 처리방침 문서 시행일 줄 2026년 12월 31일 = 요약 「12월 31일부터 이렇게 바뀌어요」 · 이용약관 시행일 2026년 12월 21일 그대로. after-effective 변화는 상태 의도와 맞음(캡처 목록에 fx 칸이 없어 그림은 보지 못하고 policy-notices.ts · fixtures.ts 로 판정). 참고(지적 아님): ① 같은 픽스처에서 「보기」로 문서를 열면 시행일 줄은 가장 늦은 12-31, 요약은 12-21 「바뀌었어요」로 날짜가 갈린다 — 실제 날짜로는 이미 지난 12-14 ~ 12-23 에만 생기는 모양이라 사용자에게 닿지 않음. ② 운영 웹은 다시 배포하기 전까지 privacy-notify 시행일이 12-28 로 남는다(배포는 사용자 허락 몫). ③ 앱 업데이트가 12-24 뒤에 닿는 사용자는 공지를 7일보다 짧게 본다 — 정책 판단 몫. 수치 지적 없음이라 measure 안 씀. 앞 회차 노트는 history/review-minor-cleanup-1222-1.json",
   "qaItems": {
     "28-7-capture": "default 맨 위 버튼 보임 · scrolled-down 바(윗선 · 페이드) 화면 밖 · 머리 그대로 · 목록 끝 여백 유지(본문 763/719 = default) — 문자 기준 통과, 다만 빈 바 자리(qs-01)",
     "28-7-a-i": "빌더 조작 확인(Playwright) ⓐ ⓑ ⓒ ⓓ ⓔ(숨김 곡선) ⓕ ⓖ(포커스 · 속성) ⓗ ⓘ 통과 — build-log 기록 그대로 받아들임",
@@ -9113,6 +9790,8 @@
   "deviationsJudged": {
     "28-3-x5": "받아들임(구현 그대로) — 규칙 문장 의도와 같은 방향. 규칙 값 한 줄 보강 필요 → qs-02 Minor(rules-builder)",
     "28-3-sticky-memo": "받아들임 — 화면 영향 0(ⓕ). 메모 정리 → qs-03 Minor",
-    "scrolled-down-frozen": "받아들임 — 이 주소에서만 리스너 · 타이머 없이 고정(28-7 「계약과 구현 사이」 그대로)"
+    "scrolled-down-frozen": "받아들임 — 이 주소에서만 리스너 · 타이머 없이 고정(28-7 「계약과 구현 사이」 그대로)",
+    "revisit-notify-unsupported-toggles": "구현(토글 없음 · seed-map · 29-7)이 맞음 — 계약 문장(screens.json purpose · flows F24-d 3단계)을 고친다 → rn-r1-13 Minor(structure-builder)",
+    "revisit-notify-location-not-sent": "알림용 위치는 코드상 서버로 가지 않음(notify.ts · android notify/ 네트워크 호출 없음) — 코드 수정 불필요. 「식당 찾기」(places.ts)는 사용자가 시작할 때 좌표를 먹었지 서버 함수로 보내므로 고지 글의 범위를 알림용으로 좁히고(rn-r1-02 Minor) 처리방침을 같은 날 맞춘다(rn-r1-01 Major) — 둘 다 ux-writer"
   }
 }

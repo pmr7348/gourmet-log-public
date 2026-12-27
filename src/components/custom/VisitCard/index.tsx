@@ -1,5 +1,7 @@
-import { Badge, Box, Text, VStack } from "@seed-design/react";
+import { Badge, Box, Text, VStack, VisuallyHidden } from "@seed-design/react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { prefersReducedMotion, sleep, tokenMs } from "../../../lib/tokenMs.ts";
 import { PhotoSlot } from "../PhotoSlot/index.tsx";
 import { SealStamp } from "../SealStamp/index.tsx";
 
@@ -25,17 +27,48 @@ type Props = {
   nthAsText?: boolean;
   onPress?: () => void;
   testId?: string;
+  /** 알림이 가리킨 방문 줄 — 이 줄 하나만 바탕이 켜졌다 머문 뒤 꺼진다 (29-12). 낭독 글은 줄 이름 앞에 붙는다 */
+  highlight?: "arrival";
+  arrivalLabel?: string;
+  /** 켜진 채로 둔다 — 시안(캡처 · 검수) 주소에서만 응답이 준다. 실제 알림으로 열 때는 한 번 켜졌다 꺼진다 */
+  arrivalHold?: boolean;
 };
+
+/** 강조가 켜진 채 머무는 시간(ms) — 판정 값(29-12) · 상수 한 곳 */
+const ARRIVAL_HOLD_MS = 1500;
+
+/** 켜짐(d3) → 머묾 → 꺼짐(d6) 한 번. 화면 전환(d5)이 끝난 뒤 시작한다 · 움직임 줄이기는 CSS 가 전환을 없앤다 */
+function useArrival(on: boolean, hold: boolean): boolean {
+  const [lit, setLit] = useState(false);
+  useEffect(() => {
+    if (!on) return;
+    let alive = true;
+    void (async () => {
+      await sleep(prefersReducedMotion() ? 0 : tokenMs("--seed-duration-d5"));
+      if (!alive) return;
+      setLit(true);
+      if (hold) return;
+      await sleep(ARRIVAL_HOLD_MS);
+      if (alive) setLit(false);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [on, hold]);
+  return lit;
+}
 
 /**
  * 한 방문 = 날짜 열 + 타임라인 점 + 썸네일 + 상호(최대 두 줄) + 한 줄 요약 + 도장.
  * 줄 전체가 탭 영역(높이 x16). 상호는 낱말 가운데서 줄을 바꾸지 않는다 (keep-all).
  */
-export function VisitCard({ place, day, dow, summary, nth, photo, unmatchedBadge, placeKind = "named", rail = true, filled = false, aside, nthAsText, onPress, testId }: Props) {
+export function VisitCard({ place, day, dow, summary, nth, photo, unmatchedBadge, placeKind = "named", rail = true, filled = false, aside, nthAsText, onPress, testId, highlight, arrivalLabel, arrivalHold }: Props) {
+  const lit = useArrival(highlight === "arrival", Boolean(arrivalHold));
   return (
     <button
       type="button"
-      className="press focusable"
+      className="press focusable visit-card"
+      data-arrival={highlight === "arrival" ? (lit ? "on" : "off") : undefined}
       data-testid={testId}
       onClick={onPress}
       style={{ alignItems: "center", gap: "var(--seed-dimension-x3)", paddingInline: "var(--seed-dimension-spacing-x-global-gutter)", minHeight: "var(--seed-dimension-x16)" }}
@@ -63,6 +96,7 @@ export function VisitCard({ place, day, dow, summary, nth, photo, unmatchedBadge
       <PhotoSlot src={photo} alt={photo ? place : ""} width="var(--seed-dimension-x12)" radius="r1" />
       <VStack gap="x1" flexGrow={1} style={{ minWidth: 0, paddingBlock: "var(--seed-dimension-x2)" }}>
         {/* 흐린 안내(식당 미정 · 식당 없음)는 굵기 · 색 둘 다 상호와 다르다 — 가게 이름처럼 읽히지 않게 (23-7) */}
+        {highlight === "arrival" && arrivalLabel ? <VisuallyHidden>{arrivalLabel}</VisuallyHidden> : null}
         {placeKind === "named" ? (
           <Text textStyle="t5Bold" color="fg.neutral" maxLines={2} className="copy">
             {place}

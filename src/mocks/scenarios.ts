@@ -1,11 +1,12 @@
 import { HttpResponse, delay, http, passthrough } from "msw";
+import type { Facts } from "../lib/notify.ts";
 import type { RequestHandler } from "msw";
 import { cleanReasons } from "../lib/reasons.ts";
 import type { Rating, ReasonId } from "../lib/types.ts";
 import { localIso } from "../lib/upload.ts";
 import type { PlaceView } from "../lib/types.ts";
 import { db, extraUnmatched, keptVisit, visitRecs } from "./data/db.ts";
-import { DEFAULT_HERE, RECEIPT_AT, candidatesBody, nearbyBody, notificationBody, pinsBody, placeBody, placesBody, readRow, receiptBody, visitBody, visitsBody } from "./handlers.ts";
+import { DEFAULT_HERE, RECEIPT_AT, candidatesBody, nearbyBody, notificationBody, pinsBody, placeBody, placesBody, readRow, receiptBody, settingsBody, visitBody, visitsBody } from "./handlers.ts";
 import type { ReadRow } from "./handlers.ts";
 
 // screen id → state id → 그 상태를 만드는 msw 핸들러
@@ -20,6 +21,13 @@ const never = (url: string) =>
     await delay("infinite");
     return new HttpResponse(null, { status: 204 });
   });
+
+/** 알림 설정이 읽는 사실 — 상태마다 이 값만 다르다 (화면이 사실로 상태를 정한다 · 앱 권한 · 이 기기의 켠 종류) */
+const notifyFacts = (patch: Partial<Omit<Facts, "perm">> & { perm?: Partial<Facts["perm"]> } = {}): RequestHandler => {
+  const base: Facts = { supported: true, error: false, revisit: true, nearby: true, consent: true, places: 12, perm: { notification: true, location: "always", precise: true, channelRevisit: true, channelNearby: true } };
+  const body: Facts = { ...base, ...patch, perm: { ...base.perm, ...patch.perm } };
+  return http.get("/api/notification-settings", () => HttpResponse.json(body));
+};
 
 /**
  * 지도 「현재 위치」 버튼의 위치 조건 — 브라우저 위치 조건(거부 · 미지원 · 지도 밖)은 캡처에서 바꿀 수 없어
@@ -332,7 +340,7 @@ function readByFx() {
   });
 }
 
-type ScreenId = "onboarding" | "scan" | "home" | "register-confirm" | "visit-detail" | "receipt" | "search" | "place-detail" | "settings" | "map" | "revisit-notification" | "nearby" | "login" | "policy-document";
+type ScreenId = "onboarding" | "scan" | "home" | "register-confirm" | "visit-detail" | "receipt" | "search" | "place-detail" | "settings" | "map" | "revisit-notification" | "nearby" | "login" | "policy-document" | "notification-settings" | "notification-disclosure";
 type StateId = string;
 
 export const scenarios = {
@@ -357,6 +365,13 @@ export const scenarios = {
     "done-first-saved-revisit": [doneStatus("done-first-saved-revisit", { photos: 7, ids: ["v9", "v7", "v8"], firstSaved: true })],
     // 방문 1건 · 첫 방문 · 식당 정해짐 — 카드 1줄 · 도장 없음
     "done-one": [doneStatus("done-one", { photos: 2, ids: ["v9"] })],
+    // 실제 기록 모드의 자동 정리가 식당을 하나도 못 정한 모양(F1-f) — 방문 2건(v3 + v13) 모두 식당 미정 · 다시 간 0건 · 도장 없음
+    "done-all-unmatched": [
+      http.get("/api/scan/status", () => {
+        if (!db.visits.some((x) => x.id === extraUnmatched.id)) db.visits.push(structuredClone(extraUnmatched));
+        return HttpResponse.json({ phase: "done", photos: 2, visits: 2, places: 0, ids: ["v3", "v13"], needsCheck: 2, seed: "done-all-unmatched" });
+      }),
+    ],
     // 방문 3건 · 모두 그 식당의 첫 방문 — 도장 없음 · 「다시 간 식당」 줄 없음 · 사진 없는 방문 1건
     "done-no-revisit": [doneStatus("done-no-revisit", { photos: 8, ids: ["v9", "v5", "v4"] })],
     // done 과 같은 11건 · 「11건 모두 보기」를 펼친 뒤 모양 — 연출 없이 최종 모양
@@ -577,6 +592,8 @@ export const scenarios = {
     loading: [never("/api/places/:id")],
     empty: [http.get("/api/places/:id", () => new HttpResponse(null, { status: 404 }))],
     "share-fallback": [ui("place-detail", { share: "fallback" })],
+    // 알림이 가리킨 방문(방문 id)의 줄이 보이는 위치로 열리고 그 줄이 한 번 알려진다 (flows F25 2a) — 응답이 어느 방문인지 정한다
+    "revisit-arrival": [ui("place-detail", { arrival: "v7", arrivalHold: true })],
   },
   settings: {
     default: [ui("settings", {})],
@@ -588,6 +605,8 @@ export const scenarios = {
     "account-deleted": [ui("settings", {})],
     // 계정 지우기 둘째 확인이 서버에 닿지 못하는 쪽
     "signed-in-delete-failed": [ui("settings", {}), http.post("/api/account/delete", () => new HttpResponse(null, { status: 503 }))],
+    // 앱(안드로이드) — 알림 줄이 알림 설정으로 가는 이동 줄 + 요약 값 (웹은 「준비중」 줄 그대로)
+    app: [ui("settings", {}), http.get("/api/settings", async () => HttpResponse.json({ ...(await settingsBody()), locationState: "allowed", notify: { app: true, summary: "both" } }))],
   },
   map: {
     default: [ui("map", {}), http.get("/api/map/pins", () => HttpResponse.json(pinsFx()))],
@@ -612,6 +631,25 @@ export const scenarios = {
     default: [ui("revisit-notification", {}), seedNotification(false, "bad", ["taste-meh", "long-wait"], true)],
     unrated: [ui("revisit-notification", {}), seedNotification(false, undefined, [])],
     rated: [ui("revisit-notification", {}), seedNotification(true, "good", [])],
+    // 근처 알림(ENTER) — 식당 이름 + 지난 메뉴 한 문장. 평가가 있는 방문이면 같은 줄임 규칙으로 함께
+    passing: [ui("revisit-notification", { kind: "passing" }), seedNotification(false, "bad", ["taste-meh", "long-wait"], true)],
+  },
+  // 알림 설정 (앱) — 토글 · 권한 · 식당 · 실패 · 기기 사실을 응답이 정한다
+  "notification-settings": {
+    default: [ui("notification-settings", {}), notifyFacts()],
+    off: [ui("notification-settings", {}), notifyFacts({ revisit: false, nearby: false, consent: false })],
+    // 알림 권한 꺼짐 · 「대략」 위치만 · 재방문 알림 채널 꺼짐
+    "permission-denied": [ui("notification-settings", {}), notifyFacts({ perm: { notification: false, precise: false, channelRevisit: false } })],
+    "location-while-in-use": [ui("notification-settings", {}), notifyFacts({ perm: { location: "while-in-use" } })],
+    "no-places": [ui("notification-settings", {}), notifyFacts({ places: 0 })],
+    // 위치 감시를 걸지 못함 — 실패한 근처 토글만 꺼진 채 (재방문은 그대로 켜짐)
+    error: [ui("notification-settings", {}), notifyFacts({ error: true, nearby: false })],
+    unsupported: [ui("notification-settings", {}), notifyFacts({ supported: false, revisit: false, nearby: false, consent: false })],
+  },
+  // 알림 켜기 사전 고지 — 어느 단계로 열지를 응답이 정한다
+  "notification-disclosure": {
+    default: [ui("notification-disclosure", {})],
+    "always-guide": [ui("notification-disclosure", { phase: "always-guide" })],
   },
   nearby: {
     default: [ui("nearby", { mode: "located" })],

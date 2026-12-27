@@ -1412,3 +1412,78 @@ html[data-modal-clip] #root {
     animation: mo-fade-in var(--seed-duration-d2) linear both;
   }
 }
+
+/* 알림 카드 머리 — 앱 이름은 줄어들며 말줄임, 종류 글(근처 알림 · 재방문 알림)은 줄어들지 않는다 (29-13) */
+.notif-appname {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notif-dot {
+  flex: none;
+  width: var(--seed-dimension-x1);
+  height: var(--seed-dimension-x1);
+  border-radius: var(--seed-radius-full);
+  background: var(--seed-color-fg-neutral-subtle);
+}
+
+/* 알림이 가리킨 방문 줄 강조 (29-12) — 바탕만 · 켜짐 d3(enter) → 머묾 → 꺼짐 d6(easing). 글자 · 크기 · 칸은 그대로 */
+.visit-card[data-arrival] {
+  transition: background-color var(--seed-duration-d6) var(--seed-timing-function-easing);
+}
+.visit-card[data-arrival="on"] {
+  background-color: var(--seed-color-bg-brand-weak);
+  transition: background-color var(--seed-duration-d3) var(--seed-timing-function-enter);
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-card[data-arrival] {
+    transition: none;
+  }
+}
+
+/* 알림 설정 토글 줄 (29-1) — 줄 전체가 스위치 라벨 · 줄 높이 x14 이상 · 스위치는 줄 오른쪽 끝 · 눌림 면은 줄 전체 */
+.notify-toggle-row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--seed-dimension-x14);
+  gap: var(--seed-dimension-x4);
+  padding: var(--seed-dimension-x2) var(--seed-dimension-spacing-x-global-gutter);
+  cursor: pointer;
+}
+.notify-toggle-row:active {
+  background: var(--seed-color-bg-neutral-weak-pressed);
+}
+.notify-toggle-row:focus-within {
+  outline: var(--seed-dimension-x0_5) solid var(--seed-color-fg-neutral);
+  outline-offset: calc(var(--seed-dimension-x0_5) * -1);
+}
+/* 모자란 권한 읽기 줄 (29-5) — 눌림 면 · › · 포커스 없음 · 줄 사이 1px 구분선 */
+.notify-read-row {
+  position: relative;
+  pointer-events: none;
+}
+/* 구분선은 글자 시작선 ~ 오른쪽 gutter 안쪽에 선다 (rn-r1-06 · 29-5) */
+.notify-read-row + .notify-read-row::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--seed-dimension-spacing-x-global-gutter);
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+
+/* 사전 고지 읽기 줄 (29-8) — 앞 아이콘(x6)은 첫 줄 가운데선에 맞춘다 · 눌림 면 없음 */
+.disclosure-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--seed-dimension-x3);
+}
+.disclosure-item__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--seed-line-height-t4);
+}

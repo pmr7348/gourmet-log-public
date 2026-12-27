@@ -94,10 +94,17 @@ function DoneBody({ status, found, topbar }: { status: DoneStatus; found: VisitV
   const revisit = sorted.some((v) => v.nth >= 2);
   const unmatched = sorted.filter((v) => !v.placeId && !v.kept).length;
   const stamped = revisitPlaces > 0 || firstSaved;
-  const dk = firstSaved ? (revisitPlaces > 0 ? "done-first-saved-revisit" : "done-first-saved") : expanded ? "done-expanded" : sorted.length === 1 ? "done-one" : !revisit ? "done-no-revisit" : "done";
+  // 방문이 모두 식당 미정 — 실제 기록 모드의 자동 정리가 식당을 하나도 확실히 못 정한 경우 (F1-f)
+  const allUnmatched = sorted.length > 0 && sorted.every((v) => !v.placeId && !v.kept);
+  const dk = allUnmatched ? "done-all-unmatched" : firstSaved ? (revisitPlaces > 0 ? "done-first-saved-revisit" : "done-first-saved") : expanded ? "done-expanded" : sorted.length === 1 ? "done-one" : !revisit ? "done-no-revisit" : "done";
   const k = (name: string) => `screens.scan.${dk}.${name}`;
   // 상태마다 키가 따로 있고 모든 상태에 다 있지는 않다 — 없는 키는 정리 끝 기본(done)의 같은 말로
-  const tt = (name: string, p?: Record<string, string | number>) => tOpt(k(name), p) ?? t(`screens.scan.done.${name}`, p);
+  // 끝까지 없으면 첫 저장 계열 → 공통 순으로 찾아, 어떤 상태 조합에서도 키 이름이 화면에 나오지 않게 한다 (nf-02)
+  const tt = (name: string, p?: Record<string, string | number>) =>
+    tOpt(k(name), p) ??
+    tOpt(`screens.scan.done.${name}`, p) ??
+    tOpt(`screens.scan.done-first-saved.${name}`, p) ??
+    t(`common.${name}`, p);
 
   const collapsible = sorted.length > FIRST_FULL;
   const firstRows = collapsible ? sorted.slice(0, SHOWN_COLLAPSED) : sorted;
@@ -176,7 +183,7 @@ function DoneBody({ status, found, topbar }: { status: DoneStatus; found: VisitV
         </span>
         <Gutter style={{ paddingTop: "var(--seed-dimension-x4)", paddingBottom: "var(--seed-dimension-x5)" }}>
           <div className="done-head">
-            <div className="done-art" data-testid="done-illustration" role="img" aria-label={stamped ? t("screens.scan.done.done-illustration-alt") : t("screens.scan.done-one.done-illustration-alt")}>
+            <div className="done-art" data-testid="done-illustration" role="img" aria-label={stamped ? t("screens.scan.done.done-illustration-alt") : t(`screens.scan.${allUnmatched ? "done-all-unmatched" : "done-one"}.done-illustration-alt`)}>
               <div className="done-art__book">
                 <img src={`/assets/2d-graphic/illustrations/${stamped ? "scan-done-book-blank" : "scan-done-book"}.svg`} alt={""} />
                 {stamped ? (
@@ -193,7 +200,7 @@ function DoneBody({ status, found, topbar }: { status: DoneStatus; found: VisitV
             </div>
             <div style={{ paddingTop: "var(--seed-dimension-x1)" }}>
               <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid="result-detail">
-                {tt("result-detail", { places: fmtNumber(new Set(sorted.map((v) => v.placeId).filter(Boolean)).size) })}
+                {allUnmatched ? tt("unmatched-explain") : tt("result-detail", { places: fmtNumber(new Set(sorted.map((v) => v.placeId).filter(Boolean)).size) })}
               </Text>
             </div>
             {revisitPlaces > 0 ? (

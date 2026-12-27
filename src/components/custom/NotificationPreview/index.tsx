@@ -29,6 +29,10 @@ type Props = {
   expandLabel: string;
   onToggle: () => void;
   onOpen: () => void;
+  /** 카드 머리 보조 글 — 「재방문 알림」 · 「근처 알림」 (앱 이름 오른쪽 · 채널 이름이 아니라 알림 안의 글 · 29-13) */
+  kindLabel?: string;
+  /** passing = 근처 알림 — 맨 위 도장 줄(도장 + 지난 방문 날짜)을 내지 않는다. 날짜 줄 없는 도장은 이번 방문 수로 읽히기 때문 (23-8 · pc-168) */
+  variant?: "default" | "passing";
   /** 카드 아래(평가 버튼 줄 · 안내) */
   children?: ReactNode;
 };
@@ -60,7 +64,7 @@ function pastSentence(template: string, menu: string, rating: string, reason: st
   });
 }
 
-export function NotificationPreview({ place, nthLabel, lastVisitLine, sentence, sentenceKind = "repeat", sentenceTemplate, menuText, ratingText, reasonText, photo, appName, clock, dateLine, expandable = true, expanded, expandLabel, onToggle, onOpen, children }: Props) {
+export function NotificationPreview({ place, nthLabel, lastVisitLine, sentence, sentenceKind = "repeat", sentenceTemplate, menuText, ratingText, reasonText, photo, appName, clock, dateLine, expandable = true, expanded, expandLabel, onToggle, onOpen, kindLabel, variant = "default", children }: Props) {
   const hasPhoto = Boolean(photo);
   const past = sentenceKind === "past-rating" && sentenceTemplate !== undefined && menuText !== undefined && ratingText !== undefined;
   const ink = hasPhoto ? "fg.neutralInverted" : "fg.neutral";
@@ -80,11 +84,19 @@ export function NotificationPreview({ place, nthLabel, lastVisitLine, sentence, 
         <Box className="clip" background="bg.layerFloating" style={{ borderRadius: "var(--seed-radius-r4)", boxShadow: "var(--seed-shadow-s3)" }}>
           <HStack align="center" gap="x2" paddingX="x4" style={{ minHeight: "var(--seed-dimension-x12)" }}>
             <img src="/assets/2d-graphic/logo/mark-a.svg" alt={""} style={{ display: "block", width: "var(--seed-dimension-x5)", height: "var(--seed-dimension-x5)", borderRadius: "var(--seed-radius-r1)" }} />
-            <Box flexGrow={1}>
-              <Text textStyle="t3Medium" color="fg.neutralMuted">
+            <HStack align="center" gap="x2" flexGrow={1} style={{ minWidth: 0 }}>
+              <Text textStyle="t3Medium" color="fg.neutralMuted" className="notif-appname">
                 {appName}
               </Text>
-            </Box>
+              {kindLabel ? (
+                <>
+                  <span aria-hidden className="notif-dot" />
+                  <Text textStyle="t3Regular" color="fg.neutralMuted" className="nowrap" data-testid="notification-kind" style={{ flexShrink: 0 }}>
+                    {kindLabel}
+                  </Text>
+                </>
+              ) : null}
+            </HStack>
             {expandable ? (
             <ActionButton variant="ghost" size="small" layout="iconOnly" aria-label={expandLabel} aria-expanded={expanded} data-testid="notification-expand" className="notif-toggle" onClick={onToggle} style={{ minWidth: "var(--seed-dimension-x12)", minHeight: "var(--seed-dimension-x12)", marginInlineEnd: "calc(var(--seed-dimension-x2) * -1)" }}>
               <Box display="flex" style={{ transform: expanded ? "rotate(180deg)" : undefined }}>
@@ -93,7 +105,7 @@ export function NotificationPreview({ place, nthLabel, lastVisitLine, sentence, 
             </ActionButton>
             ) : null}
           </HStack>
-          <button type="button" onClick={onOpen} className="focusable" data-testid="notification-card" aria-label={past ? [nthLabel, place, sentence].join(" ") : undefined} style={{ position: "relative", display: "block", width: "100%", padding: 0, border: 0, background: "transparent", textAlign: "start", cursor: "pointer", aspectRatio: expandable && expanded ? "4 / 5" : "1 / 1", transition: "aspect-ratio var(--seed-duration-d4) var(--seed-timing-function-enter)" }}>
+          <button type="button" onClick={onOpen} className="focusable" data-testid="notification-card" aria-label={past ? [variant === "passing" ? "" : nthLabel, place, sentence].filter(Boolean).join(" ") : undefined} style={{ position: "relative", display: "block", width: "100%", padding: 0, border: 0, background: "transparent", textAlign: "start", cursor: "pointer", aspectRatio: expandable && expanded ? "4 / 5" : "1 / 1", transition: "aspect-ratio var(--seed-duration-d4) var(--seed-timing-function-enter)" }}>
             {hasPhoto ? (
               <>
                 <img src={photo} alt={""} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
@@ -107,20 +119,22 @@ export function NotificationPreview({ place, nthLabel, lastVisitLine, sentence, 
               {/* 사진 위 스크림(23-14 ⑦) — 글 묶음에 붙어 도장 묶음 윗면보다 x20 위에서 시작한다. 새 토큰 · 판 없음: 값은 4-1 의 alpha-900 → 300 → 투명(800 단계 없음 · ag-09). 글 묶음 윗 여백 x20 */}
               {hasPhoto ? <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: -1, pointerEvents: "none", background: "linear-gradient(to bottom, transparent 0, var(--seed-color-palette-static-black-alpha-300) var(--seed-dimension-x4), var(--seed-color-palette-static-black-alpha-900) calc(var(--seed-dimension-x16) * 2), var(--seed-color-palette-static-black-alpha-900) 100%)" }} /> : null}
               {/* 맨 위 줄 — 도장 + 지난 방문 날짜 줄이 한 묶음 · 같은 가운데선 (23-8 · pc-168). 사진 위에서는 도장 뒤에 판을 깔아 스크림 위 대비를 지킨다 */}
-              <HStack align="center" gap="x3" data-testid="notification-stamp-row">
-                {hasPhoto ? (
-                  <Box background="bg.layerDefault" style={{ borderRadius: "var(--seed-radius-r3)", padding: "var(--seed-dimension-x1)", flexShrink: 0 }}>
+              {variant === "passing" ? null : (
+                <HStack align="center" gap="x3" data-testid="notification-stamp-row">
+                  {hasPhoto ? (
+                    <Box background="bg.layerDefault" style={{ borderRadius: "var(--seed-radius-r3)", padding: "var(--seed-dimension-x1)", flexShrink: 0 }}>
+                      <SealStamp label={nthLabel} size="x12" />
+                    </Box>
+                  ) : (
                     <SealStamp label={nthLabel} size="x12" />
-                  </Box>
-                ) : (
-                  <SealStamp label={nthLabel} size="x12" />
-                )}
-                {lastVisitLine ? (
-                  <Text textStyle="t4Medium" color={ink} className="copy" data-testid="notification-last-visit">
-                    {lastVisitLine}
-                  </Text>
-                ) : null}
-              </HStack>
+                  )}
+                  {lastVisitLine ? (
+                    <Text textStyle="t4Medium" color={ink} className="copy" data-testid="notification-last-visit">
+                      {lastVisitLine}
+                    </Text>
+                  ) : null}
+                </HStack>
+              )}
               <Text textStyle="t7Bold" color={ink} maxLines={2} className="copy">
                 {place}
               </Text>

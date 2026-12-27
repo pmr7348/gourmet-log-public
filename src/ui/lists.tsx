@@ -47,7 +47,7 @@ export function groupByMonth<T extends { at: string }>(items: T[]): { key: strin
 }
 
 /** 월 묶음 목록 — 같은 목록 안 월 묶음 사이 x6 · 머리 ↔ 내용 x1 */
-export function VisitMonths({ visits, onOpen, rail = true, unmatchedBadge, tidPrefix = "visit", sealMax, menuTitle, clue, menuOnly }: { visits: VisitView[]; onOpen: (v: VisitView) => void; rail?: boolean; unmatchedBadge?: string; tidPrefix?: string; sealMax?: number; menuTitle?: boolean; clue?: boolean; menuOnly?: boolean }): ReactNode {
+export function VisitMonths({ visits, onOpen, rail = true, unmatchedBadge, tidPrefix = "visit", sealMax, menuTitle, clue, menuOnly, arrivalId, arrivalLabel, arrivalHold }: { arrivalId?: string; arrivalLabel?: string; arrivalHold?: boolean; visits: VisitView[]; onOpen: (v: VisitView) => void; rail?: boolean; unmatchedBadge?: string; tidPrefix?: string; sealMax?: number; menuTitle?: boolean; clue?: boolean; menuOnly?: boolean }): ReactNode {
   const groups = groupByMonth(visits);
   // 도장은 화면당 sealMax 곳까지 — 넘는 재방문 표시는 먹 보조색 글자 (design-rules 7)
   let seals = 0;
@@ -77,6 +77,9 @@ export function VisitMonths({ visits, onOpen, rail = true, unmatchedBadge, tidPr
               filled={v.nth >= 2}
               unmatchedBadge={v.placeId || v.kept ? undefined : unmatchedBadge}
               nthAsText={asText}
+              highlight={arrivalId === v.id ? "arrival" : undefined}
+              arrivalLabel={arrivalId === v.id ? arrivalLabel : undefined}
+              arrivalHold={arrivalId === v.id ? arrivalHold : undefined}
               onPress={() => onOpen(v)}
             />
             );

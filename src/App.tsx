@@ -13,6 +13,8 @@ import MapScreen from "./screens/map/index.tsx";
 import RevisitNotification from "./screens/revisit-notification/index.tsx";
 import Nearby from "./screens/nearby/index.tsx";
 import Login from "./screens/login/index.tsx";
+import NotificationSettings from "./screens/notification-settings/index.tsx";
+import NotificationDisclosure from "./screens/notification-disclosure/index.tsx";
 import { useEffect, useRef, useState } from "react";
 import PolicyDocument from "./screens/policy-document/index.tsx";
 import { DemoBanner } from "./ui/DemoBanner.tsx";
@@ -44,6 +46,10 @@ function pick(loc: Loc) {
       return <RevisitNotification />;
     case "nearby":
       return <Nearby />;
+    case "notification-settings":
+      return <NotificationSettings />;
+    case "notification-disclosure":
+      return <NotificationDisclosure />;
     case "login":
       return <Login />;
     case "policy-document":

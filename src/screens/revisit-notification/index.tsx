@@ -10,6 +10,7 @@ import { navigate } from "../../lib/router.tsx";
 import type { PlaceView, Rating, ReasonId } from "../../lib/types.ts";
 import { useRemote } from "../../lib/useApi.ts";
 import { Frame } from "../../ui/Frame.tsx";
+import { useInit } from "../../ui/lists.tsx";
 
 type Body = { place: PlaceView; nth: number; photo?: string; lockAt: string; visitId: string; /** 알림이 가리키는 지난 방문의 날짜 · 첫 메뉴 · 평가 · 첫째 이유 */ visitAt: string; menu: string | null; rated: boolean; rating: Rating | null; reason: ReasonId | null };
 /** 확인 문장에 메뉴를 넣을 수 있는 가장 긴 글자 수 — 넘으면 날짜 문장으로 (design-rules 22-4 · 360 에서 두 줄 이하) */
@@ -21,7 +22,16 @@ const RATINGS: { key: "rate-good" | "rate-so-so" | "rate-bad"; value: Rating; ic
   { key: "rate-bad", value: "bad", icon: "icons/revisit-notification-rating-bad-bowl-upside.svg" },
 ];
 
+type Init = { kind?: "passing" };
+
 export default function RevisitNotification() {
+  const init = useInit<Init>("revisit-notification");
+  if (!init) return null;
+  return <Inner init={init} />;
+}
+
+function Inner({ init }: { init: Init }) {
+  const passing = init.kind === "passing";
   const [reload, setReload] = useState(0);
   // null = 사용자가 아직 누르지 않음 — 처음 모습은 응답이 정한다 (rated 는 펼친 모양으로 시작 · 22-1)
   const [openedByUser, setExpanded] = useState<boolean | null>(null);
@@ -64,7 +74,9 @@ export default function RevisitNotification() {
   // 메뉴 기록이 없는 방문(비었거나 공백뿐)은 메뉴 자리에 방문 날짜를 넣는 문장으로 간다 (22-2 · 22-7)
   const menu = (n.menu ?? "").trim();
   const date = fmtMonthDay(n.visitAt);
-  const pastKey = `${k}.default.${menu ? "rated-sentence" : "rated-sentence-no-menu"}${reasonWord ? "" : "-no-reason"}`;
+  // 근처 알림(passing)은 passing 의 문장 키를, 재방문 알림은 default 의 문장 키를 쓴다 — 같은 말
+  const sk = passing ? "passing" : "default";
+  const pastKey = `${k}.${sk}.${menu ? "rated-sentence" : "rated-sentence-no-menu"}${reasonWord ? "" : "-no-reason"}`;
   const pastFull = t(pastKey, { menu, date, rating: ratingWord, reason: reasonWord ?? "" });
   // 날짜 「11월 19일」은 한 덩어리 — 안 공백을 줄 안 끊김 공백으로 (22-2)
   const pastTemplate = t(pastKey, { menu: MENU_MARK, date: date.replace(/\s/g, "\u00A0"), rating: RATING_MARK, reason: REASON_MARK });
@@ -78,7 +90,7 @@ export default function RevisitNotification() {
         place={n.place.name}
         nthLabel={t("common.nth.ordinal", { n: n.nth })}
         lastVisitLine={t(`${k}.${kind === "past" ? "default" : kind}.last-visit-line`, { date: fmtMonthDay(n.visitAt) })}
-        sentence={kind === "past" ? pastFull : t("common.notification.repeat")}
+        sentence={kind === "past" ? pastFull : passing ? (menu ? t(`${k}.passing.passing-sentence`, { menu }) : t(`${k}.passing.passing-sentence-no-menu`, { date })) : t("common.notification.repeat")}
         sentenceKind={kind === "past" ? "past-rating" : "repeat"}
         sentenceTemplate={kind === "past" ? pastTemplate : undefined}
         menuText={kind === "past" ? menu : undefined}
@@ -88,13 +100,15 @@ export default function RevisitNotification() {
         appName={t(`${k}.default.app-name`)}
         clock={fmtTime(n.lockAt)}
         dateLine={fmtLongDate(n.lockAt)}
-        expandable={kind !== "past"}
+        variant={passing ? "passing" : "default"}
+        kindLabel={t(passing ? `${k}.passing.kind-label` : `${k}.default.kind-label`)}
+        expandable={!passing && kind !== "past"}
         expanded={expanded}
         expandLabel={t("screens.visit-detail.default.more-button")}
         onToggle={() => setExpanded(!expanded)}
-        onOpen={() => void navigate(`/visit-detail/${n.visitId}`)}
+        onOpen={() => void navigate(`/place-detail/${n.place.id}?arrival=${encodeURIComponent(n.visitId)}`)}
       >
-        {kind === "rated" ? (
+        {!passing && kind === "rated" ? (
           <VStack gap="x3">
             <Callout.Root tone="neutral" data-testid="rated-note" style={{ borderRadius: "var(--seed-radius-r3)", alignItems: "center" }}>
               <Art src={art("icons/revisit-notification-rated-seal-check.svg")} style={{ display: "block", flex: "none", width: "var(--seed-dimension-x8)", height: "var(--seed-dimension-x8)" }} />
@@ -114,7 +128,7 @@ export default function RevisitNotification() {
               {t(`${k}.default.mock-note`)}
             </Text>
           </VStack>
-        ) : kind === "unrated" ? (
+        ) : !passing && kind === "unrated" ? (
           <VStack gap="x3" data-testid={expanded ? "notification-actions" : undefined}>
             {expanded ? (
               <>

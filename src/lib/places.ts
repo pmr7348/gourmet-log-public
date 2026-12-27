@@ -26,6 +26,12 @@ export const NEARBY_RADIUS_M = 500;
 export const AROUND_LIMIT = 15;
 export const AROUND_RADIUS_M = 2000;
 
+/** 사진 자동 정리(F1-f)의 「확실함」 기준 — 가장 가까운 후보가 이 거리(m) 안이고, 다음 후보보다 이만큼(m) 이상 더 가까울 때만 식당을 붙인다. 아니면 식당 미정 방문 */
+export const AUTO_ASSIGN_MAX_M = 100;
+export const AUTO_ASSIGN_GAP_M = 40;
+/** 자동 정리가 후보를 찾는 반경(m) — 기준 거리 + 다음 후보를 볼 여유 */
+export const AUTO_ASSIGN_SEARCH_M = 200;
+
 export type Coords = { lat: number; lng: number };
 export type KakaoPlace = { externalId: string; name: string; category: string; address: string; lat: number; lng: number; distance?: number };
 export type PlaceFailReason = "offline" | "server" | "rate-limited";

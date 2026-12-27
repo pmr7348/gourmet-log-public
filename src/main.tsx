@@ -15,6 +15,7 @@ import { preloadIcons } from "./lib/preload.ts";
 import { setupNativeBack } from "./lib/nativeBack.ts";
 import { setupNativeAuthReturn } from "./lib/auth/nativeAuth.ts";
 import { initNativeStore } from "./lib/nativeStore.ts";
+import { startNotifyWatcher } from "./lib/notify.ts";
 import { Capacitor } from "@capacitor/core";
 import { HomeBoot } from "./screens/home/index.tsx";
 
@@ -80,6 +81,8 @@ initNativeStore()
     preloadIcons();
     void setupNativeBack();
     void setupNativeAuthReturn();
+    // 재방문 · 근처 알림 — 앱에서만: 알림 문구를 넘기고 기록이 바뀌면 감시를 다시 건다 · 알림을 눌러 열리면 식당 상세로
+    startNotifyWatcher();
     // 첫 그림이 그려진 뒤 시작 화면을 걷는다
     requestAnimationFrame(() => requestAnimationFrame(hideSplash));
   });

@@ -15,7 +15,12 @@ const meta = (key: string) => {
 
 const metaFromContent: Plugin = {
   name: "meta-from-content",
-  transformIndexHtml: (html) => html.replace("__META_TITLE__", meta("meta.title")).replace("__META_DESCRIPTION__", meta("meta.description")),
+  // 같은 자리가 여러 번(og 태그) 나오므로 모두 바꾼다 · 함수로 넘겨 문구 속 $ 가 치환 기호로 읽히지 않게
+  transformIndexHtml: (html) => {
+    const title = meta("meta.title");
+    const description = meta("meta.description");
+    return html.replaceAll("__META_TITLE__", () => title).replaceAll("__META_DESCRIPTION__", () => description);
+  },
 };
 
 // 개발 포트는 design/config.json 의 devPort 다 — /init(또는 scaffold --migrate-port)이 server.port 에 넣는다.

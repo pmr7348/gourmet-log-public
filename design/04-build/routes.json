@@ -165,6 +165,16 @@
     },
     {
       "screen": "scan",
+      "state": "done-all-unmatched",
+      "url": "/scan?state=done-all-unmatched",
+      "scenario": "scan.done-all-unmatched",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
       "state": "empty",
       "url": "/scan?state=empty",
       "scenario": "scan.empty",
@@ -1686,6 +1696,30 @@
       ]
     },
     {
+      "screen": "place-detail",
+      "state": "revisit-arrival",
+      "url": "/place-detail?state=revisit-arrival",
+      "scenario": "place-detail.revisit-arrival",
+      "overlays": [
+        {
+          "id": "share-card",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "share-button"
+              }
+            ],
+            "waitFor": "share-card-sheet"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
       "screen": "settings",
       "state": "default",
       "url": "/settings?state=default",
@@ -2237,6 +2271,16 @@
       ]
     },
     {
+      "screen": "settings",
+      "state": "app",
+      "url": "/settings?state=app&platform=app",
+      "scenario": "settings.app",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
       "screen": "policy-document",
       "state": "default",
       "url": "/policy-document?state=default",
@@ -2523,6 +2567,16 @@
       ]
     },
     {
+      "screen": "revisit-notification",
+      "state": "passing",
+      "url": "/revisit-notification?state=passing",
+      "scenario": "revisit-notification.passing",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
       "screen": "nearby",
       "state": "default",
       "url": "/nearby?state=default",
@@ -2681,6 +2735,96 @@
       "state": "migrate-done",
       "url": "/login?state=migrate-done",
       "scenario": "login.migrate-done",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-settings",
+      "state": "default",
+      "url": "/notification-settings?state=default&platform=app",
+      "scenario": "notification-settings.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-settings",
+      "state": "off",
+      "url": "/notification-settings?state=off&platform=app",
+      "scenario": "notification-settings.off",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-settings",
+      "state": "permission-denied",
+      "url": "/notification-settings?state=permission-denied&platform=app",
+      "scenario": "notification-settings.permission-denied",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-settings",
+      "state": "location-while-in-use",
+      "url": "/notification-settings?state=location-while-in-use&platform=app",
+      "scenario": "notification-settings.location-while-in-use",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-settings",
+      "state": "no-places",
+      "url": "/notification-settings?state=no-places&platform=app",
+      "scenario": "notification-settings.no-places",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-settings",
+      "state": "error",
+      "url": "/notification-settings?state=error&platform=app",
+      "scenario": "notification-settings.error",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-settings",
+      "state": "unsupported",
+      "url": "/notification-settings?state=unsupported&platform=app",
+      "scenario": "notification-settings.unsupported",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-disclosure",
+      "state": "default",
+      "url": "/notification-disclosure?state=default&platform=app",
+      "scenario": "notification-disclosure.default",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "notification-disclosure",
+      "state": "always-guide",
+      "url": "/notification-disclosure?state=always-guide&platform=app",
+      "scenario": "notification-disclosure.always-guide",
       "viewport": [
         "mobile",
         "mobile-min"

@@ -1,11 +1,12 @@
 import { HttpResponse, delay, http } from "msw";
 import type { RequestHandler } from "msw";
 import { cleanReasons } from "../lib/reasons.ts";
+import { isNative, readFacts, summaryOf } from "../lib/notify.ts";
 import type { MenuLine, Rating, ReasonId, TimeSource } from "../lib/types.ts";
 import { peekPending, takePending } from "../lib/upload.ts";
 import { photoUrl, putPhoto } from "../lib/photoStore.ts";
-import { useRealPlaces } from "../lib/places.ts";
-import type { KakaoPlace } from "../lib/places.ts";
+import { AUTO_ASSIGN_GAP_M, AUTO_ASSIGN_MAX_M, AUTO_ASSIGN_SEARCH_M, kakaoPlaceId, searchNearby, useRealPlaces } from "../lib/places.ts";
+import type { Coords, KakaoPlace } from "../lib/places.ts";
 import { dropCandidate } from "../lib/receiptCandidate.ts";
 import type { KakaoRef } from "../lib/types.ts";
 import { NOTIFICATION, UPLOAD, db, endDemo, extraUnmatched, findPlace, knownPlaces, markPhotoNoteSeen, newVisitId, photoNoteSeen, placeRecs, placeView, realRecordCount, saveKakaoPlace, saveState, setSource, sortedViews, sourceOf, toDetail, toView, touch, visitRecs } from "./data/db.ts";
@@ -261,6 +262,8 @@ export const settingsBody = async () => ({
   locationState: await browserLocation(),
   visits: db.visits.length,
   photos: db.visits.filter((v) => v.photo).length,
+  // 알림 줄 — 앱(안드로이드)에서만 알림 설정으로 가는 보통 이동 줄 + 요약 값. 웹은 값 없음 = 「준비중」 줄 그대로
+  ...(isNative() ? { notify: { app: true, summary: summaryOf(await readFacts()) } } : {}),
 });
 
 /** 위치 사용 허용 — 브라우저 위치 물음을 띄운다 (캡처 주소는 묻지 않고 허용으로 본다) */
@@ -273,6 +276,27 @@ async function askLocation(): Promise<boolean> {
       { timeout: 10000, maximumAge: 600000 },
     );
   });
+}
+
+/**
+ * 실제 기록 모드의 식당 배정(F1-f) — 사진 위치에서 가장 가까운 실제 식당이 확실할 때만 돌려준다.
+ * 확실함 = 가장 가까운 곳이 AUTO_ASSIGN_MAX_M 안 · 다음 후보와의 거리 차가 AUTO_ASSIGN_GAP_M 이상(후보가 하나뿐이면 거리만 본다).
+ * 위치 없음 · 조회 실패 · 불확실이면 null → 식당 미정 방문
+ */
+async function surePlace(at: Coords | undefined): Promise<KakaoPlace | null> {
+  if (!at || !useRealPlaces()) return null;
+  try {
+    const { places } = await searchNearby(at, { limit: 5, radius: AUTO_ASSIGN_SEARCH_M });
+    const ranked = places
+      .map((p) => ({ p, d: p.distance ?? geoMeters(at, p) }))
+      .sort((a, b) => a.d - b.d);
+    const [first, second] = ranked;
+    if (!first || first.d > AUTO_ASSIGN_MAX_M) return null;
+    if (second && second.d - first.d < AUTO_ASSIGN_GAP_M) return null;
+    return first.p;
+  } catch {
+    return null;
+  }
 }
 
 /** 사진첩 정리 결과를 기록으로 만든다 — 찍은 때가 3시간 안이면 한 방문으로 묶고, 식당은 자동으로 정한다 (목업 인식) */
@@ -290,18 +314,36 @@ async function createFromScan(items: ScanItem[]) {
   const wasEmpty = db.mode === "real" && db.slot === "pre" && db.visits.length === 0;
   const used = new Set<string>();
   const ids: string[] = [];
+  const real = db.mode === "real";
+  let unmatched = 0;
   for (const [i, g] of groups.entries()) {
-    const seed = Number(g[0].takenAt.replace(/\D/g, "").slice(-6)) + i;
-    const place = pool[seed % pool.length];
-    used.add(place.id);
+    const gps = g.find((x) => x.gps)?.gps;
+    let placeId: string | null;
+    if (real) {
+      // 실제 기록 모드 — 데모 식당을 붙이지 않는다. 확실한 실제 식당이 아니면 식당 미정 방문
+      const sure = await surePlace(gps);
+      if (sure) {
+        placeId = kakaoPlaceId(sure.externalId);
+        saveKakaoPlace({ id: placeId, name: sure.name, category: sure.category, externalId: sure.externalId, ...(sure.address ? { address: sure.address } : {}), lat: sure.lat, lng: sure.lng });
+        used.add(placeId);
+      } else {
+        placeId = null;
+        unmatched += 1;
+      }
+    } else {
+      const seed = Number(g[0].takenAt.replace(/\D/g, "").slice(-6)) + i;
+      const place = pool[seed % pool.length];
+      used.add(place.id);
+      placeId = place.id;
+    }
     const id = newVisitId();
     ids.push(id);
     const kept = await keepPhotoFile(g.find((x) => x.photo)?.photo);
-    db.visits.unshift({ id, placeId: place.id, at: g[0].takenAt, photo: "photo" in kept ? kept.photo : undefined, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, timeSource: "photo" });
+    db.visits.unshift({ id, placeId, at: g[0].takenAt, photo: "photo" in kept ? kept.photo : undefined, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, timeSource: "photo", ...(real ? (gps ? { gps } : { noLocation: true }) : {}) });
   }
   touch();
   // 이번 정리로 만든 방문 id 와 그 가운데 식당 빈 방문 수 — 결과 화면의 썸네일 띠 · 확인 필요 줄이 이것으로 그려진다 (rv-q03)
-  return { photos: items.length, visits: groups.length, places: used.size, firstSaved: wasEmpty, ids: ids.reverse(), needsCheck: 0 };
+  return { photos: items.length, visits: groups.length, places: used.size, firstSaved: wasEmpty, ids: ids.reverse(), needsCheck: unmatched };
 }
 
 /** 읽은 영수증의 날짜 (고정 예시 — 실제 흐름은 고른 파일의 수정 시각을 넘겨 받는다) */
@@ -361,6 +403,9 @@ export const notificationBody = (rated = false) => {
 };
 
 // ── 기본 핸들러 (실제 흐름 · 상태는 db 에 쌓인다) ───────────────────
+// 스캔 결과를 만드는 중인 작업 — 같은 스캔 기억(db.scan)마다 하나
+const scanJobs = new WeakMap<object, Promise<void>>();
+
 export const handlers: RequestHandler[] = [
   ...accountHandlers,
   http.get("/api/ui/:screen", async ({ params }) => {
@@ -598,14 +643,20 @@ export const handlers: RequestHandler[] = [
     }
     db.scan.percent = Math.min(100, db.scan.percent + 26);
     if (db.scan.percent >= 100) {
+      // 만드는 중에 같은 요청이 다시 와도 진행 중인 생성을 기다려 같은 결과를 돌려준다 (중복 · 빈 결과 방지)
       if (!db.scan.created) {
         db.scan.created = true;
-        if (db.scan.items.length) Object.assign(db.scan, await createFromScan(db.scan.items));
-        else {
-          const all = sortedViews();
-          Object.assign(db.scan, { photos: 42, visits: all.length, places: new Set(all.map((v) => v.placeId).filter(Boolean)).size, ids: all.map((v) => v.id), needsCheck: all.filter((v) => !v.placeId && !v.kept).length });
-        }
+        const target = db.scan;
+        const job = (async () => {
+          if (target.items.length) Object.assign(target, await createFromScan(target.items));
+          else {
+            const all = sortedViews();
+            Object.assign(target, { photos: 42, visits: all.length, places: new Set(all.map((v) => v.placeId).filter(Boolean)).size, ids: all.map((v) => v.id), needsCheck: all.filter((v) => !v.placeId && !v.kept).length });
+          }
+        })();
+        scanJobs.set(target, job);
       }
+      await scanJobs.get(db.scan);
       const { photos, visits, places, firstSaved, ids, needsCheck } = db.scan;
       return HttpResponse.json({ phase: "done", photos, visits, places, ids, needsCheck, ...(firstSaved ? { firstSaved: true } : {}) });
     }
@@ -619,6 +670,8 @@ export const handlers: RequestHandler[] = [
   }),
 
   http.get("/api/settings", async () => HttpResponse.json(await settingsBody())),
+  // 알림 설정이 읽는 사실 — 앱은 네이티브 권한 · 이 기기의 설정, 웹은 쓸 수 없음. 화면이 이 사실로 상태를 정한다
+  http.get("/api/notification-settings", async () => HttpResponse.json(await readFacts())),
   // 내보내기: 기록을 파일로 받는다 (캡처 주소는 파일 없이 알림만)
   // 내보내기는 지금 보이는 묶음 하나만 — scope=deleted 면 지워진 계정의 이 기기 기록만 (flows 세는 규칙)
   http.post("/api/export", async ({ request }) => {

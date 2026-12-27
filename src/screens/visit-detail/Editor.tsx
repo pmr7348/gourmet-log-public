@@ -1,4 +1,4 @@
-import { ActionButton, BottomSheet, Box, DatePicker, Field, FieldButton, HStack, PrefixIcon, Text, TextField, TimePicker, VStack, dateOnOrBefore } from "@seed-design/react";
+import { ActionButton, BottomSheet, Box, DatePicker, type DatePickerActions, Field, FieldButton, HStack, PrefixIcon, Text, TextField, TimePicker, VStack, dateOnOrBefore } from "@seed-design/react";
 import { useEffect, useRef, useState } from "react";
 import { ReceiptTable } from "../../components/custom/ReceiptTable/index.tsx";
 import type { DraftRow, RowErrors } from "../../components/custom/ReceiptTable/index.tsx";
@@ -42,6 +42,24 @@ const monthLimit = (value: string) => {
   const end = v && (v.year > today.year || (v.year === today.year && v.month > today.month)) ? v : today;
   return { yearRange: { start: today.year - 100, end: end.year }, monthRange: { start: { year: today.year - 100, month: 1 }, end: { year: end.year, month: end.month } } } as object;
 };
+/** 연·월 휠에서 고른 연·월을 선택 날짜에 반영 — 일은 유지하되 그 달 마지막 날 · 오늘로 자른다 (SEED DatePicker 는 휠 값을 value 에 안 넣는다) */
+const withYearMonth = (value: string, year: number, month: number) => {
+  const today = todayDate();
+  const cur = parseDate(value);
+  const last = new Date(year, month, 0).getDate();
+  let day = Math.min(cur?.day ?? 1, last);
+  if (year > today.year || (year === today.year && month > today.month)) return localToday();
+  if (year === today.year && month === today.month) day = Math.min(day, today.day);
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+};
+/** 휠이 열려 있으면 휠의 연·월(aria-valuetext "2026년" · "8월")을 읽는다 */
+const readWheel = (root: HTMLElement | null) => {
+  if (!root || root.querySelector("button[aria-expanded]")?.getAttribute("aria-expanded") !== "true") return null;
+  const cols = root.querySelectorAll('[role="spinbutton"]');
+  const y = parseInt(cols[0]?.getAttribute("aria-valuetext") ?? "", 10);
+  const m = parseInt(cols[1]?.getAttribute("aria-valuetext") ?? "", 10);
+  return y && m ? { year: y, month: m } : null;
+};
 const parseTime = (v: string) => {
   const [h, m] = v.split(":").map(Number);
   return { hour: h || 0, minute: m || 0 };
@@ -72,8 +90,19 @@ export function Editor({ visit, init, onClose, onSaved }: { visit: VisitDetail; 
   const uidSeq = useRef(start.rows.length);
   // 날짜 · 시각 시트 — 시트 안 임시 값은 「확인」에서만 칸에 반영하고 닫기 · 밖 누름 · Esc 는 버린다 (13-8)
   const [picker, setPicker] = useState<null | "date" | "time">(null);
-  const [draftDate, setDraftDate] = useState(start.date);
+  const [draftDate, setDraftDateState] = useState(start.date);
+  // 확인 시점에 최신 값을 읽도록 ref 로도 든다 (dp-03)
+  const draftRef = useRef(start.date);
+  const setDraftDate = (n: string) => { draftRef.current = n; setDraftDateState(n); };
   const [draftTime, setDraftTime] = useState(start.time);
+  const dateWrap = useRef<HTMLDivElement | null>(null);
+  // 휠에서 고른 연·월로 달력 머리 라벨을 맞춘다 — SEED 공식 actions (dp-01)
+  const pickerActions = useRef<DatePickerActions | null>(null);
+  const navTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // 휠이 펼쳐진 순간의 연·월은 기준만 기억하고, 그 뒤 한 번이라도 달라지면(dirty) 되돌림 포함 매번 반영 (dp-02 · dp-03)
+  const wheelBase = useRef<{ year: number; month: number } | null>(null);
+  const wheelDirty = useRef(false);
+  const resolveDate = (w: { year: number; month: number } | null) => (wheelDirty.current && w ? withYearMonth(draftRef.current, w.year, w.month) : draftRef.current);
   const [leave, setLeave] = useState(false);
   const [ask, setAsk] = useState(false);
   const [errs, setErrs] = useState<Errs | null>(null);
@@ -417,7 +446,27 @@ export function Editor({ visit, init, onClose, onSaved }: { visit: VisitDetail; 
             </BottomSheet.Header>
             <BottomSheet.Body>
               <VStack gap="x4" style={{ paddingBottom: "var(--seed-dimension-x4)" }}>
+                <div
+                  ref={(el) => {
+                    dateWrap.current = el;
+                    if (el && !(el as HTMLElement & { _w?: MutationObserver })._w) {
+                      wheelBase.current = null;
+                      wheelDirty.current = false;
+                      // 휠 스크롤이 멈춰 확정되면(aria-valuetext 바뀜) 그 연·월을 선택 날짜에 바로 반영
+                      const mo = new MutationObserver(() => {
+                        const w = readWheel(el);
+                        if (!w) { wheelBase.current = null; wheelDirty.current = false; return; }
+                        if (!wheelBase.current) { wheelBase.current = w; return; }
+                        if (w.year !== wheelBase.current.year || w.month !== wheelBase.current.month) wheelDirty.current = true;
+                        if (wheelDirty.current) { const n = withYearMonth(draftRef.current, w.year, w.month); if (n !== draftRef.current) setDraftDate(n); clearTimeout(navTimer.current); navTimer.current = setTimeout(() => { const p = parseDate(draftRef.current); if (p) pickerActions.current?.navigateToDate(p); }, 350); }
+                      });
+                      mo.observe(el, { subtree: true, attributes: true, attributeFilter: ["aria-valuetext", "aria-expanded"] });
+                      (el as HTMLElement & { _w?: MutationObserver })._w = mo;
+                    }
+                  }}
+                >
                 <DatePicker
+                  actionsRef={pickerActions}
                   {...monthLimit(draftDate)}
                   selectionMode="single"
                   locale="ko-KR"
@@ -427,7 +476,19 @@ export function Editor({ visit, init, onClose, onSaved }: { visit: VisitDetail; 
                   onValueChange={(v) => v && setDraftDate(`${v.year}-${String(v.month).padStart(2, "0")}-${String(v.day).padStart(2, "0")}`)}
                   ariaLabels={{ root: sk2("date-picker-aria-root"), previousMonth: sk2("date-picker-aria-previous-month"), nextMonth: sk2("date-picker-aria-next-month"), yearWheel: sk2("date-picker-aria-year-wheel"), monthWheel: sk2("date-picker-aria-month-wheel") }}
                 />
-                <ActionButton variant="brandSolid" size="large" data-testid="date-sheet-confirm" onClick={() => { setDate(draftDate); setPicker(null); }} style={btn}>
+                </div>
+                <ActionButton
+                  variant="brandSolid"
+                  size="large"
+                  data-testid="date-sheet-confirm"
+                  onClick={() => {
+                    // 휠이 열린 채 확인 — 스크롤 확정(120ms) 뒤 최신 휠 값을 읽어 반영
+                    const apply = () => { const w = readWheel(dateWrap.current); setDate(resolveDate(w)); setPicker(null); };
+                    if (readWheel(dateWrap.current)) setTimeout(apply, 200);
+                    else apply();
+                  }}
+                  style={btn}
+                >
                   {sk2("date-sheet-confirm")}
                 </ActionButton>
               </VStack>
