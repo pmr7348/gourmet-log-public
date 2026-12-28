@@ -1,11 +1,20 @@
 {
   "script": "check-rules --draft",
   "gate": "G3",
-  "verdict": "PASS",
-  "exitCode": 0,
-  "passed": 12,
+  "verdict": "FAIL",
+  "exitCode": 1,
+  "passed": 11,
   "total": 12,
-  "failed": [],
+  "failed": [
+    {
+      "label": "G2 승인 뒤 산출물 변경 없음 (artifactsHash)",
+      "errors": [
+        "승인 뒤 G2 산출물이 바뀜 (기록 sha256:aa74ce74cd34… · 현재 sha256:4ace044b41af…) — 다시 /approve G2",
+        "바뀐 파일: design/02-structure/screens.json — 내용 변경",
+        "바뀐 파일: design/02-structure/flows.md — 내용 변경"
+      ]
+    }
+  ],
   "waiting": [],
   "held": [
     {
@@ -21,6 +30,6 @@
       "reason": "시안 검수 전 — ux-auditor /audit preview"
     }
   ],
-  "unverified": 449,
-  "at": "2026-12-22T03:24:49+09:00"
+  "unverified": 458,
+  "at": "2026-12-27T19:52:43+09:00"
 }

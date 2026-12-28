@@ -40,7 +40,7 @@
 세 단계 모두 플레이 스토어에서 쓰는 구글 계정으로 해 주세요.
 
 1️⃣ 링크를 열고 「그룹 가입」 누르기
-https://groups.google.com/g/refeat-testers
+https://groups.google.com/g/refeat-testers/about
 
 2️⃣ 링크를 열고 「테스터 되기」(Become a tester) 누르기
 https://play.google.com/apps/testing/com.refeat.app

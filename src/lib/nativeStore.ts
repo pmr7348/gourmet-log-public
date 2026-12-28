@@ -15,6 +15,8 @@ const ls = (): Storage | null => {
 };
 
 let ready = false;
+/** 시작 동기화가 실패했다 — 저장값이 덜 되살아났을 수 있어 「처음 쓰는 사람」 판정을 하지 않는다 (F26) */
+export let nativeSyncFailed = false;
 
 /** 앱에서만 켠다 — 첫 렌더 · msw 시작 전에 부른다 (await) */
 export async function initNativeStore(): Promise<void> {
@@ -52,6 +54,7 @@ export async function initNativeStore(): Promise<void> {
     }
   } catch (e) {
     // 거울을 못 읽으면 지금 localStorage 그대로 쓴다 (거울 쓰기는 켠다)
+    nativeSyncFailed = true;
     console.error("[nativeStore] 시작 동기화 실패", e);
   }
 

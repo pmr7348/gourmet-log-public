@@ -71,7 +71,7 @@
             "--seed-dimension-x4"
           ],
           "contentKey": "screens.onboarding.default.onboarding-identity",
-          "note": "정의 슬롯(24-1) — 윗줄 바로 아래 · 높이 calc(--seed-line-height-t3 + x4)=34 세 쪽 같음 · 한 줄 nowrap · 1쪽만 채우고 2 · 3쪽은 같은 높이로 비움(opacity 0 + hidden). 이전 서술의 「앱 이름 + 정의 한 키 · t5Medium」은 폐지 — 이름은 onboarding-identity-name 으로 갈라짐"
+          "note": "정의 슬롯(30-1) — 높이를 고정하지 않고 세 쪽 겹쳐 재기 · nowrap · 말줄임 없음 · 1쪽만 보임"
         },
         {
           "element": "intro-visual",
@@ -81,11 +81,10 @@
             "--seed-radius-r4",
             "--seed-dimension-x16",
             "--seed-dimension-x4",
-            "--seed-dimension-x2",
-            "--seed-dimension-x3"
+            "--seed-radius-r3"
           ],
           "contentKey": "screens.onboarding.default.intro-visual-alt",
-          "note": "그림 칸(24-1 · 24-2): 높이 고정 — 360×800 calc(x16×4+x2)=264 · 390×844 calc(x16×5+x3)=332, 세 쪽 같은 y(90) · 판 면 --op-brand-weak · 안쪽 여백 x4 · 안 사진 fixture-food-deulgireum.webp cover(center 62%). 옛 「남는 높이를 쓴다(min x16×2.5 · max x16×7)」 폐지"
+          "note": "30-1 · 30-3 · 면 --op-brand-weak · 목표 x16×5 / x16×6(820 이상) · 사진 fixture-food-deulgireum.webp"
         },
         {
           "element": "stamp-plate",
@@ -117,7 +116,7 @@
             "--seed-color-fg-neutral"
           ],
           "contentKey": "screens.onboarding.default.intro-title",
-          "note": "제목 시작 y = 틀 아래 + x4(360: 370 · 390: 438) · 세 쪽 같음(24-1)"
+          "note": "30-1 · 틀 아래 x4 · 세 쪽 같은 y"
         },
         {
           "element": "intro-body",
@@ -130,7 +129,7 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.onboarding.default.intro-body",
-          "note": "1쪽 본문 한 키 두 문장(옛 stamp-explain 합침 · 24-1) — 사이 마침표가 경계 · 문단 간격 없음 · 문장마다 두 덩어리 항상 두 줄(keep-all · 균형) 합쳐 네 줄. 제목 아래 x4"
+          "note": "30-1 · 문장마다 한 줄"
         },
         {
           "element": "page-dots",
@@ -167,9 +166,10 @@
           },
           "tokens": [
             "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
+            "--seed-radius-r1"
           ],
-          "contentKey": "screens.onboarding.default.next-button"
+          "contentKey": "screens.onboarding.default.next-button",
+          "note": "보조 자리 없음 · 점 + 주 버튼이 바닥(30-2)"
         }
       ],
       "page-2": [
@@ -211,19 +211,6 @@
           "note": "이 쪽에서는 숨김(같은 자리에 prev-page)"
         },
         {
-          "element": "onboarding-identity",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t3Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted"
-          ],
-          "contentKey": "screens.onboarding.default.onboarding-identity",
-          "note": "정의 슬롯 — 이 쪽에서는 비어 있으나 높이 34 는 유지(세 쪽 같은 y · 24-1)"
-        },
-        {
           "element": "prev-page",
           "kind": "seed",
           "component": "ActionButton",
@@ -239,33 +226,206 @@
           "note": "윗줄 왼쪽 · 모든 쪽 윗줄에 같은 자리로 겹쳐 있고 1쪽에서만 숨는다 · 2쪽 identity(아이콘 · 이름) · 정의 줄은 opacity 0 + hidden(24-4). 주 행동 아님"
         },
         {
-          "element": "intro-visual",
+          "element": "onboarding-identity",
           "kind": "seed",
-          "component": "Box",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.onboarding.default.onboarding-identity",
+          "note": "정의 슬롯(30-1) — 높이를 고정하지 않고 세 쪽 겹쳐 재기 · nowrap · 말줄임 없음 · 1쪽만 보임"
+        },
+        {
+          "element": "intro-visual",
+          "kind": "custom",
+          "component": "JournalSheet",
+          "props": {
+            "variant": "inputs"
+          },
           "tokens": [
             "--seed-radius-r4",
             "--seed-dimension-x16",
-            "--seed-dimension-x4"
-          ],
-          "contentKey": "screens.onboarding.page-2.intro-visual-alt",
-          "note": "그림 칸(24-1 · 24-2) — 판 면 --op-brand-weak · 높이 고정(264 · 332) · 안쪽 x4 · 가운데 공유 카드 축소판. role=img · 누를 수 없음"
-        },
-        {
-          "element": "onboarding-share-card",
-          "kind": "custom",
-          "component": "ShareCard",
-          "props": {
-            "size": "mini"
-          },
-          "tokens": [
-            "--seed-shadow-s3",
-            "--seed-radius-r4",
-            "--seed-dimension-x8",
-            "--seed-dimension-x6",
+            "--seed-dimension-x4",
+            "--seed-radius-r3",
+            "--seed-shadow-s2",
+            "--seed-dimension-x3",
+            "--seed-dimension-x7",
             "--seed-color-bg-layer-default"
           ],
           "contentKey": "screens.onboarding.page-2.intro-visual-alt",
-          "note": "A 전체 축소(24-2): 4:5 · 높이 calc(틀 높이 − x8)(360: 185.6×232 · 390: 240×300) · 글 크기 t8Bold · t3Bold · t5Bold · t2Regular · 마지막 방문 · 평가 t1Medium 두 줄 덩어리 · 칩 로고 x6 · 도장 없음 · place-detail 공유 카드와 한 정의"
+          "note": "30-4 · testid onboarding-inputs · role=img"
+        },
+        {
+          "element": "onboarding-sample-candidate-1",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.candidate-1",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-candidate-2",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.candidate-2",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-date",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.date",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-menu-1",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.menu-1",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-price-1",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.price-1",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-menu-2",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.menu-2",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-price-2",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.price-2",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-total-label",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.total-label",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-sample-total-price",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.onboarding-sample.total-price",
+          "note": "JournalSheet 안 예시 값(눌리지 않음)"
+        },
+        {
+          "element": "onboarding-input-photo",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t2Medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.onboarding.page-2.input-photo",
+          "note": "JournalSheet 안"
+        },
+        {
+          "element": "onboarding-input-photo-result",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.onboarding.page-2.input-photo-result",
+          "note": "JournalSheet 안 채운 칸 머리"
+        },
+        {
+          "element": "onboarding-input-receipt",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t2Medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.onboarding.page-2.input-receipt",
+          "note": "JournalSheet 안"
+        },
+        {
+          "element": "onboarding-input-receipt-result",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.onboarding.page-2.input-receipt-result",
+          "note": "JournalSheet 안 채운 칸 머리"
         },
         {
           "element": "intro-title",
@@ -278,7 +438,7 @@
             "--seed-color-fg-neutral"
           ],
           "contentKey": "screens.onboarding.page-2.intro-title",
-          "note": "제목 시작 y = 틀 아래 + x4 · 세 쪽 같음(24-1)"
+          "note": "30-1 · 틀 아래 x4 · 세 쪽 같은 y"
         },
         {
           "element": "intro-body",
@@ -291,7 +451,7 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.onboarding.page-2.intro-body",
-          "note": "본문 — 제목 아래 x4(24-1)"
+          "note": "30-1 · 문장마다 한 줄"
         },
         {
           "element": "page-dots",
@@ -328,9 +488,10 @@
           },
           "tokens": [
             "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
+            "--seed-radius-r1"
           ],
-          "contentKey": "screens.onboarding.page-2.next-button"
+          "contentKey": "screens.onboarding.page-2.next-button",
+          "note": "보조 자리 없음 · 점 + 주 버튼이 바닥(30-2)"
         }
       ],
       "page-3": [
@@ -372,19 +533,6 @@
           "note": "이 쪽에서는 숨김(같은 자리에 prev-page)"
         },
         {
-          "element": "onboarding-identity",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t3Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted"
-          ],
-          "contentKey": "screens.onboarding.default.onboarding-identity",
-          "note": "정의 슬롯 — 비어 있으나 높이 34 유지(24-1)"
-        },
-        {
           "element": "prev-page",
           "kind": "seed",
           "component": "ActionButton",
@@ -400,26 +548,36 @@
           "note": "윗줄 왼쪽 · 모든 쪽 윗줄에 같은 자리로 겹쳐 있고 1쪽에서만 숨는다 · 3쪽 identity · 정의 줄은 opacity 0 + hidden(24-4). 주 행동 아님"
         },
         {
+          "element": "onboarding-identity",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.onboarding.default.onboarding-identity",
+          "note": "정의 슬롯(30-1) — 높이를 고정하지 않고 세 쪽 겹쳐 재기 · nowrap · 말줄임 없음 · 1쪽만 보임"
+        },
+        {
           "element": "intro-visual",
           "kind": "custom",
-          "component": "PickedPhotoBundle",
+          "component": "JournalSheet",
           "props": {
-            "stage": "fill"
+            "variant": "blank"
           },
           "tokens": [
             "--seed-radius-r4",
             "--seed-dimension-x16",
             "--seed-dimension-x4",
-            "--seed-shadow-s2",
-            "--seed-color-bg-layer-default",
             "--seed-radius-r3",
-            "--seed-dimension-x1",
-            "--seed-dimension-x8",
-            "--seed-dimension-x10",
+            "--seed-shadow-s2",
+            "--seed-dimension-x12",
             "--seed-dimension-x0_5"
           ],
           "contentKey": "screens.onboarding.page-3.intro-visual-alt",
-          "note": "실제 사진 묶음 3:4(gomtang 앞 · mandu 왼쪽 −6° · tteokbokki 오른쪽 +6°) · 너비 min(틀 폭×0.40, (틀 높이−x8)÷1.45) · 체크 판 64×64(원 x12 · 체크 x7 + 안쪽 x2 사방 · 1쪽 도장 판과 같은 모양 · 24-9)는 오른쪽 사진의 오른쪽 아래 모서리 기준(판 중심이 모서리에서 안쪽 가로 · 세로 x4 · 겹침 약 10% · 24-9) · 면 --op-brand-weak-pressed · 테 x0_5 --op-brand · 체크 --op-brand(24-2). 판 면 --op-brand-weak"
+          "note": "30-5 · 인화 3 묶음 + 영수증 나란히 · 빈 줄 · 도장 자리 없음"
         },
         {
           "element": "intro-title",
@@ -432,25 +590,7 @@
             "--seed-color-fg-neutral"
           ],
           "contentKey": "screens.onboarding.page-3.intro-title",
-          "note": "제목 시작 y = 틀 아래 + x4 · 세 쪽 같음(24-1)"
-        },
-        {
-          "element": "onboarding-steps",
-          "kind": "custom",
-          "component": "NumberedSteps",
-          "props": {
-            "count": 3
-          },
-          "tokens": [
-            "--seed-dimension-x6",
-            "--seed-dimension-x3",
-            "--seed-dimension-x2",
-            "--seed-color-fg-neutral-subtle",
-            "--seed-color-fg-neutral",
-            "--seed-color-fg-neutral-muted"
-          ],
-          "contentKey": "screens.onboarding.page-3.step-1",
-          "note": "한 줄 행(24-5): 번호 원 + 이름(굵게) + 설명(흐리게) 3열 격자 · 이름 칸은 세 행 같은 너비 · ③ 두 줄(「한 장은 바로,」 / 「여러 장은 나중에 식당을 정해요」) · scan.default 와 같은 부품. 이름 common.steps.name-N + 설명 screens.onboarding.page-3.step-N"
+          "note": "30-1 · 틀 아래 x4 · 세 쪽 같은 y"
         },
         {
           "element": "permission-note",
@@ -461,11 +601,10 @@
           },
           "tokens": [
             "--seed-radius-r3",
-            "--seed-color-fg-neutral",
-            "--seed-dimension-x4"
+            "--seed-color-fg-neutral"
           ],
-          "note": "안내 상자(24-5): Callout tone=neutral 의 면을 --op-paper-weak 로 · 테두리 없음 · 단계 목록 아래 x4(multi-note 줄 삭제로 단계 목록 ↔ 이 상자 바로 이어짐)",
-          "contentKey": "screens.onboarding.page-3.permission-note"
+          "contentKey": "screens.onboarding.page-3.permission-note",
+          "note": "30-5 · 면 --op-paper-weak"
         },
         {
           "element": "page-dots",
@@ -502,41 +641,100 @@
           },
           "tokens": [
             "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
+            "--seed-radius-r1"
           ],
-          "note": "A 방향: brand 계열 의미 토큰을 --op-brand* 로 재배선(4절) → brandSolid 가 브랜드 색 면",
           "contentKey": "screens.onboarding.page-3.start-photo-pick"
-        }
-      ],
-      "permission-denied": [
+        },
         {
-          "element": "denied-title",
+          "element": "start-receipt",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.onboarding.page-3.start-receipt"
+        },
+        {
+          "element": "receipt-login-hint",
           "kind": "seed",
           "component": "Text",
           "props": {
-            "textStyle": "t7Bold"
+            "textStyle": "t3Regular"
           },
           "tokens": [
-            "--seed-color-fg-neutral"
+            "--seed-color-fg-neutral-muted"
           ],
-          "contentKey": "screens.onboarding.permission-denied.denied-title"
+          "contentKey": "screens.onboarding.page-3.receipt-login-hint",
+          "note": "영수증 버튼 아래 x1 · 로그인 상태면 없음"
         },
         {
-          "element": "denied-note",
+          "element": "photo-location-sheet",
           "kind": "seed",
-          "component": "Callout",
-          "props": {
-            "tone": "neutral"
-          },
+          "component": "BottomSheet",
           "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-radius-r3",
-            "--seed-color-fg-neutral"
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
           ],
-          "contentKey": "screens.onboarding.permission-denied.denied-note"
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
         },
         {
-          "element": "go-home",
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
           "kind": "seed",
           "component": "ActionButton",
           "props": {
@@ -545,35 +743,27 @@
           },
           "tokens": [
             "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
+            "--seed-radius-r1"
           ],
-          "contentKey": "screens.onboarding.permission-denied.go-home"
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
         },
         {
-          "element": "intro-visual",
-          "kind": "seed",
-          "component": "ImageFrame",
-          "tokens": [
-            "--seed-color-bg-neutral-weak",
-            "--seed-radius-r4"
-          ],
-          "contentKey": "screens.onboarding.permission-denied.intro-visual-alt",
-          "note": "graphic: onboarding-denied-photo-into-book.svg"
-        },
-        {
-          "element": "open-photo-settings",
+          "element": "photo-location-skip",
           "kind": "seed",
           "component": "ActionButton",
           "props": {
-            "variant": "ghost",
-            "size": "medium"
+            "variant": "neutralOutline",
+            "size": "large"
           },
           "tokens": [
-            "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x12"
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
           ],
-          "contentKey": "screens.onboarding.permission-denied.open-photo-settings",
-          "note": "앱 기준 · 웹에서 닿지 않음 (Q-052)"
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ]
     },
@@ -760,6 +950,98 @@
           ],
           "note": "문구 키: common.app-soon.close",
           "contentKey": "screens.scan.default.app-soon-close"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ],
       "loading": [
@@ -1055,6 +1337,77 @@
             "--seed-color-palette-static-white"
           ],
           "contentKey": "screens.scan.done.go-home"
+        },
+        {
+          "element": "scan-location-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done.scan-location-note",
+          "note": "30-11 ③ · 면 --op-paper-weak"
+        },
+        {
+          "element": "allow-photo-location",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.scan.done.allow-photo-location"
+        },
+        {
+          "element": "open-location-settings",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.scan.done.open-location-settings",
+          "note": "시스템이 더 묻지 않을 때"
+        },
+        {
+          "element": "scan-location-allowed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done.scan-location-allowed-note",
+          "note": "상자에 안내 글 하나만(여러 줄 가능) — scan-location-note · 버튼 없음 (30-11 ③ · fr-r1-06)"
+        },
+        {
+          "element": "scan-location-limited-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done.scan-location-limited-note",
+          "note": "상자에 안내 글 하나만(여러 줄 가능) — scan-location-note · 버튼 없음 (30-11 ③ · fr-r1-06)"
         }
       ],
       "done-first-saved": [
@@ -2018,6 +2371,98 @@
           ],
           "contentKey": "screens.scan.empty.empty-title",
           "note": "빈 상태 두 단: 제목 + 본문 (13-12)"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ],
       "done-all-unmatched": [
@@ -2108,6 +2553,20 @@
           "contentKey": "screens.scan.done-all-unmatched.unmatched-explain"
         },
         {
+          "element": "unmatched-explain-location-off",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.unmatched-explain-location-off",
+          "note": "위치 안내가 서면 unmatched-explain 대신 (30-11)"
+        },
+        {
           "element": "found-list",
           "kind": "seed",
           "component": "Box",
@@ -2168,6 +2627,533 @@
             "--seed-color-palette-static-white"
           ],
           "contentKey": "screens.scan.done-all-unmatched.go-home"
+        },
+        {
+          "element": "scan-location-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.scan-location-note",
+          "note": "30-11 ③ · 면 --op-paper-weak"
+        },
+        {
+          "element": "allow-photo-location",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.allow-photo-location"
+        },
+        {
+          "element": "open-location-settings",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.open-location-settings",
+          "note": "시스템이 더 묻지 않을 때"
+        },
+        {
+          "element": "scan-location-allowed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.scan-location-allowed-note",
+          "note": "상자에 안내 글 하나만(여러 줄 가능) — scan-location-note · 버튼 없음 (30-11 ③ · fr-r1-06)"
+        },
+        {
+          "element": "scan-location-limited-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.scan-location-limited-note",
+          "note": "상자에 안내 글 하나만(여러 줄 가능) — scan-location-note · 버튼 없음 (30-11 ③ · fr-r1-06)"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
+        }
+      ],
+      "done-read-partial": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found · 이 상태만 상자 아래 --seed-dimension-x6 (30-11 · fr-r1-12)"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음"
+        },
+        {
+          "element": "show-all-found",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralWeak",
+            "size": "medium",
+            "layout": "withText"
+          },
+          "tokens": [
+            "--seed-dimension-x3",
+            "--seed-dimension-x12",
+            "--seed-duration-d2",
+            "--seed-duration-d3",
+            "--seed-duration-d4",
+            "--seed-timing-function-enter",
+            "--seed-timing-function-exit",
+            "--seed-timing-function-easing"
+          ],
+          "contentKey": "screens.scan.done.show-all-found",
+          "note": "26-3 6건 이상일 때만 · 제자리 펼침 d4 enter · 줄은 d2 exit 로 사라지고 접기 없음 · 되돌아올 때 재생 없음"
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-read-partial.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "result-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-read-partial.result-summary"
+        },
+        {
+          "element": "read-failed-box",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-radius-r3",
+            "--seed-dimension-x3",
+            "--seed-color-stroke-neutral-muted"
+          ],
+          "note": "30-11 ① · 순서: 결과 제목 → 이 상자 → found-list → first-save-note → 위치 안내 (30-11 · fr-r1-02)"
+        },
+        {
+          "element": "scan-read-failed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-read-partial.scan-read-failed-note"
+        },
+        {
+          "element": "read-failed-kept-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done-read-partial.read-failed-kept-note"
+        },
+        {
+          "element": "failed-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-read-partial.failed-summary"
+        },
+        {
+          "element": "failed-item-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-read-partial.failed-item-name",
+          "note": "다시 고르기에서 새로 못 읽은 사진 · 이름 모르면 줄 · 장수에 넣지 않음 (30-10)"
+        },
+        {
+          "element": "read-failed-list-toggle",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.scan.done-read-partial.read-failed-list-toggle"
+        },
+        {
+          "element": "reread-failed",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.scan.done-read-partial.reread-failed"
+        },
+        {
+          "element": "repick-failed",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.scan.done-read-partial.repick-failed"
+        },
+        {
+          "element": "read-failed-again-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-read-partial.read-failed-again-note"
+        },
+        {
+          "element": "repick-failed-again-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-read-partial.repick-failed-again-note",
+          "note": "픽스처 repick-failed-again · 상자 안 read-failed-again-note 자리 (30-11)"
+        },
+        {
+          "element": "scan-duplicate-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done-read-partial.scan-duplicate-note"
+        },
+        {
+          "element": "go-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.scan.done-read-partial.go-home"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ]
     },
@@ -2616,6 +3602,98 @@
           ],
           "contentKey": "common.photo.none-label",
           "note": "25-2 — 한 가지: 바탕 bg-neutral-weak + 그릇 photoslot-empty-bowl-default.svg 한 장, 그림 폭 = min(칸 폭×1/2, x16). 칸 x12(r1: VisitCard) · x14(r2: PlaceRow) · 큰 칸(r0, 4:3). 분류별 3종 · 설명 글 없음. 화면 읽기 이름만 common.photo.none-label"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ],
       "needs-check": [
@@ -3290,15 +4368,6 @@
           "contentKey": "screens.home.empty.screen-title"
         },
         {
-          "element": "empty-placeholder",
-          "kind": "seed",
-          "component": "ContentPlaceholder",
-          "tokens": [
-            "--seed-color-fg-neutral-muted"
-          ],
-          "graphic": "home-empty-photo-to-card-stamp.svg"
-        },
-        {
           "element": "empty-title",
           "kind": "seed",
           "component": "Text",
@@ -3309,48 +4378,6 @@
             "--seed-color-fg-neutral"
           ],
           "contentKey": "screens.home.empty.empty-title"
-        },
-        {
-          "element": "empty-steps-line",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t4Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted"
-          ],
-          "contentKey": "common.steps.line-format",
-          "note": "옛 empty-body 대신 · 3단계 짧은 이름 한 줄(common.steps.name-1~3) · 360×800 에서 주 버튼이 밀릴 때만 그림 → 이 줄 순서로 접는다(첫 실행은 이 줄을 접지 않음 · 23-6)"
-        },
-        {
-          "element": "empty-photo-note",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t3Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x2"
-          ],
-          "contentKey": "screens.home.empty.empty-photo-note",
-          "note": "옛 pick-hint 자리 · 주 버튼 바로 위 x2 · 접지 않음(23-6)"
-        },
-        {
-          "element": "start-photo-pick",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "brandSolid",
-            "size": "large"
-          },
-          "tokens": [
-            "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
-          ],
-          "note": "A 방향: brand 계열 의미 토큰을 --op-brand* 로 재배선(4절) → brandSolid 가 브랜드 색 면",
-          "contentKey": "screens.home.empty.start-photo-pick"
         },
         {
           "element": "empty-kept-note",
@@ -3470,6 +4497,182 @@
           ],
           "contentKey": "screens.home.empty.empty-feature-toast",
           "note": "빈 계열 흐린 버튼을 누르면 이동 없이 뜨는 이유 토스트(27-4) — role=status · 13-4 자리(하단 바 윗면 + x3) · 4초 · 한 번에 하나"
+        },
+        {
+          "element": "empty-art",
+          "kind": "custom",
+          "component": "JournalSheet",
+          "props": {
+            "variant": "first"
+          },
+          "tokens": [
+            "--seed-dimension-x16",
+            "--seed-radius-r3",
+            "--seed-shadow-s2",
+            "--seed-dimension-x6",
+            "--seed-dimension-x12"
+          ],
+          "note": "30-7 · 글자 없음 · aria-hidden"
+        },
+        {
+          "element": "empty-inputs-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.empty.empty-inputs-line",
+          "note": "30-7"
+        },
+        {
+          "element": "empty-photo-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.empty.empty-photo-note",
+          "note": "하단 바 맨 위"
+        },
+        {
+          "element": "start-photo-pick",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.home.empty.start-photo-pick"
+        },
+        {
+          "element": "start-receipt",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.home.empty.start-receipt"
+        },
+        {
+          "element": "receipt-login-hint",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.empty.receipt-login-hint",
+          "note": "30-2 · 로그인 상태면 없음"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ],
       "error": [
@@ -5922,6 +7125,98 @@
           ],
           "contentKey": "screens.home.empty.empty-feature-toast",
           "note": "빈 계열 흐린 버튼을 누르면 이동 없이 뜨는 이유 토스트(27-4) — role=status · 13-4 자리(하단 바 윗면 + x3) · 4초 · 한 번에 하나"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ],
       "policy-notice": [
@@ -6622,15 +7917,6 @@
           "note": "닫기 — 보이는 X 16 · 눌림 48×48 · d2 투명도 → d4 높이 접힘 (21-1 · 21-4)"
         },
         {
-          "element": "empty-placeholder",
-          "kind": "seed",
-          "component": "ContentPlaceholder",
-          "tokens": [
-            "--seed-color-fg-neutral-muted"
-          ],
-          "graphic": "home-empty-photo-to-card-stamp.svg"
-        },
-        {
           "element": "empty-title",
           "kind": "seed",
           "component": "Text",
@@ -6641,48 +7927,6 @@
             "--seed-color-fg-neutral"
           ],
           "contentKey": "screens.home.policy-notice-empty.empty-title"
-        },
-        {
-          "element": "empty-steps-line",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t4Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted"
-          ],
-          "contentKey": "common.steps.line-format",
-          "note": "옛 empty-body 대신 · 3단계 짧은 이름 한 줄(common.steps.name-1~3) · 360×800 에서 주 버튼이 밀릴 때만 그림 → 이 줄 순서로 접는다(첫 실행은 이 줄을 접지 않음 · 23-6)"
-        },
-        {
-          "element": "empty-photo-note",
-          "kind": "seed",
-          "component": "Text",
-          "props": {
-            "textStyle": "t3Regular"
-          },
-          "tokens": [
-            "--seed-color-fg-neutral-muted",
-            "--seed-dimension-x2"
-          ],
-          "contentKey": "screens.home.policy-notice-empty.empty-photo-note",
-          "note": "옛 pick-hint 자리 · 주 버튼 바로 위 x2 · 접지 않음(23-6)"
-        },
-        {
-          "element": "start-photo-pick",
-          "kind": "seed",
-          "component": "ActionButton",
-          "props": {
-            "variant": "brandSolid",
-            "size": "large"
-          },
-          "tokens": [
-            "--seed-color-bg-brand-solid",
-            "--seed-color-palette-static-white"
-          ],
-          "note": "A 방향: brand 계열 의미 토큰을 --op-brand* 로 재배선(4절) → brandSolid 가 브랜드 색 면",
-          "contentKey": "screens.home.policy-notice-empty.start-photo-pick"
         },
         {
           "element": "empty-kept-note",
@@ -6802,6 +8046,182 @@
           ],
           "contentKey": "screens.home.empty.empty-feature-toast",
           "note": "빈 계열 흐린 버튼을 누르면 이동 없이 뜨는 이유 토스트(27-4) — role=status · 13-4 자리(하단 바 윗면 + x3) · 4초 · 한 번에 하나"
+        },
+        {
+          "element": "empty-art",
+          "kind": "custom",
+          "component": "JournalSheet",
+          "props": {
+            "variant": "first"
+          },
+          "tokens": [
+            "--seed-dimension-x16",
+            "--seed-radius-r3",
+            "--seed-shadow-s2",
+            "--seed-dimension-x6",
+            "--seed-dimension-x12"
+          ],
+          "note": "30-7 · 글자 없음 · aria-hidden"
+        },
+        {
+          "element": "empty-inputs-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.policy-notice-empty.empty-inputs-line",
+          "note": "30-7"
+        },
+        {
+          "element": "empty-photo-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.empty.empty-photo-note",
+          "note": "하단 바 맨 위"
+        },
+        {
+          "element": "start-photo-pick",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.home.policy-notice-empty.start-photo-pick"
+        },
+        {
+          "element": "start-receipt",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.home.policy-notice-empty.start-receipt"
+        },
+        {
+          "element": "receipt-login-hint",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.home.policy-notice-empty.receipt-login-hint",
+          "note": "30-2 · 로그인 상태면 없음"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ],
       "band-stack-needs": [
@@ -9860,7 +11280,8 @@
           "tokens": [
             "--seed-color-fg-neutral-muted"
           ],
-          "graphic": "illustrations/no-location-a.svg (empty 와 같은 그림 재사용)"
+          "graphic": "illustrations/no-location-a.svg (empty 와 같은 그림 재사용)",
+          "note": "위치 안 읽음(허용 안 함 · blocked · 허용 뒤)에서는 생략(30-10 · fr-r1-12) · 기본 갈래도 고지가 첫 화면에 다 들지 않으면 생략(30-10 · fr-r3-01)"
         },
         {
           "element": "empty-title",
@@ -9887,6 +11308,32 @@
           ],
           "contentKey": "screens.register-confirm.empty-recent.empty-body",
           "note": "방금 찍은 사진이면 지금 위치로 찾을 수 있다는 한 줄"
+        },
+        {
+          "element": "location-allowed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.empty-recent.location-allowed-note",
+          "note": "30-10 설정에서 허용하고 돌아옴 — empty-body · blocked-note 자리(둘 다 없음)"
+        },
+        {
+          "element": "repick-failed-again-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-radius-r3"
+          ],
+          "contentKey": "screens.register-confirm.empty-recent.repick-failed-again-note",
+          "note": "픽스처 repick-failed-again · 본문 안내 글 아래 x4 (30-10)"
         },
         {
           "element": "location-send-notice",
@@ -9946,6 +11393,48 @@
           ],
           "contentKey": "screens.register-confirm.empty-recent.search-place",
           "note": "보조 — use-current-location 아래 x2, 전폭 (receipt.error 의 retake + pick 짜임, 18-3 ⑥)"
+        },
+        {
+          "element": "repick-with-location",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.register-confirm.empty-recent.repick-with-location",
+          "note": "픽스처 photo-location-off-recent · 제목 · 본문은 *-location-off 키 · 허용 뒤에는 open-location-settings 자리도 이 버튼 · 글 screens.register-confirm.empty-recent.repick-after-allow (30-10)"
+        },
+        {
+          "element": "open-location-settings",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "medium"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "screens.register-confirm.empty-recent.open-location-settings",
+          "note": "blocked 일 때"
+        },
+        {
+          "element": "blocked-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.empty-recent.blocked-note"
         }
       ],
       "locate-denied": [
@@ -10963,6 +12452,548 @@
           ],
           "contentKey": "screens.register-confirm.find-place.find-place-hint",
           "note": "입력 비고 · 위치 없고 이 기기 기록 0건일 때 목록 자리 맨 위 x6 아래 한 줄(18-3 ③) — 읽기 글 · 단추 · clear-query 없음. 상태는 find-place 그대로(고를 줄 0)"
+        }
+      ],
+      "photo-location-off": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button",
+            "title": "nav-title"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선, 전환·바뀜 시간은 6-9 모션 체계."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "uploaded-photo",
+          "kind": "custom",
+          "component": "PhotoSlot",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-fg-neutral-subtle",
+            "--seed-radius-r1",
+            "--seed-shadow-s3",
+            "--seed-dimension-x3",
+            "--seed-dimension-x10"
+          ],
+          "note": "A 시안 유지: 인화(테이프 · 흰 여백 · s3 그림자) 3:2. B 차용 안 함 (design-rules 5-1)"
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "empty-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.empty-title",
+          "note": "testid photo-location-note 묶음(30-10)"
+        },
+        {
+          "element": "empty-body",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.empty-body"
+        },
+        {
+          "element": "location-allowed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.location-allowed-note",
+          "note": "30-10 설정에서 허용하고 돌아옴 — empty-body · blocked-note 자리(둘 다 없음)"
+        },
+        {
+          "element": "repick-failed-again-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-radius-r3"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.repick-failed-again-note",
+          "note": "픽스처 repick-failed-again · 본문 안내 글 아래 x4 (30-10)"
+        },
+        {
+          "element": "search-place",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.search-place"
+        },
+        {
+          "element": "repick-with-location",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.repick-with-location",
+          "note": "허용 뒤에는 open-location-settings 자리도 이 버튼 · 글 screens.register-confirm.photo-location-off.repick-after-allow (30-10)"
+        },
+        {
+          "element": "open-location-settings",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.open-location-settings",
+          "note": "픽스처 blocked — repick 대신"
+        },
+        {
+          "element": "blocked-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.photo-location-off.blocked-note",
+          "note": "픽스처 blocked"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
+        }
+      ],
+      "read-failed": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button",
+            "title": "nav-title"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선, 전환·바뀜 시간은 6-9 모션 체계."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "no-photo-tile",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-dimension-x16",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1"
+          ],
+          "note": "25-2 사진 없음 칸"
+        },
+        {
+          "element": "read-failed-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.read-failed-note"
+        },
+        {
+          "element": "read-failed-kept-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.read-failed-kept-note"
+        },
+        {
+          "element": "failed-item",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.failed-item",
+          "note": "두 장 이상 · 순서 + 이름 · 셋까지 · 가운데 정렬 (30-10)"
+        },
+        {
+          "element": "failed-item-name",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.failed-item-name",
+          "note": "한 장을 골랐을 때 · 이름 모르면 줄 없음 (30-10)"
+        },
+        {
+          "element": "failed-more",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.failed-more",
+          "note": "가운데 정렬"
+        },
+        {
+          "element": "read-failed-again-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-radius-r3"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.read-failed-again-note",
+          "note": "픽스처 reread-failed-again"
+        },
+        {
+          "element": "repick-failed-again-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-radius-r3"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.repick-failed-again-note",
+          "note": "픽스처 repick-failed-again · 파일 줄 아래 x4 · read-failed-again-note 와 함께 두지 않음 (30-10)"
+        },
+        {
+          "element": "reread-photo",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.reread-photo",
+          "note": "읽는 중 loading + reread-loading"
+        },
+        {
+          "element": "repick-photo",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "screens.register-confirm.read-failed.repick-photo",
+          "note": "실패 뒤에는 brandSolid"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ]
     },
@@ -35136,6 +37167,98 @@
           ],
           "contentKey": "screens.notification-settings.no-places.start-photo-pick",
           "note": "29-6 하단 고정 바 — 사진 고르기로 이동하는 주 행동"
+        },
+        {
+          "element": "photo-location-sheet",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x3"
+          ],
+          "note": "30-8 · 최대 높이 92dvh · Body 만 스크롤",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.photo-location-sheet.title",
+          "note": "BottomSheet.Title 그대로",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-location",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-location",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-picked",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-picked",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-body-optional",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.photo-location-sheet.body-optional",
+          "note": "버튼 바로 위 · 위 1px --op-line",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-continue",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.continue",
+          "overlay": "photo-location-sheet"
+        },
+        {
+          "element": "photo-location-skip",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-color-fg-neutral",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.photo-location-sheet.skip",
+          "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
+          "overlay": "photo-location-sheet"
         }
       ],
       "error": [

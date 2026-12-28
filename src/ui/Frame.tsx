@@ -5,9 +5,9 @@ import { t } from "../lib/content.ts";
 import { Ico, svgs } from "./icons.tsx";
 
 /** 화면 한 장 — 구현 폭 360~480 유동 · 100dvh. 좌우 여백은 자식 구역이 한 번씩 (모든 섹션 같은 왼쪽 선) */
-export function Frame({ children, bottom, className, dataFirst }: { children: ReactNode; bottom?: ReactNode; className?: string; dataFirst?: boolean }) {
+export function Frame({ children, bottom, className, dataFirst, firstFit, pending }: { children: ReactNode; bottom?: ReactNode; className?: string; dataFirst?: boolean; /** 첫 화면에 다 들게 줄일 수 있는 갈래 (30-10) */ firstFit?: boolean; /** 결과를 모르는 갈래 */ pending?: string }) {
   return (
-    <div className={`app-frame${bottom ? " app-frame--bar" : ""}${className ? ` ${className}` : ""}`} data-first={dataFirst ? "" : undefined}>
+    <div className={`app-frame${bottom ? " app-frame--bar" : ""}${className ? ` ${className}` : ""}`} data-first={dataFirst ? "" : undefined} data-first-fit={firstFit ? "" : undefined} data-pending={pending}>
       <div className="app-frame__body">{children}</div>
       {bottom}
     </div>

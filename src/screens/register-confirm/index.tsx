@@ -1,5 +1,5 @@
-import { ActionButton, Badge, Box, HStack, PrefixIcon, Skeleton, Text, TextField, VStack } from "@seed-design/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ActionButton, Badge, Box, Callout, HStack, PrefixIcon, Skeleton, Text, TextField, VStack } from "@seed-design/react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { CandidateRow } from "../../components/custom/CandidateRow/index.tsx";
 import { PhotoSlot } from "../../components/custom/PhotoSlot/index.tsx";
@@ -14,7 +14,13 @@ import { goBack, goBackTo, goToLibrary, navigate, refreshScreen, rewindThenPush,
 import { mapReturn } from "../map/mapReturn.ts";
 import type { PlaceView, TimeSource } from "../../lib/types.ts";
 import { peekPending } from "../../lib/upload.ts";
+import { openPhotoSettings } from "../../lib/photo-pick.ts";
+import type { LocationOff } from "../../lib/photoGate.ts";
+import { applyResumedState, pickForRecord, rereadAndGo, useBatch } from "../../lib/readBatch.ts";
+import { useLocationResume } from "../../lib/photoGate.ts";
+import { FailedRows } from "../../ui/FailedRows.tsx";
 import { useRemote } from "../../lib/useApi.ts";
+import { AFTER_PHOTO, Phrases, Sentences } from "../../ui/Copy.tsx";
 import { ClearableField } from "../../ui/ClearableField.tsx";
 import { useReceiptSlot } from "./ReceiptSlot.tsx";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
@@ -24,6 +30,7 @@ import { LocationNotice } from "../../ui/LocationNotice.tsx";
 import { queueResultToast, showUndoneNote } from "../../ui/ResultToast.tsx";
 import { EmptyState } from "../../ui/States.tsx";
 import { useInit } from "../../ui/lists.tsx";
+import { FIT_CHANGE, fitSteps, overflowOf, useFirstFit } from "../../ui/useFirstFit.ts";
 import { FAKE_HERE, fakeLocate, flowStore } from "./flow.ts";
 import type { Flow } from "./flow.ts";
 
@@ -35,6 +42,8 @@ type Init = {
   basis?: "photo" | "current";
   /** 위치를 카카오로 보내는 칸인가(로딩 중 고지 줄) */
   hasLocation?: boolean;
+  /** 위치 없는 새 사진의 불러오기 픽스처 — 실제 흐름은 고른 사진이 준다 */
+  takenAt?: string;
   /** 위치를 못 쓰는 모양으로 바로 열기(픽스처 — 이유 4가지) */
   phase?: "locate-denied" | "loading";
   reason?: LocateReason;
@@ -42,6 +51,13 @@ type Init = {
   first?: boolean;
   /** 지금 위치 길에서 연 식당 찾기(픽스처) */
   fromCurrent?: boolean;
+  /** 아래 둘은 캡처 픽스처 — 실제 흐름은 방금 고른 묶음(readBatch)이 준다 (F27 · F28) */
+  locationOff?: LocationOff;
+  /** 설정에서 허용하고 돌아온 모양 (픽스처) */
+  locationAllowed?: boolean;
+  /** 다시 고른 사진을 모두 못 읽은 모양 (픽스처) */
+  repickFailed?: boolean;
+  readFailed?: { failed: { order: number; name: string }[]; retried?: boolean };
 };
 type Cand = {
   photo?: string;
@@ -63,6 +79,31 @@ type PlacesRes = { places: PlaceView[]; error?: Fail };
 
 const btn = { width: "100%", borderRadius: "var(--seed-radius-r1)" } as const;
 const k = "screens.register-confirm";
+/** 첫 화면 맞춤 ③ — 인화의 사진 높이만 모자란 만큼 줄인다(폭 그대로 · 최소 x16×2). 그래도 모자라면 다음 단계가 칸을 통째로 뺀다 (30-10). 인화가 기울어 있어 높이는 offsetHeight 로 잰다 */
+function fitPhoto(frame: HTMLElement, step: number, overflow: () => number = () => overflowOf(frame)) {
+  setPhotoHeight(frame, null);
+  const slot = frame.querySelector<HTMLElement>(".rc-photo [data-photo-slot]");
+  if (!slot || step !== 3) return;
+  const min = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--seed-dimension-x16")) || 0) * 2;
+  setPhotoHeight(frame, `${Math.max(min, Math.floor(slot.offsetHeight - overflow()))}px`);
+}
+function setPhotoHeight(frame: HTMLElement, height: string | null) {
+  const slot = frame.querySelector<HTMLElement>(".rc-photo [data-photo-slot]");
+  if (!slot) return;
+  if (height === null) delete slot.dataset.fitHeight;
+  else slot.dataset.fitHeight = "";
+  [slot, ...slot.querySelectorAll<HTMLElement>(".photo-ratio, .seed-aspect-ratio")].forEach((b) => (b.style.height = height ?? ""));
+}
+/** 보이지 않게 놓은 결과 짜임에 첫 화면 맞춤을 건 값을 불러오는 화면에 그대로 옮긴다 (30-10 · fr-r4-03) */
+function copyFit(ghost: HTMLElement, frame: HTMLElement) {
+  ghost.querySelectorAll("[data-testid]").forEach((n) => n.removeAttribute("data-testid"));
+  const over = () => ghost.offsetHeight - document.documentElement.clientHeight;
+  fitSteps(ghost, 4, 0, (el, step) => fitPhoto(el, step, over), over);
+  if (ghost.dataset.fit) frame.dataset.fit = ghost.dataset.fit;
+  else delete frame.dataset.fit;
+  const slot = ghost.querySelector<HTMLElement>(".rc-photo [data-photo-slot]");
+  setPhotoHeight(frame, slot && slot.dataset.fitHeight !== undefined ? slot.style.height : null);
+}
 /** 후보 반경(m) — 이 안에 있는 후보만 「가장 가까워요」를 받는다 */
 const NEAR_RADIUS = 50;
 const rowId = (i: number) => (i === 0 ? "first" : i === 1 ? "second" : String(i + 1));
@@ -73,8 +114,103 @@ const addressLabel = (a?: string) => (a ? t(`${k}.default.place-address-label`, 
 
 export default function RegisterConfirm({ id }: { id?: string }) {
   const init = useInit<Init>("register-confirm");
-  if (!init) return null;
+  const batch = useBatch();
+  // 고른 사진(메모리에만 있다)도 방문 번호도 없으면 정할 것이 없다 — 새로고침 · 바깥에 다녀온 뒤 · 저장한 뒤 뒤로 (fr-r4-01).
+  // 열 때 한 번만 본다(저장하는 순간에는 같은 화면에서 사진이 비워진다). 실제 기록일 때만 — 캡처 · 예시는 응답이 사진을 준다.
+  // 고른 사진을 모두 못 읽은 묶음은 읽지 못함 화면이 받는다
+  const real = useRealPlaces();
+  const [orphan] = useState(() => !id && real && peekPending().length === 0 && !(batch && batch.failed.length > 0 && batch.failed.length === batch.total));
+  useEffect(() => {
+    if (!orphan) return;
+    // 운영 빌드의 이동은 바로 알린다 — 라우터가 듣기 시작한 뒤에 부른다
+    const timer = window.setTimeout(() => void navigate("/home", { replace: true }), 0);
+    return () => window.clearTimeout(timer);
+  }, [orphan]);
+  if (orphan || !init) return null;
+  // 고른 사진을 하나도 읽지 못했으면 방문을 만들지 않고 알린다 (flows F28)
+  const read = !id ? (init.readFailed ?? (batch && batch.failed.length > 0 && batch.failed.length === batch.total ? { failed: batch.failed, retried: batch.note === "reread" } : null)) : null;
+  if (read) return <ReadFailed failed={read.failed} retried={Boolean(read.retried)} repickFailed={batch ? batch.note === "repick" : Boolean(init.repickFailed)} total={batch?.total ?? read.failed.length} />;
   return <Body id={id} init={init} />;
+}
+
+const bigBtn = { width: "100%", borderRadius: "var(--seed-radius-r1)" } as const;
+
+/** 다시 고르기 — 새 고르기로 본다 (F28). 같은 화면이면 이력 한 칸을 바꿔 연다 */
+const repick = () => void pickForRecord({ replace: true, again: true });
+
+/** 다시 고른 사진을 못 읽었다는 안내 (pc-275 · pc-279) */
+function RepickFailedNote({ ns, top }: { ns: "read-failed" | "photo-location-off" | "empty-recent"; top?: string }) {
+  return (
+    <Callout.Root tone="neutral" role="status" data-testid="repick-failed-again-note" style={{ borderRadius: "var(--seed-radius-r3)", marginTop: top, textAlign: "start" }}>
+      <Callout.Content>
+        <Callout.Description className="copy">
+          <Sentences text={t(`${k}.${ns}.repick-failed-again-note`)} />
+        </Callout.Description>
+      </Callout.Content>
+    </Callout.Root>
+  );
+}
+
+function ReadFailed({ failed, retried, repickFailed, total }: { failed: { order: number; name: string; file?: File }[]; retried: boolean; repickFailed: boolean; total: number }) {
+  const r = `${k}.read-failed`;
+  const batch = useBatch();
+  const [reading, setReading] = useState(false);
+  // 다시 읽기는 같은 파일을 들고 있고 아직 한 번도 실패하지 않았을 때만 (캡처 픽스처는 들고 있는 것으로 본다)
+  const canReread = !retried && !repickFailed && (batch ? failed.some((f) => f.file) : true);
+  const reread = async () => {
+    if (reading) return;
+    setReading(true);
+    try {
+      await rereadAndGo();
+    } finally {
+      setReading(false);
+    }
+  };
+  return (
+    <Frame
+      bottom={
+        <div className="bottom-bar">
+          <VStack gap="x2">
+            {canReread ? (
+              <ActionButton variant="brandSolid" size="large" loading={reading} className="wrap-btn" data-testid="reread-photo" onClick={() => void reread()} style={bigBtn}>
+                {t(`${r}.${reading ? "reread-loading" : "reread-photo"}`)}
+              </ActionButton>
+            ) : null}
+            <ActionButton variant={canReread ? "neutralOutline" : "brandSolid"} size="large" className="wrap-btn" data-testid="repick-photo" onClick={repick} style={bigBtn}>
+              {t(`${r}.repick-photo`)}
+            </ActionButton>
+          </VStack>
+        </div>
+      }
+    >
+      <ScreenTopBar variant="plain" title={t(`${r}.nav-title`)} onBack={() => goBack()} />
+      <div className="read-failed">
+        <div data-testid="no-photo-tile">
+          <PhotoSlot width="var(--seed-dimension-x16)" radius="r2" />
+        </div>
+        <VStack gap="x2" align="center" style={{ paddingTop: "var(--seed-dimension-x6)" }} role="status">
+          <Text textStyle="t5Bold" color="fg.neutral" className="copy" data-testid="read-failed-note">
+            {t(`${r}.read-failed-note`)}
+          </Text>
+          <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid="read-failed-kept-note">
+            {t(`${r}.read-failed-kept-note`)}
+          </Text>
+        </VStack>
+        <div className="read-failed__rows" data-single={total === 1 ? "" : undefined}>
+          <FailedRows failed={failed} ns="screens.register-confirm.read-failed" single={total === 1} />
+          {repickFailed ? <RepickFailedNote ns="read-failed" top="var(--seed-dimension-x4)" /> : retried ? (
+            <Callout.Root tone="neutral" data-testid="read-failed-again-note" style={{ borderRadius: "var(--seed-radius-r3)", marginTop: "var(--seed-dimension-x4)" }}>
+              <Callout.Content>
+                <Callout.Description className="copy">
+                  <Sentences text={t(`${r}.read-failed-again-note`)} />
+                </Callout.Description>
+              </Callout.Content>
+            </Callout.Root>
+          ) : null}
+        </div>
+      </div>
+    </Frame>
+  );
 }
 
 /** 요청 수 제한 중 「다시 시도」 — 기다리는 동안은 서버를 부르지 않고 남은 시간을 새로 쓰고 안내 줄을 다시 강조한다 (pc-102 · pc-107) */
@@ -116,7 +252,7 @@ function FailBlock({ ns, fail, shown, flash, children }: { ns: "error" | "find-p
         <div role="status" aria-live="polite">
           <div key={flash} className={limited ? `rate-note${flash > 0 ? " rate-note--flash" : ""}` : undefined}>
             <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid="error-body">
-              {limited ? t(`${k}.${ns}.error-body-rate-limited`, { wait: waitText(shown) }) : t(`${k}.${ns}.error-body-${fail.reason}`)}
+              <Sentences text={limited ? t(`${k}.${ns}.error-body-rate-limited`, { wait: waitText(shown) }) : t(`${k}.${ns}.error-body-${fail.reason}`)} />
             </Text>
           </div>
         </div>
@@ -216,11 +352,33 @@ function Body({ id, init }: { id?: string; init: Init }) {
   };
 
   const noLocPhoto = !id && data !== null && data.location === null && data.basis !== "current";
+  // 위치 없는 새 사진은 결과가 오기 전에도 위치 없는 갈래임을 안다 — 불러오는 동안의 일시 칸 · 사진 칸을 결과와 같게 놓는다 (30-10)
+  const real = useRealPlaces();
+  const [shot] = useState(() => peekPending()[0] ?? null);
+  const ahead: Cand | null =
+    id || inCurrent || data !== null
+      ? null
+      : real
+        ? shot && !shot.gps
+          ? { takenAt: shot.takenAt, takenAtKnown: shot.takenAtKnown, location: null, candidates: [] }
+          : null
+        : init.hasLocation === false && init.takenAt
+          ? { takenAt: init.takenAt, takenAtKnown: true, location: null, candidates: [] }
+          : null;
+  const aheadRecent = ahead !== null && isRecentPhoto(ahead.takenAt, ahead.takenAtKnown, openedAt.current);
   const recent = noLocPhoto && isRecentPhoto(data.takenAt, data.takenAtKnown, openedAt.current);
+  // 앱에서 위치 읽기를 허용하지 않고 고른 새 사진 — 원인을 「위치 없는 사진」으로 단정하지 않는다 (F27)
+  const batch = useBatch();
+  const locationOff: LocationOff | null = noLocPhoto || ahead ? (init.locationOff ?? batch?.locationOff ?? null) : null;
+  // 휴대폰 설정에서 허용하고 돌아온 모양 — 이 사진은 다시 골라야 위치를 읽는다 (F27)
+  const allowed = Boolean(locationOff) && (batch ? batch.allow !== null : Boolean(init.locationAllowed));
+  const repickFailed = batch ? batch.note === "repick" : Boolean(init.repickFailed);
+  useLocationResume(noLocPhoto && Boolean(locationOff), applyResumedState);
+  const repickWithLocation = () => void pickForRecord({ explicit: true, replace: true, keepOnFail: true, before: () => setBlocker(null) });
   // 누르기 전에 위치를 못 쓴다고 알 수 있는가 — 막힌 적 · 차단 · 미지원 (pc-101). 실제 기록 모드에서만 브라우저에 묻는다
   const [known, setKnown] = useState<"blocked" | "unsupported" | null | undefined>(undefined);
   useEffect(() => {
-    if (!recent || init.phase) return;
+    if (!(recent || aheadRecent) || init.phase) return;
     let alive = true;
     void (useRealPlaces() ? probeLocateDenied() : Promise.resolve(null)).then((r) => {
       if (alive) setKnown(r);
@@ -228,7 +386,7 @@ function Body({ id, init }: { id?: string; init: Init }) {
     return () => {
       alive = false;
     };
-  }, [recent, init.phase]);
+  }, [recent || aheadRecent, init.phase]);
 
   // 위치를 모르는 기존 방문의 「식당 정하기」는 거리순 후보를 거치지 않고 바로 식당 찾기 (Q-017)
   const finding = init.mode === "find-place" || params.get("mode") === "find-place" || (Boolean(id) && data !== null && data.location === null);
@@ -327,17 +485,18 @@ function Body({ id, init }: { id?: string; init: Init }) {
     }
   };
 
-  if (finding) {
-    const fromCurrent = params.get("from") === "current" || init.fromCurrent === true;
-    const origin: Coords | null = fromCurrent ? (flowStore.at ?? FAKE_HERE) : null;
-    return <FindPlace visitId={id} query={query} setQuery={setQuery} data={data} pick={pick} pending={pending} onBack={() => goBack()} origin={origin} moveAll={moveAll} moveN={moveN} />;
-  }
-
+  // 첫 화면 맞춤 (30-10) — 훅은 이른 return 앞에 두고, 어느 갈래인지는 틀에 붙인 표시로 안다
+  useFirstFit({
+    enabled: (frame) => frame.hasAttribute("data-first-fit"),
+    frame: () => document.querySelector<HTMLElement>(".rc-frame:not(.rc-ghost .rc-frame)"),
+    steps: 4,
+    apply: fitPhoto,
+  });
   // ── 어떤 모양인가 (응답 · 지금 위치 진행 · 브라우저 사정으로 정한다) ──
   const basis: "photo" | "current" = inCurrent ? "current" : (data?.basis ?? init.basis ?? "photo");
   let deniedReason: LocateReason | null = null;
   let list: Cand | null = null;
-  let kind: "photo-only" | "loading" | "empty-recent" | "empty" | "locate-denied" | "error" | "no-candidates" | "change-no-others" | "default" = "loading";
+  let kind: "photo-only" | "loading" | "empty-recent" | "empty" | "photo-location-off" | "locate-denied" | "error" | "no-candidates" | "change-no-others" | "default" = "loading";
   let fail: Fail | null = null;
 
   if (inCurrent) {
@@ -376,7 +535,7 @@ function Body({ id, init }: { id?: string; init: Init }) {
           kind = "locate-denied";
           deniedReason = known;
         } else kind = "empty-recent";
-      } else kind = "empty";
+      } else kind = locationOff ? "photo-location-off" : "empty";
     } else if (data.candidates.length === 0) kind = Boolean(id) && Boolean(data.currentPlace) ? "change-no-others" : "no-candidates";
     else kind = "default";
   }
@@ -392,9 +551,49 @@ function Body({ id, init }: { id?: string; init: Init }) {
   const current = basis === "current";
   const hasLocHere = kind === "loading" ? (inCurrent ? true : (init.hasLocation ?? (!id && Boolean(peekPending()[0]?.gps)))) : true;
 
+  // 결과를 모르는 동안의 사진 칸은 처음 보이는 프레임부터 결과의 높이 또는 생략 (30-10 · fr-r4-03).
+  // 위치 없는 새 사진만 — 위치 있는 사진의 불러오기는 맞춤이 없다. 방금 찍은 사진이 아니면 결과도 사진을 줄이지 않는다
+  const waiting = !finding && (kind === "loading" || kind === "photo-only") && !inCurrent && (ahead !== null || noLocPhoto) && (recent || aheadRecent);
+  const showGhost = waiting && known === null;
+  /** 지금 짜는 짜임 — 재는 틀은 위치 없는 새 사진의 결과를 짠다 */
+  const shape = showGhost ? "empty-recent" : kind;
+  const ghost = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const frame = document.querySelector<HTMLElement>(".rc-frame");
+    if (!frame) return;
+    delete frame.dataset.photoWait;
+    if (!waiting) return;
+    // 위치를 못 쓰는지 알기 전에는 사진 칸을 보이지 않는다
+    if (known === undefined) frame.dataset.photoWait = "";
+    if (!showGhost) return;
+    const run = () => {
+      const measured = ghost.current?.firstElementChild as HTMLElement | null;
+      if (!measured) return;
+      if (document.fonts.status === "loaded") delete frame.dataset.photoWait;
+      else frame.dataset.photoWait = "";
+      copyFit(measured, frame);
+    };
+    run();
+    window.addEventListener("resize", run);
+    window.addEventListener(FIT_CHANGE, run);
+    let alive = true;
+    void document.fonts.ready.then(() => alive && run());
+    return () => {
+      alive = false;
+      window.removeEventListener("resize", run);
+      window.removeEventListener(FIT_CHANGE, run);
+    };
+  });
+
+  if (finding) {
+    const fromCurrent = params.get("from") === "current" || init.fromCurrent === true;
+    const origin: Coords | null = fromCurrent ? (flowStore.at ?? FAKE_HERE) : null;
+    return <FindPlace visitId={id} query={query} setQuery={setQuery} data={data} pick={pick} pending={pending} onBack={() => goBack()} origin={origin} moveAll={moveAll} moveN={moveN} />;
+  }
+
   const searchPlace = (primary: boolean, from: boolean) => (
-    <ActionButton variant={primary ? "brandSolid" : "neutralOutline"} size={primary ? "large" : "medium"} data-testid="search-place" onClick={() => openFind(from)} style={btn}>
-      {t(`${k}.${kind === "locate-denied" ? "locate-denied" : kind === "empty-recent" ? "empty-recent" : kind === "empty" ? "empty" : "no-candidates"}.search-place`)}
+    <ActionButton variant={primary ? "brandSolid" : "neutralOutline"} size={primary ? "large" : "medium"} className={primary ? undefined : "wrap-btn wrap-btn--medium"} data-testid="search-place" onClick={() => openFind(from)} style={btn}>
+      {t(`${k}.${shape === "locate-denied" ? "locate-denied" : shape === "empty-recent" ? "empty-recent" : shape === "empty" ? "empty" : "no-candidates"}.search-place`)}
     </ActionButton>
   );
 
@@ -428,7 +627,7 @@ function Body({ id, init }: { id?: string; init: Init }) {
         <VStack gap="x2">
           {searchPlace(true, false)}
           {deniedReason === "dismissed" || deniedReason === "timeout" ? (
-            <ActionButton variant="neutralOutline" size="medium" data-testid="retry-locate" onClick={retryLocate} style={btn}>
+            <ActionButton variant="neutralOutline" size="medium" className="wrap-btn wrap-btn--medium" data-testid="retry-locate" onClick={retryLocate} style={btn}>
               {t(`${k}.locate-denied.retry-locate`)}
             </ActionButton>
           ) : null}
@@ -436,10 +635,79 @@ function Body({ id, init }: { id?: string; init: Init }) {
       </div>
     );
 
+  const offNs = shape === "empty-recent" ? "empty-recent" : "photo-location-off";
+  const settingsOrRepick = (size: "large" | "medium", variant: "neutralOutline" | "ghost") => {
+    const cls = size === "large" ? "wrap-btn" : "wrap-btn wrap-btn--medium";
+    return locationOff === "blocked" && !allowed ? (
+      <ActionButton variant={variant} size={size} className={cls} data-testid="open-location-settings" data-hit="x12" onClick={() => void openPhotoSettings()} style={bigBtn}>
+        {t(`${k}.${offNs}.open-location-settings`)}
+      </ActionButton>
+    ) : (
+      <ActionButton variant={variant} size={size} className={cls} data-testid="repick-with-location" data-hit="x12" onClick={repickWithLocation} style={bigBtn}>
+        <Phrases text={t(`${k}.${offNs}.${allowed ? "repick-after-allow" : "repick-with-location"}`)} />
+      </ActionButton>
+    );
+  };
+  const blockedNote = (ns: "photo-location-off" | "empty-recent") =>
+    locationOff === "blocked" && !allowed ? (
+      <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy center-text" data-testid="blocked-note">
+        <Phrases text={t(`${k}.${ns}.blocked-note`)} />
+      </Text>
+    ) : null;
+
+  if (kind === "photo-location-off")
+    bottom = (
+      <div className="bottom-bar">
+        <VStack gap="x2">
+          {blockedNote("photo-location-off")}
+          <ActionButton variant="brandSolid" size="large" className="wrap-btn" data-testid="search-place" onClick={() => openFind(false)} style={btn}>
+            {t(`${k}.photo-location-off.search-place`)}
+          </ActionButton>
+          {settingsOrRepick("large", "neutralOutline")}
+        </VStack>
+      </div>
+    );
+
+  const emptyRecent =
+    kind === "empty-recent" || showGhost ? (
+        <EmptyState
+          art="no-location"
+          image="illustrations/no-location-a.svg"
+          noArt={Boolean(locationOff)}
+          title={t(`${k}.empty-recent.${locationOff ? "empty-title-location-off" : "empty-title"}`)}
+          body={t(`${k}.empty-recent.${allowed ? "location-allowed-note" : locationOff ? "empty-body-location-off" : "empty-body"}`)}
+          bodyTid={allowed ? "location-allowed-note" : "empty-body"}
+          extra={locationOff && repickFailed ? <RepickFailedNote ns="empty-recent" /> : undefined}
+          action={
+            <VStack gap="x2" align="stretch">
+              {locationOff ? blockedNote("empty-recent") : null}
+              <ActionButton variant="brandSolid" size="large" data-testid="use-current-location" onClick={startCurrent} style={btn}>
+                {t(`${k}.empty-recent.use-current-location`)}
+              </ActionButton>
+            </VStack>
+          }
+          secondary={
+            locationOff ? (
+              <VStack gap="x2" align="stretch">
+                {searchPlace(false, false)}
+                {settingsOrRepick("medium", "ghost")}
+              </VStack>
+            ) : (
+              searchPlace(false, false)
+            )
+          }
+          notice={<LocationNotice boxed bare />}
+          compact
+          bodyPhrases
+        />
+    ) : null;
+  const title = changing ? t(`${k}.default.${moveAll ? "pick-place-title" : "change-place-title"}`) : t(`${k}.${kind === "photo-only" ? "default" : kind === "change-no-others" ? "default" : kind}.nav-title`);
+
   return (
-    <Frame bottom={bottom}>
-      <ScreenTopBar variant="plain" title={changing ? t(`${k}.default.${moveAll ? "pick-place-title" : "change-place-title"}`) : t(`${k}.${kind === "photo-only" ? "default" : kind === "change-no-others" ? "default" : kind}.nav-title`)} onBack={onBack} />
-      <PhotoBlock data={data} />
+    <>
+    <Frame bottom={bottom} className="rc-frame" firstFit={kind === "empty-recent" || kind === "no-candidates"}>
+      <ScreenTopBar variant="plain" title={title} onBack={onBack} />
+      <PhotoBlock data={data ?? ahead} />
 
       {kind === "loading" ? (
         // 로딩에서도 올린 사진과 일시 칸은 그대로, 후보 행 모양(거리 열 · 상호 이름 · 분류 · 주소 · 지난 방문 열)만 뼈대 (13-7 · 18-2)
@@ -459,22 +727,19 @@ function Body({ id, init }: { id?: string; init: Init }) {
         </>
       ) : null}
 
-      {kind === "empty-recent" ? (
-        <EmptyState
-          art="no-location"
-          image="illustrations/no-location-a.svg"
-          title={t(`${k}.empty-recent.empty-title`)}
-          body={t(`${k}.empty-recent.empty-body`)}
-          action={
-            <ActionButton variant="brandSolid" size="large" data-testid="use-current-location" onClick={startCurrent} style={btn}>
-              {t(`${k}.empty-recent.use-current-location`)}
-            </ActionButton>
-          }
-          secondary={searchPlace(false, false)}
-          notice={<LocationNotice boxed bare />}
-          compact
-        />
+      {kind === "photo-location-off" ? (
+        <VStack gap="x2" align="center" data-testid="photo-location-note" style={{ padding: "var(--seed-dimension-x6) var(--seed-dimension-spacing-x-global-gutter)", textAlign: "center" }}>
+          <Text textStyle="t5Bold" color="fg.neutral" className="copy" data-testid="empty-title">
+            {t(`${k}.photo-location-off.empty-title`)}
+          </Text>
+          <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid={allowed ? "location-allowed-note" : "empty-body"}>
+            <Sentences text={t(`${k}.photo-location-off.${allowed ? "location-allowed-note" : "empty-body"}`)} />
+          </Text>
+          {repickFailed ? <RepickFailedNote ns="photo-location-off" top="var(--seed-dimension-x2)" /> : null}
+        </VStack>
       ) : null}
+
+      {kind === "empty-recent" ? emptyRecent : null}
 
       {kind === "empty" ? (
         <EmptyState
@@ -523,7 +788,7 @@ function Body({ id, init }: { id?: string; init: Init }) {
           {!current && !changing ? <LocationNotice /> : null}
           <VStack gap="x1" paddingX="spacingX.globalGutter" style={{ paddingTop: "var(--seed-dimension-x4)", paddingBottom: "var(--seed-dimension-x2)" }}>
             <Text textStyle="t7Bold" color="fg.neutral" className="copy" data-testid={changing ? "question-change-place" : "question"}>
-              {changing ? t(`${k}.default.${moveAll ? "pick-place-question" : "change-place-question"}`) : t(`${k}.default.question`)}
+              {changing ? t(`${k}.default.${moveAll ? "pick-place-question" : "change-place-question"}`) : <Phrases text={t(`${k}.default.question`)} at={AFTER_PHOTO} />}
             </Text>
             {noOthers ? null : (
               <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy">
@@ -596,7 +861,7 @@ function Body({ id, init }: { id?: string; init: Init }) {
           </VStack>
           {noOthers ? null : (
             <Gutter style={{ paddingTop: "var(--seed-dimension-x3)", paddingBottom: "calc(var(--seed-dimension-x6) + var(--seed-safe-area-bottom, 0px))" }}>
-              <ActionButton variant="neutralOutline" size="medium" data-testid="find-other-button" onClick={() => openFind(current)} style={btn}>
+              <ActionButton variant="neutralOutline" size="medium" className="wrap-btn wrap-btn--medium" data-testid="find-other-button" onClick={() => openFind(current)} style={btn}>
                 <PrefixIcon svg={svgs.search} />
                 {t(`${k}.default.${farOnly ? "find-by-name" : "find-other-button"}`)}
               </ActionButton>
@@ -605,6 +870,16 @@ function Body({ id, init }: { id?: string; init: Init }) {
         </>
       ) : null}
     </Frame>
+      {showGhost ? (
+        <div ref={ghost} className="rc-ghost" aria-hidden inert>
+          <Frame className="rc-frame" firstFit>
+            <ScreenTopBar variant="plain" title={t(`${k}.empty-recent.nav-title`)} onBack={onBack} />
+            <PhotoBlock data={ahead ?? data} />
+            {emptyRecent}
+          </Frame>
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -651,11 +926,11 @@ function PhotoBlock({ data }: { data: Cand | null }) {
   const kd = `${k}.default`;
   return (
     <>
-      <div className="ruled" style={{ paddingInline: "var(--seed-dimension-spacing-x-global-gutter)", paddingBlock: "var(--seed-dimension-x3)" }}>
+      <div className="ruled rc-photo" style={{ paddingInline: "var(--seed-dimension-spacing-x-global-gutter)", paddingBlock: "var(--seed-dimension-x3)" }}>
         <PhotoSlot frame="print" src={data?.photo} ratio="3/2" radius="r1" alt={""} responsive testId="uploaded-photo" />
       </div>
       {data ? (
-        <Gutter style={{ paddingTop: "var(--seed-dimension-x3)" }}>
+        <Gutter className="rc-ledger" style={{ paddingTop: "var(--seed-dimension-x3)" }}>
           <Box style={{ border: "1px solid var(--seed-color-fg-neutral)", borderRadius: "var(--seed-radius-r1)", overflow: "hidden" }}>
             <Ledger label={t(`${kd}.label-datetime`)} icon={svgs.clock} text={dateOnly ? t(`${kd}.photo-meta-date-only`, { date: fmtLongDate(data.takenAt) }) : bySource ? fmtDateTimeBy(data.takenAt, data.timeSource) : t(`${kd}.photo-meta`, { date: fmtLongDate(data.takenAt), time: fmtTime(data.takenAt) })} first />
             {data.location ? <Ledger label={t(`${kd}.label-place`)} icon={svgs.pin} text={data.location} /> : null}

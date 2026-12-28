@@ -2,6 +2,7 @@
 // 앱(기록함 띠 · 설정 보조 문구 · 처리방침 요약 · 문서 시행일 줄) · 가짜 응답 · 캡처 픽스처가 모두 이 파일의 값을 읽는다.
 // 시행일은 아래 `effectiveDate` 한 칸이 유일한 출처다 — 배포가 미뤄지면 이 한 칸만 고친다(공지 시작일도 함께 밀린다).
 import { t } from "./content.ts";
+import { hiddenForNewUser } from "./firstOpen.ts";
 
 export type PolicyDocument = "privacy" | "terms";
 export type NoticePhase = "before" | "after";
@@ -140,7 +141,8 @@ const active = (today: string, only?: PolicyDocument): NoticeView[] =>
 
 /** 기록함 띠 — 접지 않은 건 중 아직 시행되지 않은 건의 시행일이 가장 이른 건 → 없으면 시행된 건 중 가장 늦은 건 */
 export function pickBandNotice(today = nowKst()): NoticeView | null {
-  return choose(active(today).filter((v) => !isSeen(v.notice.id)));
+  // 처음 쓰기 시작한 사람에게는 그때 앱에 들어 있던 변경 건을 띄우지 않는다 (F26)
+  return choose(active(today).filter((v) => !isSeen(v.notice.id) && !hiddenForNewUser(v.notice.id)));
 }
 
 /** 설정 보조 문구 · 처리방침 요약 — 같은 문서의 건 중 같은 규칙의 한 건 (접음과 무관) */

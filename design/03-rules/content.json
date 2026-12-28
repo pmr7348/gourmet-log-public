@@ -11,7 +11,7 @@
         "onboarding-dot-2": "2장으로 가기",
         "onboarding-dot-3": "3장으로 가기",
         "intro-title": "‘그 집에서 뭘 먹었더라’ 싶을 때가 있죠",
-        "intro-body": "다시 간 식당에서 지난번에 먹은 메뉴를 바로 떠올려요. 같은 식당에 다시 가면 사진의 도장 숫자가 하나씩 늘어요",
+        "intro-body": "다시 간 식당에서 지난 메뉴를 떠올려요. 도장은 몇 번째 갔는지 알려 줘요",
         "next-button": "다음",
         "intro-visual-alt": "들기름막국수 사진에 ‘3번째’ 도장이 찍힌 모습"
       },
@@ -22,10 +22,14 @@
         "onboarding-dot-1": "1장으로 가기",
         "onboarding-dot-2": "지금 보는 2장",
         "onboarding-dot-3": "3장으로 가기",
-        "intro-title": "누가 물으면 한 장으로 공유해요",
-        "intro-body": "친구가 거기 어땠냐고 물으면 메뉴와 방문 횟수를 한 장으로 공유해요",
+        "intro-title": "사진은 식당을, 영수증은 메뉴를",
+        "intro-body": "사진 속 위치로 근처 식당을 찾아요. 메뉴와 가격은 영수증에서 읽어요",
         "next-button": "다음",
-        "intro-visual-alt": "식당 이름과 ‘3번 갔어요’, 먹은 메뉴가 적힌 공유 카드의 축소판"
+        "intro-visual-alt": "음식 사진에서는 식당 후보와 날짜가, 영수증에서는 메뉴와 가격이 나오는 그림",
+        "input-photo": "음식 사진",
+        "input-photo-result": "식당 후보 · 날짜",
+        "input-receipt": "영수증",
+        "input-receipt-result": "메뉴 · 가격"
       },
       "page-3": {
         "skip-button": "나중에 할게요",
@@ -34,20 +38,15 @@
         "onboarding-dot-1": "1장으로 가기",
         "onboarding-dot-2": "2장으로 가기",
         "onboarding-dot-3": "지금 보는 3장",
-        "intro-title": "먹은 음식 사진을 골라 기록을 시작해요",
+        "intro-title": "첫 기록을 남겨 볼까요",
         "permission-note": "한 장도 여러 장도, 고른 사진만 읽어요. 사진첩 전체는 보지 않아요",
         "step-1": "먹은 음식만 골라요",
         "step-2": "여러 장이면 자동 저장해요",
         "step-3": "한 장은 바로, 여러 장은 나중에 식당을 정해요",
         "start-photo-pick": "사진 고르기",
-        "intro-visual-alt": "음식 사진 여러 장이 겹쳐 쌓인 모습"
-      },
-      "permission-denied": {
-        "denied-title": "사진을 직접 올려도 기록돼요",
-        "denied-note": "사진 접근을 허용하지 않아도 괜찮아요. 기록함에서 사진을 골라 주세요",
-        "go-home": "기록함으로",
-        "intro-visual-alt": "사진이 책 속으로 들어가는 그림",
-        "open-photo-settings": "설정에서 사진 접근 허용하기"
+        "intro-visual-alt": "음식 사진 세 장과 영수증 한 장이 나란히 놓인 모습",
+        "start-receipt": "영수증으로 남기기",
+        "receipt-login-hint": "영수증을 읽으려면 카카오\u00a0로그인이 필요해요"
       }
     },
     "scan": {
@@ -86,7 +85,14 @@
         "show-all-found": "{n}건 모두 보기",
         "expanded-announce": "{n}건을 모두 펼쳤어요",
         "open-found-visit": "{date} {place} 방문 열기",
-        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기"
+        "open-found-visit-unmatched": "{date} 식당 미정 방문 열기",
+        "open-found-visit-finding": "{date} 식당 찾는 중인 방문 열기",
+        "scan-location-note": "사진 속 위치를 읽지 않았어요. 허용하면 위치가 남은 사진은 근처 식당을 찾을 수 있어요",
+        "allow-photo-location": "위치 읽기 허용하기",
+        "open-location-settings": "휴대폰 설정 열기",
+        "scan-location-allowed-note": "이제 다음에 고르는 사진부터 위치를 읽어요. 이번 식당은 카드에서 정해 주세요. 같은 사진을 다시 고르면 방문이 또 생겨요",
+        "scan-location-limited-note": "방금 고른 사진은 기록하지 않았어요. 허용한 사진은 다음에 고를 때 써요",
+        "scan-duplicate-note": "이미 저장한 사진 {n}장은 또 저장하지 않았어요"
       },
       "empty": {
         "nav-title": "고른 사진 정리",
@@ -133,10 +139,17 @@
         "nav-title": "고른 사진 정리",
         "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
         "unmatched-explain": "사진 위치로 찾지 못해 식당 미정이에요",
+        "unmatched-explain-location-off": "식당은 아직 미정이에요",
         "needs-check-line": "식당 미정 {n}건은 카드나 기록함에서 정할 수 있어요",
         "go-home": "기록함 보기",
         "open-found-visit-unmatched": "{date} 식당 미정 방문 열기",
-        "done-illustration-alt": "펼친 책 그림"
+        "open-found-visit-finding": "{date} 식당 찾는 중인 방문 열기",
+        "done-illustration-alt": "펼친 책 그림",
+        "scan-location-note": "사진 속 위치를 읽지 않았어요. 허용하면 위치가 남은 사진은 근처 식당을 찾을 수 있어요",
+        "allow-photo-location": "위치 읽기 허용하기",
+        "open-location-settings": "휴대폰 설정 열기",
+        "scan-location-allowed-note": "이제 다음에 고르는 사진부터 위치를 읽어요. 이번 식당은 카드에서 정해 주세요. 같은 사진을 다시 고르면 방문이 또 생겨요",
+        "scan-location-limited-note": "방금 고른 사진은 기록하지 않았어요. 허용한 사진은 다음에 고를 때 써요"
       },
       "done-expanded": {
         "nav-title": "고른 사진 정리",
@@ -160,6 +173,26 @@
         "first-save-note": "기록은 이 기기에만 저장돼요",
         "done-illustration-alt": "도장이 찍힌 펼친 책 그림",
         "export-from-note": "기록 내보내기"
+      },
+      "done-read-partial": {
+        "nav-title": "고른 사진 정리",
+        "result-summary": "사진 {photos}장에서 방문 {visits}건이 저장됐어요",
+        "scan-read-failed-note": "{n}장은 읽지 못해 빠졌어요",
+        "read-failed-kept-note": "원본 사진은 사진첩에 그대로 있어요",
+        "failed-item": "{order}번째로 고른 사진 · {name}",
+        "failed-item-no-name": "{order}번째로 고른 사진",
+        "failed-item-name": "{name}",
+        "failed-more": "외 {n}장",
+        "failed-summary": "{order}번째 {name} 외 {n}장",
+        "read-failed-list-toggle": "빠진 사진 보기",
+        "reread-failed": "다시 읽기",
+        "reread-loading": "읽고 있어요",
+        "repick-failed": "빠진 사진 다시 고르기",
+        "read-failed-again-note": "다시 읽어도 안 됐어요. 사진을 다시 골라 주세요",
+        "repick-failed-again-note": "다시 고른 사진 중 읽지 못한 게 있어요",
+        "scan-duplicate-note": "이미 저장한 사진 {n}장은 또 저장하지 않았어요",
+        "open-found-visit-finding": "{date} 식당 찾는 중인 방문 열기",
+        "go-home": "기록함 보기"
       }
     },
     "home": {
@@ -266,7 +299,10 @@
         "nearby-entry": "근처에서 가본 곳",
         "nearby-entry-short": "근처",
         "settings-button": "설정",
-        "empty-feature-toast": "기록을 남기면 쓸 수 있어요"
+        "empty-feature-toast": "기록을 남기면 쓸 수 있어요",
+        "empty-inputs-line": "사진으로 식당을 찾고, 영수증으로 메뉴를 적어요",
+        "start-receipt": "영수증으로 남기기",
+        "receipt-login-hint": "영수증을 읽으려면 카카오\u00a0로그인이 필요해요"
       },
       "error": {
         "screen-title": "기록함",
@@ -383,7 +419,10 @@
         "nearby-entry": "근처에서 가본 곳",
         "nearby-entry-short": "근처",
         "settings-button": "설정",
-        "empty-feature-toast": "기록을 남기면 쓸 수 있어요"
+        "empty-feature-toast": "기록을 남기면 쓸 수 있어요",
+        "empty-inputs-line": "사진으로 식당을 찾고, 영수증으로 메뉴를 적어요",
+        "start-receipt": "영수증으로 남기기",
+        "receipt-login-hint": "영수증을 읽으려면 카카오\u00a0로그인이 필요해요"
       },
       "band-stack-needs": {
         "screen-title": "기록함",
@@ -461,9 +500,9 @@
         "left-unmatched-toast": "식당 미정 방문으로 남겼어요",
         "find-by-name": "이름으로 찾기",
         "current-location-basis": "지금 위치 기준",
-        "location-send-notice": "위치는 먹었지에 저장하지 않아요. 식당 찾기 서비스로 보내요",
+        "location-send-notice": "위치는 먹었지 서버에 저장하지 않아요. 식당 찾기 서비스로 보내요",
         "privacy-detail-toggle": "자세히",
-        "privacy-detail": "위치를 카카오에 보내 식당을 찾아요. 먹었지는 따로 보관하지 않아요",
+        "privacy-detail": "위치를 카카오에 보내 식당을 찾아요. 위치는 이 기기의 기록에 남아요",
         "place-address-label": "주소 {address}",
         "photo-meta-date-only": "{date}",
         "move-all-note": "방문 {n}건의 식당 위치가 함께 정해져요"
@@ -477,14 +516,22 @@
         "nav-title": "식당 정하기",
         "empty-body": "식당을 직접 찾아 주세요",
         "search-place": "이름으로 찾기",
-        "empty-title": "위치 정보가 없는 사진이에요"
+        "empty-title": "사진에서 위치를 찾지 못했어요"
       },
       "empty-recent": {
         "nav-title": "식당 정하기",
-        "empty-title": "위치 정보가 없는 사진이에요",
+        "empty-title": "사진에서 위치를 찾지 못했어요",
         "empty-body": "방금 찍은 사진이라면 지금 위치 근처에서 찾을 수 있어요",
         "use-current-location": "지금 위치로 찾기",
-        "search-place": "이름으로 찾기"
+        "search-place": "이름으로 찾기",
+        "empty-title-location-off": "사진 속 위치를 읽지 않았어요",
+        "empty-body-location-off": "지금 위치로 찾거나, 위치 읽기를 허용하고 사진을 다시 골라 주세요",
+        "repick-with-location": "위치 읽기 허용하고 다시 고르기",
+        "repick-after-allow": "사진 다시 고르기",
+        "open-location-settings": "휴대폰 설정 열기",
+        "blocked-note": "권한에서 「사진 및 동영상」을 「항상 모두 허용」으로 바꾼 뒤 사진을 다시 골라 주세요",
+        "location-allowed-note": "위치를 허용했어요. 이 사진의 위치는 다시 골라야 읽어요. 지금 위치로도 찾을 수 있어요",
+        "repick-failed-again-note": "다시 고른 사진은 읽지 못했어요. 먼저 고른 사진은 그대로예요"
       },
       "locate-denied": {
         "nav-title": "식당 정하기",
@@ -583,6 +630,32 @@
         "error-body-rate-limited": "짧은 시간에 검색이 많았어요. {wait} 뒤에 다시 시도해 주세요",
         "retry-place-search": "다시 시도",
         "leave-keeps-note": "정하지 않고 등록을 나가면 식당 미정 방문으로 남아요"
+      },
+      "photo-location-off": {
+        "nav-title": "식당 정하기",
+        "empty-title": "사진 속 위치를 읽지 않았어요",
+        "empty-body": "허용하면 위치가 남은 사진은 근처 식당을 찾을 수 있어요",
+        "search-place": "이름으로 찾기",
+        "repick-with-location": "위치 읽기 허용하고 다시 고르기",
+        "repick-after-allow": "사진 다시 고르기",
+        "open-location-settings": "휴대폰 설정 열기",
+        "blocked-note": "권한에서 「사진 및 동영상」을 「항상 모두 허용」으로 바꾼 뒤 사진을 다시 골라 주세요",
+        "location-allowed-note": "위치를 허용했어요. 이 사진의 위치는 다시 골라야 읽어요",
+        "repick-failed-again-note": "다시 고른 사진은 읽지 못했어요. 먼저 고른 사진은 그대로예요"
+      },
+      "read-failed": {
+        "nav-title": "식당 정하기",
+        "read-failed-note": "사진을 읽지 못했어요",
+        "read-failed-kept-note": "원본 사진은 사진첩에 그대로 있어요",
+        "failed-item": "{order}번째로 고른 사진 · {name}",
+        "failed-item-no-name": "{order}번째로 고른 사진",
+        "failed-item-name": "{name}",
+        "failed-more": "외 {n}장",
+        "reread-photo": "다시 읽기",
+        "reread-loading": "읽고 있어요",
+        "repick-photo": "다시 고르기",
+        "read-failed-again-note": "다시 읽어도 안 됐어요. 사진을 다시 골라 주세요",
+        "repick-failed-again-note": "다시 고른 사진도 읽지 못했어요"
       }
     },
     "visit-detail": {
@@ -1010,7 +1083,10 @@
         "original-total-body": "원래 합계는 {original}, 영수증으로는 {saved}이에요",
         "original-total-replace": "합계 바꾸기",
         "original-total-keep": "원래 합계 유지",
-        "original-total-cancel": "취소"
+        "original-total-cancel": "취소",
+        "attach-receipt-first": "이 영수증으로 기록 남기기",
+        "total-check-note-first": "영수증 합계는 {receipt}, 메뉴 합은 {sum}이에요. 기록에는 메뉴 합이 저장돼요",
+        "no-rows-note-first": "메뉴는 읽지 못하고 합계만 읽었어요. 기록을 남긴 뒤 메뉴를 적을 수 있어요"
       },
       "error": {
         "nav-title": "영수증",
@@ -1064,7 +1140,8 @@
         "thumb-zoom-close": "사진 닫기",
         "total-check-note": "영수증 합계는 {receipt}, 메뉴 합은 {sum}이에요. 붙이면 메뉴 합이 저장돼요",
         "row-edit-name-label": "이름",
-        "row-edit-name-error": "메뉴 이름을 적어 주세요"
+        "row-edit-name-error": "메뉴 이름을 적어 주세요",
+        "row-edit-hint-first": "다 고쳤으면 「이 영수증으로 기록 남기기」를 눌러 주세요"
       },
       "error-connection": {
         "nav-title": "영수증",
@@ -1918,6 +1995,11 @@
     }
   },
   "common": {
+    "app-error": {
+      "title": "화면을 열지 못했어요",
+      "description": "저장한 기록은 그대로 있어요. 저장 전에 고른 사진이 있다면 다시 골라 주세요",
+      "home-button": "기록함 보기"
+    },
     "back": "뒤로 가기",
     "cancel": "취소",
     "go-home": "기록함으로",
@@ -1960,7 +2042,6 @@
     "steps.name-1": "사진 고르기",
     "steps.name-2": "자동 정리",
     "steps.name-3": "기록함에 저장",
-    "steps.line-format": "{step1} → {step2} → {step3}",
     "toast": {
       "exported": "내려받기 폴더에 저장했어요 ({file})",
       "exported-app": "고른 앱으로 넘겼어요. 그 앱에서 저장을 마쳐 주세요 ({file})",
@@ -2011,15 +2092,45 @@
       "undo": "되돌릴 수 있나"
     },
     "format.date-full": "{year}년 {month}월 {day}일",
-    "clear-query": "검색어 지우기"
+    "clear-query": "검색어 지우기",
+    "photo-location-sheet": {
+      "title": "사진 속 위치로 식당을 찾아요",
+      "body-location": "위치는 이 기기에 남고, 식당을 찾을 때 카카오로 보내요. 먹었지 서버에는 저장하지 않아요",
+      "body-picked": "곧 휴대폰이 사진 접근을 물어봐요. 고른 사진만 읽어요",
+      "body-optional": "허용하지 않아도 이름으로 찾아 기록할 수 있어요",
+      "continue": "계속",
+      "skip": "위치 없이 고르기",
+      "later": "나중에"
+    },
+    "onboarding-sample": {
+      "candidate-1": "가나국수",
+      "candidate-2": "다라분식",
+      "date": "8월 19일",
+      "menu-1": "막국수",
+      "price-1": "11,000",
+      "menu-2": "감자전",
+      "price-2": "9,000",
+      "total-label": "합계",
+      "total-price": "20,000"
+    }
   },
   "notes": {
+    "common.app-error.title": "fr-r4-01 · 원인을 알 수 없어 결과만 말함 · writing:원칙8 · 원칙9",
+    "common.app-error.description": "fr-r4-01 · 저장한 기록과 저장 전에 고른 사진을 나눠 사실대로 · writing:원칙9",
+    "common.app-error.home-button": "프로젝트 규칙 「기록함 보기」 = 오류에서 길을 여는 자리 (map.error 와 같음)",
+    "onboarding.page-3.receipt-login-hint": "fr-r4-05 · 「카카오 로그인이」 줄바꿈 금지 공백 · home.empty · home.policy-notice-empty 도 같음",
+    "register-confirm.photo-location-off.repick-failed-again-note": "F27 · pc-275 · pc-279 · 모두 못 읽으면 먼저 사진을 그대로 둠 · empty-recent 도 같은 값",
+    "register-confirm.photo-location-off.blocked-note": "gx-03 · 사진 위치는 「사진 및 동영상」 권한(「위치」는 현재 위치) · 갤럭시 S24 FE 안드로이드 16 이름 그대로 · 「휴대폰 설정」은 바로 아래 버튼이 말함 · writing:원칙8",
+    "register-confirm.empty-recent.blocked-note": "gx-03 · photo-location-off.blocked-note 와 같은 문구 · writing:원칙8",
+    "register-confirm.photo-location-off.location-allowed-note": "F27 「허용을 다시 읽기」 · 지금 사진의 사실만, 결과를 약속하지 않음 · writing:원칙8",
+    "register-confirm.empty-recent.location-allowed-note": "F27 · empty-body-location-off 자리를 대신함 · 주 행동 「지금 위치로 찾기」의 뜻을 남김",
+    "scan.done-all-unmatched.scan-location-allowed-note": "F27 · pc-254 · pc-270 · 「위치로 찾아요」 대신 「위치를 읽어요」(결과를 약속하지 않음) · 기존 값 변경 · pc-274 · 같은 사진을 다시 고르면 방문이 또 생긴다는 주의를 남김 · 세 문장",
+    "scan.done-all-unmatched.unmatched-explain-location-off": "fr-r1-05 · 위치를 읽지 않은 결과에서만. 이유는 아래 위치 안내 상자 하나가 말함",
     "onboarding.default.intro-title": "writing:원칙1 · 질문형 제목을 공감 문장으로 (O-01) · 해요체, 마침표 없음",
-    "onboarding.default.intro-body": "Q-029 · 끝 낱말만 넘어가던 문장을 짧게 다듬음 · qo-04 · 도장 풀이(구 stamp-explain)를 본문 뒤 문장으로 합침 · 도장 풀이는 1쪽에서 한 번만 (O-02) · writing:원칙3 · llm-inferred",
-    "onboarding.page-2.intro-body": "qo-07 · 24-5 · 「-면」 뒤에서 나눈 두 덩어리 15자 · 21자(공백 포함 22자 이하) · 한 문장이라 1쪽과 같게 끝 마침표 없음(문장 사이만 마침표) · 뜻(친구가 물으면 메뉴 + 방문 횟수를 한 장으로) 유지 · writing:원칙5 · writing:원칙7 · 「먹은 메뉴」의 「먹은」을 덜어 둘째 덩어리를 22자 안으로",
+    "onboarding.default.intro-body": "first-run fr-05 · 두 짧은 문장(문장당 21자 안쪽) · 도장 풀이 유지 · writing:원칙7 · 1.3배 잘림은 /build measure",
+    "onboarding.page-2.intro-body": "user-decision 2026-12-27 · 짧은 두 문장 · usability:정확성 · 「근처 식당」은 하나로 정해 준다는 뜻이 아님(그림 결과는 「식당 후보」) · 이름으로 찾기는 본문에서 뺌 · 1.3배 잘림은 /build measure",
     "onboarding.page-3.intro-title": "writing:원칙8 · 사진첩 전체 자동 정리를 되는 것처럼 말하지 않음 · 기존 값 변경",
     "onboarding.page-3.permission-note": "qa-ov · 안내 상자 두 줄 · 옛 onboarding-multi-note(여러 장 · 한 장 모두 된다)를 첫 문장에 합침 · home.empty.empty-photo-note 와 어긋남 (보고 참조) · user-decision · 고른 사진만 읽어요 취지 · 기존 값 변경 (옛 「기기 밖으로 나가지 않아요」는 영수증 OCR 전송과 어긋나 뺌)",
-    "onboarding.permission-denied.denied-title": "Q-029 · 360 에서 「기록할 수」 가 갈리던 문장을 한 줄로 줄임 (prd EX-01 취지 유지)",
     "scan.loading.leave-note": "prd · EX-09 / AC-F3-14 (찾은 · 기록함 · 남 한 문장, 나가는 길 이름과 다른 글자)",
     "scan.loading.leave-button": "Q-031 · 기록함 이동은 「기록함으로」 하나 · 나가면 무엇이 남는지는 leave-note 가 말함",
     "scan.done.result-summary": "W-08 · writing:원칙2 · 결과 제목에 이미 저장됐다는 사실을 둠 (옛 「찾았어요」)",
@@ -2133,8 +2244,6 @@
     "common.format.distance.m": "Q-088 · 1000m 미만 · 값은 코드가 채움 (화면 키 {distance} 는 숫자만)",
     "common.format.distance.km": "Q-088 · 1000m 이상은 소수 한 자리 km (예: 2.4km)",
     "onboarding.page-3.skip-button": "Q-035 · writing:원칙2 · 마지막 장에서 넘길 것이 없어 결과가 드러나는 말로 (눌러도 기록함으로 감)",
-    "onboarding.permission-denied.denied-note": "Q-091 · 도착하는 빈 기록함에 영수증 길이 없어 사진만 말함",
-    "onboarding.permission-denied.open-photo-settings": "Q-052 · 앱 기준 · 웹에서 닿지 않음 · 권한 다시 켜는 길",
     "scan.default.nav-title": "Q-032 · 웹은 고른 사진만 읽어서 안 되는 기능 이름(사진첩 정리)과 겹치지 않게 지금 하는 일로 · 5개 상태 공통",
     "scan.loading.scan-progress-label": "Q-055 · %가 무엇의 비율인지 장 수로 보충 · 값은 코드가 채움",
     "scan.done.needs-check-line": "writing:원칙9 · 카드와 기록함 두 길에서 정할 수 있다는 뜻 · pc-204",
@@ -2376,7 +2485,7 @@
     "policy-document.default.doc-section-12-body": "prd · 7일 공지는 약관 변경과 맞춤 · place-c fix pl-08: 화면에서 보여 주지 못하는 약속을 빼고 지킬 수 있는 「문의처로 요청하면 보내 드립니다」로 · writing:원칙6",
     "policy-document.terms.doc-section-7-body": "lint-copy 문체 경고 「하기 위해」 유지 · 시행일이 붙은 이용약관 법정 본문(하십시오체)이라 고치지 않음 · prd · 공지 기간 7일(사용자 확정) · 처리방침·약관 변경 절과 맞춤",
     "register-confirm.default.current-location-basis": "prd · pc-97 · 거리가 지금 있는 곳에서 잰 값임만 밝힘, 「가장 가까워요」 없음 · writing:원칙9",
-    "register-confirm.default.location-send-notice": "W-05 · pc-169 · 요약 줄: 저장 안 함을 먼저 + 밖으로 보낸다는 사실을 함께 · 문장마다 360 한 줄 · 받는 곳 이름은 「자세히」에",
+    "register-confirm.default.location-send-notice": "W-05 · pc-169 · pc-250 · 저장 안 함의 범위를 「먹었지 서버」로 밝힘 · 받는 곳 이름은 「자세히」에",
     "register-confirm.default.place-address-label": "prd · 값(주소)은 데이터라 화면 문구 없음, 화면 읽기 프로그램용 이름만 · usability:접근성",
     "register-confirm.loading.search-place": "prd · pc-100 · 지금 위치 길 loading 의 보조 단추 · 다른 단추 이름과 같게",
     "register-confirm.empty.search-place": "writing:원칙6 · 같은 행동 id(search-place)의 단추 이름을 이 화면에서 「이름으로 찾기」 하나로 통일(기존 「식당 찾기」에서 바뀜)",
@@ -2584,18 +2693,17 @@
     "onboarding.default.onboarding-identity-name": "qa-ov · 맨 윗줄 아이콘 옆 앱 이름(굵게) · 정의 줄과 키를 나눔",
     "onboarding.default.onboarding-identity": "usability:시스템 상태 · O-01 · qa-ov · 한 줄 정의, 1쪽만 · 앱 이름 반복 없이 15자 · 용어 사전상 「맛집」 대신 「식당」",
     "onboarding.page-2.prev-page": "usability:사용자 통제와 자유 · 2·3쪽만 서는 곁 이동 (O-07)",
-    "onboarding.page-2.intro-title": "writing:원칙6 · 용어 사전 「공유하기」(옛 「보여주기」 금지) · 그림이 공유 카드라 같은 말 (O-03)",
-    "onboarding.page-3.intro-visual-alt": "O-05 · 3쪽 그림이 선 그림에서 고른 사진 묶음으로 바뀜 (그림 결정은 /rules)",
+    "onboarding.page-2.intro-title": "first-run fr-02 · 사용자 확정 2026-12-27 방향 · 명사형 제목",
+    "onboarding.page-3.intro-visual-alt": "first-run 30-5 · FRA 3쪽 그림(음식 사진 세 장 묶음 + 영수증 한 장, 서로 가리지 않음)에 맞춤 · 기존 값 변경 · scan.default.intro-visual-alt 는 옛 사진 묶음 그림을 그대로 써서 바꾸지 않음",
     "onboarding.page-3.permission-purpose": "ag-01 · 키 삭제 (qa-ag 1 라운드) · 뜻은 step-2 · intro-title 이 맡음 · 23-13 ①",
     "revisit-notification.default.last-visit-line": "ag-02 · 키 추가만 · 규칙 23-8 · pc-168 · 도장 옆 지난 방문 날짜 · {date} = 「11월 19일」 꼴 · 세 상태가 같은 값 · 용어 「방문」",
     "scan.default.intro-visual-alt": "ag-05 · 키 추가만 · 온보딩 3쪽 intro-visual-alt 와 같은 값",
-    "onboarding.page-3.step-1": "qa-ov 시안1 · 이름 옆 한 줄 설명(12자 이내) · pc-171 · 3단계 ① 사용자 행동 · scan.default.step-1 과 같은 말 (함께 고침)",
-    "onboarding.page-3.step-2": "qa-ov · 한 줄 목표 15자 · 여러 장 전용 말은 「여러 장이면」을 붙여서만 · 방문 묶기는 짧은 이름 「자동 정리」가 맡음 · scan.default.step-2 와 어긋남 (보고 참조) · pc-174 · 앞 문장은 한 장 · 여러 장 모두 참, 여러 장 전용 말(「음식 사진을 가려」 · 「자동 저장」)에만 「여러 장이면」을 붙임 · 사이엔 마침표 · 기존 값 변경 (앞 문장을 「방문으로 묶어 정리해요」로 줄임 · 글 줄 수 줄이기, 23-4)",
-    "onboarding.page-3.step-3": "qa-ov 시안1 · 이름 옆 설명 · 한 줄 넘치면 두 줄 허용 · 기존 값 변경(「식당은」 앞세움 → 「한 장은 바로, 여러 장은 나중에」) · qa-ov · 두 줄까지, 한 장 · 여러 장 갈래 말 우선 · 「기록함」은 짧은 이름 「기록함에 저장」이 맡음 · scan.default.step-3 와 어긋남 (보고 참조) · pc-163 · pc-171 · 「확인」 대신 「정하기」 · 두 갈래(한 장 3-a · 여러 장 scan)를 함께 덮음",
+    "onboarding.page-3.step-1": "삭제 대기 (first-run 30-0 · 앱 화면은 안 읽고 src/preview/ov 만 읽음) · qa-ov 시안1 · 이름 옆 한 줄 설명(12자 이내) · pc-171 · 3단계 ① 사용자 행동 · scan.default.step-1 과 같은 말 (함께 고침)",
+    "onboarding.page-3.step-2": "삭제 대기 (first-run 30-0 · 앱 화면은 안 읽고 src/preview/ov 만 읽음) · qa-ov · 한 줄 목표 15자 · 여러 장 전용 말은 「여러 장이면」을 붙여서만 · 방문 묶기는 짧은 이름 「자동 정리」가 맡음 · scan.default.step-2 와 어긋남 (보고 참조) · pc-174 · 앞 문장은 한 장 · 여러 장 모두 참, 여러 장 전용 말(「음식 사진을 가려」 · 「자동 저장」)에만 「여러 장이면」을 붙임 · 사이엔 마침표 · 기존 값 변경 (앞 문장을 「방문으로 묶어 정리해요」로 줄임 · 글 줄 수 줄이기, 23-4)",
+    "onboarding.page-3.step-3": "삭제 대기 (first-run 30-0 · 앱 화면은 안 읽고 src/preview/ov 만 읽음) · qa-ov 시안1 · 이름 옆 설명 · 한 줄 넘치면 두 줄 허용 · 기존 값 변경(「식당은」 앞세움 → 「한 장은 바로, 여러 장은 나중에」) · qa-ov · 두 줄까지, 한 장 · 여러 장 갈래 말 우선 · 「기록함」은 짧은 이름 「기록함에 저장」이 맡음 · scan.default.step-3 와 어긋남 (보고 참조) · pc-163 · pc-171 · 「확인」 대신 「정하기」 · 두 갈래(한 장 3-a · 여러 장 scan)를 함께 덮음",
     "common.steps.name-1": "pc-171 · 3단계 짧은 이름 ① · 온보딩 3쪽 · scan default · 빈 홈 한 줄이 함께 읽는 키",
     "common.steps.name-2": "pc-171 · 3단계 짧은 이름 ② · 한 장 · 여러 장 모두 참인 말 (「자동 저장」은 여러 장 전용이라 설명 키에만)",
     "common.steps.name-3": "pc-171 · 3단계 짧은 이름 ③ · 「저장」은 두 갈래 모두 참",
-    "common.steps.line-format": "O-06 · 빈 홈 3단계 한 줄은 이 틀에 짧은 이름 세 개를 끼워 만듦 (설명 키는 읽지 않음)",
     "scan.default.step-1": "qa-ov 시안1 · 온보딩 3쪽과 같은 값 · scan 은 단계 이름 없이 설명만 보이면 짧아도 뜻이 통하나 확인 필요 · pc-171 · onboarding.page-3.step-1 과 같은 말 (함께 고침) · 짧은 이름은 common.steps.name-1",
     "scan.default.step-2": "pc-174 · onboarding.page-3.step-2 와 같은 말 · 기존 값 변경 (함께 고침) · qa-ov 후속 · 온보딩 3쪽 현재 값에 글자까지 맞춤",
     "scan.default.step-3": "pc-163 · onboarding.page-3.step-3 와 같은 말 · qa-ov 후속 · 온보딩 3쪽 현재 값에 글자까지 맞춤 · 기존 값 변경",
@@ -2653,6 +2761,7 @@
     "scan.done.revisit-line": "prd · 대표 도장 옆 글자 · 도장은 n번째가 아니라 정리 대표 · pc-197",
     "scan.done.show-all-found": "writing:원칙1 · 눌러서 같은 화면에서 펼쳐지는 것을 건수로 알림",
     "scan.done.open-found-visit": "writing:원칙6 · 카드 접근성 이름 · 날짜+식당+행동 · 식당 미정은 별도 키",
+    "scan.done.open-found-visit-finding": "fr-r3-04 · 조회 중 카드의 접근성 이름 · 「미정」 · 「찾지 못함」으로 들리지 않게 · done-read-partial · done-all-unmatched 도 같은 문구 · writing:원칙8",
     "scan.done.found-card-ordinal": "카드 글자 「n번째」는 common.nth.ordinal 재사용 (새 키 없음) · 식당 미정 카드 이름은 common.unmatched.title 재사용",
     "map.all-shown.*": "scattered 와 같은 식당 · 키 같음 · show-all-places 없음",
     "settings.default.delete-all-confirm-undo": "writing:원칙5 · qd-04 · 요약의 「되돌릴 수 없어요」를 되풀이하지 않고 남는 방법만",
@@ -2743,6 +2852,15 @@
     "policy-document.notice.privacy-notify-policy-change-item-1": "prd · rn-r1-01 · 요약은 사실만, 겁주지 않음 · 켠 앱에서만이라는 범위를 말에 넣음 · 복사해 쓰는 copyKey 접두어는 prototype-builder 가 policy-notices.ts 에 `privacy-notify` 로 연결 · 시행일은 코드가 {date} 로 채움(업데이트 배포일 + 7일, 사용자 결정 2026-12-17)",
     "policy-document.notice.privacy-notify-policy-change-item-3": "writing:원칙8 · pc-229 · 「이 위치」 대신 「알림에 쓰는 위치」로 범위를 좁힘 · 「서버」는 처리방침 요약이라 용어 사전의 처리방침 예외로 씀 · 「기기 안에서만」으로 넓히지 않음",
     "policy-document.notice.privacy-notify-policy-change-item-4": "writing:원칙9 · usability:통제권 · 끄는 법 한 줄 · 항목은 코드가 item-N 개수만큼 그림(4줄)",
-    "settings.default.permission-location-body-app": "usability:정확성 · rn-r1-03 · 앱은 알림도 위치를 씀 · 웹의 permission-location-body 는 그대로 · 값 꼬리표(허용됨 등)는 휴대폰 설정의 허용 여부 한 가지만 말하고 「항상 허용」 · 「사용 중에만」 구분은 알림 설정 화면(location-while-in-use)이 맡음 · 키 추가"
+    "settings.default.permission-location-body-app": "usability:정확성 · rn-r1-03 · 앱은 알림도 위치를 씀 · 웹의 permission-location-body 는 그대로 · 값 꼬리표(허용됨 등)는 휴대폰 설정의 허용 여부 한 가지만 말하고 「항상 허용」 · 「사용 중에만」 구분은 알림 설정 화면(location-while-in-use)이 맡음 · 키 추가",
+    "onboarding.page-3.receipt-login-hint": "fr-06 · user-decision 2026-12-27 · 로그인이 필요한 일(영수증 읽기)을 동사로 밝힘, 사진 길은 로그인 없이 됨 · writing:원칙1",
+    "home.empty.empty-inputs-line": "fr-01 · pc-263 · 서술어를 둔 문장 · 온보딩 2쪽과 같은 뜻",
+    "common.photo-location-sheet.body-location": "pc-250 · 처리방침과 같은 사실(기기 기록에 남음 · 카카오로 보냄 · 먹었지 서버 저장 안 함) · writing:원칙8",
+    "common.photo-location-sheet.continue": "G2 계약 flows F27 의 「계속」 · 시스템 창 버튼 이름은 인용하지 않음",
+    "register-confirm.photo-location-off.empty-title": "pc-253 · 원인을 단정하지 않음",
+    "register-confirm.read-failed.read-failed-note": "fr-09 · 원인을 말하지 않고 사실 + 원본 안심 · writing:원칙8",
+    "receipt.result.attach-receipt-first": "F1-g · pc-258 · 붙일 방문이 0건일 때 주 버튼",
+    "common.photo-location-sheet.body-picked": "user-decision 2026-12-27 · 권한 창 예고 + 고른 사진만 읽는다는 사실을 두 문장으로 · writing:원칙8",
+    "common.onboarding-sample": "first-run 30-4 · 30-14 · 온보딩 2쪽 그림 속 예시 값(눌리지 않음) · 식당 이름은 실제 상호로 읽히지 않게 「가나 · 다라」 차례 이름(시안의 임시 이름 대체) · 메뉴는 1 · 2쪽 메밀국수 사진에 맞춤 · 11,000 + 9,000 = 20,000 · 날짜는 연도 없이 · 「원」은 붙이지 않음(좁은 칸, 영수증 표기)"
   }
 }

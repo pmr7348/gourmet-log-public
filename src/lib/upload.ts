@@ -1,7 +1,6 @@
 // 사진 고르기 — 브라우저 파일 선택 창을 열고, 고른 사진을 작은 그림 + 찍은 때로 줄여 기록에 쓴다
 // (사진 원본은 저장하지 않는다 — 브라우저 저장 공간이 작아서 긴 쪽 한 변을 줄인 그림만 남긴다)
 
-import { navigate } from "./router.tsx";
 
 /** takenAtKnown = 사진 속 촬영 시각(EXIF)을 읽었는가 — 아니면 takenAt 은 파일 날짜라 「방금 찍은 사진」 판정에 믿지 않는다. gps = 사진 속 위치(있을 때만, 기기 안에서만 쓴다) */
 export type Picked = { photo?: string; takenAt: string; takenAtKnown?: boolean; gps?: { lat: number; lng: number } };
@@ -165,6 +164,37 @@ export async function preparePicked(files: File[]): Promise<Picked[]> {
   );
 }
 
+/** 읽지 못한 사진 한 장 — order 는 고른 순서(1부터) · file 은 다시 읽기용으로 화면이 들고 있는 같은 파일(앱을 다시 열면 없다) */
+export type FailedRead = { order: number; name: string; file?: File; /** 다시 고르기에서 새로 빠진 사진 — order 는 구별용일 뿐이라 화면에는 이름만 쓴다 */ nameOnly?: boolean };
+
+/** 같은 정리에서 겹친 사진을 가르는 열쇠 — 메모리에만 (저장 형식은 바꾸지 않는다) */
+const keys = new WeakMap<Picked, string>();
+export const pickedKey = (p: Picked) => keys.get(p);
+
+/** 한 장 읽기 — 파일 내용을 읽지 못하거나 그림을 만들 수 없으면 null. 촬영 시각 · 위치만 없는 사진은 읽힌 것이다 (flows F28) */
+async function readOne(f: File): Promise<Picked | null> {
+  try {
+    const exif = parseExif(await f.slice(0, 262144).arrayBuffer());
+    const photo = await thumbnail(f);
+    if (!photo) return null;
+    const item: Picked = { photo, takenAt: exif.takenAt ?? localIso(new Date(f.lastModified || Date.now())), takenAtKnown: exif.takenAt !== undefined, ...(exif.gps ? { gps: exif.gps } : {}) };
+    keys.set(item, `${f.name}|${f.size}|${item.takenAt}`);
+    return item;
+  } catch {
+    return null;
+  }
+}
+
+/** 식당을 찾는 사진 읽기 — 실패하면 알리기 전에 같은 파일을 한 번 조용히 다시 읽는다. 실패를 「사진 없음 · 오늘 날짜」로 넘기지 않는다 */
+export async function readPicked(list: { file: File; order: number }[]): Promise<{ items: Picked[]; /** items 와 같은 순서의 원본 파일 */ files: File[]; failed: FailedRead[] }> {
+  const read = await Promise.all(list.map(async ({ file, order }) => ({ file, order, item: (await readOne(file)) ?? (await readOne(file)) })));
+  return {
+    items: read.flatMap((r) => (r.item ? [r.item] : [])),
+    files: read.flatMap((r) => (r.item ? [r.file] : [])),
+    failed: read.flatMap((r) => (r.item ? [] : [{ order: r.order, name: r.file.name, file: r.file }])),
+  };
+}
+
 /** 방금 고른 사진 — 등록 확인 · 사진첩 정리가 이어받는다 */
 let pending: Picked[] = [];
 export const setPending = (items: Picked[]) => {
@@ -177,12 +207,3 @@ export const takePending = () => {
   return items;
 };
 
-/** 기록하려고 사진 고르기 (F2-c) — 한 장이면 식당 후보를 고르는 등록 확인으로, 두 장 이상이면 한꺼번에 정리하는 사진첩 정리로. 창을 닫으면 그대로 */
-export async function pickForRecord(): Promise<boolean> {
-  const files = await pickFiles(true);
-  if (files.length === 0) return false;
-  const items = await preparePicked(files);
-  setPending(items);
-  void navigate(items.length === 1 ? "/register-confirm" : "/scan");
-  return true;
-}

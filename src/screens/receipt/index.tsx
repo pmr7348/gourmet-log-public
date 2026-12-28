@@ -15,7 +15,7 @@ import type { ReceiptStore } from "../../lib/receiptOcr.ts";
 import { dropCandidate, startCandidate } from "../../lib/receiptCandidate.ts";
 import { acc } from "../../mocks/data/vault.ts";
 import { fmtMoney, fmtMonthDay, fmtNumber } from "../../lib/format.ts";
-import { goBack, goBackTo, goToLibrary, navigate, refreshScreen, subscribeScreen, useLoc } from "../../lib/router.tsx";
+import { goBack, goBackTo, goToLibrary, navigate, prevLoc, putUnder, refreshScreen, setBlocker, subscribeScreen, useLoc } from "../../lib/router.tsx";
 import type { CameraMock } from "../../lib/camera.ts";
 import type { CameraWhy } from "../../lib/camera.ts";
 import { CameraStep, ReviewStep, UnavailableStep } from "./Camera.tsx";
@@ -282,6 +282,24 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
     [],
   );
 
+  // 온보딩에서 와서 로그인까지 마친 사람의 「뒤로」(화면 · 휴대폰)는 기록함이다 — 소개로 되돌아가지 않는다 (F3-i · pc-259)
+  const loggedFromIntro = loginOrigin.getIntro() === "login" && acc.session?.status === "active" && phase.kind !== "login-required";
+  useEffect(() => {
+    if (!loggedFromIntro) return;
+    // 웹은 카카오에 다녀오면 앱 안의 앞 칸이 없다 — 기록함을 아래에 깔면 뒤로가 그대로 기록함이다
+    if (!prevLoc()) {
+      putUnder("/home");
+      return;
+    }
+    if (prevLoc()?.screen === "home") return;
+    setBlocker(() => {
+      setBlocker(null);
+      // 막기가 도로 물린 popstate 가 지난 뒤에 기록함으로 바꿔 연다
+      window.addEventListener("popstate", () => window.setTimeout(() => void navigate("/home", { replace: true }), 0), { once: true });
+    });
+    return () => setBlocker(null);
+  }, [loggedFromIntro]);
+
   // 상태가 바뀌면 초점은 제목이 아니라 주 행동 버튼으로 (20-2)
   useEffect(() => {
     const main: Partial<Record<Phase["kind"], string>> = { "error-connection": "retry-read", "limit-reached": "add-menu-by-hand", "login-required": "login-for-receipt" };
@@ -369,6 +387,8 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
   // 「메뉴 직접 적기」 — 방문 상세에서 온 길은 시트 없이 그 방문의 고치기, 기록함에서 온 길은 붙일 방문 시트 (F3-g · F3-i)
   const addMenuByHand = () => {
     if (targetId && target) void navigate(`/visit-detail/${targetId}?edit=1`);
+    // 붙일 방문이 하나도 없으면 시트 없이 새 방문의 고치기로 (F1-g · pc-271)
+    else if (visits && visits.length === 0) void newVisitByHand();
     else setPicker(true);
   };
   // 새 방문 — 영수증 날짜가 없으므로 일시는 지금 시각. 방문은 고치기를 저장할 때까지만 남는다 (pc-124)
@@ -407,6 +427,8 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
     // 방문이 정해진 길(result-for-visit)만 위에 「붙일 방문」 읽기 줄을 둔다. 기록함에서 온 길은 시트에서 고른다 (rv-q23). 그 방문이 보관함에 없으면(로그인 전 기록) 기록함 길과 같다 (pc-120)
     const forVisit = Boolean(targetId) && (visits === null || target !== null);
     const kk = forVisit ? "result-for-visit" : "result";
+    // 지금 보관함에 붙일 방문이 0건 — 말이 「기록 남기기」가 되고 시트 없이 새 방문 (F1-g)
+    const first = !forVisit && visits !== null && visits.length === 0;
     const targetLine = target ? t("screens.receipt.result-for-visit.attach-target", { place: target.placeName ?? t("common.unmatched.title"), date: fmtMonthDay(target.at) }) : null;
     const update = (next: MenuLine[]) => setPhase({ kind: "result", rows: next, receiptTotal });
     const onAttach = () => {
@@ -438,7 +460,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
           <div className="bottom-bar">
             <VStack gap="x2">
               <ActionButton variant="brandSolid" size="large" data-testid="attach-receipt" onClick={onAttach} style={btn}>
-                {t(forVisit ? "screens.receipt.result-for-visit.attach-receipt" : "screens.receipt.result.attach-receipt")}
+                {t(forVisit ? "screens.receipt.result-for-visit.attach-receipt" : `screens.receipt.result.${first ? "attach-receipt-first" : "attach-receipt"}`)}
               </ActionButton>
               <ActionButton variant="neutralOutline" size="medium" data-testid="pick-other" onClick={() => void pick()} style={{ ...btn, minHeight: "var(--seed-dimension-x12)" }}>
                 <PrefixIcon svg={svgs.image} />
@@ -474,7 +496,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
                       {t("screens.receipt.result.low-confidence-summary", { n: lowCount })}
                     </Text>
                     <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid={editing !== null ? "row-edit-hint" : "low-confidence-hint"}>
-                      {editing !== null ? t(forVisit ? "screens.receipt.result-row-edit.row-edit-hint" : "screens.receipt.result-row-edit.row-edit-hint-pick") : t("screens.receipt.result.low-confidence-hint")}
+                      {editing !== null ? t(forVisit ? "screens.receipt.result-row-edit.row-edit-hint" : `screens.receipt.result-row-edit.${first ? "row-edit-hint-first" : "row-edit-hint-pick"}`) : t("screens.receipt.result.low-confidence-hint")}
                     </Text>
                   </>
                 ) : null}
@@ -490,7 +512,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
                 mismatch ? (
                   <Note testId="total-check-note">
                     <span className="tnum">
-                      <Sentences text={t(`${zk}.total-check-note`, { receipt: fmtMoney(receiptTotal ?? 0), sum: fmtMoney(rowSum) })} />
+                      <Sentences text={t(first ? "screens.receipt.result.total-check-note-first" : `${zk}.total-check-note`, { receipt: fmtMoney(receiptTotal ?? 0), sum: fmtMoney(rowSum) })} />
                     </span>
                   </Note>
                 ) : undefined
@@ -499,7 +521,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
                 noRows ? (
                   <div style={{ paddingBottom: "var(--seed-dimension-x3)" }}>
                     <Note testId="no-rows-note">
-                      <Sentences text={t(`${rk}.no-rows-note`)} />
+                      <Sentences text={t(first ? "screens.receipt.result.no-rows-note-first" : `${rk}.no-rows-note`)} />
                     </Note>
                   </div>
                 ) : undefined
@@ -768,6 +790,7 @@ function Body({ id, init, readStep }: { id?: string; init: Init; readStep: boole
               onClick={() => {
                 // 카카오에 다녀온 뒤에도 같은 영수증(방문 id 포함)으로 돌아오도록 연 곳을 남긴다 (pc-119)
                 loginOrigin.setReceipt(targetId);
+                if (loginOrigin.getIntro()) loginOrigin.setIntro("login");
                 void navigate("/login");
               }}
               style={btn}

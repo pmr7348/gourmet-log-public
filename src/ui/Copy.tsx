@@ -90,3 +90,29 @@ export function TwoLines({ text }: { text: string }) {
     </>
   );
 }
+
+// 문장 안에서 먼저 꺾이는 자리 — 쉼표 · 「-아도」 · 「휴대폰이」 · 「-한 뒤」 · 「허용하고」 · 「-이라면」 · 「-진부터」 · 「고르면」 · 「없다면」 · 「바꾼 뒤」 뒤 (design-rules 30-8 · fr-r1-11 · fr-r2-03 · fr-r3-03). 글자는 코드에 두지 않고 유니코드로 적는다
+const PHRASE_BREAK = /(?<=,|\uC544\uB3C4|\uD3F0\uC774|\uD55C \uB4A4|\uC6A9\uD558\uACE0|\uC774\uB77C\uBA74|\uC9C4\uBD80\uD130|\uACE0\uB974\uBA74|\uC5C6\uB2E4\uBA74|\uAFBC \uB4A4)\s+/;
+
+// 한 자리에서만 쓰는 꺾는 자리 — 「사진첩에서」 · 「-장은」 · 「사진은」 뒤 (fr-r3-03)
+export const AFTER_ROLL = /(?<=\uCCA9\uC5D0\uC11C)\s+/;
+export const AFTER_COUNT = /(?<=\uC7A5\uC740)\s+/;
+export const AFTER_PHOTO = /(?<=\uC9C4\uC740)\s+/;
+
+/** Sentences 처럼 문장마다 한 줄 + 문장 안은 뜻 덩어리에서 먼저 꺾는다(자리를 주면 그 자리에서). 문구는 그대로 */
+export function Phrases({ text, at = PHRASE_BREAK }: { text: string; at?: RegExp }) {
+  return (
+    <>
+      {text.split(/(?<=[.?!])\s+/).map((sentence) => (
+        <span key={sentence} className="copy-sentence">
+          {sentence.split(at).map((c, i) => (
+            <Fragment key={c}>
+              {i > 0 ? " " : null}
+              <span className="copy-phrase">{c}</span>
+            </Fragment>
+          ))}
+        </span>
+      ))}
+    </>
+  );
+}

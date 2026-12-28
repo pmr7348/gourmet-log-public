@@ -223,7 +223,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 | 날짜 · 시각 시트(`date-sheet` · `time-sheet`, 고치기) | 바텀 시트와 같음 — d6 · `enter-expressive` | d4 · `exit` | 같은 시간 | 13-8. 확인 뒤 값 반영 → 닫힘 순서 |
 | 결과 토스트 | d3 · `enter` — 아래에서 `--seed-dimension-x2` 올라오며 (SEED 150) | d2 · `exit` 투명도 (SEED 100) | 없음 | 13-4 |
 - **로그인 시트는 화면 전환이 아니라 모달 라우트**: 주소가 바뀌어도 뒤 화면(설정)을 그대로 두고 시트만 올린다 — 뒤 설정은 **다시 불러오지도 다시 그리지도 않고** 상단 바(ScreenTopBar)가 그대로 서 있다. 닫기(닫기 · 어둠 누르기 · 끌기 · `Esc` · 브라우저 뒤로 가기)는 모두 같게 **시트 닫힘(d4)이 끝난 뒤** 주소 칸을 걷어 낸다. 시트 안 약관 링크의 문서 화면은 시트 위가 아니라 들어가기(①)로 그 위에 쌓이고, 뒤로 가면 시트가 열린 설정이 보인다. 근거: ref:seukku(ux-13) · Q2-003.
-- **겹침 화면 바꿔 띄우기**(더 보기 시트 → 지우기 확인 창): 앞 겹침이 반쯤 내려간 뒤(**d2 100ms** 지난 뒤) 다음 것을 띄운다. **어둠은 한 겹으로 이어 쓴다** — 시트의 어둠을 끄지 않고 새 창이 그 어둠을 이어받아(새 창의 어둠 나타남 모션을 건너뜀) 껐다 켜지 않는다. 내려가는 시트와 올라오는 창은 위아래로 동시에 움직이지 않는다. **적용 자리 둘**: ① 더 보기 시트 → 지우기 확인 창 ② 더 보기 시트 → 사진 안내 시트(`photo-device-only-sheet`, 바꾸기 · 17-11 ②). **⑥ measure(측정 기준)**: 전환 시작부터 새 겹침이 다 서기까지 어둠 요소 투명도를 프레임마다 읽어 **최소값 = 정지값**(전환 중 내내 같은 값, 꺼졌다 켜지는 구간 없음)이고, 전환 중 어둠 요소(`BottomSheetBackdrop` · 확인 창 어둠)가 **동시에 보이는 개수는 1**(사라졌다 새로 생기지 않음). 위 둘 중 하나라도 어긋나면 FAIL. 구현 방법은 메모: 공용 어둠 한 겹을 남겨 두고 앞 시트 본체만 내리는 식 등(prototype-builder 가 고른다). **사용자 확인 필요**: SEED `BottomSheet` · `AlertDialog` 가 각자 기본 어둠(열림 시 나타남 · 닫힘 시 사라짐)을 갖고 있어 한 겹 이어 쓰려면 새 쪽의 어둠 나타남 모션을 건너뛰고 앞 쪽의 어둠 사라짐을 막아야 한다 — 이 맞춤 방식(공용 어둠 · 모션 건너뜀)이 SEED 기본 어둠과 어긋나도 괜찮은지 확인. 근거: Q2-012 · user-decision 2026-12-05.
+- **겹침 화면 바꿔 띄우기**(더 보기 시트 → 지우기 확인 창): 앞 겹침이 반쯤 내려간 뒤(**d2 100ms** 지난 뒤) 다음 것을 띄운다. **어둠은 한 겹으로 이어 쓴다** — 시트의 어둠을 끄지 않고 새 창이 그 어둠을 이어받아(새 창의 어둠 나타남 모션을 건너뜀) 껐다 켜지 않는다. 내려가는 시트와 올라오는 창은 위아래로 동시에 움직이지 않는다. **적용 자리 셋**: ① 더 보기 시트 → 지우기 확인 창 ② 더 보기 시트 → 사진 안내 시트(`photo-device-only-sheet`, 바꾸기 · 17-11 ②) ③ 홈의 「무엇으로 남길까요」 시트(`upload-sheet`) → 위치 안내 시트(`photo-location-sheet`, 30-8) — 안내 시트를 닫으면 홈이다(앞 시트로 돌아가지 않는다). **⑥ measure(측정 기준)**: 전환 시작부터 새 겹침이 다 서기까지 어둠 요소 투명도를 프레임마다 읽어 **최소값 = 정지값**(전환 중 내내 같은 값, 꺼졌다 켜지는 구간 없음)이고, 전환 중 어둠 요소(`BottomSheetBackdrop` · 확인 창 어둠)가 **동시에 보이는 개수는 1**(사라졌다 새로 생기지 않음). 위 둘 중 하나라도 어긋나면 FAIL. 구현 방법은 메모: 공용 어둠 한 겹을 남겨 두고 앞 시트 본체만 내리는 식 등(prototype-builder 가 고른다). **사용자 확인 필요**: SEED `BottomSheet` · `AlertDialog` 가 각자 기본 어둠(열림 시 나타남 · 닫힘 시 사라짐)을 갖고 있어 한 겹 이어 쓰려면 새 쪽의 어둠 나타남 모션을 건너뛰고 앞 쪽의 어둠 사라짐을 막아야 한다 — 이 맞춤 방식(공용 어둠 · 모션 건너뜀)이 SEED 기본 어둠과 어긋나도 괜찮은지 확인. 근거: Q2-012 · user-decision 2026-12-05.
 - **확인 창 위 토스트 층**: 13-4b.
 
 ### 6-6. 로딩 표시 규칙
@@ -446,6 +446,7 @@ SEED 밖 색이라 `custom-registry.json` 의 `brandTokens` 에 등록한다. B 
 - **서비스 구역 머리**: 다른 구역 머리와 같은 모양 — `Text t6Bold` `--seed-color-fg-neutral`, 앞 구역과 `--seed-dimension-x12`, 머리 아래 `--seed-dimension-x3`. 두 줄은 권한 구역 안에 들어가지 않고 이 머리 아래 붙는다. 머리 없는 줄을 구역 사이에 두지 않는다(근접: 구역 사이 간격 x12 는 머리가 있는 구역 사이에만 쓴다 · law:근접의 법칙). 문구 키 `screens.settings.default.service-title` — 신규, ux-writer 가 채운다.
 
 ### 12-7. 사진 고르기 안내 한 줄 (`pick-hint`)
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 이 절 전체를 쓰지 않는 화면: home.empty · onboarding.page-3. 그 두 곳의 안심 문장 · 버튼 아래 줄은 30-2 · 30-7.
 - 대상: home.empty · onboarding.page-3 (scan.empty 의 같은 키는 별도 확인). **[QA 2026-12-05] home.empty · onboarding.page-3 에서는 이 안내가 서지 않는다** — page-3 은 본문 줄 `onboarding-multi-note`(23-4), 빈 홈은 `empty-photo-note` 가 이 자리를 이어받는다(23-6). 남는 대상: `home.logged-out`. `Text t3Regular` `--seed-color-fg-neutral-muted`, 한 줄·`word-break: keep-all`, 가운데 정렬. 박스·아이콘·배지 없음(12-4 의 상자와 구분되는 곁글).
 - 자리: 주 행동 「사진 고르기」(`start-photo-pick`) **바로 위**, 버튼과 `--seed-dimension-x2`. 버튼(브랜드 색 면 large)보다 항상 약하다 — 채운 면·눌림 모양 없음(ui-detail:F · H, writing:원칙8).
 - 눌리지 않는다(정보). 문구 키: `screens.home.empty.pick-hint` · `screens.onboarding.page-3.pick-hint`.
@@ -2138,6 +2139,7 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 | 새로 두는 것 | 온보딩 공통 틀 · 1쪽 머리 · 2쪽 공유 카드 · 3쪽 단계 목록 · 쪽 이동 · 홈 부제 · 빈 홈 구성 · 식당 미정 표시 · map 오류 보조 버튼 · 개인정보 접힘 부품 · 위치 꼬리표 |
 
 ### 23-1. 온보딩 공통 틀 — 세 쪽이 같은 틀이다 (O-05 · O-08 · usability:일관성 · pyramid-3)
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 온보딩 골격 · 그림 틀 · 아래 영역 값은 30-1 · 30-2 가 정본이다. 아래 표는 기록용이다.
 세 쪽 모두 **실제 음식 사진 계열 그림 + 그림 칸 안에 얹는 요소** 한 틀이다. 선 그림을 쓰지 않는다(14-2 1행 폐지). 위 → 아래 순서는 쪽마다 다음과 같고 **간격 토큰은 세 쪽이 같다.**
 | 규칙 | 값 | 근거 |
 |---|---|---|
@@ -2152,6 +2154,7 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 | 위계 | 제목(1순위) > 본문(3순위). 한 쪽에 인주 빨강은 1쪽 도장 하나(4-1) — ~~3쪽 판은 먹색이다~~(**24-2 로 대체**: 3쪽 체크는 브랜드 색 원, 1쪽 도장과 짝) | ui-detail:A · 4절 |
 
 ### 23-2. 1쪽 — 앱 머리 · 그림 + 도장 · 도장 풀이 (O-01 · O-02 · O-08)
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 1쪽 본문 · 도장 풀이는 30-3.
 위 → 아래: 윗줄 → **`onboarding-identity` 머리**(`--seed-dimension-x4` 아래) → 그림 칸(사진 + 도장 판) → `--seed-dimension-x3` → **`stamp-explain`** → `--seed-dimension-x6` → 공감 제목(`intro-title`, 계약 이름 `onboarding-title`) → 본문.
 | 요소 | 규칙 | 근거 |
 |---|---|---|
@@ -2162,6 +2165,7 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 | 아래 빈 공간(O-08) | 위 23-1 그림 칸 늘어남 한계까지 키우고(간격은 그대로) 남는 높이는 글 영역 아래 한곳에만 둔다. 마지막 글 아랫면과 점 줄 윗면 사이 빈 높이 ≤ 화면 높이의 12%(390×844 ≤ 101 · 360×800 ≤ 96) | ui-detail:M |
 
 ### 23-3. 2쪽 — 공유 카드 축소판 (O-03)
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 2쪽 공유 카드 축소판은 폐기했다(`onboarding-share-card` · `ShareCard size=mini`). 2쪽은 30-4. 아래 내용은 구현하지 않는다.
 | 요소 | 규칙 | 근거 |
 |---|---|---|
 | `onboarding-share-card` | 그림 칸(23-1 · 바탕 `--seed-color-bg-neutral-weak`) 가운데에 **식당 상세 공유 카드 `ShareCard` 를 그대로 작게** 놓는다(`size="mini"`). 높이 = `min(그림 칸 높이 − --seed-dimension-x8, calc(--seed-dimension-x16 × 6))` · 비율 4:5 · 가로는 칸 폭 − `--seed-dimension-x8` 을 넘지 않는다(넘으면 높이가 따라 줄어든다). 카드 그림자 `--seed-shadow-s3` 그대로 | 일관성 · law:멘탈 모델 |
@@ -2171,6 +2175,7 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 | `ShareCard` 바뀜 | 도장 없음: 사진 없는 카드는 그릇 아이콘만(종이 면 + 아이콘 — 도장 칸을 없앤다). `sealLabel` prop 폐지. `visitsLabel` 은 글자 「n번 갔어요」(맨 앞 숫자만 `t12Bold` · 나머지 `t5Bold`) — **숫자와 「번 갔어요」 사이에 틈을 두지 않는다**(23-14 ③) | 23-8 |
 
 ### 23-4. 3쪽 — 고른 사진 묶음 · 세 단계 목록 · 본문 줄 (O-04 · O-05 · O-06)
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 3쪽의 사진 묶음 · 체크 판 · 세 단계 목록 · `onboarding-multi-note` 는 30-5 가 대신한다. `PickedPhotoBundle` · `NumberedSteps` 는 scan.default 에만 남는다(24-8).
 위 → 아래: 윗줄 → 그림 칸(`PickedPhotoBundle` + 체크 판) → `--seed-dimension-x6` → 제목 → `--seed-dimension-x4` → **`onboarding-steps`**(`NumberedSteps`) → `--seed-dimension-x3` → **`onboarding-multi-note`** → `--seed-dimension-x4` → 안심 상자(`permission-note`, `Callout tone=neutral` · 모서리 `--seed-radius-r3` — 기존 그대로).
 | 요소 | 규칙 | 근거 |
 |---|---|---|
@@ -2198,16 +2203,17 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 | 끊어 넣기 | 이동 중 새 밀기 · 단추가 들어오면 지금 움직임을 멈추고 새 입력을 따른다(막지 않는다) | usability:사용자 통제 |
 
 ### 23-6. 홈 — 제목 「기록함」 · 부제 · 빈 홈 구성 (W-03 · O-06)
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 「빈 홈 — 글 요소 순서」 · `empty-steps-line` · `empty-photo-note` · 「접기」 · 「접기 방식」 행은 30-7 이 대신한다. 제목 줄 · 부제 행은 유지.
 | 항목 | 규칙 | 근거 |
 |---|---|---|
 | 제목 줄 | 본문 제목 `screen-title` 은 `Text t8Bold` `--seed-color-fg-neutral` 그대로(내용만 「기록함」). 오른쪽 합계 · 이중 먹선 그대로 | 8 |
 | 부제 `screen-subtitle` | 제목 **바로 아래 왼쪽** `Text t3Regular` `--seed-color-fg-neutral-muted`(정렬 사실 한 줄 · 눌리지 않음). 제목 ↔ 부제 `--seed-dimension-x1`, 부제 ↔ 이중선 `--seed-dimension-x2`. 오른쪽 합계(`t4Bold`)는 제목 첫 줄의 기준선(first baseline)에 맞춘다. 3순위 글이 **홀로 뜻을 나르지 않는다**(제목이 이름) | ui-detail:A |
 | 서는 곳 | 목록 줄이 그려지는 상태 — default · demo-edited · login-nudge · signed-in · logged-out-list · upload-late · policy-notice · error(목록이 남는 저장 막힘). **서지 않는 곳**: needs-check(제목이 「식당 미정」 보기 제목 · 곁에 「전체 보기」) · empty 계열 · logged-out · loading · 전체 실패 오류. **loading 은 글자 없이 같은 높이 자리만 잡는다**(`aria-hidden` · 제목 줄이 default 로 바뀔 때 아래가 밀리지 않게 — 6-7 ⑤) | usability:시스템 상태 |
-| 빈 홈 — 글 요소 순서 | 위에서부터: 제목 「기록함」 → (띠 자리) → **가운데 영역** = 빈 상태 그림 → `empty-title`(`Text t6Bold` 그대로) → **`empty-steps-line`** → **아래 영역** = `empty-photo-note` → 주 버튼 `start-photo-pick`. 옛 본문(`empty-body`)과 고르기 힌트(`pick-hint`)는 서지 않는다(같은 말 되풀이 — 계약). `empty-title` 은 계약의 순서 목록에 이름이 없지만 빠진다는 말도 없어 **유지**로 읽는다(23-13 확인) | usability:인식 |
-| `empty-steps-line` | `Text t4Regular` `--seed-color-fg-neutral-muted` · 가운데 · `keep-all` · 한 줄(키 `common.steps.line-format` 이 이름 셋을 「→」로 이은 한 문장 — 360 에서 한 줄 안, 넘치면 낱말 단위로만 두 줄) · 눌리지 않는다. 그림 ↔ 제목 · 제목 ↔ 이 줄은 기존 빈 상태 짜임(13-12)의 간격 그대로 | 13-12 |
+| 빈 홈 — 글 요소 순서 | 폐기 → 30-7 | first-run |
+| ~~`empty-steps-line`~~ | 폐기(first-run) → `empty-inputs-line` (30-7) | first-run |
 | `empty-photo-note` | 12-7 `pick-hint` 의 자리와 모양을 이어받는다: 주 버튼 **바로 위** `--seed-dimension-x2` · `Text t3Regular` `--seed-color-fg-neutral-muted` · 가운데 · 문장마다 줄(두 문장이면 두 줄) · 상자 · 아이콘 없음 · 눌리지 않는다. 주 버튼(채운 `brandSolid` large)보다 늘 약하다. 온보딩 3쪽 안심 상자(`permission-note`)와 **같은 키 · 같은 취지**지만 홈에서는 상자를 쓰지 않는다(하단 바 높이 보호) | ui-detail:F · H |
-| 접기(밀릴 때만 — pc-79 · 21-3 과 같은 장치) | 판단 기준: **360×800 에서 `start-photo-pick` 아랫면이 첫 화면(≤ 800) 밖일 때만**(닫은 것으로 세지 않음). 순서: ① 빈 상태 그림 — 높이를 `calc(--seed-dimension-x16 × 3.5)` → `calc(--seed-dimension-x16 × 2)` 로 줄이고(`object-fit: contain`) 그래도 밀리면 숨김 ② `empty-steps-line`. **접지 않는 것**: 변경 안내 띠 · 계정 지워짐 한 줄 · `empty-photo-note` · 주 버튼. **첫 실행 빈 기록함**(이 기기 모든 묶음에 기록 0 · 로그인한 적 없음)은 ②를 접지 않는다(① 까지만 — 3단계를 어디서도 못 본 사람일 수 있다). 변경 안내 띠가 서도(`before-effective-empty-skipped`) 띠 + 3단계 줄 + 안내 + 주 버튼이 360×800 첫 화면 안에 함께 든다. logged-out 은 둘 다 두지 않는다 | pc-79 · pc-164 |
-| 접기 방식 | 첫 그림 전 `useLayoutEffect` 로 판단 — 깜빡임 · 모션 없음. 이후 창 크기 변화로 접힐 때만 d4 `exit`(21-4 와 같은 값). 움직임 줄이기: 높이 변화 즉시 · 투명도 d2 | 21-3 · 21-4 · 6-14 |
+| 접기(빈 홈) | 폐기 → 30-7 「높이가 모자랄 때」 | first-run |
+| 접기 방식 | 폐기 → 30-7 | first-run |
 
 ### 23-7. 「식당 미정」 꼬리표 · 흐린 이름 자리 · 「식당 없음」 (W-01 · pc-162)
 기록함 카드(`VisitCard`)의 이름 자리가 **가게 이름처럼 보이지 않는다**(옛 「장소를 못 찾음」이 진짜 상호처럼 굵게 읽혔다 — W-01).
@@ -2292,6 +2298,7 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 - **사용자 확인이 필요한 값(visual-spec `uncataloged` pending)**: ⑥ 이유가 첫 줄에 안 들어가면 그 행만 한 줄 높아지는 것(행 높이 가변) · ① (가) 3쪽 그림 칸 한계 x16×2.
 
 ## 24. qa-ov 「온보딩 시각 리듬」 규칙 (rules-builder 2026-12-05 · G2 2026-12-05T21:43:34 · 계약 screens.json 회차 35~37 · 시안 src/preview/ov-a · ov-b)
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 24-1 ~ 24-6 의 **온보딩 값**(그림 틀 높이 · 본문 두 덩어리 · 2쪽 카드 · 3쪽 묶음 · 단계 행 · 측정 ⓐ~ⓟ)은 30절이 대신한다. 남는 것: 24-3(1쪽 브랜드 줄) · 24-4(윗줄 교체 모션) · 24-9 의 윗줄 시작점(qo-01)과 1쪽 도장 판 · 24-8(scan 전용).
 > 범위: onboarding 세 쪽(permission-denied 제외). **이 절이 23-1 · 23-2 · 23-4 · 23-5 중 겹치는 값을 이긴다.** 새 SEED 토큰 없음 · 브랜드 `--op-…` 는 기존 4-1 토큰만. 값은 시안(`src/preview/ov/ov.css`)에서 360×800 · 390×844 로 재어 확인했다. 2쪽 카드 방식은 사용자가 **A(전체 축소)** 로 골랐다(2026-12-05) — B(위쪽 자르기)는 폐기. 같은 날 사용자 결정 반영: 3쪽 단계 한 줄 행 · 그림 틀 높이 재산정 · 1쪽 사진도 판 안쪽 · 시안 Minor pv-ov-01 ~ 06.
 
 ### 24-1. 세 쪽 공통 골격 (pc-184 · law:제이콥의 법칙 · usability:일반화 가능성)
@@ -2300,10 +2307,10 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 |---|---|---|
 | 맨 윗줄 | 높이 `--seed-dimension-x14`(안쪽 위 `--seed-dimension-x2`) · 오른쪽 「나중에 할게요」 · 왼쪽 1쪽 `onboarding-identity` / 2 · 3쪽 「이전」(23-1 그대로 ghost small · 눌림 `--seed-dimension-x12`). **좌우 시작점 = 화면 좌우 여백선(24-9, qo-01)** — 윗줄 안쪽 가로 여백은 `--seed-dimension-spacing-x-global-gutter`, 두 ghost 버튼은 바깥쪽을 안쪽 여백(`--seed-dimension-x3_5`)만큼 당겨 글자 잉크가 그 선에 선다 | 23-1 · 24-9 |
 | 정의 슬롯 | 높이 `calc(--seed-line-height-t3 + --seed-dimension-x4)`(= 글 한 줄 + R, 360 · 390 모두 34). 윗줄 바로 아래(간격 0 — 윗줄 높이의 아래 여백 `--seed-dimension-x2` 가 곧 간격). 글 `Text t3Regular` `--seed-color-fg-neutral-muted` 한 줄 `nowrap`(본문 `t4` 보다 작다). 1쪽만 채우고 2 · 3쪽은 같은 높이로 비운다 | pc-181 |
-| 그림 틀 높이 | **360×800: `calc(--seed-dimension-x16 × 4 + --seed-dimension-x2)`(264) · 390×844: `calc(--seed-dimension-x16 × 5 + --seed-dimension-x3)`(332)** — 화면 높이 820 이상이면 후자(전환 지점은 미디어 쿼리 하나). 세 쪽 같은 값 · 쪽 내용으로 늘거나 줄지 않는다(옛 208 · 288 에서 3쪽 단계 행이 한 줄이 되어 줄어든 높이만큼 키움). 상한 = 3쪽 안내 상자 아래 끝이 스크롤 없이 쪽 점 위: 실측 360 → 상자 아래 633 / 점 660, 390 → 674 / 704 (점까지 27 · 30 — 옛 기준 20 · 29 이상). 더 키우면 3쪽이 점에 가깝다. 그 밖의 높이(예: 높이 740 이하)는 23-1 안전망(글 영역 스크롤)이 받는다 | 계약 (A) ② |
+| 그림 틀 높이 | 폐기 → 30-1 | first-run |
 | 그림 틀 가로 · 위치 | 가로 = 화면 좌우 여백 안 전폭(`--seed-dimension-spacing-x-global-gutter`). y = 윗줄 56 + 슬롯 34 = 90 — 세 쪽 같음 | 계약 (A) |
 | 제목 | `Text t7Bold` 시작 y = 틀 아래 + R(360: 370 · 390: 438). 한 쪽에서 가장 큰 글 | ui-detail:A |
-| 본문 | 제목 아래 R. 1쪽 본문은 **키 하나 `intro-body`(두 문장)** 다(qo-04, 2026-12-05 — `stamp-explain` 키는 폐기, 3쪽 `permission-note` 와 같은 원리). 글 스타일 `t4Regular` `--seed-color-fg-neutral-muted` 한 가지. **문장 사이 경계는 마침표(`.`)가 맡고 문단 간격을 따로 두지 않는다**(23-2 의 풀이 줄 별도 스타일 · 간격 폐지 유지, 키 끝 마침표 금지 규칙은 문장 사이 마침표에는 해당 없음). 각 문장을 24-5 의 덩어리 규칙으로 낱말 경계에서 글자 수가 가장 비슷한 두 덩어리로 나눠 **문장마다 항상 두 줄 · 합쳐 네 줄**(각 덩어리 `display: block` · `keep-all`): 「다시 간 식당에서 지난번에」 / 「먹은 메뉴를 바로 떠올려요.」 · 「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」 — 줄이 구 가운데서 끊기지 않고(pv-ov-01) 360 · 390 모두 같은 모양이라 390 에서 윗줄만 길어지는 계단이 없다(pv-ov-07). 둘째 줄 끝 마침표 때문에 둘째 줄이 셋째 줄 시작과 한 문장으로 읽히지 않는다 | 계약 (C) |
+| 본문 | 폐기(문장마다 두 덩어리 · 네 줄) → 30-3 | first-run |
 | 하단 줄 | 위 R → 점 줄 → `--seed-dimension-x6`(점 눌림 영역 `x12` 가 버튼과 맞닿지 않게 — 13-6 · 23-5, 유일한 R 예외) → 주 버튼 → `--seed-dimension-x14` 아래 여백. 「나중에 할게요」는 두지 않는다 | pc-180 |
 
 ### 24-2. 그림 틀 — 판 · 모서리 · 쪽별 담는 법
@@ -2311,9 +2318,9 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 |---|---|---|
 | 판 · 모서리 · 안쪽 여백 | 세 쪽 모두 같은 틀: 모서리 `--seed-radius-r4` · 판 면 **`--op-brand-weak`**(따뜻한 연한 브랜드 면 — 기존 차가운 `--seed-color-bg-neutral-weak` 를 대체) · **안쪽 여백 `--seed-dimension-x4` 사방** — 1쪽 사진 · 2쪽 카드 · 3쪽 사진 묶음이 모두 판 가장자리에서 x4 안쪽에 앉는다(판이 액자 테처럼 보임). 안쪽 그림의 모서리는 `--seed-radius-r3` | 계약 (A) · 사용자 결정 2026-12-05 |
 | 1쪽 | 사진을 판 안쪽 x4 상자(너비 = 틀 − x8 · 높이 = 틀 − x8, 360: 294×232 · 390: 324×300)에 `object-fit: cover` · `object-position: center 62%` 로 채워 자른다(모서리 `--seed-radius-r3`). 도장 판(`onb-plate`)은 **사진 상자의** 오른쪽 아래 `--seed-dimension-x4` 안쪽(틀 기준 x8), `SealStamp size=x12 stack=inside`(「번째」가 도장 원 **안** 숫자 아래로 들어가 판이 정사각이 된다 — 24-9) | 사용자 결정 · 계약 (A) ② · 24-9 |
-| 2쪽 (A 전체 축소 · 확정) | 카드 전체를 4:5 로 판 안쪽 가운데 놓는다. 높이 `calc(틀 높이 − --seed-dimension-x8)`(360: 185.6×232 · 390: 240×300 — 틀이 커진 만큼 카드도 큼, pv-ov-04). 글 크기(줄어도 이 아래로 내려가지 않는다 — **최소 글 크기 기준**): 횟수 숫자 `t8Bold` · 「번 갔어요」 `t3Bold` · 식당 이름 `t5Bold`(한 줄) · 메뉴 `t2Regular`(한 줄) · 마지막 방문 · 평가 `t1Medium`. **마지막 방문과 평가는 두 덩어리(`nowrap`)로 항상 두 줄**(「마지막 방문 8월 19일」 / 「평가 좋음」 — 가운뎃점 없음, 날짜가 줄 가운데서 꺾이지 않음, 두 크기에서 같은 모양 · pv-ov-02). 앱 칩 로고 높이 `--seed-dimension-x6`(칩 글자가 카드 글 중 가장 작은 줄보다 작지 않음 · pv-ov-03). 요소 순서 · 사진 · 그림자 `--seed-shadow-s3` 는 실제 카드와 같다. `ShareCard size=mini` 도 같은 처리(마지막 방문 · 평가 두 줄 덩어리 · 칩 로고 x6) | 계약 O-03 · law:멘탈 모델 |
-| 3쪽 | 사진 묶음 전체가 판 안쪽 x4 안(**기울어진 모서리까지**). 사진은 **세로가 긴 3:4**(pv-ov-08): 너비 `w = min(틀 폭 × 0.40, (틀 높이 − --seed-dimension-x8) ÷ 1.45)`(옛 정사각 `× 0.42`), 높이 `w × 4/3`, 양옆 사진 어긋남 `±0.55 w`(옛 `±0.6 s`) · 기울임 ±6° · 테 `--seed-dimension-x1`. 기운 묶음 한쪽 너비 = `0.55 w + 0.567 w` 라 360(w 131) 한쪽 146 ≤ 148 · 390(w 143) 한쪽 160 ≤ 163 — 판 안쪽 x4 안. 체크 판(64×64)은 **오른쪽 사진의 오른쪽 아래 모서리를 기준점**으로 놓는다(24-9 qo-02 · scan 24-8 과 같은 원리 — 틀 기준 x8 폐기: 틀 폭 360 에서 겹침 15.08% 로 12% 초과). 판 중심 = 그 모서리에서 안쪽(왼쪽 · 위)으로 가로 · 세로 각 `--seed-dimension-x4`. 1쪽 도장 판은 틀 기준 x8 그대로(사진 상자 안쪽 x4). scan(`stage=compact`, 틀 높이 160)은 같은 식으로 높이가 한도라 w 88 로 줄어 묶음이 가운데에 더 작게 앉는다(가로 약 197) — 이때 체크 판은 온보딩 값을 쓰지 않고 **24-8 의 scan 전용 값**을 쓴다 | 23-4 · pv-ov-08 |
-| 3쪽 체크 색 | 원 지름 ~~`--seed-dimension-x10`~~ → **`--seed-dimension-x12`**(24-9, 1쪽 도장 원과 같은 크기) · 체크 아이콘 `--seed-dimension-x7` · 면 `--op-brand-weak-pressed` · 테 `--seed-dimension-x0_5` `--op-brand` · 체크 `--op-brand` (1쪽 도장과 짝, 기존 먹색 원 폐지 — **23-1 위계 행 「3쪽 판은 먹색」 · 23-4 체크 원 행은 이 행으로 대체**) | 사용자 의견 |
+| ~~2쪽 공유 카드~~ | 폐기 → 30-4 | first-run |
+| 3쪽 | 폐기 → 30-5 (scan 의 묶음 값은 23-4 · 24-8 그대로) | first-run |
+| 3쪽 체크 색 | 온보딩에서는 폐기. scan.default 의 체크 판 색(면 `--op-brand-weak-pressed` · 테 `--seed-dimension-x0_5` `--op-brand` · 체크 `--op-brand`)만 유지 | first-run |
 | 같은 판이 scan 에도 | `scan.default` 의 `PickedPhotoBundle stage=compact` 도 같은 판 면 · 체크 색을 쓴다(같은 부품). scan 의 `NumberedSteps` 도 24-5 한 줄 행을 같이 쓴다 — scan 도 이름(`common.steps.name-N`)과 설명이 함께 보이므로 설명만 남는 어색함은 없다(확인 결과: 이름 열이 있어 한 줄 행에서 뜻이 유지됨) | 일관성 |
 
 ### 24-3. 1쪽 브랜드 줄 — 위계 (제목이 가장 크다)
@@ -2330,10 +2337,11 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 - 움직임 줄이기: 이동이 없는 투명도뿐이라 같은 d2 를 유지한다(6-14). 앞 쪽 넘김 전환(View Transition)과 겹쳐도 충돌하지 않는다.
 
 ### 24-5. 작은 디테일
+> **[first-run 2026-12-27 폐기 · 대체 → 30절]** 단계 한 줄 행은 scan.default 에만 적용한다. 온보딩에는 단계 목록이 없다.
 | 항목 | 규칙 |
 |---|---|
 | 3쪽 단계 한 줄 행 (`NumberedSteps` 새 모양 · 온보딩 3쪽 · scan 공통) | 한 항목 = **번호 원 + 이름(굵게) + 설명(흐리게)이 같은 줄**. 3열 격자: 번호 원 `--seed-dimension-x6`(그대로) · 이름 칸(세 행 가운데 가장 긴 이름 너비에 맞춰 세 행 같은 너비 — 그래서 설명 시작선이 한 세로선) · 설명 칸(남는 너비). 이름 `Text t4Bold` `--seed-color-fg-neutral` 한 줄 `nowrap` · 줄 높이 `--seed-dimension-x6`(번호 원과 같은 가운데선) · 설명 `Text t3Regular` `--seed-color-fg-neutral-muted`. 간격: 번호 원 ↔ 이름 `--seed-dimension-x3` · 이름 ↔ 설명 `--seed-dimension-x2`(한 쌍으로 읽힘) · 행 사이 `--seed-dimension-x3`. 설명 첫 줄은 이름 줄 가운데선에 맞춘다(`padding-top` = `calc((--seed-dimension-x6 − --seed-line-height-t3) / 2)`). ③ 처럼 두 줄이 되면 **둘째 줄은 설명 시작선에 맞춘다**(이름 아래로 돌아오지 않음). 줄 수: ① ② 한 줄 · ③ 두 줄(허용, 360 · 390 모두 「한 장은 바로,」 / 「여러 장은 나중에 식당을 정해요」). 단계 목록 높이 360 · 390 모두 111(24 + 12 + 24 + 12 + 39). 옛 두 줄 모양(이름 위 · 설명 아래, 항목 44)은 폐지 — 23-4 `NumberedSteps` 행의 글 칸 규칙 대체 |
-| 단계 · 풀이 줄바꿈 | 설명은 쉼표(`,`)로 나뉜 **덩어리를 줄 안에서 끊지 않는다**(`white-space: nowrap` 덩어리, 덩어리 사이만 줄바꿈 자리) + `keep-all` + 균형 줄바꿈. 1쪽 `intro-body` 도 같다(`stamp-explain` 키 폐기 — 24-1) — 마침표 뒤가 문장 경계 · 「-면」 으로 끝나는 말 뒤도 덩어리 경계(「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」). 「여러 / 장이면」 · 「사진 / 위」 같은 구 가운데 꺾임 없음 |
+| 단계 · 풀이 줄바꿈 | 설명은 쉼표(`,`)로 나뉜 **덩어리가 칸에 들어가면 줄 안에서 끊지 않는다**(`inline-block` 덩어리, 덩어리 사이에서 먼저 꺾는다). 덩어리가 칸보다 길면(글씨 1.3배 등) 그 안에서 낱말 경계로 꺾는다(`max-width: 100%` · `nowrap` 금지 — 글이 칸 · 화면 밖으로 잘리지 않는다) + `keep-all` + 균형 줄바꿈. 1쪽 `intro-body` 도 같다(`stamp-explain` 키 폐기 — 24-1) — 마침표 뒤가 문장 경계 · 「-면」 으로 끝나는 말 뒤도 덩어리 경계(「같은 식당에 다시 가면」 / 「사진의 도장 숫자가 하나씩 늘어요」). 「여러 / 장이면」 · 「사진 / 위」 같은 구 가운데 꺾임 없음 |
 | 시작선 정렬 | 틀 왼쪽 면 = 제목 시작 = 번호 원 왼쪽 = 안내 상자 왼쪽 면 = 화면 좌우 여백 선(실측 x 17). 상자 안 글만 안쪽 `padding` 만큼 들어간다 |
 | 안내 상자 | `Callout tone=neutral` 의 면을 `--op-paper-weak`(따뜻한 종이 면)로 · **테두리 없음**(판 `--op-brand-weak` 분홍빛 면과 면 색으로만 구분 — 입력칸처럼 보이는 것을 막음 · pv-ov-06) · 모서리 `--seed-radius-r3` |
 | 단계 목록 ↔ 안내 상자 | 간격 R |
@@ -2985,3 +2993,214 @@ SCR-12 와의 일치(일관성) — 같은 방문의 같은 정보이므로 **�
 - **구현 필요(prototype-builder)**: `Switch` 줄 컴포넌트 한 개(이름 · 설명 · 멈춤 표시 슬롯) · 읽기 줄 · 안내 상자 · 하단 바(26-6 재사용) · `settings.app` 알림 줄 · `VisitCard` 의 도착 강조(`highlight`)와 머묾 상수 한 곳(1500) · `NotificationPreview` 의 `kindLabel` · `variant=passing`. `Switch` 의 `aria-describedby` 에 멈춤 글 연결. 색은 모두 SEED 토큰 — hex · 직접 값 금지.
 - **사용자 확인(visual-spec `uncataloged`, status pending)**: ① 토글 줄 높이 x14 · 토글 켜짐을 먹(tone=neutral)으로 둔 것 ② 「멈춤」 약한 면 배지를 이름 줄 끝에 두는 것 ③ 고지 읽는 줄의 앞 아이콘(pin · lock · gear)과 줄 사이 x5 ④ 범위 한 줄을 하단 바 안 버튼 위에 두는 것 ⑤ 알림 줄 높이 x14 와 「권한 필요」를 약한 면 배지로 하는 것 ⑥ 도착 강조의 머묾 1500ms · 연한 브랜드 면 · 즉시 이동 ⑦ `passing` 에서 도장 줄을 내지 않는 것 ⑧ 고지 화면에 그림이 없는 것(필요하면 그림 제작 배정).
 - **변경 기록**: design-rules.md(29절 신설 · status draft) · seed-map.json(`settings.app` · `place-detail.revisit-arrival` · `revisit-notification.passing` · `notification-settings` 7상태 · `notification-disclosure` 2상태 · `revisit-notification.default/unrated` 에 `kind-label`) · custom-registry.json(`NotificationPreview` · `VisitCard` 변경, 새 Custom 없음) · visual-spec.json(두 화면 신설 + settings · place-detail · revisit-notification 보강). content.json · direction.md · `src/preview/` 는 고치지 않았다(방향 A 확정 유지).
+
+## 30. first-run 「첫 진입 개선」 규칙 (rules-builder 2026-12-27 · G2 2026-12-27T19:08:18 · 계약 screens.json onboarding · home · register-confirm · scan · flows F1 · F26 ~ F28 · 시안 src/preview/fr-a)
+
+> **status draft.** 2안은 2026-12-27 **FRA 「두 재료, 한 장의 기록」** 으로 정해졌다(direction.md · 다른 안은 폐기). 이 절이 12-7 · 14-2(온보딩 두 행) · 23-1 ~ 23-4 · 23-6(빈 홈) · 24 의 겹치는 값을 이긴다.
+
+### 30-0. 폐기 목록 (다시 만들지 않는다)
+`onboarding-share-card` · `ShareCard size=mini` · 2쪽 공유 소개 · 온보딩의 `onboarding-steps` · 온보딩 3쪽의 `PickedPhotoBundle` 과 체크 판 · 한 장/여러 장 설명 · `onboarding.permission-denied` 화면 상태(14-2 2행 그림 포함) · 빈 홈의 `empty-steps-line` 과 그림 접기 순서 · 1쪽 본문 「두 덩어리 · 네 줄」(`TwoLines`). scan.default 의 `PickedPhotoBundle stage=compact` · `NumberedSteps` 와 식당 상세의 `share-card` 는 그대로다.
+
+### 30-1. 온보딩 골격과 글씨 1.3배 (fr-05 · usability:이해가능성 · pyramid-3 · law:제이콥의 법칙)
+위 → 아래: 윗줄 → 정의 슬롯 → **[가운데: 그림 틀 → 제목 → 본문]** → 아래 영역. 윗줄 · 정의 슬롯 · 아래 영역은 `flex: none`, 가운데만 늘고 준다.
+
+| 요소 | 값 | 근거 |
+|---|---|---|
+| 윗줄 | 최소 높이 `--seed-dimension-x14`(글이 커지면 자란다). 시작점 · 교체 모션은 24-3 · 24-4 · 24-9 그대로 | 24 |
+| 정의 슬롯 | 아래 여백 `--seed-dimension-x4`. `t3Regular` muted. `nowrap` · 말줄임을 쓰지 않는다. 세 쪽 같은 높이(1쪽 글을 2 · 3쪽에도 겹쳐 두고 숨김) | fr-05 |
+| 겹쳐 재기 | 그림 · 글 · 정의 슬롯 · **아래 영역**은 세 쪽 것을 같은 격자 칸에 겹쳐 두고(`grid-area: 1 / 1`) 지금 쪽만 보인다(`visibility` · `aria-hidden`). 아래 영역은 **아래로 붙인다**(`align-self: end`). 칸 높이는 3쪽이 정하므로 그림 틀 높이 · 제목 y 는 세 쪽이 같고, 주 버튼 y 만 1 · 2쪽(바닥)과 3쪽(위)이 다르다(30-2) | 계약 · pv-fr-14 |
+| 그림 틀 | 좌우 = 화면 좌우 여백 안 전폭 · `--seed-radius-r4` · 면 `--op-brand-weak`. **남는 높이를 채운다**: `flex: 1 1 calc(--seed-dimension-x16 × 5)` · 상한 `calc(--seed-dimension-x16 × 7)` · 최소 = 세 그림의 내용 최소 높이. 화면 높이 전환 지점은 두지 않는다 | ui-detail:M · pv-fr-14 |
+| 제목 | `t7Bold` · 틀 아래 `--seed-dimension-x4` | ui-detail:A |
+| 본문 | `t4Regular` muted · 제목 아래 `--seed-dimension-x3` · **문장마다 한 줄**(`Sentences`, 좁으면 낱말 경계에서 줄바꿈) | 30-3 |
+| 1.3배에서 넘치지 않는 순서 | ① 그림 틀이 먼저 준다(세 쪽 함께. 2쪽 그림은 재료 칸이 줄고, 칸 속 글은 줄거나 잘리지 않는다) ② 그래도 모자라면 아래 「낮은 화면」 순서 ③ 글 크기 고정 · `maxLines` · 말줄임은 어디에도 쓰지 않는다 | fr-05 |
+| 낮은 화면 | 넘칠 때만 아래 「낮은 화면」을 따른다. 넘치지 않으면 이 표 그대로다 | gx-01 |
+| 시안 실측(참고) | 기본 글씨 틀 높이 390×844 443 · 360×800 399, 제목 y 549 · 505. 1.3배 405.6 · 320.6, 제목 y 517 · 432. 네 조합 모두 세 쪽 같고(1 · 2쪽의 본문과 점 사이 빈 곳은 이 골격의 결과다: 3쪽은 본문 상자와 점 사이가 20(구조 최소)이라 틀을 더 키우면 3쪽 내용이 밀리거나 제목 y 가 쪽마다 달라진다, pv-fr-20) 가운데 스크롤 0 · 문서 가로 넘침 0(`design/03-rules/preview-measure-first-run.json`). 구현 값은 measure 로 다시 잰다. 실제 폰은 미확인 | - |
+
+**낮은 화면 — 제목 · 설명 · 안내를 자르지 않는다 (gx-01 · 갤럭시 실기 2026-12-28 · pyramid-3 · usability:이해가능성):** 실제 폰은 화면 확대 때문에 CSS 338×734(시스템 바 위 24 · 아래 48 안팎 포함)까지 작아진다.
+
+- **들어가는 조건:** 위 표의 골격으로 놓았을 때 세 쪽 중 하나라도 가운데 영역이 넘친다(`scrollHeight − clientHeight` > 1px). 실제로 재서 정하고 화면 크기 · 글씨 배율 · 미디어 쿼리로 정하지 않는다. 첫 그리기 전에 판정한다(30-10 과 같은 방식 · 깜박임 없음). 창 크기 · 글꼴이 바뀔 때만 다시 잰다.
+- **글 자리를 쪽마다 따로 잰다:** 각 쪽의 가운데 영역은 **그 쪽의** 점 줄 윗면(아래 묶음의 위 여백 `--seed-dimension-x3` 은 남긴다)까지다. 1 · 2쪽이 3쪽의 두 버튼 높이에 묶이지 않는다. 버튼 · 점의 자리는 30-2 그대로다(지금과 같다).
+- **그림 틀 높이는 여전히 세 쪽 하나:** 쪽마다 (그 쪽 가운데 영역 − 그 쪽 글 높이)를 재고 **가장 작은 값**을 세 쪽에 쓴다(상한 x16×7). 그래서 그림 틀 y · 높이, 제목 y 는 쪽을 넘겨도 같다. 글 자리는 세 쪽을 겹쳐 재지 않고 각자 잰다.
+- **그림 최소 높이** `calc(--seed-dimension-x16 × 2.5)`. 이 높이 안에서 세 그림이 서야 한다: 1쪽 사진 최소 x16×2 그대로, 3쪽 묶음 최소 `calc(--seed-dimension-x16 × 1.5)`, 2쪽은 30-4 「낮은 화면」. 그림 안 글은 글자 크기를 줄이거나 `scale` 로 줄이지 않고, 줄을 반만 보이게 자르지 않는다(빼려면 통째로).
+- **그래도 모자랄 때 순서(한 단계씩, 들면 멈춘다):** ① 그림 틀을 최소까지(2쪽은 30-4 「낮은 화면」 ①~⑥) ② **틀이 최소보다 낮아지거나, ① 뒤에도 2쪽 그림이 틀에 안 들면** 그림을 빼기 전에 글 위 여백 `--seed-dimension-x4` → `--seed-dimension-x2`, 제목 ↔ 본문 · 안내 `--seed-dimension-x3` → `--seed-dimension-x2` (세 쪽 함께)로 줄여 틀 높이를 다시 재고 2쪽 ①~⑥ 을 다시 맞춘다 ③ 그래도 안 들면 그림 틀을 **세 쪽 모두** 생략(30-10 「그림은 들 때만」 — 반쯤 줄인 그림을 두지 않는다. 그림의 대체 글은 따로 옮기지 않는다) ④ 마지막으로 가운데 영역 세로 스크롤(`overflow-y: auto` · 밀기는 가로 우세일 때만). 제목 · 본문 · 안내 · 버튼 · 로그인 한 줄은 어느 단계에서도 빼거나 `maxLines` · 말줄임을 쓰지 않는다.
+
+- **그림을 모두 뺀 때의 글 자리 (③ 에서만 · fr-r4-02 · ui-detail:M · B):** 글 묶음(제목 → 본문 · 안내)을 가운데 영역의 세로 가운데에 둔다. 단 **제목 y 는 세 쪽 같게** — 위 여백을 쪽마다 따로 정하지 않고 `(그 쪽 가운데 영역 − 그 쪽 글 높이) ÷ 2` 의 **가장 작은 값** 하나를 세 쪽에 똑같이 더한다(0 미만이면 0 · ④ 스크롤이면 0). 점 · 버튼 자리는 30-2 그대로다. 글 크기 · 정렬은 그대로다.
+
+**셈(338×734 · 안전 영역 24 · 48 · 글씨 1.3 · 흉내 실측 `design/04-build/evidence/first-run-low-screen.json` · build-log 2026-12-28):** 가운데 영역 윗면 ≈ 119, 아랫면은 1 · 2쪽 586 · 3쪽 475. 글 묶음 높이(② 적용) 1쪽 ≈ 168 · 3쪽 ≈ 161(안내 상자 세 줄). **쓸 수 있는 틀 ≈ 195**(3쪽이 정함 · ② 를 쓰기 전에는 ≈ 183). 2쪽은 ①~④ 뒤 종이 내용 164 + 종이 위아래 16 + 틀 안쪽 20 = **200 → 안 듦**(≈ 221 이라던 앞 셈은 폐기). ⑤(종이 위아래 16 → 8) 뒤 **192 → 여유 ≈ 3**. 글꼴 · 반올림으로 모자라면 ⑥(틀 안쪽 20 → 12) 뒤 **184 → 여유 ≈ 11**. 1쪽 사진 195 − 32 = 163(최소 128) · 3쪽 묶음 195 − 44 = 151(최소 96). 안내 상자가 한 줄 더 늘면 틀 ≈ 171 이라 2쪽이 안 들어 ③ 과 세로 가운데로 간다. 실제 휴대폰은 미확인.
+
+### 30-2. 아래 영역 · 두 버튼 (ui-detail:F · H · usability:사전방지성 · fr-06 · vis-04)
+| 요소 | 값 |
+|---|---|
+| 여백 | 위 `--seed-dimension-x3` · 아래 `--seed-dimension-x3` + 안전 영역 |
+| 점 줄 | `PageDots` 그대로 · 주 버튼 바로 위(점 줄 아래 `--seed-dimension-x4`) · 버튼과 함께 움직인다 |
+| 주 버튼 | `ActionButton brandSolid large` 전폭 · 모서리 `--seed-radius-r1`. 높이는 고정하지 않는다(글이 크면 자람) |
+| 영수증 버튼 | `ActionButton neutralOutline large` 전폭 · 모서리 r1 · 주 버튼 아래 `--seed-dimension-x2`. **ghost 를 쓰지 않는다**(글자만 있으면 처음 보는 사람이 버튼으로 읽지 못한다). 채우지 않은 약한 모양 |
+| 로그인 한 줄 `receipt-login-hint` | 영수증 버튼 아래 `--seed-dimension-x1`(같은 묶음) · `t3Regular` muted · 가운데 · 두 줄 허용. 로그인 상태면 글을 감춘다(온보딩 3쪽은 주 버튼 y 를 지키려고 그 높이를 비워 두고, 빈 홈은 자리도 없앤다) |
+| 1 · 2쪽 | **보조 자리를 두지 않는다.** 점 + 주 버튼이 바닥에 선다(아래 여백 x3 + 안전 영역). 3쪽만 영수증 버튼 + 안내 줄만큼 주 버튼이 올라간다. 시안 390×844: 1 · 2쪽 주 버튼 y 780 · 3쪽 698(screens.json onboarding 「[하단 자리]」) |
+| 연달아 누름 | 3쪽으로 넘어가 **3쪽의 버튼이 모두 보인 때**(`start-photo-pick` · `start-receipt`)부터 0.3초(`--seed-duration-d6`)를 센다. **그 사이에 시작한 누름(pointerdown · 키 누름)은 늦게 떼도 무시한다** — 떼는 시각이 아니라 누르기 시작한 시각으로 판정한다. 2쪽 「다음」 자리(390 시안 y 780 ~ 832)가 3쪽 「영수증으로 남기기」(758 ~ 810)와 겹치므로, 자리를 옮긴 것만으로는 빠른 두 번 누름을 다 막지 못한다(usability:사전방지성 · llm-inferred) |
+| 화면 아래 여백 예외 | 온보딩 · 빈 홈 하단은 `--seed-dimension-spacing-y-screen-bottom` 대신 `--seed-dimension-x3`(세 겹 묶음이 올라가 그림이 줄지 않게) — visual-spec `uncataloged` |
+| **두 줄이 될 수 있는 큰 버튼** (이 묶음 전폭 버튼 모두: 온보딩 · 빈 홈 · 안내 시트 · register-confirm · 정리 결과의 `large` · `medium`, fr-r1-01 · ui-detail:G) | 글이 한 줄에 안 들면 낱말 경계(`keep-all` · `balance` · 가운데)에서 두 줄이 되고 **높이가 자란다**. 고정 높이 · `nowrap` · 말줄임 · 글 줄이기 금지. 최소 높이 `large` `--seed-dimension-x13` · `medium` `--seed-dimension-x12`, 위아래 안쪽 `--seed-dimension-x2`, 좌우 안쪽 여백은 그대로. 390 · 360 × 글씨 1.0 · 1.3 모두 **글이 테두리 밖으로 나가지 않는다**. 시트의 두 버튼(30-8)은 한쪽이 두 줄이면 둘 다 같은 높이 |
+
+### 30-3. 1쪽 (law:인지 부하 · usability:이해가능성)
+그림: 판 안쪽 `--seed-dimension-x4` 의 음식 사진(`--seed-radius-r3` · cover · center 62%) + 오른쪽 아래 도장 판(24-9 그대로). 사진 최소 높이 `calc(--seed-dimension-x16 × 2)`. 본문은 `intro-body` 두 문장 = 390 기본 글씨에서 두 줄. **도장 속 글자는 그림의 일부라 글자 배율을 타지 않는다**: 도장 판 안에서 `--seed-font-size-t1` · `t4` 와 `--seed-line-height-t1` · `t4` 를 각 `-static` 값으로 되돌린다(pv-fr-15 · 화면 읽기 이름은 그대로 `aria-label`).
+
+### 30-4. 2쪽 `onboarding-inputs` — `JournalSheet variant=inputs` (FRA · law:근접의 법칙 · law:유사의 법칙 · pc-263)
+틀 안 `--seed-dimension-x2_5` 안쪽에 종이 한 장(면 `--seed-color-bg-layer-default` · r3 · `--seed-shadow-s2`), 가운데 1px `--op-line` 로 나눈 두 열(열 안쪽 x3). 두 열은 같은 짜임이고 **재료(+이름) → 화살표 → 머리글 → 칸이 열 가운데 한 축**에 선다. 열의 내용은 세로 가운데에 모은다(pv-fr-03 · 04).
+
+| 순서 | 왼쪽 `onboarding-input-photo` | 오른쪽 `onboarding-input-receipt` |
+|---|---|---|
+| 재료 | 인화 사진(흰 테 x1 · 아래 x3 · -4° · 테이프 `--op-brand-weak-pressed`) | 영수증 종이(찢긴 아래 · 글자 없는 선 · +3° · 같은 테이프) |
+| 재료 칸 | 재료 + 이름이 한 묶음(사이 x2), 아래로 붙여 두 열의 이름 y 를 같게. `flex: 1 1 0` · 최대 `calc(--seed-dimension-x16 × 3)` · 최소 x14 · 크기 컨테이너. 사진 너비 `min(88cqw, 100cqh − x12)`(기울인 바깥 상자가 표 너비 안에 든다, pv-fr-22) | 영수증 너비 `min(80cqw, (100cqh − x12) × 0.79)`(사진과 높이가 비슷하게) |
+| 이름 | `input-photo` `t2Medium` muted · 재료 바로 아래 가운데 | `input-receipt` 같음 |
+| 잇는 화살표 | 세로 선 `--seed-dimension-x0_5` × x3 · `--op-brand` · 위아래 x2 | 같음 |
+| 채운 칸 머리 | `input-photo-result` `t3Bold` **가운데** + 아래 먹선 x0_5 | `input-receipt-result` 같음 |
+| 채운 줄(3) | 후보 2줄 = **빈 동그라미**(x2_5 · 선 1px) + 가상 식당 이름 `t3Regular`, 셋째 줄 날짜 `t3Bold`. 어느 동그라미도 채우지 않는다(정해진 것처럼 읽히지 않게) | 메뉴 · 가격 2줄 `t3Regular` + 합계 `t3Bold`. 이름 왼쪽 · 금액 오른쪽, 모자라면 줄바꿈 |
+| 줄 | 최소 `--seed-dimension-x8` + 위아래 안쪽 `--seed-dimension-x1_5`(배율과 함께 자란다, pv-fr-05) · 아래 1px `--op-line`(**마지막 줄은 선 없음**, pv-fr-21). 줄은 왼쪽 정렬 그대로 | 같음 |
+
+**시안과 다르게 구현한다(pv-fr-26 · 27):** 2쪽의 세로 배치 · 간격은 `src/preview/fr-a` 캡처(위로 처진 그림 · 높이 819 이하 간격 축소)를 베끼지 않고 아래 값을 따른다. 시안의 높이 819 이하 규칙은 폐기한다.
+
+**세로 가운데 (pv-fr-26 · ui-detail:B · M):** 「위 여백」 = 종이 윗면 → 두 재료 바깥 상자(기울임 포함) 중 더 높은 윗면, 「아래 여백」 = 두 열의 마지막 줄 중 더 낮은 아랫면 → 종이 아랫면. **두 값의 차이 ≤ `--seed-dimension-x2`** (390×844 · 360×800 · 글씨 1.0 · 1.3 모두). 재료 칸은 재료 + 이름에 필요한 높이보다 크게 늘리지 않는다(남는 높이를 칸 안 재료 위에 두지 않는다). 남는 높이는 열 묶음(재료 칸 → 마지막 줄)의 위 · 아래로 똑같이 나눈다. 두 열의 재료 칸 높이는 같게 두어 이름 y 가 같다.
+
+**간격 하한 (pv-fr-27 · ui-detail:B · law:근접의 법칙):**
+
+| 자리 | 기본 (390 · 360 공통) | 줄일 때의 하한 |
+|---|---|---|
+| 재료 ↔ 이름표 — **눈에 보이는 간격**(기울인 바깥 상자 아랫면 → 이름 줄 윗면) | ≥ `--seed-dimension-x1_5` (칸 안 간격 x2 에 기울임으로 튀어나온 만큼을 더해 맞춘다) | ≥ `--seed-dimension-x1` |
+| 화살표 위 · 아래 (이름 줄 → 선 → 머리글) | 각 `--seed-dimension-x2` · 선 높이 x3 | 각 ≥ `--seed-dimension-x1_5` · 선 높이 x2_5 |
+
+**줄이는 조건 (셋 다일 때만):** 360×800 급 화면이고, 글씨 배율이 1.0 보다 크고, 기본 간격으로 놓으면 재료 칸 높이가 `calc(--seed-dimension-x16 × 2)` 아래가 될 때. 화면 높이만 보는 조건(`max-height`)으로 걸지 않는다. **기본 글씨에서는 줄이지 않는다.** 줄여도 모자라면 간격은 하한에 두고 재료를 줄인다(칸 최소 x14), 그다음은 30-1 의 순서다. 줄 수 · 줄 안쪽 여백 · 글 크기는 그대로다.
+
+**낮은 화면 (gx-01 · 30-1 「낮은 화면」에 들어갔고 그림 틀이 위의 배치보다 낮을 때):** 위 「줄이는 조건」의 화면 급 · 배율과 상관없이, 들지 않는 만큼만 차례로 뺀다. ① 간격 하한(위 표) ② 재료 그림(인화 · 영수증)과 재료 칸 — **재료 칸이 x14 를 못 채울 때**. 이름(`input-photo` · `input-receipt`)은 두 열의 첫 줄로 남는다(무엇에서 무엇이 나오는지의 뜻) ③ 화살표(이름 ↔ 머리글 `--seed-dimension-x1`) ④ 셋째 줄(날짜 · 합계)을 두 열 함께. 줄 안쪽 여백은 x1_5 → x1 까지 ⑤ **종이 위아래 안쪽 여백**(두 열 묶음의 위 · 아래) `--seed-dimension-x2` → `--seed-dimension-x1` ⑥ **그림 틀 위아래 안쪽**(2쪽 틀 ↔ 종이) `--seed-dimension-x2_5` → `--seed-dimension-x1_5`(좌우는 그대로). ⑤ · ⑥ 은 ①~④ 로 모자랄 때만 한 단계씩이며, 30-1 ② 뒤 다시 맞출 때도 여기까지 쓴다. 글자 크기는 그대로이고 이름 · 머리글 · 후보 2줄 · 메뉴 2줄은 늘 온전히 보인다(반쪽 줄 0). ①~⑥ 으로도 안 들면 30-1 순서 ② 부터. `intro-visual-alt` 는 그대로다. 30-4 「세로 가운데」의 위 여백 · 아래 여백 정의는 재료를 뺀 때 종이 윗면 → 이름 줄 윗면으로 읽는다.
+
+그림은 `role="img"` + `intro-visual-alt` 이고 누를 수 없다(버튼 모양 금지). 사진 열에서 메뉴가 나오는 선 · 화살표를 긋지 않는다. 샘플 값은 가상이며 `common.onboarding-sample.*` 키를 읽는다(코드에 직접 쓰지 않는다).
+
+### 30-5. 3쪽 — `JournalSheet variant=blank` (FRA · pv-fr-01 · 02 · 07)
+같은 종이 한 장에 **시작 재료 둘을 나란히**, 서로 가리지 않게 놓는다. 종이 안(안쪽 x3)에 가로:세로 0.82 의 묶음을 `min(100cqw, 82cqh)` 로 맞춰 가운데에 둔다(네 화면 조합에서 함께 커지고 준다).
+
+| 요소 | 값(묶음 너비 기준 비율) |
+|---|---|
+| 사진 묶음(크게) | 인화 셋, 각 너비 55%, 위에서 아래로 어긋나게: 만두 left 3% · top 2% · -6° / 떡볶이 left 8% · top 25% · +5° / 곰탕(맨 앞 · 테이프) left 3% · top 49% · -3° |
+| 영수증(작게) | 너비 29% · right 2% · top 34% · +3° · 테이프. 사진과 겹치지 않는다 |
+
+빈 줄 · 빈 도장 자리는 **두지 않는다**(뜻이 보이지 않는다). 제목 아래 `permission-note` 하나(`Callout tone=neutral` · 면 `--op-paper-weak` · r3 · 문장마다 줄). 체크 표시는 두지 않는다.
+
+### 30-6. 모션 (6절 기존 토큰 · 새 시간 단계 없음)
+2쪽이 처음 보일 때 한 번: 화살표가 `--seed-duration-d4`(지연 d6) → 채운 칸 두 열이 `--seed-duration-d6`(지연 d6 + d4). 투명도 + 위에서 x1, 이징 `--seed-timing-function-enter`. 사진 · 영수증 · 버튼은 움직이지 않고 입력을 막지 않는다. `prefers-reduced-motion: reduce` 면 연출 없이 끝 모양.
+
+### 30-7. 빈 홈 (home.empty · policy-notice-empty · fr-01 · pyramid-3 · ui-detail:F)
+| 위 → 아래 | 값 |
+|---|---|
+| 머리 · 제목 줄 | 27-1 · 23-6 그대로 |
+| 그림 `empty-art` = `JournalSheet variant=first` | 종이 카드 최대 너비 `calc(--seed-dimension-x16 × 4.5)` · 1px `--op-line` · r3 · s2. 인화 1(x16×1.5) + 영수증 1(x16×1.25) 나란히. 빈 줄 · 도장 자리 없음(pv-fr-07) · 글자 없음 · `aria-hidden` |
+| 제목 | `empty-title` `t6Bold` 가운데 · 그림 아래 x6 |
+| 입력 안내 | `empty-inputs-line` `t4Regular` muted 가운데 · 제목 아래 x2 |
+| 하단 바(`bottom-bar`) | `empty-photo-note`(`t3Regular` muted · 가운데 · 문장마다 줄) → x2 → `start-photo-pick` → x2 → `start-receipt` + x1 + `receipt-login-hint` (모양 30-2) |
+| 높이가 모자랄 때 — **그림은 들 때만** (gx-02 · 30-10 `empty-recent` 와 같은 문법) | 그림을 둔 짜임이 첫 화면에 다 들면 그대로, 넘치면 **`empty-art` 만 통째로 생략**한다(줄여서 두지 않는다). 「다 든다」 = 본문 스크롤 영역 `scrollHeight − clientHeight` ≤ 1px, 곧 `empty-inputs-line` 아랫면이 하단 바 윗면 위(겹침 · 흐림 0). 실제로 재서 정하고(배율 값 · 화면 이름 · 미디어 쿼리 금지), 첫 그리기 전에 판정하며, 글꼴을 기다리는 동안은 자리를 둔 채 `visibility: hidden`. 한 번 생략하면 같은 방문 중에 다시 켜지 않는다(창 크기 · 띠 상태가 바뀐 때만 다시 잰다). 띠가 선 상태 · policy-notice-empty 도 같다. 그림을 빼고도 넘치면 ① 본문 위아래 · 묶음 사이를 `--seed-dimension-x3` 까지 ② 본문 스크롤(하단 바 고정). 글 · 버튼은 줄이거나 숨기지 않는다 |
+| logged-out · 띠가 선 상태 | 23-6 의 띠 자리 · 큰 안내 규칙 그대로. logged-out 에는 `start-receipt` 를 두지 않는다(계약이 정한 상태만) |
+
+### 30-8. 위치 안내 시트 `photo-location-sheet` (F27 · ux-01 · usability:사용자 주도권)
+| 요소 | 값 |
+|---|---|
+| 틀 | `BottomSheet`(Root · Positioner · Backdrop · Content · Header · Title · Body · Footer). 최대 높이 92dvh. 핸들 · 닫기 X 는 두지 않고 뒤로 · 바깥 누름 = 고르기 그만 |
+| 제목 | `common.photo-location-sheet.title` (SEED Title 그대로) |
+| 본문 | `body-location` → `body-picked` 각 `t4Regular` · 문장마다 줄 · 문단 사이 x3 |
+| 줄바꿈 (pv-fr-16 · 17 · 문구 값은 그대로) | 낱말 경계(`keep-all`). 제목은 `text-wrap: balance`(1.3배 = 「사진 속 위치로 / 식당을 찾아요」). 본문 · 셋째 문장은 의미 덩어리를 `inline-block` 으로 묶어 그 사이에서 먼저 꺾는다: 쉼표 뒤 · 「-아도」 뒤 · 「휴대폰이」 뒤 |
+| 셋째 문장 `body-optional` | `t4Bold` · 위 1px `--op-line` + 안쪽 x3. **버튼 바로 위**(본문의 마지막) |
+| 두 버튼 | Footer 에 세로로 x2: `continue`(`brandSolid large`) · `skip`(`neutralOutline large`). **너비 · 높이 같음**. 작은 글씨 · 링크 모양 금지 |
+| 1.3배 | Body 만 세로 스크롤, 두 버튼은 늘 보인다 |
+| 결과 화면에서 열 때 | 둘째 버튼 글만 `later` |
+
+**위치 고지 줄의 「자세히」 자리 (`location-send-notice` · 줄형 · 상자형 · 23-10 보완 · usability:이해가능성):** 지금처럼 요약 오른쪽에 나란히 둔다. **나란히 둔 상태에서 「먹었지」와 「서버에」가 다른 줄로 갈릴 때만** 「자세히」를 요약 **아래 오른쪽 끝**으로 내리고 요약이 전체 폭을 쓴다. 내린 토글 줄은 상자 높이를 `t3` 한 줄만 차지하고 눌림 영역 x12 는 안쪽 여백 · 음수 여백으로 채운다(13-6 · 펼침 칸은 토글 줄 아래). 전체 폭에서도 갈리지 않게 「먹었지 서버에」는 한 덩어리(줄바꿈 금지)로 둔다. 실제 줄을 재서 정하고 첫 그리기 전에 판정한다. 기본 글씨 390 · 360 은 갈리지 않으므로 지금 모습 그대로다. 문구 값은 바꾸지 않는다.
+
+**「자세히」 화살표 (fr-r4-04 · ui-detail:D · `PrivacyNote` 모든 모양):** 화살표의 세로 중심 = 「자세히」 글자 줄의 세로 중심(±1, 나란히 · 아래 내림 모두). 크기는 글씨 배율을 따라 커진다 — 가로 · 세로 `calc(var(--seed-line-height-t3) - var(--seed-dimension-x0_5))`(기본 글씨 16 = 지금 크기 · 1.3배 ≈ 21). 고정 `--seed-dimension-x4` 를 쓰지 않는다.
+
+### 30-9. 머리 아랫줄의 큰 글씨 (27-1 「360 넘침 사다리」 보완)
+넘침 판정은 화면 너비가 아니라 **실제로 넘치는지**로 한다. 글씨 배율 때문에 `head-button-row` 가 화면 밖으로 나가면 사다리의 짧은 말(`nearby-entry-short`)을 쓴다. 줄바꿈 · 가로 스크롤은 하지 않는다(제목 줄과 겹친다).
+
+### 30-10. register-confirm — 위치 안 읽음 · 읽기 실패 (F27 · F28 · usability:정확성 · 오류회복성)
+| 상태 | 구성 |
+|---|---|
+| `photo-location-off` | `empty` 와 같은 짜임: 상단 바 → 올린 사진 인화(`PhotoSlot`) → 안내 `photo-location-note`(`empty-title` `t5Bold` + `empty-body` `t4Regular` muted, 가운데) → 하단 바: `search-place`(brandSolid large) + `repick-with-location`(neutralOutline large). 위치 없음 그림은 생략한다(원인을 그림으로 단정하지 않는다) |
+| 〃 `blocked` | 둘째 버튼이 `open-location-settings`(neutralOutline). `blocked-note`(`t3Regular` muted)를 하단 바 버튼 위 x2 |
+| 〃 허용하고 돌아옴 `location-allowed` (F27 「허용을 다시 읽기」 · fr-r1-04) | `empty-title` 은 그대로 두고, `empty-body` 와 `blocked-note` **자리에** `location-allowed-note` 하나(`empty-body` 모양: `t4Regular` muted · 가운데). 하단 바 `blocked-note` 는 없다. 둘째 버튼 자리(`open-location-settings` · 처음의 `repick-with-location`)는 `repick-with-location`(글 키 `repick-after-allow` 「사진 다시 고르기」 · neutralOutline large · 시트 없음)이 된다. 주 `search-place` 는 그대로 — 버튼 위계는 바뀌지 않는다. 새 상태가 아니다 |
+| `empty-recent` 기본 갈래(위치 안 읽음 아님) — **그림은 들 때만** (fr-r3-01 · usability:이해가능성 · 정확성) | 그림(`no-location`, compact — 18-3 ⑩)을 둔 짜임이 **첫 화면에 다 들면 그대로 두고, 넘치면 그림만 생략**한다(위치 안 읽음 갈래와 같은 처리). 「다 든다」 = 고지를 접은 상태에서 본문 스크롤 영역의 `scrollHeight − clientHeight` ≤ 1px(반올림 여유), 곧 **고지 아랫면 + `--seed-dimension-x3` ≤ 하단 바 윗면**. 글씨 배율 값 · 화면 크기 이름 · 미디어 쿼리로 정하지 않고 그림을 둔 채 실제로 재서 정한다. **깜박임 없음**: 첫 그리기 전(레이아웃 단계)에 판정하고, 글꼴처럼 높이가 늦게 정해지는 것이 있으면 그때까지 그림은 자리를 둔 채 보이지 않는다(`visibility: hidden`). 한 번 생략한 그림은 같은 방문 중에 다시 켜지 않는다(창 크기가 바뀐 때만 다시 잰다). 「자세히」를 펼쳐 넘치는 것은 판정에 넣지 않는다(누른 자리 위 내용이 사라지지 않게 — 펼친 뒤는 본문 스크롤). 고지 문장 · 제목 · 본문 · 버튼(최소 `--seed-dimension-x12`) · 글 크기는 줄이거나 숨기지 않는다. **그림을 빼고도 넘치면** 아래 「첫 화면 맞춤 순서」 ② 부터 |
+| `empty-recent` + 허용 안 함 | 제목 · 본문을 `empty-title-location-off` · `empty-body-location-off` 로. 하단: `use-current-location`(주) → `search-place`(neutralOutline) → `repick-with-location`(ghost medium · 눌림 x12). 위치 전송 고지는 지금 자리 그대로. **위치 없음 그림은 생략한다**(fr-r1-12 · 360×800 에서 고지가 하단 바에 가린다) |
+| 〃 허용하고 돌아옴 `photo-location-off-allowed` | 제목 `empty-title-location-off` 는 그대로, 본문 `empty-body-location-off` **자리에** `location-allowed-note`(`blocked-note` 는 없다). `use-current-location`(주) · `search-place` 그대로, 셋째는 `repick-with-location`(글 키 `repick-after-allow` 「사진 다시 고르기」 · ghost medium · `open-location-settings` 였어도 이것으로 바뀐다). 그림은 계속 생략 |
+| `photo-location-off` · `empty-recent`(위치 안 읽음)에서 다시 고른 사진을 모두 못 읽음 `repick-failed-again` (pc-275) | 화면과 먼저 사진은 그대로. 본문 안내 글(`empty-body` · `location-allowed-note`) 아래 x4 에 `repick-failed-again-note`(`Callout tone=neutral` · `role=status`) 하나. 하단 바 버튼 · `blocked-note` · 위계는 그대로 |
+| `read-failed` | 상단 바 → 사진 자리에 25-2 `no-photo-tile`(x16, 인화를 그리지 않는다) → `read-failed-note` `t5Bold` → `read-failed-kept-note` `t4Regular` muted → 파일 줄(아래 「파일 줄」) → 하단 바: `reread-photo`(brandSolid large) + `repick-photo`(neutralOutline large) |
+| 〃 파일 줄 (fr-r1-09 · ui-detail:D) | 화면의 다른 요소처럼 **가운데 정렬**(`text-align: center`) · 테두리 상자 없음 · `failed-item` `t3Regular` tnum · 긴 이름은 줄바꿈(말줄임 금지). **한 장을 골랐을 때**: `failed-item-name`(파일 이름만 · 순서 문장 없음) · 안심 문장 아래 `--seed-dimension-x4` · 구분선 없음 · 이름을 모르면 줄 자체를 두지 않는다. **두 장 이상**: 안심 문장 아래 `--seed-dimension-x6` · 지금 문장(순서 · 이름) · 줄 최소 x10 · 줄 사이에만 1px `--seed-color-stroke-neutral-muted` · 셋까지 + `failed-more`(같이 가운데). 판정은 **고른 장수**다. **다시 고르기에서 새로 못 읽은 사진**도 `failed-item-name`(이름만)이고, 이름을 모르면 목록 · 장수에 넣지 않고 `repick-failed-again-note` 한 줄로만 알린다. **이름 없는 줄은 두지 않는다**(pc-276). 정리 결과 상자 안 파일 줄은 왼쪽 정렬 그대로(이름 규칙은 같다) |
+| 〃 읽는 중 | `reread-photo` 에 `loading` + `reread-loading` · 두 번 눌리지 않음 |
+| 〃 `reread-failed-again` | `read-failed-again-note`(`Callout tone=neutral`)를 파일 줄 아래 x4. 주 버튼이 `repick-photo`(brandSolid), `reread-photo` 없음 |
+| 〃 `repick-failed-again` (pc-279) | `repick-failed-again-note`(`Callout tone=neutral` · `role=status`)를 `read-failed-again-note` 와 같은 자리(파일 줄 아래 x4)에. 주 버튼 `repick-photo`(brandSolid), `reread-photo` 없음. 두 실패 줄은 함께 두지 않고 마지막 시도의 것 하나만 |
+
+**첫 화면 맞춤 순서 (`empty-recent` 모든 갈래 — 「더 묻지 않음」의 `blocked-note` 가 서는 갈래 포함 · `no-candidates` · usability:이해가능성 · 사용자 주도권):** 실제로 재서 넘칠 때만, 한 단계씩, 들면 멈춘다. 첫 그리기 전에 판정하고(위 「그림은 들 때만」과 같은 방식 · 배율 값 · 화면 이름 · 미디어 쿼리 금지), 「자세히」 펼침은 판정에 넣지 않는다.
+
+| 순서 | 줄이는 것 |
+|---|---|
+| ① | 위치 없음 그림 생략(이미 없는 갈래는 건너뜀) |
+| ② | 간격 `--seed-dimension-x3` → `--seed-dimension-x2`(사진 괘선 칸 위아래 · 원장 칸 위 · 본문 묶음 위아래 · 고지 바깥 위아래), 제목 ↔ 본문 `--seed-dimension-x2` → `--seed-dimension-x1`. 고지 상자 안쪽 여백은 그대로 |
+| ③ | 올린 사진 인화의 **사진 높이만** 모자란 만큼 줄인다(폭 그대로 · cover 가운데 자르기 · 최소 `calc(--seed-dimension-x16 × 2)`) |
+| ④ | 올린 사진 칸(괘선 칸 + 인화)을 통째로 생략. 일시 · 장소 원장 칸은 남긴다 |
+| ⑤ | 본문 스크롤(하단 바 고정) |
+
+- **불러오는 동안의 사진 칸 (fr-r4-03 · ui-detail:C):** 사진에 위치가 없어 결과가 위치 없는 갈래(`empty-recent` 등)인 때는 불러오는 동안에도 같은 맞춤을 거친다 — 결과 짜임(고지 · 글 · 하단 바)을 보이지 않게 놓고 재거나 같은 값으로 셈해, 인화가 **처음 보이는 프레임부터 결과의 높이(③) 또는 생략(④)** 이다. 원래 크기로 먼저 보였다가 줄거나 사라지지 않고, 판정 전에는 사진 칸을 `visibility: hidden` 으로 둔다. 결과로 바뀔 때 사진 칸 · 원장의 y · 높이는 같다(±1). 위치가 있는 사진의 불러오기(`default` 는 맞춤이 없다)는 지금 모습 그대로다.
+- **다 보여야 하는 것:** `empty-recent` = 위치 고지 아랫면, `no-candidates` = 제목 · 본문 아랫면(위치 고지는 지금 자리인 위쪽)이 하단 바 윗면 − `--seed-dimension-x2` 위.
+- 어느 단계에서도 고지 · `blocked-note` · 제목 · 본문 글을 줄이거나 숨기지 않고, 버튼 최소 `--seed-dimension-x12` 와 하단 바 구성 · 위계를 그대로 둔다.
+- **셈(어림 · 실측 근거는 build-log 2026-12-28):** `blocked` 1.3배는 390 · 360 에서 고지가 61~64px 가린다. ② 로 약 20~28, ③ 으로 약 70 이 나와 ③ 에서 든다. 338×734(안전 영역 24 · 48)는 1.3배에서 ④ 까지 갈 것으로 보고, 1.15 는 ③ ~ ④. 구현 뒤 measure 로 확인한다. ④ 로도 안 들면 ⑤ 이고 측정값을 보고에 남긴다.
+
+**셈(fr-r3-01 · 360×800 · 글씨 1.3 · 루트 130% 흉내 — 재어 확인한 값이 아니라 `fr-r3-02` 1.0 측정에서 줄 높이를 1.3배로 셈한 것).** 하단 바 윗면 663(두 버튼 52 · 48 은 1.3 에서도 같다) · 원장 아랫면 약 362 → 쓸 수 있는 높이 663 − x3 − 362 ≈ 289. 그림을 뺀 필요 높이 = x3 12 + 제목 28.6 + x2 8 + 본문 두 줄 49.4 + x3 12 + 고지 약 98(세 줄 × 23.4 + 상자 안쪽) ≈ **208 — 약 80 남는다(든다)**. 그림(120 + x4 16)을 두면 ≈ 344 로 약 55 모자란다(지적과 같다). 390×844 · 1.3 도 같은 셈으로 그림 없이 약 85 남고, 두면 약 50 모자란다. 그래서 요구 네 조합에서는 위 ① · ② 간격 줄이기가 걸리지 않는다. 360×800 · 1.0 은 그림을 둔 채 남는 높이가 거의 0 이라 1px 여유를 둔다. 실제 폰은 미확인.
+
+### 30-11. 정리 결과 — 빠진 사진 · 위치 안내 (pc-262 · pc-269 · pc-270)
+순서(없으면 당겨 올림):
+- `done-read-partial` (fr-r1-02 · F28): 결과 제목 → ① 빠진 사진 묶음(제목 바로 아래) → **카드 목록**(「모두 보기」 포함) → ② `first-save-note` → ③ 위치 안내 → 하단 `go-home`. ① 과 카드 목록 사이는 `--seed-dimension-x6`(fr-r1-12 — 다른 결과 상태의 `--seed-dimension-x12` 로 되돌리지 않는다), ② · ③ 위 간격은 각 `--seed-dimension-x4`.
+- 그 밖의 결과 상태: 결과 제목 → ② → ③ → 카드 목록 → 하단 `go-home`(지금 그대로).
+
+| 요소 | 값 |
+|---|---|
+| `done-read-partial` 그림 | 두지 않는다(첫 화면 확보) |
+| `done-all-unmatched` 설명 줄 | 위치 안내 상자가 서면(허용 · 제한 뒤 포함) `unmatched-explain` 대신 `unmatched-explain-location-off`. 모양 · 자리는 그대로 |
+| 다시 읽기 · 다시 고르기 뒤 **식당을 찾는 동안** (fr-r3-04 · usability:변화제시성 · 정확성) | 사진 · 위치가 저장되면 사진 수 · 방문 수 · 카드 · 빠진 사진 묶음을 바로 갱신한다. 찾는 중인 방문을 「찾지 못했다」 · 「식당 미정」이라고 확정해 말하지 않는다: 그 카드는 이름 자리에 SEED `Skeleton`(이름 한 줄 높이 · `aria-busy`)을 두고 「식당 미정」 꼬리표를 달지 않는다(6-6 — d4 안에 끝나면 뼈대 없이, 한 번 보이면 d6 이상). `done-all-unmatched` 설명 줄은 그동안 `unmatched-explain-location-off`(「아직」 미정 — 위치 상자가 없어도 쓴다), `needs-check-line` 의 n 에는 찾는 중인 방문을 넣지 않는다. 조회가 끝나면 카드와 그 두 줄만 갱신한다(실패 · 기준 미달은 지금의 식당 미정 카드). **새 문구 · 새 상태 · 새 부품 없음** |
+| ① 빠진 사진 묶음 | 상자 하나(1px `--op-line` · r3 · 안쪽 x3): `scan-read-failed-note` `t4Bold` → `read-failed-kept-note` `t3Regular` muted → 요약 한 줄 `failed-summary` + `read-failed-list-toggle`(ghost small · 눌림 x12, 펼치면 셋 + `failed-more`) → `reread-failed`(neutralOutline medium 전폭) → x1 → `repick-failed`(ghost medium 전폭) → `scan-duplicate-note` `t3Regular` muted |
+| 〃 다시 읽기 실패 뒤 | `read-failed-again-note` 를 상자 안에, `reread-failed` 를 빼고 `repick-failed` 를 neutralOutline 로 |
+| 〃 다시 고른 사진도 못 읽음 `repick-failed-again` (pc-276 · pc-279) | 상자 안 `read-failed-again-note` 와 같은 자리에 `repick-failed-again-note`(`t3Regular` · `role=status` · 두 줄은 함께 두지 않음), `reread-failed` 를 빼고 `repick-failed` 를 neutralOutline 로 |
+| ③ 위치 안내 | `Callout tone=neutral`(면 `--op-paper-weak` · r3): `scan-location-note` → `allow-photo-location`(neutralOutline medium). 안 물어보게 됨 = `open-location-settings`. **허용 · 제한 뒤**(앱 안 창이든 휴대폰 설정에서 돌아왔든) 상자에는 **안내 글 하나만** 둔다(2~3문장 · 여러 줄 가능): `scan-location-allowed-note` 또는 `scan-location-limited-note`(`t3Regular` muted · 같은 상자. 휴대폰 설정에서 제한된 접근으로 바꾸고 돌아온 때는 allowed, limited 는 앱 안 창에서 답했을 때만 · pc-278). `scan-location-note` 문장(「허용하면 …」)과 버튼(`allow-photo-location` · `open-location-settings`)은 두지 않는다(fr-r1-06 · usability:변화제시성) |
+| 주 행동 | 하단 `go-home` 하나만 채운 버튼. 상자 안 버튼은 모두 그보다 약하다 |
+
+### 30-13. 하단 바가 없는 화면의 아래 안전 영역 (gx-05 · 앱 공통 · pyramid-3 · usability:이해가능성)
+앞 절의 안전 영역 규칙은 끝 여백(`--seed-safe-area-bottom`)뿐이라 스크롤 중인 내용이 3버튼 내비게이션 뒤로 비친다. 한 줄을 더한다: **하단 바가 없거나 숨은(28절) 화면은 화면 틀 바닥에 높이 `--seed-safe-area-bottom` 의 불투명한 바탕색 띠(그 화면 바탕과 같은 색 — 기본 `--seed-color-bg-layer-default`)를 두어, 그 아래로 지나가는 글 · 버튼이 보이지도 눌리지도 않게 한다.** 띠는 틀 폭이고 장식(`aria-hidden`)이며, 내용의 끝 안쪽 여백은 안전 영역 이상을 그대로 둔다. 안전 영역이 0 인 브라우저에서는 높이 0 이라 모습이 같다. 하단 바가 있는 화면 · 시트 · 다이얼로그는 지금 그대로다. 28절의 「숨은 상태에서 화면 아래끝까지 목록」은 띠 높이만큼만 가려진다.
+
+### 30-15. 앱 전체 오류 화면 · 사진 없이 열린 `register-confirm` (fr-r4-01 · pyramid-2 · usability:오류회복성)
+**사진 없이 열림:** 고른 사진(메모리)도 방문 번호도 없이 `register-confirm` 이 열리면(새로고침 · 바깥에 다녀와 뒤로 · 주소 직접 · `?mode=` 만) **화면을 그리기 전에 홈으로 바꿔 보낸다**(이력 `replace` · 기록이 없으면 빈 홈 · 안내 · 토스트 없음). 개발 서버의 `?state=` 픽스처처럼 보여 줄 사진이 있는 길은 그대로다.
+
+**앱 전체 오류 화면** — 앱 전체를 감싸, 그리다 멈춘 어떤 화면에서도 빈 화면 대신 선다. 새 Custom 없이 SEED `VStack` · `Text` · `ActionButton` 과 화면 틀 · 하단 바로 짠다(SEED 에 결과 화면 부품이 없다). 멈춘 화면의 상태 · 데이터 · 라우터에 기대지 않는다.
+
+| 요소 | 값 |
+|---|---|
+| 틀 | 높이 `100dvh` · 바탕 `--seed-color-bg-layer-default` · 상단 바 · 그림 · 아이콘 없음. 위 `--seed-safe-area-top` |
+| 본문 | 남는 높이 · 좌우 `--seed-dimension-spacing-x-global-gutter` · 위아래 `--seed-dimension-x6` · 묶음은 세로 · 가로 가운데(넘치면 위부터 스크롤, 윗부분이 잘리지 않게) · `role="alert"` |
+| 제목 | `common.app-error.title` · `t5Bold` `--seed-color-fg-neutral` · 가운데 |
+| 설명 | `common.app-error.description` · 제목 아래 x2 · `t4Regular` `--seed-color-fg-neutral-muted` · 가운데 · 문장마다 줄 |
+| 버튼(하나) | 하단 바(`bottom-bar` · 아래 `--seed-safe-area-bottom` 포함) · `common.app-error.home-button` · `ActionButton brandSolid large` 전폭 · 30-2 의 두 줄 버튼 규칙 |
+| 동작 | 홈 주소(`/home`)를 **문서째 새로 연다**(`location.replace` — 앱 안 이동이 아니다, 뒤로 가도 멈춘 화면으로 안 돌아간다). **기록 · 저장소를 지우거나 초기화하지 않는다** |
+| 글씨 | 글 크기 고정 · `maxLines` · 말줄임 없음. 기술 오류 문장(`Invalid time value` 등)은 보이지 않는다 |
+
+### 30-12. 확인(measure) 항목 (구현 뒤 `design/04-build/evidence/` · 390×844 · 360×800 · 글씨 1.0 · 1.3 + 낮은 화면 338×734 · 안전 영역 위 24 · 아래 48 · 글씨 1.0 · 1.15 · 1.3)
+ⓐ 온보딩 세 쪽 그림 틀 y · 높이, 제목 y 가 같고(±1) 1 · 2쪽 주 버튼 y 가 같으며 주 버튼 아래 여백 = x3 + 안전 영역(3쪽은 영수증 묶음 위) ⓑ 잘린 글 0 · 그림(`role="img"`) 안 글자와 이름표가 종이 밖으로 나가거나 잘리지 않음(가운데 영역 `scrollHeight − clientHeight` = 0 을 목표, 스크롤이 생기면 끝까지 닿는다) · 문서 가로 넘침 0 ⓒ 2쪽 두 열 너비 같음 · 열마다 화살표 · 머리글 중심 x 같음 · 두 이름 y 같음 · 동그라미 채움 0 · 금액이 열 밖으로 안 나감 ⓓ 사진 · 영수증 버튼 높이 ≥ x12 · 너비 같음 · 로그인 한 줄이 영수증 버튼 아래 x1 ⓔ 안내 시트 두 버튼 너비 · 높이 같음, 1.3배에서 둘 다 화면 안 · 줄바꿈 자리(30-8) ⓕ 빈 홈 첫 화면 안에 `start-photo-pick` · `start-receipt` · `receipt-login-hint` · 맨 위에서 머리 아랫선 없음(1.3배 포함) ⓖ `done-read-partial` 360×800(픽스처 `crowded`, 기본 픽스처만으로 판정하지 않는다) 첫 화면에 결과 제목 · 빠진 장수와 안심 문장 · 첫 보조 버튼 · 카드 1줄 · 주 버튼, 순서 ① → 카드 목록 → ② → ③, ① 과 목록 사이 x6 ⓗ 머리 아랫줄 가로 넘침 0 ⓘ 실제 폰(글씨 1.3배)은 별도 확인 — 흉내는 SEED 글자 배율 변수라 다를 수 있다. ⓙ 3쪽 그림의 영수증이 사진과 겹치지 않고 좌우 여백이 같다(±4) ⓚ 2쪽 종이의 위 여백과 아래 여백 차이 ≤ x2(정의 30-4 · 네 조합) ⓛ 2쪽 재료↔이름 보이는 간격 ≥ x1_5, 화살표 위 · 아래 = x2(네 조합, 단 360×800 1.3배에서 줄이는 조건이 걸리면 ≥ x1 · ≥ x1_5) · 기본 글씨에서 390 과 360 의 화살표 간격 · 선 높이가 같다 ⓜ 이 묶음의 전폭 `large` · `medium` 버튼 모두(`photo-location-off` · `empty-recent` · `read-failed` · 정리 결과 · 시트 · 온보딩 · 빈 홈, 390 · 360 × 1.0 · 1.3): 글 상자가 버튼 테두리 안 · 버튼 가로 넘침 0 · 두 줄이면 높이가 자람 ⓝ 정리 결과 위치 상자의 허용 · 제한 뒤(픽스처 `location-allowed` · `location-limited`): `scan-location-note` 0 · 상자 안 버튼 0 · 안내 글 1(여러 줄 가능) · 360 × 글씨 1.0 · 1.3 에서 글 · 상자 넘침과 문서 가로 넘침 0 · 360×800 첫 화면에 첫 카드 1줄 · `done-all-unmatched` 설명 줄이 `unmatched-explain-location-off` ⓞ register-confirm 허용 뒤(`location-allowed` · `photo-location-off-allowed`): `location-allowed-note` 1 · `empty-body` · `blocked-note` · `open-location-settings` 0 · `repick-with-location` 글 「사진 다시 고르기」 · 주 버튼 그대로 ⓟ `read-failed` 파일 줄 중심 x = 화면 중심(±1) · 한 장이면 순서 문장 없음 ⓠ `empty-recent` + 위치 안 읽음에 위치 없음 그림 0 ⓡ 픽스처 `repick-failed-again`(네 상태): `repick-failed-again-note` 1 · `read-failed-again-note` 0 · 이름 없는 파일 줄 0 · 360 × 1.0 · 1.3 넘침 0 ⓢ `empty-recent` 기본 갈래(390 · 360 × 1.0 · 1.3): **고지 아랫면 ≤ 하단 바 윗면 − x3**(±1 · 「첫 화면 맞춤 순서」 ② 를 쓴 때는 − x2) · 1.3 두 조합은 그림(`.state-art`) 0 · 1.0 두 조합은 그림 1 이고 제목 · 고지 y 가 `fr-r3-02` 캡처와 같음(±1) · 주 · 보조 버튼 높이 ≥ x12 · 첫 그림부터 마지막까지 1.3 에서 그림이 보인 때 0
+
+**낮은 화면 (338×734 · `--seed-safe-area-top: 24px` · `--seed-safe-area-bottom: 48px` · 루트 글꼴 16 / 18.4 / 20.8px 흉내):** ⓣ 온보딩 세 쪽: 가운데 영역 `scrollHeight − clientHeight` ≤ 1 · 제목 · 본문 · `permission-note` 아랫면이 그 쪽 점 줄 윗면 위 · 그림 틀 y · 높이, 제목 y 세 쪽 같음(±1) · 틀 높이 ≥ x16×2.5(③ 생략 때는 세 쪽 모두 0) · 버튼 · 점 y 는 30-2(1 · 2쪽 같음) ⓤ 2쪽 그림 안 글: 글자 크기 = 같은 배율의 390 과 같음 · 잘린 줄 0 · 이름 · 머리글 · 두 줄씩 보임 ⓥ 빈 홈(띠 없음 · policy-notice-empty): `empty-inputs-line` 아랫면 ≤ 하단 바 윗면 · 1.3 에서 `empty-art` 0 ⓦ 하단 바 없는 스크롤 화면(식당 정하기 목록 · 설정 · 문서)을 중간까지 내렸을 때 아래 48px 띠에 글 · 버튼 픽셀 0 · 맨 끝 항목이 띠 위 ⓧ 기준 390×844 · 360×800 · 1.0 의 온보딩 · 빈 홈은 고치기 전 캡처와 요소 y · 높이 같음(±1) · 그림 있음. 낮은 화면 흉내는 실제 폰과 다를 수 있어 갤럭시에서 다시 본다. ⓨ 「첫 화면 맞춤 순서」(390 · 360 × 1.0 · 1.3 + 338×734 × 1.15 · 1.3): `empty-recent`(기본 · 위치 안 읽음 · 「더 묻지 않음」 픽스처) 고지 아랫면 ≤ 하단 바 윗면 − x2, `no-candidates` 제목 · 본문 아랫면 ≤ 하단 바 윗면 − x2 · `blocked-note` · 고지 글 온전 · 버튼 높이 ≥ x12 · 사진 높이 ≥ x16×2 또는 사진 칸 0(원장 칸 있음) · 1.0 기본 화면은 고치기 전과 같음 ⓩ `location-send-notice`: 어느 조합에서도 「먹었지」 · 「서버에」가 같은 줄 · 390 · 360 × 1.0 은 「자세히」가 요약 오른쪽 · 내린 경우 눌림 영역 ≥ x12.
+
+**수정 라운드 4:** ㉠ 338×734+안전 영역 · 1.3: 온보딩 세 쪽 `.ob-stage` 있음 · 높이 · 제목 y 세 쪽 같음(±1) · 2쪽 그림 안 잘린 줄 0 · 글자 크기 불변 · 남은 여유(종이 안쪽 높이 − 내용)를 값으로 기록 ㉡ 그림이 빠지는 크기(360×640 · 1.3): 세 쪽 제목 y 같음(±1) · 글 묶음의 위 여백 = 세 쪽 중 (남는 높이 ÷ 2) 최솟값(±2) ㉢ 390×844 · 360×800 · 1.0 의 온보딩 · register-confirm 요소 y · 높이 불변(±1) ㉣ 위치 없는 사진의 불러오기(338×734 · 1.15 · 1.3): 인화가 보인 첫 프레임의 높이 = 결과 높이, 생략 조합에서는 인화가 보인 프레임 0 ㉤ 「자세히」: 화살표 중심 y = 글자 줄 중심(±1) · 크기 16(1.0) / 1.3배에서 ≥ 20 ㉥ 오류 화면(일부러 던져 확인 · 390×844 · 338×734+안전 영역 × 1.0 · 1.3): 제목 · 설명 · 버튼 1 · 잘림 0 · 버튼 아랫면 ≤ 화면 − 안전 영역 · 누르면 홈 · 저장된 방문 수 그대로 ㉦ 사진을 고른 뒤 새로고침 · `/register-confirm` 직접 열기 → 홈 · 빈 화면 0 · 콘솔 오류 0.
+
+### 30-14. 다음 담당 · 사용자 확인 · 변경 기록 (rules-builder 2026-12-27)
+- **ux-writer:** 2쪽 그림의 샘플 값 키 `common.onboarding-sample.*` 9개가 content.json 에 생겼고 시안 · seed-map 이 읽는다.
+- **prototype-builder:** `onboarding/index.tsx`(겹쳐 재기 골격 · permission-denied 삭제) · `JournalSheet` 새로 · `EmptyHome`(접기 로직 삭제) · 시트 · register-confirm 두 상태 · scan 결과. `ShareCard size=mini` 처리 삭제.
+- **사용자 확인(G3):** 새 Custom `JournalSheet` · 그림 틀 높이 규칙(30-1) · 하단 여백 예외(30-2) · 1 · 2쪽과 3쪽의 주 버튼 y 가 다른 것.
+- **시안이 없는 것:** 30-10 · 30-11 (구현 뒤 검수에서 확인).
+- **변경 (시안 수정 라운드 1 · 2026-12-27):** pv-fr-01 ~ 05 · 07 ~ 18 반영(30-1 ~ 30-5 · 30-7 · 30-8 · 30-12 · 30-13). pv-fr-06 은 structure-builder 몫. pv-fr-18 은 시안 판(iframe 이 창 밖)에서만 생긴 선으로, 화면을 하나씩 열면 1.3배에서도 `data-scrolled=false` 다 — 앱 규칙 변경 없음.
+- **변경 (선택 반영 · 시안 수정 라운드 2 · 2026-12-27):** FRA 확정 · 폐기 안의 규칙(옛 30-13) 삭제. pv-fr-21 · 22 반영(30-4), pv-fr-20 은 골격의 결과로 유지(30-1), 누름 무시 기준을 못 박음(30-2). pv-fr-08 · 19 · 23 · 24 · 25 는 폐기로 해소.
+- **변경 (규칙 문장만 · 2026-12-27):** pv-fr-26(세로 가운데 · 여백 차이 ≤ x2) · pv-fr-27(간격 하한 · 줄이는 조건, 높이 819 이하 규칙 폐기) 반영(30-4 · 30-12 ⓚ ⓛ · visual-spec `JournalSheet`). 시안 코드는 고치지 않았다(검수 통과 해시 유지) — 구현이 규칙을 따른다. 지적 상태는 ux-auditor 가 구현 검수에서 판단한다.
+- **변경 (first-run 수정 라운드 1 · 규칙만 · 2026-12-27):** fr-r1-02(30-11 순서를 F28 에 맞춤) · fr-r1-06(30-11 ③ 허용 · 제한 뒤 안내 한 줄만) · fr-r1-04(30-10 `location-allowed-note` · 「사진 다시 고르기」) · fr-r1-09(30-10 파일 줄 가운데 · 한 장이면 이름만) · fr-r1-12(30-10 그림 생략 · 30-11 목록 위 x6 — 위치 상자가 서는 `done-all-unmatched` 의 목록 위 간격은 x12 그대로) · fr-r1-01(30-2 두 줄 버튼). 30-12 ⓖ 보완 · ⓜ ~ ⓠ 추가. 시안 · status 는 그대로. 지적 상태는 ux-auditor 가 구현 검수에서 판단한다. 구조 점검 pc-275 ~ 279 반영: `repick-failed-again-note`(30-10 · 30-11) · 파일 줄 `failed-item-name`(30-10) · `unmatched-explain-location-off`(30-11) · 허용 안내 글 여러 줄(30-11 ③ · 30-12 ⓝ ⓡ).
+- **변경 (first-run 수정 라운드 3 · 규칙만 · 2026-12-28):** fr-r3-01(30-10 `empty-recent` 기본 갈래 「그림은 들 때만」 · 셈 · 30-12 ⓢ) · fr-r3-04(30-11 식당을 찾는 동안의 표시). 지적 상태는 ux-auditor 가 판단한다.
+- **변경 (first-run 수정 라운드 3 · 갤럭시 실기 · 규칙만 · 2026-12-28):** gx-01(30-1 「낮은 화면」 — 쪽마다 글 자리 · 그림 최소 x16×2.5 · 순서 / 30-4 「낮은 화면」) · gx-02(30-7 그림은 들 때만) · gx-05(30-13 아래 안전 영역 띠) · 30-12 ⓣ ~ ⓧ. 지적 상태는 ux-auditor 가 판단한다.
+- **변경 (first-run 수정 라운드 3 · G3 재승인 전 마지막 묶음 · 규칙만 · 2026-12-28):** 30-10 「첫 화면 맞춤 순서」(`empty-recent` 「더 묻지 않음」 · `no-candidates`) · 30-8 뒤 위치 고지 「자세히」 자리 · 30-12 ⓨ ⓩ · custom-registry `FoundVisitCard` `lookup`. 긴 식당 이름 3~4줄 · 조회 중에 연 상세 화면은 이번에 다루지 않는다.
+- **변경 (first-run 수정 라운드 4 · 규칙만 · 2026-12-28):** fr-r4-02(30-1 순서 · 셈 · 세로 가운데 / 30-4 ⑤ ⑥) · fr-r4-01(30-15 오류 화면 · 사진 없이 열리면 홈) · fr-r4-03(30-10 불러오는 동안의 사진 칸) · fr-r4-04(30-8 뒤 화살표) · 30-12 ㉠ ~ ㉦. 새 Custom 없음. 지적 상태는 ux-auditor 가 판단한다.

@@ -8,9 +8,10 @@ import { api } from "../../lib/api.ts";
 import { t } from "../../lib/content.ts";
 import { fmtNumber } from "../../lib/format.ts";
 import { navigate } from "../../lib/router.tsx";
-import { pickFiles, preparePicked, takePending } from "../../lib/upload.ts";
+import { takePending } from "../../lib/upload.ts";
+import { pickForScan } from "../../lib/readBatch.ts";
 import { AppSoonDialog } from "../../ui/AppSoonDialog.tsx";
-import { Sentences } from "../../ui/Copy.tsx";
+import { AFTER_ROLL, Phrases, Sentences } from "../../ui/Copy.tsx";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
 import { crossfade } from "../../lib/crossfade.ts";
@@ -118,12 +119,16 @@ export default function Scan() {
     if (items.length) void begin(items);
   }, []);
 
-  // 사진 고르기 — 창을 닫으면(취소) 그대로 둔다
+  // 사진 고르기 — 창 · 안내 시트를 닫으면(취소) 그대로 둔다. 하나도 못 읽으면 등록 확인의 읽지 못함 화면으로 (F27 · F28)
   const start = async () => {
-    const files = await pickFiles(true);
-    if (files.length === 0) return;
-    await begin(await preparePicked(files));
+    const items = await pickForScan();
+    if (items === null || items === "failed") return;
+    await begin(items);
   };
+
+  /** 다시 읽었거나 다시 고른 사진이 더해진 뒤의 결과 — 연출은 다시 하지 않는다 */
+  const added = (ids: string[], photos: number) =>
+    setStatus((cur) => (cur && cur.phase === "done" ? { ...cur, ids, photos: cur.photos + photos, visits: ids.length, settled: true } : cur));
 
   if (!status) return null;
   const topbar = <ScreenTopBar variant="plain" title={t("screens.scan.default.nav-title")} />;
@@ -137,13 +142,14 @@ export default function Scan() {
           image="illustrations/scan-empty-empty-frame-bowl.svg"
           title={t("screens.scan.empty.empty-title")}
           body={t("screens.scan.empty.empty-body")}
+          bodyPhrases
           action={
             <ActionButton variant="brandSolid" size="large" data-testid="go-home" onClick={home} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
               {t("screens.scan.empty.go-home")}
             </ActionButton>
           }
           secondary={
-            <ActionButton variant="neutralWeak" size="medium" data-testid="pick-photo" onClick={start} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
+            <ActionButton variant="neutralWeak" size="medium" className="wrap-btn wrap-btn--medium" data-testid="pick-photo" onClick={start} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
               {t("screens.scan.empty.pick-photo")}
             </ActionButton>
           }
@@ -186,7 +192,7 @@ export default function Scan() {
             <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy">
               <Sentences text={t("screens.scan.loading.leave-note")} />
             </Text>
-            <ActionButton variant="neutralWeak" size="medium" data-testid="leave-button" onClick={home} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
+            <ActionButton variant="neutralWeak" size="medium" className="wrap-btn wrap-btn--medium" data-testid="leave-button" onClick={home} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
               {t("screens.scan.loading.leave-button")}
             </ActionButton>
           </VStack>
@@ -194,7 +200,7 @@ export default function Scan() {
       </Frame>
     );
 
-  if (status.phase === "done") return <ScanDone status={status} />;
+  if (status.phase === "done") return <ScanDone status={status} onAdded={added} />;
 
   // idle — 고른 사진 묶음 + 단계 안내 + 사진 고르기 (온보딩 3쪽과 같은 그림 · 같은 단계 목록 · 23-4)
   // 주 버튼은 다른 화면과 같은 하단 고정 바(26-6). 「사진첩 전체 자동 정리」 준비중 줄은 본문 맨 끝(단계 목록 아래)
@@ -225,7 +231,9 @@ export default function Scan() {
             <List.Item role="button" tabIndex={0} className="row-press" data-testid="scan-all-button" onClick={() => setSoon(true)} onKeyDown={(e) => (e.key === "Enter" || e.key === " " ? (e.preventDefault(), setSoon(true)) : undefined)} style={{ minHeight: "var(--seed-dimension-x12)", paddingInline: 0 }}>
               <List.Content>
                 <List.Title style={{ color: "var(--seed-color-fg-neutral-muted)" }}>{t("screens.scan.default.scan-all-button")}</List.Title>
-                <List.Detail>{t("screens.scan.default.scan-all-body")}</List.Detail>
+                <List.Detail>
+                  <Phrases text={t("screens.scan.default.scan-all-body")} at={AFTER_ROLL} />
+                </List.Detail>
               </List.Content>
               <List.Suffix>
                 <Badge variant="outline" tone="neutral" size="medium" className="nowrap" data-testid="soon-badge">

@@ -9,6 +9,8 @@ import { setRecentScope } from "../lib/recentWords.ts";
 import { fixtureClock, resetSeen, setNoticeClock } from "../lib/policy-notices.ts";
 import { refreshScreen } from "../lib/router.tsx";
 import { handlers } from "./handlers.ts";
+import { setFirstOpenFixture } from "../lib/firstOpen.ts";
+import { setPhotoLocationFake } from "../lib/photoGate.ts";
 import { scenarios } from "./scenarios.ts";
 
 export const worker = setupWorker(...handlers);
@@ -20,7 +22,13 @@ export const worker = setupWorker(...handlers);
  */
 export async function applyScenario(screen: string, state: string, explicit = true) {
   worker.resetHandlers();
+  // 캡처 흉내는 걷고 시작한다 — 실제 흐름에는 남지 않는다
+  setPhotoLocationFake(null);
+  setFirstOpenFixture(undefined);
   if (!explicit) return;
+  // ?state= 주소(개발 서버 캡처 · 검수)만 — 웹에서도 사진 위치 안내 시트를 열 수 있게 「앱 · 아직 허용 안 함」으로 흉내 낸다
+  setPhotoLocationFake("askable");
+  setFirstOpenFixture(null);
   const table: Partial<Record<string, Partial<Record<string, RequestHandler[]>>>> = scenarios;
   const byScreen = table[screen];
   if (!byScreen) return;

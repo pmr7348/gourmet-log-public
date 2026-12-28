@@ -29,16 +29,20 @@
       "viewport": [
         "mobile",
         "mobile-min"
-      ]
-    },
-    {
-      "screen": "onboarding",
-      "state": "permission-denied",
-      "url": "/onboarding?state=permission-denied",
-      "scenario": "onboarding.permission-denied",
-      "viewport": [
-        "mobile",
-        "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "start-photo-pick"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
       ]
     },
     {
@@ -57,6 +61,18 @@
               }
             ],
             "waitFor": "app-soon-dialog"
+          }
+        },
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "start-photo-pick"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
           }
         }
       ],
@@ -171,6 +187,20 @@
       "viewport": [
         "mobile",
         "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "allow-photo-location"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
       ]
     },
     {
@@ -181,6 +211,44 @@
       "viewport": [
         "mobile",
         "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "pick-photo"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "scan",
+      "state": "done-read-partial",
+      "url": "/scan?state=done-read-partial",
+      "scenario": "scan.done-read-partial",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "repick-failed"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
       ]
     },
     {
@@ -199,6 +267,21 @@
               }
             ],
             "waitFor": "upload-sheet"
+          }
+        },
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "upload-button"
+              },
+              {
+                "click": "upload-photo"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
           }
         }
       ],
@@ -279,6 +362,20 @@
       "viewport": [
         "mobile",
         "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "start-photo-pick"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
       ]
     },
     {
@@ -319,6 +416,20 @@
       "viewport": [
         "mobile",
         "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "start-photo-pick"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
       ]
     },
     {
@@ -391,6 +502,18 @@
               }
             ],
             "waitFor": "empty-feature-toast"
+          }
+        },
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "start-photo-pick"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
           }
         }
       ],
@@ -587,6 +710,54 @@
       "viewport": [
         "mobile",
         "mobile-min"
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "photo-location-off",
+      "url": "/register-confirm?state=photo-location-off",
+      "scenario": "register-confirm.photo-location-off",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "repick-with-location"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
+      ]
+    },
+    {
+      "screen": "register-confirm",
+      "state": "read-failed",
+      "url": "/register-confirm?state=read-failed",
+      "scenario": "register-confirm.read-failed",
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "repick-photo"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
       ]
     },
     {
@@ -2788,6 +2959,20 @@
       "viewport": [
         "mobile",
         "mobile-min"
+      ],
+      "overlays": [
+        {
+          "id": "photo-location-sheet",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "start-photo-pick"
+              }
+            ],
+            "waitFor": "photo-location-sheet"
+          }
+        }
       ]
     },
     {

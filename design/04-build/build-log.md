@@ -1938,7 +1938,7 @@
 ## 라운드 release-build · 2026-12-12 · 안드로이드 출시용 서명 빌드
 - 화면: 변경 없음 (src · content.json · 설계 파일 미수정) · Custom 0개 구현
 - 설치: 없음 (새 AVD Refeat_Release_API_37 생성 · 시험용 에뮬레이터, 끝나고 종료 · 삭제 안 함)
-- 업로드 키: (내 컴퓨터 · 저장소 밖 폴더) (저장소 밖 · alias upload · RSA 2048 · PKCS12 · 유효 2054-04-29까지 · DN CN=Refeat, O=Refeat, C=KR)
+- 업로드 키: ~/Documents\refeat-upload-key\upload-keystore.jks (저장소 밖 · alias upload · RSA 2048 · PKCS12 · 유효 2054-04-29까지 · DN CN=Refeat, O=Refeat, C=KR)
   - SHA-1 E3:10:22:05:B6:5C:ED:04:93:C6:C5:87:28:32:25:F7:94:07:72:78
   - SHA-256 57:93:83:7A:75:69:64:DB:65:DE:F4:ED:33:CB:5F:58:63:A5:86:CB:E4:1C:21:0A:A3:13:06:9D:31:77:AE:C1
   - keystore.properties 는 같은 폴더 · 경로는 ~/.gradle/gradle.properties 의 REFEAT_UPLOAD_PROPS (저장소 밖)
@@ -2184,3 +2184,130 @@
 - 검사 때문에 바꾼 값: 없음
 - 반송·질문: 웹 배포 여부(사용자 허락 필요)
 - 게이트: build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(139/139) · capture 미실행(화면 변화 없음 · 게이트가 요구하지 않음. captures 코드 해시는 이 변경 전부터 현재 코드와 다름)
+
+## 라운드 · 2026-12-27 · first-run 0단계 기술 시험 (fr-08 · 앱 사진 고르기의 위치)
+- 화면·상태·문구 변화 없음 · `src/` 변경 없음 · 설치 없음 · Custom 0개
+- 바꾼 파일: android/app/src/main/AndroidManifest.xml(ACCESS_MEDIA_LOCATION 만 추가) · android/app/src/main/java/com/refeat/app/PhotoChromeClient.java(신설 · 이미지 · 촬영 아닌 고르기만 ACTION_OPEN_DOCUMENT) · MainActivity.java(연결)
+- 결과(에뮬레이터 안드로이드 17): 허용이면 받은 주소를 바로 읽어도 위치가 남음(복사 불필요) · 식당 후보 3곳(51 · 57 · 64m). 거절이면 0 으로 지워지고 「위치 정보가 없는 사진이에요」 → 이름으로 찾기
+- 주의: 권한 창 문구가 「사진·동영상 접근」(제한/모두/거절). 「제한된 접근」은 위치 권한이 1회용이라 앱을 벗어난 뒤 다시 물음 — 👤 판단 필요
+- fr-09: 재부팅 2번 뒤 첫 사진 읽기 모두 성공(원인 미확인 · 해결됐다고 보지 않음)
+- 미확인: 실제 폰(갤럭시) · 안드로이드 8~16 · 사진 앱/클라우드 제공자에서 고른 사진
+- 게이트: cap:sync 0 · assembleDebug 성공 · 웹 게이트 · capture 미실행(src 변화 없음)
+
+## first-run · 안드로이드 쪽 (P4) · 2026-12-27
+- 바꾼 파일: `android/…/PhotoChromeClient.java` · `PhotoLocation.java`(새) · `PhotoPickPlugin.java`(새) · `MainActivity.java` · `AndroidManifest.xml`(ACCESS_MEDIA_LOCATION, 앞 단계에서 넣은 것 그대로) · `src/lib/photo-pick.ts`(새)
+- 확인: photo-pick.ts 타입 검사 0 · assembleDebug 0 · 에뮬레이터(안드로이드 17)에서 플러그인 직접 호출로 동작 확인. 화면 연결 · cap sync 전(기존 웹 자산).
+- 미확인: 실제 폰 · 안드로이드 9 이하 · 10~13 · 제한된 접근의 시간 만료
+
+## 라운드 · 2026-12-27 · first-run 「첫 진입」 화면 쪽 (P4 · 처음 구현)
+- 화면: 온보딩 3쪽(FRA) · 빈 홈(empty · policy-notice-empty) · photo-location-sheet · register-confirm(photo-location-off · read-failed · empty-recent 위치 안 읽음) · scan(done-read-partial · done-all-unmatched 위치 안내) · receipt(0건 첫 기록 · F1-g/F3-i) · 처리방침 띠 판정(F26). 화면×필수 상태 141칸 · Custom 새로 1개(JournalSheet)
+- 새 파일: src/components/custom/JournalSheet · src/lib/{firstOpen,photoGate,readBatch}.ts · src/ui/{PhotoLocationSheet,FailedRows,useArmedPress} · src/styles/first-run.css · design/04-build/checks/{first-run,geometry}.mjs
+- 폐기: onboarding.permission-denied(경로 · 시나리오 · 화면 코드) · 소개의 공유 카드 축소판(ShareCard mini · /api/share-sample) · 3단계 목록 · 빈 홈 접기(foldArt/foldBody). content.json 의 삭제 대기 키는 지우지 않고 읽지만 않음
+- 설치: 없음
+- 검사 때문에 바꾼 값: JournalSheet 재료 칸 크기 — CSS 변수(--js-*) → 요소 스타일에 직접 (lint-tokens var() 4줄, 값은 같음)
+- 설계와 다르게: ① empty-recent + 위치 안 읽음은 위치 없음 그림 생략(30-10 에 없음 — 360×800 에서 고지가 하단 바에 가렸다) ② done-read-partial 카드 목록 위 간격 x12 → x6 ③ 2쪽 재료 칸 아래 여백 x1 → x2 (30-12 ⓛ 보이는 간격 5.8 → 9.8px) ④ 알림 설정 no-places 「사진 고르기」는 「앱 출시 준비중」으로 막지 않고 바로 고르기 ⑤ 위치 blocked 는 flows F27 대로 바로 설정 열기(requestPhotoLocation 선시도 안 함) ⑥ 웹 카카오 로그인 뒤 「뒤로 = 기록함」은 이력 아래에 /home 을 깔아 구현
+- 반송·질문: 없음 (문구 키 부족 없음)
+- 자체 확인(참고): 바뀐 화면 캡처 묶음 3장 직접 확인 · vite preview(배포본)에서 온보딩 3쪽 · 빈 홈이 개발 서버와 같음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(141/141 · 겹침 113/113) · capture PASS(508/508 · 코드 해시 sha256:79367b8986584f63acf031a82bddca79e31f72d361a489dce55ecf014114eaf3)
+- 증거: evidence/fr-{ob2,ob3,sheet,empty,partial}-{mobile,mobile-min}--*--after.json · evidence/first-run-geometry.json (390 · 360 × 글씨 1.0 · 1.3 흉내). 동작 확인 checks/first-run.mjs 모두 PASS
+- 미확인: 실제 폰 · 가상 폰 통합(별도 배정) · 웹 실제 브라우저의 뒤로 가기(누름 없이 쌓은 이력 건너뛰기) · 진짜 카카오 서버 로그인 뒤 판정
+- 재작업: capture 1회(알림 설정 겹침 화면 2장)
+
+## 라운드 · 2026-12-27 · first-run 가상 폰 통합 시험 (시험만 · 소스 · 승인 산출물 수정 없음)
+- 대상: cap:sync 0 → assembleDebug 성공(versionCode 2 그대로) → AVD Medium_Phone_API_37.0(안드로이드 17 · 창 없이) 에 install -r. 「처음 설치」는 임시 안드로이드 사용자(10)에서 시험 후 삭제. 기존 사용자(0) 기록 9건 · 권한 · 글씨 배율 그대로
+- 통과: 온보딩 3쪽 → 안내 시트 → 허용 → 한 장 → 후보 3곳 → 저장 / 처음 사용자 띠 없음 · 기존 사용자 띠 있음 / 거절 → 예전 창 → 위치 안 읽음 → 이름으로 찾기 · 다시 허용 / 시트 자동 1번 / 두 번 거절 → 설정 버튼 → 설정 열림 / 제한된 접근(두 번 고르기 · 만료 뒤 시트 없이 시스템 요청) / 위치 없이 고르기 · 시트 닫기 · 고르기 취소 / 4장 자동 정리(위치 3 · 없음 1) / 결과 화면 허용(나중에 · 허용됨 안내) / 영수증 로그인 필요 → 뒤로 · 사진 추가에서 권한 안 물음 / 홈 복귀 · 재시작 권한 유지 / 글씨 1.3배 잘림 없음 / 충돌 0
+- 문제 1 (Major · 실측): 설정에서 허용하고 돌아와도 register-confirm(위치 안 읽음 · blocked)과 scan 결과가 그대로 「휴대폰 설정 열기」 — 권한 상태를 다시 읽지 않는다. register-confirm 에는 다시 고를 버튼이 없고, 뒤로 가면 식당 미정 방문이 남는다. 원인 후보: src/screens/register-confirm/index.tsx:301(locationOff = batch 값 그대로) · 520-530 / src/screens/scan/Done.tsx:75 · 328 (visibilitychange · appStateChange 구독 없음)
+- 문제 2 (확인 필요 · 실측 1번): 새 사용자의 첫 예전 선택기 고르기에서 1장 읽기 실패(read-failed) · 「다시 읽기」도 실패 · 「다시 고르기」로 회복. 같은 파일은 뒤의 여러 장 고르기에서 읽힘. fr-09 와 같은 증상인지 · 시험 사진(content write 로 넣음) 탓인지 미확인
+- 참고: 고르기 창이 떠 있는 동안 앱 프로세스가 죽으면 고른 사진 없이 온보딩 1쪽으로 다시 시작(멈춤 없음)
+- 못 함: 진짜 카카오 로그인 뒤 영수증 고르기 · 실제 폰 · 다른 안드로이드 버전 · 「매번 묻기」(안드로이드 17 사진 권한 설정에 그 항목이 없음: 항상 모두 허용 · 제한 · 허용 안 함) · 식당이 자동 배정되는 여러 장(시험 좌표는 후보 간격이 40m 미만) · 식당 상세 사진 추가(코드 확인만: pickFiles 직접)
+- 캡처: 세션 scratchpad fr-emu/
+- 게이트: 시험만 — capture 등 게이트 미실행
+
+## 라운드 · 2026-12-27 · first-run 수정 라운드 1 (fix-list fr-r1) + F27 · F28 확정 설계 구현 + fr-09 조사
+- 화면·상태: 화면×필수 상태 141칸 그대로 · routes.json 변경 없음(141/141 · 겹침 113/113) · 새 픽스처는 scenarios.ts 에만 · Custom 새로 없음 · 설치 없음 · 문구 키 새로 필요 없음 · versionCode 2 그대로
+- fix-list: fr-r1-01 수정(두 줄 버튼 wrap-btn · register-confirm · 위치 시트 · scan · 다시 읽기/다시 고르기) · 02 수정(done-read-partial 만 빠진 사진 → 카드 목록 → 첫 기록 안내 → 위치 안내) · 03 수정(같은 이름은 장수 그대로 · 새 이름은 추가 · 이름 모르면 한 줄 알림) · 04 수정(앱이 앞으로 돌아올 때 권한 다시 읽음 · 사진 다시 고르기 · 허용 안내) · 05 수정(unmatched-explain-location-off) · 06 수정(허용 뒤 결과 안내만) · 07 수정(빈 홈 하단 바 아래 여백 x3) · 08 수정(.onb-stage--bundle isolation) · 09 수정(파일 줄 가운데 · 한 장이면 failed-item-name) · 10 수정(chevron · 간격) · 11 수정(의미 덩어리 줄바꿈 Phrases) · 12 설계 문장 항목 — 코드 변경 없음(rules-builder 몫)
+- 증거: evidence/first-run-geometry.json — geometry.mjs PASS 버튼 글 넘침 없음 · PASS 상태 판정(30-12 ⓖ · ⓝ ~ ⓡ) · checks/first-run.mjs 모두 PASS(F28 다시 고르기 항목 추가)
+- 같은 원인: fr-r1-01 → 고정 높이 · nowrap 버튼 · 함께 고침: 위치 안내 시트 두 버튼 · scan 결과 · read-failed 버튼 · 온보딩 start-btn(Grep + geometry BUTTON_ROUTES). fr-r1-11 → 문장 덩어리 없는 긴 안내 · 함께 고침: empty-recent · photo-location-off 안내. fr-r1-08 → 딤보다 높은 z-index · 함께 고침: app-soon-scan-all 다이얼로그(같은 요소)
+- fr-09 조사(가상 폰 안드로이드 17 · 임시 사용자): 옛 APK 로 새 사용자의 첫 예전 선택기 1장에서 재현 1번(arrayBuffer NotReadableError · 약 20초 뒤 같은 File 도 slice · text · FileReader · objectURL 모두 실패 · 「다시 고르기」는 성공). 앱 데이터 삭제 3번 · 선택기 데이터 삭제 2번 · 새로 넣은 사진 1번은 모두 성공(재현 안 됨). 원인 기전은 미확정(추정: 첫 실행의 선택기 주소를 WebView 가 읽지 못함). 원본 파일을 고른 뒤 다시 쓰는 모의는 옛 APK 도 읽혀 기전을 증명하지 못함. 사진 넣는 방법(content write · adb push)은 나눠 보지 못함(임시 사용자에 push 불가)
+- fr-09 대응: android PickedCopy.java(새) — 고른 사진을 앱 캐시에 복사해 그 주소를 WebView 에 넘김(실패하면 원래 주소 · 24시간 지난 묶음 삭제) · PhotoChromeClient.java 연결. 확인: 새 APK 새 사용자 첫 고르기 1번 성공 + 이미 쓴 선택기에서 여러 번 성공. 새 사용자 첫 고르기 5회는 못 함(사용자를 새로 만든 직후 에뮬레이터가 응답 없음 창) · 실제 폰 미확인 — 해결됐다고 보지 않음
+- 가상 폰 확인(새 APK · 임시 사용자 · pm grant 로 설정 허용 모사): 두 장(1장 깨짐) 거절 상태 → 결과 화면 · 설정 허용 뒤 복귀 → scan-location-allowed-note · 다시 고르기 취소(변화 없음) · 깨진 것 다시(방문 1건 그대로) · 성공(방문 1건 · 겹침 없음) / 한 장 → 위치 안 읽음 → 복귀 → 「사진 다시 고르기」 · 취소 · 실패(먼저 사진 그대로 + repick-failed-again-note) · 성공(후보 3곳) · 뒤로 = 방문 1건. 임시 사용자 · 시험 파일 삭제 · 에뮬레이터 종료
+- 설계와 다르게 · 관찰: ① 360 버튼 두 줄은 30-2 balance 를 지키려고 「허용하고」 뒤 덩어리로 나눔 ② 안드로이드 예전 선택기와 앱 고르기 창이 같은 파일의 이름을 다르게 줌(1000006019.jpg ↔ t_broken.jpg) — 권한이 바뀐 뒤 같은 깨진 사진을 다시 고르면 새 이름으로 보고 빠진 장수가 1 는다(F28 규칙대로의 동작 · structure-builder 확인 필요) ③ 빠진 목록 첫 줄이 이름만 있는 항목뿐이면 접지 않음
+- 검사 때문에 바꾼 값: 없음 (geometry.mjs 의 ⓞ 판정만 줄 바꿈 없는 공백을 보통 공백으로 읽게 고침 — 화면 값 변화 없음)
+- 반송·질문: structure-builder — 위 ② · rules-builder — fr-r1-12 설계 문장
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS(141/141 · 겹침 113/113) · capture PASS(508/508 · 겹침 226/226 · 코드 해시 sha256:8ec395c26f0b576a517333a624182f9c73c95aadda15444da9f428a3c2ce4ed0) · 배포본(vite preview) 360 에서 빈 홈 · 한 장 · 읽지 못함 · 두 장 중 한 장 실패를 실제 사진 고르기로 확인 · assembleDebug 성공
+- 자체 확인(참고): 바뀐 상태 캡처 직접 확인. 범위 밖 관찰 — 360 글씨 1.3배에서 scan.default 단계 목록 3번 설명 오른쪽이 잘림(이번에 바꾸지 않은 목록 · 지적에 없음)
+- 재작업: 없음
+
+## 라운드 · 2026-12-28 · first-run 수정 라운드 2 (fr-r2-01 ~ 06 · G2 · G3 재승인 2026-12-27 반영)
+- 화면·상태: 화면×필수 상태 · routes.json 변경 없음 · Custom 새로 없음 · 설치 없음 · 문구 키 새로 필요 없음 · design/02-structure · 03-rules 수정 없음
+- fix-list: fr-r2-01 ~ 06 수정. 01 홈 올리기 시트 → 위치 안내 시트가 설 때만 앞 시트를 내리고 어둠을 이어 씀(안내가 없으면 누른 자리에서 바로 고르기 창) · 02 「이름으로 찾기」(medium) wrap-btn 최소 48 · 03 empty-recent 본문 · 허용 뒤 안내에 Phrases(「-이라면」 「-진부터」 「고르면」 뒤에서 먼저 꺾음) · 04 .steps__desc .chunk · .stamp-chunks .chunk 를 max-width 100% (nowrap 제거) · 05 readBatch.ts 이름 짝 → 남은 것만 크기 짝(빠진 File.size 는 이미 들고 있던 file 에서 읽음) · readPicked 는 names 대신 files 를 돌려줌 · 06 handlers.ts /api/scan/append 위치 채움 + surePlace · 저장 먼저 · 결과의 식당 수 · 미정 수 갱신 · Done.tsx 는 장수가 늘면 방문을 다시 읽음
+- 증거: evidence/fr-r2-02--*--before.json · after.json (search-place rect.height 40 → 48) · fr-r2-03--*--before/after (덩어리 「방금 찍은 사진이라면」 / 「지금 위치 근처에서 찾을 수 있어요」) · fr-r2-04--scan--default--before/after (390 · 글씨 1.0 바뀐 값 0개 = 기본 글씨 그대로. 지적은 1.3배라 증거는 first-run-geometry.json 의 steps.over = [] · 네 조합) · fr-r2-01 (--after 만 · before 는 measure 로 남기지 않음, 검수의 두 겹 관찰이 before. 증거는 first-run-geometry.json 의 scrim: 프레임마다 어둠 1겹 · 진하기 1 · Escape 뒤 시트 0개) · 05 · 06 은 checks/first-run.mjs (F28 짝 · 합쳐진 방문)
+- 같은 원인: 01 → 시트 위에 시트 · 없음(pickForRecord 를 시트 안에서 부르는 곳은 홈뿐) / 02 → wrap-btn 없는 전폭 medium · 목록만: register-confirm.locate-denied src/screens/register-confirm/index.tsx:536 retry-locate · scan.empty src/screens/scan/index.tsx:151 pick-photo · scan.loading :194 leave-button (30-2 「이 묶음 전폭 버튼」 밖) / 03 → 뜻 덩어리 없는 긴 안내 · 없음(바뀐 화면 390 · 360 × 1.0 · 1.3 직접 캡처) / 04 → nowrap 덩어리 · 함께 고침: .stamp-chunks(앱 화면 사용처 없음 · 시안 ov 는 ov.css 가 자체 nowrap 이라 390 · 360 캡처 동일)
+- 검사 때문에 바꾼 값: 없음. 확인 스크립트 입력 1곳 — first-run.mjs 「새 이름을 못 읽음」의 B.jpg 를 A.jpg 와 다른 크기로(같으면 새 규칙상 같은 사진)
+- 가상 폰(Medium_Phone_API_37.0 · -no-window · 설치된 앱 그대로): 같은 JPEG(위치 · 찍은 때 있음) 1장 — 예전 창 63.jpg 7383바이트(내용 해시 64fbcce125c4 · 위치 읽지 않음) / 허용 뒤 창 frsize_a.jpg 7383바이트(401589e05ecb · 위치 읽음). 크기 같음 · 이름 다름. 표본 1장 · 가상 폰 1대. 고르기는 앱 화면을 거치지 않아 기록 추가 없음 · 계정 묶음 기록 9건 유지 · 시험 사진 삭제 · ACCESS_MEDIA_LOCATION 되돌림(granted=false) · 가상 폰 종료
+- 남은 것: register-confirm.empty-recent(위치 읽지 않음이 아닌 기본) 글씨 1.3배 첫 화면에서 위치 고지 아래가 하단 바에 가림 — 390 · 360 모두 38px(수정 전 30px, 버튼이 8px 자란 만큼 늘었음). 화면을 스크롤하면 전부 보임. 기본 글씨와 위치 안 읽음 갈래는 가림 없음
+- 반송·질문: rules-builder — 위 「남은 것」(1.3배에서 그림 생략 등을 둘지)
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS(508/508 · 겹침 226/226 · 코드 해시 sha256:58bf370dbfd5ecc1d3861c68afaa8f42925f6e15ac6afb12d3143465f357009a) · checks/first-run.mjs 모두 PASS · checks/geometry.mjs PASS 3줄
+- 자체 확인(참고): 바뀐 상태를 390 · 360 × 1.0 · 1.3(루트 글꼴 130% 흉내)으로 직접 확인 · vite preview 360 · 1.3 scan.default 넘침 0
+- 재작업: geometry 1회(코드 고친 직후 첫 조합에서 화면이 덜 뜬 채 재어 FAIL → 다시 돌려 PASS) · 05 짝 코드 1회(같은 이름의 못 읽은 사진이 사라질 수 있던 것 — 흐름 추가 뒤 수정)
+
+## 라운드 · 2026-12-28 · first-run 수정 라운드 3 앞부분 (fr-r3-02 ~ 05 · gx-04 자동 백업 끄기 · fr-r3-01 은 승인 대기)
+- 화면·상태: routes.json 변경 없음(141칸) · Custom 새로 없음 · 설치 없음 · 문구 키 새로 없음 · design/02-structure · 03-rules 는 이 배정에서 고치지 않음 · versionCode 2 그대로
+- fix-list: 02 수정(retry-locate · pick-photo · leave-button · find-other-button 에 wrap-btn wrap-btn--medium) · 03 수정(scan-all 설명 · 거른 사진 줄 · scan.empty 본문 덩어리) · 04 수정(30-11 「식당을 찾는 동안」 행) · 05 수정(올리기 시트를 거쳐 고르지 않고 닫으면 upload-button 초점)
+- 04 구현: /api/scan/append 는 사진 · 위치 저장 직후 답하고 조회 중인 방문 id(locating)를 돌려줌 · /api/scan/append/places 가 조회 끝을 기다림(조회는 화면과 상관없이 끝까지 돎) · src/lib/placeLookup.ts(새 · d4 안이면 뼈대 없이 · 보이면 d6 이상) · FoundVisitCard 속성 lookup?: "waiting" | "skeleton"(기본 없음) · 연달아 이어 넣기는 앞서 만든 방문까지 합칠 대상으로 봄
+- 같은 원인: 02 → wrap-btn 없는 전폭 medium · 함께 고침: register-confirm find-other-button(훑기에서 40) · 03 → 뜻 덩어리 없는 줄 · 함께 고침: register-confirm 질문(「어느 / 식당」) · register-confirm error · find-place-error 본문(「잠시 / 뒤」 → 문장마다 줄) · blocked-note(「바꾼 / 뒤」) · 05 → 훑기에서 다른 겹침 화면은 연 버튼으로 초점이 돌아옴
+- gx-04: AndroidManifest allowBackup=false · dataExtractionRules=@xml/data_extraction_rules(새 · cloud-backup · device-transfer 전 영역 제외). 11 이하는 allowBackup=false 로 충분하다고 판단해 fullBackupContent 없음. 병합 매니페스트 확인(allowBackup=false · dataExtractionRules · versionCode 2)
+- gx-04 가상 폰 확인(Medium_Phone_API_37.0 · -no-window · 임시 사용자 11 · 로컬 백업 전송): 옛 APK = 백업 성공 → 삭제 · 재설치 → 기록 1건 되살아남(재현) / 새 APK install -r = 기록 1건 유지 · 백업 요청 「Backup is not allowed」 / 옛 백업이 남은 채 삭제 · 재설치 · 복원 요청 → 복원 0 · 온보딩 · 기록 0건. 사용자 0 = 보이는 방문 9건 확인(새 APK 가 덮어 설치된 상태 · WebView 저장 파일은 앱이 열리며 다시 쓰임). 임시 사용자 삭제 · 가상 폰 종료. 미확인: 기기 사이 옮기기 · 실제 구글 백업 · 안드로이드 11 이하 · 실제 폰
+- 확인 스크립트: geometry.mjs — 정해진 시간 대신 화면 준비 조건(요소 · aria-busy · 글꼴 · 그림 · 움직임 · 자리 0.5초 고정) · 02 주소 4개 · MIN48 4개 · 한 낱말 마지막 줄 3곳 · 닫은 뒤 초점. 판정 기준은 그대로 · first-run.mjs — 04 느린 조회(성공 · 실패 · 상세 다녀옴 · 화면 떠남 · 연달아) · 05 (Escape · 바깥 누름). 새로 더한 낱말 줄 판정은 처음에 첫 줄 한 덩어리(「사진첩에서」)까지 잡아 마지막 줄만 보게 고침
+- 증거: evidence/fr-r3-02--scan--{empty,loading}@mobile--{before,after}.json (높이 40 → 48) · fr-r3-03 · 04 · 05 는 measure 값 변화 0(03 은 글씨 1.3배에서만 달라져 first-run-geometry.json 의 lines, 04 · 05 는 동작이라 checks/first-run.mjs)
+- 검사 때문에 바꾼 값: 없음
+- 반송·질문(재승인 묶음): ① rules-builder — empty-recent + 위치 안 읽음 + 「더 묻지 않음」 1.3배에서 위치 고지가 하단 바에 61~64px 가림(그림은 이미 없음 · 픽스처가 없어 확인할 때만 응답 값을 바꿔 봄) ② rules-builder — no-candidates 1.3배에서 본문이 하단 바 아래(고지 · 그림이 높이를 씀) ③ 고지 「위치는 먹었지 / 서버에」 1.3배(오른쪽 「자세히」가 폭을 좁혀 덩어리로 못 고침) ④ 긴 식당 이름이 1.3배에서 3~4줄(13-7a ⑤ 두 줄과 다름 · 이번 범위 밖) ⑤ ux-writer — 조회 중 카드의 읽기 이름이 지금은 날짜만(「{date} 방문 열기」 키가 필요) ⑥ rules-builder — 조회 중에 연 방문 상세 · 홈 목록은 아직 「식당 미정」(30-11 은 결과 화면만) ⑦ rules-builder — custom-registry FoundVisitCard 에 lookup 속성 추가
+- 자체 확인(참고): 360 × 1.3 조회 중 카드 뼈대 화면 1장 · blocked-note 4크기 × 2상태
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage FAIL(승인 뒤 설계 파일 변경 — 재승인 필요 · 나머지 7항 통과) · capture 미실행(지시) · checks/first-run.mjs 모두 PASS · checks/geometry.mjs PASS 3줄 · assembleDebug 성공
+- 재작업: 낱말 줄 판정 1회 · blocked-note 꺾임 1회
+
+## 라운드 · 2026-12-28 · first-run 수정 라운드 3 남은 구현 (fr-r3-01 · gx-01 · gx-02 · gx-05 · 30-11 문구 · 30-12)
+- 화면: 새 화면 · 상태 · Custom 없음. 설치: 없음
+- gx-01 온보딩 낮은 화면: src/screens/onboarding/useLowScreen.ts(새) — 가운데가 1px 넘게 넘칠 때만 쪽마다 글 자리를 재고 틀 높이 하나로. 바닥 세 곳 풀기 · 2쪽 ①~④(JournalSheet fitLow) · 마지막에 세 쪽 그림 생략
+- gx-02 빈 홈 · fr-r3-01 · 30-10 첫 화면 맞춤 순서: src/ui/useFirstFit.ts(새). 레이아웃 단계에서 판정, 창 크기 · 띠 상태 바뀔 때만 처음부터, 「자세히」 펼침 제외
+- 30-8 뒤 「자세히」 자리: PrivacyNote pair(두 낱말이 갈릴 때만 아래 오른쪽), LocationNotice 에서 지정
+- gx-05 · 30-13: app.css — 하단 바 없는(또는 숨은) 화면의 아래 안전 영역 띠 + 본문 끝 여백. 온보딩 · 지도(map-bar) · 카메라는 자기 아래 묶음이 안전 영역을 가져 제외
+- 30-11: scan/Done.tsx 조회 중 카드 이름 open-found-visit-finding
+- 픽스처: empty-recent &fx=photo-location-off-blocked (30-12 ⓨ 측정용 · routes.json 에는 없음)
+- 증거: evidence/first-run-geometry.json · first-run-low-screen.json. fr-r3-01 은 measure --phase before 를 남기지 않았다(수정 전 값은 review.json 관찰 · 전후 비교는 아래 덤프)
+- 기본 글씨 불변(30-12 ⓧ): routes.json 141줄 × 390·360 의 testid · 버튼 자리를 고치기 전후로 덤프 비교 — 차이는 지도 로딩 시점 차이만
+- 검사 때문에 바꾼 값: 런타임 CSS 변수 --ob-stage-h · --fit-photo(lint-tokens var 검사 FAIL) → 요소 style 에 직접 적기. 모양 차이 없음
+- 반송 · 질문(rules-builder): 338×734 × 1.3 에서 온보딩 그림 세 쪽 생략(③). 30-1 셈(≈221)과 달리 쓸 수 있는 틀 높이가 약 195 이고 2쪽은 ①~④ 뒤에도 종이 내용 164 + 여백 16 + 틀 안쪽 20 ≈ 200 (머리글이 두 줄) 이라 들지 않는다. 30-4 에 없는 여백 줄이기는 하지 않았다
+- 관찰(기존 · 고치지 않음): 배포본에서 /register-confirm?state=empty-recent 를 직접 열면 올린 사진이 없어 「Invalid time value」 빈 화면(운영 빌드는 ?state= 를 읽지 않음). 실제 사진 고르기 흐름은 정상
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS(7/7) · lint-code-copy PASS · check-coverage PASS(8/8) · first-run.mjs 모두 PASS · geometry.mjs PASS 4줄(30-12 ⓢ~ⓦ · ⓨ · ⓩ · 338×734 × 1.0/1.15/1.3 · 360×640 포함) · capture PASS(508/508 · 겹침 226/226 · 코드 해시 sha256:d566c508bfe205e4e9fe6d02c5291606aca78e90f4ddff83470a3e5478ab5d15)
+- 배포본(vite preview): 온보딩 3쪽 · 빈 홈 · 실제 사진 고르기 → register-confirm 을 390×844 · 360×800(1.3) · 338×734(1.0 · 1.3) 확인, 콘솔 오류 0
+- 자체 확인(참고): 338×734 화면 캡처 묶음을 눈으로 확인. 실제 휴대폰 미확인
+
+## 라운드 · 2026-12-28 · first-run 수정 라운드 4 (fr-r4-01 · 03 · 04)
+- 화면: 새 화면 · 상태 · Custom · 문구 키 없음. 설치: 없음. design/03-rules · content.json 은 고치지 않음
+- fix-list: fr-r4-01 수정 · fr-r4-03 수정 · fr-r4-04 수정 · fr-r4-02 · 앱 전체 오류 화면은 G3 재승인 뒤(지시)
+- fr-r4-01: register-confirm 이 방문 번호 · 고른 사진 · 읽기 실패 묶음 없이 열리면(실제 모드) 아무것도 그리지 않고 /home 으로 replace. 저장한 뒤 뒤로 간 앞 칸도 같은 처리
+- fr-r4-03: 불러오는 중(loading · photo-only)이고 원장 아래 남는 높이가 루트 글꼴의 24배가 안 되면 사진 칸은 자리만 두고 숨김. 390×844 · 360×800 기본 글씨는 그대로. 화면 프레임 기록에서 큰 사진이 보였다가 줄거나 사라지는 경우 0 (360 × 1.3 · 338×734 × 1.0 · 1.3)
+- fr-r4-04: privacy__chevron 을 글자 크기 상자(t5)로 두고 그림을 가운데에. 글씨 100 · 115 · 130 % 에서 글자 가운데와 0.7px 이내, 크기 16 · 18.4 · 20.8. 1.0 의 한 줄 모양은 화살표가 1px 위로(전에는 1px 아래로 치우침)
+- 같은 원인: fr-r4-01 → 메모리 값을 기대하는 다른 화면을 직접 열기 · 새로고침으로 훑음(scan · receipt 각 step · visit-detail · place-detail · login · search · map · nearby · 알림 3 · policy-document · settings) — 빈 화면 · 콘솔 오류 없음, 함께 고칠 곳 없음
+- 배포본(vite preview): 고른 뒤 새로고침 · 다시 새로고침 · 뒤로 · 바깥에 다녀와 뒤로, 기록 있음 · 없음 모두 /home(빈 홈 · 기록 목록) · 오류 0
+- 확인 스크립트: first-run.mjs 에 fr-r4-01 묶음 추가
+- 검사 때문에 바꾼 값: 없음
+- 자체 확인(참고): 사진 칸 · 화살표는 측정 기록으로 확인. 실제 휴대폰 미확인
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · first-run.mjs 모두 PASS · geometry.mjs PASS · capture 미실행(지시 · G3 뒤 한 번)
+- 재작업: 사진 칸 숨김 조건 1회 · 확인 스크립트 바깥 주소 1회
+
+## 라운드 · 2026-12-28 · first-run 수정 라운드 4 남은 구현 (G3 재승인 뒤 · fr-r4-01 · 02 · 03 · 04 · 05)
+- 화면: 화면×상태 추가 없음 · Custom 새로 없음 · 설치 없음. 설계 파일 · content.json 고치지 않음 · versionCode 2 그대로
+- fix-list: 02 수정(useLowScreen: 글 간격 x2 로 다시 재고 2쪽을 다시 맞춘 뒤에만 그림 생략 · JournalSheet fitLow ⑤ ⑥ · 생략하면 글 묶음 세로 가운데) · 01 수정(src/ui/AppError.tsx 새 · main.tsx 에서 App 을 감쌈 · 섰을 때 시작 화면 걷기) · 03 수정(위치 없는 새 사진의 불러오기 = 보이지 않는 결과 짜임을 놓고 재서 값을 옮김 · 앞 라운드의 「자리만 두고 숨김」 삭제 · 불러오는 중에도 일시 원장 칸) · 04 수정(화살표 calc(line-height-t3 − x0_5)) · 05 코드 변경 없음(338×734 · 1.15 · 1.3 · 360 · 390 × 1.0 · 1.3 에서 「카카오 로그인」 안 갈림)
+- 같은 원인: 02 → 낮은 화면의 다른 생략 판정은 useFirstFit(단계를 다 밟은 뒤 생략)이라 같은 건너뜀 없음 · 01 → 경계 하나가 모든 화면을 감쌈 · 03 → 다른 불러오기에는 맞춤 뒤 줄어드는 사진 칸 없음
+- 픽스처(개발 서버): loading &fx=no-location · no-location-blocked · empty-recent 에 hasLocation false + takenAt · 오류 확인 주소 ?__crash (DevCrash — 배포본 · APK 묶음에 없음 확인)
+- 338×734 × 1.3(안전 영역 24 · 48): 온보딩 2쪽 여유 3px(종이 안쪽 175 − 내용 172) · 세 쪽 틀 195 · 제목 y 322. 360×640 × 1.3 은 그림이 들어감(여유 0px) — 30-12 ㉡ 의 「빠지는 크기」는 360×600 × 1.3 으로 확인
+- 증거: checks/geometry.mjs 「수정 라운드 4」 묶음(㉠ ㉡ ㉣ ㉤ ㉥) · checks/first-run.mjs(㉦ · 실제 사진 고르기의 인화 첫 프레임). 기본 글씨 390 · 360 덤프 282줄 비교 — 차이 1줄(지도 로딩 시점). measure --phase before 는 남기지 않음
+- 검사 때문에 바꾼 값: 없음
+- 관찰(고치지 않음): 338×734 × 1.3 온보딩 2쪽 머리글이 「식당 후보 / · 날짜」로 꺾여 가운뎃점이 줄 머리에 옴(문구 · 묶음 규칙)
+- 자체 확인(참고): 338×734 × 1.3 온보딩 세 쪽 · 오류 화면 캡처를 눈으로 확인. 실제 휴대폰 미확인
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · first-run.mjs 모두 PASS · geometry.mjs PASS 5줄 · capture PASS(508/508 · 겹침 226/226 · 코드 해시 sha256:9213ec3cbb370ada0f7de1b2223d7fae8094c5e09960fbabd89bfc4927e3b49e)
+- 배포본(vite preview): 첫 방문 · 온보딩 · 건너뛰기 · 식당 찾기 정상 · 고른 뒤 새로고침 네 경우(기록 있음 · 없음) 홈 · 일부러 낸 오류에서 오류 화면 → 버튼 → 홈
+- 디버그 APK: npx cap sync android → assembleDebug 성공(android/app/build/outputs/apk/debug/app-debug.apk). ANDROID_HOME 은 환경 변수로만
+- 재작업: geometry 불러오는 중 기다리기 조건 1회 · first-run 은 geometry 와 동시에 돌릴 때 F28 1건 FAIL · 시간 초과 → 따로 다시 돌려 모두 PASS

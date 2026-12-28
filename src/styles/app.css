@@ -156,6 +156,36 @@ body {
   outline-offset: calc(var(--seed-dimension-x0_5) * -1);
 }
 
+/* 하단 바가 없거나 숨은 화면은 틀 바닥에 안전 영역 높이의 불투명한 띠 — 지나가는 글 · 버튼이 보이지도 눌리지도 않는다 (30-13).
+   안전 영역이 0 이면 높이 0 */
+.app-frame:not(.ob-frame):not(:has(.bottom-bar:not([data-hidden]), .map-bar))::after {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: calc(var(--seed-dimension-x16) * 7.5);
+  height: var(--seed-safe-area-bottom, 0px);
+  background-color: inherit;
+  transform: translateX(-50%);
+}
+.app-frame:not(.ob-frame):not(.camera-frame):not(:has(.bottom-bar, .map-bar)) > .app-frame__body {
+  padding-bottom: var(--seed-safe-area-bottom, 0px);
+}
+
+/* 앱 전체 오류 화면 (30-15) — 글 묶음은 가운데, 넘치면 위부터 스크롤(윗부분이 잘리지 않게 auto 여백) */
+.app-error {
+  padding-top: var(--seed-safe-area-top, 0px);
+}
+.app-error > .app-error__body {
+  padding: var(--seed-dimension-x6) var(--seed-dimension-spacing-x-global-gutter);
+}
+.app-error__group {
+  margin-block: auto;
+  text-align: center;
+}
+
 /* 하단 고정 줄 */
 .bottom-bar {
   position: sticky;

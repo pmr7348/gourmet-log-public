@@ -99,7 +99,7 @@ export const supabaseAuth: AuthClient = {
     const user = data.session.user;
     // 같은 카카오의 지워진 옛 계정 id — 못 받아도 로그인은 계속한다
     const state = await accountState().catch(() => ({ deleted: false, oldAccountIds: [] as string[] }));
-    return { accountId: user.id, nickname: nicknameOf(user), deletedAccountIds: state.oldAccountIds };
+    return { accountId: user.id, nickname: nicknameOf(user), deletedAccountIds: state.oldAccountIds, createdAt: user.created_at };
   },
   async deleteAccount(accountId) {
     await currentUser(accountId);

@@ -824,3 +824,62 @@
 - 하네스에 남길 것: ① 처리방침 같은 법정 문서 반영을 G2 배포 선행 조건이 아니라 /build 체크 항목으로도 걸 것(1회차 Major 원인) ② 값 뒤 조사는 캡처 고정 예시로는 안 보임 — lint-copy 에 `}를` · `}을` 같은 고정 조사 경고 후보 ③ 실기기 지오펜스 시험은 아직 — 게이트 밖 수동 확인 항목
 - 12-18 추가: 에뮬레이터 실기 시험(고지→권한 순서 · 근처 알림 · 5분 뒤 재방문 갱신 · 알림 탭 이동 · 재부팅 재등록 모두 통과)에서 「백그라운드 3분+ 복귀 직후 이동 시 빈 화면」 결함 발견 → 수정 · 4·5회차 PASS · G5 재승인 2026-12-18T16:01:49. 하네스에 남길 것 ④ 캡처 게이트는 앱 복귀 · 백그라운드 같은 생명주기를 못 본다 — 앱 빌드 라운드는 에뮬레이터 생명주기 시험을 체크 항목으로
 - 12-21 추가: 사용자 신고 버그(방문 날짜 연·월 휠 미반영) — build 3회 · audit 3회(1 PASS+Minor dp-02 → 2 FAIL Major dp-03 → 3 PASS) · G5 재승인. 하네스에 남길 것 ⑤ 수정이 새 결함을 낳음(dp-02 고치며 dp-03) — 상태 기반 수정은 「갔다 되돌리기 · 즉시 확인」 경우를 빌더 확인 목록에 기본으로 ⑥ capture 의 vite 자동 기동이 실패 — 코디네이터가 서버를 띄워 우회, capture.mjs 서버 기동 점검 필요
+
+### first-run 묶음 (2026-12-27 ~)
+| 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
+|---|---|---|---|---|---|
+| prototype-builder | 0단계 시험 — 앱 사진 위치 읽기 (ACCESS_MEDIA_LOCATION · OPEN_DOCUMENT) | 2026-12-27T18:06:10+09:00 (배정 직전 측정) | 2026-12-27T18:28:18+09:00 (보고 확인 시각) | — | assembleDebug 성공(에이전트 보고) · 웹 게이트 대상 아님(src 변경 없음) |
+| structure-builder | /structure first-run (온보딩 · 빈 홈 · 사진 위치 안내 · 읽기 실패) | 2026-12-27T18:34:36+09:00 | 2026-12-27T18:40:20+09:00 | 6 | check-contract PASS |
+| ux-auditor | /audit precheck first-run (회차 49) | 2026-12-27T18:40:40+09:00 | 2026-12-27T18:45:01+09:00 | 4 | check-audit-output PASS · 새 지적 Critical 0 · Major 9 · Minor 7 |
+| structure-builder | /structure first-run 수정 1 (pc-250 ~ 265) | 2026-12-27T18:45:02+09:00 | 2026-12-27T18:49:02+09:00 | 4 | check-contract PASS |
+| ux-auditor | /audit precheck first-run 재점검 (회차 50) | 2026-12-27T18:49:04+09:00 | 2026-12-27T18:51:27+09:00 | 2 | check-audit-output PASS · 16건 해결 · 새 지적 Major 1 · Minor 5 |
+| structure-builder | /structure first-run 수정 2 (pc-266 ~ 271) | 2026-12-27T18:51:29+09:00 | 2026-12-27T18:53:16+09:00 | 2 | check-contract PASS (첫 실행 FAIL → 표기 고친 뒤) |
+| ux-auditor | /audit precheck first-run 확인 (회차 51) | 2026-12-27T18:53:17+09:00 | 2026-12-27T18:54:44+09:00 | 1 | check-audit-output PASS · 6건 해결 · 새 지적 Minor 2 |
+| structure-builder | /structure first-run 수정 3 (pc-272 · 273) | 2026-12-27T18:54:45+09:00 | 2026-12-27T18:55:36+09:00 | 1 | check-contract PASS |
+| ux-writer | /write-copy first-run (+ 다듬기 1회, 두 번 합산) | 2026-12-27T19:08:32+09:00 | 2026-12-27T19:12:13+09:00 | 4 | lint-copy 첫 실행 FAIL 5/6(폐기 상태 키) → PASS |
+| rules-builder | /rules first-run 시안 2안(FRA · FRB) · 규칙 초안 30절 | 2026-12-27T19:12:14+09:00 | 2026-12-27T19:28:40+09:00 | 16 | check-rules --draft PASS |
+| ux-auditor | /audit preview first-run 회차 1 | 2026-12-27T19:28:56+09:00 | 2026-12-27T19:31:55+09:00 | 3 | check-audit-output PASS · 검수 FAIL (Major 1 pv-fr-01 · Minor 17) |
+| rules-builder | /rules first-run 시안 수정 라운드 1 (pv-fr 17건) | 2026-12-27T19:32:00+09:00 | 2026-12-27T19:44:10+09:00 | 12 | capture --preview PASS · check-rules --draft PASS |
+| structure-builder | /structure first-run A안 반영 (하단 버튼 자리 · 2쪽 두 열) | 2026-12-27T19:45:31+09:00 | 2026-12-27T19:46:25+09:00 (보고 확인 시각) | 1 | check-contract PASS |
+| ux-auditor | /audit preview first-run 회차 2 | 2026-12-27T19:44:13+09:00 | 2026-12-27T19:46:36+09:00 (보고 확인 시각) | 2 | check-audit-output PASS · 검수 FAIL (Major 1 = B안 pv-fr-19 · A안 Major 0) |
+| ux-writer | /write-copy 온보딩 2쪽 그림 예시 값 9개 · 3쪽 그림 설명 | 2026-12-27T19:45:31+09:00 | 2026-12-27T19:53:18+09:00 (보고 확인 시각) | — | lint-copy FAIL 5/6 (G2 재승인 필요 — 문구 문제 아님) |
+| rules-builder | /rules A안 선택 · 다듬기 라운드 2 | 배정 시각 미측정 | 2026-12-27T19:53:18+09:00 (보고 확인 시각) | — | capture --preview PASS · check-rules FAIL 12/15 (G2 재승인 · 시안 재검수 대기) |
+| ux-auditor | /audit preview first-run 회차 3 (A안) | 2026-12-27T19:53:20+09:00 | 2026-12-27T19:55:09+09:00 (보고 확인 시각) | 2 | check-audit-output PASS · 검수 PASS (Minor 4) |
+| structure-builder · rules-builder | first-run pv-fr-28 (3쪽 그림 문장) · pv-fr-26 · 27 (2쪽 간격 규칙) — 두 배정 연달아 | 2026-12-27T19:55:11+09:00 | 2026-12-27T19:56:55+09:00 | 두 배정 합산 | check-contract PASS · check-rules FAIL (G2 재승인 대기) |
+| prototype-builder | first-run P4 안드로이드 (사진 위치 플러그인) | 2026-12-27T20:06:36+09:00 (에이전트 기록 파일 생성 시각) | 2026-12-27T20:34:13+09:00 (보고 확인 시각) | 28 | 게이트 없음 — 화면 연결 뒤 가상 폰 통합 시험 필요 |
+| prototype-builder | first-run P4 화면 (온보딩 · 빈 홈 · 영수증 길 · 위치 안내 · 읽기 실패) | 2026-12-27T20:06:36+09:00 (에이전트 기록 파일 생성 시각) | 2026-12-27T21:09:14+09:00 (보고 확인 시각) | 63 | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS |
+| ux-auditor | /audit final first-run 1회차 | 2026-12-27T21:09:19+09:00 | 2026-12-27T21:23:41+09:00 (보고 확인 시각) | 14 | check-audit-output PASS · 검수 FAIL (Major 3 · Minor 9) |
+| prototype-builder | first-run 가상 폰 통합 시험 (고치지 않음) | 2026-12-27T21:09:19+09:00 | 2026-12-27T21:47:07+09:00 (보고 확인 시각) | 38 | 기본 길 통과 · 충돌 0 · Major 1 (설정에서 돌아온 뒤 = fr-r1-04) · 원인 미상 읽기 실패 1 |
+| structure-builder | first-run 수정 라운드 1 구조 보완 (설정 복귀 · 또 못 읽음 · 순서) | 2026-12-27T21:47:09+09:00 | 2026-12-27T21:49:51+09:00 (보고 확인 시각) | 3 | check-contract PASS 9/9 · 결과 화면 「위치 채우기」는 범위에서 빼도록 되돌려 보냄 |
+| structure-builder | first-run 수정 라운드 1 구조 보완 최종본 (위치 채우기 제외) | 2026-12-27T21:49:55+09:00 | 2026-12-27T21:50:57+09:00 (보고 확인 시각) | 1 | check-contract PASS · G2 재승인 필요 |
+| ux-writer | first-run 수정 라운드 1 문구 | 2026-12-27T21:50:59+09:00 | 2026-12-27T21:52:43+09:00 (보고 확인 시각) | 2 | lint-copy FAIL 5/6 (G2 재승인 필요 — 문구 문제 아님) |
+| rules-builder | first-run 수정 라운드 1 규칙 (30-2 · 10 · 11 · 12) | 2026-12-27T21:50:59+09:00 | 2026-12-27T21:53:10+09:00 (보고 확인 시각) | 2 | check-rules FAIL 14/15 (G2 재승인 필요) |
+| ux-auditor | /audit precheck first-run 수정 라운드 1 (회차 52) | 2026-12-27T21:50:59+09:00 | 2026-12-27T21:53:42+09:00 (보고 확인 시각) | 3 | check-audit-output PASS · 검수 PASS (새 Major 1 · Minor 5 → 승인 전에 반영) |
+| structure-builder | first-run pc-274~279 반영 | 2026-12-27T21:53:44+09:00 | 2026-12-27T21:54:50+09:00 (보고 확인 시각) | 1 | check-contract PASS · G2 재승인 필요 |
+| ux-writer | first-run 문구 보완 (pc-274 · 275 · 276) | 2026-12-27T21:54:52+09:00 | 2026-12-27T21:55:24+09:00 (보고 확인 시각) | 1 | lint-copy FAIL 5/6 (G2 재승인 필요) |
+| prototype-builder | first-run 수정 라운드 1 (fr-r1-01~11 · fr-09 조사 · 가상 폰 확인) — 두 배정 이어서 | 2026-12-27T21:47:09+09:00 | 2026-12-27T23:30:38+09:00 (보고 확인 시각) | 103 (승인 대기 포함) | lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS |
+| ux-auditor | /audit final — first-run 2회차 | 2026-12-27T23:30:39+09:00 | 2026-12-27T23:42:14+09:00 | 12 | check-audit-output PASS · check-review PASS |
+| rules-builder | first-run 수정 라운드 2 (6-5 적용 자리 · 덩어리 줄바꿈) | 2026-12-27T23:48:26+09:00 (배정 직전 확인 시각) | 2026-12-27T23:49:59+09:00 (보고 확인 시각) | 2 | check-rules PASS 15/15 · G3 재승인 필요 |
+| structure-builder | first-run 수정 라운드 2 (F28 짝 판정 · 위치 채우기 · F27 닫힘) | 2026-12-27T23:48:26+09:00 (배정 직전 확인 시각) | 2026-12-27T23:50:53+09:00 (보고 확인 시각) | 2 | check-contract PASS 9/9 · G2 재승인 필요 |
+| prototype-builder | first-run 수정 라운드 2 (fr-r2-01~06) — 두 배정 이어서 | 2026-12-27T23:48:26+09:00 (배정 직전 확인 시각) | 2026-12-28T00:51:22+09:00 (보고 확인 시각) | 63 (승인 대기 포함) | capture PASS 508/508 · check-coverage PASS · lint-tokens PASS · lint-code-copy PASS |
+| ux-auditor | /audit final — first-run 3회차 | 2026-12-28T00:51:23+09:00 | 2026-12-28T01:03:39+09:00 | 12 | check-audit-output PASS · check-review PASS |
+| rules-builder | first-run 수정 라운드 3 (30-10 그림 생략 · 30-11 찾는 동안) | 2026-12-28T01:46:54+09:00 | 2026-12-28T01:50:02+09:00 (보고 확인 시각) | 3 | check-rules PASS 15/15 · G3 재승인 필요 |
+| ux-writer | first-run 수정 라운드 3 (gx-03 설정 안내) | 2026-12-28T02:12:09+09:00 (배정 직전 확인 시각) | 2026-12-28T02:13:37+09:00 (보고 확인 시각) | 1 | lint-copy PASS 6/6 · G3 재승인 필요 |
+| rules-builder | first-run 수정 라운드 3 (gx-01 · 02 · 05 좁은 화면 규칙) | 2026-12-28T02:12:09+09:00 (배정 직전 확인 시각) | 2026-12-28T02:15:21+09:00 (보고 확인 시각) | 3 | check-rules PASS 15/15 · G3 재승인 필요 |
+| prototype-builder | first-run 수정 라운드 3 앞부분 (fr-r3-02~05 · gx-04 자동 백업 끄기) | 2026-12-28T01:46:54+09:00 | 2026-12-28T02:42:39+09:00 (보고 확인 시각) | 56 | lint-tokens PASS · lint-code-copy PASS · check-coverage FAIL(G3 재승인 필요) · capture 미실행 |
+| rules-builder | first-run 수정 라운드 3 (첫 화면 맞춤 순서 · 자세히 자리 · FoundVisitCard 명세) | 2026-12-28T02:42:41+09:00 (배정 직전 확인 시각) | 2026-12-28T02:44:26+09:00 (보고 확인 시각) | 2 | check-rules PASS 15/15 · G3 재승인 필요 |
+| ux-writer | first-run 수정 라운드 3 (조회 중 카드 읽기 이름 키) | 2026-12-28T02:42:41+09:00 (배정 직전 확인 시각) | 2026-12-28T02:44:26+09:00 (보고 확인 시각) | 2 | lint-copy PASS 6/6 · G3 재승인 필요 |
+| prototype-builder | first-run 수정 라운드 3 남은 구현 · 전체 캡처 | 2026-12-28T03:46:49+09:00 | 2026-12-28T04:32:51+09:00 | 46 | capture · lint-tokens · lint-code-copy · check-coverage 결과 파일 PASS |
+| ux-auditor | /audit final first-run 4회차 | 2026-12-28T04:33:06+09:00 | 2026-12-28T04:43:34+09:00 | 10 | check-audit-output PASS 4/4 · 검수 FAIL · check-review FAIL 9/11 |
+| ux-writer | first-run 수정 라운드 4 (오류 화면 문구 · 줄 묶기) | 2026-12-28T10:21:44+09:00 | 2026-12-28T10:22:32+09:00 | 1 | lint-copy PASS 6/6 · G3 재승인 필요 |
+| rules-builder | first-run 수정 라운드 4 (온보딩 여백 · 오류 화면 · 사진 칸 · 화살표) | 2026-12-28T10:21:44+09:00 | 2026-12-28T10:23:56+09:00 | 2 | check-rules PASS 15/15 · G3 재승인 필요 |
+| prototype-builder | first-run 수정 라운드 4 앞부분 (새로고침 · 사진 칸 · 화살표) | 2026-12-28T10:21:44+09:00 | 2026-12-28T13:50:20+09:00 | 209 | lint-tokens · lint-code-copy PASS · 캡처는 G3 뒤 (중간 약 3시간 변경 없음 — 이유 미확인) |
+| prototype-builder | first-run 수정 라운드 4 남은 구현 · 전체 캡처 · 디버그 APK | 2026-12-28T22:30:45+09:00 | 2026-12-28T23:23:07+09:00 | 52 | capture · lint-tokens · lint-code-copy · check-coverage 결과 파일 PASS |
+| ux-auditor | /audit final first-run 5회차 | 2026-12-28T23:23:07+09:00 | 2026-12-28T23:38:11+09:00 | 15 | check-audit-output PASS 4/4 · 검수 PASS(5회차) · check-review PASS 11/11 |
+
+### first-run 라운드 요약 (2026-12-27 ~ 12-28 · G5 2026-12-28T23:39:57)
+- 최종 검수 5회차: 1회차 FAIL(Major 3) · 2회차 PASS(Minor 6) · 3회차 PASS(Minor 5) · 4회차 FAIL(Major 1 — 전부터 있던 새로고침 빈 화면) · 5회차 PASS(Minor 2). 상한 3라운드를 넘겨 사용자 결정으로 한 라운드 더.
+- 배운 것 1: 실제 갤럭시(화면 확대 + 글씨 1.15)에서 온보딩 글 잘림 · 자동 백업 · 설정 안내 문구 오류가 나왔다. 338×734 와 안전 영역 흉내를 검사에 넣었다 — 다음 묶음은 처음부터 넣는다.
+- 배운 것 2: 규칙의 셈(틀 221)과 실제(195)가 달라 G3 를 한 번 더 받았다. 빠듯한 높이는 규칙을 확정하기 전에 화면에서 잰다.
+- 배운 것 3: 검사가 개발 서버의 ?state= 만 봐서 배포본의 새로고침 빈 화면을 늦게 찾았다. 「고른 뒤 새로고침」을 first-run.mjs 에 넣었다.
+- 넘긴 것: fr-r5-01 · fr-r5-02(Minor), 실제 폰 재확인(온보딩 2쪽 여유 3px · 오류 화면 · 재설치 뒤 기록).

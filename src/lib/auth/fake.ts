@@ -7,6 +7,7 @@ const ORIGIN_KEY = "gl.login.origin";
 const FINISHED_KEY = "gl.login.finished";
 const PENDING_KEY = "gl.login.pending";
 const RECEIPT_KEY = "gl.login.receipt";
+const INTRO_KEY = "gl.login.from-intro";
 
 async function call<T>(url: string, init?: { method?: string; body?: unknown }): Promise<T> {
   let res: Response;
@@ -40,6 +41,22 @@ export const loginOrigin = {
       return window.sessionStorage.getItem(RECEIPT_KEY) || undefined;
     } catch {
       return undefined;
+    }
+  },
+  /** 온보딩에서 「영수증으로 남기기」로 들어온 사람 — intro 는 들어온 것, login 은 거기서 로그인까지 나간 것. 로그인에 성공하면 그 영수증의 「뒤로」는 기록함이다 (F3-i · pc-259) */
+  setIntro: (v: "intro" | "login" | null) => {
+    try {
+      if (v) window.sessionStorage.setItem(INTRO_KEY, v);
+      else window.sessionStorage.removeItem(INTRO_KEY);
+    } catch {
+      /* 못 남기면 뒤로 가기는 이력 그대로 */
+    }
+  },
+  getIntro: (): string | null => {
+    try {
+      return window.sessionStorage.getItem(INTRO_KEY);
+    } catch {
+      return null;
     }
   },
   set: (v: LoginOriginName) => {

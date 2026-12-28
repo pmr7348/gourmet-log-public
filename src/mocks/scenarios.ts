@@ -149,9 +149,32 @@ const seedNotification = (rated: boolean, rating: Rating | undefined, reasons: R
 
 const DONE_IDS = ["v1", "v2", "v5", "v6", "v9", "v3", "v4", "v7", "v8", "v10", "v11"];
 /** 정리 끝 응답 — 숫자(visits · places · needsCheck)는 화면이 지금 기록에서 다시 읽으므로 자리만 채운다 */
-function doneStatus(seed: string, o: { photos: number; ids: string[]; firstSaved?: boolean; expanded?: boolean; settled?: boolean }) {
-  return http.get("/api/scan/status", () => HttpResponse.json({ phase: "done", photos: o.photos, visits: o.ids.length, places: 0, ids: o.ids, needsCheck: 0, seed, ...(o.firstSaved ? { firstSaved: true } : {}), ...(o.expanded ? { expanded: true } : {}), ...(o.settled ? { settled: true } : {}) }));
+function doneStatus(seed: string, o: { photos: number; ids: string[]; firstSaved?: boolean; expanded?: boolean; settled?: boolean }, more: () => Record<string, unknown> = () => ({})) {
+  return http.get("/api/scan/status", () => HttpResponse.json({ phase: "done", photos: o.photos, visits: o.ids.length, places: 0, ids: o.ids, needsCheck: 0, seed, ...(o.firstSaved ? { firstSaved: true } : {}), ...(o.expanded ? { expanded: true } : {}), ...(o.settled ? { settled: true } : {}), ...more() }));
 }
+
+/** 읽지 못한 사진의 목록 (F28) — 고른 순서와 파일 이름 */
+const failedFiles = (...orders: number[]) => orders.map((order) => ({ order, name: `IMG_204${order}.jpg` }));
+
+/** 빠진 사진이 있는 정리 결과의 모양 — 주소의 fx 이름이 정한다 (flows 「first-run 캡처 픽스처」) */
+function partialFacts() {
+  switch (new URLSearchParams(window.location.search).get("fx")) {
+    // 5장 중 2장 실패 뒤 2장을 다시 골랐다 — 1장은 이미 넣은 것, 1장은 새 방문, 1장은 아직 빠짐
+    case "duplicate":
+      return { readFailed: failedFiles(4), duplicates: 1 };
+    case "reread-failed-again":
+      return { readFailed: failedFiles(2), rereadFailed: true };
+    // 다시 고른 2장을 못 읽음 — 1장은 빠진 것과 같은 이름(그대로), 1장은 새 이름(이름만 더해 장수 +1)
+    case "repick-failed-again":
+      return { readFailed: [...failedFiles(2), { order: 5, name: "IMG_2047.jpg", nameOnly: true }], repickFailed: true };
+    // 6장 중 4장 실패 · 로그인 전 첫 기록 · 위치를 읽지 않음 — 가장 빽빽한 모양
+    case "crowded":
+      return { readFailed: failedFiles(2, 3, 5, 6), firstSaved: true, locationOff: "askable", ids: ["v9", "v3"], visits: 2, photos: 2 };
+    default:
+      return { readFailed: failedFiles(2) };
+  }
+}
+
 
 /** 폴링할 때마다 한 걸음씩 — 읽는 중 45% → 90% → (100% 머묾) → 완료 (모션 캡처용) */
 function scanProgress() {
@@ -348,7 +371,6 @@ export const scenarios = {
     default: [ui("onboarding", { page: 0 })],
     "page-2": [ui("onboarding", { page: 1 })],
     "page-3": [ui("onboarding", { page: 2 })],
-    "permission-denied": [ui("onboarding", { denied: true })],
   },
   scan: {
     default: [http.get("/api/scan/status", () => HttpResponse.json({ phase: "idle" }))],
@@ -366,10 +388,15 @@ export const scenarios = {
     // 방문 1건 · 첫 방문 · 식당 정해짐 — 카드 1줄 · 도장 없음
     "done-one": [doneStatus("done-one", { photos: 2, ids: ["v9"] })],
     // 실제 기록 모드의 자동 정리가 식당을 하나도 못 정한 모양(F1-f) — 방문 2건(v3 + v13) 모두 식당 미정 · 다시 간 0건 · 도장 없음
+    // 읽지 못한 사진이 있는 정리 결과 (F28)
+    "done-read-partial": [doneStatus("done-read-partial", { photos: 3, ids: ["v9", "v5", "v2"] }, partialFacts)],
     "done-all-unmatched": [
       http.get("/api/scan/status", () => {
         if (!db.visits.some((x) => x.id === extraUnmatched.id)) db.visits.push(structuredClone(extraUnmatched));
-        return HttpResponse.json({ phase: "done", photos: 2, visits: 2, places: 0, ids: ["v3", "v13"], needsCheck: 2, seed: "done-all-unmatched" });
+        // 사진 속 위치를 읽지 않아 모두 식당 미정 — fx blocked · location-allowed · location-limited (F27)
+        const f = new URLSearchParams(window.location.search).get("fx") ?? "";
+        const result = f === "location-allowed" ? "allowed" : f === "location-limited" ? "limited" : undefined;
+        return HttpResponse.json({ phase: "done", photos: 2, visits: 2, places: 0, ids: ["v3", "v13"], needsCheck: 2, seed: "done-all-unmatched", locationOff: f === "blocked" ? "blocked" : "askable", ...(result ? { locationResult: result } : {}) });
       }),
     ],
     // 방문 3건 · 모두 그 식당의 첫 방문 — 도장 없음 · 「다시 간 식당」 줄 없음 · 사진 없는 방문 1건
@@ -422,7 +449,7 @@ export const scenarios = {
     ],
     // 지금 위치 길(fx current-location)은 사진 · 일시를 그대로 두고 후보 자리만 뼈대 — 위치를 구하는 중의 모습
     loading: [
-      uiFx("register-confirm", (fx) => (fx === "current-location" ? { phase: "loading", basis: "current", hasLocation: true } : { basis: "photo", hasLocation: true })),
+      uiFx("register-confirm", (fx) => (fx === "current-location" ? { phase: "loading", basis: "current", hasLocation: true } : fx === "no-location" || fx === "no-location-blocked" ? { basis: "photo", hasLocation: false, takenAt: minutesAgo(30), ...(fx === "no-location-blocked" ? { locationOff: "blocked" } : {}) } : { basis: "photo", hasLocation: true })),
       http.get("/api/candidates", async ({ request }) => {
         if (fxName() === "current-location") return HttpResponse.json(candidatesBody(true, new URL(request.url).searchParams.get("visitId")));
         await delay("infinite");
@@ -436,7 +463,16 @@ export const scenarios = {
         return fxName() === "no-taken-at" ? { ...body, takenAt: minutesAgo(1), takenAtKnown: false } : body;
       }),
     ],
-    "empty-recent": [candidates(() => ({ ...candidatesBody(true), takenAt: minutesAgo(30), takenAtKnown: true }))],
+    // fx photo-location-off-recent — 사진 속 위치를 읽지 않은 방금 찍은 사진 (F27)
+    "empty-recent": [
+      uiFx("register-confirm", (fx) => ({ hasLocation: false, takenAt: minutesAgo(30), ...(fx === "photo-location-off-recent" ? { locationOff: "askable" } : fx === "photo-location-off-blocked" ? { locationOff: "blocked" } : fx === "photo-location-off-allowed" ? { locationOff: "blocked", locationAllowed: true } : {}) })),
+      candidates(() => ({ ...candidatesBody(true), takenAt: minutesAgo(30), takenAtKnown: true })),
+    ],
+    // 사진 속 위치를 읽지 않음 (F27) — fx blocked 면 설정으로 안내
+    // location-allowed = 설정에서 허용하고 돌아옴 · repick-failed-again = 다시 고른 사진을 모두 못 읽음
+    "photo-location-off": [uiFx("register-confirm", (fx) => ({ locationOff: fx === "blocked" || fx === "location-allowed" ? "blocked" : "askable", ...(fx === "location-allowed" ? { locationAllowed: true } : {}), ...(fx === "repick-failed-again" ? { repickFailed: true } : {}) })), candidates(() => candidatesBody(true))],
+    // 고른 사진을 읽지 못함 (F28) — fx reread-failed-again 은 「다시 읽기」까지 실패한 뒤
+    "read-failed": [uiFx("register-confirm", (fx) => ({ readFailed: { failed: fx === "multi" ? failedFiles(1, 2, 3) : failedFiles(1), ...(fx === "reread-failed-again" ? { retried: true } : {}) }, ...(fx === "repick-failed-again" ? { repickFailed: true } : {}) }))],
     // 위치를 못 씀 — 이유 4가지(blocked · blocked-known · dismissed · unsupported · timeout)는 픽스처. blocked-known · unsupported 는 누르기 전에 알고 바로 연 첫 칸
     "locate-denied": [
       uiFx("register-confirm", (fx) => ({ phase: "locate-denied", reason: fx === "blocked-known" ? "blocked" : fx || "blocked", first: fx === "blocked-known" || fx === "unsupported" })),
@@ -529,7 +565,12 @@ export const scenarios = {
     // 읽는 중 — 기본은 끝나지 않는다(느린 안내 · 기다림 상한을 시나리오가 늦춰 캡처가 흔들리지 않게). fx slow = 안내가 바로 보임 · slow-late = 1.5초 뒤 (밀림 측정용)
     loading: [uiFx("receipt", (fx) => ({ phase: "read", photo: RECEIPT_PHOTO, slowAfterMs: fx === "slow" ? 0 : fx === "slow-late" ? 1500 : LONG_WAIT_MS, timeoutMs: LONG_WAIT_MS })), never("/api/receipt/read")],
     // 기록함에서 온 영수증 — 붙일 방문을 시트에서 고른다 (맨 위 후보는 메뉴 있는 방문). fx 로 같은 상태의 다른 읽기 결과를 세운다 (flows 「캡처 시나리오 — 4단계 F 묶음」)
-    result: [uiFx("receipt", (fx) => ({ phase: "read", photo: RECEIPT_PHOTO, ...(fx === "no-date" ? { takenAt: "2026-08-12T19:00" } : {}) })), readByFx()],
+    result: [
+      uiFx("receipt", (fx) => ({ phase: "read", photo: RECEIPT_PHOTO, ...(fx === "no-date" ? { takenAt: "2026-08-12T19:00" } : {}) })),
+      readByFx(),
+      // fx first-record — 로그인했지만 붙일 방문이 0건 (F1-g)
+      http.get("/api/visits", () => (fxName() === "first-record" ? HttpResponse.json({ visits: [], total: 0, needsCheck: 0, hasPlaces: false }) : undefined)),
+    ],
     // 방문 상세에서 온 영수증 — 붙일 방문이 정해져 있다 (메뉴가 있는 방문이라 붙일 때 확인 창)
     "result-for-visit": [ui("receipt", { phase: "read", visitId: "v1", photo: RECEIPT_PHOTO }), http.get("/api/receipt/read", () => HttpResponse.json(receiptBody()))],
     // 줄을 눌러 이름 · 수량 · 단가를 고치는 중 — fx edit-name-empty = 이름을 비운 줄(붙이기를 누르면 그 줄에 오류)
@@ -559,6 +600,8 @@ export const scenarios = {
     "limit-reached": [
       uiFx("receipt", (fx) => (fx === "service" ? { phase: "read", photo: RECEIPT_PHOTO } : { gate: "limit-reached", ...(fx === "for-visit" ? { visitId: "v1" } : {}) })),
       http.get("/api/receipt/read", () => HttpResponse.json({ error: "service-limit" }, { status: 429 })),
+      // fx zero-records — 붙일 방문이 0건이면 「메뉴 직접 적기」가 시트 없이 새 방문으로 (pc-271)
+      http.get("/api/visits", () => (fxName() === "zero-records" ? HttpResponse.json({ visits: [], total: 0, needsCheck: 0, hasPlaces: false }) : undefined)),
     ],
     // 로그인 안 함 — 열 때 판정. fx for-visit = 방문 상세에서 온 길 · login-flow = 로그인 시트를 올려 봄(캡처가 누름) · session-expired = 읽는 도중 로그인이 풀림
     "login-required": [

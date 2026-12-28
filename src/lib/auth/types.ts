@@ -47,7 +47,7 @@ export interface AuthClient {
   /** 주소(`/login?…`)에서 돌아온 결과 읽기 */
   readReturn(search: string): LoginReturn;
   /** 돌아온 확인값을 계정으로 바꾼다. 실패하면 AuthError(network | server) */
-  exchange(code: string): Promise<{ accountId: string; nickname: string; /** 서버가 「지워졌다」고 알려 주는 이 사용자의 옛 계정 id 들 */ deletedAccountIds: string[] }>;
+  exchange(code: string): Promise<{ accountId: string; nickname: string; /** 서버가 「지워졌다」고 알려 주는 이 사용자의 옛 계정 id 들 */ deletedAccountIds: string[]; /** 계정을 만든 때(ISO) — 알 수 있을 때만. 처음 쓰는 사람 판정(F26) */ createdAt?: string }>;
   /** 계정 지우기 — 서버 기록까지 바로 완전 삭제 */
   deleteAccount(accountId: string): Promise<void>;
   /** 이 기기의 로그인 끝내기(진짜 구현만 — 가짜는 없음). 실패해도 앱의 로그아웃은 막지 않는다 */

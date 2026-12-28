@@ -14,10 +14,6 @@ type Props = {
   lastLabel?: string;
   photo?: string;
   brandName: string;
-  /** full: 식당 상세 공유 카드 · mini: 소개 2쪽 축소판(높이 = 틀 높이 − x8 · 4:5 · 눌리지 않음 · role=img) */
-  size?: "full" | "mini";
-  /** mini 의 그림 이름 */
-  alt?: string;
   testId?: string;
 };
 
@@ -25,61 +21,12 @@ type Props = {
  * 한 장 보여주기 카드 — B 순간(사진 비중 · 스크림 · 큰 숫자)에 A 색 · 글자. 4:5 세로.
  * 사진이 없으면 종이 면 + 그릇 아이콘만(도장 없음 — 식당 단위 카드라 「이 방문」이 없다).
  */
-export function ShareCard({ place, visitsLabel, menus, rating, lastLabel, photo, brandName, size = "full", alt, testId }: Props) {
+export function ShareCard({ place, visitsLabel, menus, rating, lastLabel, photo, brandName, testId }: Props) {
   const [failed, setFailed] = useState(false);
   const hasPhoto = Boolean(photo) && !failed;
   const { lead, rest } = splitLead(visitsLabel);
   const ink = hasPhoto ? "fg.neutralInverted" : "fg.neutral";
   const sub = hasPhoto ? "fg.neutralInverted" : "fg.neutralMuted";
-  if (size === "mini") {
-    // 소개 2쪽 축소판 (24-2 A 전체 축소) — 카드 전체가 틀 안에 · 글 크기는 횟수 t8 · 「번 갔어요」 t3 · 이름 t5 · 메뉴 t2 · 마지막 방문 · 평가 t1(이 아래로 내려가지 않는다)
-    return (
-      <Box
-        position="relative"
-        background="bg.layerFloating"
-        data-testid={testId}
-        className="clip share-mini"
-        role={alt ? "img" : undefined}
-        aria-label={alt}
-        style={{ aspectRatio: "4 / 5", borderRadius: "var(--seed-radius-r3)", boxShadow: "var(--seed-shadow-s3)" }}
-      >
-        {hasPhoto ? (
-          <>
-            <img src={photo} alt={""} onError={() => setFailed(true)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-            <div className="share-mini__scrim" />
-          </>
-        ) : null}
-        <div className="share-mini__chip">
-          <img src="/assets/2d-graphic/logo/lockup-a.svg" alt={brandName} />
-        </div>
-        <div className="share-mini__text">
-          <Box display="flex" style={{ alignItems: "baseline", gap: 0 }}>
-            <Text textStyle="t8Bold" color={ink} className="tnum" style={{ lineHeight: 1 }}>
-              {lead}
-            </Text>
-            <Text textStyle="t3Bold" color={ink}>
-              {rest}
-            </Text>
-          </Box>
-          <Text textStyle="t5Bold" color={ink} maxLines={1}>
-            {place}
-          </Text>
-          {menus.length ? (
-            <Text textStyle="t2Regular" color={sub} maxLines={1}>
-              {menus.join(" · ")}
-            </Text>
-          ) : null}
-          {rating || lastLabel ? (
-            <Text textStyle="t1Medium" color={sub} maxLines={2} className="copy" data-testid="share-card-meta">
-              {lastLabel ? <span className="chunk">{lastLabel}</span> : null}
-              {lastLabel && rating ? " " : null}
-              {rating ? <span className="chunk">{rating}</span> : null}
-            </Text>
-          ) : null}
-        </div>
-      </Box>
-    );
-  }
   return (
     <Box
       position="relative"

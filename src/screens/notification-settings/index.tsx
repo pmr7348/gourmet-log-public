@@ -5,7 +5,7 @@ import { t } from "../../lib/content.ts";
 import { deriveState, isNative, missingRows, openOsSettings, pausedKinds, retry, setKind } from "../../lib/notify.ts";
 import type { Facts, Kind } from "../../lib/notify.ts";
 import { navigate } from "../../lib/router.tsx";
-import { pickForRecord } from "../../lib/upload.ts";
+import { pickForRecord } from "../../lib/readBatch.ts";
 import { useRemote } from "../../lib/useApi.ts";
 import { AppSoonDialog } from "../../ui/AppSoonDialog.tsx";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
@@ -59,7 +59,7 @@ export default function NotificationSettings() {
       : state === "location-while-in-use"
         ? { key: `${k}.location-while-in-use.open-os-settings`, testId: "open-os-settings", run: guard(openOsSettings) }
         : state === "no-places"
-          ? { key: `${k}.no-places.start-photo-pick`, testId: "start-photo-pick", run: guard(async () => void (await pickForRecord())) }
+          ? { key: `${k}.no-places.start-photo-pick`, testId: "start-photo-pick", run: () => void pickForRecord() } // 사진 고르기는 웹에서도 되는 일 — 「앱 출시 준비중」으로 막지 않는다
           : state === "error"
             ? { key: `${k}.error.retry`, testId: "retry", run: guard(retry) }
             : null;

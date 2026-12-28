@@ -1,29 +1,32 @@
-import { ActionButton, Callout, Text, VStack } from "@seed-design/react";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
-import { NumberedSteps } from "../../components/custom/NumberedSteps/index.tsx";
+import { ActionButton, Callout, Text } from "@seed-design/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import { JournalSheet } from "../../components/custom/JournalSheet/index.tsx";
 import { PageDots } from "../../components/custom/PageDots/index.tsx";
-import { PickedPhotoBundle } from "../../components/custom/PickedPhotoBundle/index.tsx";
 import { SealStamp } from "../../components/custom/SealStamp/index.tsx";
-import { ShareCard } from "../../components/custom/ShareCard/index.tsx";
-import { api } from "../../lib/api.ts";
+import type { AccountStatus } from "../../lib/accountTypes.ts";
+import { loginOrigin } from "../../lib/auth/fake.ts";
 import { t } from "../../lib/content.ts";
 import { crossfade } from "../../lib/crossfade.ts";
-import { fmtMonthDay } from "../../lib/format.ts";
+import { pickForRecord } from "../../lib/readBatch.ts";
 import { goBackTo, navigate } from "../../lib/router.tsx";
 import { dimPx, prefersReducedMotion, tokenMs } from "../../lib/tokenMs.ts";
-import { pickFiles, preparePicked, setPending } from "../../lib/upload.ts";
-import { ArtChain } from "../../ui/Art.tsx";
-import { Sentences, TwoLines } from "../../ui/Copy.tsx";
-import { Frame, Gutter } from "../../ui/Frame.tsx";
+import { useRemote } from "../../lib/useApi.ts";
+import { Sentences } from "../../ui/Copy.tsx";
+import { Frame } from "../../ui/Frame.tsx";
 import { useInit } from "../../ui/lists.tsx";
+import { useLowScreen } from "./useLowScreen.ts";
+import { useArmedPress } from "../../ui/useArmedPress.ts";
 
-type Init = { page?: number; denied?: boolean };
-type Sample = { place: { name: string; visits: number; rating?: string; lastAt?: string; photo?: string }; menus: string[] };
+type Init = { page?: number };
 
 const P = "/assets/photo/";
 const STATE_KEYS = ["default", "page-2", "page-3"] as const;
 const TOTAL = STATE_KEYS.length;
+const keyOf = (i: number) => `screens.onboarding.${STATE_KEYS[i]}`;
+
+/** 세 장 그림은 처음 열 때 미리 받아 둔다 — 다음 쪽이 빈칸 · 반쪽으로 뜨지 않게 (6-12 · Q2-010) */
+const PRELOAD = [`${P}fixture-food-deulgireum.webp`, `${P}fixture-food-mandu.webp`, `${P}fixture-food-tteokbokki.webp`, `${P}fixture-food-gomtang.webp`];
 
 export default function Onboarding() {
   const init = useInit<Init>("onboarding");
@@ -44,75 +47,51 @@ function Body({ init }: { init: Init }) {
   const fromSettings = new URLSearchParams(window.location.search).get("from") === "settings";
   // 이력에 설정 칸이 있으면 거기까지 돌아가고(소개가 이력에 남지 않는다), 없으면 설정을 replace 로 연다 (flows 화면 이력 규칙 · rv-q42)
   const goHome = () => (fromSettings ? goBackTo((l) => l.screen === "settings", "/settings") : void navigate("/home", { replace: true }));
-
-  // 사진 고르기 — 고르기 창을 닫으면(취소) 이 장에 그대로 머문다. 한 장이면 식당을 정하는 등록 확인으로, 두 장 이상이면 사진첩 정리로 (F1 · Q-093)
-  const pickPhotos = async () => {
-    const files = await pickFiles(true);
-    if (files.length === 0) return;
-    const items = await preparePicked(files);
-    setPending(items);
-    void navigate(items.length === 1 ? "/register-confirm" : "/scan");
-  };
-
-  if (init.denied) {
-    const k = "screens.onboarding.permission-denied";
-    return (
-      <Frame>
-        <Gutter style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-          <VStack align="center" justify="center" gap="x6" style={{ flex: 1, paddingBlock: "var(--seed-dimension-x12)" }}>
-            <ArtChain srcs={["/assets/2d-graphic/illustrations/onboarding-denied-photo-into-book.svg", "/assets/2d-graphic/illustrations/scan-photos-a.svg"]} alt={t(`${k}.intro-visual-alt`)} style={{ display: "block", width: "calc(var(--seed-dimension-x16) * 3.5)", height: "auto" }} />
-            <VStack gap="x3" align="stretch" style={{ width: "100%" }}>
-              <Text textStyle="t7Bold" color="fg.neutral" className="copy">
-                {t(`${k}.denied-title`)}
-              </Text>
-              <Callout.Root tone="neutral" data-testid="denied-note" style={{ borderRadius: "var(--seed-radius-r3)" }}>
-                <Callout.Content>
-                  <Callout.Description className="copy">
-                    <Sentences text={t(`${k}.denied-note`)} />
-                  </Callout.Description>
-                </Callout.Content>
-              </Callout.Root>
-            </VStack>
-          </VStack>
-          <div style={{ paddingBottom: "calc(var(--seed-dimension-spacing-y-screen-bottom) + var(--seed-safe-area-bottom, 0px))" }}>
-            <VStack gap="x2">
-              <ActionButton variant="brandSolid" size="large" data-testid="go-home" onClick={goHome} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
-                {t(`${k}.go-home`)}
-              </ActionButton>
-              {/* 앱 기준 — 웹에서는 이 화면에 닿지 않는다. 앱 출시 때 기기 설정 열기를 연결한다 (Q-052) */}
-              <ActionButton variant="ghost" size="medium" data-testid="open-photo-settings" style={{ width: "100%", minHeight: "var(--seed-dimension-x12)" }}>
-                {t(`${k}.open-photo-settings`)}
-              </ActionButton>
-            </VStack>
-          </div>
-        </Gutter>
-      </Frame>
-    );
-  }
-
-  return <OnboardingPages page={page} setPageRaw={setPageRaw} goHome={goHome} pickPhotos={pickPhotos} />;
+  return <OnboardingPages page={page} setPageRaw={setPageRaw} goHome={goHome} />;
 }
-
-/** 세 장 그림은 처음 열 때 미리 받아 둔다 — 다음 쪽이 빈칸 · 반쪽으로 뜨지 않게 (6-12 · Q2-010) */
-const PRELOAD = [`${P}fixture-food-deulgireum.webp`, `${P}fixture-food-naengmyeon.webp`, `${P}fixture-food-gomtang.webp`, `${P}fixture-food-mandu.webp`, `${P}fixture-food-tteokbokki.webp`];
 
 type Enter = "none" | "vt" | "swipe";
 
-function OnboardingPages({ page, setPageRaw, goHome, pickPhotos }: { page: number; setPageRaw: (n: number) => void; goHome: () => void; pickPhotos: () => Promise<void> }) {
-  const k = `screens.onboarding.${STATE_KEYS[page]}`;
+/** 세 쪽의 것을 같은 칸에 겹쳐 두고 지금 쪽만 보인다 — testid 는 지금 쪽에만 */
+function Stack({ page, className, render }: { page: number; className: string; render: (i: number, on: boolean) => ReactNode }) {
+  return (
+    <div className={`ob-stack ${className}`}>
+      {STATE_KEYS.map((name, i) => (
+        <div key={name} className="ob-stack__item" data-on={i === page ? "" : undefined} aria-hidden={i === page ? undefined : true}>
+          {render(i, i === page)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function OnboardingPages({ page, setPageRaw, goHome }: { page: number; setPageRaw: (n: number) => void; goHome: () => void }) {
+  const k = keyOf(page);
   const last = page === TOTAL - 1;
-  const [sample, setSample] = useState<Sample | null>(null);
+  const account = useRemote<AccountStatus>("/api/account");
+  const signedIn = account.status === "ready" && account.data.signedIn;
+  // 3쪽의 두 버튼이 보인 뒤 잠깐은 그 전에 시작한 누름을 받지 않는다 — 「다음」을 연달아 누른 손이 고르기를 열지 않게 (30-2)
+  const press = useArmedPress(last);
+  // 2쪽 그림의 차례 등장은 처음 볼 때 한 번 (30-6)
+  const seenInputs = useRef(false);
+  const animateInputs = page === 1 && !seenInputs.current;
+  useEffect(() => {
+    if (page !== 1) return;
+    return () => {
+      seenInputs.current = true;
+    };
+  }, [page]);
   useEffect(() => {
     PRELOAD.forEach((src) => {
       const img = new Image();
       img.src = src;
     });
-    let alive = true;
-    api<Sample>("/api/share-sample").then((s) => alive && setSample(s)).catch(() => undefined);
-    return () => {
-      alive = false;
-    };
   }, []);
+  const startReceipt = () => {
+    // 온보딩에서 영수증으로 시작한 사람의 로그인 뒤 「뒤로」는 기록함이다 (F3-i · pc-259)
+    loginOrigin.setIntro("intro");
+    void navigate("/receipt");
+  };
 
   // ── 쪽 이동 (23-5) ─────────────────────────────────────────────
   const enter = useRef<Enter>("none");
@@ -241,110 +220,133 @@ function OnboardingPages({ page, setPageRaw, goHome, pickPhotos }: { page: numbe
   };
   useEffect(() => () => window.clearTimeout(pend.current?.timer), []);
 
+  // 가운데가 넘치는 낮은 화면만 쪽마다 글 자리를 재고 그림 틀을 줄인다 (30-1 「낮은 화면」)
+  const topRef = useRef<HTMLDivElement>(null);
+  useLowScreen(topRef, signedIn, page);
+
   const entering = enter.current;
-  const mainClass = `onb-main${entering === "vt" ? " page-in" : entering === "swipe" ? " page-in page-in--swipe" : ""}`;
+  const midClass = `ob-mid${entering === "vt" ? " page-in" : entering === "swipe" ? " page-in page-in--swipe" : ""}`;
   const dots = [1, 2, 3].map((n) => t(`${k}.onboarding-dot-${n}`));
 
+  const art = (i: number, on: boolean) => {
+    const alt = t(`${keyOf(i)}.intro-visual-alt`);
+    const testId = on ? "intro-visual" : undefined;
+    if (i === 1) return <JournalSheet variant="inputs" alt={alt} testId={on ? "onboarding-inputs" : undefined} animate={on && animateInputs} />;
+    if (i === 2) return <JournalSheet variant="blank" alt={alt} testId={testId} />;
+    return (
+      <div className="ob-photo" data-testid={testId} role="img" aria-label={alt}>
+        <div className="ob-photo__frame">
+          <img src={`${P}fixture-food-deulgireum.webp`} alt={""} />
+          <div className="onb-plate" aria-hidden>
+            <SealStamp label={t("common.nth.ordinal", { n: 3 })} size="x12" stack="inside" />
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const text = (i: number, on: boolean) => (
+    <>
+      <Text textStyle="t7Bold" color="fg.neutral" className="copy" data-testid={on ? "intro-title" : undefined}>
+        {t(`${keyOf(i)}.intro-title`)}
+      </Text>
+      {i < TOTAL - 1 ? (
+        <div className="ob-body">
+          <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid={on ? "intro-body" : undefined}>
+            <Sentences text={t(`${keyOf(i)}.intro-body`)} />
+          </Text>
+        </div>
+      ) : (
+        <Callout.Root tone="neutral" className="ob-notice" data-testid={on ? "permission-note" : undefined}>
+          <Callout.Content>
+            <Callout.Description className="copy">
+              <Sentences text={t(`${keyOf(i)}.permission-note`)} />
+            </Callout.Description>
+          </Callout.Content>
+        </Callout.Root>
+      )}
+    </>
+  );
+
+  const p3 = keyOf(TOTAL - 1);
+  /** 3쪽 하단 — 두 버튼 + 로그인 안내 (로그인 중이면 글은 숨기고 자리는 남긴다). live 가 아니면 높이만 잡는 겉모양 */
+  const startBlock = (live: boolean) => (
+    <>
+      <ActionButton variant="brandSolid" size="large" className="start-btn" data-testid={live ? "start-photo-pick" : undefined} tabIndex={live ? undefined : -1} {...(live ? press.handlers(() => void pickForRecord()) : {})}>
+        {t(`${p3}.start-photo-pick`)}
+      </ActionButton>
+      <div className="ob-second start-second">
+        <ActionButton variant="neutralOutline" size="large" className="start-btn" data-testid={live ? "start-receipt" : undefined} tabIndex={live ? undefined : -1} {...(live ? press.handlers(startReceipt) : {})}>
+          {t(`${p3}.start-receipt`)}
+        </ActionButton>
+        <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy center-text" data-testid={live && !signedIn ? "receipt-login-hint" : undefined} style={signedIn ? { visibility: "hidden" } : undefined}>
+          {t(`${p3}.receipt-login-hint`)}
+        </Text>
+      </div>
+    </>
+  );
+
   return (
-    <Frame className="onb-frame" dataFirst={page === 0}>
-      {/* 맨 윗줄 하나 — 왼쪽: 1쪽 표시(아이콘 + 앱 이름)와 「이전」을 같은 자리에 겹쳐 두고 쪽 상태가 바뀐 확정 뒤에만 투명도를 바꾼다 (24-4) */}
-      <div className="onb-top">
-        <div className="onb-top__left">
+    <Frame className="ob-frame" dataFirst={page === 0}>
+      {/* 맨 윗줄 — 왼쪽: 1쪽 표시(아이콘 + 앱 이름)와 「이전」을 같은 자리에 겹쳐 두고 확정 뒤에만 투명도를 바꾼다 (24-4) */}
+      <div className="ob-top" ref={topRef}>
+        <div className="ob-top__left">
           <div className="onb-identity" data-testid="onboarding-identity" aria-hidden={page === 0 ? undefined : true}>
             <img src="/assets/2d-graphic/logo/mark-a.svg" alt={""} />
             <Text textStyle="t5Bold" color="fg.neutral" className="nowrap">
               {t("screens.onboarding.default.onboarding-identity-name")}
             </Text>
           </div>
-          <ActionButton variant="ghost" size="small" className="onb-top__prev" data-testid="prev-page" tabIndex={page === 0 ? -1 : 0} onClick={() => go(page - 1)} style={{ minHeight: "var(--seed-dimension-x12)", minWidth: "var(--seed-dimension-x12)" }}>
+          <ActionButton variant="ghost" size="small" className="ob-top__prev" data-testid="prev-page" tabIndex={page === 0 ? -1 : 0} onClick={() => go(page - 1)} style={{ minHeight: "var(--seed-dimension-x12)", minWidth: "var(--seed-dimension-x12)" }}>
             <span style={{ color: "var(--seed-color-fg-neutral-muted)" }}>{t("screens.onboarding.page-2.prev-page")}</span>
           </ActionButton>
         </div>
-        <ActionButton variant="ghost" size="small" className="onb-top__skip" data-testid="skip-button" onClick={goHome} style={{ minHeight: "var(--seed-dimension-x12)", minWidth: "var(--seed-dimension-x12)" }}>
+        <ActionButton variant="ghost" size="small" className="ob-top__skip" data-testid="skip-button" onClick={goHome} style={{ minHeight: "var(--seed-dimension-x12)", minWidth: "var(--seed-dimension-x12)" }}>
           <span style={{ color: "var(--seed-color-fg-neutral-muted)" }}>{t(`${k}.skip-button`)}</span>
         </ActionButton>
       </div>
-      {/* 정의 슬롯 — 1쪽만 채우고 2 · 3쪽은 같은 높이로 비운다 */}
-      <div className="onb-slot">
-        <Text textStyle="t3Regular" color="fg.neutralMuted" className="onb-slot__text" data-testid="onboarding-definition" aria-hidden={page === 0 ? undefined : true}>
+      {/* 정의 자리 — 1쪽만 채우고 2 · 3쪽은 같은 높이로 비운다 */}
+      <div className="ob-slot">
+        <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy ob-slot__text" data-testid="onboarding-definition" aria-hidden={page === 0 ? undefined : true}>
           {t("screens.onboarding.default.onboarding-identity")}
         </Text>
       </div>
 
-      {/* 쪽 본문(그림 틀 + 글 영역) — 밀기 대상. 윗줄 · 슬롯 · 아래 영역은 움직이지 않는다 */}
-      <div key={page} ref={mainRef} className={mainClass} data-dir={dir.current === "back" ? "back" : undefined} onDragStart={(e) => e.preventDefault()} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel}>
-        {page === 0 ? (
-          <div className="onb-stage onb-stage--matted" data-testid="intro-visual" role="img" aria-label={t(`${k}.intro-visual-alt`)}>
-            <div className="onb-stage__photo">
-              <img src={`${P}fixture-food-deulgireum.webp`} alt={""} />
-              <div className="onb-plate" aria-hidden>
-                <SealStamp label={t("common.nth.ordinal", { n: 3 })} size="x12" stack="inside" />
-              </div>
-            </div>
-          </div>
-        ) : null}
-        {page === 1 ? (
-          <div className="onb-stage onb-stage--matted" data-testid="intro-visual" role="img" aria-label={t(`${k}.intro-visual-alt`)}>
-            {sample ? (
-              <ShareCard
-                size="mini"
-                testId="onboarding-share-card"
-                place={sample.place.name}
-                visitsLabel={t("screens.place-detail.default.share-card-visits", { n: sample.place.visits })}
-                menus={sample.menus.slice(0, 4)}
-                rating={sample.place.rating ? t("screens.place-detail.default.share-card-rating", { rating: t(`screens.visit-detail.default.rating-${sample.place.rating}`) }) : undefined}
-                lastLabel={sample.place.lastAt ? t("screens.place-detail.default.share-card-last", { date: fmtMonthDay(sample.place.lastAt) }) : undefined}
-                photo={sample.place.photo}
-                brandName={t("screens.revisit-notification.default.app-name")}
-              />
-            ) : null}
-          </div>
-        ) : null}
-        {last ? <PickedPhotoBundle stage="fill" alt={t(`${k}.intro-visual-alt`)} /> : null}
-
-        <div className="onb-text" data-testid="onb-text">
-          <Text textStyle="t7Bold" color="fg.neutral" className="copy onb-text__title" data-testid="intro-title">
-            {t(`${k}.intro-title`)}
-          </Text>
-          {last ? (
-            <>
-              <NumberedSteps
-                testId="onboarding-steps"
-                items={[1, 2, 3].map((n) => ({ name: t(`common.steps.name-${n}`), description: t(`${k}.step-${n}`) }))}
-              />
-              <Callout.Root tone="neutral" className="onb-notice" data-testid="permission-note" style={{ borderRadius: "var(--seed-radius-r3)" }}>
-                <Callout.Content>
-                  <Callout.Description className="copy">
-                    <Sentences text={t(`${k}.permission-note`)} />
-                  </Callout.Description>
-                </Callout.Content>
-              </Callout.Root>
-            </>
-          ) : (
-            <div className="onb-body">
-              <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid="intro-body">
-                {t(`${k}.intro-body`)
-                  .split(/(?<=[.?!])\s+/)
-                  .filter((s) => s !== "")
-                  .map((s, i) => (
-                    <Fragment key={i}>
-                      {i > 0 ? " " : null}
-                      <TwoLines text={s} />
-                    </Fragment>
-                  ))}
-              </Text>
-            </div>
-          )}
-        </div>
+      {/* 그림 틀 + 글 — 밀기 대상 · 넘치면 여기만 스크롤. 윗줄 · 정의 자리 · 하단은 움직이지 않는다 */}
+      <div key={page} ref={mainRef} className={midClass} data-testid="onb-text" data-dir={dir.current === "back" ? "back" : undefined} onDragStart={(e) => e.preventDefault()} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel}>
+        <Stack page={page} className="ob-stage" render={art} />
+        <Stack page={page} className="ob-text" render={text} />
       </div>
 
-      <div className="onb-bottom">
-        <div className="onb-bottom__dots">
-          <PageDots total={TOTAL} index={page} label={t(`${k}.page-dots`)} labels={dots} onSelect={go} />
+      {/* 하단 — 높이는 3쪽이 정하고(그림 틀 · 제목 y 고정), 1 · 2쪽의 점 · 주 버튼은 바닥에 선다 */}
+      <div className="ob-bottom ob-stack">
+        <div className="ob-stack__item" aria-hidden inert>
+          <div className="ob-dots">
+            <div className="ob-dots__space" />
+          </div>
+          {startBlock(false)}
         </div>
-        <ActionButton variant="brandSolid" size="large" data-testid={last ? "start-photo-pick" : "next-button"} onClick={() => (last ? void pickPhotos() : go(page + 1))} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
-          {last ? t(`${k}.start-photo-pick`) : t(`${k}.next-button`)}
-        </ActionButton>
+        {/* 1 · 2쪽 아래 묶음의 높이를 재는 겉모양 (보이지 않고 3쪽보다 낮아 칸 높이를 바꾸지 않는다) */}
+        <div className="ob-stack__item ob-size12" aria-hidden inert>
+          <div className="ob-dots">
+            <div className="ob-dots__space" />
+          </div>
+          <ActionButton variant="brandSolid" size="large" className="start-btn" tabIndex={-1}>
+            {t(`screens.onboarding.default.next-button`)}
+          </ActionButton>
+        </div>
+        <div className="ob-stack__item" data-on="">
+          <div className="ob-dots">
+            <PageDots total={TOTAL} index={page} label={t(`${k}.page-dots`)} labels={dots} onSelect={go} />
+          </div>
+          {last ? (
+            startBlock(true)
+          ) : (
+            <ActionButton key="next" variant="brandSolid" size="large" className="start-btn" data-testid="next-button" onClick={() => go(page + 1)}>
+              {t(`${k}.next-button`)}
+            </ActionButton>
+          )}
+        </div>
       </div>
     </Frame>
   );

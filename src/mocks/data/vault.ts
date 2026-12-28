@@ -3,6 +3,8 @@
 //  - 로그인 = 그 계정 묶음을 보고 서버와 맞춘다 · 로그아웃 = 계정 묶음을 가려 두고 로그인 전 기록을 본다(지우지 않는다)
 //  - 세션 만료 = 가리지 않고 올리기만 멈춘다 · 계정이 지워짐 = 로그인이 끝난 것으로 보고 그 묶음은 설정의 그 줄에서만 다룬다
 //  - 서버 · 카카오는 src/lib/auth 의 인터페이스로만 본다 (가짜 구현은 msw)
+import { firstOpenIds, markExistingUser } from "../../lib/firstOpen.ts";
+import { NOTICES, noticeStart } from "../../lib/policy-notices.ts";
 import type { AccountStatus, MigrateDone, MigrateInfo } from "../../lib/accountTypes.ts";
 import { AuthError, auth, remote } from "../../lib/auth/index.ts";
 import type { RemotePlace, RemoteRecord, Session } from "../../lib/auth/types.ts";
@@ -364,7 +366,10 @@ export async function completeLogin(code: string): Promise<LoginNext> {
   acc.meta.loggedOut = null;
   activate(r.accountId);
   persistAcc();
-  await reconcile();
+  const pulled = await reconcile();
+  // 계정에 이미 기록이 있거나 · 공지 전에 만든 계정이거나 · 확인하지 못했으면 「기존」 — 새 휴대폰의 기존 이용자에게 고지가 빠지지 않게 (F26)
+  const noticeFrom = NOTICES.filter((n) => firstOpenIds().includes(n.id)).map(noticeStart).sort().at(-1);
+  if (pulled !== "ok" || db.visits.length > 0 || (noticeFrom && r.createdAt && r.createdAt.slice(0, 10) < noticeFrom)) markExistingUser();
   return decideNext();
 }
 

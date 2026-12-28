@@ -37,6 +37,11 @@
 .found-card__name {
   text-wrap: balance;
 }
+/* 식당을 찾는 동안의 이름 자리 — 이름 한 줄 높이 (30-11) */
+.found-card__finding {
+  display: block;
+  height: var(--seed-line-height-t5);
+}
 .found-card:active {
   background: var(--seed-color-bg-neutral-weak-pressed);
 }

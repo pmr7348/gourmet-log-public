@@ -1,5 +1,6 @@
 import { ActionButton, BottomSheet, Box, Callout, HStack, PrefixIcon, SuffixIcon, Text, VStack } from "@seed-design/react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { JournalSheet } from "../../components/custom/JournalSheet/index.tsx";
 import { useBarAutoHide } from "../../lib/barAutoHide.ts";
 import type { ReactNode } from "react";
 import type { AccountStatus } from "../../lib/accountTypes.ts";
@@ -10,7 +11,10 @@ import { dateShort, documentPath, markSeen, pickBandNotice } from "../../lib/pol
 import type { NoticeView } from "../../lib/policy-notices.ts";
 import { goBack, navigate, prevLoc } from "../../lib/router.tsx";
 import { useEffect } from "react";
-import { pickForRecord } from "../../lib/upload.ts";
+import { flushSync } from "react-dom";
+import { useFirstFit } from "../../ui/useFirstFit.ts";
+import { pickForRecord } from "../../lib/readBatch.ts";
+import { tokenMs } from "../../lib/tokenMs.ts";
 import type { VisitView } from "../../lib/types.ts";
 import { useRemote } from "../../lib/useApi.ts";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
@@ -80,6 +84,8 @@ function HomeBody({ init }: { init: Init }) {
   const [sheet, setSheet] = useState(false);
   // 정리 · 한 장 저장의 「아직 안 찍음」 표시는 기록함에 닿으면 모두 지운다 (flows · 표시의 수명)
   useEffect(() => clearScanResult(), []);
+  // 기록함에 닿으면 「온보딩에서 영수증으로」 표시는 끝난다 (F3-i)
+  useEffect(() => loginOrigin.setIntro(null), []);
   const data = useRemote<Body>(`/api/visits${view ? `?view=${view}` : ""}`);
   // 계정 상태 — 띠 조건은 목록과 같이 받아 둔 뒤에 그린다(띠가 뒤늦게 서서 목록을 밀어내지 않게 · 17-2)
   const account = useRemote<AccountStatus>("/api/account");
@@ -211,6 +217,36 @@ function HomeBody({ init }: { init: Init }) {
   const featureToast = () => showResultToast({ message: t("screens.home.empty.empty-feature-toast"), testId: "empty-feature-toast" });
   const nearbyToast = () => showResultToast({ message: t("screens.home.kept-only.nearby-faint-toast"), testId: "nearby-faint-toast" });
 
+  // 겹침 화면 바꿔 띄우기 (6-5 ③) — 「사진」에서 위치 안내 시트가 설 때만 올리기 시트를 내리고 어둠을 넘긴다. hold = 내려가는 동안 붙들기 · gone = 새 시트가 서는 순간 숨김
+  const [handoff, setHandoff] = useState<"hold" | "gone" | null>(null);
+  const openUpload = () => {
+    setHandoff(null);
+    setSheet(true);
+  };
+  const handOff = async () => {
+    setHandoff("hold");
+    setSheet(false);
+    await new Promise<void>((done) => window.setTimeout(done, tokenMs("--seed-duration-d2")));
+    // 새 시트의 어둠과 같은 그림에서 바뀌어야 두 겹 · 빈 틈이 없다
+    flushSync(() => setHandoff("gone"));
+  };
+  // 「사진」 — 안내 시트를 거친 뒤 고르지 않고 닫으면 올리기 시트는 이미 내려가 있다. 초점을 연 버튼으로 돌린다 (fr-r3-05)
+  const pickFromSheet = async () => {
+    let handed = false;
+    const picked = await pickForRecord({
+      beforeSheet: () => {
+        handed = true;
+        return handOff();
+      },
+    });
+    if (picked) setSheet(false);
+    else if (handed) {
+      // 안내 시트가 닫히며 초점을 정리한 뒤에
+      await new Promise<void>((done) => window.setTimeout(done, tokenMs("--seed-duration-d4")));
+      document.querySelector<HTMLElement>('[data-testid="upload-button"]')?.focus({ preventScroll: true });
+    }
+  };
+
   // 하단 바 스크롤 숨김 (28절) — 목록이 그려진 뒤에만 판정한다. ?state=scrolled-down 은 캡처용으로 숨긴 채 고정
   const barRef = useRef<HTMLDivElement>(null);
   const frozen = new URLSearchParams(window.location.search).get("state") === "scrolled-down";
@@ -222,7 +258,7 @@ function HomeBody({ init }: { init: Init }) {
       bottom={
         empty ? null : (
           <div ref={barRef} className="bottom-bar bottom-bar--ledger">
-            <ActionButton variant="brandSolid" size="large" data-testid="upload-button" onClick={() => setSheet(true)} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
+            <ActionButton variant="brandSolid" size="large" data-testid="upload-button" onClick={openUpload} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
               <PrefixIcon svg={svgs.camera} />
               {t("screens.home.default.upload-button")}
             </ActionButton>
@@ -244,7 +280,7 @@ function HomeBody({ init }: { init: Init }) {
             <>
               <HeadButton label={t("screens.home.default.map-button")} svg={svgs.headMap} tid="map-button" faint={faintAll} onPress={() => void navigate("/map")} onFaint={featureToast} />
               <HeadButton label={t("screens.home.default.search-button")} svg={svgs.headSearch} tid="search-button" faint={faintAll} onPress={() => void navigate("/search")} onFaint={featureToast} />
-              <HeadButton label={t("screens.home.default.nearby-entry")} svg={svgs.headNearby} tid="nearby-entry" faint={faintAll || faintNear} onPress={() => void navigate("/nearby")} onFaint={faintAll ? featureToast : nearbyToast} />
+              <HeadButton label={t("screens.home.default.nearby-entry")} short={t("screens.home.default.nearby-entry-short")} svg={svgs.headNearby} tid="nearby-entry" faint={faintAll || faintNear} onPress={() => void navigate("/nearby")} onFaint={faintAll ? featureToast : nearbyToast} />
             </>
           )
         }
@@ -346,7 +382,7 @@ function HomeBody({ init }: { init: Init }) {
 
       <BottomSheet.Root open={sheet} onOpenChange={setSheet}>
         <BottomSheet.Positioner>
-          <BottomSheet.Backdrop />
+          <BottomSheet.Backdrop data-scrim-handoff={handoff ?? undefined} />
           <BottomSheet.Content data-testid="upload-sheet">
             <BottomSheet.Handle />
             <BottomSheet.Header>
@@ -354,7 +390,7 @@ function HomeBody({ init }: { init: Init }) {
             </BottomSheet.Header>
             <BottomSheet.Body>
               <VStack gap="x2" style={{ paddingBottom: "var(--seed-dimension-x4)" }}>
-                <UploadRow icon={svgs.camera} label={t("screens.home.default.upload-photo")} body={t("screens.home.default.upload-photo-body")} tid="upload-photo" onPress={() => void pickForRecord().then((picked) => picked && setSheet(false))} />
+                <UploadRow icon={svgs.camera} label={t("screens.home.default.upload-photo")} body={t("screens.home.default.upload-photo-body")} tid="upload-photo" onPress={() => void pickFromSheet()} />
                 <UploadRow icon={svgs.receipt} label={t("screens.home.default.upload-receipt")} body={t("screens.home.default.upload-receipt-body")} tid="upload-receipt" onPress={() => void navigate("/receipt")} />
               </VStack>
             </BottomSheet.Body>
@@ -370,13 +406,39 @@ function HomeBody({ init }: { init: Init }) {
  * 흐린 때는 disabled 가 아니라 aria-disabled 로 둔다(초점이 가고 Enter · Space 가 같은 토스트를 띄운다). 이름은 평소와 같다.
  * testid 는 감싸개(span)에 둔다 — Playwright 의 click 은 aria-disabled 단추를 「눌 수 없음」으로 보고 기다리다 끝나, 캡처가 이 단추를 눌러 토스트를 띄울 수 없기 때문이다(감싸개를 누르면 안쪽 단추가 받는다)
  */
-function HeadButton({ label, svg, tid, faint, onPress, onFaint }: { label: string; svg: ReactNode; tid: string; faint: boolean; onPress: () => void; onFaint: () => void }) {
+function HeadButton({ label, short, svg, tid, faint, onPress, onFaint }: { label: string; /** 줄이 화면에서 실제로 넘칠 때 쓰는 짧은 말 (30-9 — 화면 너비가 아니라 글씨 배율까지 본 넘침) */ short?: string; svg: ReactNode; tid: string; faint: boolean; onPress: () => void; onFaint: () => void }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [useShort, setUseShort] = useState(false);
+  const [width, setWidth] = useState(() => window.innerWidth);
+  useEffect(() => {
+    if (!short) return;
+    const onResize = () => {
+      setUseShort(false);
+      setWidth(window.innerWidth);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [short]);
+  useLayoutEffect(() => {
+    const slot = ref.current;
+    const row = slot?.parentElement;
+    if (!short || useShort || !slot || !row) return;
+    const limit = row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight);
+    const check = () => {
+      if (slot.getBoundingClientRect().right > limit + 0.5) setUseShort(true);
+    };
+    check();
+    // 글꼴이 늦게 오거나 글씨 배율이 바뀌면 버튼 너비가 달라진다 — 다시 잰다
+    const ro = new ResizeObserver(check);
+    for (const n of row.children) ro.observe(n);
+    return () => ro.disconnect();
+  }, [short, useShort, width]);
   return (
-    <span className="head-btn-slot" data-testid={tid}>
-      <ActionButton variant="ghost" size="small" layout="withText" className="head-btn" aria-disabled={faint ? true : undefined} onClick={faint ? onFaint : onPress}>
+    <span ref={ref} className="head-btn-slot" data-testid={tid}>
+      <ActionButton variant="ghost" size="small" layout="withText" className="head-btn" aria-label={useShort ? label : undefined} aria-disabled={faint ? true : undefined} onClick={faint ? onFaint : onPress}>
         <Ico svg={svg} size="x4_5" color={faint ? "fg.neutralSubtle" : "fg.neutral"} />
         <Text textStyle="t3Regular" color={faint ? "fg.neutralSubtle" : "fg.neutral"} className="nowrap head-btn__label">
-          {label}
+          {useShort && short ? short : label}
         </Text>
       </ActionButton>
     </span>
@@ -430,7 +492,6 @@ function ActionWord({ text }: { text: string }) {
 function EmptyHome({ noticeEl, acct, bandClosed, bandClosing, onDismiss, onOpenBand, onOpenLogin, onMigrateLater }: { noticeEl: ReactNode; acct: AccountStatus | null; bandClosed: boolean; bandClosing: boolean; onDismiss: (b: BandKind) => void; onOpenBand: (b: BandKind) => void; onOpenLogin: () => void; onMigrateLater: () => void }) {
   const loggedOut = acct?.bands.loggedOut ?? null;
   const notice = loggedOut === "notice" && !bandClosed;
-  const k = notice ? "screens.home.logged-out" : "screens.home.empty";
   // 한 줄 — 계정 지워짐 띠 > 약한 로그아웃 한 줄 > 남겨 둔 기록 한 줄 (같은 Callout 한 문법, 닫기 있는 것은 띠뿐)
   let extra: ReactNode = null;
   if (acct?.bands.accountDeleted && !bandClosed) {
@@ -456,79 +517,93 @@ function EmptyHome({ noticeEl, acct, bandClosed, bandClosing, onDismiss, onOpenB
       </Callout.Root>
     );
   }
-  // 접기 (23-6) — 360×800 에서 start-photo-pick 아랫면이 첫 화면 밖일 때만(닫은 것으로 세지 않음): ① 그림 줄임 → 숨김 ② 3단계 줄.
-  // 첫 실행 빈 기록함은 ② 를 접지 않는다(3단계를 어디서도 못 본 사람일 수 있다). 첫 그림 전에 판단한다(useLayoutEffect — 깜빡임 · 모션 없음)
-  const firstRun = acct?.firstRun ?? true;
-  const [foldArt, setFoldArt] = useState<"" | "shrink" | "hide">("");
-  const [foldBody, setFoldBody] = useState(false);
-  useLayoutEffect(() => {
-    if (notice) return;
-    const root = document.querySelector<HTMLElement>('[data-testid="empty-home"]');
-    if (!root) return;
-    const steps: ["" | "shrink" | "hide", boolean][] = [["", false], ["shrink", false], ["hide", false]];
-    if (!firstRun) steps.push(["hide", true]);
-    const paint = (a: "" | "shrink" | "hide", b: boolean) => {
-      if (a) root.setAttribute("data-fold-art", a);
-      else root.removeAttribute("data-fold-art");
-      if (b) root.setAttribute("data-fold-body", "");
-      else root.removeAttribute("data-fold-body");
-    };
-    const check = () => {
-      let pick = steps[steps.length - 1];
-      for (const st of steps) {
-        paint(st[0], st[1]);
-        if (document.documentElement.scrollHeight <= window.innerHeight) {
-          pick = st;
-          break;
+  const bandArea = extra;
+  // 빈 홈 그림은 첫 화면에 다 들 때만 (30-7). 띠 상태가 바뀌면 다시 잰다
+  const emptyRef = useRef<HTMLDivElement>(null);
+  useFirstFit({
+    enabled: !notice,
+    frame: () => emptyRef.current?.closest<HTMLElement>(".app-frame") ?? null,
+    steps: 2,
+    resetKey: `${Boolean(noticeEl)}|${Boolean(bandArea)}|${bandClosed}`,
+  });
+  // 큰 로그아웃 안내 — 23-6 짜임 그대로. 영수증 길은 두지 않는다(30-7)
+  if (notice)
+    return (
+      <EmptyState
+        art="empty-records"
+        image="illustrations/home-empty-photo-to-card-stamp.svg"
+        tid="empty-home"
+        title={t("screens.home.logged-out.logged-out-notice")}
+        body={t("screens.home.logged-out.logged-out-notice-body")}
+        extra={
+          <HStack gap="x2" align="center" justify="center" style={{ flexWrap: "wrap" }}>
+            <ActionButton variant="neutralOutline" size="medium" data-testid="login-open" onClick={onOpenLogin} style={{ minHeight: "var(--seed-dimension-x12)" }}>
+              {t("screens.home.logged-out.login-open")}
+            </ActionButton>
+            <ActionButton variant="ghost" size="small" data-testid="logged-out-dismiss" onClick={() => onDismiss("logged-out")} style={{ minHeight: "var(--seed-dimension-x12)" }}>
+              {t("screens.home.logged-out.logged-out-dismiss")}
+            </ActionButton>
+          </HStack>
         }
-      }
-      paint(pick[0], pick[1]);
-      setFoldArt(pick[0]);
-      setFoldBody(pick[1]);
-    };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, [notice, firstRun, extra, noticeEl]);
-  const stepsLine = t("common.steps.line-format", { step1: t("common.steps.name-1"), step2: t("common.steps.name-2"), step3: t("common.steps.name-3") });
+        wideExtra={bandArea}
+        action={
+          <VStack gap="x2" align="stretch" style={{ width: "100%" }}>
+            <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid="pick-hint" style={{ textAlign: "center" }}>
+              {t("screens.home.logged-out.pick-hint")}
+            </Text>
+            <ActionButton variant="brandSolid" size="large" data-testid="start-photo-pick" onClick={() => void pickForRecord()} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
+              {t("screens.home.logged-out.start-photo-pick")}
+            </ActionButton>
+          </VStack>
+        }
+      />
+    );
+  // 빈 기록함 첫 장 (30-7) — 그림 · 제목 · 입력 안내. 그림은 첫 화면에 다 들 때만, 빼고도 넘치면 간격 x3 → 본문 스크롤
   return (
     <>
-    {/* 변경 안내 띠 — 화면 머리 줄 바로 아래 · 빈 그림과 안내 묶음 위 (21-2). 큰 로그아웃 안내가 서 있으면 서지 않는다 */}
-    {notice ? null : noticeEl}
-    <EmptyState
-      art="empty-records"
-      image="illustrations/home-empty-photo-to-card-stamp.svg"
-      tid="empty-home"
-      title={t(notice ? `${k}.logged-out-notice` : `${k}.empty-title`)}
-      body={notice ? t(`${k}.logged-out-notice-body`) : stepsLine}
-      bodyTid={notice ? undefined : "empty-steps-line"}
-      foldArt={foldArt}
-      foldBody={foldBody}
-      extra={
-        notice ? (
-            <HStack gap="x2" align="center" justify="center" style={{ flexWrap: "wrap" }}>
-              <ActionButton variant="neutralOutline" size="medium" data-testid="login-open" onClick={onOpenLogin} style={{ minHeight: "var(--seed-dimension-x12)" }}>
-                {t(`${k}.login-open`)}
-              </ActionButton>
-              <ActionButton variant="ghost" size="small" data-testid="logged-out-dismiss" onClick={() => onDismiss("logged-out")} style={{ minHeight: "var(--seed-dimension-x12)" }}>
-                {t(`${k}.logged-out-dismiss`)}
-              </ActionButton>
-            </HStack>
-          ) : undefined
-      }
-      wideExtra={extra}
-      action={
-        <VStack gap="x2" align="stretch" style={{ width: "100%" }}>
-          {/* 12-7 pick-hint 의 자리를 이어받는다 — 주 버튼 바로 위 x2 · t3Regular muted · 문장마다 줄 · 상자 없음 (23-6). logged-out 은 옛 힌트 그대로 */}
-          <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy" data-testid={notice ? "pick-hint" : "empty-photo-note"} style={{ textAlign: "center" }}>
-            {notice ? t(`${k}.pick-hint`) : <Sentences text={t(`${k}.empty-photo-note`)} />}
+      {/* 변경 안내 띠 — 화면 머리 줄 바로 아래 · 빈 그림과 안내 묶음 위 (21-2) */}
+      {noticeEl}
+      <div className="empty-first" data-testid="empty-home" ref={emptyRef}>
+        <JournalSheet variant="first" testId="empty-art" />
+        <div className="empty-first__text">
+          <Text textStyle="t6Bold" color="fg.neutral" className="copy" data-testid="empty-title">
+            {t("screens.home.empty.empty-title")}
           </Text>
-          <ActionButton variant="brandSolid" size="large" data-testid="start-photo-pick" onClick={() => void pickForRecord()} style={{ width: "100%", borderRadius: "var(--seed-radius-r1)" }}>
-            {t(`${k}.start-photo-pick`)}
+          <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid="empty-inputs-line">
+            {t("screens.home.empty.empty-inputs-line")}
+          </Text>
+        </div>
+        {bandArea ? <div style={{ width: "100%" }}>{bandArea}</div> : null}
+      </div>
+      <div className="bottom-bar empty-first__bottom">
+        <div className="empty-first__bar">
+          <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy center-text" data-testid="empty-photo-note">
+            <Sentences text={t("screens.home.empty.empty-photo-note")} />
+          </Text>
+          <ActionButton variant="brandSolid" size="large" className="start-btn" data-testid="start-photo-pick" onClick={() => void pickForRecord()}>
+            {t("screens.home.empty.start-photo-pick")}
           </ActionButton>
-        </VStack>
-      }
-    />
+          <div className="start-second">
+            <ActionButton
+              variant="neutralOutline"
+              size="large"
+              className="start-btn"
+              data-testid="start-receipt"
+              onClick={() => {
+                loginOrigin.setIntro(null);
+                void navigate("/receipt");
+              }}
+            >
+              {t("screens.home.empty.start-receipt")}
+            </ActionButton>
+            {acct?.signedIn ? null : (
+              <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy center-text" data-testid="receipt-login-hint">
+                {t("screens.home.empty.receipt-login-hint")}
+              </Text>
+            )}
+          </div>
+        </div>
+      </div>
     </>
   );
 }

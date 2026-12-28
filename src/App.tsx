@@ -18,6 +18,7 @@ import NotificationDisclosure from "./screens/notification-disclosure/index.tsx"
 import { useEffect, useRef, useState } from "react";
 import PolicyDocument from "./screens/policy-document/index.tsx";
 import { DemoBanner } from "./ui/DemoBanner.tsx";
+import { PhotoLocationSheet } from "./ui/PhotoLocationSheet.tsx";
 import { ResultToastProvider, flushQueuedToast } from "./ui/ResultToast.tsx";
 import { loginOrigin } from "./lib/auth/fake.ts";
 import { settleSkeletonWait } from "./lib/useApi.ts";
@@ -123,6 +124,7 @@ export default function App() {
         <ResultToastProvider>
           <DemoBanner />
           <Screen loc={loc} />
+          <PhotoLocationSheet />
         </ResultToastProvider>
       )}
     </Router>

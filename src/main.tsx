@@ -9,12 +9,16 @@ import "./styles/found.css";
 import "./styles/camera.css";
 import "./styles/account.css";
 import "./styles/intro.css";
+import "./styles/first-run.css";
 import App from "./App.tsx";
+import { AppErrorBoundary, DevCrash } from "./ui/AppError.tsx";
 import { setBeforeNavigate } from "./lib/router.tsx";
 import { preloadIcons } from "./lib/preload.ts";
 import { setupNativeBack } from "./lib/nativeBack.ts";
 import { setupNativeAuthReturn } from "./lib/auth/nativeAuth.ts";
-import { initNativeStore } from "./lib/nativeStore.ts";
+import { initNativeStore, nativeSyncFailed } from "./lib/nativeStore.ts";
+import { judgeFirstOpen } from "./lib/firstOpen.ts";
+import { NOTICES } from "./lib/policy-notices.ts";
 import { startNotifyWatcher } from "./lib/notify.ts";
 import { Capacitor } from "@capacitor/core";
 import { HomeBoot } from "./screens/home/index.tsx";
@@ -70,12 +74,19 @@ if (!native && opensHome()) {
 // 앱(Capacitor)에서만: 네이티브 저장소 거울을 먼저 맞춘 뒤(기록 읽기 전에) msw · 첫 렌더를 시작한다
 initNativeStore()
   .catch((e) => console.error("[nativeStore]", e))
+  // 저장소에 무엇이든 쓰기 전에 — 처음 쓰는 사람 판정 (F26). 캡처 주소(개발 서버 ?state=)는 픽스처가 정한다
+  .then(() => {
+    if (!nativeSyncFailed && !(import.meta.env.DEV && new URLSearchParams(window.location.search).has("state"))) judgeFirstOpen(NOTICES.map((n) => n.id));
+  })
   .then(enableMocking)
   .then(() => {
     window.clearTimeout(bootTimer);
     rootEl.render(
       <StrictMode>
-        <App />
+        <AppErrorBoundary onShow={hideSplash}>
+          <App />
+          {import.meta.env.DEV ? <DevCrash /> : null}
+        </AppErrorBoundary>
       </StrictMode>,
     );
     preloadIcons();

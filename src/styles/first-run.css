@@ -1,0 +1,763 @@
+/* first-run 「첫 진입」 (design-rules 30절) — 온보딩 골격 · 기록장 한 장 · 빈 홈 · 사진 위치 안내 시트.
+   값은 SEED 토큰과 brand.css 의 --op- 만. 그림 속 도형 크기는 x 토큰의 배수 */
+
+/* ── 온보딩 골격 (30-1 · 30-2): 윗줄 · 정의 슬롯 · [그림 틀 → 제목 → 본문 (넘치면 여기만 스크롤)] · 하단 ── */
+.app-frame.ob-frame {
+  height: 100dvh;
+  min-height: 0;
+}
+.ob-frame > .app-frame__body {
+  min-height: 0;
+  overflow: hidden;
+}
+.ob-top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-height: calc(var(--seed-dimension-x14) + var(--seed-safe-area-top, 0px));
+  padding: calc(var(--seed-dimension-x2) + var(--seed-safe-area-top, 0px)) var(--seed-dimension-spacing-x-global-gutter) 0;
+}
+.ob-top__left {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+}
+.ob-top__left > * {
+  grid-area: 1 / 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing), visibility 0s linear 0s;
+}
+/* 1쪽 표시 ↔ 「이전」 · 정의 줄 ↔ 빈 자리 — 같은 자리에서 투명도만 (24-4) */
+.ob-frame[data-first] .ob-top__prev,
+.ob-frame:not([data-first]) .onb-identity,
+.ob-frame:not([data-first]) .ob-slot__text {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing), visibility 0s linear var(--seed-duration-d2);
+}
+/* ghost small 안쪽 여백(x3_5)을 음수 여백으로 상쇄 — 글자가 여백선에 선다 (qo-01) */
+.ob-top .ob-top__prev {
+  margin-left: calc(-1 * var(--seed-dimension-x3_5));
+}
+.ob-top .ob-top__skip {
+  margin-right: calc(-1 * var(--seed-dimension-x3_5));
+}
+.ob-slot {
+  flex: none;
+  box-sizing: border-box;
+  padding: 0 var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x4);
+}
+.ob-slot__text {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing), visibility 0s linear 0s;
+}
+.ob-mid {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: var(--seed-dimension-spacing-x-global-gutter);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  scrollbar-width: none;
+}
+.ob-mid::-webkit-scrollbar {
+  display: none;
+}
+.ob-mid img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+.ob-mid[data-drag] {
+  cursor: grabbing;
+}
+/* 세 쪽의 것을 같은 칸에 겹쳐 두고 지금 쪽만 보인다 — 그림 틀 높이 · 제목 y · 하단 자리가 글씨 배율과 상관없이 세 쪽 같다 */
+.ob-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ob-stack > .ob-stack__item {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+}
+.ob-stack > .ob-stack__item[data-on] {
+  visibility: visible;
+}
+/* 그림 틀 — 남는 높이를 채운다(상한 x16×7) · 모자라면 먼저 줄고 내용의 최소 높이 밑으로는 줄지 않는다 */
+.ob-stage {
+  flex: 1 1 calc(var(--seed-dimension-x16) * 5);
+  grid-template-rows: minmax(min-content, 1fr);
+  max-height: calc(var(--seed-dimension-x16) * 7);
+  border-radius: var(--seed-radius-r4);
+  background: var(--op-brand-weak);
+}
+.ob-stage > .ob-stack__item {
+  display: flex;
+  flex-direction: column;
+}
+.ob-text {
+  flex: none;
+  padding-top: var(--seed-dimension-x4);
+  padding-bottom: var(--seed-dimension-x2);
+}
+.ob-body {
+  padding-top: var(--seed-dimension-x3);
+}
+.ob-notice.ob-notice {
+  margin-top: var(--seed-dimension-x3);
+  border-radius: var(--seed-radius-r3);
+  background: var(--op-paper-weak);
+}
+.ob-bottom {
+  flex: none;
+  box-sizing: border-box;
+  padding: var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) calc(var(--seed-dimension-x3) + var(--seed-safe-area-bottom, 0px));
+}
+.ob-bottom > .ob-stack__item {
+  align-self: end;
+}
+.ob-dots {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--seed-dimension-x4);
+}
+.ob-dots__space {
+  height: var(--seed-dimension-x2);
+}
+.ob-second {
+  margin-top: var(--seed-dimension-x2);
+}
+/* 쪽 이동 — 놓은 뒤 이어지는 움직임 */
+.ob-mid[data-settle="back"] {
+  transition: transform var(--seed-duration-d4) var(--seed-timing-function-enter), opacity var(--seed-duration-d4) var(--seed-timing-function-enter);
+}
+.ob-mid[data-settle="out"] {
+  transition: transform var(--seed-duration-d3) var(--seed-timing-function-exit), opacity var(--seed-duration-d3) var(--seed-timing-function-exit);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-mid[data-settle="back"] {
+    transition: none;
+  }
+  .ob-mid[data-settle="out"] {
+    transition: opacity var(--seed-duration-d2) var(--seed-timing-function-easing);
+  }
+}
+
+/* ── 낮은 화면 (30-1 · 30-4) — 가운데가 넘칠 때만 data-low. 쪽마다 자기 글 · 아래 묶음만 자리를 차지하고 그림 틀 높이는 세 쪽 하나 ── */
+.ob-frame[data-low] .ob-bottom > .ob-stack__item[aria-hidden],
+.ob-frame[data-low]:not([data-measure]) .ob-text > .ob-stack__item:not([data-on]) {
+  display: none;
+}
+.ob-text > .ob-stack__item {
+  align-self: start;
+}
+/* 높이는 useLowScreen 이 재서 틀에 바로 적는다 */
+.ob-frame[data-low] .ob-stage {
+  flex: none;
+  max-height: none;
+  grid-template-rows: minmax(0, 1fr);
+}
+.ob-frame[data-low] .ob-stage > .ob-stack__item,
+.ob-frame[data-low] .ob-stage .js {
+  min-height: 0;
+  overflow: hidden;
+}
+.ob-frame[data-low] .ob-stage .js--inputs .js-sheet {
+  min-height: 0;
+}
+.ob-frame[data-low] .js-fit {
+  min-height: calc(var(--seed-dimension-x16) * 1.5);
+}
+.ob-frame[data-fit-wait] .ob-stage {
+  visibility: hidden;
+}
+/* 글 간격 x2 (세 쪽 함께) · 그래도 모자라면 그림 틀을 세 쪽 모두 생략 */
+.ob-frame[data-low="2"] .ob-text,
+.ob-frame[data-low="3"] .ob-text {
+  padding-top: var(--seed-dimension-x2);
+}
+.ob-frame[data-low="2"] .ob-body,
+.ob-frame[data-low="3"] .ob-body {
+  padding-top: var(--seed-dimension-x2);
+}
+.ob-frame[data-low="2"] .ob-notice.ob-notice,
+.ob-frame[data-low="3"] .ob-notice.ob-notice {
+  margin-top: var(--seed-dimension-x2);
+}
+.ob-frame[data-low="3"] .ob-stage {
+  display: none;
+}
+.js-sheet[data-drop~="4"] .js-flow {
+  padding-block: var(--seed-dimension-x1);
+}
+.js--inputs:has(> .js-sheet[data-drop~="5"]) {
+  padding-block: var(--seed-dimension-x1_5);
+}
+.js-sheet[data-drop~="1"] .js-material {
+  display: none;
+}
+.js-sheet[data-drop~="1"] .js-name {
+  margin-top: 0;
+}
+.js-sheet[data-drop~="2"] .js-arrow {
+  height: var(--seed-dimension-x1);
+  margin-block: 0;
+  visibility: hidden;
+}
+.js-sheet[data-drop~="3"] .js-field > div > .js-row:nth-child(3) {
+  display: none;
+}
+.js-sheet[data-drop~="3"] .js-field > div > .js-row:nth-child(2) {
+  border-bottom: 0;
+}
+.js-sheet[data-drop~="3"] .js-row {
+  padding-block: var(--seed-dimension-x1);
+}
+
+/* 시작 버튼 — 큰 글씨에서 두 줄이 되어도 잘리지 않게 고정 높이를 두지 않는다 (30-2) */
+.seed-action-button.start-btn {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: calc(var(--seed-dimension-x12) + var(--seed-dimension-x1));
+  padding-block: var(--seed-dimension-x2);
+  border-radius: var(--seed-radius-r1);
+  white-space: normal;
+  word-break: keep-all;
+  text-wrap: balance;
+  text-align: center;
+}
+/* 긴 버튼 글은 낱말 경계에서 두 줄이 되고 높이가 자란다 — 좌우 안쪽 여백은 그대로 (fr-r1-01 · 30-2 「높이는 고정하지 않는다」) */
+.seed-action-button.wrap-btn {
+  box-sizing: border-box;
+  height: auto;
+  min-height: calc(var(--seed-dimension-x12) + var(--seed-dimension-x1));
+  padding-block: var(--seed-dimension-x2);
+  white-space: normal;
+  word-break: keep-all;
+  text-wrap: balance;
+  text-align: center;
+}
+.seed-action-button.wrap-btn--medium {
+  min-height: var(--seed-dimension-x12);
+}
+.start-second {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+}
+.center-text.center-text {
+  text-align: center;
+}
+
+/* ── 그림 공통 ── */
+.js {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.js--inputs {
+  padding: var(--seed-dimension-x2_5);
+}
+.js--blank {
+  padding: var(--seed-dimension-x2_5);
+}
+.js-sheet {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  border-radius: var(--seed-radius-r3);
+  background: var(--seed-color-bg-layer-default);
+  box-shadow: var(--seed-shadow-s2);
+}
+/* 1쪽 사진 · 도장 (30-3) */
+.ob-photo {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--seed-dimension-x4);
+}
+.ob-photo__frame {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: calc(var(--seed-dimension-x16) * 2);
+  overflow: hidden;
+  border-radius: var(--seed-radius-r3);
+}
+.ob-photo__frame > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+/* 도장 안 글자는 배율을 따르지 않는다 */
+.ob-frame .onb-plate {
+  --seed-font-size-t1: var(--seed-font-size-t1-static);
+  --seed-font-size-t4: var(--seed-font-size-t4-static);
+  --seed-line-height-t1: var(--seed-line-height-t1-static);
+  --seed-line-height-t4: var(--seed-line-height-t4-static);
+}
+.js-print {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--seed-dimension-x1) var(--seed-dimension-x1) var(--seed-dimension-x3);
+  border-radius: var(--seed-radius-r0_5);
+  background: var(--op-paper);
+  box-shadow: var(--seed-shadow-s2);
+}
+.js-print > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.js-print--tilt {
+  transform: rotate(-4deg);
+}
+.js-receipt {
+  position: relative;
+  transform: rotate(3deg);
+}
+.js-slip {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 var(--seed-dimension-x0_5) var(--seed-dimension-x1) var(--op-line));
+}
+.js-slip__paper {
+  fill: var(--op-paper);
+  stroke: var(--op-line);
+  stroke-width: 1;
+}
+.js-slip__ink {
+  fill: none;
+  stroke: var(--op-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.js-slip__line {
+  fill: none;
+  stroke: var(--op-ink-subtle);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.js-tape {
+  position: absolute;
+  top: calc(-1 * var(--seed-dimension-x1_5));
+  left: 50%;
+  width: var(--seed-dimension-x8);
+  height: var(--seed-dimension-x3);
+  background: var(--op-brand-weak-pressed);
+  opacity: 0.9;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* ── 2쪽: 재료 둘이 한 장에 (30-4) — 재료 칸 크기는 부품이 재서 그 요소에 바로 적고 묶음 전체는 종이 가운데 ── */
+.js--inputs .js-sheet {
+  position: relative;
+  min-height: calc(var(--seed-dimension-x16) * 4);
+}
+.js-flow {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  padding-block: var(--seed-dimension-x2);
+}
+.js-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-inline: var(--seed-dimension-x3);
+}
+.js-col + .js-col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--op-line);
+}
+.js-material {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  height: calc(var(--seed-dimension-x16) * 2);
+  padding-bottom: var(--seed-dimension-x2);
+}
+.js-material > .js-print {
+  flex: none;
+  width: 88%;
+}
+.js-material > .js-receipt {
+  flex: none;
+  width: 80%;
+}
+.js-name.js-name {
+  margin-top: var(--seed-dimension-x1_5);
+  text-align: center;
+}
+.js-arrow {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: var(--seed-dimension-x0_5);
+  height: var(--seed-dimension-x3);
+  margin-block: var(--seed-dimension-x2);
+  background: var(--op-brand);
+}
+.js-arrow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--seed-dimension-x1_5);
+  height: var(--seed-dimension-x1_5);
+  border: solid var(--op-brand);
+  border-width: 0 var(--seed-dimension-x0_5) var(--seed-dimension-x0_5) 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+/* 글씨를 키운 작은 화면에서 재료 칸이 x16×2 밑으로 갈 때만 간격 하한 (30-4) */
+.js-sheet[data-tight] .js-name {
+  margin-top: var(--seed-dimension-x1);
+}
+.js-sheet[data-tight] .js-arrow {
+  height: var(--seed-dimension-x2_5);
+  margin-block: var(--seed-dimension-x1_5);
+}
+.js-field {
+  display: flex;
+  flex-direction: column;
+}
+.js-field__name.js-field__name {
+  padding-bottom: var(--seed-dimension-x1);
+  border-bottom: var(--seed-dimension-x0_5) solid var(--op-ink);
+  text-align: center;
+}
+.js-row {
+  display: flex;
+  align-items: center;
+  gap: var(--seed-dimension-x1_5);
+  box-sizing: border-box;
+  min-height: var(--seed-dimension-x8);
+  padding-block: var(--seed-dimension-x1_5);
+  border-bottom: 1px solid var(--op-line);
+}
+.js-row:last-child {
+  border-bottom: 0;
+}
+.js-row--pick > i {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--seed-dimension-x2_5);
+  height: var(--seed-dimension-x2_5);
+  border: 1px solid var(--op-ink-muted);
+  border-radius: var(--seed-radius-full);
+}
+.js-row--price {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--seed-dimension-x1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js[data-animate] .js-arrow {
+    animation: js-in var(--seed-duration-d4) var(--seed-timing-function-enter) var(--seed-duration-d6) both;
+  }
+  .js[data-animate] .js-field {
+    animation: js-in var(--seed-duration-d6) var(--seed-timing-function-enter) calc(var(--seed-duration-d6) + var(--seed-duration-d4)) both;
+  }
+}
+@keyframes js-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--seed-dimension-x1)));
+  }
+}
+
+/* ── 3쪽: 시작 재료 (30-5) — 묶음 비율 0.82 를 종이에 맞춰 통째로 ── */
+.js--blank .js-sheet {
+  display: flex;
+  flex-direction: column;
+  padding: var(--seed-dimension-x3);
+}
+.js-fit {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-height: calc(var(--seed-dimension-x16) * 2);
+  container-type: size;
+}
+.js-compose {
+  position: relative;
+  width: min(100cqw, 82cqh);
+  aspect-ratio: 0.82;
+}
+.js-compose > * {
+  position: absolute;
+}
+.js-compose > .js-pile {
+  width: 55%;
+}
+.js-compose > .js-pile--1 {
+  top: 2%;
+  left: 3%;
+  transform: rotate(-6deg);
+}
+.js-compose > .js-pile--2 {
+  top: 25%;
+  left: 8%;
+  transform: rotate(5deg);
+}
+.js-compose > .js-pile--3 {
+  top: 49%;
+  left: 3%;
+  transform: rotate(-3deg);
+}
+.js-compose > .js-compose__slip {
+  top: 34%;
+  right: 2%;
+  width: 29%;
+}
+
+/* ── 빈 홈 첫 장 (30-7) ── */
+.js--first {
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seed-dimension-x8);
+  width: 100%;
+  max-width: calc(var(--seed-dimension-x16) * 4.5);
+  padding: var(--seed-dimension-x6) var(--seed-dimension-x5) var(--seed-dimension-x5);
+  border: 1px solid var(--op-line);
+  border-radius: var(--seed-radius-r3);
+  background: var(--seed-color-bg-layer-default);
+  box-shadow: var(--seed-shadow-s2);
+}
+.js--first > .js-print {
+  width: calc(var(--seed-dimension-x16) * 1.5);
+}
+.js--first > .js-receipt {
+  width: calc(var(--seed-dimension-x16) * 1.25);
+}
+.empty-first {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--seed-dimension-x6);
+  padding: var(--seed-dimension-x4) var(--seed-dimension-spacing-x-global-gutter);
+}
+.empty-first__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--seed-dimension-x2);
+  max-width: 100%;
+  text-align: center;
+}
+/* 첫 화면에 다 들지 않을 때만 — ① 그림을 통째로 ② 본문 위아래 · 묶음 사이 x3, 그래도 넘치면 본문 스크롤 (30-7) */
+.app-frame[data-fit~="1"] .empty-first > .js--first {
+  display: none;
+}
+.app-frame[data-fit~="2"] .empty-first {
+  gap: var(--seed-dimension-x3);
+  padding-block: var(--seed-dimension-x3);
+}
+.app-frame[data-fit-wait] .empty-first > .js--first {
+  visibility: hidden;
+}
+
+/* register-confirm 첫 화면 맞춤 (30-10) — ① 위치 없음 그림 ② 간격 x3 → x2 · 제목 ↔ 본문 x1 ③ 인화의 사진 높이 ④ 사진 칸 */
+.rc-frame[data-fit~="1"] .state-art {
+  display: none;
+}
+/* 불러오는 동안 결과 짜임을 보이지 않게 놓고 재는 틀 — 문서 높이에 들지 않는다 (30-10) */
+.rc-ghost > .app-frame {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.rc-frame[data-fit-wait] .state-art,
+.rc-frame[data-photo-wait] .rc-photo {
+  visibility: hidden;
+}
+.rc-frame[data-fit~="2"] .rc-photo {
+  padding-block: var(--seed-dimension-x2) !important;
+}
+.rc-frame[data-fit~="2"] .rc-ledger {
+  padding-top: var(--seed-dimension-x2) !important;
+}
+.rc-frame[data-fit~="2"] .state-main {
+  padding-block: var(--seed-dimension-x2) !important;
+}
+.rc-frame[data-fit~="2"] .state-text {
+  gap: var(--seed-dimension-x1) !important;
+}
+.rc-frame[data-fit~="2"] .state-notice {
+  padding-bottom: var(--seed-dimension-x2) !important;
+}
+.rc-frame[data-fit~="2"] .loc-notice {
+  padding-block: var(--seed-dimension-x2) !important;
+}
+/* ③ 높이는 fitPhoto 가 재서 사진 칸에 바로 적는다 — 비율을 풀고 가운데를 남겨 자른다 */
+.rc-frame .rc-photo [data-fit-height] {
+  overflow: hidden;
+  aspect-ratio: auto !important;
+}
+.rc-frame .rc-photo [data-fit-height] .seed-aspect-ratio {
+  box-sizing: border-box;
+  padding-bottom: 0 !important;
+  aspect-ratio: auto !important;
+}
+.rc-frame .rc-photo [data-fit-height] img {
+  height: 100%;
+  object-fit: cover;
+}
+.rc-frame[data-fit~="4"] .rc-photo {
+  display: none;
+}
+
+/* 빈 홈 하단 바의 아래 여백은 온보딩 3쪽과 같은 x3 (30-2 · fr-r1-07) */
+.bottom-bar.empty-first__bottom {
+  padding-bottom: calc(var(--seed-dimension-x3) + var(--seed-safe-area-bottom, 0px));
+}
+.empty-first__bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+}
+
+/* ── 사진 위치 안내 시트 (30-8) ── */
+.photo-sheet.photo-sheet {
+  max-height: 92dvh;
+}
+.photo-sheet__body.photo-sheet__body {
+  min-height: 0;
+  overflow-y: auto;
+}
+.photo-sheet h2 {
+  text-wrap: balance;
+}
+.photo-sheet__para {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x3);
+}
+/* 먼저 꺾이는 덩어리 — 안내 시트 · 위치 안내 문장 (ui/Copy 의 Phrases) */
+.copy-phrase {
+  display: inline-block;
+}
+.photo-sheet__optional {
+  padding-top: var(--seed-dimension-x3);
+  border-top: 1px solid var(--op-line);
+}
+.photo-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x2);
+  width: 100%;
+}
+
+/* ── 읽지 못한 사진 (30-10 · 30-11) ── */
+.failed-rows {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.failed-rows > li {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--seed-dimension-x10);
+  padding-block: var(--seed-dimension-x1_5);
+}
+.failed-rows > li + li {
+  border-top: 1px solid var(--seed-color-stroke-neutral-muted);
+}
+.failed-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  /* 접은 요약 줄 위 간격 = 한 장짜리 파일 줄과 같게 (fr-r1-10) */
+  padding-top: var(--seed-dimension-x2_5);
+}
+/* 접힘 방향 표시 — 위치 고지 「자세히」의 꺾쇠와 같은 말 (fr-r1-10) */
+.failed-chevron {
+  display: inline-flex;
+  width: var(--seed-dimension-x4);
+  height: var(--seed-dimension-x4);
+}
+.failed-chevron > svg {
+  width: 100%;
+  height: 100%;
+}
+[aria-expanded="true"] > .failed-chevron {
+  transform: rotate(180deg);
+}
+.read-failed-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seed-dimension-x1);
+  box-sizing: border-box;
+  margin-top: var(--seed-dimension-x4);
+  padding: var(--seed-dimension-x3);
+  border: 1px solid var(--op-line);
+  border-radius: var(--seed-radius-r3);
+}
+.seed-callout__root.location-note {
+  background: var(--op-paper-weak);
+}
+.read-failed {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--seed-dimension-x8) var(--seed-dimension-spacing-x-global-gutter) var(--seed-dimension-x4);
+  text-align: center;
+}
+/* 읽기 실패의 파일 줄 — 가운데 (30-10). 한 장이면 위 x4 · 구분선 없음 */
+.read-failed__rows {
+  width: 100%;
+  padding-top: var(--seed-dimension-x6);
+  text-align: center;
+}
+.read-failed__rows[data-single] {
+  padding-top: var(--seed-dimension-x4);
+}
+.read-failed__rows .failed-rows > li {
+  justify-content: center;
+}
+.read-failed__rows[data-single] .failed-rows > li {
+  min-height: 0;
+  padding-block: 0;
+}
+.read-failed__rows .seed-callout__root {
+  text-align: start;
+}

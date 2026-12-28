@@ -1,5 +1,7 @@
 // 가짜 세션 픽스처 — `?state=` 주소(개발 서버)가 로그인된 모습 · 로그아웃한 모습을 직접 세운다 (flows 「캡처 시나리오」).
 // 실제 카카오 · 서버 없이 메모리에만 둔다(저장하지 않는다). 주소 뒤 `&fx=이름` 으로 같은 상태의 다른 모양을 연다.
+import { setFirstOpenFixture } from "../../lib/firstOpen.ts";
+import { NOTICES } from "../../lib/policy-notices.ts";
 import { contentHash, stamp } from "../../lib/merge.ts";
 import { CANDIDATE_WAIT_MS, dropCandidate, startCandidate } from "../../lib/receiptCandidate.ts";
 import { db, extraUnmatched, keptVisit, memVaults, placeRecs, setSource, visitRecs } from "./db.ts";
@@ -122,13 +124,20 @@ function noticeClock() {
 /** 빈 기록함의 여러 모양 — empty · policy-notice-empty 가 같은 가짜 세션을 쓴다 */
 function emptyFixture() {
   const f = fx();
-  if (f === "signed-in-empty-kept") seedFixture({ session: "active", account: [], pre: synced(clone(THREE)), askedAll: true });
+  // 로그인했고 계정에도 이 기기에도 기록이 0건
+  if (f === "signed-in") seedFixture({ session: "active", account: [], pre: [], askedAll: true });
+  else if (f === "signed-in-empty-kept") seedFixture({ session: "active", account: [], pre: synced(clone(THREE)), askedAll: true });
   else if (f === "logged-out-faint") seedFixture({ pre: [], hidden: synced(clone(ALL)), hiddenHoursAgo: 24 * 10 });
   else if (f === "account-deleted-empty") seedFixture({ pre: [], deleted: synced(clone(FOUR)) });
 }
 
 /** 화면 · 상태별 처음 모습 — scenarios 의 seeds 가 부른다 */
 export const fixtureSeeds: Record<string, Record<string, () => void>> = {
+  onboarding: {
+    "page-3": () => {
+      if (fx() === "signed-in") seedFixture({ session: "active", account: [], pre: [], askedAll: true });
+    },
+  },
   home: {
     "login-nudge": () => seedFixture({ pre: clone(NO_UNMATCHED) }),
     "signed-in": () => seedFixture({ session: "active", account: synced(clone(ALL)) }),
@@ -137,7 +146,14 @@ export const fixtureSeeds: Record<string, Record<string, () => void>> = {
     // 식당 미정이 있으면 그 띠가 올리지 못한 기록 띠를 가린다(27-3) — 이 상태는 식당 미정 0건이어야 자기 띠가 선다
     "upload-late": () => seedFixture({ session: "active", account: [...unsent(clone(["v1", "v2"]), 30), ...synced(clone(NO_UNMATCHED.filter((i) => !["v1", "v2"].includes(i))))] }),
     // 빈 기록함의 여러 모양 — 가짜 세션 픽스처 (flows 캡처 시나리오)
-    empty: emptyFixture,
+    empty: () => {
+      // 처음 쓰기 시작한 기기 · 공지 기간 — 띠가 없다 (F26)
+      if (fx() === "first-run-no-notice") {
+        noticeClock();
+        setFirstOpenFixture({ kind: "first", ids: NOTICES.map((n) => n.id) });
+      }
+      emptyFixture();
+    },
     // 처리방침 변경 안내 (f8-07 · flows F21) — 시계는 고정 시계 한 곳. fx: after-effective · before-effective-stack · before-effective-no-fold
     "policy-notice": () => {
       noticeClock();
@@ -149,6 +165,8 @@ export const fixtureSeeds: Record<string, Record<string, () => void>> = {
     },
     "policy-notice-empty": () => {
       noticeClock();
+      // 공지 시작 뒤, 그 변경 건이 없는 옛 판으로 처음 쓰기 시작한 기기 — 띠가 선다 (F26 · pc-256)
+      if (fx() === "started-after-notice-old-build") setFirstOpenFixture({ kind: "first", ids: [] });
       emptyFixture();
     },
     // 묶음 B — 띠 하나 (27-3 · flows 새 상태): 조건이 여럿 겹쳐도 한 가지만 선다

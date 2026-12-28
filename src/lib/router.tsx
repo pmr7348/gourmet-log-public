@@ -67,6 +67,21 @@ const stackAt = (i: number) => stack[i];
 /** 바로 앞 칸의 주소 (모르면 undefined) */
 export const prevLoc = () => (cur > 0 ? stackAt(cur - 1) : undefined);
 
+/**
+ * 지금 화면 아래에 한 칸을 깐다 — 바깥 화면을 다녀와 앱 안의 앞 칸이 없을 때, 뒤로 가기가 바깥이 아니라 그 화면으로 가게 한다 (F3-i · pc-259).
+ * 앞 칸이 이미 있으면 아무것도 하지 않는다. 브라우저에 따라 누름 없이 쌓은 칸은 건너뛸 수 있다
+ */
+export function putUnder(path: string) {
+  if (cur !== 0) return;
+  const here = window.location.pathname + window.location.search;
+  const top = parseHref(window.location.pathname, window.location.search);
+  window.history.replaceState({ i: 0 }, "", path);
+  stack[0] = parseHref(path, "");
+  cur = 1;
+  window.history.pushState({ i: cur }, "", here);
+  stack[cur] = top;
+}
+
 /** 같은 주소의 화면을 다시 불러온다 (되돌리기로 데이터가 바뀐 뒤) */
 let epoch = 0;
 export const screenEpoch = () => epoch;

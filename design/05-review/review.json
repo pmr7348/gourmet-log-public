@@ -1,10 +1,10 @@
 {
-  "round": 1,
-  "track": "policy-date-1224",
-  "roundNote": "policy-date-1224 1회차 — src/lib/policy-notices.ts NOTIFY_RELEASE_DATE 2026-12-21 → 2026-12-24 한 칸 변경 검수. 처리방침·약관 공지가 나오는 화면만 다시 봄(home.policy-notice · policy-notice-empty · band-stack-policy · band-stack-needs · settings.policy-notice · policy-document.default · notice · terms, 360·390 모두). 캡처 코드 해시 a0629c5c = 현재 code-hash. 나머지 칸은 이전 판정(history/review-minor-cleanup-1222-1.json 과 그 앞) 그대로.",
-  "reviewedAt": "2026-12-24",
-  "captureHash": "sha256:a0629c5cd679922c939b08b66dd1997f1a2c7919af53c0871cbb9aa5ba9f51eb",
-  "currentHash": "sha256:a0629c5cd679922c939b08b66dd1997f1a2c7919af53c0871cbb9aa5ba9f51eb",
+  "round": 5,
+  "track": "first-run",
+  "roundNote": "first-run 5회차 — 사용자가 한 라운드 더 하기로 한 뒤, 수정 라운드 4 로 고친 곳만 봄: 사진 없이 열린 register-confirm · 앱 전체 오류 화면(배포본), 온보딩 낮은 화면, 위치 없는 사진의 불러오기, 「자세히」 화살표, 로그인 안내 줄. 390×844 · 360×800 배치 불변 대조. 바뀌지 않은 칸은 4회차 판정(history/review-first-run-4.json)을 이어받음.",
+  "reviewedAt": "2026-12-28",
+  "captureHash": "sha256:9213ec3cbb370ada0f7de1b2223d7fae8094c5e09960fbabd89bfc4927e3b49e",
+  "currentHash": "sha256:9213ec3cbb370ada0f7de1b2223d7fae8094c5e09960fbabd89bfc4927e3b49e",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -19,9 +19,10 @@
     "onboarding.default",
     "onboarding.page-2",
     "onboarding.page-3",
-    "onboarding.permission-denied",
+    "onboarding.page-3.photo-location-sheet",
     "scan.default",
     "scan.default.app-soon-scan-all",
+    "scan.default.photo-location-sheet",
     "scan.loading",
     "scan.done",
     "scan.done-first-saved",
@@ -32,9 +33,14 @@
     "scan.done-no-revisit",
     "scan.done-expanded",
     "scan.done-all-unmatched",
+    "scan.done-all-unmatched.photo-location-sheet",
     "scan.empty",
+    "scan.empty.photo-location-sheet",
+    "scan.done-read-partial",
+    "scan.done-read-partial.photo-location-sheet",
     "home.default",
     "home.default.upload-sheet",
+    "home.default.photo-location-sheet",
     "home.scrolled-down",
     "home.needs-check",
     "home.demo-edited",
@@ -42,10 +48,12 @@
     "home.login-nudge",
     "home.signed-in",
     "home.logged-out",
+    "home.logged-out.photo-location-sheet",
     "home.logged-out-list",
     "home.upload-late",
     "home.policy-notice",
     "home.policy-notice-empty",
+    "home.policy-notice-empty.photo-location-sheet",
     "home.band-stack-needs",
     "home.band-stack-policy",
     "home.kept-only",
@@ -53,6 +61,7 @@
     "home.loading",
     "home.empty",
     "home.empty.empty-feature-toast",
+    "home.empty.photo-location-sheet",
     "home.error",
     "home.error.export-now-toast",
     "register-confirm.default",
@@ -65,12 +74,16 @@
     "register-confirm.no-candidates",
     "register-confirm.change-no-others",
     "register-confirm.find-place",
-    "register-confirm.find-place-receipt",
-    "register-confirm.find-place-receipt-loading",
     "register-confirm.find-place-loading",
     "register-confirm.find-place-empty",
     "register-confirm.find-place-error",
+    "register-confirm.find-place-receipt",
+    "register-confirm.find-place-receipt-loading",
     "register-confirm.error",
+    "register-confirm.photo-location-off",
+    "register-confirm.photo-location-off.photo-location-sheet",
+    "register-confirm.read-failed",
+    "register-confirm.read-failed.photo-location-sheet",
     "visit-detail.default",
     "visit-detail.default.more-sheet",
     "visit-detail.default.delete-confirm",
@@ -159,11 +172,11 @@
     "search.empty-no-suggestions",
     "place-detail.default",
     "place-detail.default.share-card",
-    "place-detail.revisit-arrival",
-    "place-detail.revisit-arrival.share-card",
     "place-detail.loading",
     "place-detail.empty",
     "place-detail.share-fallback",
+    "place-detail.revisit-arrival",
+    "place-detail.revisit-arrival.share-card",
     "settings.default",
     "settings.default.export-toast",
     "settings.default.delete-all-confirm",
@@ -172,7 +185,6 @@
     "settings.default.delete-all-done-toast",
     "settings.default.export-before-delete-toast",
     "settings.default.delete-all-confirm-detail",
-    "settings.app",
     "settings.policy-notice",
     "settings.signed-in",
     "settings.signed-in.logout-confirm",
@@ -205,6 +217,7 @@
     "settings.signed-in-delete-failed.delete-account-failed-toast",
     "settings.signed-in-delete-failed.delete-all-confirm-signed-in",
     "settings.signed-in-delete-failed.delete-all-confirm-signed-in-detail",
+    "settings.app",
     "policy-document.default",
     "policy-document.notice",
     "policy-document.terms",
@@ -231,15 +244,6 @@
     "revisit-notification.unrated.notification-actions",
     "revisit-notification.rated",
     "revisit-notification.passing",
-    "notification-settings.default",
-    "notification-settings.off",
-    "notification-settings.permission-denied",
-    "notification-settings.location-while-in-use",
-    "notification-settings.no-places",
-    "notification-settings.error",
-    "notification-settings.unsupported",
-    "notification-disclosure.default",
-    "notification-disclosure.always-guide",
     "nearby.default",
     "nearby.ask-location",
     "nearby.loading",
@@ -255,66 +259,46 @@
     "login.migrate.skip-migrate-toast",
     "login.migrating",
     "login.migrate-error",
-    "login.migrate-done"
+    "login.migrate-done",
+    "notification-settings.default",
+    "notification-settings.off",
+    "notification-settings.permission-denied",
+    "notification-settings.location-while-in-use",
+    "notification-settings.no-places",
+    "notification-settings.no-places.photo-location-sheet",
+    "notification-settings.error",
+    "notification-settings.unsupported",
+    "notification-disclosure.default",
+    "notification-disclosure.always-guide"
   ],
   "scores": {
     "hierarchy": {
       "score": 5,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "제목 아래 시행일 줄 · 바뀌는 점 상자 (390 · 360)",
-          "observation": "policy-date-1224 — 날짜만 바뀌고 자리 · 줄바꿈은 그대로: 굵은 제목 「개인정보 처리방침」 → 흐린 「시행일 2026년 12월 31일」 → 상자 「바뀌는 점 / 12월 31일부터 이렇게 바뀌어요」 → 항목 넷 → 흐린 끝 두 줄. 360 에서도 한 줄 늘어난 곳 없음(셋째 항목 두 줄은 이전과 같음)"
+          "at": "onboarding.default",
+          "where": "그림 → 제목 → 버튼 (338×734 · 1.3배)",
+          "observation": "그림이 돌아와 세 쪽의 순서가 다른 크기와 같다"
         },
         {
-          "at": "scan.done-all-unmatched",
-          "where": "그림 아래 결과 제목 · 하단 고정 버튼",
-          "observation": "notify-fix 2회차 — 위→아래 도장 없는 기록장 그림 → 굵은 두 줄 제목 「사진 2장에서 / 방문 2건이 저장됐어요」 → 흐린 설명 한 줄 「사진 위치로 찾지 못해 식당 미정이에요」 → 카드 2줄 → 흐린 미정 안내 한 줄 → 하단 채운 「기록함 보기」 하나. 설명이 한 줄로 줄어 제목 아래가 가벼워짐. 주 행동이 가장 크고 진한 조작 요소 · 제목이 그다음. 390 · 360 모두 그림 · 제목 · 카드 2줄 · 버튼이 첫 화면 안"
-        },
-        {
-          "at": "notification-settings.default",
-          "where": "토글 두 줄 → 「알림이 오는 방식」",
-          "observation": "밤 시간 제한 줄이 빠진 뒤에도 토글 묶음 → 넓은 사이 → 굵은 소제목 → 읽기 줄 셋(둘째 줄에 덧말이 붙은 묶음) 순서 그대로. 막힘 상태(permission-denied · location-while-in-use · no-places · error)의 하단 주 행동 하나도 그대로"
-        },
-        {
-          "at": "visit-detail.editing.date-sheet",
-          "where": "하단 확인 버튼",
-          "observation": "datepicker-wheel 2회차 회귀 확인 — 날짜 시트 6장(390 · 360) 모양 1회차와 같음: 손잡이 → 「방문 날짜」 + 닫기 → 「2026년 8월 ⌄」 + 이전 · 다음 → 요일 → 격자(선택 동그라미 19 · 12) → 채운 「확인」. 이번 수정은 화면 모양을 건드리지 않음. 채운 「확인」이 시트에서 가장 크고 진한 조작 요소"
-        },
-        {
-          "at": "settings.app",
-          "where": "서비스 구역 알림 줄 값",
-          "observation": "rn-r1-05 해소 — 값 「재방문 · 근처」 muted rgb(107, 101, 91) · 대비 5.68, 이름(먹 16px)보다 약함. 측정: design/04-build/evidence/rn-r1-05--settings--app@mobile--after.json"
+          "at": "register-confirm.empty-recent",
+          "where": "하단 바",
+          "observation": "사진이 줄거나 빠져도 「지금 위치로 찾기」가 가장 먼저 보인다"
         }
       ]
     },
     "readability": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "home.policy-notice",
-          "where": "기록함 머리 아래 처리방침 띠 (390 · 360)",
-          "observation": "「개인정보 처리방침이 / 12월 21일부터 바뀌어요」 두 줄 — 주어 뒤에서 끊겨 날짜와 서술어가 한 줄에 함께 있음 · 「보기」 · 닫기 X 자리 그대로. 날짜 글자 수가 같아 폭 변화 없음"
+          "at": "onboarding.page-2",
+          "where": "그림 안 글 (338×734 · 360×640 의 1.3배)",
+          "observation": "빠듯하지만 잘린 줄이 없다"
         },
         {
-          "at": "notification-settings.permission-denied",
-          "where": "「알림이 오는 방식」 읽기 줄 (360)",
-          "observation": "남은 줄 셋 모두 한 줄 또는 덧말 두 줄로 끊기며 고아 없음 · 마지막 줄이 하단 버튼 위에 가리지 않고 보인다"
-        },
-        {
-          "at": "scan.done-all-unmatched",
-          "where": "흐린 설명 한 줄",
-          "observation": "nf-01 해소 — 설명 줄이 390 · 360 모두 한 줄(오른쪽 끝 여유 있음) · 꺾임 없음 · 흐린 본문 글자로 제목과 구분됨"
-        },
-        {
-          "at": "settings.app",
-          "where": "권한 위치 줄 설명 360",
-          "observation": "rn-r2-01 해소 — 「…찾을 때와 켜 둔」 / 「알림에 써요」, 고아 없음. 측정: design/04-build/evidence/rn-r2-01--settings--app@mobile-min--after.json"
-        },
-        {
-          "at": "notification-disclosure.always-guide",
-          "where": "제목 360",
-          "observation": "rn-r1-07 해소 — 낫표 이름 + 조사 한 줄"
+          "at": "register-confirm.empty-recent",
+          "where": "앱 전체 오류 화면의 설명 (1.3배)",
+          "observation": "둘째 문장이 뜻과 다른 자리에서 꺾인다 (fr-r5-02 Minor)"
         }
       ]
     },
@@ -322,59 +306,29 @@
       "score": 5,
       "evidence": [
         {
-          "at": "notification-settings.default",
-          "where": "읽기 줄 사이 (390 · 360 · 7상태)",
-          "observation": "줄이 빠진 자리에 빈칸이 남지 않음 — 「같은 식당은…」 → 「근처 알림은… / 재방문 알림은…」(덧말이 바짝 붙은 한 묶음) → 「기록한 식당 중…」 사이가 고르고, 코드도 VStack gap x3 · 덧말 x1 그대로(notification-settings/index.tsx 190~205행). unsupported 는 읽기 줄 없이 한 줄 상자뿐이라 영향 없음"
+          "at": "onboarding.default",
+          "where": "글과 점 사이 (338×734 · 1.3배)",
+          "observation": "절반 가까이 비던 자리에 그림이 섰다"
         },
         {
-          "at": "scan.done-all-unmatched",
-          "where": "카드 2줄 · 아래 빈 공간",
-          "observation": "done-no-revisit · done-one 과 같은 간격 · 같은 카드 높이. 카드가 적어 아래가 비지만 이웃 상태와 같은 모양"
-        },
-        {
-          "at": "visit-detail.editing.date-sheet",
-          "where": "시트 전체 (390 · 360)",
-          "observation": "datepicker-wheel 2회차 회귀 확인 — 날짜 시트 6장(390 · 360) 모양 1회차와 같음: 손잡이 → 「방문 날짜」 + 닫기 → 「2026년 8월 ⌄」 + 이전 · 다음 → 요일 → 격자(선택 동그라미 19 · 12) → 채운 「확인」. 이번 수정은 화면 모양을 건드리지 않음. "
-        },
-        {
-          "at": "policy-document.notice",
-          "where": "「바뀌는 점」 상자",
-          "observation": "요약 4줄 · 360 에서 줄마다 두 줄 이하 · 목차가 첫 화면 안(390 · 360 캡처)"
+          "at": "register-confirm.empty-recent",
+          "where": "위치 고지 상자",
+          "observation": "네 갈래 모두 첫 화면에 온전히 든다"
         }
       ]
     },
     "consistency": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "시행일 줄 ↔ 요약 머리 날짜",
-          "observation": "같은 화면 두 날짜가 같은 건(privacy-notify)을 가리킨다 — 「시행일 2026년 12월 31일」(긴 꼴) · 「12월 31일부터 이렇게 바뀌어요」(짧은 꼴). policy-document.default 시행일 줄도 2026년 12월 31일 · terms 는 2026년 12월 21일 그대로. home · settings 픽스처(시행 전 12-18 고정 시계)는 12-21 건만 기간 안이라 띠 · 설정 보조 문구 모두 12월 21일로 서로 같음"
+          "at": "onboarding.page-2",
+          "where": "그림 두 열 (338×734 · 1.3배)",
+          "observation": "왼쪽 머리글만 두 줄이라 선과 줄이 어긋난다 (fr-r5-01 Minor)"
         },
         {
-          "at": "scan.done-all-unmatched",
-          "where": "그림 · 카드 · 버튼",
-          "observation": "이웃 상태와 같은 틀 — 다시 간 0 이라 도장 점 없는 그림(done-one · done-no-revisit 와 같은 파일), 「식당 미정」 카드는 done 의 미정 카드와 같은 흐린 이름 · 같은 날짜 꼴(모두 올해라 월 · 일), 맨 아래 미정 안내 줄은 done 과 같은 키 · 같은 자리, 주 버튼 「기록함 보기」 같음. 「식당 n곳」 줄 대신 설명 줄이 같은 자리 · 같은 글자 꼴로 선다"
-        },
-        {
-          "at": "scan.done-all-unmatched",
-          "where": "계약 seed-map · design-rules 26 합계 표",
-          "observation": "nf-03 해소 — seed-map 요소 · contentKey 가 코드와 같은 unmatched-explain. 남은 계약 빈칸: nf-04(Minor · 첫 정리 + 모두 미정 조합의 도장 개수가 design-rules 합계 표에 없음, 코드는 1)"
-        },
-        {
-          "at": "scan.done",
-          "where": "done · done-one · done-no-revisit · done-expanded · done-first-saved · done-first-saved-revisit · 토스트 2종 (390 · 360)",
-          "observation": "notify-fix 2회차 회귀 — done · done-one · done-no-revisit · done-expanded · done-first-saved · done-first-saved-revisit · 토스트 2종(390 · 360) 1회차와 같은 모양: 같은 그림 · 도장 자리 · 제목 · 「식당 n곳」 줄 · 다시 간 줄 · 첫 기록 안내 상자(「기록은 이 기기에만 저장돼요」 + 밑줄 「기록 내보내기」) · 카드 · 하단 버튼. tt() 순서 변경이 이 상태들의 문구를 바꾸지 않음(모든 이름이 자기 상태 키 또는 1회차와 같은 done 으로 잡힘)"
-        },
-        {
-          "at": "visit-detail.editing-invalid.date-sheet",
-          "where": "달력 · 확인 버튼",
-          "observation": "datepicker-wheel 2회차 회귀 확인 — 날짜 시트 6장(390 · 360) 모양 1회차와 같음: 손잡이 → 「방문 날짜」 + 닫기 → 「2026년 8월 ⌄」 + 이전 · 다음 → 요일 → 격자(선택 동그라미 19 · 12) → 채운 「확인」. 이번 수정은 화면 모양을 건드리지 않음. "
-        },
-        {
-          "at": "scan.done-all-unmatched",
-          "where": "그림 칸 도장 (첫 정리 + 모두 미정 조합 · 코드 판정)",
-          "observation": "minor-cleanup-1222-1: nf-04 해소 — design-rules 26 합계 표 · 26-12 ⓐ 와 Done.tsx(stamped · 그림 · first-save-note · alt)가 맞음. 열린 지적 0 이라 5"
+          "at": "register-confirm.loading",
+          "where": "사진 칸",
+          "observation": "첫 프레임부터 결과와 높이가 같다"
         }
       ]
     },
@@ -382,34 +336,14 @@
       "score": 5,
       "evidence": [
         {
-          "at": "home.policy-notice",
-          "where": "띠 → 문서 이동 (코드 판정)",
-          "observation": "fx=after-effective(고정 시계 12-23)는 이제 privacy-notify 공지(12-24 시작) 밖이라 12-21 건의 「바뀌었어요」가 골라진다 — 픽스처 이름의 의도(시행 뒤 7일 안)와 맞음. 전에는 같은 픽스처에서 시행 전 건(12-28)이 골라져 이름과 어긋났음. 실제 시계 12-24 ~ 12-28 에는 아직 시행 전 건이 먼저라 띠 · 설정 처리방침 줄은 12월 31일, 약관 줄은 12월 21일 「바뀌었어요」 — 문서 시행일 줄과 요약도 12-31 로 같음"
+          "at": "register-confirm.empty-recent",
+          "where": "고른 뒤 새로고침 · 뒤로 (배포본)",
+          "observation": "빈 화면 대신 홈이 서고 저장한 기록이 남는다"
         },
         {
-          "at": "scan.done-all-unmatched",
-          "where": "첫 기록 안내 상자 (코드 판정)",
-          "observation": "nf-02 해소 — tt() 대체 순서(상태 → done → done-first-saved → common)로 첫 정리 + 모두 미정 조합의 안내 상자가 「기록은 이 기기에만 저장돼요 · 기록 내보내기」로 선다. 10개 이름 × 7상태 70칸 모두 키가 잡혀 키 이름이 화면에 나올 길 없음(코드 · content.json 대조). 열린 Minor: dp-01(날짜 휠 머리 라벨)"
-        },
-        {
-          "at": "scan.done-all-unmatched",
-          "where": "하단 「기록함 보기」 · 카드",
-          "observation": "주 행동 하나(screens.json single) · 카드를 누르면 식당 빈 방문 상세로 가 식당을 정할 길이 있다 — 다음 행동은 분명"
-        },
-        {
-          "at": "visit-detail.editing.date-sheet",
-          "where": "연·월 휠",
-          "observation": "열린 Minor dp-01 유지(이번 라운드 대상 아님)"
-        },
-        {
-          "at": "policy-document.default",
-          "where": "1 · 2 · 7 · 9절",
-          "observation": "rn-r1-01 해소 — 알림용 위치 사용 · 휴대폰에서 판정 · 서버 미전송 · 끄는 법이 처리방침에 있고 고지와 같은 사실. 측정: design/04-build/evidence/rn-r2-a1--policy-document--default@mobile-min--audit.json"
-        },
-        {
-          "at": "visit-detail.editing.date-sheet",
-          "where": "달력 머리 「2026년 8월 ⌄」 라벨 ↔ 연·월 휠 (코드 판정)",
-          "observation": "minor-cleanup-1222-1: dp-01 해소 — 휠이 멈추고 350ms 뒤 SEED actions.navigateToDate 로 라벨이 휠 값을 따라감. 확인 · 저장 날짜 경로는 디바운스와 무관. 열린 지적 0 이라 5"
+          "at": "register-confirm.empty-recent",
+          "where": "앱 전체 오류 화면",
+          "observation": "결과를 말하고 돌아갈 버튼 하나를 준다"
         }
       ]
     },
@@ -417,29 +351,14 @@
       "score": 5,
       "evidence": [
         {
-          "at": "settings.policy-notice",
-          "where": "정보 묶음 처리방침 · 이용약관 줄 보조 문구 (390 · 360)",
-          "observation": "두 줄 모두 「12월 21일부터 바뀌어요」 — content.json policy-notice 문구의 {date} 자리만 채워짐 · 해요체 · 날짜 꼴(○월 ○일) 띠와 같음"
+          "at": "register-confirm.empty-recent",
+          "where": "앱 전체 오류 화면",
+          "observation": "「저장한 기록은 그대로 있어요」 — 확인한 동작과 같고 기술 문장이 보이지 않는다"
         },
         {
-          "at": "scan.done-all-unmatched",
-          "where": "결과 제목 아래 설명 줄",
-          "observation": "nf-01 해소 — 「사진 위치로 찾지 못해 식당 미정이에요」: 용어 사전 「식당 미정」 그대로 · 카드 이름 자리 · 맨 아래 미정 안내 줄과 한 표기 · 「식당」 한 번 · 「비워 두다」 계열 없음 · 해요체 · 원인(사진 위치로 못 찾음)과 결과(식당 미정)가 한 문장. lint-copy PASS"
-        },
-        {
-          "at": "notification-settings.default",
-          "where": "읽기 줄",
-          "observation": "밤 시간 제한 문구가 화면 · 코드 어디에도 남지 않음(content.json default 키에 delivery-rule-night 없음). 남은 줄 문구 content.json 과 글자 단위로 같음"
-        },
-        {
-          "at": "scan.done-all-unmatched",
-          "where": "제목 · 미정 안내 줄 · 버튼",
-          "observation": "「사진 2장에서 방문 2건이 저장됐어요」 · 「식당 미정 2건은 카드나 기록함에서 정할 수 있어요」 · 「기록함 보기」 content.json 과 같음"
-        },
-        {
-          "at": "revisit-notification.passing",
-          "where": "실제 알림 문장 키",
-          "observation": "rn-r1-04 해소 — 「지난번엔 {menu} 드셨어요」 · 프로젝트 규칙(ux-writing.project.md 174행) 대로"
+          "at": "register-confirm.photo-location-off",
+          "where": "설정 안내 한 줄",
+          "observation": "「사진 및 동영상」 · 「항상 모두 허용」 — 휴대폰 설정에 적힌 이름 그대로다"
         }
       ]
     }
@@ -7341,6 +7260,543 @@
       "status": "resolved",
       "resolvedIn": "minor-cleanup-1222-1",
       "resolution": "design-rules.md 26 합계 표(2561행)에 「첫 정리 + 모두 식당 미정(상태 키 done-all-unmatched · firstSaved): 1 — 「첫 기록」 도장 1 · scan-done-book-blank · first-save-note 상자 · 캡처로 열지 않는 조합」 한 줄, 26-12 ⓐ(2696행)에 「done-all-unmatched = 0(단 firstSaved 조합은 1 — 캡처로 열지 않음)」이 더해짐. Done.tsx 와 대조: stamped = revisitPlaces>0 || firstSaved(96행) → 도장 1 · 그림 scan-done-book-blank · firstSaved 면 first-save-note 상자(tt 대체로 done-first-saved 키 — nf-02 에서 확인) · 모두 미정이면 placeId 가 없어 revisitPlaces 0 → revisit-count 없음 — 규칙 줄과 다 맞음. 그림 설명(alt): stamped 면 screens.scan.done.done-illustration-alt 「도장이 찍힌 펼친 책 그림」 — 이 조합 그림에 도장이 실제로 있으니 맞는 설명이고, 같은 도장 그림인 done-first-saved · done-first-saved-revisit 의 alt 와 같은 말이라 일관됨. done-all-unmatched 고유 alt 「펼친 책 그림」을 쓰면 도장이 보이는데 설명엔 없어 오히려 틀림. seed-map 의 done-all-unmatched alt 키(2081행)는 도장 없는 기본 조합 설명이라 어긋남 아님. 캡처로 열 상태로 두지 않은 결정은 규칙 줄에 적혀 있음"
+    },
+    {
+      "id": "fr-r1-01",
+      "newInRound": "first-run-1",
+      "at": "register-confirm.photo-location-off",
+      "where": "하단 바 둘째 버튼 「위치 읽기 허용하고 다시 고르기」 · 360 폭 · 글씨 1.3배",
+      "dimension": "readability",
+      "severity": "Major",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성",
+        "pyramid-3"
+      ],
+      "observation": "글자가 버튼 테두리 왼쪽 · 오른쪽 밖으로 비어져 나온다. 첫 글자 「위」와 끝 글자 「기」가 테두리 선 위에 걸쳐 깨진 버튼으로 보인다. 390 폭 1.3배에서는 안에 들지만 양쪽이 거의 붙는다. 기본 글씨는 정상. 위치 읽기를 거절한 사람이 곧바로 보는 화면이고, 이번 묶음이 고치려던 fr-05(큰 글씨 깨짐)와 같은 종류다. first-run-geometry.json 은 이 화면을 재지 않아 빠졌다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "버튼 글이 넘치면 낱말 경계에서 두 줄이 되고 높이가 자라게 한다(30-2 「높이는 고정하지 않는다」와 같은 원칙 · 좌우 안쪽 여백 유지). 두 줄이 되면 「위치 읽기 허용하고 / 다시 고르기」. geometry.mjs 에 register-confirm 세 상태의 버튼 글 넘침 확인을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "글씨 1.3배에서 390 · 360 모두 「위치 읽기 허용하고 / 다시 고르기」 두 줄로 서고 높이가 자라 글이 테두리 안에 든다. 버튼 13개 상태 × 4조합 넘침 0 — 측정: design/04-build/evidence/first-run-geometry.json (검수가 같은 스크립트를 다시 돌려 값이 모두 같음)"
+    },
+    {
+      "id": "fr-r1-02",
+      "newInRound": "first-run-1",
+      "at": "scan.done-read-partial",
+      "where": "빠진 사진 상자 → 첫 기록 안내 → 위치 안내 → 카드 목록 (픽스처 crowded · 360×800)",
+      "dimension": "hierarchy",
+      "severity": "Major",
+      "tags": [
+        "usability:변화제시성",
+        "ui-detail:A",
+        "prd",
+        "pyramid-3"
+      ],
+      "observation": "안내 상자 셋이 카드 앞에 쌓여 첫 카드가 하단 바에 잘린다: 식당 이름은 보이고 날짜 줄은 바에 가려 반만 보인다. 1.3배에서는 390 · 360 모두 카드가 첫 화면에 온전히 들지 않는다. flows F28(pc-269)과 캡처 시나리오 표 crowded 줄은 360×800 첫 화면에 「카드 1줄」이 꼭 들어야 하고, 첫 기록 · 위치 안내는 카드 아래여도 된다고 적었다. 30-11 의 순서(③ 다음 카드)가 이 조건과 맞지 않고, 측정은 기본 픽스처로만 했다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "done-read-partial 에서는 ① 빠진 사진 → 카드 목록 → ② 첫 기록 안내 → ③ 위치 안내 순으로 옮긴다(② ③ 순서 유지). 다른 결과 상태의 순서는 그대로. rules-builder 가 30-11 순서 문장을 F28 에 맞추고 prototype-builder 가 Done.tsx 를 옮긴 뒤 crowded 를 360×800 으로 확인한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "crowded 360×800 에서 빠진 사진 → 카드 두 줄 → 첫 기록 안내 → 위치 안내 순. 결과 제목 · 장수 · 안심 문장 · 다시 읽기 · 첫 카드 · 주 버튼이 첫 화면에 들고 1.3배에서도 첫 카드가 온전하다. 30-11 순서 문장도 F28 과 같다. 측정: design/04-build/evidence/first-run-geometry.json"
+    },
+    {
+      "id": "fr-r1-03",
+      "newInRound": "first-run-1",
+      "at": "scan.done-read-partial",
+      "where": "「빠진 사진 다시 고르기」로 다시 고른 사진도 읽지 못했을 때 (실제 고르기 흐름으로 확인)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:오류감지성",
+        "usability:오류회복성",
+        "pyramid-3"
+      ],
+      "observation": "읽히는 사진 2장 + 깨진 사진 1장으로 정리한 뒤 같은 깨진 사진을 다시 고르면 화면이 하나도 바뀌지 않는다 — 안내 줄 없음 · 첫 버튼은 여전히 「다시 읽기」. 이어 겹친 것 · 새 것 · 또 다른 깨진 사진(B.jpg)을 고르면 새 것만 더해지고 B.jpg 를 못 읽었다는 말이 어디에도 없다. readBatch.ts 의 repickFailed 가 이번에 못 읽은 목록(read.failed)을 버린다. 조용히 빠지는 것이 바로 fr-09 의 문제였다.",
+      "suggestion": "다시 고른 것 중 못 읽은 사진이 있으면 화면에 알린다: 빠진 사진과 이름이 같으면 retried 로 보아 read-failed-again-note 를 세우고, 새 이름이면 빠진 목록과 빠진 장수에 더한다(순서 숫자가 처음 고른 것과 섞이지 않게 이름만 보이는 편이 안전 — 이름만 쓰는 줄이 필요하면 ux-writer 에게 키 요청). checks/first-run.mjs 에 이 흐름을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "실제 고르기 흐름을 다시 돌림: 같은 이름을 또 못 읽으면 1장 그대로 + 「다시 고른 사진 중 읽지 못한 게 있어요」, 새 이름이면 2장으로 늘고 이름만 보인다. 다시 읽기는 빠지고 다시 고르기가 첫 보조가 된다. checks/first-run.mjs 모두 PASS"
+    },
+    {
+      "id": "fr-r1-04",
+      "newInRound": "first-run-1",
+      "at": "register-confirm.photo-location-off",
+      "where": "픽스처 blocked — 휴대폰 설정에 다녀온 뒤 (scan 의 위치 안내 blocked 도 같음)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:오류회복성",
+        "usability:변화제시성"
+      ],
+      "observation": "안내는 「위치를 허용한 뒤 사진을 다시 골라 주세요」라고 하는데 이 화면에는 다시 고르는 버튼이 없다. 코드상 앱으로 돌아온 순간 권한을 다시 읽는 곳도 없어(photoGate · readBatch · 두 화면 모두 화면 복귀를 듣지 않음) 설정에서 허용하고 와도 「읽지 않았어요 · 휴대폰 설정 열기」가 그대로다. 뒤로 나가 처음부터 골라야 한다. 이름으로 찾기로 과업은 끝나고 실제 앱에서 보지 못해 Minor 로 둔다.",
+      "suggestion": "돌아왔을 때 권한을 다시 읽어 허용됐으면 등록 확인은 둘째 버튼을 repick-with-location 으로, 정리 결과는 버튼 자리를 scan-location-allowed-note 로 바꾼다. F27 에 돌아온 뒤 한 줄을 structure-builder 가 더한다. 가상 폰에서 설정 왕복을 확인한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "허용 뒤 모양(location-allowed · photo-location-off-allowed)에서 안내와 「사진 다시 고르기」가 서고 설정 버튼 · 옛 안내는 없다. 코드는 앱이 앞으로 돌아올 때 권한을 다시 읽는다(useLocationResume). 가상 폰 복귀는 구현 기록으로 받아들임(허용은 명령으로 흉내) · 실제 폰은 미확인"
+    },
+    {
+      "id": "fr-r1-05",
+      "newInRound": "first-run-1",
+      "at": "scan.done-all-unmatched",
+      "where": "결과 제목 아래 흐린 줄 ↔ 위치 안내 상자 첫 줄",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙8",
+        "usability:정확성"
+      ],
+      "observation": "「사진 위치로 찾지 못해 식당 미정이에요」 바로 아래에 「사진 속 위치를 읽지 않았어요」가 선다. 위 줄은 찾아 봤는데 못 찾은 것처럼, 아래 줄은 읽지도 않은 것으로 읽혀 이유가 둘로 갈린다. F27 「원인을 단정하지 않는다」와도 어긋난다.",
+      "suggestion": "위치 안내가 설 때는 위 줄을 이유 없는 사실로 바꾼 말을 쓰거나 줄을 생략한다. 위치 안내가 없을 때의 말은 그대로.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "위치 안내가 서면 위 줄이 「식당은 아직 미정이에요」로 바뀌어 이유가 갈리지 않는다. 안내가 없을 때의 말은 그대로"
+    },
+    {
+      "id": "fr-r1-06",
+      "newInRound": "first-run-1",
+      "at": "scan.done-all-unmatched",
+      "where": "위치 안내 상자 (픽스처 location-allowed · location-limited)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:변화제시성",
+        "writing:원칙8"
+      ],
+      "observation": "결과 화면에서 허용을 마친 뒤에도 상자 위쪽은 「사진 속 위치를 읽지 않았어요. 허용하면 … 찾을 수 있어요」 그대로다. 이미 허용한 사람에게 다시 허용하라는 말로 읽히고, 새로 생긴 흐린 안내보다 진하다.",
+      "suggestion": "허용 · 제한을 마친 뒤에는 「허용하면 …」 문장을 빼고 결과 안내만 남긴다(기존 allowed · limited 문구 재사용). 30-11 ③ 과 F27 2-b2 문장도 맞춘다.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "허용 · 제한 뒤 상자에 결과 안내 글만 남고 「허용하면 …」 문장과 버튼이 없다"
+    },
+    {
+      "id": "fr-r1-07",
+      "newInRound": "first-run-1",
+      "at": "home.empty",
+      "where": "하단 바 아래 여백 (policy-notice-empty 같음 · 390 · 360)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "usability:일관성"
+      ],
+      "observation": "로그인 안내 줄 아래 여백이 빈 홈은 16, 온보딩 3쪽은 12다. 30-2 는 두 화면 모두 x3(12)로 정했다. 같은 세 겹 묶음인데 소개에서 빈 홈으로 넘어가면 버튼들이 살짝 위로 뛴다. 공통 .bottom-bar 의 아래 여백이 그대로 남은 것. 측정: design/04-build/evidence/first-run-geometry.json · design/04-build/evidence/fr-r1-home--home--empty@mobile-min--audit.json",
+      "suggestion": "빈 홈의 하단 바만 아래 여백을 x3 + 안전 영역으로 한다. 다른 화면의 하단 바는 건드리지 않는다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "로그인 안내 줄 아래 여백이 390 · 360 모두 12 로 온보딩 3쪽과 같다. 측정: design/04-build/evidence/fr-r2-home--home--empty@mobile--audit.json · design/04-build/evidence/fr-r2-home--home--empty@mobile-min--audit.json"
+    },
+    {
+      "id": "fr-r1-08",
+      "newInRound": "first-run-1",
+      "at": "scan.default.photo-location-sheet",
+      "where": "사진 묶음 그림 오른쪽 아래 체크 판",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "usability:심미성"
+      ],
+      "observation": "뒤 화면이 모두 어두워졌는데 흰 체크 판 하나만 밝게 떠 있다. 시트보다 앞에 있는 요소처럼 보인다. 이전부터 있던 app-soon-scan-all 다이얼로그에서도 같다(지난 검수에서 놓침). 원인은 intro.css .onb-plate 의 z-index 3 이 겹침 화면의 딤(2)보다 높은 것.",
+      "suggestion": "사진 묶음 틀에 isolation: isolate 를 주어 판의 겹침 순서를 틀 안에 가둔다. 두 겹침 화면을 다시 캡처해 확인한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "scan.default 의 안내 시트 · app-soon-scan-all 두 겹침 화면에서 체크 판이 뒤 화면과 함께 어두워진다(390 · 360)"
+    },
+    {
+      "id": "fr-r1-09",
+      "newInRound": "first-run-1",
+      "at": "register-confirm.read-failed",
+      "where": "가운데 안내 아래 파일 줄 (390 · 360)",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D",
+        "writing:원칙5"
+      ],
+      "observation": "그림 자리 · 제목 · 안심 문장은 가운데인데 파일 줄 하나만 왼쪽 여백선에 붙어 떨어져 나온 줄처럼 보인다. 또 이 화면은 대개 한 장만 골랐을 때 서는데 「1번째로 고른 사진 · IMG_2041.jpg」라 순서가 아무 정보도 주지 않는다. 측정: design/04-build/evidence/fr-r1-rf--register-confirm--read-failed@mobile-min--audit.json",
+      "suggestion": "파일 줄을 정리 결과처럼 테두리 상자에 넣거나, 한 줄뿐일 때 가운데로 맞춘다. 고른 장수가 한 장이면 파일 이름만 보인다. 30-10 에 한 줄로 정한다.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "파일 줄이 가운데 축에 서고 한 장이면 파일 이름만 보인다. 여러 장이면 순서와 이름 · 줄 사이 선. 측정: design/04-build/evidence/first-run-geometry.json"
+    },
+    {
+      "id": "fr-r1-10",
+      "newInRound": "first-run-1",
+      "at": "scan.done-read-partial",
+      "where": "빠진 사진 상자의 「빠진 사진 보기」 (픽스처 crowded · 펼친 모양 포함)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:변화제시성",
+        "ui-detail:H",
+        "ui-detail:B"
+      ],
+      "observation": "펼친 뒤에도 글이 「빠진 사진 보기」 그대로이고 방향 표시가 없어 접을 수 있는지 알 수 없다. 접혔을 때는 굵은 글만 있어 바로 위 요약과 이어진 소제목처럼도 읽힌다. 요약 줄은 안심 문장에 바짝 붙고, 한 장일 때의 파일 줄은 떨어져 있어 같은 상자 안 간격이 경우마다 다르다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "다른 접힘(위치 고지 「자세히」)처럼 꺾쇠를 붙이고 펼치면 방향이 바뀌게 한다. 요약 줄 위 간격을 한 장일 때와 같게 맞춘다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "「빠진 사진 보기」에 꺾쇠가 붙고 펼치면 위로 바뀐다. 요약 줄과 안심 문장 사이가 한 장일 때와 같은 느낌으로 맞다"
+    },
+    {
+      "id": "fr-r1-11",
+      "newInRound": "first-run-1",
+      "at": "register-confirm.photo-location-off",
+      "where": "픽스처 blocked 의 안내 줄 (360) · empty-recent 위치 안 읽음 본문",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "360 폭에서 「휴대폰 설정에서 위치를 허용한 / 뒤 사진을 다시 골라 주세요」로 꺾여 둘째 줄이 「뒤」로 시작한다. empty-recent 본문도 「위치 읽기를 / 허용하고」에서 끊긴다. 안내 시트는 의미 덩어리로 꺾는데 이 두 문장만 빠졌다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "「허용한 뒤」 다음, 「찾거나,」 다음에서 먼저 꺾이게 시트의 덩어리 묶기(Phrases)를 함께 쓴다. 문구는 그대로.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "360 에서 「위치를 허용한 뒤 / 사진을 다시 골라 주세요」로 꺾이고, empty-recent(위치 안 읽음)도 「…허용하고 / 사진을 다시 골라 주세요」로 의미 덩어리에서 꺾인다"
+    },
+    {
+      "id": "fr-r1-12",
+      "newInRound": "first-run-1",
+      "at": "scan.done-read-partial",
+      "where": "설계 문장 (design-rules 30-10 · 30-11)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "llm-inferred"
+      ],
+      "observation": "구현이 설계와 다르게 한 것 중 받아들인 두 곳이 규칙 글에 없다: empty-recent + 위치 안 읽음의 그림 생략, done-read-partial 의 상자 ↔ 카드 목록 간격 x6. 그대로 두면 다음 수정 때 옛 값으로 되돌아갈 수 있다. 같은 자리에서 done-all-unmatched 는 안내 상자가 있어도 목록 위가 x12 라 상자와 카드가 더 멀다. 측정: design/04-build/evidence/fr-r1-un--scan--done-all-unmatched@mobile--audit.json · design/04-build/evidence/fr-r1-pt--scan--done-read-partial@mobile-min--audit.json",
+      "suggestion": "30-10 에 그림 생략, 30-11 에 간격 x6 을 적고, 위치 안내 상자가 서는 done-all-unmatched 도 x6 으로 할지 함께 정한다.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-2",
+      "resolution": "design-rules 30-10 에 그림 생략, 30-11 에 목록 위 x6 이 적혔고 done-all-unmatched 는 x12 유지로 정했다(30-14). 화면도 그대로다"
+    },
+    {
+      "id": "fr-r2-01",
+      "newInRound": "first-run-2",
+      "at": "home.default.photo-location-sheet",
+      "where": "안내 시트 뒤 어두운 바탕 (390 · 360)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성",
+        "usability:심미성"
+      ],
+      "observation": "「무엇으로 남길까요」 시트에서 「사진」을 누르면 그 시트가 열린 채 위치 안내 시트가 겹쳐, 어둠이 두 겹이 된다. 뒤 화면이 다른 화면의 같은 시트보다 눈에 띄게 더 어둡다. 규칙 6-5 는 겹침을 바꿔 띄울 때 어둠을 한 겹으로 이어 쓰라고 한다. 1회차에서 놓쳤다.",
+      "suggestion": "6-5 「겹침 화면 바꿔 띄우기」의 적용 자리에 이 길을 더하고, 앞 시트를 내린 뒤 같은 어둠 위에 안내 시트를 올린다. 시트를 닫으면 홈으로 돌아가는지, 앞 시트로 돌아가는지도 그 줄에 함께 적는다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-3",
+      "resolution": "「사진」을 누르면 앞 시트가 내려간 뒤 안내 시트가 같은 어둠 위로 올라온다. 390 · 360 의 전환 중 캡처에서 어둠이 짙어지거나 끊기지 않고, 바깥 누름 · Escape 로 닫으면 홈이며 다시 열어도 한 겹이다. 측정: design/04-build/evidence/first-run-geometry.json"
+    },
+    {
+      "id": "fr-r2-02",
+      "newInRound": "first-run-2",
+      "at": "register-confirm.empty-recent",
+      "where": "하단 바 「이름으로 찾기」 (위치 안 읽음 · 허용 뒤 포함 · 390 · 360)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "usability:일관성"
+      ],
+      "observation": "「이름으로 찾기」 높이가 40 이다. 30-2 는 이 묶음의 전폭 medium 버튼을 최소 x12(48)로 정했고 바로 아래 글자 버튼은 48 이라, 테두리 버튼이 오히려 더 낮다. 1.3배에서도 높이가 자라지 않는다. geometry.mjs 는 글 넘침만 보고 최소 높이는 보지 않아 빠졌다. 측정: design/04-build/evidence/fr-r2-02--register-confirm--empty-recent@mobile--audit.json · design/04-build/evidence/fr-r2-02--register-confirm--empty-recent@mobile-min--audit.json · design/04-build/evidence/first-run-geometry.json",
+      "suggestion": "searchPlace 의 medium 버튼에 wrap-btn wrap-btn--medium 을 주고 geometry.mjs 에 최소 높이 확인을 더한다. 360 × 1.3배에서 위치 고지가 하단 바에 가리지 않는지 다시 본다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-3",
+      "resolution": "「이름으로 찾기」 높이 48. 기본 · 위치 안 읽음 · 허용 뒤 모두 같은 묶음의 버튼과 높이가 맞는다. 측정: design/04-build/evidence/fr-r3-02--register-confirm--empty-recent@mobile--audit.json · design/04-build/evidence/fr-r3-02--register-confirm--empty-recent@mobile-min--audit.json · design/04-build/evidence/first-run-geometry.json"
+    },
+    {
+      "id": "fr-r2-03",
+      "newInRound": "first-run-2",
+      "at": "register-confirm.empty-recent",
+      "where": "그림 아래 본문 (390 · 360) · scan.done-all-unmatched 허용 뒤 안내 (1.3배)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "본문이 「방금 찍은 사진이라면 지금 위치 / 근처에서 찾을 수 있어요」로 꺾여 「지금 위치 근처」가 둘로 갈린다. 위치 안 읽음 본문만 덩어리 묶기를 받고 기본 본문은 빠졌다. 허용 뒤 안내도 1.3배에서 「이제 다음에 고르는 / 사진부터」, 360 1.3배에서 「같은 사진을 / 다시 고르면」으로 꺾인다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "두 글에도 Phrases 를 써 「사진이라면」 · 「사진부터」 · 「고르면」 뒤에서 먼저 꺾이게 한다. 문구는 그대로.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-3",
+      "resolution": "본문이 390 · 360 × 1.0 · 1.3 모두 「방금 찍은 사진이라면 / 지금 위치 근처에서 찾을 수 있어요」로 꺾이고, 허용 뒤 안내도 「사진부터 / 위치를」 「고르면 / 방문이」 자리에서만 꺾인다."
+    },
+    {
+      "id": "fr-r2-04",
+      "newInRound": "first-run-2",
+      "at": "scan.default",
+      "where": "단계 목록 3번 설명 (글씨 1.3배 · 390 · 360)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "observation": "「여러 장은 나중에 식당을 정해요」의 끝이 화면 오른쪽 밖으로 잘린다. 360 뿐 아니라 390 에서도 잘린다. 기본 글씨는 정상. 원인은 intro.css .steps__desc .chunk 의 줄바꿈 금지. 이번에 바뀐 목록이 아니고, 이 첫 화면은 고른 사진 없이 /scan 을 열 때만 서며(코드에서 이리로 보내는 곳은 사진을 고른 뒤뿐) 주 버튼도 온전해 Minor 로 둔다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "덩어리가 칸보다 길면 그 안에서 낱말 경계로 꺾이게 한다(줄바꿈 금지를 풀고 max-width 100%). geometry.mjs 에 scan.default 의 글 넘침을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-3",
+      "resolution": "1.3배에서 「한 장은 바로, / 여러 장은 나중에 / 식당을 정해요」로 서고 잘리지 않는다. 기본 글씨는 그대로. 측정: design/04-build/evidence/first-run-geometry.json"
+    },
+    {
+      "id": "fr-r2-05",
+      "newInRound": "first-run-2",
+      "at": "scan.done-read-partial",
+      "where": "빠진 사진 상자 (다시 고른 파일의 이름이 처음과 다를 때 · 실제 고르기 흐름으로 확인)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "usability:오류회복성"
+      ],
+      "observation": "빠진 사진을 다른 이름으로 다시 골라 잘 읽혀도 상자는 「1장은 읽지 못해 빠졌어요 · A.jpg · 다시 읽기」 그대로다. 위 사진 수만 는다. 또 못 읽히면 같은 사진인데 2장으로 센다. 예전 고르기 창과 허용 뒤 고르기 창이 이름을 다르게 준다는 가상 폰 관찰이 있어, 고르는 사이 권한이 바뀐 사람에게 생긴다. F28 규칙대로의 동작이고 사진은 저장되므로 Minor.",
+      "suggestion": "F28 에 이름이 다를 때의 보조 판정을 한 줄 정한다. 예: 이름이 달라도 파일 크기가 같고 빠진 사진 중 그 크기가 하나뿐이면 같은 사진으로 본다. 정한 뒤 prototype-builder 가 readBatch.ts repickFailed 에 넣고 first-run.mjs 에 이 흐름을 더한다. 두 고르기 창이 크기를 같게 주는지 먼저 확인한다.",
+      "owner": "structure-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-3",
+      "resolution": "F28 「같은 사진 짝」 문장과 readBatch.ts matchFailed 가 맞는다(이름 먼저 · 남은 것만 크기 · 0 과 여럿 제외 · 거른 겹친 사진도 셈). first-run.mjs 짝 8가지 PASS."
+    },
+    {
+      "id": "fr-r2-06",
+      "newInRound": "first-run-2",
+      "at": "scan.done-read-partial",
+      "where": "허용한 뒤 「빠진 사진 다시 고르기」 → 기존 방문에 합쳐질 때 (코드 확인)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "prd"
+      ],
+      "observation": "위치가 남은 사진을 다시 골라도 찍은 때가 가까운 방문에 합쳐지면 그 위치를 버린다(handlers.ts /api/scan/append 는 사진만 채움). 방문은 위치 없음 · 식당 미정으로 남는다. 처음 정리(createFromScan)는 묶음 안에 위치 있는 사진이 한 장만 있어도 그 위치를 쓰므로 같은 사진들의 결과가 고른 순서에 따라 달라진다. 허용 안내 「이제 다음에 고르는 사진부터 위치를 읽어요」와도 어긋난다. 카드에서 이름으로 정할 수 있어 Minor.",
+      "suggestion": "합쳐지는 방문에 위치가 없고 식당도 미정이면 새 사진의 위치를 그 방문에 채운다. 식당까지 자동으로 정할지, 후보만 보일지는 F28 에 한 줄 정한다. 사용자가 이미 정한 식당은 바꾸지 않는다.",
+      "owner": "structure-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-3",
+      "resolution": "handlers.ts 가 가장 이른 사진의 위치를 채우고 처음 정리와 같은 surePlace 로만 식당을 정한다. 사진 · 위치를 먼저 저장하고, 정한 식당 · 있는 위치 · 「식당 없이 두기」는 그대로 둔다. first-run.mjs 합쳐진 방문 7가지 PASS(장소 조회는 흉내)."
+    },
+    {
+      "id": "fr-r3-01",
+      "newInRound": "first-run-3",
+      "at": "register-confirm.empty-recent",
+      "where": "하단 바 바로 위 위치 고지 상자 (기본 갈래 · 글씨 1.3배 · 390 · 360)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성",
+        "usability:정확성",
+        "ui-detail:A"
+      ],
+      "observation": "첫 화면에서 고지 세 줄 중 첫 줄만 온전하고, 둘째 줄은 하단 바의 흐림에 걸리며 「식당 찾기 서비스로 보내요」는 보이지 않는다. 위치를 보내는 버튼 바로 위라 누르기 전에 읽혀야 할 말이 빠진다. 스크롤하면 모두 보이고 기본 글씨와 위치 안 읽음 · 허용 뒤 갈래는 온전해 Minor. 전부터 있던 가림이 fr-r2-02 의 버튼 높이만큼 조금 늘었다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "30-10 에 한 줄 정한다: 고지가 첫 화면에 다 들지 않으면 위치 없음 그림을 생략한다(위치 안 읽음 갈래와 같은 처리). 기본 글씨에서는 그림을 둔다. 그 뒤 prototype-builder 가 옮기고 geometry.mjs 에 「고지 아랫면 ≤ 하단 바 윗면」을 네 조합으로 더한다.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-4",
+      "resolution": "위치 고지 상자가 기본 · 위치 안 읽음 · 더 묻지 않음 · 허용 뒤 네 갈래 모두 1.3배 첫 화면에서 하단 바 위에 온전히 보인다. 390 · 360 · 360×640 · 338×734 에서 확인. 측정: design/04-build/evidence/first-run-low-screen.json"
+    },
+    {
+      "id": "fr-r3-02",
+      "newInRound": "first-run-3",
+      "at": "register-confirm.locate-denied",
+      "where": "「다시 시도」 · 같은 종류: scan.empty 「사진 고르기」 · scan.loading 「기록함으로」 (390 · 360)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B",
+        "usability:일관성",
+        "law:피츠의 법칙"
+      ],
+      "observation": "scan 두 버튼의 높이가 40 이고 누름 영역도 그만큼뿐이라 13-6 의 최소 x12(48)에 못 미친다. 「다시 시도」도 같은 모양이고 누름 영역을 넓히는 처리가 없다. 이 버튼은 30-2 가 최소 x12 로 정한 register-confirm 의 전폭 medium 이기도 해, 옆 상태의 「이름으로 찾기」보다 낮다. 이번 수정으로 생긴 것은 아니고 전폭이라 누르기는 어렵지 않아 Minor. 측정: design/04-build/evidence/fr-r3-03e--scan--empty@mobile--audit.json · design/04-build/evidence/fr-r3-03e--scan--empty@mobile-min--audit.json · design/04-build/evidence/fr-r3-03l--scan--loading@mobile--audit.json · design/04-build/evidence/fr-r3-03l--scan--loading@mobile-min--audit.json (「다시 시도」는 픽스처 주소라 measure 로 재지 못함)",
+      "suggestion": "세 버튼에 wrap-btn wrap-btn--medium 을 주고 geometry.mjs MIN48 목록과 주소에 더한다. 앱 전체의 다른 전폭 medium 버튼도 한 번 훑는다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-4",
+      "resolution": "세 버튼 모두 높이 48. 1.3배에서도 같다. 측정: design/04-build/evidence/first-run-geometry.json · design/04-build/evidence/fr-r4-e--scan--empty@mobile--audit.json · design/04-build/evidence/fr-r4-l--scan--loading@mobile--audit.json"
+    },
+    {
+      "id": "fr-r3-03",
+      "newInRound": "first-run-3",
+      "at": "scan.default",
+      "where": "「사진첩 전체 자동 정리」 설명 줄 · scan.done-read-partial 의 거른 사진 줄 (글씨 1.3배 · 390 · 360)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "설명이 「…음식 사진을 알아서 / 찾아요」로 꺾여 한 낱말만 남고, 거른 사진 줄은 「이미 저장한 사진 / 1장은 또 저장하지 않았어요」로 「사진 1장」이 갈린다. 13-7 이 금지한 꺾임이다. 기본 글씨는 정상. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율은 루트 글꼴 130% 흉내 · 실제 폰 아님)",
+      "suggestion": "두 줄에도 Phrases 덩어리를 준다: 「사진첩에서 / 음식 사진을 알아서 찾아요」 · 「이미 저장한 사진 1장은 / 또 저장하지 않았어요」. 같은 원인으로 scan.empty 본문(「방문을 / 찾아」)도 함께 본다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-4",
+      "resolution": "「사진첩에서 / 음식 사진을 알아서 찾아요」로 뜻 덩어리에서 꺾이고 한 낱말만 남는 줄이 없다(390 · 360 · 338). 측정: design/04-build/evidence/first-run-geometry.json. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "fr-r3-04",
+      "newInRound": "first-run-3",
+      "at": "scan.done-read-partial",
+      "where": "다시 고른 사진이 읽힌 뒤 장소 조회가 끝나기 전 (느린 네트워크 흉내)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:변화제시성",
+        "usability:정확성"
+      ],
+      "observation": "빠진 사진 상자는 곧바로 사라지는데 제목의 사진 수와 카드는 장소 조회가 끝날 때까지 옛 값이다. 그동안 「사진 위치로 찾지 못해 식당 미정이에요」라고 말하지만 실제로는 찾는 중이고, 진행 표시가 없다. 조회가 끝나면 한꺼번에 바뀐다. 사진과 위치는 먼저 저장돼 잃지 않아 Minor. fr-r2-06 수정으로 합쳐지는 방문도 조회를 기다리게 되면서 이 길에서 드러난다.",
+      "suggestion": "사진 · 위치가 저장되면 append 가 바로 답해 사진 수를 먼저 올리고, 식당은 조회가 끝난 뒤 카드만 갱신한다. 또는 조회가 끝날 때까지 빠진 사진 상자를 두고 버튼에 읽는 중 표시를 한다. first-run.mjs 에 느린 조회 흐름을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-4",
+      "resolution": "장소 조회를 늦춘 흐름(4초)에서 사진 수는 바로 3장이 되고, 찾는 중인 카드는 이름 자리에 뼈대만 보이며 「식당 미정」 · 「찾지 못해」가 없다. 카드 읽기 이름은 「식당 찾는 중인 방문 열기」. 조회가 끝나도 카드 자리와 높이가 그대로다(338 · 360 · 390 × 1.0 · 1.3). 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "fr-r3-05",
+      "newInRound": "first-run-3",
+      "at": "home.default.photo-location-sheet",
+      "where": "안내 시트를 닫은 뒤의 초점 (올리기 시트를 거친 길)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:일관성"
+      ],
+      "observation": "올리기 시트에서 넘어온 안내 시트를 닫으면 초점이 어디에도 없다(문서 전체). 올리기 시트만 닫으면 「기록 남기기」로, 빈 홈에서 안내 시트를 닫으면 「사진 고르기」로 돌아온다. 화면 읽기 · 키보드 사용자는 맨 위부터 다시 찾아야 한다. 화면 모양에는 차이가 없어 Minor. 키보드 조작으로 확인했고 폰의 화면 읽기는 확인하지 않았다.",
+      "suggestion": "안내 시트가 「cancel」로 닫히면 upload-button 으로 초점을 돌린다. geometry.mjs 의 닫은 뒤 확인에 초점을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-4",
+      "resolution": "올리기 시트를 거친 안내 시트를 닫으면 초점이 「기록 남기기」로, 빈 홈에서는 「사진 고르기」로 돌아온다(키보드로 확인). 폰의 화면 읽기는 미확인."
+    },
+    {
+      "id": "fr-r4-01",
+      "newInRound": "first-run-4",
+      "at": "register-confirm.empty-recent",
+      "where": "화면 전체 (사진 한 장을 고른 뒤 새로고침 · 바깥에 다녀와 뒤로 가기)",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "pyramid-2",
+        "usability:오류회복성",
+        "usability:정확성"
+      ],
+      "observation": "웹 배포본에서 사진 한 장을 골라 「식당 정하기」가 뜬 뒤 새로고침하면 아무것도 없는 빈 화면이 된다(「Invalid time value」). 다시 새로고침하거나 뒤로 가도 비어 있고, 첫 주소로 새로 들어가야만 돌아온다. 다른 사이트에 다녀와 뒤로 가기, /register-confirm 과 ?mode=current-location 을 주소로 열기도 같다. 고른 사진은 메모리에만 있어 사라지는데(src/mocks/realPlaces.ts 의 takenAt 이 빈 글), 화면이 빈 시각을 날짜로 바꾸다 멈추고 이를 받아 주는 화면이 없다. 방문은 저장 전이라 이미 저장된 기록은 잃지 않는다 — 그래서 Critical 이 아니다. 앱은 다시 켜면 첫 주소로 열려 이 길을 만나지 않을 것으로 본다(코드 판단 · 실기 미확인). 이번 수정이 만든 것은 아니다: 직전 커밋의 코드도 같은 식이다.",
+      "suggestion": "고른 사진이 없고 방문 번호도 없이 register-confirm 이 열리면 화면을 그리기 전에 홈(기록이 없으면 빈 홈)으로 바꿔 보낸다(이력은 replace). 이와 별도로 앱 전체를 감싸는 오류 화면을 두어 그리다 멈춰도 「기록함으로」가 남게 한다(문구는 ux-writer). first-run.mjs 에 「고른 뒤 새로고침」을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-5",
+      "resolution": "웹 배포본에서 사진을 고른 뒤 새로고침 · 다시 새로고침 · 뒤로 · 앞으로 · 다른 사이트에 다녀와 뒤로 · 주소로 바로 열기 모두 홈이나 앞 화면이 서고 빈 화면이 없다. 저장된 기록이 있을 때는 기록 목록, 없을 때는 빈 홈이며 기록 수도 그대로다. 고르기 → 후보 고르기 → 저장, 못 읽은 사진 화면은 전과 같이 동작한다. 일부러 낸 오류에서는 오류 화면이 서고 「기록함 보기」로 홈에 돌아오며 저장한 방문이 남는다. 뒤로 가도 멈춘 화면으로 돌아가지 않는다. 확인용 주소(?__crash)는 배포본에 없다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "fr-r4-02",
+      "newInRound": "first-run-4",
+      "at": "onboarding.default",
+      "where": "338×734 · 글씨 1.3배, 글과 점 사이 (세 쪽)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:M",
+        "ui-detail:B"
+      ],
+      "observation": "세 쪽 모두 그림이 빠지고 글이 위에 몰려, 1쪽은 글 끝(280)에서 점(598)까지 화면의 절반 가까이가 빈다. 30-1 의 순서 ③ 을 지킨 결과이고 뜻은 글만으로 통한다: 2쪽 제목 「사진은 식당을, 영수증은 메뉴를」과 본문이 역할을 다 말한다. 다만 규칙의 셈은 이 크기에서 그림이 든다고 봤고, 구현 기록상 쓸 수 있는 틀 약 195 에 2쪽 필요 약 200 으로 조금 모자라 셋 다 빠졌다. 문제를 처음 알린 갤럭시와 같은 조건이라 첫인상이 글뿐이다. 측정: design/04-build/evidence/first-run-low-screen.json",
+      "suggestion": "2쪽 그림의 낮은 화면 최소 높이를 조금 줄여(종이 위아래 안쪽 여백 한 단계) 세 쪽이 함께 들게 한다. 그래도 안 들면 그림을 뺀 쪽의 글 묶음을 가운데 영역의 세로 가운데에 둔다. 30-1 의 셈도 실제 값으로 고친다.",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-5",
+      "resolution": "338×734 세 배율과 360×640 · 1.3배에서 세 쪽 모두 그림이 선다. 2쪽 그림의 글은 줄마다 종이 안에 있고 잘린 곳이 없으며 가운데 영역의 넘침도 없다. 제목 자리는 세 쪽이 같다. 그림이 빠지는 360×600 · 1.3배에서는 글 묶음이 아래로 내려와 위에 몰리지 않는다. 측정: design/04-build/evidence/first-run-low-screen.json. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "fr-r4-03",
+      "newInRound": "first-run-4",
+      "at": "register-confirm.empty-recent",
+      "where": "사진 칸 (불러오는 동안 → 결과)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C",
+        "llm-inferred"
+      ],
+      "observation": "낮은 화면 · 큰 글씨에서 사진이 원래 크기로 잠깐 보였다가 결과가 오면 줄거나 통째로 사라지고 아래 내용이 올라온다. 불러오는 갈래는 첫 화면 맞춤에서 빠져 있어서다. 결과가 뜬 뒤에는 움직임이 없고, 온보딩 · 빈 홈은 첫 프레임부터 자리가 같다. 창 크기를 되돌릴 때 고지 상자가 한 프레임 밀리는 것도 있으나 눈에 띄지 않아 따로 올리지 않는다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)",
+      "suggestion": "불러오는 동안의 사진 칸도 같은 맞춤을 거치게 하거나, 맞춤이 끝날 때까지 사진 대신 뼈대를 둔다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-5",
+      "resolution": "위치 없는 사진은 불러오는 첫 프레임부터 사진 칸이 결과와 같은 높이이거나 처음부터 없다(338×734 세 배율 · 360×640 · 390×844 의 1.3배 · 기본과 「더 묻지 않음」 갈래). 일시 칸도 같은 자리에 선다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "fr-r4-04",
+      "newInRound": "first-run-4",
+      "at": "register-confirm.empty-recent",
+      "where": "위치 고지 「자세히」 옆 화살표 (글씨 1.15배 이상)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D"
+      ],
+      "observation": "글씨를 키우면 화살표가 「자세히」 글자의 가운데보다 아래로 처지고 글자에 비해 작아 보인다. 1.0 에서는 맞다. no-candidates 의 고지도 같다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)",
+      "suggestion": "화살표를 글자 줄의 세로 가운데에 맞추고(align-items: center) 크기를 글씨 배율에 따라 키운다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "first-run-5",
+      "resolution": "세 배율에서 화살표가 「자세히」 글자의 가운데에 있고 글씨와 함께 커진다. empty-recent · no-candidates 모두 같다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "fr-r4-05",
+      "newInRound": "first-run-4",
+      "at": "onboarding.page-3",
+      "where": "로그인 안내 한 줄 (338×734 · 글씨 1.15배)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "「영수증을 읽으려면 카카오 / 로그인이 필요해요」로 꺾여 「카카오 로그인」이 갈린다. 1.3배는 「영수증을 읽으려면 / 카카오 로그인이 필요해요」로 맞게 꺾인다. 빈 홈의 같은 줄도 같다. 참고: 검수 직접 캡처(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)",
+      "suggestion": "「카카오 로그인이」를 줄바꿈 금지 공백으로 묶는다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "first-run-5",
+      "resolution": "338×734 · 1.15배 온보딩 3쪽과 빈 홈에서 「영수증을 읽으려면 / 카카오 로그인이 필요해요」로 꺾인다. 다른 크기에서도 갈리지 않는다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "fr-r5-01",
+      "newInRound": "first-run-5",
+      "at": "onboarding.page-2",
+      "where": "그림 왼쪽 열 머리글 (338×734 · 글씨 1.3배)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "ui-detail:D"
+      ],
+      "observation": "「식당 후보 / · 날짜」로 꺾여 가운뎃점이 둘째 줄 맨 앞에 온다. 왼쪽만 두 줄이라 머리글 아래 선과 「가나국수」 · 「막국수」 줄이 좌우로 어긋나 표가 기울어 보인다. 잘린 글은 없고 뜻도 통해 Minor. 갤럭시에서 화면 확대와 큰 글씨를 함께 쓸 때의 크기다. 다른 크기에서는 한 줄이다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)",
+      "suggestion": "두 열의 머리글 칸을 같은 높이로 두고 아래에 맞춰 선과 줄을 나란히 한다. 가운뎃점은 앞말에 붙여 「식당 후보 · / 날짜」로 꺾이게 하거나, 이 단계에서만 짧은 머리글을 쓴다. 두 줄 높이를 이미 쓰고 있어 그림 높이는 늘지 않는다.",
+      "owner": "rules-builder",
+      "status": "open"
+    },
+    {
+      "id": "fr-r5-02",
+      "newInRound": "first-run-5",
+      "at": "register-confirm.empty-recent",
+      "where": "앱 전체 오류 화면의 설명 둘째 문장 (글씨 1.3배)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "「저장 전에 고른 사진이 / 있다면 다시 골라 주세요」로 꺾여 조건과 부탁이 섞여 읽힌다. 390 · 360 · 338 모두 같다. 1.0 에서는 한 줄이다. 오류 화면은 화면 목록에 따로 없어 처음 발견된 자리에 적는다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)",
+      "suggestion": "「저장 전에 고른 사진이 있다면 / 다시 골라 주세요」로 꺾이게 뜻 덩어리로 묶는다(다른 안내의 덩어리 처리와 같은 방식).",
+      "owner": "prototype-builder",
+      "status": "open"
     }
   ],
   "summary": {
@@ -9777,10 +10233,179 @@
         "policy-document.notice",
         "policy-document.terms"
       ]
+    },
+    "first-run-1": {
+      "new": {
+        "Critical": 0,
+        "Major": 3,
+        "Minor": 9,
+        "ids": [
+          "fr-r1-01",
+          "fr-r1-02",
+          "fr-r1-03",
+          "fr-r1-04",
+          "fr-r1-05",
+          "fr-r1-06",
+          "fr-r1-07",
+          "fr-r1-08",
+          "fr-r1-09",
+          "fr-r1-10",
+          "fr-r1-11",
+          "fr-r1-12"
+        ]
+      },
+      "resolved": [],
+      "openTotal": {
+        "Critical": 0,
+        "Major": 3,
+        "Minor": 9
+      },
+      "previewCarry": {
+        "pv-fr-26": "구현에서 해소 — 2쪽 위아래 여백 차이가 네 조합 모두 x2 안",
+        "pv-fr-27": "구현에서 해소 — 재료 ↔ 이름 · 화살표 간격이 네 조합 모두 하한 이상"
+      }
+    },
+    "first-run-2": {
+      "resolved": [
+        "fr-r1-10",
+        "fr-r1-11",
+        "fr-r1-12",
+        "fr-r1-01",
+        "fr-r1-02",
+        "fr-r1-03",
+        "fr-r1-04",
+        "fr-r1-05",
+        "fr-r1-06",
+        "fr-r1-07",
+        "fr-r1-08",
+        "fr-r1-09"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 6,
+        "ids": [
+          "fr-r2-01",
+          "fr-r2-02",
+          "fr-r2-03",
+          "fr-r2-04",
+          "fr-r2-05",
+          "fr-r2-06"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 6
+      },
+      "builderObservations": {
+        "scan.default 1.3배 잘림": "확인 — 390 에서도 잘림 · Minor fr-r2-04",
+        "파일 이름이 달라 장수가 늘어남": "확인 — 잘 읽혀도 줄지 않음 · Minor fr-r2-05",
+        "합쳐진 방문의 위치 없음": "코드로 확인 · Minor fr-r2-06"
+      },
+      "checks": "checks/first-run.mjs 다시 실행 모두 PASS · geometry.mjs 를 기록 위치만 바꿔 다시 실행 — PASS, 구현 증거와 값 차이 0"
+    },
+    "first-run-3": {
+      "resolved": [
+        "fr-r2-01",
+        "fr-r2-02",
+        "fr-r2-03",
+        "fr-r2-04",
+        "fr-r2-05",
+        "fr-r2-06"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5,
+        "ids": [
+          "fr-r3-01",
+          "fr-r3-02",
+          "fr-r3-03",
+          "fr-r3-04",
+          "fr-r3-05"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5
+      },
+      "builderObservations": {
+        "1.3배 위치 고지 가림": "확인 — Minor fr-r3-01",
+        "「식당 없이 두기」에 위치도 채우지 않음": "F28 과 맞음 — 채우는 조건이 「식당도 미정」이고 용어 사전에서 「식당 없이 둔 방문」은 미정이 아니다. 지적 없음",
+        "geometry.mjs 첫 FAIL": "두 번 다시 돌려 모두 PASS 이고, 두 번의 값과 구현 증거의 값이 프레임 수 말고는 같다(다른 확인과 함께 돌려 PC 가 바쁜 때 포함). 우연한 통과로 보이지 않는다. 첫 FAIL 은 재현되지 않았고, 화면이 뜨길 정해진 시간만 기다리고 재는 스크립트라 느릴 때 다시 날 수 있다.",
+        "최소 높이 없는 medium 버튼 3곳": "확인 — Minor fr-r3-02"
+      },
+      "checks": "checks/first-run.mjs 모두 PASS · checks/geometry.mjs 2회(기록 위치만 바꿔 실행)"
+    },
+    "first-run-4": {
+      "resolved": [
+        "fr-r3-01",
+        "fr-r3-02",
+        "fr-r3-03",
+        "fr-r3-04",
+        "fr-r3-05",
+        "gx-01",
+        "gx-02",
+        "gx-03",
+        "gx-04",
+        "gx-05"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 4,
+        "ids": [
+          "fr-r4-01",
+          "fr-r4-02",
+          "fr-r4-03",
+          "fr-r4-04",
+          "fr-r4-05"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 4
+      },
+      "gx": {
+        "gx-01": "해소 — 338×734 세 배율에서 세 쪽 글이 모두 보이고 가운데 넘침이 없다. 남은 다듬기는 fr-r4-02. 측정: design/04-build/evidence/first-run-low-screen.json",
+        "gx-02": "해소 — 1.3배 본문 둘째 줄이 하단 바 위에 있다. 측정: design/04-build/evidence/first-run-low-screen.json",
+        "gx-03": "해소 — 두 화면 모두 「사진 및 동영상」을 가리킨다",
+        "gx-04": "해소(코드만) — AndroidManifest allowBackup=false · data_extraction_rules.xml 이 클라우드 백업과 기기 옮기기의 모든 영역을 뺀다. 재설치 확인은 실기 몫",
+        "gx-05": "해소 — 식당 정하기 · 식당 찾기 · 설정 · 처리방침 · 머리만 남은 홈을 중간과 끝까지 내려도 띠에 글 · 버튼이 비치지 않고 눌리지도 않으며 마지막 항목이 띠 위에 있다"
+      },
+      "checks": "checks/first-run.mjs 모두 PASS · checks/geometry.mjs PASS(기록 위치만 바꿔 실행, 배치 값이 프로젝트 증거와 ±1 안에서 같음)"
+    },
+    "first-run-5": {
+      "resolved": [
+        "fr-r4-01",
+        "fr-r4-02",
+        "fr-r4-03",
+        "fr-r4-04",
+        "fr-r4-05"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "fr-r5-01",
+          "fr-r5-02"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2
+      },
+      "baseline": "390×844 · 360×800 × 1.0 · 1.3 의 온보딩 세 쪽 · 빈 홈 2 · register-confirm 5갈래에서 잰 요소의 자리와 높이가 4회차와 모두 같음",
+      "checks": "checks/first-run.mjs 모두 PASS · checks/geometry.mjs 5줄 모두 PASS(따로 실행 · 기록 위치만 바꿈, 배치 값이 프로젝트 증거와 ±1 안에서 같음)"
     }
   },
   "verdict": "PASS",
-  "notes": "policy-date-1224 1회차 PASS — 새 지적 0 · 열린 지적 0. 날짜 대조(캡처): 띠 · 설정 보조 문구 12월 21일(시행 전 픽스처) · 처리방침 문서 시행일 줄 2026년 12월 31일 = 요약 「12월 31일부터 이렇게 바뀌어요」 · 이용약관 시행일 2026년 12월 21일 그대로. after-effective 변화는 상태 의도와 맞음(캡처 목록에 fx 칸이 없어 그림은 보지 못하고 policy-notices.ts · fixtures.ts 로 판정). 참고(지적 아님): ① 같은 픽스처에서 「보기」로 문서를 열면 시행일 줄은 가장 늦은 12-31, 요약은 12-21 「바뀌었어요」로 날짜가 갈린다 — 실제 날짜로는 이미 지난 12-14 ~ 12-23 에만 생기는 모양이라 사용자에게 닿지 않음. ② 운영 웹은 다시 배포하기 전까지 privacy-notify 시행일이 12-28 로 남는다(배포는 사용자 허락 몫). ③ 앱 업데이트가 12-24 뒤에 닿는 사용자는 공지를 7일보다 짧게 본다 — 정책 판단 몫. 수치 지적 없음이라 measure 안 씀. 앞 회차 노트는 history/review-minor-cleanup-1222-1.json",
+  "notes": "first-run 5회차 PASS — fr-r4-01 ~ 05 해소, 새 Minor 2(fr-r5-01 · 02). 관찰(지적 아님): ① 위치 있는 사진의 no-candidates 는 338×734 · 1.3배에서만 결과가 올 때 사진이 조금 줄어든다 — 30-10 이 위치 없는 사진만 다루고, 후보가 있을지 미리 알 수 없다. ② 저장된 기록 자체가 망가져 홈이 멈추면 오류 화면의 버튼이 다시 홈을 열어 같은 화면이 될 수 있다 — 코드로만 본 가능성이고 만나는 길은 찾지 못했다. 미확인: 실제 폰의 화면 확대 · 큰 글씨 · 글꼴 높이, 앱에서 오류 화면이 설 때 시작 화면이 걷히는지, 폰의 화면 읽기, 실제 장소 조회, 앱 재설치 뒤 기록. 4회차 노트는 history/review-first-run-4.json",
   "qaItems": {
     "28-7-capture": "default 맨 위 버튼 보임 · scrolled-down 바(윗선 · 페이드) 화면 밖 · 머리 그대로 · 목록 끝 여백 유지(본문 763/719 = default) — 문자 기준 통과, 다만 빈 바 자리(qs-01)",
     "28-7-a-i": "빌더 조작 확인(Playwright) ⓐ ⓑ ⓒ ⓓ ⓔ(숨김 곡선) ⓕ ⓖ(포커스 · 속성) ⓗ ⓘ 통과 — build-log 기록 그대로 받아들임",
@@ -9788,10 +10413,20 @@
     "brand-css": "brand.css :root 겹침(0,4,0)/(0,5,0) — 캡처 표본 깨짐 없음"
   },
   "deviationsJudged": {
-    "28-3-x5": "받아들임(구현 그대로) — 규칙 문장 의도와 같은 방향. 규칙 값 한 줄 보강 필요 → qs-02 Minor(rules-builder)",
-    "28-3-sticky-memo": "받아들임 — 화면 영향 0(ⓕ). 메모 정리 → qs-03 Minor",
-    "scrolled-down-frozen": "받아들임 — 이 주소에서만 리스너 · 타이머 없이 고정(28-7 「계약과 구현 사이」 그대로)",
-    "revisit-notify-unsupported-toggles": "구현(토글 없음 · seed-map · 29-7)이 맞음 — 계약 문장(screens.json purpose · flows F24-d 3단계)을 고친다 → rn-r1-13 Minor(structure-builder)",
-    "revisit-notify-location-not-sent": "알림용 위치는 코드상 서버로 가지 않음(notify.ts · android notify/ 네트워크 호출 없음) — 코드 수정 불필요. 「식당 찾기」(places.ts)는 사용자가 시작할 때 좌표를 먹었지 서버 함수로 보내므로 고지 글의 범위를 알림용으로 좁히고(rn-r1-02 Minor) 처리방침을 같은 날 맞춘다(rn-r1-01 Major) — 둘 다 ux-writer"
+    "round": "first-run-5",
+    "items": [
+      {
+        "what": "「식당 후보 / · 날짜」 꺾임",
+        "verdict": "Minor",
+        "why": "잘림이 없고 뜻이 통하며 한 크기에서만 생긴다. 다만 두 열이 어긋나 눈에 띈다",
+        "finding": "fr-r5-01"
+      },
+      {
+        "what": "360×640 · 1.3배 그림의 여유 0px",
+        "verdict": "받아들임",
+        "why": "종이 안쪽 여백을 뺀 값이라 마지막 줄 아래에 여백이 남고, 글이 잘리거나 넘치지 않는다. 실제 폰의 글꼴 높이가 더 크면 그림이 빠지는 쪽으로 넘어가며 글은 남는다",
+        "finding": null
+      }
+    ]
   }
 }

@@ -1,0 +1,2402 @@
+{
+ "tool": "preview measure (rules-builder)",
+ "previewNote": "글씨 1.3 = SEED 글자 배율 변수 흉내",
+ "measuredAt": "2026-12-27T10:50:29.180Z",
+ "rows": [
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1,
+   "frame": "p1",
+   "errors": [],
+   "artText": {
+    "count": 2,
+    "outside": [],
+    "clipped": [],
+    "minInset": 34.1,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 90,
+    "w": 358,
+    "h": 443,
+    "b": 533,
+    "r": 374
+   },
+   "title": {
+    "x": 16,
+    "y": 549,
+    "w": 358,
+    "h": 77,
+    "b": 626,
+    "r": 374
+   },
+   "primary": {
+    "x": 16,
+    "y": 780,
+    "w": 358,
+    "h": 52,
+    "b": 832,
+    "r": 374
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 131,
+    "y": 756,
+    "w": 24,
+    "h": 8,
+    "b": 764,
+    "r": 155
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": {
+    "plate": {
+     "x": 278,
+     "y": 437,
+     "w": 64,
+     "h": 64,
+     "b": 501,
+     "r": 342
+    },
+    "text": [
+     {
+      "x": 304,
+      "y": 454.1,
+      "w": 10,
+      "h": 15,
+      "b": 469.1,
+      "r": 314
+     },
+     {
+      "x": 299,
+      "y": 467,
+      "w": 23.3,
+      "h": 14,
+      "b": 480.9,
+      "r": 322.4
+     }
+    ]
+   },
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1,
+   "frame": "p2",
+   "errors": [],
+   "artText": {
+    "count": 13,
+    "outside": [],
+    "clipped": [],
+    "minInset": 12,
+    "photoInset": {
+     "tableLeft": 4.1,
+     "tableRight": 4.1,
+     "colLeft": 16.1,
+     "colRight": 16.1
+    },
+    "paperBottomGap": 41.5,
+    "paperTopGap": 69.6
+   },
+   "stage": {
+    "x": 16,
+    "y": 90,
+    "w": 358,
+    "h": 443,
+    "b": 533,
+    "r": 374
+   },
+   "title": {
+    "x": 16,
+    "y": 549,
+    "w": 358,
+    "h": 77,
+    "b": 626,
+    "r": 374
+   },
+   "primary": {
+    "x": 16,
+    "y": 780,
+    "w": 358,
+    "h": 52,
+    "b": 832,
+    "r": 374
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 139,
+    "y": 756,
+    "w": 8,
+    "h": 8,
+    "b": 764,
+    "r": 147
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [
+    {
+     "x": 26,
+     "y": 108,
+     "w": 169,
+     "h": 407,
+     "b": 515,
+     "r": 195
+    },
+    {
+     "x": 195,
+     "y": 108,
+     "w": 169,
+     "h": 407,
+     "b": 515,
+     "r": 364
+    }
+   ],
+   "materials": [
+    {
+     "x": 42.1,
+     "y": 169.6,
+     "w": 136.7,
+     "h": 144.2,
+     "b": 313.8,
+     "r": 178.9
+    },
+    {
+     "x": 219.4,
+     "y": 162.5,
+     "w": 121.1,
+     "h": 149.8,
+     "b": 312.4,
+     "r": 340.6
+    }
+   ],
+   "captions": [
+    {
+     "x": 84.4,
+     "y": 317.5,
+     "w": 52.2,
+     "h": 16,
+     "b": 333.5,
+     "r": 136.6
+    },
+    {
+     "x": 262,
+     "y": 317.5,
+     "w": 36,
+     "h": 16,
+     "b": 333.5,
+     "r": 298
+    }
+   ],
+   "downs": [
+    {
+     "x": 109.5,
+     "y": 341.5,
+     "w": 2,
+     "h": 12,
+     "b": 353.5,
+     "r": 111.5
+    },
+    {
+     "x": 279,
+     "y": 341.5,
+     "w": 2,
+     "h": 12,
+     "b": 353.5,
+     "r": 281
+    }
+   ],
+   "heads": [
+    {
+     "x": 38,
+     "y": 361.5,
+     "w": 145,
+     "h": 24,
+     "b": 385.5,
+     "r": 183
+    },
+    {
+     "x": 208,
+     "y": 361.5,
+     "w": 144,
+     "h": 24,
+     "b": 385.5,
+     "r": 352
+    }
+   ],
+   "rowH": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": 5.68,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1,
+   "frame": "p3",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 90,
+    "w": 358,
+    "h": 443,
+    "b": 533,
+    "r": 374
+   },
+   "title": {
+    "x": 16,
+    "y": 549,
+    "w": 358,
+    "h": 105,
+    "b": 654,
+    "r": 374
+   },
+   "primary": {
+    "x": 16,
+    "y": 698,
+    "w": 358,
+    "h": 52,
+    "b": 750,
+    "r": 374
+   },
+   "receipt": {
+    "x": 16,
+    "y": 758,
+    "w": 358,
+    "h": 52,
+    "b": 810,
+    "r": 374
+   },
+   "hint": {
+    "x": 16,
+    "y": 814,
+    "w": 358,
+    "h": 18,
+    "b": 832,
+    "r": 374
+   },
+   "note": null,
+   "dot": {
+    "x": 139,
+    "y": 674,
+    "w": 8,
+    "h": 8,
+    "b": 682,
+    "r": 147
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": {
+    "x": 26,
+    "y": 100,
+    "w": 338,
+    "h": 423,
+    "b": 523,
+    "r": 364
+   },
+   "pile": [
+    {
+     "x": 38.4,
+     "y": 119.2,
+     "w": 190.6,
+     "h": 197.7,
+     "b": 316.9,
+     "r": 229.1
+    },
+    {
+     "x": 55.6,
+     "y": 208.6,
+     "w": 187.8,
+     "h": 195.1,
+     "b": 403.6,
+     "r": 243.3
+    },
+    {
+     "x": 42.8,
+     "y": 303.3,
+     "w": 181.9,
+     "h": 189.5,
+     "b": 492.7,
+     "r": 224.7
+    }
+   ],
+   "slip": {
+    "x": 251.7,
+    "y": 247.9,
+    "w": 97,
+    "h": 119.9,
+    "b": 367.8,
+    "r": 348.7
+   },
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1,
+   "frame": "home",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 694,
+    "w": 358,
+    "h": 52,
+    "b": 746,
+    "r": 374
+   },
+   "receipt": {
+    "x": 16,
+    "y": 754,
+    "w": 358,
+    "h": 52,
+    "b": 806,
+    "r": 374
+   },
+   "hint": {
+    "x": 16,
+    "y": 810,
+    "w": 358,
+    "h": 18,
+    "b": 828,
+    "r": 374
+   },
+   "note": {
+    "x": 16,
+    "y": 650,
+    "w": 358,
+    "h": 36,
+    "b": 686,
+    "r": 374
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1,
+   "frame": "sheet",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 694,
+    "w": 358,
+    "h": 52,
+    "b": 746,
+    "r": 374
+   },
+   "receipt": {
+    "x": 16,
+    "y": 754,
+    "w": 358,
+    "h": 52,
+    "b": 806,
+    "r": 374
+   },
+   "hint": {
+    "x": 16,
+    "y": 810,
+    "w": 358,
+    "h": 18,
+    "b": 828,
+    "r": 374
+   },
+   "note": {
+    "x": 16,
+    "y": 650,
+    "w": 358,
+    "h": 36,
+    "b": 686,
+    "r": 374
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    {
+     "x": 16,
+     "y": 716,
+     "w": 358,
+     "h": 52,
+     "b": 768,
+     "r": 374
+    },
+    {
+     "x": 16,
+     "y": 776,
+     "w": 358,
+     "h": 52,
+     "b": 828,
+     "r": 374
+    }
+   ],
+   "sheetLines": [
+    [
+     "사진 속 위치로 식당을 찾아요"
+    ],
+    [
+     "위치는 이 기기에 남고, 식당을 찾을 때 카카오로 보내요.",
+     "먹었지 서버에는 저장하지 않아요"
+    ],
+    [
+     "곧 휴대폰이 사진 접근을 물어봐요.",
+     "고른 사진만 읽어요"
+    ],
+    [
+     "허용하지 않아도 이름으로 찾아 기록할 수 있어요"
+    ]
+   ],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1.3,
+   "frame": "p1",
+   "errors": [],
+   "artText": {
+    "count": 2,
+    "outside": [],
+    "clipped": [],
+    "minInset": 34.1,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 95.4,
+    "w": 358,
+    "h": 405.6,
+    "b": 501,
+    "r": 374
+   },
+   "title": {
+    "x": 16,
+    "y": 517,
+    "w": 358,
+    "h": 131.6,
+    "b": 648.6,
+    "r": 374
+   },
+   "primary": {
+    "x": 16,
+    "y": 780,
+    "w": 358,
+    "h": 52,
+    "b": 832,
+    "r": 374
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 131,
+    "y": 756,
+    "w": 24,
+    "h": 8,
+    "b": 764,
+    "r": 155
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": {
+    "plate": {
+     "x": 278,
+     "y": 405,
+     "w": 64,
+     "h": 64,
+     "b": 469,
+     "r": 342
+    },
+    "text": [
+     {
+      "x": 304,
+      "y": 422.1,
+      "w": 10,
+      "h": 15,
+      "b": 437.1,
+      "r": 314
+     },
+     {
+      "x": 299,
+      "y": 435,
+      "w": 23.3,
+      "h": 14,
+      "b": 448.9,
+      "r": 322.4
+     }
+    ]
+   },
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1.3,
+   "frame": "p2",
+   "errors": [],
+   "artText": {
+    "count": 13,
+    "outside": [],
+    "clipped": [],
+    "minInset": 12,
+    "photoInset": {
+     "tableLeft": 4.1,
+     "tableRight": 4.1,
+     "colLeft": 16.1,
+     "colRight": 16.1
+    },
+    "paperBottomGap": 14,
+    "paperTopGap": 37.3
+   },
+   "stage": {
+    "x": 16,
+    "y": 95.4,
+    "w": 358,
+    "h": 405.6,
+    "b": 501,
+    "r": 374
+   },
+   "title": {
+    "x": 16,
+    "y": 517,
+    "w": 358,
+    "h": 131.6,
+    "b": 648.6,
+    "r": 374
+   },
+   "primary": {
+    "x": 16,
+    "y": 780,
+    "w": 358,
+    "h": 52,
+    "b": 832,
+    "r": 374
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 139,
+    "y": 756,
+    "w": 8,
+    "h": 8,
+    "b": 764,
+    "r": 147
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [
+    {
+     "x": 26,
+     "y": 113.4,
+     "w": 169,
+     "h": 369.6,
+     "b": 483,
+     "r": 195
+    },
+    {
+     "x": 195,
+     "y": 113.4,
+     "w": 169,
+     "h": 369.6,
+     "b": 483,
+     "r": 364
+    }
+   ],
+   "materials": [
+    {
+     "x": 42.1,
+     "y": 142.7,
+     "w": 136.7,
+     "h": 144.2,
+     "b": 286.9,
+     "r": 178.9
+    },
+    {
+     "x": 219.4,
+     "y": 135.6,
+     "w": 121.1,
+     "h": 149.8,
+     "b": 285.5,
+     "r": 340.6
+    }
+   ],
+   "captions": [
+    {
+     "x": 76.5,
+     "y": 290.6,
+     "w": 67.9,
+     "h": 20.8,
+     "b": 311.4,
+     "r": 144.4
+    },
+    {
+     "x": 256.6,
+     "y": 290.6,
+     "w": 46.8,
+     "h": 20.8,
+     "b": 311.4,
+     "r": 303.4
+    }
+   ],
+   "downs": [
+    {
+     "x": 109.5,
+     "y": 319.4,
+     "w": 2,
+     "h": 12,
+     "b": 331.4,
+     "r": 111.5
+    },
+    {
+     "x": 279,
+     "y": 319.4,
+     "w": 2,
+     "h": 12,
+     "b": 331.4,
+     "r": 281
+    }
+   ],
+   "heads": [
+    {
+     "x": 38,
+     "y": 339.4,
+     "w": 145,
+     "h": 29.4,
+     "b": 368.8,
+     "r": 183
+    },
+    {
+     "x": 208,
+     "y": 339.4,
+     "w": 144,
+     "h": 29.4,
+     "b": 368.8,
+     "r": 352
+    }
+   ],
+   "rowH": [
+    36.4,
+    36.4,
+    35.4,
+    36.4,
+    36.4,
+    35.4
+   ],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": 5.68,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1.3,
+   "frame": "p3",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 95.4,
+    "w": 358,
+    "h": 405.6,
+    "b": 501,
+    "r": 374
+   },
+   "title": {
+    "x": 16,
+    "y": 517,
+    "w": 358,
+    "h": 124.5,
+    "b": 641.5,
+    "r": 374
+   },
+   "primary": {
+    "x": 16,
+    "y": 692.6,
+    "w": 358,
+    "h": 52,
+    "b": 744.6,
+    "r": 374
+   },
+   "receipt": {
+    "x": 16,
+    "y": 752.6,
+    "w": 358,
+    "h": 52,
+    "b": 804.6,
+    "r": 374
+   },
+   "hint": {
+    "x": 16,
+    "y": 808.6,
+    "w": 358,
+    "h": 23.4,
+    "b": 832,
+    "r": 374
+   },
+   "note": null,
+   "dot": {
+    "x": 139,
+    "y": 668.6,
+    "w": 8,
+    "h": 8,
+    "b": 676.6,
+    "r": 147
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": {
+    "x": 26,
+    "y": 105.4,
+    "w": 338,
+    "h": 385.6,
+    "b": 491,
+    "r": 364
+   },
+   "pile": [
+    {
+     "x": 47.1,
+     "y": 116.6,
+     "w": 180.1,
+     "h": 187.2,
+     "b": 303.7,
+     "r": 227.2
+    },
+    {
+     "x": 63.3,
+     "y": 201,
+     "w": 177.4,
+     "h": 184.6,
+     "b": 385.6,
+     "r": 240.7
+    },
+    {
+     "x": 51.3,
+     "y": 290.4,
+     "w": 171.8,
+     "h": 179.4,
+     "b": 469.8,
+     "r": 223.1
+    }
+   ],
+   "slip": {
+    "x": 248.6,
+    "y": 238.2,
+    "w": 91.6,
+    "h": 113.3,
+    "b": 351.4,
+    "r": 340.1
+   },
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1.3,
+   "frame": "home",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 688.6,
+    "w": 358,
+    "h": 52,
+    "b": 740.6,
+    "r": 374
+   },
+   "receipt": {
+    "x": 16,
+    "y": 748.6,
+    "w": 358,
+    "h": 52,
+    "b": 800.6,
+    "r": 374
+   },
+   "hint": {
+    "x": 16,
+    "y": 804.6,
+    "w": 358,
+    "h": 23.4,
+    "b": 828,
+    "r": 374
+   },
+   "note": {
+    "x": 16,
+    "y": 633.8,
+    "w": 358,
+    "h": 46.8,
+    "b": 680.6,
+    "r": 374
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "390x844",
+   "scale": 1.3,
+   "frame": "sheet",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 688.6,
+    "w": 358,
+    "h": 52,
+    "b": 740.6,
+    "r": 374
+   },
+   "receipt": {
+    "x": 16,
+    "y": 748.6,
+    "w": 358,
+    "h": 52,
+    "b": 800.6,
+    "r": 374
+   },
+   "hint": {
+    "x": 16,
+    "y": 804.6,
+    "w": 358,
+    "h": 23.4,
+    "b": 828,
+    "r": 374
+   },
+   "note": {
+    "x": 16,
+    "y": 633.8,
+    "w": 358,
+    "h": 46.8,
+    "b": 680.6,
+    "r": 374
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    {
+     "x": 16,
+     "y": 716,
+     "w": 358,
+     "h": 52,
+     "b": 768,
+     "r": 374
+    },
+    {
+     "x": 16,
+     "y": 776,
+     "w": 358,
+     "h": 52,
+     "b": 828,
+     "r": 374
+    }
+   ],
+   "sheetLines": [
+    [
+     "사진 속 위치로",
+     "식당을 찾아요"
+    ],
+    [
+     "위치는 이 기기에 남고,",
+     "식당을 찾을 때 카카오로 보내요.",
+     "먹었지 서버에는 저장하지 않아요"
+    ],
+    [
+     "곧 휴대폰이 사진 접근을 물어봐요.",
+     "고른 사진만 읽어요"
+    ],
+    [
+     "허용하지 않아도",
+     "이름으로 찾아 기록할 수 있어요"
+    ]
+   ],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1,
+   "frame": "p1",
+   "errors": [],
+   "artText": {
+    "count": 2,
+    "outside": [],
+    "clipped": [],
+    "minInset": 34.1,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 90,
+    "w": 328,
+    "h": 399,
+    "b": 489,
+    "r": 344
+   },
+   "title": {
+    "x": 16,
+    "y": 505,
+    "w": 328,
+    "h": 104,
+    "b": 609,
+    "r": 344
+   },
+   "primary": {
+    "x": 16,
+    "y": 736,
+    "w": 328,
+    "h": 52,
+    "b": 788,
+    "r": 344
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 116,
+    "y": 712,
+    "w": 24,
+    "h": 8,
+    "b": 720,
+    "r": 140
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": {
+    "plate": {
+     "x": 248,
+     "y": 393,
+     "w": 64,
+     "h": 64,
+     "b": 457,
+     "r": 312
+    },
+    "text": [
+     {
+      "x": 274,
+      "y": 410.1,
+      "w": 10,
+      "h": 15,
+      "b": 425.1,
+      "r": 284
+     },
+     {
+      "x": 269,
+      "y": 423,
+      "w": 23.3,
+      "h": 14,
+      "b": 436.9,
+      "r": 292.4
+     }
+    ]
+   },
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1,
+   "frame": "p2",
+   "errors": [],
+   "artText": {
+    "count": 13,
+    "outside": [],
+    "clipped": [],
+    "minInset": 12,
+    "photoInset": {
+     "tableLeft": 3.7,
+     "tableRight": 3.7,
+     "colLeft": 15.7,
+     "colRight": 15.7
+    },
+    "paperBottomGap": 24.5,
+    "paperTopGap": 70.3
+   },
+   "stage": {
+    "x": 16,
+    "y": 90,
+    "w": 328,
+    "h": 399,
+    "b": 489,
+    "r": 344
+   },
+   "title": {
+    "x": 16,
+    "y": 505,
+    "w": 328,
+    "h": 77,
+    "b": 582,
+    "r": 344
+   },
+   "primary": {
+    "x": 16,
+    "y": 736,
+    "w": 328,
+    "h": 52,
+    "b": 788,
+    "r": 344
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 124,
+    "y": 712,
+    "w": 8,
+    "h": 8,
+    "b": 720,
+    "r": 132
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [
+    {
+     "x": 26,
+     "y": 108,
+     "w": 154,
+     "h": 363,
+     "b": 471,
+     "r": 180
+    },
+    {
+     "x": 180,
+     "y": 108,
+     "w": 154,
+     "h": 363,
+     "b": 471,
+     "r": 334
+    }
+   ],
+   "materials": [
+    {
+     "x": 41.7,
+     "y": 170.3,
+     "w": 122.6,
+     "h": 130.1,
+     "b": 300.3,
+     "r": 164.3
+    },
+    {
+     "x": 202.6,
+     "y": 163.2,
+     "w": 109.9,
+     "h": 135.9,
+     "b": 299.1,
+     "r": 312.4
+    }
+   ],
+   "captions": [
+    {
+     "x": 76.9,
+     "y": 300.5,
+     "w": 52.2,
+     "h": 16,
+     "b": 316.5,
+     "r": 129.1
+    },
+    {
+     "x": 239.5,
+     "y": 300.5,
+     "w": 36,
+     "h": 16,
+     "b": 316.5,
+     "r": 275.5
+    }
+   ],
+   "downs": [
+    {
+     "x": 102,
+     "y": 320.5,
+     "w": 2,
+     "h": 10,
+     "b": 330.5,
+     "r": 104
+    },
+    {
+     "x": 256.5,
+     "y": 320.5,
+     "w": 2,
+     "h": 10,
+     "b": 330.5,
+     "r": 258.5
+    }
+   ],
+   "heads": [
+    {
+     "x": 38,
+     "y": 334.5,
+     "w": 130,
+     "h": 24,
+     "b": 358.5,
+     "r": 168
+    },
+    {
+     "x": 193,
+     "y": 334.5,
+     "w": 129,
+     "h": 24,
+     "b": 358.5,
+     "r": 322
+    }
+   ],
+   "rowH": [
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": 5.68,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1,
+   "frame": "p3",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 90,
+    "w": 328,
+    "h": 399,
+    "b": 489,
+    "r": 344
+   },
+   "title": {
+    "x": 16,
+    "y": 505,
+    "w": 328,
+    "h": 105,
+    "b": 610,
+    "r": 344
+   },
+   "primary": {
+    "x": 16,
+    "y": 654,
+    "w": 328,
+    "h": 52,
+    "b": 706,
+    "r": 344
+   },
+   "receipt": {
+    "x": 16,
+    "y": 714,
+    "w": 328,
+    "h": 52,
+    "b": 766,
+    "r": 344
+   },
+   "hint": {
+    "x": 16,
+    "y": 770,
+    "w": 328,
+    "h": 18,
+    "b": 788,
+    "r": 344
+   },
+   "note": null,
+   "dot": {
+    "x": 124,
+    "y": 630,
+    "w": 8,
+    "h": 8,
+    "b": 638,
+    "r": 132
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": {
+    "x": 26,
+    "y": 100,
+    "w": 308,
+    "h": 379,
+    "b": 479,
+    "r": 334
+   },
+   "pile": [
+    {
+     "x": 38.4,
+     "y": 115.5,
+     "w": 172.5,
+     "h": 179.6,
+     "b": 295.2,
+     "r": 210.9
+    },
+    {
+     "x": 53.9,
+     "y": 196.4,
+     "w": 169.9,
+     "h": 177.2,
+     "b": 373.6,
+     "r": 223.8
+    },
+    {
+     "x": 42.3,
+     "y": 282,
+     "w": 164.6,
+     "h": 172.1,
+     "b": 454.2,
+     "r": 206.9
+    }
+   ],
+   "slip": {
+    "x": 231.3,
+    "y": 232,
+    "w": 87.7,
+    "h": 108.5,
+    "b": 340.5,
+    "r": 319
+   },
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1,
+   "frame": "home",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 650,
+    "w": 328,
+    "h": 52,
+    "b": 702,
+    "r": 344
+   },
+   "receipt": {
+    "x": 16,
+    "y": 710,
+    "w": 328,
+    "h": 52,
+    "b": 762,
+    "r": 344
+   },
+   "hint": {
+    "x": 16,
+    "y": 766,
+    "w": 328,
+    "h": 18,
+    "b": 784,
+    "r": 344
+   },
+   "note": {
+    "x": 16,
+    "y": 606,
+    "w": 328,
+    "h": 36,
+    "b": 642,
+    "r": 344
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1,
+   "frame": "sheet",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 650,
+    "w": 328,
+    "h": 52,
+    "b": 702,
+    "r": 344
+   },
+   "receipt": {
+    "x": 16,
+    "y": 710,
+    "w": 328,
+    "h": 52,
+    "b": 762,
+    "r": 344
+   },
+   "hint": {
+    "x": 16,
+    "y": 766,
+    "w": 328,
+    "h": 18,
+    "b": 784,
+    "r": 344
+   },
+   "note": {
+    "x": 16,
+    "y": 606,
+    "w": 328,
+    "h": 36,
+    "b": 642,
+    "r": 344
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    {
+     "x": 16,
+     "y": 672,
+     "w": 328,
+     "h": 52,
+     "b": 724,
+     "r": 344
+    },
+    {
+     "x": 16,
+     "y": 732,
+     "w": 328,
+     "h": 52,
+     "b": 784,
+     "r": 344
+    }
+   ],
+   "sheetLines": [
+    [
+     "사진 속 위치로 식당을 찾아요"
+    ],
+    [
+     "위치는 이 기기에 남고,",
+     "식당을 찾을 때 카카오로 보내요.",
+     "먹었지 서버에는 저장하지 않아요"
+    ],
+    [
+     "곧 휴대폰이 사진 접근을 물어봐요.",
+     "고른 사진만 읽어요"
+    ],
+    [
+     "허용하지 않아도 이름으로 찾아 기록할 수 있어요"
+    ]
+   ],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1.3,
+   "frame": "p1",
+   "errors": [],
+   "artText": {
+    "count": 2,
+    "outside": [],
+    "clipped": [],
+    "minInset": 34.1,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 95.4,
+    "w": 328,
+    "h": 320.6,
+    "b": 416,
+    "r": 344
+   },
+   "title": {
+    "x": 16,
+    "y": 432,
+    "w": 328,
+    "h": 131.6,
+    "b": 563.6,
+    "r": 344
+   },
+   "primary": {
+    "x": 16,
+    "y": 736,
+    "w": 328,
+    "h": 52,
+    "b": 788,
+    "r": 344
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 116,
+    "y": 712,
+    "w": 24,
+    "h": 8,
+    "b": 720,
+    "r": 140
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": {
+    "plate": {
+     "x": 248,
+     "y": 320,
+     "w": 64,
+     "h": 64,
+     "b": 384,
+     "r": 312
+    },
+    "text": [
+     {
+      "x": 274,
+      "y": 337.1,
+      "w": 10,
+      "h": 15,
+      "b": 352.1,
+      "r": 284
+     },
+     {
+      "x": 269,
+      "y": 350,
+      "w": 23.3,
+      "h": 14,
+      "b": 363.9,
+      "r": 292.4
+     }
+    ]
+   },
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1.3,
+   "frame": "p2",
+   "errors": [],
+   "artText": {
+    "count": 13,
+    "outside": [],
+    "clipped": [],
+    "minInset": 12,
+    "photoInset": {
+     "tableLeft": 17.2,
+     "tableRight": 17.3,
+     "colLeft": 29.2,
+     "colRight": 29.3
+    },
+    "paperBottomGap": 8,
+    "paperTopGap": 12.2
+   },
+   "stage": {
+    "x": 16,
+    "y": 95.4,
+    "w": 328,
+    "h": 320.6,
+    "b": 416,
+    "r": 344
+   },
+   "title": {
+    "x": 16,
+    "y": 432,
+    "w": 328,
+    "h": 131.6,
+    "b": 563.6,
+    "r": 344
+   },
+   "primary": {
+    "x": 16,
+    "y": 736,
+    "w": 328,
+    "h": 52,
+    "b": 788,
+    "r": 344
+   },
+   "receipt": null,
+   "hint": null,
+   "note": null,
+   "dot": {
+    "x": 124,
+    "y": 712,
+    "w": 8,
+    "h": 8,
+    "b": 720,
+    "r": 132
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [
+    {
+     "x": 26,
+     "y": 113.4,
+     "w": 154,
+     "h": 284.6,
+     "b": 398,
+     "r": 180
+    },
+    {
+     "x": 180,
+     "y": 113.4,
+     "w": 154,
+     "h": 284.6,
+     "b": 398,
+     "r": 334
+    }
+   ],
+   "materials": [
+    {
+     "x": 55.2,
+     "y": 117.6,
+     "w": 95.5,
+     "h": 102.9,
+     "b": 220.5,
+     "r": 150.7
+    },
+    {
+     "x": 220.1,
+     "y": 126.8,
+     "w": 74.8,
+     "h": 92.6,
+     "b": 219.3,
+     "r": 294.9
+    }
+   ],
+   "captions": [
+    {
+     "x": 69,
+     "y": 221.6,
+     "w": 67.9,
+     "h": 20.8,
+     "b": 242.4,
+     "r": 136.9
+    },
+    {
+     "x": 234.1,
+     "y": 221.6,
+     "w": 46.8,
+     "h": 20.8,
+     "b": 242.4,
+     "r": 280.9
+    }
+   ],
+   "downs": [
+    {
+     "x": 102,
+     "y": 246.4,
+     "w": 2,
+     "h": 10,
+     "b": 256.4,
+     "r": 104
+    },
+    {
+     "x": 256.5,
+     "y": 246.4,
+     "w": 2,
+     "h": 10,
+     "b": 256.4,
+     "r": 258.5
+    }
+   ],
+   "heads": [
+    {
+     "x": 38,
+     "y": 260.4,
+     "w": 130,
+     "h": 29.4,
+     "b": 289.8,
+     "r": 168
+    },
+    {
+     "x": 193,
+     "y": 260.4,
+     "w": 129,
+     "h": 29.4,
+     "b": 289.8,
+     "r": 322
+    }
+   ],
+   "rowH": [
+    36.4,
+    36.4,
+    35.4,
+    36.4,
+    36.4,
+    35.4
+   ],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": 5.68,
+    "hint": null,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1.3,
+   "frame": "p3",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": {
+    "x": 16,
+    "y": 95.4,
+    "w": 328,
+    "h": 320.6,
+    "b": 416,
+    "r": 344
+   },
+   "title": {
+    "x": 16,
+    "y": 432,
+    "w": 328,
+    "h": 149.2,
+    "b": 581.2,
+    "r": 344
+   },
+   "primary": {
+    "x": 16,
+    "y": 625.2,
+    "w": 328,
+    "h": 52,
+    "b": 677.2,
+    "r": 344
+   },
+   "receipt": {
+    "x": 16,
+    "y": 685.2,
+    "w": 328,
+    "h": 52,
+    "b": 737.2,
+    "r": 344
+   },
+   "hint": {
+    "x": 16,
+    "y": 741.2,
+    "w": 328,
+    "h": 46.8,
+    "b": 788,
+    "r": 344
+   },
+   "note": null,
+   "dot": {
+    "x": 124,
+    "y": 601.2,
+    "w": 8,
+    "h": 8,
+    "b": 609.2,
+    "r": 132
+   },
+   "midOverflow": 0,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": {
+    "x": 26,
+    "y": 105.4,
+    "w": 308,
+    "h": 300.6,
+    "b": 406,
+    "r": 334
+   },
+   "pile": [
+    {
+     "x": 66.8,
+     "y": 116.8,
+     "w": 137.9,
+     "h": 145,
+     "b": 261.8,
+     "r": 204.7
+    },
+    {
+     "x": 79.2,
+     "y": 181.4,
+     "w": 135.8,
+     "h": 143.1,
+     "b": 324.4,
+     "r": 215
+    },
+    {
+     "x": 70,
+     "y": 249.7,
+     "w": 131.5,
+     "h": 139.1,
+     "b": 388.8,
+     "r": 201.5
+    }
+   ],
+   "slip": {
+    "x": 221,
+    "y": 209.8,
+    "w": 70,
+    "h": 86.6,
+    "b": 296.4,
+    "r": 291
+   },
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": null,
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": null,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1.3,
+   "frame": "home",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 621.2,
+    "w": 328,
+    "h": 52,
+    "b": 673.2,
+    "r": 344
+   },
+   "receipt": {
+    "x": 16,
+    "y": 681.2,
+    "w": 328,
+    "h": 52,
+    "b": 733.2,
+    "r": 344
+   },
+   "hint": {
+    "x": 16,
+    "y": 737.2,
+    "w": 328,
+    "h": 46.8,
+    "b": 784,
+    "r": 344
+   },
+   "note": {
+    "x": 16,
+    "y": 566.4,
+    "w": 328,
+    "h": 46.8,
+    "b": 613.2,
+    "r": 344
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    null,
+    null
+   ],
+   "sheetLines": [],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  },
+  {
+   "variant": "FRA",
+   "viewport": "360x800",
+   "scale": 1.3,
+   "frame": "sheet",
+   "errors": [],
+   "artText": {
+    "count": 0,
+    "outside": [],
+    "clipped": [],
+    "minInset": null,
+    "photoInset": null,
+    "paperBottomGap": null,
+    "paperTopGap": null
+   },
+   "stage": null,
+   "title": null,
+   "primary": {
+    "x": 16,
+    "y": 621.2,
+    "w": 328,
+    "h": 52,
+    "b": 673.2,
+    "r": 344
+   },
+   "receipt": {
+    "x": 16,
+    "y": 681.2,
+    "w": 328,
+    "h": 52,
+    "b": 733.2,
+    "r": 344
+   },
+   "hint": {
+    "x": 16,
+    "y": 737.2,
+    "w": 328,
+    "h": 46.8,
+    "b": 784,
+    "r": 344
+   },
+   "note": {
+    "x": 16,
+    "y": 566.4,
+    "w": 328,
+    "h": 46.8,
+    "b": 613.2,
+    "r": 344
+   },
+   "dot": null,
+   "midOverflow": null,
+   "docOverflowX": 0,
+   "docOverflowY": 0,
+   "cols": [],
+   "materials": [],
+   "captions": [],
+   "downs": [],
+   "heads": [],
+   "rowH": [],
+   "sheetBox": null,
+   "pile": [],
+   "slip": null,
+   "lanes": [],
+   "seal": null,
+   "sheetButtons": [
+    {
+     "x": 16,
+     "y": 672,
+     "w": 328,
+     "h": 52,
+     "b": 724,
+     "r": 344
+    },
+    {
+     "x": 16,
+     "y": 732,
+     "w": 328,
+     "h": 52,
+     "b": 784,
+     "r": 344
+    }
+   ],
+   "sheetLines": [
+    [
+     "사진 속 위치로",
+     "식당을 찾아요"
+    ],
+    [
+     "위치는 이 기기에 남고,",
+     "식당을 찾을 때 카카오로 보내요.",
+     "먹었지 서버에는 저장하지 않아요"
+    ],
+    [
+     "곧 휴대폰이 사진 접근을 물어봐요.",
+     "고른 사진만 읽어요"
+    ],
+    [
+     "허용하지 않아도",
+     "이름으로 찾아 기록할 수 있어요"
+    ]
+   ],
+   "homeBarLine": {
+    "scrolled": "false",
+    "after": "rgba(0, 0, 0, 0)"
+   },
+   "contrast": {
+    "muted": null,
+    "hint": 5.68,
+    "note": 5.68,
+    "primary": 5.76
+   }
+  }
+ ]
+}

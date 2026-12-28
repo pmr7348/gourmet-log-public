@@ -1,3 +1,27 @@
+해결됨 — 라운드 first-run 5 PASS (fr-r4-01 ~ 05 해소 · 새 Minor fr-r5-01 · 02 는 review.json 에만)
+# fix-list · 라운드 first-run 4 (상한 3라운드를 넘김 — 계속할지는 사용자 판단)
+| 순위 | 지적 id | 화면.상태 | 심각도 | 고칠 것 | 담당 | 근거 태그 |
+|---|---|---|---|---|---|---|
+| 1 | fr-r4-01 | register-confirm.empty-recent | Major | 고른 사진이 없고 방문 번호도 없이 register-confirm 이 열리면 화면을 그리기 전에 홈(기록이 없으면 빈 홈)으로 바꿔 보낸다(이력은 replace). 이와 별도로 앱 전체를 감싸는 오류 화면을 두어 그리다 멈춰도 「기록함으로」가 남게 한다(문구는 ux-writer). first-run.mjs 에 「고른 뒤 새로고침」을 더한다. | prototype-builder | pyramid-2 · usability:오류회복성 · usability:정확성 |
+| 2 | fr-r4-02 | onboarding.default | Minor | 2쪽 그림의 낮은 화면 최소 높이를 조금 줄여(종이 위아래 안쪽 여백 한 단계) 세 쪽이 함께 들게 한다. 그래도 안 들면 그림을 뺀 쪽의 글 묶음을 가운데 영역의 세로 가운데에 둔다. 30-1 의 셈도 실제 값으로 고친다. | rules-builder | ui-detail:M · ui-detail:B |
+| 3 | fr-r4-03 | register-confirm.empty-recent | Minor | 불러오는 동안의 사진 칸도 같은 맞춤을 거치게 하거나, 맞춤이 끝날 때까지 사진 대신 뼈대를 둔다. | prototype-builder | ui-detail:C · llm-inferred |
+
+남은 open 지적: fr-r4-04 · fr-r4-05 (모두 Minor) — review.json 에만 둔다.
+
+---
+해결됨 — 라운드 first-run 3 PASS (fr-r2-01 ~ 06 해소 · 새 Minor fr-r3-01 ~ 05 는 review.json 에만)
+해결됨 — 라운드 first-run 2 PASS (fr-r1-01 ~ 12 해소 · 새 Minor fr-r2-01 ~ 06 은 review.json 에만)
+# fix-list · 라운드 first-run 1 (최대 3라운드)
+| 순위 | 지적 id | 화면.상태 | 심각도 | 고칠 것 | 담당 | 근거 태그 |
+|---|---|---|---|---|---|---|
+| 1 | fr-r1-01 | register-confirm.photo-location-off | Major | 버튼 글이 넘치면 낱말 경계에서 두 줄이 되고 높이가 자라게 한다(30-2 「높이는 고정하지 않는다」와 같은 원칙 · 좌우 안쪽 여백 유지). 두 줄이 되면 「위치 읽기 허용하고 / 다시 고르기」. geometry.mjs 에 register-confirm 세 상태의 버튼 글 넘침 확인을 더한다. | prototype-builder | ui-detail:G · usability:이해가능성 · pyramid-3 |
+| 2 | fr-r1-03 | scan.done-read-partial | Major | 다시 고른 것 중 못 읽은 사진이 있으면 화면에 알린다: 빠진 사진과 이름이 같으면 retried 로 보아 read-failed-again-note 를 세우고, 새 이름이면 빠진 목록과 빠진 장수에 더한다(순서 숫자가 처음 고른 것과 섞이지 않게 이름만 보이는 편이 안전 — 이름만 쓰는 줄이 필요하면 ux-writer 에게 키 요청). checks/first-run.mjs 에 이 흐름을 더한다. | prototype-builder | usability:오류감지성 · usability:오류회복성 · pyramid-3 |
+| 3 | fr-r1-02 | scan.done-read-partial | Major | done-read-partial 에서는 ① 빠진 사진 → 카드 목록 → ② 첫 기록 안내 → ③ 위치 안내 순으로 옮긴다(② ③ 순서 유지). 다른 결과 상태의 순서는 그대로. rules-builder 가 30-11 순서 문장을 F28 에 맞추고 prototype-builder 가 Done.tsx 를 옮긴 뒤 crowded 를 360×800 으로 확인한다. | prototype-builder (30-11 순서 문장은 rules-builder) | usability:변화제시성 · ui-detail:A · prd · pyramid-3 |
+
+남은 open 지적: fr-r1-04 · fr-r1-05 · fr-r1-06 · fr-r1-07 · fr-r1-08 · fr-r1-09 · fr-r1-10 · fr-r1-11 · fr-r1-12 (모두 Minor) — review.json 에만 두고 넘긴다.
+
+---
+
 해결됨 — 라운드 policy-date-1224 1 PASS (새 지적 0 · 열린 지적 0)
 해결됨 — 라운드 minor-cleanup-1222 1 PASS (dp-01 · nf-04 해소 · 열린 지적 0)
 해결됨 — 라운드 notify-fix 2 PASS (nf-01 · nf-02 · nf-03 해소 · 새 Minor nf-04 와 넘어온 Minor dp-01 은 review.json 에만)

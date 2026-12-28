@@ -453,7 +453,8 @@
         "states": [
           "default",
           "mini"
-        ]
+        ],
+        "retired": "size=mini 는 first-run 2026-12-27 폐기 (design-rules 30-0)"
       },
       "tokens": [
         "--seed-color-bg-layer-default",
@@ -467,8 +468,7 @@
         "--seed-shadow-s3"
       ],
       "usedIn": [
-        "place-detail.share-fallback",
-        "onboarding.page-2"
+        "place-detail.share-fallback"
       ]
     },
     {
@@ -871,7 +871,6 @@
         "--seed-dimension-x16"
       ],
       "usedIn": [
-        "onboarding.page-3",
         "scan.default"
       ]
     },
@@ -896,7 +895,6 @@
         "--seed-color-fg-neutral-muted"
       ],
       "usedIn": [
-        "onboarding.page-3",
         "scan.default"
       ]
     },
@@ -966,20 +964,23 @@
       "name": "FoundVisitCard",
       "reason": "사진첩 정리 끝 화면의 「찾은 방문」 한 줄 — [작은 사진 x12 | 식당 이름 · 날짜 | 오른쪽 글자 「n번째」] 격자에 도장 없이 글자만 두는 행이 SEED List 부품에 없다. 홈 `VisitCard` 는 날짜 열 · 타임라인 점 · 요약 줄 · 도장을 가진 월 목록용이라 구조가 다르고(날짜 열 없음 · 요약 없음 · 오른쪽 글자 열), 한 부품에 갈래를 더하면 홈 카드가 흔들린다",
       "spec": {
-        "structure": "격자 [PhotoSlot x12(48) r1 | VStack[식당 이름 t5Bold fg-neutral 두 줄까지 keep-all · 날짜 t3Regular fg-neutral-muted 아래 x1] | 글자 「n번째」 t4Bold fg-neutral tnum nowrap]. 열 사이 x3 · 위아래 안쪽 x2 · 최소 높이 x16 · 세로 가운데. 사진 없음은 25-2 no-photo-tile(PhotoSlot empty). 식당 미정은 이름 자리에 흐린 t5Regular fg-neutral-muted(꼬리표 없음). 카드 사이 구분선은 목록(found-list)이 그린다. 줄 전체가 눌림 영역(눌림 바탕 bg-neutral-weak-pressed). 도장 · 평가 · 요약 · chevron 없음. 「n번째」는 그 식당 n번째 2 이상일 때만(없으면 열이 비고 글 열이 넓어진다)",
+        "structure": "격자 [PhotoSlot x12(48) r1 | VStack[식당 이름 t5Bold fg-neutral 두 줄까지 keep-all · 날짜 t3Regular fg-neutral-muted 아래 x1] | 글자 「n번째」 t4Bold fg-neutral tnum nowrap]. 열 사이 x3 · 위아래 안쪽 x2 · 최소 높이 x16 · 세로 가운데. 사진 없음은 25-2 no-photo-tile(PhotoSlot empty). 식당 미정은 이름 자리에 흐린 t5Regular fg-neutral-muted(꼬리표 없음). 카드 사이 구분선은 목록(found-list)이 그린다. 줄 전체가 눌림 영역(눌림 바탕 bg-neutral-weak-pressed). 도장 · 평가 · 요약 · chevron 없음. 「n번째」는 그 식당 n번째 2 이상일 때만(없으면 열이 비고 글 열이 넓어진다). lookup(30-11 「식당을 찾는 동안」 · 6-6): 주면 이름 자리에 식당 이름 · 「식당 미정」 대신 t5 한 줄 높이(--seed-line-height-t5)의 aria-busy 칸을 둔다 — waiting = 빈 칸(저장 직후, --seed-duration-d4 안에 끝나면 뼈대 없이), skeleton = SEED Skeleton(폭 x16×2 · 칸 높이, d4 를 넘긴 때, 한 번 보이면 --seed-duration-d6 이상). 날짜 · 사진 · 눌림은 그대로. 조회가 끝나면 속성을 빼고 결과(이름 또는 식당 미정)를 보인다",
         "props": {
           "place": "string | undecided",
           "date": "string",
           "photo": "string?",
           "nth": "number?",
-          "placeKind": "named | undecided"
+          "placeKind": "named | undecided",
+          "lookup": "\"waiting\" | \"skeleton\" (선택 · 기본값 없음)"
         },
         "states": [
           "default",
           "pressed",
           "no-photo",
           "undecided",
-          "no-nth"
+          "no-nth",
+          "lookup-waiting",
+          "lookup-skeleton"
         ]
       },
       "tokens": [
@@ -993,7 +994,10 @@
         "--seed-color-bg-neutral-weak-pressed",
         "--seed-color-fg-neutral",
         "--seed-color-fg-neutral-muted",
-        "--seed-dimension-spacing-x-global-gutter"
+        "--seed-dimension-spacing-x-global-gutter",
+        "--seed-line-height-t5",
+        "--seed-duration-d4",
+        "--seed-duration-d6"
       ],
       "usedIn": [
         "scan.done",
@@ -1003,6 +1007,42 @@
         "scan.done-no-revisit",
         "scan.done-all-unmatched",
         "scan.done-expanded"
+      ]
+    },
+    {
+      "name": "JournalSheet",
+      "reason": "사진 · 영수증이 붙은 기록장 한 장(기울인 인화 · 찢긴 영수증 · 테이프)은 SEED 에 해당 그림 부품이 없다. ImageFrame · Box 만으로는 세 화면이 같은 모양 언어를 공유할 수 없다",
+      "spec": {
+        "structure": "종이 면(bg-layer-default · r3 · s2) 안에 재료(인화 · 영수증)와, inputs 만 채운 칸. 읽는 그림이며 누를 수 없다(30-4 · 30-5 · 30-7)",
+        "props": {
+          "variant": "inputs | blank | first",
+          "alt": "string?"
+        },
+        "states": [
+          "inputs: 처음 한 번 채워지는 모션(30-6)",
+          "reduced-motion: 끝 모양"
+        ]
+      },
+      "tokens": [
+        "--seed-color-bg-layer-default",
+        "--seed-radius-r3",
+        "--seed-shadow-s2",
+        "--seed-dimension-x3",
+        "--seed-dimension-x7",
+        "--seed-dimension-x12",
+        "--seed-dimension-x14",
+        "--seed-dimension-x16",
+        "--seed-color-fg-neutral",
+        "--seed-color-fg-neutral-muted",
+        "--seed-duration-d4",
+        "--seed-duration-d6",
+        "--seed-timing-function-enter"
+      ],
+      "usedIn": [
+        "onboarding.page-2",
+        "onboarding.page-3",
+        "home.empty",
+        "home.policy-notice-empty"
       ]
     }
   ],
