@@ -160269,6 +160269,16 @@
         "design/05-review/review.json": "sha256:acf83b3da06d2c7e43ed2d192849ef94685009e0630530a6cfa5b9b3c4063fd2",
         "design/04-build/captures/index.json": "sha256:28dff5003625882f1fc8b65e0d4dc059ac5469bf4c44665ac5f38ee7901bb11a"
       }
+    },
+    {
+      "gate": "G5",
+      "approvedAt": "2026-12-29T23:02:02+09:00",
+      "note": "앱 1.2.0 버전 올림",
+      "artifactsHash": "sha256:5927157438e63f2db7f3ed7d90d95b783cac6992dbba1e41c3008866076ea1fd",
+      "files": {
+        "design/05-review/review.json": "sha256:fa3723126ea739db3803f7360dab44f7b82e0d47724fd3e0921c22dd57a654bf",
+        "design/04-build/captures/index.json": "sha256:95f0a3f09f81429e6e71d86d126346bfe4ad808be1f7236342dc40d39f3b6559"
+      }
     }
   ]
 }

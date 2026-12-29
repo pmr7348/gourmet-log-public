@@ -1,3 +1,4 @@
+해결됨 — 라운드 release-120 1 PASS (새 지적 0 · sr-r1-01 은 다음 업데이트로 넘김)
 해결됨 — 라운드 scroll-restore 1 PASS (gx-05 · gx-06 해소 · 새 Minor sr-r1-01 은 review.json 에만)
 해결됨 — 라운드 policy-photo-access 2 PASS (pa-r1-01 ~ 05 해소 · 열린 지적 0)
 해결됨 — 라운드 policy-photo-access 1 PASS (fr-r5-01 · 02 해소 · 새 Minor pa-r1-01 ~ 05 는 review.json 에만)

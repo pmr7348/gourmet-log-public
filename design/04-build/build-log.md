@@ -2368,3 +2368,12 @@
 - 검사 때문에 바꾼 값: 없음
 - 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · first-run.mjs PASS · geometry.mjs PASS · notice-dates.mjs PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:93294be3346378e74153248845a336de50186ed16c58544dcf5372be49bba5d8)
 - 디버그 APK: cap sync android → assembleDebug 성공 · versionCode 2 그대로. 실제 휴대폰 미확인
+
+## 라운드 · 2026-12-29 · 앱 1.2.0 출시 파일 (버전만 · 화면 코드 변경 없음)
+- 버전: build.gradle versionCode 2→3 · versionName 1.1.0→1.2.0, package.json 1.1.0→1.2.0, package-lock.json 루트 두 곳 1.0.0→1.2.0
+- 빌드: cap:sync → bundleRelease assembleDebug 성공(.trial init script 없음) · app-release.aab 3,790,631 B
+- AAB: jarsigner jar verified · CN=Refeat · SHA-256 57:93:83:7A:…:AE:C1(1.1.0 AAB 와 같음) · com.refeat.app 3 / 1.2.0 · target 37 · min 26 · debuggable 없음 · allowBackup=false · data_extraction_rules 있음 · 권한은 1.1.0 AAB 보다 ACCESS_MEDIA_LOCATION 하나 늘고 준 것 없음 · 웹 파일이 dist 와 같음(.gitkeep 제외 · cordova*.js 는 Capacitor 가 넣음) · sb_secret_ · PEM · service_role 0
+- 설정 버전 줄: 338 · 390 「앱 버전 1.2.0」
+- 업데이트 설치(시험 가상 폰 Refeat_Release_API_37 · -read-only · -no-window): 1.1.0 디버그(versionCode 2)에서 사진 든 기록 1건 → 1.2.0 install -r → 기록 · 사진 파일(md5) 그대로 · 설정 1.2.0 · 비정상 종료 없음. 사진은 웹뷰 안에서 파일 입력에 넣음(기기 사진 고르기 창은 거치지 않음). 로그의 Filesystem mkdir 「이미 있음」 오류 한 줄은 처리되는 예외
+- 게이트: capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:4fb24cbe25ab9a1240955f68c09c63d99b56228dfdc4778ce4f7a1173d9f0cf2) · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS. 첫 capture 는 AAB 확인과 함께 돌려 507/508 FAIL(onboarding.page-3.photo-location-sheet 클릭 10초 초과) → 따로 다시 돌려 PASS
+- 커밋 · 푸시 · 배포 · 콘솔 올리기 안 함. 실제 휴대폰에 설치하지 않음
