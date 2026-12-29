@@ -2311,3 +2311,37 @@
 - 배포본(vite preview): 첫 방문 · 온보딩 · 건너뛰기 · 식당 찾기 정상 · 고른 뒤 새로고침 네 경우(기록 있음 · 없음) 홈 · 일부러 낸 오류에서 오류 화면 → 버튼 → 홈
 - 디버그 APK: npx cap sync android → assembleDebug 성공(android/app/build/outputs/apk/debug/app-debug.apk). ANDROID_HOME 은 환경 변수로만
 - 재작업: geometry 불러오는 중 기다리기 조건 1회 · first-run 은 geometry 와 동시에 돌릴 때 F28 1건 FAIL · 시간 초과 → 따로 다시 돌려 모두 PASS
+
+## 라운드 · 2026-12-29 · G5 뒤 작은 묶음 (privacy-photo-access 안내 · 요약 상자 여러 개 · fr-r5-01 · fr-r5-02)
+- 시작 전: check-rules PASS · check-contract PASS · check-coverage PASS(승인 관련 FAIL 없음)
+- 화면: 화면×상태 · Custom · 설치 추가 없음. 설계 파일 · content.json 고치지 않음 · versionCode 2 그대로
+- 안내 건: policy-notices.ts NOTICES 에 privacy-photo-access(시행 2027-01-05 · 7일) 추가, 12-21 두 건 유지. 요약 상자는 documentNotices 로 기간 안 건마다 하나(시행일 이른 것부터 · data-notice-id) · 상자 위 · 사이 · 아래 x3(12) · 띠 · 설정 보조 문구는 그대로 한 건
+- 항목: doc-section-1-item-12 가 1절 끝 · 7 · 9절 새 문장은 content 값으로 그대로 나옴(코드 변경 없음)
+- fr-r5-01: JournalSheet 두 머리글 칸을 더 높은 쪽에 맞추고 아래 붙임 · 「·」 앞은 줄바꿈 없는 공백. 338×734 × 1.3 「식당 후보 · / 날짜」 · 높이 53 · 53 · 그림 유지 · 여유 3px
+- fr-r5-02: 코드 변경 없음(content 의 줄바꿈 없는 공백으로 해결). 338 · 360 · 390 × 1.3 에서 「저장 전에 고른 사진이 있다면 / 다시 골라 주세요」 · 넘침 0
+- 확인 스크립트: checks/notice-dates.mjs(새 · 날짜 12-29 · 01-02 · 01-06 · 01-09 · 01-13 · 처음 쓰는 사람 · 상자 자리 · 조항) · geometry.mjs 에 ㉧ · fr-r5-02. 시계 고정은 Playwright 브라우저 시계만 — 앱 코드 · 배포본에 없음. 기존 pn · g 폴더의 옛 스크립트는 첫 상자만 읽고 그때의 시계에서는 상자가 하나라 영향 없음
+- 날짜표 대조: 띠(첫 · 접은 다음 열기) · 설정 · 요약(건 · 시행 전/뒤) · 시행일 줄 모두 21-7 표와 같음(개발 서버 · vite preview 각 52/52 PASS)
+- 참고(360×800 × 1.3): 첫 상자 아랫면 520 · 둘째 제목 아랫면 571 — 첫 화면 안
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · first-run.mjs 모두 PASS · geometry.mjs PASS 6줄(따로 실행) · capture PASS(508/508 · 겹침 226/226 · 코드 해시 sha256:07cf85be9c35175d660cf7ce60349f50ececa70f9210a2a2dcfb4b136ab2f43b)
+- 디버그 APK: cap sync android → assembleDebug 성공(gradlew --stop 하지 않음 · SDK 경로는 환경 변수)
+- 자체 확인(참고): 360×800 처리방침 상자 둘 캡처를 눈으로 확인. 실제 휴대폰 미확인
+- 재작업: notice-dates 의 공백 문자 비교 1회
+
+## 라운드 · 2026-12-29 · fix-list (pa-r1-01 머리글 아래 붙임)
+- fix-list: pa-r1-01 수정. 원인 — 공통 .copy 고르개([class*="seed-"].copy:not(…) · 0,3,0)의 display: block 이 .js-field__name 두 번(0,2,0)의 display: flex 를 이겨 아래 붙임이 적용되지 않음(수정 전 computed display = block)
+- 수정: src/styles/first-run.css 고르개를 .js-field > [class*="seed-"].js-field__name.js-field__name(0,4,0)으로
+- 측정(글 아랫선 ↔ 먹선, 왼쪽 · 오른쪽): 338×734 × 1.3 전 5.6 · 29.0 → 후 5.4 · 5.4. 그 밖 5조합은 전후 같음(5.0 또는 5.4). 그림 높이 · 여유(338×734 × 1.3 = 3px) · 「식당 후보 · / 날짜」 · 390 · 360 기본 글씨 값 그대로. vite preview 도 개발 서버와 같은 값
+- 같은 원인: .copy 가 붙은 글에 display 를 바꾸는 다른 규칙 — 이번에 새로 더한 것은 이 한 곳(그 밖은 훑지 않음)
+- 확인 스크립트: geometry.mjs ㉧ 에 글자 줄 위치로 잰 「글 아랫선 ↔ 먹선」(두 열 차 1px 이내 · 8px 이하) 추가. 앞 라운드의 「53·53」은 칸 높이만 잰 값
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · geometry.mjs PASS 6줄. 전체 capture · APK 미실행(지시 · G3 재승인 뒤)
+
+## 라운드 · 2026-12-29 · G3 재승인 뒤 새 문구 확인 · 전체 캡처 · APK
+- 코드 변경 없음(앞 라운드의 pa-r1-01 수정 그대로). 설계 파일 · content.json 고치지 않음 · versionCode 2 그대로
+- 새 문구(개발 서버 · 시계 12-29): 7절 목록 넷째 항목이 338 · 360 · 390 × 1.0 · 1.3 에서 넘침 0 · 화살표가 줄 머리에 0. 요약 상자 제목 「알림에 쓰는 위치」 · 「사진 접근 권한」 한 줄, 「바뀌기 전」 묶음 1.0 두 줄 · 1.3 네 줄 · 상자 넘침 0. 「(처음 …」이 줄 머리에 오는 크기 있음(여는 괄호라 그대로 둠)
+- .copy 에 덮이는 display 지정 훑기: routes 141칸(390×844 · 겹침 화면 제외)에서 .copy · .copy-sentence · SEED 안내 상자 글 가운데 다른 display 를 받지 못한 것 0
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · first-run.mjs 모두 PASS · geometry.mjs PASS 6줄 · notice-dates.mjs 개발 서버 52/52 · vite preview 52/52
+- capture: 첫 실행 FAIL(421/508 · net::ERR_NETWORK_IO_SUSPENDED 다수 — PC 절전 · 연결 끊김으로 판단, 뒤이은 시간 초과 포함) → 코드 그대로 처음부터 다시 · PASS(508/508 · 겹침 226/226 · 코드 해시 sha256:e21770452a9cd188f1e2d31c47ac83073704375ad497be805d08fbcdb21ce79b)
+- 디버그 APK: cap sync android → assembleDebug 성공(gradlew --stop 하지 않음)
+- 실제 휴대폰 미확인

@@ -32,6 +32,8 @@ export const NOTICES: PolicyNotice[] = [
   { id: "terms-2026-12-21", document: "terms", effectiveDate: "2026-12-21", noticeDays: 7, copyKey: "terms-2026-12-21" },
   // 알림용 위치 — 처리방침 1 · 2 · 7절 (rn-r1-01). 시행일은 배포일 + 7일
   { id: "privacy-notify", document: "privacy", effectiveDate: addDays(NOTIFY_RELEASE_DATE, 7), noticeDays: 7, copyKey: "privacy-notify" },
+  // 안드로이드 앱의 사진 접근 권한 설명 추가 (21-7) — 웹 배포일 2026-12-29 + 7일. 배포가 미뤄지면 effectiveDate 한 칸만 고친다
+  { id: "privacy-photo-access", document: "privacy", effectiveDate: "2027-01-05", noticeDays: 7, copyKey: "privacy-photo-access" },
 ];
 
 /** 시행일 뒤에도 보이는 날 수(포함) */
@@ -145,7 +147,12 @@ export function pickBandNotice(today = nowKst()): NoticeView | null {
   return choose(active(today).filter((v) => !isSeen(v.notice.id) && !hiddenForNewUser(v.notice.id)));
 }
 
-/** 설정 보조 문구 · 처리방침 요약 — 같은 문서의 건 중 같은 규칙의 한 건 (접음과 무관) */
+/** 처리방침 요약 — 그 문서의 기간 안 건 전부, 시행일이 이른 것부터 (21-6 · 접음과 무관) */
+export function documentNotices(doc: PolicyDocument, today = nowKst()): NoticeView[] {
+  return active(today, doc).sort((a, b) => a.notice.effectiveDate.localeCompare(b.notice.effectiveDate));
+}
+
+/** 설정 보조 문구 — 같은 문서의 건 중 같은 규칙의 한 건 (접음과 무관) */
 export function pickDocumentNotice(doc: PolicyDocument, today = nowKst()): NoticeView | null {
   return choose(active(today, doc));
 }

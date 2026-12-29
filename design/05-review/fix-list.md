@@ -1,3 +1,5 @@
+해결됨 — 라운드 policy-photo-access 2 PASS (pa-r1-01 ~ 05 해소 · 열린 지적 0)
+해결됨 — 라운드 policy-photo-access 1 PASS (fr-r5-01 · 02 해소 · 새 Minor pa-r1-01 ~ 05 는 review.json 에만)
 해결됨 — 라운드 first-run 5 PASS (fr-r4-01 ~ 05 해소 · 새 Minor fr-r5-01 · 02 는 review.json 에만)
 # fix-list · 라운드 first-run 4 (상한 3라운드를 넘김 — 계속할지는 사용자 판단)
 | 순위 | 지적 id | 화면.상태 | 심각도 | 고칠 것 | 담당 | 근거 태그 |

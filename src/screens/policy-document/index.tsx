@@ -1,7 +1,8 @@
 import { Accordion, ActionButton, Box, Callout, Text, VStack } from "@seed-design/react";
 import { useState } from "react";
 import { t, tOpt } from "../../lib/content.ts";
-import { dateFull, dateShort, documentEffectiveDate, pickDocumentNotice } from "../../lib/policy-notices.ts";
+import { dateFull, dateShort, documentEffectiveDate, documentNotices } from "../../lib/policy-notices.ts";
+import type { NoticeView } from "../../lib/policy-notices.ts";
 import { goBack, useLoc } from "../../lib/router.tsx";
 import { useInit } from "../../ui/lists.tsx";
 import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
@@ -21,7 +22,7 @@ function Doc({ terms }: { terms: boolean }) {
   // 시행일 줄 — 그 문서의 변경 건 데이터(effectiveDate)에서 채운다. 변경 건이 없는 문서(이용약관)는 문구 그대로
   const docKey = terms ? "terms" : "privacy";
   const effective = documentEffectiveDate(docKey);
-  const change = pickDocumentNotice(docKey);
+  const changes = documentNotices(docKey);
   const sections: number[] = [];
   for (let n = 1; tOpt(`${k}.doc-section-${n}-title`) !== undefined; n++) sections.push(n);
   const [titleEl, setTitleEl] = useState<HTMLElement | null>(null);
@@ -39,8 +40,10 @@ function Doc({ terms }: { terms: boolean }) {
             {t(`${k}.doc-effective-date`, effective ? { date: dateFull(effective) } : undefined)}
           </Text>
         </VStack>
-        {change ? <ChangeSummary view={change} /> : null}
-        <Box style={{ marginTop: change ? "var(--seed-dimension-x3)" : "var(--seed-dimension-x4)", marginBottom: "var(--seed-dimension-x4)", borderTop: "1px solid var(--seed-color-stroke-neutral-muted)" }} />
+        {changes.map((view) => (
+          <ChangeSummary key={view.notice.id} view={view} />
+        ))}
+        <Box style={{ marginTop: changes.length ? "var(--seed-dimension-x3)" : "var(--seed-dimension-x4)", marginBottom: "var(--seed-dimension-x4)", borderTop: "1px solid var(--seed-color-stroke-neutral-muted)" }} />
         {/* 목차 — 처음엔 접힘, 조항 제목을 그대로 줄마다 (문구 두 벌 없음). 누르면 그 조항으로 이동 (13-10) */}
         <Accordion.Root data-testid="doc-toc" style={{ marginBottom: "var(--seed-dimension-x8)" }}>
           <Accordion.Item value="toc">
@@ -110,7 +113,7 @@ function Doc({ terms }: { terms: boolean }) {
 }
 
 /** 「바뀌는 점」 요약 상자 (21-6) — 시행일 줄 아래 · 20-20 상자와 같은 모양(아이콘 · 닫기 · 눌림 없음). 시행 전 · 뒤는 말만 다르다 */
-function ChangeSummary({ view }: { view: NonNullable<ReturnType<typeof pickDocumentNotice>> }) {
+function ChangeSummary({ view }: { view: NoticeView }) {
   const k = "screens.policy-document.notice";
   const { phase, notice } = view;
   // 건의 copyKey 접두어로 문구를 고르고, 항목은 content 에 있는 item-N 개수만큼 (21-6)
@@ -118,7 +121,7 @@ function ChangeSummary({ view }: { view: NonNullable<ReturnType<typeof pickDocum
   const items: string[] = [];
   for (let n = 1; tOpt(`${p}-item-${n}`) !== undefined; n++) items.push(t(`${p}-item-${n}`));
   return (
-    <Callout.Root tone="neutral" className="policy-change-summary" data-testid="policy-change-summary" style={{ borderRadius: "var(--seed-radius-r3)" }}>
+    <Callout.Root tone="neutral" className="policy-change-summary" data-testid="policy-change-summary" data-notice-id={notice.id} style={{ borderRadius: "var(--seed-radius-r3)" }}>
       <Callout.Content className="policy-change-summary__content">
         <Callout.Title className="copy" data-testid="policy-change-title">
           {t(`${p}-title`)}

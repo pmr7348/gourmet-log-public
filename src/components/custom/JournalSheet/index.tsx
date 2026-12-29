@@ -109,6 +109,7 @@ function useMaterialSize(sheet: RefObject<HTMLDivElement | null>, flow: RefObjec
       };
       el.removeAttribute("data-tight");
       el.removeAttribute("data-drop");
+      sameHeads(inner);
       // 낮은 화면(30-1)에서는 그림 틀이 높이를 정한다 — 바닥을 두지 않고 들지 않는 만큼만 차례로 뺀다 (30-4 「낮은 화면」)
       if (el.closest("[data-low]")) {
         el.style.minHeight = "";
@@ -139,10 +140,19 @@ function useMaterialSize(sheet: RefObject<HTMLDivElement | null>, flow: RefObjec
   }, [sheet, flow, on]);
 }
 
+/** 두 머리글 칸을 더 높은 쪽에 맞춘다 — 아래 먹선 · 첫 줄이 두 열에서 같은 높이 (30-4 · fr-r5-01) */
+function sameHeads(inner: HTMLElement) {
+  const heads = Array.from(inner.querySelectorAll<HTMLElement>(".js-field__name"));
+  heads.forEach((h) => (h.style.minHeight = ""));
+  const max = Math.max(...heads.map((h) => h.offsetHeight));
+  heads.forEach((h) => (h.style.minHeight = `${max}px`));
+}
+
 const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="js-field">
     <Text textStyle="t3Bold" color="fg.neutral" className="copy js-field__name">
-      {label}
+      {/* 가운뎃점은 앞말에 붙인다 — 줄 머리에 오지 않게 */}
+      {label.replace(/ \u00B7/g, "\u00A0\u00B7")}
     </Text>
     <div>{children}</div>
   </div>

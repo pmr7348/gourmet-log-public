@@ -1,10 +1,10 @@
 {
-  "round": 5,
-  "track": "first-run",
-  "roundNote": "first-run 5회차 — 사용자가 한 라운드 더 하기로 한 뒤, 수정 라운드 4 로 고친 곳만 봄: 사진 없이 열린 register-confirm · 앱 전체 오류 화면(배포본), 온보딩 낮은 화면, 위치 없는 사진의 불러오기, 「자세히」 화살표, 로그인 안내 줄. 390×844 · 360×800 배치 불변 대조. 바뀌지 않은 칸은 4회차 판정(history/review-first-run-4.json)을 이어받음.",
-  "reviewedAt": "2026-12-28",
-  "captureHash": "sha256:9213ec3cbb370ada0f7de1b2223d7fae8094c5e09960fbabd89bfc4927e3b49e",
-  "currentHash": "sha256:9213ec3cbb370ada0f7de1b2223d7fae8094c5e09960fbabd89bfc4927e3b49e",
+  "round": 2,
+  "track": "policy-photo-access",
+  "roundNote": "처리방침 「사진 접근 권한」 묶음 2회차 — pa-r1-01 ~ 05 를 고친 곳만 봄: 온보딩 2쪽 머리글(338×734 · 390×844 · 360×800 · 360×640), policy-document 7절과 요약 상자(12-29 · 01-02 · 01-06 · 01-09 × 390 · 360 × 1.0 · 1.3), 사진 권한 코드 대조. 나머지는 1회차 판정(history/review-photo-access-1.json)을 이어받음.",
+  "reviewedAt": "2026-12-29",
+  "captureHash": "sha256:e21770452a9cd188f1e2d31c47ac83073704375ad497be805d08fbcdb21ce79b",
+  "currentHash": "sha256:e21770452a9cd188f1e2d31c47ac83073704375ad497be805d08fbcdb21ce79b",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -276,29 +276,24 @@
       "score": 5,
       "evidence": [
         {
-          "at": "onboarding.default",
-          "where": "그림 → 제목 → 버튼 (338×734 · 1.3배)",
-          "observation": "그림이 돌아와 세 쪽의 순서가 다른 크기와 같다"
-        },
-        {
-          "at": "register-confirm.empty-recent",
-          "where": "하단 바",
-          "observation": "사진이 줄거나 빠져도 「지금 위치로 찾기」가 가장 먼저 보인다"
+          "at": "policy-document.notice",
+          "where": "요약 상자 두 개",
+          "observation": "주제 제목 → 날짜 → 항목 → 끝 안내 순서가 또렷하고 제목으로 두 건이 갈린다"
         }
       ]
     },
     "readability": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
-          "at": "onboarding.page-2",
-          "where": "그림 안 글 (338×734 · 360×640 의 1.3배)",
-          "observation": "빠듯하지만 잘린 줄이 없다"
+          "at": "policy-document.notice",
+          "where": "끝 안내 (1.3배)",
+          "observation": "「바뀌기 전」이 한 줄에 묶인다"
         },
         {
-          "at": "register-confirm.empty-recent",
-          "where": "앱 전체 오류 화면의 설명 (1.3배)",
-          "observation": "둘째 문장이 뜻과 다른 자리에서 꺾인다 (fr-r5-02 Minor)"
+          "at": "policy-document.default",
+          "where": "7절 넷째 항목",
+          "observation": "「사진 접근 권한:」으로 시작해 찾기 쉽다"
         }
       ]
     },
@@ -306,29 +301,24 @@
       "score": 5,
       "evidence": [
         {
-          "at": "onboarding.default",
-          "where": "글과 점 사이 (338×734 · 1.3배)",
-          "observation": "절반 가까이 비던 자리에 그림이 섰다"
-        },
-        {
-          "at": "register-confirm.empty-recent",
-          "where": "위치 고지 상자",
-          "observation": "네 갈래 모두 첫 화면에 온전히 든다"
+          "at": "policy-document.notice",
+          "where": "요약 상자 두 개",
+          "observation": "상자 위 · 사이 · 아래 간격이 1회차와 같고 360×800 첫 화면에 두 상자와 목차까지 든다"
         }
       ]
     },
     "consistency": {
-      "score": 4,
+      "score": 5,
       "evidence": [
         {
           "at": "onboarding.page-2",
-          "where": "그림 두 열 (338×734 · 1.3배)",
-          "observation": "왼쪽 머리글만 두 줄이라 선과 줄이 어긋난다 (fr-r5-01 Minor)"
+          "where": "두 열 머리글 (338×734 · 1.3배)",
+          "observation": "글 아랫선과 먹선이 두 열에서 나란하다"
         },
         {
-          "at": "register-confirm.loading",
-          "where": "사진 칸",
-          "observation": "첫 프레임부터 결과와 높이가 같다"
+          "at": "policy-document.notice",
+          "where": "요약 상자",
+          "observation": "면 · 모서리 · 시작선 · 글자 크기가 서로 같다"
         }
       ]
     },
@@ -336,14 +326,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "register-confirm.empty-recent",
-          "where": "고른 뒤 새로고침 · 뒤로 (배포본)",
-          "observation": "빈 화면 대신 홈이 서고 저장한 기록이 남는다"
-        },
-        {
-          "at": "register-confirm.empty-recent",
-          "where": "앱 전체 오류 화면",
-          "observation": "결과를 말하고 돌아갈 버튼 하나를 준다"
+          "at": "policy-document.notice",
+          "where": "요약 상자",
+          "observation": "네 날짜의 상자 수와 시행 전 · 뒤 말이 21-7 날짜표와 같다"
         }
       ]
     },
@@ -351,14 +336,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "register-confirm.empty-recent",
-          "where": "앱 전체 오류 화면",
-          "observation": "「저장한 기록은 그대로 있어요」 — 확인한 동작과 같고 기술 문장이 보이지 않는다"
-        },
-        {
-          "at": "register-confirm.photo-location-off",
-          "where": "설정 안내 한 줄",
-          "observation": "「사진 및 동영상」 · 「항상 모두 허용」 — 휴대폰 설정에 적힌 이름 그대로다"
+          "at": "policy-document.default",
+          "where": "7절 넷째 항목",
+          "observation": "묻는 때 · 이유 안내 · 만료 뒤 동작 · 끄는 곳이 앱 코드와 맞는다"
         }
       ]
     }
@@ -7781,7 +7761,9 @@
       "observation": "「식당 후보 / · 날짜」로 꺾여 가운뎃점이 둘째 줄 맨 앞에 온다. 왼쪽만 두 줄이라 머리글 아래 선과 「가나국수」 · 「막국수」 줄이 좌우로 어긋나 표가 기울어 보인다. 잘린 글은 없고 뜻도 통해 Minor. 갤럭시에서 화면 확대와 큰 글씨를 함께 쓸 때의 크기다. 다른 크기에서는 한 줄이다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)",
       "suggestion": "두 열의 머리글 칸을 같은 높이로 두고 아래에 맞춰 선과 줄을 나란히 한다. 가운뎃점은 앞말에 붙여 「식당 후보 · / 날짜」로 꺾이게 하거나, 이 단계에서만 짧은 머리글을 쓴다. 두 줄 높이를 이미 쓰고 있어 그림 높이는 늘지 않는다.",
       "owner": "rules-builder",
-      "status": "open"
+      "status": "resolved",
+      "resolvedIn": "policy-photo-access-1",
+      "resolution": "338×734 · 1.3배에서 「식당 후보 · / 날짜」로 꺾여 가운뎃점이 줄 머리에 오지 않고, 두 열의 아래 선과 줄이 나란하다. 그림도 세 쪽 그대로 선다. 글을 칸 아래에 붙이는 부분만 화면에 반영되지 않아 pa-r1-01 로 따로 올린다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)"
     },
     {
       "id": "fr-r5-02",
@@ -7796,7 +7778,98 @@
       "observation": "「저장 전에 고른 사진이 / 있다면 다시 골라 주세요」로 꺾여 조건과 부탁이 섞여 읽힌다. 390 · 360 · 338 모두 같다. 1.0 에서는 한 줄이다. 오류 화면은 화면 목록에 따로 없어 처음 발견된 자리에 적는다. 참고: 검수 직접 확인(같은 코드 해시 · 글씨 배율과 안전 영역은 흉내 · 실제 폰 아님)",
       "suggestion": "「저장 전에 고른 사진이 있다면 / 다시 골라 주세요」로 꺾이게 뜻 덩어리로 묶는다(다른 안내의 덩어리 처리와 같은 방식).",
       "owner": "prototype-builder",
-      "status": "open"
+      "status": "resolved",
+      "resolvedIn": "policy-photo-access-1",
+      "resolution": "1.3배에서 「저장 전에 고른 사진이 있다면 / 다시 골라 주세요」로 꺾인다(338 · 360). 1.0 은 전과 같은 한 줄이다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "pa-r1-01",
+      "newInRound": "policy-photo-access-1",
+      "at": "onboarding.page-2",
+      "where": "그림 오른쪽 열 머리글 「메뉴 · 가격」 (338×734 · 글씨 1.3배)",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:D",
+        "ui-detail:B"
+      ],
+      "observation": "오른쪽 머리글이 칸 위쪽에 붙어 아래 먹선과의 사이가 한 줄만큼 비고, 표 머리글이 아니라 떨어진 글처럼 보인다. 30-4 는 글을 칸 아래에 붙이라고 정했고 구현 기록도 그렇게 적었지만 화면은 다르다. 원인: first-run.css 의 display: flex 가 app.css 의 공통 .copy 규칙(display: block)에 져서 아래 붙임이 먹지 않는다. 한 줄로 드는 다른 크기는 문제없다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)",
+      "suggestion": "머리글 칸의 아래 붙임이 .copy 보다 우선하게 하거나, 글을 감싸는 칸에 아래 붙임을 준다. geometry.mjs ㉧ 에 「글 아랫면과 먹선 사이가 두 열에서 같음」을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "policy-photo-access-2",
+      "resolution": "338×734 · 1.3배에서 두 머리글의 마지막 줄이 같은 높이에 서고 먹선까지의 사이도 두 열이 같다(개발 서버 · 배포본 모두). 338×734 · 390×844 · 360×800 · 360×640 의 다른 글씨 크기에서도 두 열이 같고, 390 · 360 기본 글씨의 머리글 · 그림 · 제목 자리는 1회차와 같다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "pa-r1-02",
+      "newInRound": "policy-photo-access-1",
+      "at": "policy-document.notice",
+      "where": "「바뀌는 점」 요약 상자 두 개의 제목 (12-29 ~ 01-07)",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:A",
+        "usability:이해가능성"
+      ],
+      "observation": "두 상자의 제목이 똑같이 「바뀌는 점」이고 끝 안내도 같은 말이라, 가장 진한 글로는 서로 다른 변경임을 알 수 없다. 둘을 가르는 날짜는 가장 약한 색의 작은 줄에 있고 주제는 항목을 읽어야 나온다. 상자가 나뉘고 날짜와 내용이 달라 읽으면 구분은 된다. 정렬 · 간격 · 글자 시작선은 맞다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)",
+      "suggestion": "제목에 주제를 넣어 가른다. 예: 「알림에 쓰는 위치」 · 「사진 접근 권한」을 제목으로, 날짜 줄은 그대로. 상자가 하나일 때도 같은 틀을 쓴다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "policy-photo-access-2",
+      "resolution": "제목이 「알림에 쓰는 위치」 · 「사진 접근 권한」으로 갈려 진한 글만 훑어도 다른 건임을 안다. 변경 안내라는 말은 바로 아랫줄 「○월 ○일부터 이렇게 바뀌어요 / 바뀌었어요」가 맡아, 상자가 하나인 01-09 에도 뜻이 통한다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "pa-r1-03",
+      "newInRound": "policy-photo-access-1",
+      "at": "policy-document.notice",
+      "where": "요약 상자 끝 안내 (글씨 1.3배)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "「그날 전까지는 바뀌기 / 전 처리방침이 적용돼요」로 꺾여 「바뀌기 전」이 갈린다. 390 · 360 모두 같고, 상자가 둘이면 두 번 보인다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)",
+      "suggestion": "「바뀌기 전」을 줄바꿈 없는 공백으로 묶는다(앞 건 privacy-notify 와 새 건 모두).",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "policy-photo-access-2",
+      "resolution": "390 · 360 의 1.3배에서 「그날 전까지는 바뀌기 전 / 처리방침이 적용돼요」로 꺾여 「바뀌기 전」이 갈리지 않는다. 시행 뒤 안내도 같다. 새로 어색해진 줄이나 넘침은 없다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "pa-r1-04",
+      "newInRound": "policy-photo-access-1",
+      "at": "policy-document.default",
+      "where": "7절 「위치 정보의 이용」 본문",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성",
+        "ui-detail:C"
+      ],
+      "observation": "사진 접근 권한 문장이 긴 문단 한가운데 들어가, 위치 허용 이야기와 권한 이야기가 구분 없이 이어진다. 360×800 기본 글씨에서 문단 하나가 화면의 절반을 넘게 채우고, 1.3배에서는 한 화면을 넘는다. 새로 더한 내용인데 눈으로 찾기 어렵다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)",
+      "suggestion": "새 문장을 문단에서 빼 같은 절의 목록 항목 「사진 접근 권한: …」으로 옮긴다. 문장 뜻은 그대로 둔다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "policy-photo-access-2",
+      "resolution": "본문에서 문장이 빠진 자리의 앞뒤(허용을 바꾸는 곳 → 위치를 보내는 곳)가 자연스럽게 이어지고, 새 내용은 목록 넷째 항목 「사진 접근 권한:」으로 눈에 띈다. 390 · 360 × 1.0 · 1.3 에서 넘침이 없다. 참고: 검수 직접 확인(같은 코드 해시 · 배포본 · 브라우저 시계 고정 · 글씨 배율은 흉내 · 실제 폰 아님)"
+    },
+    {
+      "id": "pa-r1-05",
+      "newInRound": "policy-photo-access-1",
+      "at": "policy-document.default",
+      "where": "7절 「식당을 찾을 사진을 고를 때 이유를 안내한 뒤 … 요청하며」",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "prd"
+      ],
+      "observation": "실제로는 고른 뒤에도 권한을 묻는다: 여러 장 정리 결과 화면의 「위치 읽기 허용하기」를 누를 때(F27 · scan/Done.tsx). 이때도 이유 안내가 먼저 서고, 고른 사진의 촬영 위치만 읽는다는 핵심은 맞다. 요청하는 때를 다 적지 않은 빈틈이라 Minor.",
+      "suggestion": "「식당을 찾을 사진을 고를 때나 고른 뒤 결과 화면에서 허용을 누를 때」처럼 때를 마저 적는다. 문구를 바꾸면 법률 검토 대기 목록에도 함께 올린다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "policy-photo-access-2",
+      "resolution": "묻는 때 두 가지(사진을 고를 때 · 결과 화면의 「위치 읽기 허용하기」)가 모두 적혔고 버튼 이름도 화면 문구와 같다. photoGate.ts · PhotoChromeClient · PhotoLocation 과 대조: 처음에는 이유 안내 뒤에 묻고, 허용했다가 만료되면 다음 고르기에서 안내 없이 시스템에 다시 요청한다. 사실과 다른 말이 없다."
     }
   ],
   "summary": {
@@ -10402,10 +10475,71 @@
       },
       "baseline": "390×844 · 360×800 × 1.0 · 1.3 의 온보딩 세 쪽 · 빈 홈 2 · register-confirm 5갈래에서 잰 요소의 자리와 높이가 4회차와 모두 같음",
       "checks": "checks/first-run.mjs 모두 PASS · checks/geometry.mjs 5줄 모두 PASS(따로 실행 · 기록 위치만 바꿈, 배치 값이 프로젝트 증거와 ±1 안에서 같음)"
+    },
+    "policy-photo-access-1": {
+      "resolved": [
+        "fr-r5-01",
+        "fr-r5-02"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5,
+        "ids": [
+          "pa-r1-01",
+          "pa-r1-02",
+          "pa-r1-03",
+          "pa-r1-04",
+          "pa-r1-05"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5
+      },
+      "checked": [
+        "policy-document.default",
+        "policy-document.notice",
+        "home.policy-notice",
+        "home.policy-notice-empty",
+        "home.empty",
+        "settings.default",
+        "settings.policy-notice",
+        "onboarding.page-2",
+        "앱 전체 오류 화면"
+      ],
+      "checks": "checks/notice-dates.mjs 배포본에서 모두 PASS · checks/geometry.mjs 모두 PASS(기록 위치만 바꿔 실행)"
+    },
+    "policy-photo-access-2": {
+      "resolved": [
+        "pa-r1-01",
+        "pa-r1-02",
+        "pa-r1-03",
+        "pa-r1-04",
+        "pa-r1-05"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0,
+        "ids": []
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 0
+      },
+      "checked": [
+        "onboarding.page-2",
+        "policy-document.default",
+        "policy-document.notice"
+      ],
+      "checks": "notice-dates.mjs 배포본 52/52 PASS · 검수 자체 캡처와 측정. geometry.mjs 는 이번에 다시 돌리지 않음(구현 담당 실행 기록만 있음)"
     }
   },
   "verdict": "PASS",
-  "notes": "first-run 5회차 PASS — fr-r4-01 ~ 05 해소, 새 Minor 2(fr-r5-01 · 02). 관찰(지적 아님): ① 위치 있는 사진의 no-candidates 는 338×734 · 1.3배에서만 결과가 올 때 사진이 조금 줄어든다 — 30-10 이 위치 없는 사진만 다루고, 후보가 있을지 미리 알 수 없다. ② 저장된 기록 자체가 망가져 홈이 멈추면 오류 화면의 버튼이 다시 홈을 열어 같은 화면이 될 수 있다 — 코드로만 본 가능성이고 만나는 길은 찾지 못했다. 미확인: 실제 폰의 화면 확대 · 큰 글씨 · 글꼴 높이, 앱에서 오류 화면이 설 때 시작 화면이 걷히는지, 폰의 화면 읽기, 실제 장소 조회, 앱 재설치 뒤 기록. 4회차 노트는 history/review-first-run-4.json",
+  "notes": "처리방침 묶음 2회차 PASS — pa-r1-01 ~ 05 해소, 새 지적 0, 열린 지적 0. 미확인: 실제 폰의 권한 창과 만료 뒤 다시 묻는 모습, 휴대폰 설정의 「사진 및 동영상」 항목 이름이 기종 · 안드로이드 버전마다 같은지, 앱 안 표시, 법률 검토. 앞 노트는 history/review-photo-access-1.json",
   "qaItems": {
     "28-7-capture": "default 맨 위 버튼 보임 · scrolled-down 바(윗선 · 페이드) 화면 밖 · 머리 그대로 · 목록 끝 여백 유지(본문 763/719 = default) — 문자 기준 통과, 다만 빈 바 자리(qs-01)",
     "28-7-a-i": "빌더 조작 확인(Playwright) ⓐ ⓑ ⓒ ⓓ ⓔ(숨김 곡선) ⓕ ⓖ(포커스 · 속성) ⓗ ⓘ 통과 — build-log 기록 그대로 받아들임",
@@ -10413,18 +10547,24 @@
     "brand-css": "brand.css :root 겹침(0,4,0)/(0,5,0) — 캡처 표본 깨짐 없음"
   },
   "deviationsJudged": {
-    "round": "first-run-5",
+    "round": "policy-photo-access-2",
     "items": [
       {
-        "what": "「식당 후보 / · 날짜」 꺾임",
-        "verdict": "Minor",
-        "why": "잘림이 없고 뜻이 통하며 한 크기에서만 생긴다. 다만 두 열이 어긋나 눈에 띈다",
-        "finding": "fr-r5-01"
+        "what": "요약 상자 제목에서 「바뀌는 점」이 빠짐",
+        "verdict": "받아들임",
+        "why": "바로 아랫줄이 날짜와 함께 바뀐다고 말한다. 제목에 「변경」을 더할지는 취향 차이",
+        "finding": null
       },
       {
-        "what": "360×640 · 1.3배 그림의 여유 0px",
+        "what": "7절 넷째 항목이 다른 항목보다 길고 가운데 괄호가 있음",
         "verdict": "받아들임",
-        "why": "종이 안쪽 여백을 뺀 값이라 마지막 줄 아래에 여백이 남고, 글이 잘리거나 넘치지 않는다. 실제 폰의 글꼴 높이가 더 크면 그림이 빠지는 쪽으로 넘어가며 글은 남는다",
+        "why": "사실은 모두 맞고 「때 → 방식 → 끄는 곳」 순서로 읽힌다. 두 항목으로 나누면 더 가볍지만 취향 차이",
+        "finding": null
+      },
+      {
+        "what": "결과 화면의 버튼은 만료 뒤에도 이유 안내를 먼저 보임(문장은 「안내 없이 다시 물음」)",
+        "verdict": "받아들임",
+        "why": "안내 없이 묻는 일은 실제로 사진을 고를 때 일어나 거짓이 아니다. 버튼 쪽은 문장보다 더 알려 준다",
         "finding": null
       }
     ]

@@ -449,7 +449,14 @@
   display: flex;
   flex-direction: column;
 }
+/* 글은 칸의 아래에 붙인다 — 공통 .copy(display: block · 우선순위 0,3,0)를 이겨야 해서 한 단계 높은 고르개 */
+.js-field > [class*="seed-"].js-field__name.js-field__name {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
 .js-field__name.js-field__name {
+  box-sizing: border-box;
   padding-bottom: var(--seed-dimension-x1);
   border-bottom: var(--seed-dimension-x0_5) solid var(--op-ink);
   text-align: center;

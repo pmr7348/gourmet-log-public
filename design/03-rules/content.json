@@ -1801,7 +1801,7 @@
         "doc-section-9-item-2": "정정: 방문 상세의 ‘고치기’에서 날짜·메뉴·금액을 고칩니다",
         "doc-section-9-item-3": "지우기: 방문 상세의 ‘지우기’와 설정의 ‘기록 모두 지우기’로 지웁니다",
         "doc-section-9-item-4": "내보내기: 설정의 ‘기록 내보내기’로 파일을 받습니다",
-        "doc-section-9-item-5": "동의 철회: 웹에서는 브라우저 설정에서, 앱에서는 휴대폰 설정 → 앱 → 먹었지 → 권한에서 위치 허용을 끄거나, 설정의 ‘알림’에서 알림을 끄거나, 카카오 계정의 ‘연결된 서비스 관리’에서 연결 끊기 또는 먹었지의 ‘계정 지우기’를 합니다",
+        "doc-section-9-item-5": "동의 철회: 웹에서는 브라우저 설정에서, 앱에서는 휴대폰 설정 → 앱 → 먹었지 → 권한에서 위치나 ‘사진 및 동영상’ 허용을 끄거나, 설정의 ‘알림’에서 알림을 끄거나, 카카오 계정의 ‘연결된 서비스 관리’에서 연결 끊기 또는 먹었지의 ‘계정 지우기’를 합니다",
         "doc-section-9-item-6": "계정 지우기: 설정의 ‘계정 지우기’로 계정과 서버 기록, 식당 목록을 바로 완전히 지웁니다",
         "doc-section-10-title": "안전성 확보 조치",
         "doc-section-10-body": "운영자는 개인정보를 안전하게 다루기 위해 아래 조치를 하고 있습니다.",
@@ -1826,6 +1826,7 @@
         "doc-section-7-item-1": "미식 지도: 지도를 그릴 때 보이는 지도 범위와 확대 수준이 브라우저나 앱에서 카카오로 바로 전달됨(운영자의 서버를 거치지 않음)",
         "doc-section-7-item-2": "현재 위치로 옮긴 지도: 그 주변의 지도 범위가 같은 방식으로 전달됨",
         "doc-section-7-item-3": "지도 위 현재 위치 점: 이 기기 안에서만 쓰고 저장하지 않으며, 점의 위치 값은 카카오로 보내지 않음",
+        "doc-section-7-item-4": "사진 접근 권한: 안드로이드 앱에서 식당을 찾을 사진을 고를 때나 정리 결과 화면의 ‘위치 읽기 허용하기’를 누를 때 촬영 위치를 읽으려고 요청함(처음 물을 때 이유를 안내하고, 허용이 만료되면 안내 없이 다시 물음), 휴대폰 설정 → 앱 → 먹었지 → 권한 → ‘사진 및 동영상’에서 끌 수 있음",
         "doc-section-5-item-5": "네이버 클라우드: 영수증 사진의 글자 읽기(CLOVA OCR, 영수증 사진 전달, 국내 처리)",
         "doc-section-5-item-6": "국외 이전(이전받는 자와 나라): Vercel Inc., 미국(연락처 privacy@vercel.com)",
         "doc-section-5-item-7": "국외 이전(이전 항목): 웹으로 이용할 때의 접속 기록(IP 주소, 접속 시각, 브라우저·기기 정보)",
@@ -1837,6 +1838,7 @@
         "doc-section-1-item-9": "영수증 속 식당 정보: 영수증에 적힌 식당 이름과 주소(식당 후보를 찾을 때 카카오 장소 검색으로 보내며 운영자의 서버에는 저장하지 않음)",
         "doc-section-1-item-10": "알림용 위치 정보: 앱에서 알림을 켠 경우에만, 앱을 닫아 둔 동안에도 기록한 식당 가까이에 왔는지 알아보려고 휴대폰이 알려 주는 위치를 씀(안드로이드 권한 창에서 ‘항상 허용’을 고른 경우에만)",
         "doc-section-1-item-11": "알림용 위치의 처리: 휴대폰에서 기록한 식당 반경 안에 들어왔는지만 판정하며 운영자의 서버로 보내지 않음, 가까운 식당을 다시 고르려고 마지막 기준 위치 하나만 이 기기에 남김",
+        "doc-section-1-item-12": "사진 접근 권한: 안드로이드 앱에서 고른 사진의 촬영 위치를 읽는 데에만 쓰는 허용 여부(사진첩 전체는 훑지 않으며, 허용하지 않아도 이름으로 식당을 찾아 기록할 수 있음)",
         "doc-section-2-item-9": "알림을 켠 경우 기록한 식당 가까이에 왔거나 다시 와서 머물 때 지난 메뉴 알려 주기"
       },
       "terms": {
@@ -1914,16 +1916,25 @@
         "terms-2026-12-21-policy-change-current-before": "그날 전까지는 바뀌기 전 약관이 적용돼요",
         "terms-2026-12-21-policy-change-request-before": "그 약관은 운영자에게 요청하면 보내 드려요",
         "terms-2026-12-21-policy-change-request-after": "바뀌기 전 약관은 운영자에게 요청하면 보내 드려요",
-        "privacy-notify-policy-change-title": "바뀌는 점",
+        "privacy-notify-policy-change-title": "알림에 쓰는 위치",
         "privacy-notify-policy-change-lead-before": "{date}부터 이렇게 바뀌어요",
         "privacy-notify-policy-change-lead-after": "{date}부터 이렇게 바뀌었어요",
         "privacy-notify-policy-change-item-1": "알림을 켠 안드로이드 앱은 위치를 알림에 써요",
         "privacy-notify-policy-change-item-2": "앱을 닫아 둔 동안에도 기록한 식당 가까이에 왔는지 알아봐요",
         "privacy-notify-policy-change-item-3": "알림에 쓰는 위치는 먹었지 서버로 보내지 않아요",
         "privacy-notify-policy-change-item-4": "알림은 설정에서 언제든 끌 수 있어요",
-        "privacy-notify-policy-change-current-before": "그날 전까지는 바뀌기 전 처리방침이 적용돼요",
+        "privacy-notify-policy-change-current-before": "그날 전까지는 바뀌기\u00a0전 처리방침이 적용돼요",
         "privacy-notify-policy-change-request-before": "그 처리방침은 문의처로 요청하면 보내 드려요",
-        "privacy-notify-policy-change-request-after": "바뀌기 전 처리방침은 문의처로 요청하면 보내 드려요"
+        "privacy-notify-policy-change-request-after": "바뀌기\u00a0전 처리방침은 문의처로 요청하면 보내 드려요",
+        "privacy-photo-access-policy-change-title": "사진 접근 권한",
+        "privacy-photo-access-policy-change-lead-before": "{date}부터 이렇게 바뀌어요",
+        "privacy-photo-access-policy-change-lead-after": "{date}부터 이렇게 바뀌었어요",
+        "privacy-photo-access-policy-change-item-1": "안드로이드 앱의 사진 접근 권한 설명을 더했어요",
+        "privacy-photo-access-policy-change-item-2": "고른 사진의 촬영 위치를 읽을 때만 써요",
+        "privacy-photo-access-policy-change-item-3": "읽은 위치를 쓰고 보내는 방식은 그대로예요",
+        "privacy-photo-access-policy-change-current-before": "그날 전까지는 바뀌기\u00a0전 처리방침이 적용돼요",
+        "privacy-photo-access-policy-change-request-before": "그 처리방침은 문의처로 요청하면 보내 드려요",
+        "privacy-photo-access-policy-change-request-after": "바뀌기\u00a0전 처리방침은 문의처로 요청하면 보내 드려요"
       }
     },
     "notification-settings": {
@@ -1997,7 +2008,7 @@
   "common": {
     "app-error": {
       "title": "화면을 열지 못했어요",
-      "description": "저장한 기록은 그대로 있어요. 저장 전에 고른 사진이 있다면 다시 골라 주세요",
+      "description": "저장한 기록은 그대로 있어요. 저장 전에 고른\u00a0사진이\u00a0있다면 다시 골라 주세요",
       "home-button": "기록함 보기"
     },
     "back": "뒤로 가기",
@@ -2115,6 +2126,11 @@
     }
   },
   "notes": {
+    "policy-document.default.doc-section-7-item-4": "pa-r1-04 · pa-r1-05 · 7절 본문에서 뺀 문장 · 묻는 때는 photoGate.ts pickPlacePhotos 와 allowFromResult · llm-inferred(법률 검토 대기)",
+    "policy-document.notice.privacy-notify-policy-change-title": "pa-r1-02 · 함께 뜨는 두 건을 제목으로 가름",
+    "policy-document.notice.privacy-photo-access-policy-change-title": "pa-r1-02 · 함께 뜨는 두 건을 제목으로 가름",
+    "policy-document.default.doc-section-1-item-12": "사용자 허락 · prd · 안드로이드 앱에만 있는 사진 접근 권한 · 1-7 과 같은 명사구 · writing:원칙8 · llm-inferred(법률 검토 대기)",
+    "policy-document.notice.privacy-photo-access-policy-change-item-1": "사용자 허락 · 데이터를 새로 보내거나 넓히는 변경이 아니라 권한 설명 추가 · 건 연결과 시행일은 policy-notices.ts",
     "common.app-error.title": "fr-r4-01 · 원인을 알 수 없어 결과만 말함 · writing:원칙8 · 원칙9",
     "common.app-error.description": "fr-r4-01 · 저장한 기록과 저장 전에 고른 사진을 나눠 사실대로 · writing:원칙9",
     "common.app-error.home-button": "프로젝트 규칙 「기록함 보기」 = 오류에서 길을 여는 자리 (map.error 와 같음)",
