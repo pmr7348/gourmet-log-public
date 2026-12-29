@@ -147,6 +147,10 @@ function apiGet<T>(url: string): Promise<T> {
   });
 }
 
+// 방문을 지운 것을 알린다 — 지난 응답으로 먼저 그리는 곳이 지운 카드를 세우지 않게 (useApi)
+const visitDeleted = new Set<(id: string) => void>();
+export const onVisitDeleted = (fn: (id: string) => void) => void visitDeleted.add(fn);
+
 export async function api<T>(url: string, init?: { method?: string; body?: unknown }): Promise<T> {
   const method = init?.method ?? "GET";
   if (method === "GET" && init?.body === undefined) return apiGet<T>(url);
@@ -156,6 +160,8 @@ export async function api<T>(url: string, init?: { method?: string; body?: unkno
     body: init?.body === undefined ? undefined : JSON.stringify(init.body),
   });
   if (!res.ok) throw new ApiError(res.status);
+  const gone = method === "DELETE" ? /^\/api\/visits\/([^/?]+)$/.exec(url)?.[1] : undefined;
+  if (gone) visitDeleted.forEach((fn) => fn(decodeURIComponent(gone)));
   const text = await res.text();
   return (text ? JSON.parse(text) : undefined) as T;
 }

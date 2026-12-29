@@ -160259,6 +160259,16 @@
         "design/05-review/review.json": "sha256:72eb909e163bc4f796d270bc71bb71389bc5f2f01826efab6f9abf38530c5522",
         "design/04-build/captures/index.json": "sha256:cf44ff19f4d1afeebc8322e25fc289db80a10c6c763245d083aaa8db2a787c19"
       }
+    },
+    {
+      "gate": "G5",
+      "approvedAt": "2026-12-29T22:07:23+09:00",
+      "note": "화면 이동 자리(gx-05 · gx-06) · Minor 1 다음 업데이트",
+      "artifactsHash": "sha256:b335781fa50e064fa1dbda40a4a9469ebe84252cdb463ec1fbf334a4480831ec",
+      "files": {
+        "design/05-review/review.json": "sha256:acf83b3da06d2c7e43ed2d192849ef94685009e0630530a6cfa5b9b3c4063fd2",
+        "design/04-build/captures/index.json": "sha256:28dff5003625882f1fc8b65e0d4dc059ac5469bf4c44665ac5f38ee7901bb11a"
+      }
     }
   ]
 }

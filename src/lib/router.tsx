@@ -39,26 +39,46 @@ let cur = 0;
 })();
 
 // 이력 칸마다 스크롤을 저장해 돌아가기 첫 프레임부터 복원한다 (6-7 ① · rv-r2-51)
+// 스크롤하는 곳은 화면마다 다르다 — 본문 칸(.app-frame__body)이 스크롤하면 그것, 아니면 문서 (gx-06)
 const scrolls = new Map<number, number>();
 if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+const scrollBox = () => Array.from(document.querySelectorAll<HTMLElement>(".app-frame__body")).find((e) => getComputedStyle(e).overflowY === "auto");
+const scrollPos = () => scrollBox()?.scrollTop ?? window.scrollY;
 /** 돌아가는 칸에 저장된 스크롤이 있나 — 있으면 본문을 첫 프레임부터 그려야 그 자리로 갈 수 있다 */
 export const poppingToScrolled = () => navKind === "pop" && (scrolls.get(cur) ?? 0) > 0;
+/** 저장한 자리로 옮긴다. 내용이 모자라 끝에서 멈췄으면 false */
+function putScroll(y: number) {
+  const box = scrollBox();
+  if (!box) {
+    window.scrollTo(0, y);
+    return window.scrollY >= y - 1;
+  }
+  window.scrollTo(0, 0);
+  box.scrollTop = y;
+  return box.scrollTop >= y - 1;
+}
+const USER_SCROLLS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+let stopRestore = () => {};
 function restoreScroll() {
+  stopRestore();
   const y = scrolls.get(cur) ?? 0;
-  window.scrollTo(0, y);
-  if (y <= 0 || window.scrollY >= y - 1) return;
-  // 본문이 늦게 그려지면(데이터 받는 중) 높이가 차는 첫 프레임에 맞춘다 — 사용자가 직접 스크롤하면 그만둔다
+  if (putScroll(y)) return;
+  // 본문이 늦게 그려지면(데이터 받는 중) 높이가 차는 첫 프레임에 맞춘다 — 사용자가 먼저 손대면 그만둔다.
+  // 그 사이 목록이 줄었으면 800ms 뒤에는 끝에서 멈춘 채로 둔다
   const t0 = performance.now();
-  const step = () => {
-    if (performance.now() - t0 > 800 || scrollsKey !== cur) return;
-    if (document.documentElement.scrollHeight - window.innerHeight >= y) {
-      window.scrollTo(0, y);
-      return;
-    }
-    window.requestAnimationFrame(step);
+  const key = cur;
+  let raf = 0;
+  const stop = () => {
+    window.cancelAnimationFrame(raf);
+    USER_SCROLLS.forEach((n) => window.removeEventListener(n, stop, true));
   };
-  const scrollsKey = cur;
-  window.requestAnimationFrame(step);
+  const step = () => {
+    if (key !== cur || putScroll(y) || performance.now() - t0 > 800) stop();
+    else raf = window.requestAnimationFrame(step);
+  };
+  USER_SCROLLS.forEach((n) => window.addEventListener(n, stop, { capture: true, passive: true }));
+  stopRestore = stop;
+  raf = window.requestAnimationFrame(step);
 }
 
 /** 지금 이력 칸 번호(앱 첫 칸 = 0) */
@@ -112,15 +132,17 @@ export function leaveBlocked() {
 }
 
 /** 앱 안 이동 — ?state= 를 붙이지 않는다 (정상 흐름은 기본 시나리오) */
-export async function navigate(to: string, opts: { replace?: boolean } = {}) {
+export async function navigate(to: string, opts: { replace?: boolean; rewound?: boolean } = {}) {
   const url = new URL(to, window.location.origin);
   const next = parseHref(url.pathname, url.search);
   // 첫 기록 저장 안내는 그 방문 상세에서만 — 다른 화면으로 가면 사라진다
   if (firstSave.visitId && !(next.screen === "visit-detail" && next.id === firstSave.visitId)) firstSave.visitId = null;
   if (attachNote.visitId && !(next.screen === "visit-detail" && next.id === attachNote.visitId)) attachNote.visitId = null;
   if (before) await before(next.screen, next.state, new URLSearchParams(url.search).has("state"));
+  stopRestore();
   navKind = opts.replace ? "replace" : "push";
-  scrolls.set(cur, window.scrollY);
+  // 이력을 되감은 뒤의 이동은 저장하지 않는다 — 지금 문서는 떠나온 칸의 것이라, 적으면 되감은 칸의 자리를 덮는다
+  if (!opts.rewound) scrolls.set(cur, scrollPos());
   if (opts.replace) {
     window.history.replaceState({ i: cur }, "", url.pathname + url.search);
     stack[cur] = next;
@@ -223,8 +245,11 @@ export function Router({ children }: { children: (loc: Loc) => ReactNode }) {
     const apply = () => {
       setLoc(parseHref(window.location.pathname, window.location.search));
     };
-    const applyAndRestore = () => {
-      apply();
+    // 새 화면으로 들어가면(push · replace · 앞으로 가기) 첫 프레임부터 맨 위 (gx-05) — 도착 화면을 그리기 전에 올려, 화면이 스스로 옮기는 자리는 덮지 않는다.
+    // 돌아가기의 자리는 도착 화면을 그린 뒤에 되살린다 — 떠나는 화면에서 먼저 옮기면 브라우저의 스크롤 고정(anchoring)이 자리를 밀 수 있다
+    const enter = () => {
+      if (navKind !== "pop") window.scrollTo(0, 0);
+      flushSync(apply);
       if (navKind === "pop") restoreScroll();
     };
     // 화면 전환 — View Transition 으로 방향(들어가기 · 돌아가기 · 바꿔치기)을 보인다. 미지원이면 d3 페이드(CSS 의 .screen-fade)
@@ -242,13 +267,13 @@ export function Router({ children }: { children: (loc: Loc) => ReactNode }) {
       if (modalMove) {
         apply(); // 로그인 시트는 화면 전환이 아니다 (모달 라우트)
       } else if (el.hasAttribute("data-nav")) {
-        applyAndRestore(); // 앞 전환이 도는 중에 주소가 한 번 더 바뀌면(단계 바꿈) 전환을 겹쳐 걸지 않고 바로 바꾼다 (rv-r2-49)
+        queueMicrotask(enter); // 앞 전환이 도는 중에 주소가 한 번 더 바뀌면(단계 바꿈) 전환을 겹쳐 걸지 않고 바로 바꾼다 (rv-r2-49)
       } else if (doc.startViewTransition) {
         el.setAttribute("data-nav", navKind);
         oldSigs.clear();
         nameBars("old");
         const tr = doc.startViewTransition(() => {
-          flushSync(applyAndRestore);
+          enter();
           nameBars("new");
           // 도착 화면의 처음 모습(미리 부른 응답)이 이미 왔거나 30ms 안에 오면 첫 프레임부터 그린다 — 그 밖에는 기다리지 않고 전환을 시작한다 (rv-r2-22)
           return waitPrefetched(next.screen);
@@ -264,7 +289,7 @@ export function Router({ children }: { children: (loc: Loc) => ReactNode }) {
             unnameBars();
           });
       } else {
-        applyAndRestore();
+        queueMicrotask(enter); // 화면 효과 안에서 불린 이동일 수 있어 다음 마이크로태스크에서 한 번에 그린다
         el.setAttribute("data-fallback-fade", "");
         window.setTimeout(() => el.removeAttribute("data-fallback-fade"), 200);
       }
@@ -287,19 +312,19 @@ export function Router({ children }: { children: (loc: Loc) => ReactNode }) {
         return;
       }
       navKind = to < cur ? "pop" : "push";
-      scrolls.set(cur, window.scrollY);
+      scrolls.set(cur, scrollPos());
       cur = to;
       if (!stack[cur]) stack[cur] = parseHref(window.location.pathname, window.location.search);
       if (pendingReplace) {
         const target = pendingReplace;
         pendingReplace = null;
-        await navigate(target, { replace: true });
+        await navigate(target, { replace: true, rewound: true });
         return;
       }
       if (pendingPush) {
         const target = pendingPush;
         pendingPush = null;
-        await navigate(target);
+        await navigate(target, { rewound: true });
         return;
       }
       const next = parseHref(window.location.pathname, window.location.search);

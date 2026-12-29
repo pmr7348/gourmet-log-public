@@ -2345,3 +2345,26 @@
 - capture: 첫 실행 FAIL(421/508 · net::ERR_NETWORK_IO_SUSPENDED 다수 — PC 절전 · 연결 끊김으로 판단, 뒤이은 시간 초과 포함) → 코드 그대로 처음부터 다시 · PASS(508/508 · 겹침 226/226 · 코드 해시 sha256:e21770452a9cd188f1e2d31c47ac83073704375ad497be805d08fbcdb21ce79b)
 - 디버그 APK: cap sync android → assembleDebug 성공(gradlew --stop 하지 않음)
 - 실제 휴대폰 미확인
+
+## 라운드 · 2026-12-29 · gx-05 새 화면이 앞 화면의 스크롤 자리에서 열림
+- 원인(확인): ① router.tsx 가 돌아가기(pop)에서만 스크롤을 정하고 push · replace · 앞으로 가기에는 아무것도 하지 않아, 문서가 스크롤하는 화면(설정 · 검색)에서 들어간 화면이 문서가 길면 그 자리에 남음 ② 로그인 시트에서 약관 · 처리방침으로 가면 시트의 정리 코드가 뒤 화면 자리를 새 화면에 되돌림(login/index.tsx)
+- 수정: router.tsx — 새 화면은 그리기 전에 맨 위로(enter), 돌아가기 복원은 도착 화면을 그린 뒤(flushSync 다음)로 옮김(먼저 옮기면 스크롤 고정이 자리를 밀 수 있음). data-nav · View Transition 없는 길은 마이크로태스크에서 한 번에 그림. 이력을 되감은 뒤의 이동(rewindThenPush · goToLibrary 대체)은 되감은 칸의 저장 자리를 덮지 않음. login/index.tsx — 뒤 화면에 남을 때만 자리를 되돌림
+- 그대로 둔 것: 로그인 시트 열고 닫기(modalMove) · 같은 주소 · 목차 이동 · 맨 위로 가기. 같은 화면에서 자리를 지켜야 하는 navigate replace 는 코드에서 찾지 못함
+- 같은 원인: navigate · rewindThenPush · goBackTo · goToLibrary 는 모두 router.tsx 한 길 + 로그인 시트 정리 코드 한 곳
+- 확인 스크립트: checks/scroll-top.mjs(이동 24종 × 390×844 · 338×734 × 빠름 · 느림 700ms + 목차 2 = 98). 도착 화면이 짧아도 드러나게 화면 끝에 빈 칸을 덧붙여 잼. 수정 전 98칸 중 32칸 FAIL · 수정 후 개발 서버 98/98 · vite preview 98/98. 지도 도착 표지는 map-canvas 가 간헐적으로 시간 초과해 top-bar-title 로 바꿈(80/80 반복 확인)
+- 재지 못한 이동: 알림 설정 · 알림 고지(앱 전용), 재방문 알림 화면, 지도 → 식당 정하기 · 핀 미리보기, 근처 → 식당 상세, 저장 · 삭제 뒤 goToLibrary, 현재 위치 · 식당 찾기 단계, 정리 완료 → 방문 상세
+- 발견(이번에 고치지 않음): 본문 칸이 스크롤하는 화면(기록함 · 방문 상세 등)은 뒤로 와도 보던 자리가 아니라 맨 위(수정 전에도 같음)
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · first-run.mjs PASS · geometry.mjs PASS · notice-dates.mjs PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:98cbeb7513ef211b652481ad8385327ad5426112dfc95fc0f3cb6f495c2c8105)
+- 디버그 APK: cap sync android → assembleDebug 성공 · versionCode 2 그대로. 실제 휴대폰 미확인
+
+## 라운드 · 2026-12-29 · gx-06 본문 칸이 스크롤하는 화면은 뒤로 와도 맨 위
+- 원인: router.tsx 가 window.scrollY 만 저장 · 복원 — 본문 칸(.app-frame__body)이 스크롤하는 화면은 저장 값이 0 (design-rules 6-7 ① 의도와 다름)
+- 수정: router.tsx — 이력 칸마다 실제로 스크롤하는 곳(본문 칸, 없으면 문서)을 저장 · 도착 화면을 그린 뒤 같은 곳에 복원. 늦게 차면 800ms 안에서 차는 프레임에 맞추고, 손대면(wheel · touchstart · pointerdown · keydown) 그만둠. 줄어든 목록은 끝에서 멈춤. poppingToScrolled 는 같은 저장 값을 봄
+- 수정: api.ts · useApi.ts — 방문을 지우면(DELETE /api/visits/{id}) 지난 응답의 목록에서도 뺌. 첫 프레임을 지난 응답으로 그리게 되면서 지운 카드가 한 번 비치고 눌릴 수 있었음(검사에서 확인)
+- 그대로 둔 것: push · replace 진입은 맨 위. 정리 완료의 자체 복원(Done.tsx) · 식당 상세 도착 줄 · 사진 자리 맞춤 코드는 손대지 않음. 저장 뒤 goBackTo 로 돌아가는 흐름(영수증 붙이기 · 식당 정하기)은 이제 떠난 자리에 섬
+- 확인: checks/scroll-top.mjs 를 138칸으로 넓힘(본문 칸 복귀 · 돌아온 첫 프레임 · 지우기 · 끝에서 지우기 · 평가 변경 · 정리 완료 · 지도 핀 · 근처 → 식당). 수정 전(gx-05 만) 68칸 FAIL → 개발 서버 138/138. vite preview 는 지도 SDK 가 5279 에서만 떠서 4291 로 지도 3종을 뺀 칸, 5279 로 「지도」 20칸을 나눠 PASS
+- 재지 못한 것: 알림 설정 · 알림 고지(앱 전용), 재방문 알림 화면과 알림에서 바로 연 화면, 저장 뒤 goBackTo(영수증 붙이기 · 식당 바꾸기)와 결과 토스트 스크롤의 겹침, 펼침 상태(show-all) 뒤 복귀, 복원 중 손댐 · 늦은 높이, 홈 확인 필요 보기 전환
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · first-run.mjs PASS · geometry.mjs PASS · notice-dates.mjs PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:93294be3346378e74153248845a336de50186ed16c58544dcf5372be49bba5d8)
+- 디버그 APK: cap sync android → assembleDebug 성공 · versionCode 2 그대로. 실제 휴대폰 미확인

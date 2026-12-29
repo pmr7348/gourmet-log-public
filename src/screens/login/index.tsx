@@ -111,7 +111,8 @@ function Body({ init, closing }: { init: Init; closing: boolean }) {
       const top = rootEl ? rootEl.scrollTop : 0;
       document.documentElement.removeAttribute("data-modal-clip");
       if (rootEl) rootEl.scrollTop = 0;
-      window.scrollTo(0, top);
+      // 뒤 화면에 남을 때만 되돌린다 — 시트에서 다른 화면(약관 · 처리방침)으로 가면 그 화면은 맨 위다 (gx-05)
+      if (/^\/(login|settings|home|receipt)(\/|$)/.test(window.location.pathname)) window.scrollTo(0, top);
     };
   }, []);
 

@@ -1,12 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { api, ApiError } from "./api.ts";
+import { api, ApiError, onVisitDeleted } from "./api.ts";
 import { crossfade } from "./crossfade.ts";
 import { peekPrefetched } from "./prefetch.ts";
 import { poppingToScrolled, screenEpoch, subscribeScreen } from "./router.tsx";
 
 // 돌아가기로 스크롤이 저장된 화면에 다시 올 때, 지난번 응답으로 첫 프레임부터 본문을 그린다 (스크롤 복원 · rv-r2-51). 새 응답이 오면 바로 갱신한다
 const lastData = new Map<string, unknown>();
+// 지운 방문은 지난 응답의 목록에서도 뺀다 — 돌아온 첫 프레임에 지운 카드가 비치고 눌리지 않게 (gx-06)
+onVisitDeleted((id) => {
+  lastData.forEach((data, url) => {
+    const d = data as { visits?: unknown; total?: unknown } | null;
+    if (!d || !Array.isArray(d.visits)) return;
+    const visits = (d.visits as { id?: string }[]).filter((v) => v.id !== id);
+    if (visits.length !== d.visits.length) lastData.set(url, { ...d, visits, ...(typeof d.total === "number" ? { total: d.total - 1 } : {}) });
+  });
+});
 
 export type Remote<T> = { status: "loading" } | { status: "ready"; data: T } | { status: "missing" } | { status: "failed" };
 
