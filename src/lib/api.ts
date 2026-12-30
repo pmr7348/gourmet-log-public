@@ -13,7 +13,7 @@ const MAX_TRIES = 3;
 // 바깥 서비스(카카오 장소 검색)로 나가는 요청 — 서버 안쪽 제한(8초)보다 바깥 제한을 길게 두고 다시 보내지 않는다 (카카오 호출이 늘지 않게)
 const OUTER_TIMEOUT_MS = 12000;
 const isOuterSearch = (url: string) => /^\/api\/(candidates|places)(\?|$)/.test(url);
-// 부수효과가 있는 읽기 — 마지막 응답에서 방문을 만든다. 시간 초과로 다시 보내지 않는다 (화면 복귀 때만 다시 보낸다 — 가짜 서버가 같은 결과를 돌려준다)
+// 부수효과가 있는 읽기 — 읽을 때마다 진행률이 오르고 마지막 응답은 식당 조회까지 기다린다. 시간 초과로 다시 보내지 않는다 (화면 복귀 때만 다시 보낸다 — 가짜 서버가 같은 결과를 돌려준다)
 const isSideEffectRead = (url: string) => url.startsWith("/api/scan/status");
 const restarts = new Set<() => void>();
 let listening = false;

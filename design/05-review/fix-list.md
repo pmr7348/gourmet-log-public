@@ -1,3 +1,10 @@
+해결됨 — 라운드 scan-leave 2 PASS (sl-r1-01 해소 · Minor sl-r1-02 · sl-r1-03 · sl-r2-01 은 다음 업데이트로)
+# fix-list · 라운드 scan-leave 1 (최대 3라운드)
+| 순위 | 지적 id | 화면.상태 | 심각도 | 고칠 것 | 담당 | 근거 태그 |
+|---|---|---|---|---|---|---|
+| 1 | sl-r1-01 | visit-detail.unmatched | Major | 식당이 없는 방문에는 「가장 가까운 식당으로 정했어요 · 맞아요 · 다른 식당으로 바꾸기」 상자를 보이지 않는다 (이미 저장된 방문 포함) | prototype-builder | pyramid-2 · usability:정확성 · ui-detail:I |
+| 2 | sl-r1-02 | scan.loading | Minor | 식당 조회가 길 때 78% 에서 멈춰 보이지 않게 한다 (판정을 막지 않음) | prototype-builder | usability:반응성 |
+
 해결됨 — 라운드 release-120 1 PASS (새 지적 0 · sr-r1-01 은 다음 업데이트로 넘김)
 해결됨 — 라운드 scroll-restore 1 PASS (gx-05 · gx-06 해소 · 새 Minor sr-r1-01 은 review.json 에만)
 해결됨 — 라운드 policy-photo-access 2 PASS (pa-r1-01 ~ 05 해소 · 열린 지적 0)

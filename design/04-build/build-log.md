@@ -1938,7 +1938,7 @@
 ## 라운드 release-build · 2026-12-12 · 안드로이드 출시용 서명 빌드
 - 화면: 변경 없음 (src · content.json · 설계 파일 미수정) · Custom 0개 구현
 - 설치: 없음 (새 AVD Refeat_Release_API_37 생성 · 시험용 에뮬레이터, 끝나고 종료 · 삭제 안 함)
-- 업로드 키: ~/Documents\refeat-upload-key\upload-keystore.jks (저장소 밖 · alias upload · RSA 2048 · PKCS12 · 유효 2054-04-29까지 · DN CN=Refeat, O=Refeat, C=KR)
+- 업로드 키: (저장소 밖 · 위치는 비공개)
   - SHA-1 E3:10:22:05:B6:5C:ED:04:93:C6:C5:87:28:32:25:F7:94:07:72:78
   - SHA-256 57:93:83:7A:75:69:64:DB:65:DE:F4:ED:33:CB:5F:58:63:A5:86:CB:E4:1C:21:0A:A3:13:06:9D:31:77:AE:C1
   - keystore.properties 는 같은 폴더 · 경로는 ~/.gradle/gradle.properties 의 REFEAT_UPLOAD_PROPS (저장소 밖)
@@ -2377,3 +2377,28 @@
 - 업데이트 설치(시험 가상 폰 Refeat_Release_API_37 · -read-only · -no-window): 1.1.0 디버그(versionCode 2)에서 사진 든 기록 1건 → 1.2.0 install -r → 기록 · 사진 파일(md5) 그대로 · 설정 1.2.0 · 비정상 종료 없음. 사진은 웹뷰 안에서 파일 입력에 넣음(기기 사진 고르기 창은 거치지 않음). 로그의 Filesystem mkdir 「이미 있음」 오류 한 줄은 처리되는 예외
 - 게이트: capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:4fb24cbe25ab9a1240955f68c09c63d99b56228dfdc4778ce4f7a1173d9f0cf2) · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS. 첫 capture 는 AAB 확인과 함께 돌려 507/508 FAIL(onboarding.page-3.photo-location-sheet 클릭 10초 초과) → 따로 다시 돌려 PASS
 - 커밋 · 푸시 · 배포 · 콘솔 올리기 안 함. 실제 휴대폰에 설치하지 않음
+
+## 라운드 · 2026-12-30 · scan-leave 여러 장 정리 중에 나가면 방문 0건
+- 원인: 방문을 /api/scan/status 가 100% 일 때 만듦 — 진행 화면에서 나가거나 닫으면 그 요청이 오지 않음. 문구(leave-note)는 남는다고 말함
+- 수정: handlers.ts — /api/scan/start 가 방문 · 사진을 만들어 저장한 뒤 답함(실제 기록은 식당 미정 · 사진 위치 포함). 식당 조회는 저장 뒤 한 곳씩 차례로(append 의 findPlaceLater 를 방문 id 기준으로 함께 씀). status 100% 는 조회까지 기다려 결과를 알림 — 진행 · 완료 화면은 그대로. createFromScan 의 「기다려 정하기」 갈래는 없앰
+- 수정: handlers.ts · browser.ts — 뒤에 식당을 채우면 refreshScreen (나가서 보는 화면에 반영). api.ts 는 주석 한 줄
+- 중복: 방문은 start 한 번에만 만듦. 다시 들어오기 · 폴링은 같은 작업을 기다림. 고른 사진 없는 길(?state= · 예시)은 그대로
+- 동기화(코드 확인만): 채울 때 touch → 식당 묶음 지문 · 고친 때가 바뀌어 올리지 못한 기록이 되고 다시 올라감. 맞추기가 기록 객체를 바꿔도 id 로 다시 찾음
+- 도중에 닫은 방문: 식당 미정으로 남고 다시 열어도 자동 조회는 잇지 않음 — 「식당 정하기」가 사진 위치 후보를 보여 줌
+- 확인: checks/scan-leave.mjs(새로) — 수정 전 배포용 빌드 7/21(나가기 · 닫기 · 느림 · 실패 · 오프라인 모두 방문 0) → 수정 뒤 vite preview 21/21 · 개발 서버 21/21 · 바깥 요청 0. first-run.mjs 모두 PASS · scroll-top.mjs 「정리 완료」 8/8
+- 검사 때문에 바꾼 값: 없음
+- 캡처: 첫 실행은 map--default@mobile 에 지도 타일이 덜 뜬 채 찍혀 다시 돌림. 직전(1.2.0) 캡처는 189장만 따로 남겨 비교(capture 가 먼저 지움) — 다른 것은 뼈대 · 빙글이 순간과 지도. scan 화면 22장은 옛 코드와 같은 방법으로 찍어 비교: 18장 같음 · 4장은 그림 움직임 순간 · 1단계 밝기 차
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:5015cfcc244f85e5266136833c242c2a90dd7f73fd8d075d72e7e1796a440a4d)
+- 재작업: 1 (tsc 타입 오류 1건)
+- 버전 · android 빌드 · 배포 · 커밋 안 함. 실제 휴대폰 · 실제 장소 검색 서버 미확인
+
+## 라운드 · 2026-12-30 · fix-list scan-leave r1 (sl-r1-01)
+- fix-list: sl-r1-01 → 수정 (sl-r1-02 · sl-r1-03 Minor 는 이번에 고치지 않음)
+- 원인: createFromScan 이 식당이 없어도 auto: true 로 저장하고 상세의 안내 상자(Reader.tsx)는 auto 만 봄
+- 수정: Reader.tsx — auto = 식당이 있음 && visit.auto 한 곳에서 정함(배지 · 상자 · 상태 키가 함께 따름). 저장 값은 그대로라 뒤에 식당이 채워지면 배지 · 상자가 섬
+- 같은 원인: src 에서 auto 를 그리는 곳은 Reader.tsx 의 배지(이미 막혀 있었음) · 상자 · 상태 키(이미 막혀 있었음)뿐 — 기록함 · 정리 완료 · 식당 상세 · 알림 · 고치기는 auto 를 읽지 않음(Grep). 직접 정하면 auto 는 false. merge · vault · 되돌리기는 값만 옮김
+- 증거: checks/scan-leave.mjs 에 8칸 추가 — 수정 전 배포용 빌드 21/29(식당 미정 상세에 상자 3/3 · 메뉴 제목 top 366 vs 243) → 수정 뒤 배포용 빌드 29/29 · 개발 서버 29/29(상자 0 · top 243 = 243 · 채워진 방문 상자 3 · 배지 3). evidence/ 의 measure 는 돌리지 않음(?state= 주소에는 auto 있는 식당 미정 방문이 없음)
+- 지도 place-moved-toast(두 크기): 캡처 시점에 지도 불러오는 표시 상자가 방금 옮긴 핀을 덮고 있음. 개발 서버에서 재 보니 4.5초 뒤에는 사라지고 핀이 보임. 직전 캡처(1.2.0)의 mobile-min 에도 같은 모습 · 이번에 고치지 않음
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:b063fb51d629cdcf899db11d407fb11723e6943753de53a59296a0fe0ed5c9da)
+- 재작업: 0 · 버전 · 설계 파일 · 문구 그대로 · 커밋 · 배포 · android 빌드 안 함

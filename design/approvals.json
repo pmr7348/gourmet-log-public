@@ -160279,6 +160279,16 @@
         "design/05-review/review.json": "sha256:fa3723126ea739db3803f7360dab44f7b82e0d47724fd3e0921c22dd57a654bf",
         "design/04-build/captures/index.json": "sha256:95f0a3f09f81429e6e71d86d126346bfe4ad808be1f7236342dc40d39f3b6559"
       }
+    },
+    {
+      "gate": "G5",
+      "approvedAt": "2026-12-30T17:43:28+09:00",
+      "note": "scan-leave 묶음: 정리 중 나가거나 닫아도 기록이 남음 · 식당 미정 방문의 자동 선택 상자 제거",
+      "artifactsHash": "sha256:4881c72fe5342db4870a3a0ec92afc3b2467c82e1bfe5564e2d99bf401855aa9",
+      "files": {
+        "design/05-review/review.json": "sha256:e14d6b419bd68e0598ca8c109296a4307c55982a051a3aed706381cd705293f7",
+        "design/04-build/captures/index.json": "sha256:6845ffe1415bc8cc06141b0410c43fe415278588c50779b167128c29fde01450"
+      }
     }
   ]
 }

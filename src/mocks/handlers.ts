@@ -287,19 +287,29 @@ async function surePlace(at: Coords | undefined): Promise<KakaoPlace | null> {
 
 // 저장한 뒤에 도는 식당 조회 (방문 id → 끝나면 풀리는 약속) — 다시 읽기 · 다시 고르기는 조회를 기다리지 않고 답한다 (30-11)
 const lookups = new Map<string, Promise<void>>();
-function findPlaceLater(v: (typeof db.visits)[number], gps: Coords) {
+/** 뒤에 채운 식당을 화면에 알리는 자리 — browser.ts 가 refreshScreen 을 건다 */
+export const scanHooks: { onFilled?: () => void } = {};
+function findPlaceLater(id: string, gps: Coords) {
   const job = surePlace(gps)
     .then((sure) => {
-      // 기다리는 사이 사용자가 정했거나 지운 방문은 건드리지 않는다
-      if (!sure || v.placeId || v.kept || !db.visits.includes(v)) return;
+      // 기다리는 사이 사용자가 정했거나 지운 방문은 건드리지 않는다 — 맞추기(reconcile)가 기록 객체를 바꿀 수 있어 id 로 다시 찾는다
+      const v = db.visits.find((x) => x.id === id);
+      if (!sure || !v || v.placeId || v.kept) return;
       v.placeId = kakaoPlaceId(sure.externalId);
       saveKakaoPlace({ id: v.placeId, name: sure.name, category: sure.category, externalId: sure.externalId, ...(sure.address ? { address: sure.address } : {}), lat: sure.lat, lng: sure.lng });
       touch();
       if (db.scan.started) countScan();
+      scanHooks.onFilled?.();
     })
     .catch(() => undefined)
-    .finally(() => lookups.delete(v.id));
-  lookups.set(v.id, job);
+    .finally(() => lookups.delete(id));
+  lookups.set(id, job);
+  return job;
+}
+/** 정리를 시작할 때 만든 방문의 식당을 한 곳씩 차례로 찾는다 (장소 검색을 한꺼번에 부르지 않는다) */
+async function findPlacesInOrder(list: { id: string; gps: Coords }[]) {
+  if (!useRealPlaces()) return;
+  for (const { id, gps } of list) await findPlaceLater(id, gps);
 }
 /** 이번 정리의 식당 수 · 미정 수를 지금 기록에서 다시 센다 */
 function countScan() {
@@ -308,8 +318,9 @@ function countScan() {
   db.scan.needsCheck = now.filter((v) => !v.placeId && !v.kept).length;
 }
 
-/** 사진첩 정리 결과를 기록으로 만든다 — 찍은 때가 3시간 안이면 한 방문으로 묶고, 식당은 자동으로 정한다 (목업 인식) */
-async function createFromScan(items: ScanItem[], later?: { id: string; gps: Coords }[]) {
+/** 사진첩 정리 결과를 기록으로 만든다 — 찍은 때가 3시간 안이면 한 방문으로 묶는다.
+ * 실제 기록 모드는 식당 미정으로 저장하고 조회할 것을 later 에 담는다(저장 뒤에 채운다) · 그 밖은 식당을 자동으로 정한다 (목업 인식) */
+async function createFromScan(items: ScanItem[], later: { id: string; gps: Coords }[]) {
   const sorted = [...items].sort((a, b) => (a.takenAt < b.takenAt ? -1 : 1));
   const groups: ScanItem[][] = [];
   for (const it of sorted) {
@@ -329,17 +340,9 @@ async function createFromScan(items: ScanItem[], later?: { id: string; gps: Coor
     const gps = g.find((x) => x.gps)?.gps;
     let placeId: string | null;
     if (real) {
-      // 실제 기록 모드 — 데모 식당을 붙이지 않는다. 확실한 실제 식당이 아니면 식당 미정 방문
-      // later 를 주면 식당 조회를 미룬다 — 저장한 뒤에 찾는다
-      const sure = later ? null : await surePlace(gps);
-      if (sure) {
-        placeId = kakaoPlaceId(sure.externalId);
-        saveKakaoPlace({ id: placeId, name: sure.name, category: sure.category, externalId: sure.externalId, ...(sure.address ? { address: sure.address } : {}), lat: sure.lat, lng: sure.lng });
-        used.add(placeId);
-      } else {
-        placeId = null;
-        unmatched += 1;
-      }
+      // 실제 기록 모드 — 데모 식당을 붙이지 않는다. 확실한 실제 식당은 저장한 뒤에 찾고, 그전까지는 식당 미정 방문
+      placeId = null;
+      unmatched += 1;
     } else {
       const seed = Number(g[0].takenAt.replace(/\D/g, "").slice(-6)) + i;
       const place = pool[seed % pool.length];
@@ -348,7 +351,7 @@ async function createFromScan(items: ScanItem[], later?: { id: string; gps: Coor
     }
     const id = newVisitId();
     ids.push(id);
-    if (real && gps) later?.push({ id, gps });
+    if (real && gps) later.push({ id, gps });
     const kept = await keepPhotoFile(g.find((x) => x.photo)?.photo);
     db.visits.unshift({ id, placeId, at: g[0].takenAt, photo: "photo" in kept ? kept.photo : undefined, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, timeSource: "photo", ...(real ? (gps ? { gps } : { noLocation: true }) : {}) });
   }
@@ -414,8 +417,8 @@ export const notificationBody = (rated = false) => {
 };
 
 // ── 기본 핸들러 (실제 흐름 · 상태는 db 에 쌓인다) ───────────────────
-// 스캔 결과를 만드는 중인 작업 — 같은 스캔 기억(db.scan)마다 하나
-const scanJobs = new WeakMap<object, Promise<void>>();
+// 스캔 기억(db.scan)마다 — saved = 방문 · 사진 저장까지 · filled = 뒤에 도는 식당 조회까지
+const scanJobs = new WeakMap<object, { saved: Promise<void>; filled: Promise<void> }>();
 
 export const handlers: RequestHandler[] = [
   ...accountHandlers,
@@ -651,22 +654,17 @@ export const handlers: RequestHandler[] = [
       if (kept && kept.key.endsWith("|")) return HttpResponse.json({ phase: "done", photos: kept.photos, visits: 0, places: 0, ids: kept.key.slice(0, -1).split(",").filter(Boolean), needsCheck: 0, ...(kept.firstSaved ? { firstSaved: true } : {}) });
       return HttpResponse.json({ phase: "idle" });
     }
+    // 진행 화면은 방문이 저장된 뒤에만 선다 — 그 화면에서 나가거나 닫아도 남는다
+    await scanJobs.get(db.scan)?.saved;
     db.scan.percent = Math.min(100, db.scan.percent + 26);
     if (db.scan.percent >= 100) {
-      // 만드는 중에 같은 요청이 다시 와도 진행 중인 생성을 기다려 같은 결과를 돌려준다 (중복 · 빈 결과 방지)
+      // 방문은 시작할 때 만들었다 — 결과는 식당 조회까지 기다려 알린다. 고른 사진이 없는 길만 여기서 지금 기록으로 채운다
       if (!db.scan.created) {
         db.scan.created = true;
-        const target = db.scan;
-        const job = (async () => {
-          if (target.items.length) Object.assign(target, await createFromScan(target.items));
-          else {
-            const all = sortedViews();
-            Object.assign(target, { photos: 42, visits: all.length, places: new Set(all.map((v) => v.placeId).filter(Boolean)).size, ids: all.map((v) => v.id), needsCheck: all.filter((v) => !v.placeId && !v.kept).length });
-          }
-        })();
-        scanJobs.set(target, job);
+        const all = sortedViews();
+        Object.assign(db.scan, { photos: 42, visits: all.length, places: new Set(all.map((v) => v.placeId).filter(Boolean)).size, ids: all.map((v) => v.id), needsCheck: all.filter((v) => !v.placeId && !v.kept).length });
       }
-      await scanJobs.get(db.scan);
+      await scanJobs.get(db.scan)?.filled;
       const { photos, visits, places, firstSaved, ids, needsCheck } = db.scan;
       return HttpResponse.json({ phase: "done", photos, visits, places, ids, needsCheck, ...(firstSaved ? { firstSaved: true } : {}) });
     }
@@ -675,7 +673,14 @@ export const handlers: RequestHandler[] = [
   }),
   http.post("/api/scan/start", async ({ request }) => {
     const body = (await request.json().catch(() => ({}))) as { items?: ScanItem[] };
-    db.scan = { started: true, percent: 0, items: body.items ?? [], created: false, photos: 0, visits: 0, places: 0, firstSaved: false, ids: [], needsCheck: 0 };
+    const scan = (db.scan = { started: true, percent: 0, items: body.items ?? [], created: Boolean(body.items?.length), photos: 0, visits: 0, places: 0, firstSaved: false, ids: [], needsCheck: 0 });
+    if (scan.items.length) {
+      // 방문 · 사진을 바로 만들어 저장한다(같은 정리는 여기 한 번만). 식당 조회는 기다리지 않는다 — 늦거나 실패해도 방문은 남는다
+      const later: { id: string; gps: Coords }[] = [];
+      const saved = createFromScan(scan.items, later).then((made) => void Object.assign(scan, made));
+      scanJobs.set(scan, { saved, filled: saved.then(() => findPlacesInOrder(later)) });
+      await saved;
+    }
     return HttpResponse.json({ ok: true });
   }),
 
@@ -722,7 +727,7 @@ export const handlers: RequestHandler[] = [
     const find = (v: (typeof db.visits)[number] | undefined, gps: Coords) => {
       if (!v || !useRealPlaces()) return;
       locating.push(v.id);
-      findPlaceLater(v, gps);
+      void findPlaceLater(v.id, gps);
     };
     located.forEach((gps, v) => find(v, gps));
     later.forEach(({ id, gps }) => find(db.visits.find((v) => v.id === id), gps));

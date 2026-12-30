@@ -65,7 +65,8 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
     if (!unmatched && hasVisitMark(visit.id)) consumeVisitMark(visit.id);
   }, [unmatched, visit.id]);
   const kept = unmatched && Boolean(visit.kept);
-  const auto = Boolean(visit.auto);
+  // 「자동으로 정함」 배지 · 상자는 식당이 있는 방문에만 — 정리로 만든 방문은 식당 미정이어도 auto 가 남아 있다 (sl-r1-01)
+  const auto = !unmatched && Boolean(visit.auto);
   const placeName = visit.placeName ?? t("common.unmatched.title");
   // 평가 · 이유는 누르는 즉시 바뀌고 한 번에 저장한다. 저장이 실패하면 둘 다 되돌린 뒤 토스트로 알린다 (6-7 ② · rv-r2-16 · design-rules 16-5)
   const serverSel: Sel = { rating: visit.rating ?? null, reasons: cleanReasons(visit.rating, visit.rating_reasons) };
@@ -197,7 +198,7 @@ export function Reader({ visit, history, init, onEdit, reload, signedIn = false 
 
       {/* 제목 묶음 — (자동 배지) · 이름 열 + 도장 열 · 평가. 도장은 이름 옆(25-1) */}
       <VStack gap="x2" paddingX="spacingX.globalGutter" style={{ paddingTop: "var(--seed-dimension-x5)" }}>
-        {!unmatched && auto ? (
+        {auto ? (
           <HStack gap="x2" align="center" wrap>
             <Badge variant="weak" tone="neutral" size="medium" className="nowrap" data-testid="auto-badge">
               {t(`${k}.auto-decided.auto-badge`)}

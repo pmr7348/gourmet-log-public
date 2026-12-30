@@ -8,7 +8,7 @@ import { contentHash } from "../lib/merge.ts";
 import { setRecentScope } from "../lib/recentWords.ts";
 import { fixtureClock, resetSeen, setNoticeClock } from "../lib/policy-notices.ts";
 import { refreshScreen } from "../lib/router.tsx";
-import { handlers } from "./handlers.ts";
+import { handlers, scanHooks } from "./handlers.ts";
 import { setFirstOpenFixture } from "../lib/firstOpen.ts";
 import { setPhotoLocationFake } from "../lib/photoGate.ts";
 import { scenarios } from "./scenarios.ts";
@@ -99,6 +99,7 @@ export async function startMocking() {
   }
   const { devState } = initStore();
   autoSyncHooks.onSent = () => refreshScreen(); // 자동 올리기가 올린 뒤 계정 상태(설정 요약 · 기록함 띠)를 다시 읽는다 (b3-04)
+  scanHooks.onFilled = () => refreshScreen(); // 정리에서 나간 뒤 채워진 식당이 지금 보는 화면에 보이게
   await worker.start({
     onUnhandledRequest: "bypass",
     quiet: true,
