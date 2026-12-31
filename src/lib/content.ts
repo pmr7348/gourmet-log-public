@@ -44,11 +44,14 @@ const QUOTED = /\u2018([^\u2019\n]{1,24})\u2019/g;
 const BRACKETED = /\u300C([^\u300D\n]{1,24})\u300D/g;
 /** 붙여 쓴 가운뎃점(카카오·Apple)은 줄머리에 홀로 서지 않게 앞뒤를 묶는다 */
 const MIDDOT = /(?<=[^\s])·(?=[^\s])/g;
+/** 「내보내기 · 사진 제외」(지우기 전 창의 링크)는 한 덩어리 — 좁은 창 · 큰 글씨에서 가운뎃점이 줄 끝 · 줄머리에 서지 않고 「먼저 기록」 뒤에서 넘어간다 (export-csv) */
+const EXPORT_TAIL = /내보내기 · 사진 제외/g;
 const bindPhrases = (text: string) =>
   text
     .replace(BIND_WORDS, (_whole, w: string) => w + "\u00A0")
     .replace(BIND_PAIRS, (whole: string) => whole.slice(0, -1) + "\u00A0")
     .replace(ARROW, "\u00A0→ ")
+    .replace(EXPORT_TAIL, (whole: string) => whole.replace(/ /g, "\u00A0"))
     .replace(QUOTED, (_whole: string, inner: string) => `\u2018${inner.replace(/ /g, "\u00A0")}\u2019`)
     .replace(/\u2019(?=[\uAC00-\uD7A3])/g, () => "\u2019\u2060")
     .replace(BRACKETED, (_whole: string, inner: string) => `\u300C${inner.replace(/ /g, "\u00A0")}\u300D`)
@@ -69,6 +72,16 @@ export function t(path: string, params?: Params): string {
     return path;
   }
   return fill(found, params);
+}
+
+/** 파일에 적는 글 — 줄바꿈 자리를 묶는 글자(NBSP · U+2060)를 넣지 않고 content.json 값 그대로 채운다 */
+export function tRaw(path: string, params?: Params): string {
+  const found = lookup(path);
+  if (found === undefined) {
+    if (import.meta.env.DEV) console.error(`[content] 없는 키: ${path}`);
+    return path;
+  }
+  return params ? found.replace(/\{(\w+)\}/g, (whole, k: string) => (k in params ? String(params[k]) : whole)) : found;
 }
 
 /** 키가 content.json 에 있을 때만 문구를 돌려준다 (아직 정해지지 않은 키 자리는 비워 둔다 — 문구를 지어 넣지 않는다) */

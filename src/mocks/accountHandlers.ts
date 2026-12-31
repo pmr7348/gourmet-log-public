@@ -3,8 +3,10 @@
 import { HttpResponse, http } from "msw";
 import type { RequestHandler } from "msw";
 import { AuthError } from "../lib/auth/index.ts";
+import { tRaw } from "../lib/content.ts";
 import { cleanReasons } from "../lib/reasons.ts";
-import { db, findPlace } from "./data/db.ts";
+import { buildCsv, localDate } from "../lib/recordsCsv.ts";
+import { db, findPlace, sourceOf } from "./data/db.ts";
 import { acc, accountStatus, completeLogin, deleteAccountNow, deletedRecords, dismissBand, doneInfo, eraseDeletedBundle, finishMigration, loginNext, logout, migrateErrorInfo, migrateInfo, migrateProgress, runMigration, skipMigration, startMigration, syncNow } from "./data/vault.ts";
 import { fakeServerHandlers } from "./fakeServer.ts";
 
@@ -20,10 +22,28 @@ const failure = (e: unknown) => {
 /** 증거 샷용 실패 스위치 — 픽스처 주소(?state=…&fx=…-fail)에서만 켜진다. 화면은 응답(503)만 보고 실패를 그린다 */
 export const failSwitch = (name: "delete-all" | "erase-deleted") => db.mode === "fixture" && new URLSearchParams(window.location.search).get("fx") === `${name}-fail`;
 
-/** 지워진 계정의 기록을 내보내기용 모양으로 (사진 없이) */
-export const exportBody = (scope: "deleted" | "visible") => {
+/** 내보내는 파일 — 지금 보이는 묶음(또는 지워진 계정의 기록) · 화면이 쓰는 값만 옮긴다(id · 위치 · 사진 같은 내부 값은 넘기지 않는다) */
+export const exportFile = (scope: "deleted" | "visible", today: Date) => {
   const list = scope === "deleted" ? deletedRecords() : db.visits;
-  return { visits: list.map((v) => ({ ...v, ratingReasons: cleanReasons(v.rating, v.ratingReasons), photo: undefined, place: findPlace(v.placeId)?.name ?? null })) };
+  const screen = "screens.visit-detail.default";
+  const visits = list.map((v) => {
+    const place = findPlace(v.placeId);
+    return {
+      at: v.at,
+      // 기록함 · 방문 상세가 날짜만 보이는 조건과 같다
+      timeUnknown: Boolean(v.timeUncertain) || sourceOf(v) === "unknown",
+      place: place?.name ?? null,
+      address: place?.address ?? null,
+      menus: v.lines,
+      total: v.total,
+      rating: v.rating ? tRaw(`${screen}.rating-${v.rating}`) : null,
+      reasons: cleanReasons(v.rating, v.ratingReasons).map((id) => tRaw(`${screen}.reason-${id}`)),
+    };
+  });
+  return {
+    name: tRaw(`common.csv.file-name${scope === "deleted" ? "-deleted" : ""}`, { date: localDate(today) }),
+    content: buildCsv(visits, (key, params) => tRaw(`common.csv.${key}`, params)),
+  };
 };
 
 export const accountHandlers: RequestHandler[] = [

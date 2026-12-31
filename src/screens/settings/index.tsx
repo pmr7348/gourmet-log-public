@@ -328,6 +328,7 @@ export function SettingsPage({ behindSheet = false }: { behindSheet?: boolean })
             safeTestId="logout-cancel"
             onSafe={() => setDlg(null)}
             actionLabel={t(eraseOn ? `${ks}.logout-erase-ok` : `${ks}.logout-ok`)}
+            widestActionLabel={t(`${ks}.logout-erase-ok`)}
             actionTestId="logout-ok"
             onAction={() => void logoutNow()}
           >

@@ -1,5 +1,10 @@
 # 회고 — 먹었지 (Refeat)
 
+## 회고 · export-csv (2026-12-31 G5)
+- 검수 4회차: 1 PASS(Minor 5) → 2 FAIL(창 떨림) → 3 FAIL(Critical · 연타로 지워짐) → 4 PASS. 2 · 3회차 문제는 모두 앞 회차 Minor 를 고치다 생겼다.
+- 창 안 누름으로 버튼 글이 바뀌면 배치를 긴 글로 처음부터 정한다. 연타 검사는 logout-erase.mjs 에 남겼다.
+- 구현이 19:24 에 끝났는데 코디네이터가 21:24 에야 알았다. 「자기 백그라운드 작업 대기」 알림이 오면 파일 · 게이트 기록으로 끝났는지 바로 확인한다.
+
 ## 에이전트 실행 기록
 | 에이전트 | 명령 · 모드 | 배정 | 끝 | 걸린 시간(분) | 결과 |
 |---|---|---|---|---|---|
@@ -924,3 +929,15 @@
 - 검수 2회 만에 통과(1회차 Major 1: 식당 미정 방문에 자동 선택 상자).
 - 화면 문구가 약속한 것(나가도 기록이 남음)을 실제로 나가고 닫아 보는 검사가 없어 놓쳤다. scan-leave.mjs 29칸으로 남겼다.
 - 실제 폰 · 실제 장소 검색 서버에서는 확인하지 않았다. 다음 앱 버전 때 확인한다.
+| ux-writer | 내보내기 CSV 문구 | 2026-12-30T22:26:17+09:00 | 2026-12-30T22:27:47+09:00 | 2 | content.json 키 추가 · 기존 값 변경 · lint-copy PASS |
+| prototype-builder | 내보내기 CSV 구현 · 캡처 | 2026-12-30T23:11:07+09:00 | 2026-12-30T23:32:42+09:00 | 22 | 게이트 4종 PASS · 캡처 508/508 |
+| ux-auditor | final export-csv 1회차 | 2026-12-30T23:32:42+09:00 | 2026-12-30T23:43:11+09:00 | 10 | check-audit-output PASS · check-review PASS · 새 Minor 5 |
+| ux-writer | export-csv Minor 문구 2곳 | 2026-12-30T23:43:11+09:00 | 2026-12-30T23:43:49+09:00 | 1 | lint-copy PASS |
+| prototype-builder | export-csv Minor 코드 4건 | 2026-12-30T23:43:11+09:00 | 2026-12-30T23:49:54+09:00 | 7 | lint-tokens PASS · lint-code-copy PASS · 캡처는 G3 뒤 |
+| prototype-builder | export-csv 전체 캡처 2 | 2026-12-31T00:11:01+09:00 | 2026-12-31T00:44:19+09:00 | 33 | 게이트 4종 PASS · 캡처 508/508(지도 타일로 3번 돌림) |
+| ux-auditor | final export-csv 2회차 | 2026-12-31T00:44:19+09:00 | 2026-12-31T01:01:25+09:00 | 17 | check-audit-output PASS · 검수 FAIL(Major 1 · 창 떨림) |
+| prototype-builder | export-csv 확인 창 떨림 수정 · 캡처 3 | 2026-12-31T01:01:25+09:00 | 2026-12-31T01:40:42+09:00 | 39 | 게이트 4종 PASS · 캡처 508/508 · dialog-steady 4284/4284 |
+| prototype-builder | export-csv 버튼 세로 쌓기 · 캡처 4 | 2026-12-31T01:41:00+09:00 | 2026-12-31T02:31:03+09:00 | 50 | 게이트 4종 PASS · 캡처 508/508 |
+| ux-auditor | final export-csv 3회차 | 2026-12-31T02:31:03+09:00 | 2026-12-31T02:43:42+09:00 | 13 | check-audit-output PASS · 검수 FAIL(Critical 1 · 라운드 상한) |
+| prototype-builder | export-csv 로그아웃 창 버튼 고정 · 캡처 5 | 2026-12-31T18:17:08+09:00 | 못 잼(build-log 마지막 수정 19:23:59 · 코디네이터가 21:24 에 발견) | 약 67 | 게이트 4종 PASS · 캡처 508/508 |
+| ux-auditor | final export-csv 4회차 | 2026-12-31T21:25:05+09:00 | 2026-12-31T21:46:26+09:00 | 21 | check-audit-output · check-review 결과는 아래 게이트 기록 · 검수 PASS(Minor 7) |

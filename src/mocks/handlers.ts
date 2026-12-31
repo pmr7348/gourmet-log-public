@@ -16,7 +16,7 @@ import { realCandidates, realPlaces } from "./realPlaces.ts";
 import { acc, deleteAllRecords, holdPhotoSync, noteNewPreRecord, releasePhotoHold } from "./data/vault.ts";
 import { AuthError } from "../lib/auth/index.ts";
 import { readResult } from "../lib/scanResult.ts";
-import { accountHandlers, exportBody, failSwitch } from "./accountHandlers.ts";
+import { accountHandlers, exportFile, failSwitch } from "./accountHandlers.ts";
 import type { ScanItem, VisitRec } from "./data/db.ts";
 
 // ── 응답 만드는 함수 (시나리오도 같이 쓴다) ─────────────────────────
@@ -338,6 +338,9 @@ async function createFromScan(items: ScanItem[], later: { id: string; gps: Coord
   let unmatched = 0;
   for (const [i, g] of groups.entries()) {
     const gps = g.find((x) => x.gps)?.gps;
+    // 일시는 촬영 시각을 아는 사진 가운데 가장 이른 것 — 하나도 없으면 파일 날짜를 두고 「시각 모름」(날짜만 · 19-11)
+    const timed = g.find((x) => x.takenAtKnown !== false);
+    const at = (timed ?? g[0]).takenAt;
     let placeId: string | null;
     if (real) {
       // 실제 기록 모드 — 데모 식당을 붙이지 않는다. 확실한 실제 식당은 저장한 뒤에 찾고, 그전까지는 식당 미정 방문
@@ -353,7 +356,7 @@ async function createFromScan(items: ScanItem[], later: { id: string; gps: Coord
     ids.push(id);
     if (real && gps) later.push({ id, gps });
     const kept = await keepPhotoFile(g.find((x) => x.photo)?.photo);
-    db.visits.unshift({ id, placeId, at: g[0].takenAt, photo: "photo" in kept ? kept.photo : undefined, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, timeSource: "photo", ...(real ? (gps ? { gps } : { noLocation: true }) : {}) });
+    db.visits.unshift({ id, placeId, at, photo: "photo" in kept ? kept.photo : undefined, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, ...(timed ? { timeSource: "photo" as const } : { timeSource: "unknown" as const, timeUncertain: true }), ...(real ? (gps ? { gps } : { noLocation: true }) : {}) });
   }
   touch();
   // 이번 정리로 만든 방문 id 와 그 가운데 식당 빈 방문 수 — 결과 화면의 썸네일 띠 · 확인 필요 줄이 이것으로 그려진다 (rv-q03)
@@ -746,10 +749,10 @@ export const handlers: RequestHandler[] = [
   // 내보내기는 지금 보이는 묶음 하나만 — scope=deleted 면 지워진 계정의 이 기기 기록만 (flows 세는 규칙)
   http.post("/api/export", async ({ request }) => {
     const body = (await request.json().catch(() => ({}))) as { scope?: "deleted" };
-    return HttpResponse.json({
-      ok: true,
-      file: db.mode === "fixture" ? null : { name: body.scope === "deleted" ? "gourmet-log-deleted-account.json" : "gourmet-log-export.json", content: JSON.stringify(exportBody(body.scope === "deleted" ? "deleted" : "visible"), null, 2) },
-    });
+    // 캡처 주소는 날짜를 고정하고 파일 없이 이름만
+    const fixture = db.mode === "fixture";
+    const file = exportFile(body.scope === "deleted" ? "deleted" : "visible", fixture ? new Date(2026, 11, 30) : new Date());
+    return HttpResponse.json({ ok: true, name: file.name, content: fixture ? null : file.content });
   }),
   // 기록 전체 삭제 — 지금 보이는 묶음 하나만. 로그인 중이면 서버 기록도(서버에 닿지 못하면 멈춘다)
   http.delete("/api/records", async () => {

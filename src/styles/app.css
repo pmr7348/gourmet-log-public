@@ -58,6 +58,13 @@ body {
   text-wrap: pretty;
 }
 
+/* 확인 창 속 「먼저 기록 내보내기」 링크 — 낱말 가운데서 꺾이지 않게 (export-csv) */
+.risk-action,
+.risk-warning [data-testid="export-before-logout"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* 한 낱말이 폭보다 긴 경우(이메일 · 주소)만 */
 .copy.copy--anywhere {
   overflow-wrap: anywhere;

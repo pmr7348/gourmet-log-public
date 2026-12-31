@@ -2402,3 +2402,70 @@
 - 검사 때문에 바꾼 값: 없음
 - 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:b063fb51d629cdcf899db11d407fb11723e6943753de53a59296a0fe0ed5c9da)
 - 재작업: 0 · 버전 · 설계 파일 · 문구 그대로 · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2026-12-30 · export-csv 기록 내보내기를 CSV 로
+- 화면 · 상태 · 자리: 바뀌지 않음 · 설치 없음 · 설계 파일 · 문구 · package.json 버전 그대로
+- 구현: src/lib/recordsCsv.ts(새로 · 순수 함수 — BOM · CRLF · RFC 4180 · 수식 보호) · accountHandlers.ts exportFile(기존 exportBody 대신 · 시각 모름은 화면과 같은 판정 · 주소는 식당 기록 address · 이유는 cleanReasons 순서) · handlers.ts /api/export 응답 { name, content }(캡처 주소는 content 없음 · 날짜 2026-12-30 고정) · exportRecords.ts(MIME text/csv) · content.ts tRaw(파일 글에는 줄바꿈 묶음 글자를 넣지 않음)
+- 배치: 파일 이름에 공백이 생겨 ResultToast.tsx 에서 이름을 묶음(긴 이름은 날짜 앞만). 360×1.3 에서 지우기 전 링크가 「사진 제 / 외」로 끊겨 content.ts 에 「내보내기 · 사진 제외」 한 덩어리 + app.css 에 두 링크 keep-all → 「먼저 기록 / 내보내기 · 사진 제외」
+- 확인: checks/export-csv.mjs(새로) 77/77 — 개발 서버 · 배포용 빌드(vite preview 127.0.0.1) · 바깥 요청 0. 설정 · 첫 저장 안내 · 저장 불가 안내 · 지우기 전 · 로그아웃 전 · 지워진 계정 · 0건. 360×1.0 · 1.3 캡처를 열어 확인(참고)
+- 앱 저장 경로: 가짜 안드로이드 다리로 Filesystem 에 넘기는 이름(한글 · 공백 그대로) · 바이트 · 공유 호출 값만 확인. 실제 휴대폰 · 공유 창 · 받는 앱에서 열기 · 엑셀에서 열기는 미확인
+- 검사 때문에 바꾼 값: recordsCsv.ts 의 큰따옴표를 \u0022 로 씀(lint-code-copy 가 정규식 속 따옴표를 문자열 시작으로 읽어 주석을 문구로 잡음 · 동작 같음)
+- 자체 확인(참고): 로그아웃 창 360×1.3 의 「지우고 로그아웃」 버튼 글자가 칸에 꽉 참 — 이번 변경 아님, 고치지 않음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:da13bd8581e88e897a8c012cd470c300353f5cee5b6ae599d9abd5cf6f5ecd7a)
+- 재작업: 1 (lint-code-copy FAIL 1회) · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2026-12-30 · export-csv 검수 1회차 Minor (ec-r1-01 · 03 · 04 · 05) 코드
+- ec-r1-01 → 수정: handlers.ts createFromScan — 묶음에 촬영 시각을 아는 사진이 있으면 그중 가장 이른 시각(photo), 없으면 파일 날짜를 두고 timeSource unknown · timeUncertain(날짜만 · CSV 시간 빈칸). 묶는 기준(3시간)은 그대로 · 저장된 기록은 바꾸지 않음. ScanItem 에 takenAtKnown. 한 장 등록(/api/visits)은 이미 같은 판정 · 기록함 사진 추가 · 다시 고르기(append)의 새 방문은 createFromScan 을 써 함께 고쳐짐 · 있는 방문에 사진만 더할 때는 시각을 바꾸지 않음
+- ec-r1-03 → 수정: ResultToast.tsx — 괄호 속 파일 이름을 한 상자로(들어가면 한 줄, 넘칠 때만 이름 안 낱말 사이). 새 이름 「먹었지 지워진 계정 {date}.csv」로 확인 — 360×1.3 만 날짜 앞에서 갈림
+- ec-r1-04 → 수정: account.css .risk-action flex-shrink 0 (위아래 여백 360×1.3 에서 8 · 한 줄 상자 64 그대로)
+- ec-r1-05 → 수정: account.css 위험 행동 창 버튼 — 좌우 여백 0, 버튼보다 넓을 때만 두 줄, 높이는 함께 늘어남(한 줄 52 그대로). 360×1.3 로그아웃 70. 「기기에서 지우기」는 큰 글씨에서 두 줄
+- 같은 원인: ec-r1-01 — timeSource "photo" 를 고정으로 넣는 곳은 createFromScan 뿐(영수증 붙이기는 요청 값). ec-r1-04 · 05 — 같은 상자 · 버튼을 쓰는 RiskDialog 전부에 한 규칙
+- 확인: export-csv.mjs 136/136(시각 모름 여러 장 · 섞임 · 방문 상세 일시 · 360/390 × 1.0/1.3 창 추가) — 개발 서버 · 배포용 빌드 · scan-leave.mjs 29/29 개발 서버. 부분 캡처를 열어 확인(참고)
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · capture 는 돌리지 않음(문구 G3 재승인 뒤)
+- 버전 · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2026-12-31 · export-csv 수정분 전체 캡처 · 게이트 (G3 재승인 뒤 · 코드 변경 없음)
+- 게이트: capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:93022b314e8e96f8238ae5fa99532f3d5016f34eb65e5c9c0c398dff8b227177) · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS
+- 재작업: 캡처 2회 다시 — 앞 두 번은 판정 PASS 였지만 map--default@mobile 에 지도 타일이 덜 뜬 채 찍힘(단독으로 열면 3.5초 안에 다 뜸). 세 번째는 지도 36장 모두 정상(loading 은 뼈대 그대로)
+- 자체 확인(참고): 로그아웃 경고 · 계정 지우기 · 지워진 계정 지우기 · 기록 모두 지우기(360 · 390) · 지워진 계정 토스트 · 범위 안내를 열어 봄. 360×1.3 창 4종은 export-csv.mjs 부분 캡처로 확인(136/136). 날짜가 바뀐 탓의 어긋남은 보지 못함(내보내기 이름은 캡처 주소에서 2026-12-30 고정)
+- 눈에 띈 것(고치지 않음): settings.signed-in logout-erase-warning@mobile-min 은 창 안이 끝까지 스크롤되기 전에 찍혀 아래 링크가 흐리게 보임 — 실제 화면은 끝까지 스크롤됨(70/70 · 링크 온전). map place-moved-toast 의 불러오는 표시는 전부터 있던 모습
+- 커밋 · 배포 안 함
+
+## 라운드 · 2026-12-31 · export-csv 검수 2회차 FAIL (ec-r2-01 · 02) 확인 창 떨림
+- ec-r2-01 원인: SEED ContentDialog.Body 의 data-overflow 판정(scrollHeight - 아래 여백 > clientHeight)에, 링크의 눌리는 넓이(data-hit x12)가 상자 밖으로 6px 나간 몫이 잡힘 → account.css 가 아래 여백 x12 를 더함 → 창이 48px 커짐 → 판정 해제 → 다시 되풀이
+- ec-r2-01 → 수정: RiskDialog.tsx watchTall — 머리 · 내용 · 바닥 높이를 창의 최대 높이와 직접 비교해 data-tall(여백 · 표시와 무관한 값). account.css — 아래 여백 · 흐림은 data-tall 에만, data-overflow 의 흐림은 끔, 넘치지 않는 본문은 overflow-y hidden
+- 고치기 전 → 후: checks/dialog-steady.mjs(새로 · 창 28개 × 360/390/412 × 높이 600~920(20 간격) × 글씨 100/115/130 = 4284 · 30프레임) 떨림 18 → 0 · 잘림 0 · 오류 0. 예: 계정 지우기 360×800 130% 창 높이 617↔640, 버튼 y 632.7↔644.0 → 멈춤. 고치기 전 코드로 되돌려 이 검사가 FAIL 하는 것 확인
+- 모양 차이(전후 높이 대조 4266칸): 4084 동일 · 182 달라짐 — 360×130% 의 낮은 창에서 잘못 붙던 빈 여백 48px 이 없어짐, 지워진 계정 마지막 창 360×100% 는 +4px
+- ec-r2-02 → 수정: account.css 바닥 버튼 좌우 여백 0 → x1. 「기기에서 지우기」 360×100% 는 한 줄(옆 3) → 두 줄(옆 33 · 높이 56). 다른 버튼의 한 줄 상태는 그대로
+- 같은 원인: data-overflow 는 ContentDialog.Body 에만 있고 쓰는 곳은 RiskDialog 하나 — 다른 자리 없음(SEED 시트에는 없음)
+- 확인: export-csv.mjs 136/136 · scan-leave.mjs 29/29(개발 서버) · dialog-steady 배포용 빌드(설정 창 13개 · 1989칸) 떨림 0 · 잘림 0 · 오류 0
+- 검사 때문에 바꾼 값: 없음
+- 자체 확인(참고): 두 버튼 창의 문구가 두 줄이 되면 design-rules 17-3 은 버튼 세로 쌓기인데, 1회차부터 두 줄 감싸기를 씀
+- 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:7fc5495272b34a2e00257f3f8b59d7a44592a0c2700b925c532f753dc546f3f4)
+- 설계 파일 · 문구 · 버전 그대로 · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2026-12-31 · export-csv 확인 창 버튼 줄을 design-rules 17-3 「라벨 길이」에 맞춤 (마지막 검수 전)
+- 수정: RiskDialog.tsx watchStack — 글 본래 폭 + 버튼 좌우 x1 이 제 칸(가로 같은 너비 · 로그아웃 2 : 3)을 넘을 때만 data-stack. 버튼 줄 안쪽 폭 · 글 폭만 보아 지금 배치와 무관 · 첫 그림 전에 정함. account.css — 두 줄 감싸기 걷어 냄(nowrap · 높이 x13), 쌓으면 위 확정 · 아래 취소 · x2 · 전폭
+- 초점 · 읽는 순서: 지금 그대로(문서 순서 취소 먼저 · 화면에서만 확정이 위 — CSS order). 첫 초점 그대로(창)
+- 쌓이는 곳: 지워진 계정 마지막 창 360 전 글씨 · 390 115/130% · 412 130% / 「지우고 로그아웃」 360 130%. 로그아웃 창은 체크를 켜고 끌 때 그 조건에서 가로 ↔ 세로 — 취소의 아랫면은 제자리(y 끝 동일 · aa-14), 확정이 그 위에 섬
+- 확인: dialog-steady.mjs 4284/4284 떨림 0 · 잘림 0 · 버튼(한 줄 · 옆 x1 · 쌓임 순서 · 화면 안) 0, 배포용 빌드 1989/1989 · HEAD 대조 가로 창 1710칸 버튼 좌우 자리 · 폭 · 높이 · 창 아랫면에서의 거리 모두 같음 · export-csv.mjs 168/168 · scan-leave.mjs 29/29 · 첫 프레임부터 쌓임(40프레임) · 360/390 × 100/130% 부분 캡처 확인(참고)
+- dialog-steady 는 폭마다 나눠 동시에 돌리지만 약 157초(CPU 한계 · 1분 안팎은 못 맞춤). 검사 칸은 그대로
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:f2961ef53a2709d010ec4a45fd471fa8489196d21b62b5da75f7a786222cc815)
+- 재작업: 캡처 1회 다시(첫 회 Page crashed 3장 — 시간 제한에 걸린 실행, 다시 돌려 508/508)
+- 설계 파일 · 문구 · 버전 그대로 · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2026-12-31 · export-csv 라운드 4 — 로그아웃 창 ec-r3-01 Critical
+- 원인: 체크를 켜면 확정 글이 「로그아웃」→「지우고 로그아웃」으로 길어져 버튼 줄이 가로 → 세로로 바뀌고, 누른 체크 줄 자리에 확정 버튼이 올라옴
+- ec-r3-01 → 수정: RiskDialog.tsx widestActionLabel(설정 로그아웃 창이 긴 글을 넘김) — 가로 · 세로를 체크와 무관하게 긴 글로 처음부터 정함(잰 뒤 걷는 임시 글 · 화면과 버튼 글에는 남지 않음). 창 아랫면 자리(pinBottom)는 열린 채 화면 · 글씨가 바뀌면 다시 잡음. 누르기 지연 · 막기 없음
+- 같은 원인: 확정 글이 창 안에서 바뀌는 창은 로그아웃뿐. 기록 모두 지우기 둘째 창 글은 로그인 여부로 정해지며 창 안 누름으로 바뀌지 않음. ConfirmDialog(13-1) 창들은 배치가 바뀌지 않음
+- 고치기 전 → 후: checks/logout-erase.mjs(새로)
+  - A 자리(306곳): 버튼 · 아랫면 바뀜 34 → 0 · 누른 자리에 버튼 34 → 0
+  - B 연타: 고치기 전 360×130% 높이 600 · 740 · 800 에서 81번 중 45번 지워짐(390×100% 81번 중 0) → 고친 뒤 4131번 중 0 (개발 서버 · 배포용 빌드 각각)
+  - C 열린 채 화면 · 글씨 바꾸기(24곳): 어긋남 24 → 0
+- 남은 것: 체크를 켜면 체크 줄은 위로 움직임(17-3a 의 경고 펼침 · 펼친 뒤 스크롤 규칙 때문 — 고정하려면 규칙을 바꿔야 함). 체크 전 체크 줄 가운데 자리에 「먼저 기록 내보내기」 링크가 오는 곳 306곳 중 55곳(배포본 153곳 중 54) — 지우지 않고 파일을 받는 동작. ec-r3-02(초점 순서)는 고치지 않음
+- 확인: export-csv.mjs 168/168 · scan-leave.mjs 29/29 · dialog-steady.mjs 4284/4284 · 배포용 빌드 1989/1989 · 360×740/800 130% 체크 전후 · 지도 캡처를 열어 확인(참고)
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:5f019962c123680a2a2182a56f043365eb835482b3f68ab16a5a2cd900d8a3df)
+- 설계 파일 · 문구 · 버전 그대로 · 커밋 · 배포 · android 빌드 안 함

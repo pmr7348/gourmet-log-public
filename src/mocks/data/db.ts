@@ -71,7 +71,7 @@ const DEMO_KEY = "gl.demo.v1";
 const DEMO_MARK = "gl.demo.active";
 
 type Persisted = { visits: VisitRec[]; nextId: number; edited?: boolean };
-export type ScanItem = { takenAt: string; photo?: string; gps?: { lat: number; lng: number } };
+export type ScanItem = { takenAt: string; /** 사진 속 촬영 시각을 읽었는가 — 거짓이면 takenAt 은 파일 날짜다 */ takenAtKnown?: boolean; photo?: string; gps?: { lat: number; lng: number } };
 type Scan = { started: boolean; percent: number; items: ScanItem[]; created: boolean; photos: number; visits: number; places: number; firstSaved: boolean; ids: string[]; needsCheck: number };
 const freshScan = (): Scan => ({ started: false, percent: 0, items: [], created: false, photos: 0, visits: 0, places: 0, firstSaved: false, ids: [], needsCheck: 0 });
 

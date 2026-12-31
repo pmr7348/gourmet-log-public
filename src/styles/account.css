@@ -111,13 +111,43 @@
 .seed-content-dialog__content.risk-dialog--erase .seed-content-dialog__body {
   padding-bottom: var(--seed-dimension-x2);
 }
-/* Body 가 넘쳐 스크롤될 때 SEED 가 아래 x12 를 흐리게 가린다 — 끝까지 내렸을 때 마지막 줄이 그 흐림 밖에 서도록 같은 높이의 아래 여백을 둔다 (aa-03) */
+/* 창 내용이 창 최대 높이보다 길 때만 아래를 x12 만큼 흐리게 가리고, 끝까지 내렸을 때 마지막 줄이 흐림 밖에 서도록 같은 높이의 아래 여백을 둔다 (aa-03).
+   SEED 의 data-overflow 는 지금 높이로 판정해, 그것으로 여백을 주면 창이 커졌다 줄었다를 되풀이한다(ec-r2-01) — 그래서 흐림 · 여백은 창 크기와 무관하게 잰 data-tall 로만 건다 (RiskDialog) */
 .seed-content-dialog__content.risk-dialog .seed-content-dialog__body[data-overflow] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+/* 내용이 다 들어가는 창은 스크롤하지 않는다 — 링크의 눌림 영역이 상자 밖으로 몇 px 나와 생기던 헛스크롤(위 1px 선 · 스크롤바)을 막는다 */
+.seed-content-dialog__content.risk-dialog .seed-content-dialog__body:not([data-tall]) {
+  overflow-y: hidden;
+}
+.seed-content-dialog__content.risk-dialog .seed-content-dialog__body[data-tall] {
   padding-bottom: var(--seed-dimension-x12);
+  -webkit-mask-image: linear-gradient(to top, transparent 0, var(--seed-color-palette-static-black) var(--seed-dimension-x12));
+  mask-image: linear-gradient(to top, transparent 0, var(--seed-color-palette-static-black) var(--seed-dimension-x12));
 }
 .seed-content-dialog__content.risk-dialog .seed-content-dialog__footer {
   padding-inline: var(--seed-dimension-x5);
   padding-top: var(--seed-dimension-x4);
+}
+/* 두 버튼 — 가로 두 칸(로그아웃 창만 2 : 3). 글이 한 줄로 안 들어가면 RiskDialog 가 data-stack 을 붙여 세로로 쌓는다: 위 확정 · 아래 취소 · 둘 다 전폭 (17-3 라벨 길이).
+   좌우 여백은 x1 — 가운데 정렬이라 들어가는 글의 자리는 SEED 기본과 같다 */
+.seed-content-dialog__content.risk-dialog .risk-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.seed-content-dialog__content.risk-dialog .risk-buttons[data-weighted] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.seed-content-dialog__content.risk-dialog .risk-buttons[data-stack] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.seed-content-dialog__content.risk-dialog .risk-buttons[data-stack] .risk-dialog__action {
+  order: -1;
+}
+.seed-content-dialog__content.risk-dialog .seed-content-dialog__footer .seed-action-button {
+  padding-inline: var(--seed-dimension-x1);
+  white-space: nowrap;
 }
 /* 로그아웃 창 — 경고가 펼쳐져도 버튼 줄이 제자리에 있게 창 아랫면을 펼친 뒤의 자리에 고정한다 (아래 여백은 RiskDialog 가 잰 값을 margin-bottom 으로 건다 · aa-14) */
 .seed-content-dialog__content.risk-dialog--erase {
@@ -151,6 +181,8 @@
   margin-top: var(--seed-dimension-x3);
 }
 .seed-callout__root.risk-action {
+  /* 창 내용이 넘쳐도 상자가 글보다 작게 줄지 않는다 — 넘친 만큼은 Body 가 스크롤한다 (ec-r1-04) */
+  flex-shrink: 0;
   margin-top: var(--seed-dimension-x3);
   border-radius: var(--seed-radius-r3);
   padding: var(--seed-dimension-x2) var(--seed-dimension-x4);

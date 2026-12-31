@@ -43,7 +43,7 @@ function syncBar() {
 }
 
 type ToastOpts = {
-  message: string;
+  message: ReactNode;
   /** 되돌리기 — 있으면 오른쪽 끝 「되돌리기」 버튼과 6초, 없으면 4초 */
   undo?: () => void | Promise<void>;
   /** (옛 표시 — 이제 실제 바 높이를 재서 정한다) */
@@ -260,12 +260,24 @@ function Region() {
   );
 }
 
+/** 괄호 속 파일 이름은 한 상자 — 남은 자리에 안 들어가면 통째로 다음 줄로 넘어가고, 한 줄보다 길 때만 이름 안의 낱말 사이에서 갈린다 */
+function keepFileTogether(message: string) {
+  const at = message.lastIndexOf("(");
+  if (at < 0) return message;
+  return (
+    <>
+      {message.slice(0, at)}
+      <span style={{ display: "inline-block" }}>{message.slice(at)}</span>
+    </>
+  );
+}
+
 /** 모든 「기록 내보내기」 링크가 하는 한 가지 일 — 그 자리에서 바로 내려받고 성공 · 실패 토스트 한 종류씩 (13-4b) */
 export async function exportWithToast(scope?: "deleted"): Promise<boolean> {
   try {
     const name = await exportRecords(scope);
     if (name === null) return false; // 앱 공유 창을 닫기만 함 — 조용히
-    showResultToast({ message: t("common.toast.exported", { file: name.replace(/-/g, "-\u2060") }), testId: "export-toast", layer: "dialog", pretty: true });
+    showResultToast({ message: keepFileTogether(t("common.toast.exported", { file: name.replace(/-/g, "-\u2060") })), testId: "export-toast", layer: "dialog", pretty: true });
     return true;
   } catch {
     showResultToast({ message: t("common.toast.export-failed"), testId: "export-failed-toast", timeout: 6000, layer: "dialog" });

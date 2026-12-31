@@ -1,10 +1,10 @@
 {
-  "round": 2,
-  "track": "scan-leave",
-  "roundNote": "sl-r1-01 을 고친 Reader.tsx 한 곳만 다시 봄. 방문 상세 캡처 110장(모든 상태 · 겹침 화면, 두 크기)과 scan · 기록함 · 지도 표본 16장을 열고, 배포용 빌드에서 직접 조작함. 나머지는 1회차 판정(history/review-scan-leave-1.json)을 이어받음.",
-  "reviewedAt": "2026-12-30",
-  "captureHash": "sha256:b063fb51d629cdcf899db11d407fb11723e6943753de53a59296a0fe0ed5c9da",
-  "currentHash": "sha256:b063fb51d629cdcf899db11d407fb11723e6943753de53a59296a0fe0ed5c9da",
+  "round": 4,
+  "track": "export-csv",
+  "roundNote": "사용자가 허락한 추가 라운드. 로그아웃 창(ec-r3-01 수정)만 다시 봄. 설정 캡처 4장을 열고 개발 서버에서 직접 누르고 자리를 비교함. 나머지는 3회차 판정(history/review-export-csv-3.json)을 이어받음.",
+  "reviewedAt": "2026-12-31",
+  "captureHash": "sha256:5f019962c123680a2a2182a56f043365eb835482b3f68ab16a5a2cd900d8a3df",
+  "currentHash": "sha256:5f019962c123680a2a2182a56f043365eb835482b3f68ab16a5a2cd900d8a3df",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -276,9 +276,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "요약 상자 두 개",
-          "observation": "주제 제목 → 날짜 → 항목 → 끝 안내 순서가 또렷하고 제목으로 두 건이 갈린다"
+          "at": "settings.signed-in.logout-confirm",
+          "where": "쌓인 버튼 (360 · 글씨 1.3배)",
+          "observation": "짧은 「로그아웃」도 가운데 정렬 · 전폭으로 취소와 폭이 맞고, 주 버튼이 또렷하다"
         }
       ]
     },
@@ -286,14 +286,14 @@
       "score": 5,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "끝 안내 (1.3배)",
-          "observation": "「바뀌기 전」이 한 줄에 묶인다"
+          "at": "settings.account-deleted.export-deleted-toast",
+          "where": "토스트",
+          "observation": "파일 이름이 괄호부터 한 줄에 선다"
         },
         {
-          "at": "policy-document.default",
-          "where": "7절 넷째 항목",
-          "observation": "「사진 접근 권한:」으로 시작해 찾기 쉽다"
+          "at": "settings.signed-in.logout-erase-warning",
+          "where": "확정 버튼",
+          "observation": "360 큰 글씨에서 두 줄로 서고 잘리지 않는다"
         }
       ]
     },
@@ -301,24 +301,19 @@
       "score": 5,
       "evidence": [
         {
-          "at": "policy-document.notice",
-          "where": "요약 상자 두 개",
-          "observation": "상자 위 · 사이 · 아래 간격이 1회차와 같고 360×800 첫 화면에 두 상자와 목차까지 든다"
+          "at": "settings.account-deleted.erase-deleted-final",
+          "where": "두 버튼",
+          "observation": "360 에서 세로로 쌓여 글자 좌우가 넉넉하다"
         }
       ]
     },
     "consistency": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "onboarding.page-2",
-          "where": "두 열 머리글 (338×734 · 1.3배)",
-          "observation": "글 아랫선과 먹선이 두 열에서 나란하다"
-        },
-        {
-          "at": "policy-document.notice",
-          "where": "요약 상자",
-          "observation": "면 · 모서리 · 시작선 · 글자 크기가 서로 같다"
+          "at": "settings.account-deleted.erase-deleted-final",
+          "where": "두 버튼",
+          "observation": "보이는 순서와 초점 순서가 다르다(ec-r3-02)"
         }
       ]
     },
@@ -326,34 +321,19 @@
       "score": 4,
       "evidence": [
         {
-          "at": "home.default",
-          "where": "방문을 열었다 뒤로",
-          "observation": "떠난 자리에서 바로 서고 맨 위가 비치지 않는다. 손가락 · 휠로 움직이면 끌려가지 않는다"
+          "at": "settings.signed-in.logout-erase-warning",
+          "where": "체크 줄 · 확정 버튼",
+          "observation": "같은 자리를 연달아 눌러도 기록과 사진이 남는다"
         },
         {
-          "at": "visit-detail.default",
-          "where": "영수증 붙인 뒤",
-          "observation": "떠난 자리에서 새 메뉴 표와 합계가 토스트 위에 모두 보인다"
+          "at": "settings.signed-in.logout-erase-warning",
+          "where": "체크 줄 자리",
+          "observation": "연달아 누르면 파일이 받아질 수 있다(ec-r4-01)"
         },
         {
-          "at": "settings.default",
-          "where": "로그인 시트에서 약관을 다녀온 뒤",
-          "observation": "설정 자리를 잃는다 (sr-r1-01 Minor)"
-        },
-        {
-          "at": "scan.loading",
-          "where": "「기록함으로」",
-          "observation": "나가거나 닫아도 방문과 사진이 모두 남아 leave-note 와 실제가 맞는다"
-        },
-        {
-          "at": "visit-detail.unmatched",
-          "where": "제목 아래",
-          "observation": "식당 미정 방문에 「정했어요」 상자가 없고 「식당 정하기」 하나로 모인다"
-        },
-        {
-          "at": "visit-detail.auto-decided",
-          "where": "평가 아래 안내 상자",
-          "observation": "식당이 있는 자동 결정 방문에는 배지와 상자가 그대로 있다"
+          "at": "settings.signed-in.logout-confirm",
+          "where": "본문 아래 끝",
+          "observation": "낮은 화면 큰 글씨에서 체크 줄이 처음엔 안 보인다(ec-r4-02)"
         }
       ]
     },
@@ -361,9 +341,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "policy-document.default",
-          "where": "7절 넷째 항목",
-          "observation": "묻는 때 · 이유 안내 · 만료 뒤 동작 · 끄는 곳이 앱 코드와 맞는다"
+          "at": "settings.account-deleted",
+          "where": "상자 설명 · 파일 이름",
+          "observation": "무엇을 따로 받는지와 사진이 빠진다는 점이 분명하다"
         }
       ]
     }
@@ -7977,6 +7957,198 @@
       "owner": "prototype-builder",
       "status": "open",
       "deferred": "다음 업데이트로 넘길 수 있음 (Minor · 이번 변경과 무관)"
+    },
+    {
+      "id": "ec-r1-01",
+      "newInRound": "export-csv-1",
+      "at": "visit-detail.unmatched",
+      "where": "제목 아래 일시 줄 · 내보낸 파일의 시간 칸",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "prd"
+      ],
+      "observation": "촬영 시각이 없는 사진을 두 장 이상 골라 정리하면 방문 상세에 시 · 분이 보이고 파일의 시간 칸에도 같은 값이 나온다. 이 값은 촬영 시각이 아니라 파일 날짜다. 화면과 파일은 서로 같아 내보내기의 어긋남은 아니다. 다만 design-rules 19-11 · flows F2 는 이런 방문을 날짜만 보이라고 정했다. 원인은 handlers.ts createFromScan 이 사진의 takenAtKnown 을 보지 않고 timeSource 를 늘 photo 로 저장하는 것이다. 이번 변경 전부터 있던 문제이고, 같은 종류의 앞 지적(pl-06)과 같이 Minor. 확인: 촬영 시각 없는 그림 두 장 → 화면 「12월 30일 수요일 23:35」 · 파일 「2026-12-30,23:35」",
+      "suggestion": "묶음의 대표 사진이 takenAtKnown 거짓이면 timeSource 를 unknown 으로 저장한다. 그러면 화면은 날짜만, 파일의 시간 칸은 빈칸이 된다. export-csv.mjs 의 첫 저장 칸에 시간 칸 확인을 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "preexisting": true,
+      "resolvedIn": "export-csv-2",
+      "resolution": "촬영 시각을 모르는 사진만 있는 방문은 화면은 날짜만, 파일은 시간 빈칸으로 나온다(직접 두 장으로 확인). 섞인 묶음은 아는 시각 중 가장 이른 것을 쓴다. 파일 날짜는 내려받은 때일 수 있으므로 실제 촬영 시각을 쓰는 편이 이용자에게 맞다. 코드는 새 방문을 넣기만 하고 저장된 기록은 고치지 않는다. 그래서 전에 잘못 저장된 시각은 그대로 남는다"
+    },
+    {
+      "id": "ec-r1-02",
+      "newInRound": "export-csv-1",
+      "at": "settings.account-deleted",
+      "where": "지워진 계정 상자의 설명과 「지워진 계정의 기록 n건 내보내기」 버튼",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙8",
+        "usability:일관성"
+      ],
+      "observation": "바로 아래 「기록 내보내기」는 「사진은 파일에 담기지 않아요」라고 말하는데, 이 버튼에는 사진이 빠진다는 말이 없다. 여기 사진은 이 기기에만 남은 마지막 것이라 더 필요하다. 지우기 전 창의 링크는 「사진 제외」라고 말해 지우기 직전에는 알 수 있다",
+      "suggestion": "export-deleted-scope-note 에 사진이 담기지 않는다는 말을 더한다.",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedIn": "export-csv-2",
+      "resolution": "「‘기록 내보내기’와 따로 받아요. 사진은 파일에 담기지 않아요」로 바뀌어 두 내보내기의 구분과 사진 제외가 모두 분명하다"
+    },
+    {
+      "id": "ec-r1-03",
+      "newInRound": "export-csv-1",
+      "at": "settings.account-deleted.export-deleted-toast",
+      "where": "토스트 두 줄 (mobile · mobile-min)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "긴 파일 이름이 괄호 안에서 갈린다. 390 은 「(먹었지 지워진 계정 / 기록 2026-12-30.csv)」, 360 은 「(먹었지 지워진 / 계정 기록 …)」. 짧은 이름 토스트는 괄호 앞에서 넘어가 이름이 한 줄에 선다. 글자는 모두 보이고 날짜는 갈리지 않는다",
+      "suggestion": "괄호 앞에서 먼저 줄을 바꾸고, 그래도 넘칠 때만 이름 안에서 넘어가게 한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "export-csv-2",
+      "resolution": "괄호부터 새 줄에 서고 이름이 한 줄에 선다. 360 큰 글씨에서만 날짜 앞에서 갈리고 날짜는 온전하다. 새 이름 「먹었지 지워진 계정 (날짜).csv」도 일반 파일과 구분된다"
+    },
+    {
+      "id": "ec-r1-04",
+      "newInRound": "export-csv-1",
+      "at": "settings.signed-in.delete-account-confirm",
+      "where": "「먼저 기록 / 내보내기 · 사진 제외」 상자 (mobile-min · 글씨 1.3배)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:B"
+      ],
+      "observation": "창을 열어 스크롤하기 전에는 두 줄 링크의 윗줄과 아랫줄이 상자 위아래 끝에 거의 닿는다. 같은 창을 끝까지 내리면 여백이 돌아오고, 기록 모두 지우기 창에는 여백이 있다. 창 내용이 넘칠 때 상자가 글보다 작게 줄어드는 것이 원인이다. 문구가 길어져 두 줄이 되면서 드러났다. 누르기와 읽기에는 지장이 없다",
+      "suggestion": "창 안의 .risk-action 상자가 줄어들지 않게 한다(flex-shrink 0).",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "export-csv-2",
+      "resolution": "상자가 더는 줄지 않아 두 줄 링크 위아래 여백이 유지된다. 같은 창이 떨리는 문제는 ec-r2-01 로 따로 연다"
+    },
+    {
+      "id": "ec-r1-05",
+      "newInRound": "export-csv-1",
+      "at": "settings.signed-in.logout-erase-warning",
+      "where": "「지우고 로그아웃」 버튼 (mobile-min · 글씨 1.3배)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "버튼 글자가 버튼보다 조금 넓어 첫 글자와 끝 글자가 좌우 끝에서 살짝 잘린다. 뜻은 읽히고 390 큰 글씨와 360 기본 글씨에서는 들어간다. 같은 꼴로 지워진 계정의 「기기에서 지우기」는 360 기본 글씨에서도 버튼 좌우가 거의 꽉 찬다. 이번 변경으로 생긴 문제는 아니다",
+      "suggestion": "큰 글씨에서는 버튼을 위아래로 쌓거나 버튼 좌우 여백을 줄인다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "preexisting": true,
+      "resolvedIn": "export-csv-2",
+      "resolution": "360 큰 글씨에서 「지우고 / 로그아웃」 두 줄로 서고 취소 버튼도 같은 높이로 맞는다. 한 줄 버튼은 크기가 고치기 전과 같다. 「기기에서 지우기」의 좁은 여백은 ec-r2-02 로 따로 연다"
+    },
+    {
+      "id": "ec-r2-01",
+      "newInRound": "export-csv-2",
+      "at": "settings.signed-in.delete-account-confirm",
+      "where": "창 전체 (mobile-min · 글씨 1.3배) — 「계정 지우기」 첫 창, 로그인 「기록 모두 지우기」 자세히 펼침, 지워진 계정 지우기 자세히 펼침",
+      "dimension": "usability",
+      "severity": "Major",
+      "tags": [
+        "usability:정확성",
+        "pyramid-2"
+      ],
+      "observation": "창이 멈추지 않고 화면 프레임마다 위아래로 떨린다. 창 높이가 두 값 사이를 끝없이 오간다. 되돌릴 수 없는 지우기를 정하는 창이라 고장으로 보이고, 버튼 글과 안내를 읽기 어렵다. 터치 한 번으로 다음 창에 가지기는 했다. 원인: 링크가 두 줄이 되며 내용이 넘침 경계에 걸렸다. 넘치면 account.css 의 [data-overflow] 아래 여백이 더해져 창이 커지고, 커지면 넘침이 풀려 여백이 빠지고, 다시 넘친다. 링크를 옛 한 줄 문구로 바꾸면 세 창 모두 멈추므로 이번 묶음에서 생겼다. 2회차 스타일을 빼도 떨려 1회차 코드에도 있었고, 1회차 검수가 놓쳤다. 멈춘 캡처 · 부분 캡처로는 보이지 않는다. 360×800 글씨 1.0 · 1.15 와 360×740 · 390×844 · 412×915 글씨 1.0 · 1.3 에서는 떨리는 창이 없었다",
+      "suggestion": "넘침 여부에 따라 창 높이가 바뀌지 않게 한다. 예: 아래 흐림 여백을 창 높이 계산과 무관하게 두거나, 넘침을 여백을 뺀 내용 높이로 판정한다. 경계 높이는 기기마다 달라서 문구 길이나 상자 크기 조정으로 피하지 않는다. export-csv.mjs 에 창을 연 뒤 버튼 자리가 연속 프레임에서 그대로인지 보는 칸을 모든 확인 창 · 여러 화면 높이로 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "export-csv-3",
+      "resolution": "떨림이 없어졌다. 2회차 조건(360×800 · 1.3배) 세 창과 임의로 고른 일곱 크기 · 글씨(1.0~2.0배)에서 창을 열고, 자세히 펼침 · 접기, 글씨 · 화면 크기 변경, 처리 중까지 1048번 재어 움직임 · 잘림 · 스크롤 막힘이 0이었다"
+    },
+    {
+      "id": "ec-r2-02",
+      "newInRound": "export-csv-2",
+      "at": "settings.account-deleted.erase-deleted-final",
+      "where": "「기기에서 지우기」 버튼 (mobile-min · 기본 글씨)",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "글자가 잘리지는 않지만 버튼 좌우 끝에 거의 닿는다. 1회차 ec-r1-05 에 함께 적은 부분이고 고치기 전과 같은 모습이다",
+      "suggestion": "좌우에 작은 여백을 남겨 그보다 좁으면 두 줄로 넘기거나, 이 창도 로그아웃 창처럼 확정 버튼 칸을 넓힌다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "preexisting": true,
+      "resolvedIn": "export-csv-3",
+      "resolution": "안 들어가면 확정 위 · 취소 아래로 전폭으로 쌓여 규칙 17-3 과 맞는다. 390 기본 글씨처럼 들어가는 창은 가로 한 줄 그대로다"
+    },
+    {
+      "id": "ec-r3-01",
+      "newInRound": "export-csv-3",
+      "at": "settings.signed-in.logout-erase-warning",
+      "where": "로그아웃 창의 「이 기기에서 기록도 지우기」 체크 줄과 「지우고 로그아웃」 버튼 (mobile-min · 글씨 1.3배)",
+      "dimension": "usability",
+      "severity": "Critical",
+      "tags": [
+        "usability:오류회복성",
+        "law:피츠",
+        "pyramid-2"
+      ],
+      "observation": "체크를 켜면 버튼 줄이 가로에서 세로로 바뀌며, 방금 누른 체크 줄의 아랫부분 자리에 「지우고 로그아웃」이 곧바로 올라온다. 같은 자리를 한 번 더 누르면(두 번 누름, 또는 마음을 바꿔 체크를 끄려는 누름) 더 묻지 않고 로그아웃되고 이 기기의 계정 기록이 지워진다. 가짜 계정으로 직접 해 보니 360×800 은 체크 줄 아래쪽, 360×740 은 체크 줄 한가운데를 눌렀을 때 두 번째 누름이 0.15초 · 0.35초 · 0.7초 뒤인 경우 모두 지워졌다. 사진은 이 기기에만 있어 다시 로그인해도 돌아오지 않고, 올리지 못한 기록도 사라진다. 360×800 기본 글씨와 390×844 1.3배에서는 지워지지 않았다. 취소가 있던 자리에 위험 버튼이 오지는 않는다. 가로 ↔ 세로 전환을 넣은 이번 수정에서 생겼다",
+      "suggestion": "로그아웃 창은 두 라벨 중 긴 「지우고 로그아웃」으로 배치를 처음부터 정해 체크를 켜고 꺼도 가로 · 세로가 바뀌지 않게 한다. 검사에 「체크를 켠 뒤의 확정 버튼 자리가 누르기 전 체크 줄 자리와 겹치지 않는다」와 「같은 자리를 연달아 눌러도 기록이 남는다」를 여러 높이로 더한다.",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedIn": "export-csv-4",
+      "resolution": "긴 라벨 기준으로 처음부터 배치를 정해, 체크를 켜고 꺼도 버튼이 움직이지 않는다. 실제로 저장한 사진과 기록을 두고 체크 줄의 왼쪽 · 가운데 · 오른쪽을 0.15 · 0.35 · 0.7초 간격으로 두 번 · 네 번 누름(켜는 쪽 · 끄는 쪽 · 열린 채 화면 · 글씨 변경 포함, 아홉 크기 594번) → 기록 · 사진 · 로그인을 잃은 경우 0. 자리 비교 240곳에서 버튼 움직임 0 · 체크 줄 자리와 겹침 0. 긴 라벨 기준을 일부러 빼면 360 폭 1.3배 10곳 모두 다시 겹쳐, 비교 방법이 문제를 잡는 것도 확인했다"
+    },
+    {
+      "id": "ec-r3-02",
+      "newInRound": "export-csv-3",
+      "at": "settings.account-deleted.erase-deleted-final",
+      "where": "세로로 쌓인 두 버튼",
+      "dimension": "consistency",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성"
+      ],
+      "observation": "화면은 확정이 위, 취소가 아래인데 키보드 초점과 읽는 순서는 취소가 먼저다. 초점이 아래로 갔다가 위로 올라간다. 버튼이 둘뿐이고 이름이 분명하며 안전한 취소에 먼저 닿으므로 잘못 지울 위험을 키우지 않아 Minor",
+      "suggestion": "지금대로 두어도 된다. 맞춘다면 쌓을 때 문서 순서도 함께 바꾼다.",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "ec-r4-01",
+      "newInRound": "export-csv-4",
+      "at": "settings.signed-in.logout-erase-warning",
+      "where": "체크 줄 「이 기기에서 기록도 지우기」와 경고 속 「먼저 기록 내보내기」 링크 (두 크기 · 기본 글씨 포함)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성",
+        "law:피츠"
+      ],
+      "observation": "체크를 켜면 경고가 펼쳐지고 끝까지 스크롤되어 방금 누른 체크 줄이 위로 올라간다. 그 자리에 내보내기 링크가 오는 경우가 많다. 연달아 누르거나 바로 끄려고 같은 자리를 다시 누르면 체크는 켜진 채 파일이 받아진다. 594번 중 247번이었고 360×800 기본 글씨에서도 나온다(체크 줄을 가운데로 스크롤해 누른 시험이라 실제 빈도와는 다를 수 있음). 지우는 동작이 아니고 토스트로 알 수 있으며 체크와 빨간 버튼도 그대로 보여 Minor. 이번 수정이 만든 것이 아니라 17-3a 의 펼침 · 스크롤 규칙에서 온다",
+      "suggestion": "경고를 펼쳐도 체크 줄이 창 위쪽에 남도록 스크롤 규칙(17-3a)을 바꾸거나, 링크를 체크 줄 자리와 겹치지 않는 곳에 둔다.",
+      "owner": "rules-builder",
+      "status": "open",
+      "preexisting": true
+    },
+    {
+      "id": "ec-r4-02",
+      "newInRound": "export-csv-4",
+      "at": "settings.signed-in.logout-confirm",
+      "where": "창 본문 아래 끝 (360×740 · 글씨 1.3배)",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:이해가능성",
+        "ui-detail:F"
+      ],
+      "observation": "버튼 두 줄이 처음부터 서면서 본문 자리가 줄어, 창을 열었을 때 체크 줄이 보이지 않는다. 360×800 1.3배에서는 첫 줄이 흐리게 걸쳐 보인다. 아래 흐림이 더 있음을 알리고 스크롤하면 나온다. 안 보여도 기본 로그아웃은 기록을 지우지 않아 해가 없다",
+      "suggestion": "낮은 화면에서 본문 글을 줄이거나 체크 줄 일부가 걸쳐 보이게 한다. 급하지 않다.",
+      "owner": "rules-builder",
+      "status": "open"
     }
   ],
   "summary": {
@@ -10777,10 +10949,104 @@
         "map.default.place-moved-toast"
       ],
       "checks": "scan-leave.mjs 배포용 빌드 29/29 PASS · first-run.mjs 개발 서버 모두 PASS(64칸) · scroll-top.mjs 이름에 「상세」가 든 64칸: 4378 배포용 빌드에서 56 PASS, 지도 핀 8칸은 카카오 지도가 5279 에서만 떠서 실패 → 5279 배포용 빌드에서 8/8 PASS. 고정 점검: design/rules/audit-checks.project.md 없음 — 건너뜀"
+    },
+    "exportCsv1": {
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 5,
+        "ids": [
+          "ec-r1-01",
+          "ec-r1-02",
+          "ec-r1-03",
+          "ec-r1-04",
+          "ec-r1-05"
+        ]
+      },
+      "carriedOpenMinor": [
+        "sr-r1-01",
+        "sl-r1-02",
+        "sl-r1-03",
+        "sl-r2-01"
+      ],
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 9
+      }
+    },
+    "exportCsv2": {
+      "resolved": [
+        "ec-r1-01",
+        "ec-r1-02",
+        "ec-r1-03",
+        "ec-r1-04",
+        "ec-r1-05"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 1,
+        "ids": [
+          "ec-r2-01",
+          "ec-r2-02"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 1,
+        "Minor": 5
+      }
+    },
+    "exportCsv3": {
+      "resolved": [
+        "ec-r2-01",
+        "ec-r2-02"
+      ],
+      "stillResolved": [
+        "ec-r1-01",
+        "ec-r1-02",
+        "ec-r1-03",
+        "ec-r1-04",
+        "ec-r1-05"
+      ],
+      "new": {
+        "Critical": 1,
+        "Major": 0,
+        "Minor": 1,
+        "ids": [
+          "ec-r3-01",
+          "ec-r3-02"
+        ]
+      },
+      "openTotal": {
+        "Critical": 1,
+        "Major": 0,
+        "Minor": 5
+      }
+    },
+    "exportCsv4": {
+      "resolved": [
+        "ec-r3-01"
+      ],
+      "new": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 2,
+        "ids": [
+          "ec-r4-01",
+          "ec-r4-02"
+        ]
+      },
+      "openTotal": {
+        "Critical": 0,
+        "Major": 0,
+        "Minor": 7
+      }
     }
   },
   "verdict": "PASS",
-  "notes": "scan-leave 2회차 PASS — sl-r1-01 해소, 열린 Critical · Major 0. 열린 Minor 4건(sr-r1-01 · sl-r1-02 · sl-r1-03 · sl-r2-01)은 다음 업데이트로. 미확인: 실제 휴대폰 · 실제 장소 검색 서버의 응답 시간. 앞 노트는 history/review-scan-leave-1.json",
+  "notes": "export-csv 4회차 PASS — ec-r3-01 해소, 열린 Critical · Major 0, Minor 7. 고정 점검: design/rules/audit-checks.project.md 가 없어 판정할 id 없음. 검사: logout-erase.mjs 통과(연타 4131번 잃음 0) · dialog-steady.mjs 높이 간격을 넓혀 1260/1260. export-csv.mjs · scan-leave.mjs 는 이번에 다시 돌리지 않음(구현 기록 통과). 미확인: 실제 휴대폰 · 엑셀 · 배포용 빌드. 앞 노트는 history/review-export-csv-3.json",
   "qaItems": {
     "28-7-capture": "default 맨 위 버튼 보임 · scrolled-down 바(윗선 · 페이드) 화면 밖 · 머리 그대로 · 목록 끝 여백 유지(본문 763/719 = default) — 문자 기준 통과, 다만 빈 바 자리(qs-01)",
     "28-7-a-i": "빌더 조작 확인(Playwright) ⓐ ⓑ ⓒ ⓓ ⓔ(숨김 곡선) ⓕ ⓖ(포커스 · 속성) ⓗ ⓘ 통과 — build-log 기록 그대로 받아들임",
@@ -10788,13 +11054,25 @@
     "brand-css": "brand.css :root 겹침(0,4,0)/(0,5,0) — 캡처 표본 깨짐 없음"
   },
   "deviationsJudged": {
-    "round": "scan-leave-2",
+    "round": "export-csv-4",
     "items": [
       {
-        "what": "map.default.place-moved-toast 에서 불러오는 표시 상자가 옮긴 핀을 덮는다 (1회차에 「캡처 순간으로 추정」으로 둔 것)",
-        "verdict": "이용자도 잠시 볼 수 있는 Minor · 막지 않음",
-        "why": "몇 초 안에 스스로 사라지고 이번 변경과 무관하다. 사라지는 시간은 구현의 측정값이며 검수가 다시 재지 않았다",
-        "finding": "sl-r2-01"
+        "what": "체크하면 체크 줄이 위로 움직임",
+        "verdict": "Minor · 막지 않음",
+        "why": "위험 버튼은 움직이지 않아 잃는 것이 없다",
+        "finding": "ec-r4-01"
+      },
+      {
+        "what": "체크했던 자리에 내보내기 링크가 옴",
+        "verdict": "Minor · 막지 않음",
+        "why": "파일을 받을 뿐 지우지 않는다",
+        "finding": "ec-r4-01"
+      },
+      {
+        "what": "잰 뒤 걷는 임시 글",
+        "verdict": "새지 않음",
+        "why": "매 프레임 버튼 글을 보아 240곳에서 임시 글이 나타나지 않았고, 읽기 정보에도 두 버튼 이름만 있다",
+        "finding": null
       }
     ]
   }
