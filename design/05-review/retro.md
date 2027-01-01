@@ -941,3 +941,23 @@
 | ux-auditor | final export-csv 3회차 | 2026-12-31T02:31:03+09:00 | 2026-12-31T02:43:42+09:00 | 13 | check-audit-output PASS · 검수 FAIL(Critical 1 · 라운드 상한) |
 | prototype-builder | export-csv 로그아웃 창 버튼 고정 · 캡처 5 | 2026-12-31T18:17:08+09:00 | 못 잼(build-log 마지막 수정 19:23:59 · 코디네이터가 21:24 에 발견) | 약 67 | 게이트 4종 PASS · 캡처 508/508 |
 | ux-auditor | final export-csv 4회차 | 2026-12-31T21:25:05+09:00 | 2026-12-31T21:46:26+09:00 | 21 | check-audit-output · check-review 결과는 아래 게이트 기록 · 검수 PASS(Minor 7) |
+| structure-builder | location-tag-guide 구조 | 2027-01-01T01:14:26+09:00 | 2027-01-01T01:16:56+09:00 | 2 | check-contract PASS |
+| ux-auditor | precheck location-tag-guide | 2027-01-01T01:16:57+09:00 | 2027-01-01T01:20:02+09:00 | 3 | check-audit-output 확인 · Critical 0 · Major 3 · Minor 8 |
+| structure-builder | location-tag-guide 점검 수정 | 2027-01-01T01:20:02+09:00 | 2027-01-01T01:21:39+09:00 | 2 | check-contract PASS(에이전트 실행) · pc-288 만 넘김 |
+| ux-auditor | precheck location-tag-guide 재점검 | 2027-01-01T01:21:39+09:00 | 2027-01-01T01:23:14+09:00 | 2 | Critical 0 · Major 0 · 새 Minor 4 |
+| structure-builder | location-tag-guide Minor 4 수정 | 2027-01-01T01:23:14+09:00 | 2027-01-01T01:23:57+09:00 | 1 | check-contract PASS |
+| ux-writer | location-tag-guide 문구 | 2027-01-01T01:37:35+09:00 | 2027-01-01T01:40:10+09:00 | 3 | lint-copy PASS(에이전트 실행) · 문장 다듬기로 돌려보냄 |
+| ux-writer | location-tag-guide 문장 다듬기 | 2027-01-01T01:40:10+09:00 | 2027-01-01T01:40:42+09:00 | 1 | lint-copy PASS(에이전트 실행) |
+| rules-builder | location-tag-guide 규칙 31절 | 2027-01-01T01:37:35+09:00 | 2027-01-01T01:50:51+09:00 | 13 | check-rules PASS |
+| prototype-builder | location-tag-guide 구현 · 전체 캡처 | 2027-01-01T01:52:33+09:00 | 2027-01-01T04:04:28+09:00 | 132 | 게이트 PASS(lint-tokens · lint-code-copy · check-coverage · capture 516/516, 캡처 2회째 통과) · 새 검사 location-guide 333/333 |
+| ux-auditor | final · location-tag-guide 1회차 | 2027-01-01T04:04:48+09:00 | 2027-01-01T04:47:21+09:00 | 43 | check-audit-output · check-review 결과는 gate-results · 검수 PASS(새 Minor 8) |
+| ux-writer | 수정 라운드 · lt-04 | 2027-01-01T12:15:37+09:00 | 2027-01-01T12:16:21+09:00 | 1 | lint-copy PASS |
+| rules-builder | 수정 라운드 · lt-01 · lt-05 | 2027-01-01T12:15:37+09:00 | 2027-01-01T12:22:13+09:00 | 7 | check-rules PASS |
+| prototype-builder | 수정 라운드 · lt-01~07 · 전체 캡처 | 2027-01-01T12:15:37+09:00 | 2027-01-01T16:10:29+09:00 | 235 | 게이트 PASS(lint-tokens · lint-code-copy · check-coverage · capture 516/516) · 중간에 세션이 바뀌어 끊겼다가 13:00 재개 · 메모리 부족으로 검사 일부를 나눠 다시 돌림 |
+| ux-auditor | final · location-tag-guide 2회차(고친 곳만) | 2027-01-01T16:10:29+09:00 | 2027-01-01T16:26:56+09:00 | 16 | check-audit-output · check-review 결과는 gate-results · 검수 PASS(lt-01~07 해소 · 새 Minor 2) |
+
+## 회고 — location-tag-guide (G5 2027-01-01T17:09:09+09:00)
+- 검수 2회 모두 PASS. 1회차 Minor 8 중 7건을 한 라운드로 고쳤고, lt-08 · 09 · 10 은 다음 업데이트로 넘겼다.
+- 수정 라운드 구현이 235분 걸렸다. 세션이 바뀌어 끊긴 것과 메모리 부족으로 브라우저가 꺼져 검사를 나눠 다시 돌린 것이 컸다.
+- 늘 통과하던 검사 2개(lt-06)는 일부러 망가뜨려 잡는지 확인한 뒤 남겼다. 새 검사를 만들 때마다 같은 확인을 한다.
+- 실제 폰의 메뉴 이름 · 뒤로 가기는 확인하지 않았다.

@@ -401,6 +401,68 @@
           "internal": {
             "source": "ds-spec"
           }
+        },
+        "LocationTagNote": {
+          "kind": "layout",
+          "align": {
+            "value": "left",
+            "source": "llm-inferred"
+          },
+          "textStyle": {
+            "value": "t3Regular",
+            "source": "ui-detail:A"
+          },
+          "color": {
+            "value": "--seed-color-fg-neutral-muted",
+            "source": "ui-detail:A"
+          },
+          "gapTop": {
+            "value": "--seed-dimension-x4",
+            "source": "ui-detail:C"
+          },
+          "textToButton": {
+            "value": "0",
+            "source": "ui-detail:C"
+          },
+          "touchMin": {
+            "value": "--seed-dimension-x12",
+            "source": "ds-spec"
+          },
+          "place": {
+            "value": "after-first-save-note",
+            "source": "prd"
+          },
+          "listGapBelow": {
+            "value": "--seed-dimension-x4",
+            "source": "ui-detail:C"
+          }
+        },
+        "CameraLocationGuide": {
+          "kind": "layout",
+          "introGap": {
+            "value": "--seed-dimension-x1",
+            "source": "ui-detail:C"
+          },
+          "groupGap": {
+            "value": "--seed-dimension-x4",
+            "source": "ui-detail:C"
+          },
+          "groupInnerTop": {
+            "value": "--seed-dimension-x3",
+            "source": "ui-detail:C"
+          },
+          "stepGap": {
+            "value": "--seed-dimension-x2",
+            "source": "ui-detail:C"
+          },
+          "footerButton": {
+            "value": "neutralOutline large",
+            "source": "ui-detail:F"
+          },
+          "moreBelow": {
+            "value": "--seed-dimension-x12",
+            "source": "custom-spec"
+          }
         }
       },
       "uncataloged": [
@@ -1184,6 +1246,68 @@
           "kind": "seed",
           "internal": {
             "source": "ds-spec"
+          }
+        },
+        "LocationTagNote": {
+          "kind": "layout",
+          "align": {
+            "value": "center",
+            "source": "llm-inferred"
+          },
+          "textStyle": {
+            "value": "t3Regular",
+            "source": "ui-detail:A"
+          },
+          "color": {
+            "value": "--seed-color-fg-neutral-muted",
+            "source": "ui-detail:A"
+          },
+          "gapTop": {
+            "value": "--seed-dimension-x3",
+            "source": "ui-detail:C"
+          },
+          "textToButton": {
+            "value": "0",
+            "source": "ui-detail:C"
+          },
+          "touchMin": {
+            "value": "--seed-dimension-x12",
+            "source": "ds-spec"
+          },
+          "place": {
+            "value": "after-bottom-bar",
+            "source": "prd"
+          },
+          "firstLinePeek": {
+            "value": "--seed-dimension-x3 + --seed-line-height-t3 + --seed-dimension-x2",
+            "source": "llm-inferred"
+          }
+        },
+        "CameraLocationGuide": {
+          "kind": "layout",
+          "introGap": {
+            "value": "--seed-dimension-x1",
+            "source": "ui-detail:C"
+          },
+          "groupGap": {
+            "value": "--seed-dimension-x4",
+            "source": "ui-detail:C"
+          },
+          "groupInnerTop": {
+            "value": "--seed-dimension-x3",
+            "source": "ui-detail:C"
+          },
+          "stepGap": {
+            "value": "--seed-dimension-x2",
+            "source": "ui-detail:C"
+          },
+          "footerButton": {
+            "value": "neutralOutline large",
+            "source": "ui-detail:F"
+          },
+          "moreBelow": {
+            "value": "--seed-dimension-x12",
+            "source": "custom-spec"
           }
         }
       },

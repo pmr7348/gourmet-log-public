@@ -16,6 +16,7 @@ import { addVisitMarks, clearScanResult, openResult, patchResult, readResult, re
 import type { VisitView } from "../../lib/types.ts";
 import { AFTER_COUNT, Phrases, Sentences } from "../../ui/Copy.tsx";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
+import { LocationTagNote } from "../../ui/LocationTagNote.tsx";
 import { exportWithToast } from "../../ui/ResultToast.tsx";
 
 /** 완료 응답 — seed 는 시나리오가 켠 이름(실제 흐름은 비어 있다). settled 면 연출을 이미 마친 모양으로 시작한다 */
@@ -88,6 +89,8 @@ function DoneBody({ status, found, topbar, onAdded }: { status: DoneStatus; foun
   /** 다시 읽었거나 다시 고른 사진을 방금 정리에 이어 넣는다 */
   const add = async (items: Picked[]) => {
     if (!items.length) return;
+    // 위치를 읽은 사진이 더해지면 위치 태그 안내를 내린다 (F29-a) — 이미 있는 방문에 합쳐지는 경우까지
+    if (items.some((i) => i.gps)) setTagOn(false);
     // 저장되면 바로 답이 온다 — 식당 조회는 따로 기다려 카드만 다시 갱신한다 (30-11)
     const res = await api<{ ids: string[]; locating?: string[] }>("/api/scan/append", { method: "POST", body: { ids: status.ids ?? [], items } });
     if (res.locating?.length) trackLookup(res.locating, api("/api/scan/append/places", { method: "POST", body: { ids: res.locating } }).finally(() => loadFound(res.ids)));
@@ -152,6 +155,14 @@ function DoneBody({ status, found, topbar, onAdded }: { status: DoneStatus; foun
   const noPlace = sorted.filter((v) => !v.placeId && !v.kept);
   const unmatched = noPlace.filter((v) => !lookups.has(v.id)).length;
   const stamped = revisitPlaces > 0 || firstSaved;
+  // 위치 태그 안내 (F29-a) — 권한 안내 없음 · 위치 있는 방문 0건 · 찾는 중 없음 · 미정 1건 이상. 처음의 답을 기억하고 꺼지기만 한다
+  const tagLive = !locationOff && !finding && unmatched > 0 && sorted.every((v) => v.noLocation);
+  const [tagOn, setTagOn] = useState(() => start.tagNote ?? tagLive);
+  const tagNote = tagOn && tagLive;
+  useEffect(() => {
+    if (tagOn && !tagLive) setTagOn(false);
+    patchResult({ tagNote });
+  }, [tagOn, tagLive, tagNote]);
   // 위치를 읽지 않아 안내 상자가 서는가 (허용 뒤에도 상자는 남는다)
   const locationBox = Boolean(locationOff) && noPlace.length > 0;
   // 방문이 모두 식당 미정 — 실제 기록 모드의 자동 정리가 식당을 하나도 확실히 못 정한 경우 (F1-f)
@@ -272,6 +283,7 @@ function DoneBody({ status, found, topbar, onAdded }: { status: DoneStatus; foun
                 </Callout.Content>
               </Callout.Root>
             ) : null}
+            {tagNote ? <LocationTagNote ns="screens.scan.done-location-missing" align="left" /> : null}
     </>
   );
 
@@ -373,7 +385,7 @@ function DoneBody({ status, found, topbar, onAdded }: { status: DoneStatus; foun
             {partial ? null : notes}
           </div>
 
-          <ul className={`found-list${rise ? " found-list--rise" : ""}`} data-testid="found-list" style={{ marginTop: partial ? "var(--seed-dimension-x6)" : "var(--seed-dimension-x12)" }}>
+          <ul className={`found-list${rise ? " found-list--rise" : ""}`} data-testid="found-list" style={{ marginTop: partial ? "var(--seed-dimension-x6)" : tagNote ? "var(--seed-dimension-x4)" : "var(--seed-dimension-x12)" }}>
             {firstRows.map(card)}
             {moreRows.length ? (
               <li className={`found-more${animating ? " found-more--anim" : ""}`} data-open={expanded ? "" : undefined} data-testid="found-more">

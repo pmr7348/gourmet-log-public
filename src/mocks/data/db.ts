@@ -492,13 +492,14 @@ export function toView(v: VisitRec, all: VisitRec[] = db.visits): VisitView {
     rating_reasons: cleanReasons(v.rating, v.ratingReasons),
     auto: v.auto,
     ...(v.kept ? { kept: true } : {}),
+    ...(v.noLocation ? { noLocation: true } : {}),
     ...(v.timeUncertain || v.timeSource === "unknown" ? { timeUncertain: true } : {}),
     timeSource: sourceOf(v),
   };
 }
 
 export function toDetail(v: VisitRec, all: VisitRec[] = db.visits): VisitDetail {
-  return { ...toView(v, all), menuLines: v.lines, timeUncertain: sourceOf(v) === "unknown" ? true : undefined, ...(v.noLocation ? { noLocation: true } : {}), ...(v.hasPhoto ? { hasPhoto: true } : {}), ...(v.photoRemoved ? { photoRemoved: true } : {}), ...(v.photoPrev ? { hasPrevPhoto: true } : {}) };
+  return { ...toView(v, all), menuLines: v.lines, timeUncertain: sourceOf(v) === "unknown" ? true : undefined, ...(v.hasPhoto ? { hasPhoto: true } : {}), ...(v.photoRemoved ? { photoRemoved: true } : {}), ...(v.photoPrev ? { hasPrevPhoto: true } : {}) };
 }
 
 export const sortedViews = (all: VisitRec[] = db.visits) => [...all].sort((a, b) => (a.at < b.at ? 1 : -1)).map((v) => toView(v, all));

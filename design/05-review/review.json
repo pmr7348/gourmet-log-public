@@ -1,10 +1,10 @@
 {
-  "round": 4,
-  "track": "export-csv",
-  "roundNote": "사용자가 허락한 추가 라운드. 로그아웃 창(ec-r3-01 수정)만 다시 봄. 설정 캡처 4장을 열고 개발 서버에서 직접 누르고 자리를 비교함. 나머지는 3회차 판정(history/review-export-csv-3.json)을 이어받음.",
-  "reviewedAt": "2026-12-31",
-  "captureHash": "sha256:5f019962c123680a2a2182a56f043365eb835482b3f68ab16a5a2cd900d8a3df",
-  "currentHash": "sha256:5f019962c123680a2a2182a56f043365eb835482b3f68ab16a5a2cd900d8a3df",
+  "round": 2,
+  "track": "location-tag-guide",
+  "roundNote": "lt-01~07 을 고친 곳과 그 회귀만 재검수. reviewed 는 전체 캡처 목록이고, 이번에 직접 연 것은 온보딩 · scan 끝 화면들 · register-confirm empty · empty-recent 와 창(두 크기)이다. 나머지는 앞 판정을 이어받음(history/review-location-tag-guide-1.json).",
+  "reviewedAt": "2027-01-01",
+  "captureHash": "sha256:3d70a76ba464cd36463042608b2869383209b3a219fa921fa7888c010fe41738",
+  "currentHash": "sha256:3d70a76ba464cd36463042608b2869383209b3a219fa921fa7888c010fe41738",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -34,6 +34,8 @@
     "scan.done-expanded",
     "scan.done-all-unmatched",
     "scan.done-all-unmatched.photo-location-sheet",
+    "scan.done-location-missing",
+    "scan.done-location-missing.camera-location-guide",
     "scan.empty",
     "scan.empty.photo-location-sheet",
     "scan.done-read-partial",
@@ -69,7 +71,9 @@
     "register-confirm.default.left-unmatched-toast",
     "register-confirm.loading",
     "register-confirm.empty",
+    "register-confirm.empty.camera-location-guide",
     "register-confirm.empty-recent",
+    "register-confirm.empty-recent.camera-location-guide",
     "register-confirm.locate-denied",
     "register-confirm.no-candidates",
     "register-confirm.change-no-others",
@@ -273,27 +277,27 @@
   ],
   "scores": {
     "hierarchy": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "settings.signed-in.logout-confirm",
-          "where": "쌓인 버튼 (360 · 글씨 1.3배)",
-          "observation": "짧은 「로그아웃」도 가운데 정렬 · 전폭으로 취소와 폭이 맞고, 주 버튼이 또렷하다"
+          "at": "register-confirm.empty-recent",
+          "where": "버튼 묶음 아래",
+          "observation": "낮은 화면에서 안내 첫 줄이 걸쳐 더 있음을 알린다. 가장 작은 화면 일부는 밖(lt-10)"
         }
       ]
     },
     "readability": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "settings.account-deleted.export-deleted-toast",
-          "where": "토스트",
-          "observation": "파일 이름이 괄호부터 한 줄에 선다"
+          "at": "onboarding.page-2",
+          "where": "본문",
+          "observation": "구 단위로 꺾인다"
         },
         {
-          "at": "settings.signed-in.logout-erase-warning",
-          "where": "확정 버튼",
-          "observation": "360 큰 글씨에서 두 줄로 서고 잘리지 않는다"
+          "at": "register-confirm.empty.camera-location-guide",
+          "where": "웹 안내 글",
+          "observation": "「뺐을 / 수 있어요」로 갈린다(lt-09)"
         }
       ]
     },
@@ -301,9 +305,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "settings.account-deleted.erase-deleted-final",
-          "where": "두 버튼",
-          "observation": "360 에서 세로로 쌓여 글자 좌우가 넉넉하다"
+          "at": "scan.done-location-missing",
+          "where": "「켜는 방법 보기」 아래",
+          "observation": "안내와 카드가 한 묶음으로 읽힌다 — 측정: design/04-build/evidence/lt-01-r2--scan--done-location-missing@mobile--audit.json"
         }
       ]
     },
@@ -311,9 +315,14 @@
       "score": 4,
       "evidence": [
         {
+          "at": "scan.done-location-missing.camera-location-guide",
+          "where": "창 전체",
+          "observation": "등록 확인에서 연 창과 같은 틀"
+        },
+        {
           "at": "settings.account-deleted.erase-deleted-final",
-          "where": "두 버튼",
-          "observation": "보이는 순서와 초점 순서가 다르다(ec-r3-02)"
+          "where": "세로로 쌓인 두 버튼",
+          "observation": "앞 묶음에서 이월된 Minor ec-r3-02"
         }
       ]
     },
@@ -321,29 +330,29 @@
       "score": 4,
       "evidence": [
         {
-          "at": "settings.signed-in.logout-erase-warning",
-          "where": "체크 줄 · 확정 버튼",
-          "observation": "같은 자리를 연달아 눌러도 기록과 사진이 남는다"
+          "at": "scan.done-location-missing",
+          "where": "새로 고침 · 앞으로 · 뒤로 가기",
+          "observation": "뒤로 가기 한 번에 기록함으로 가고 카드 · 안내가 남는다"
         },
         {
-          "at": "settings.signed-in.logout-erase-warning",
-          "where": "체크 줄 자리",
-          "observation": "연달아 누르면 파일이 받아질 수 있다(ec-r4-01)"
-        },
-        {
-          "at": "settings.signed-in.logout-confirm",
-          "where": "본문 아래 끝",
-          "observation": "낮은 화면 큰 글씨에서 체크 줄이 처음엔 안 보인다(ec-r4-02)"
+          "at": "settings.default",
+          "where": "설정을 내린 채 로그인 시트 → 이용약관 · 처리방침 → 뒤로 → 시트 닫기",
+          "observation": "앞 묶음에서 이월된 Minor sr-r1-01 · sl-r1-02 · sl-r1-03 · sl-r2-01 · ec-r4-01 · ec-r4-02"
         }
       ]
     },
     "writing": {
-      "score": 5,
+      "score": 4,
       "evidence": [
         {
-          "at": "settings.account-deleted",
-          "where": "상자 설명 · 파일 이름",
-          "observation": "무엇을 따로 받는지와 사진이 빠진다는 점이 분명하다"
+          "at": "register-confirm.empty.camera-location-guide",
+          "where": "웹 안내 글",
+          "observation": "못 찾을 때 할 일을 말한다"
+        },
+        {
+          "at": "register-confirm.empty.camera-location-guide",
+          "where": "아이폰 순서",
+          "observation": "실제 폰 확인 전(lt-08)"
         }
       ]
     }
@@ -8149,6 +8158,178 @@
       "suggestion": "낮은 화면에서 본문 글을 줄이거나 체크 줄 일부가 걸쳐 보이게 한다. 급하지 않다.",
       "owner": "rules-builder",
       "status": "open"
+    },
+    {
+      "id": "lt-01",
+      "newInRound": "location-tag-guide-1",
+      "at": "scan.done-location-missing",
+      "where": "「켜는 방법 보기」와 첫 카드 사이",
+      "dimension": "density",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:C",
+        "law:근접의 법칙"
+      ],
+      "observation": "버튼 아랫면에서 카드 목록까지 48 로, 권한 안내 상자가 서는 화면(48)과 숫자는 같다. 다만 이 버튼은 높이 48 의 투명한 누름 영역이라 글자 아래로 빈 곳이 더 붙어, 이 화면만 안내와 카드가 멀리 떨어져 보인다. 위쪽(결과 설명 ↔ 안내 글)은 16 이라 위아래 차이도 크다. — 측정: design/04-build/evidence/lt-01--scan--done-location-missing@mobile--audit.json · lt-01--scan--done-all-unmatched@mobile--audit.json (mobile-min 도 같음)",
+      "suggestion": "26-2 의 목록 위 여백은 그대로 두고, 안내가 바로 위에 올 때만 버튼 아래 투명한 여백만큼 당긴다(누름 영역 48 은 유지). 규칙 31-1 에 값을 적고 코드에 반영",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedInRound": "location-tag-guide-2",
+      "resolution": "버튼 아랫면과 목록이 16 으로 붙었다. 안내 없는 끝 화면 48 · 일부만 찾음 24 는 그대로. — 측정: design/04-build/evidence/lt-01-r2--scan--done-location-missing@mobile--audit.json"
+    },
+    {
+      "id": "lt-02",
+      "newInRound": "location-tag-guide-1",
+      "at": "onboarding.page-2",
+      "where": "본문 첫 문장 (mobile-min)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "observation": "360 폭에서 「카메라가 위치를 남긴 / 사진이면 근처 식당이 나와요」로 꺾여 꾸미는 말과 「사진」이 갈린다. 본문 높이도 mobile 38, mobile-min 57 로 한 줄 는다. 13-7 이 막는 구 가운데 꺾임이다. — 측정: design/04-build/evidence/lt-02--onboarding--page-2@mobile--audit.json · lt-02--onboarding--page-2@mobile-min--audit.json",
+      "suggestion": "「카메라가 위치를 남긴 사진이면 / 근처 식당이 나와요」로 꺾이게 덩어리로 묶는다(문구는 그대로)",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "location-tag-guide-2",
+      "resolution": "360 에서 「사진이면 / 근처 식당이 나와요」로 꺾인다. 360~430 · 글씨 1.3배에서도 구 가운데 꺾임 없음. 1 · 3쪽 그대로."
+    },
+    {
+      "id": "lt-03",
+      "newInRound": "location-tag-guide-1",
+      "at": "register-confirm.empty.camera-location-guide",
+      "where": "아이폰 순서 2번 (mobile)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G"
+      ],
+      "observation": "「「개인정보 보호 및 보안」에서 「위치 서비스」를 / 눌러요」로 꺾여 마지막 줄에 한 낱말만 남는다. mobile-min 은 메뉴 이름 단위로 잘 꺾인다. 직접 열어 본 화면 폭 375 ~ 402 가 모두 같아 아이폰 대부분이 해당한다. 13-7 위반. scan 에서 연 창도 같다. — 측정: design/04-build/evidence/lt-03--register-confirm--empty--camera-location-guide@mobile--audit.json",
+      "suggestion": "번호 목록 글의 text-wrap 을 pretty 에서 balance 로 바꾸거나 「에서」 뒤에서 꺾는다",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "location-tag-guide-2",
+      "resolution": "360~430 · 글씨 1.0 · 1.3 에서 한 낱말만 남는 줄이 없다."
+    },
+    {
+      "id": "lt-04",
+      "newInRound": "location-tag-guide-1",
+      "at": "register-confirm.empty.camera-location-guide",
+      "where": "앞글 아래 흐린 글 (웹만)",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "writing:원칙8",
+        "usability:오류회복성"
+      ],
+      "observation": "「켜져 있는데도 못 찾으면 브라우저가 위치를 뺐을 수 있어요」에서 끝난다. 설정을 이미 켠 사람은 이 창에서 할 일을 얻지 못하고, 바로 앞 화면의 안내와 같은 말을 한 번 더 읽는다.",
+      "suggestion": "다음 행동을 잇는다. 예: 「켜져 있는데도 못 찾으면 브라우저가 위치를 뺀 것일 수 있어요. 이름으로 찾아 주세요」. scan 에서 연 창에도 맞는 말인지 함께 본다",
+      "owner": "ux-writer",
+      "status": "resolved",
+      "resolvedInRound": "location-tag-guide-2",
+      "resolution": "「그때는 식당 이름으로 찾으면 돼요」로 다음 행동이 생겼다. 바뀐 글의 줄바꿈은 lt-09."
+    },
+    {
+      "id": "lt-05",
+      "newInRound": "location-tag-guide-1",
+      "at": "register-confirm.empty-recent",
+      "where": "버튼 묶음 아래 안내 (낮은 화면)",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "usability:행동유도성",
+        "law:선택적 주의"
+      ],
+      "observation": "주소창이 있는 휴대폰 브라우저만큼 낮은 화면(360×660 · 375×667 · 390×664, 기본 글씨)에서 까닭 안내와 「켜는 방법 보기」가 통째로 화면 밖이고, 아래에 더 있다는 표시도 없다. 까닭을 모른 채 지나갈 수 있다. 주 · 보조 버튼은 보이고 F29 가 낮은 화면의 스크롤을 허용해 Minor. 같은 크기의 empty 는 안내까지 보인다. 참고: 검수 직접 조작(같은 코드 해시)",
+      "suggestion": "낮은 화면에서 본문 두 줄이나 고지 상자를 줄여 안내 첫 줄이라도 걸치게 하거나, 바 아래에 더 있음을 알린다. 31-1 의 기준 높이에 주소창이 있는 화면을 더한다",
+      "owner": "rules-builder",
+      "status": "resolved",
+      "resolvedInRound": "location-tag-guide-2",
+      "resolution": "390×664 · 375×667 · 360×660 · 360×640 기본 글씨에서 안내 첫 줄이 보인다(앱 문구도 같음). 360×600 과 1.3배 세 크기는 사용자가 승인한 예외. 표에 어긋난 작은 화면은 lt-10."
+    },
+    {
+      "id": "lt-06",
+      "newInRound": "location-tag-guide-1",
+      "at": "scan.done-location-missing",
+      "where": "checks/location-guide.mjs",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성"
+      ],
+      "observation": "늘 통과하는 검사가 둘 있다. ① 「창 첫 화면에 순서 1번」: 재는 li 가 display: contents 라 아랫면이 늘 0 이고, 1번이 가려져도 통과한다. ② 「창을 연 채 새로 고침」: 등록 확인은 새로 고치면 홈으로 옮겨 가 창 칸을 걷는 코드를 지워도 통과한다. 제품은 두 곳 다 정상이다(1번은 360×600 글씨 1.3배까지 보임 · scan 새로 고침 뒤 카드 · 안내 · 뒤로 가기 한 번 정상을 직접 확인).",
+      "suggestion": "① 순서 글(.steps__plain)의 아랫면으로 잰다 ② scan 정리 끝에서 새로 고친 뒤 뒤로 가기 한 번에 기록함으로 가는지 본다",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "location-tag-guide-2",
+      "resolution": "순서 글 자체를 재고, 새로 고침은 scan 에서 앞으로 가기까지 본다."
+    },
+    {
+      "id": "lt-07",
+      "newInRound": "location-tag-guide-1",
+      "at": "scan.done-location-missing",
+      "where": "창을 연 채 새로 고침 → 앞으로 가기 → 뒤로 가기",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "usability:예측가능성"
+      ],
+      "observation": "창을 연 채 새로 고친 뒤 브라우저 앞으로 가기를 누르면 걷지 못한 칸으로 들어가, 다음 뒤로 가기 한 번은 아무 일도 일어나지 않고 두 번째에 기록함으로 간다. 기록 · 사진 · 카드는 그대로다. 앞으로 가기를 누르지 않으면 정상(한 번에 기록함). F29-b 는 앞으로 가기로 그 칸에 닿으면 곧바로 되돌린다고 정했다.",
+      "suggestion": "새로 고친 뒤에도 그 칸을 창 칸으로 알아보게 표시를 남겨 되돌린다",
+      "owner": "prototype-builder",
+      "status": "resolved",
+      "resolvedInRound": "location-tag-guide-2",
+      "resolution": "새로 고친 뒤 앞으로 가기를 0 · 1 · 2번 눌러도 뒤로 가기 한 번에 기록함으로 간다. 다시 연 창도 뒤로 가기 한 번에 창만 닫힌다."
+    },
+    {
+      "id": "lt-08",
+      "newInRound": "location-tag-guide-1",
+      "at": "register-confirm.empty.camera-location-guide",
+      "where": "아이폰 순서 2 · 3번",
+      "dimension": "writing",
+      "severity": "Minor",
+      "tags": [
+        "llm-inferred",
+        "writing:원칙8"
+      ],
+      "observation": "「위치 서비스」 자체가 꺼진 아이폰에서는 그 화면에 앱 목록이 없어 3번 「카메라」를 찾지 못할 수 있다. 순서에는 먼저 켜라는 말이 없다. 실제 폰에서 확인하지 못했다.",
+      "suggestion": "실제 아이폰에서 확인하고, 맞으면 2번에 「꺼져 있으면 켜요」를 더한다. 갤럭시 메뉴 이름 확인 때 함께",
+      "owner": "ux-writer",
+      "status": "open",
+      "carried": "사용자가 실제 아이폰 확인 때까지 미루기로 함(2회차 이월)"
+    },
+    {
+      "id": "lt-09",
+      "newInRound": "location-tag-guide-2",
+      "at": "register-confirm.empty.camera-location-guide",
+      "where": "앞글 아래 흐린 글 (웹만)",
+      "dimension": "readability",
+      "severity": "Minor",
+      "tags": [
+        "ui-detail:G",
+        "usability:이해가능성"
+      ],
+      "observation": "기본 글씨에서 「…위치를 뺐을 / 수 있어요. 그때는 식당 이름으로 찾으면 돼요」로 꺾인다. 「뺐을 수 있어요」가 갈리고 두 문장이 한 줄에 섞여, 새로 넣은 다음 행동이 눈에 덜 띈다. 직접 연 화면 폭 360~430 이 모두 같고 scan 에서 연 창도 같은 글이다. 규칙 13-7 · 13-7a 위반. — 측정: design/04-build/evidence/lt-09--register-confirm--empty--camera-location-guide@mobile--audit.json · 같은 이름 @mobile-min",
+      "suggestion": "문구는 그대로 두고 LocationTagNote.tsx 의 이 글을 다른 안내처럼 Sentences 로 그려 문장마다 줄을 나눈다",
+      "owner": "prototype-builder",
+      "status": "open"
+    },
+    {
+      "id": "lt-10",
+      "newInRound": "location-tag-guide-2",
+      "at": "register-confirm.empty-recent",
+      "where": "규칙 31-1 걸치기 표",
+      "dimension": "hierarchy",
+      "severity": "Minor",
+      "tags": [
+        "usability:정확성",
+        "usability:행동유도성"
+      ],
+      "observation": "표는 338×662+안전 영역 48 을 「원래 보임 → 변화 없음」으로 적었으나, 기본 글씨에서 안내 첫 줄이 화면 밖이다(웹 · 앱 같음). 338×734+안전 영역 48 의 1.3배도 밖인데 승인된 예외 목록에 없다. 사진 여유가 필요한 만큼보다 작아 코드는 식대로 움직였고, 틀린 것은 표다. 주 · 보조 버튼과 위치 고지는 보인다. 참고: 검수 직접 조작(같은 코드 해시)",
+      "suggestion": "표의 338×662+48 줄을 고치고 두 경우를 스크롤 허용 예외에 더해 사용자 확인을 받는다. 코드는 그대로",
+      "owner": "rules-builder",
+      "status": "open"
     }
   ],
   "summary": {
@@ -11046,7 +11227,7 @@
     }
   },
   "verdict": "PASS",
-  "notes": "export-csv 4회차 PASS — ec-r3-01 해소, 열린 Critical · Major 0, Minor 7. 고정 점검: design/rules/audit-checks.project.md 가 없어 판정할 id 없음. 검사: logout-erase.mjs 통과(연타 4131번 잃음 0) · dialog-steady.mjs 높이 간격을 넓혀 1260/1260. export-csv.mjs · scan-leave.mjs 는 이번에 다시 돌리지 않음(구현 기록 통과). 미확인: 실제 휴대폰 · 엑셀 · 배포용 빌드. 앞 노트는 history/review-export-csv-3.json",
+  "notes": "location-tag-guide 2회차 PASS. lt-01~07 해소, lt-08 이월, 새 Minor 2(lt-09 · lt-10). location-guide.mjs 를 묶음별로 나눠 모두 통과. 사진 높이 검사는 느슨해지지 않음: 배치 검사만 보면 더 줄여도 통과하지만, 걸치기 검사가 14개 크기 · 글씨 조합에서 규칙 식과 ±1 로 대조한다(앱 문구 · 안전 영역 48 은 검사에 없어 직접 잼). 1.3배의 필요 높이 35.3~36.3 과 사진 1 차이는 반올림 수준으로 지적하지 않음. 불러오는 틀과 결과의 사진 높이는 8개 조합에서 같음. NumberedSteps 의 다른 사용처(scan 정리 안내) 영향 없음. 이번에 돌리지 않음: geometry.mjs · scan-leave · scroll-top · export-csv · dialog-steady · 일부러 망가뜨리는 시험 · 배포용 빌드 · 실제 폰.",
   "qaItems": {
     "28-7-capture": "default 맨 위 버튼 보임 · scrolled-down 바(윗선 · 페이드) 화면 밖 · 머리 그대로 · 목록 끝 여백 유지(본문 763/719 = default) — 문자 기준 통과, 다만 빈 바 자리(qs-01)",
     "28-7-a-i": "빌더 조작 확인(Playwright) ⓐ ⓑ ⓒ ⓓ ⓔ(숨김 곡선) ⓕ ⓖ(포커스 · 속성) ⓗ ⓘ 통과 — build-log 기록 그대로 받아들임",

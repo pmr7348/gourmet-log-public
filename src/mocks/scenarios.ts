@@ -1,5 +1,6 @@
 import { HttpResponse, delay, http, passthrough } from "msw";
 import type { Facts } from "../lib/notify.ts";
+import { trackLookup } from "../lib/placeLookup.ts";
 import type { RequestHandler } from "msw";
 import { cleanReasons } from "../lib/reasons.ts";
 import type { Rating, ReasonId } from "../lib/types.ts";
@@ -156,6 +157,11 @@ function doneStatus(seed: string, o: { photos: number; ids: string[]; firstSaved
 /** 읽지 못한 사진의 목록 (F28) — 고른 순서와 파일 이름 */
 const failedFiles = (...orders: number[]) => orders.map((order) => ({ order, name: `IMG_204${order}.jpg` }));
 
+/** 위치 없는 방문 두 건(v3 · v13)을 세운다 */
+function seedNoLocation() {
+  if (!db.visits.some((x) => x.id === extraUnmatched.id)) db.visits.push(structuredClone(extraUnmatched));
+}
+
 /** 빠진 사진이 있는 정리 결과의 모양 — 주소의 fx 이름이 정한다 (flows 「first-run 캡처 픽스처」) */
 function partialFacts() {
   switch (new URLSearchParams(window.location.search).get("fx")) {
@@ -168,6 +174,10 @@ function partialFacts() {
     case "repick-failed-again":
       return { readFailed: [...failedFiles(2), { order: 5, name: "IMG_2047.jpg", nameOnly: true }], repickFailed: true };
     // 6장 중 4장 실패 · 로그인 전 첫 기록 · 위치를 읽지 않음 — 가장 빽빽한 모양
+    // 읽지 못한 사진 + 저장된 방문 모두 위치 없음 · 첫 기록 (F29 location-missing)
+    case "location-missing":
+      seedNoLocation();
+      return { readFailed: failedFiles(2), firstSaved: true, ids: ["v3", "v13"], visits: 2, photos: 2 };
     case "crowded":
       return { readFailed: failedFiles(2, 3, 5, 6), firstSaved: true, locationOff: "askable", ids: ["v9", "v3"], visits: 2, photos: 2 };
     default:
@@ -399,6 +409,17 @@ export const scenarios = {
         return HttpResponse.json({ phase: "done", photos: 2, visits: 2, places: 0, ids: ["v3", "v13"], needsCheck: 2, seed: "done-all-unmatched", locationOff: f === "blocked" ? "blocked" : "askable", ...(result ? { locationResult: result } : {}) });
       }),
     ],
+    // 모든 방문에 위치 없음 · 권한 안내 값 없음 (F29). fx first-saved · finding(위치 있는 방문 1건을 찾는 중) · has-location(위치는 있는데 미정)
+    "done-location-missing": [
+      http.get("/api/scan/status", () => {
+        seedNoLocation();
+        const f = fxName();
+        const located = f === "has-location" ? ["v3", "v13"] : f === "finding" ? ["v3"] : [];
+        for (const v of db.visits) if (located.includes(v.id)) delete v.noLocation;
+        if (f === "finding") trackLookup(["v3"], delay(1500));
+        return HttpResponse.json({ phase: "done", photos: 2, visits: 2, places: 0, ids: ["v3", "v13"], needsCheck: 2, seed: "done-location-missing", ...(f === "first-saved" ? { firstSaved: true } : {}) });
+      }),
+    ],
     // 방문 3건 · 모두 그 식당의 첫 방문 — 도장 없음 · 「다시 간 식당」 줄 없음 · 사진 없는 방문 1건
     "done-no-revisit": [doneStatus("done-no-revisit", { photos: 8, ids: ["v9", "v5", "v4"] })],
     // done 과 같은 11건 · 「11건 모두 보기」를 펼친 뒤 모양 — 연출 없이 최종 모양
@@ -458,6 +479,8 @@ export const scenarios = {
     ],
     // 사진에 위치가 없음 — 찍은 지 2시간을 넘김 (empty) / 2시간 안(empty-recent). no-taken-at: 찍은 시각을 믿을 수 없어 방금 찍은 사진으로 치지 않는다 (pc-98)
     empty: [
+      // fx guide-iphone — 아이폰 브라우저로 판정한 모양 (F29-b)
+      uiFx("register-confirm", (fx) => (fx === "guide-iphone" ? { guideIphone: true } : {})),
       candidates(() => {
         const body = candidatesBody(true);
         return fxName() === "no-taken-at" ? { ...body, takenAt: minutesAgo(1), takenAtKnown: false } : body;

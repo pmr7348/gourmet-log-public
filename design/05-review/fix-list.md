@@ -1,3 +1,5 @@
+해결됨 — 라운드 location-tag-guide 2 PASS (lt-01~07 해소 · lt-08 이월 · 새 Minor lt-09 · lt-10 은 review.json)
+해결됨 — 라운드 location-tag-guide 1 PASS (Critical · Major 0 · 새 Minor 8 은 review.json)
 해결됨 — 라운드 export-csv 4 PASS (ec-r3-01 해소 · Minor 는 review.json)
 라운드 export-csv 3 FAIL — 상한(3라운드) 도달, 사용자 판단 필요. 아래 2회차 두 항목은 해결됨. 남은 지적은 review.json 의 ec-r3-01(Critical)
 # fix-list · 라운드 export-csv 2 (최대 3라운드)

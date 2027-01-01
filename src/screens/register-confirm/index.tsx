@@ -27,6 +27,7 @@ import { ScreenTopBar } from "../../components/custom/ScreenTopBar/index.tsx";
 import { Frame, Gutter } from "../../ui/Frame.tsx";
 import { Ico, svgs } from "../../ui/icons.tsx";
 import { LocationNotice } from "../../ui/LocationNotice.tsx";
+import { LocationTagNote } from "../../ui/LocationTagNote.tsx";
 import { queueResultToast, showUndoneNote } from "../../ui/ResultToast.tsx";
 import { EmptyState } from "../../ui/States.tsx";
 import { useInit } from "../../ui/lists.tsx";
@@ -58,6 +59,8 @@ type Init = {
   /** 다시 고른 사진을 모두 못 읽은 모양 (픽스처) */
   repickFailed?: boolean;
   readFailed?: { failed: { order: number; name: string }[]; retried?: boolean };
+  /** 켜는 방법 창에서 아이폰 순서를 먼저 (픽스처 — 실제 흐름은 여는 기기로 정한다) */
+  guideIphone?: boolean;
 };
 type Cand = {
   photo?: string;
@@ -94,11 +97,42 @@ function setPhotoHeight(frame: HTMLElement, height: string | null) {
   else slot.dataset.fitHeight = "";
   [slot, ...slot.querySelectorAll<HTMLElement>(".photo-ratio, .seed-aspect-ratio")].forEach((b) => (b.style.height = height ?? ""));
 }
+/** 첫 화면 맞춤의 넘침 — 사진을 줄이거나 빼는 ③ · ④ 는 위치 태그 안내 높이를 빼고 잰다: 안내 때문에 올린 사진이 줄지 않는다 (31-1) */
+const fitOverflow = (frame: HTMLElement, next: number, total: number) => total - (next >= 3 ? noteHeight(frame) : 0);
+/** 안내가 더한 높이 — 안전 영역은 빼지 않는다(안내가 없으면 하단 바가 갖던 몫이다) */
+function noteHeight(frame: HTMLElement) {
+  const note = frame.querySelector<HTMLElement>(".loc-tag");
+  const bar = frame.querySelector<HTMLElement>(".bottom-bar");
+  return note ? note.offsetHeight - ((bar && parseFloat(getComputedStyle(bar).bottom)) || 0) : 0;
+}
+
+/**
+ * 첫 줄 걸치기 (31-1 · lt-05) — 안내가 있는 empty-recent 에서, 안내 글 첫 줄이 첫 화면에 온전히 들지 않으면 사진 높이를 더 줄인다.
+ * 줄여도 못 걸치면(여유 < 필수) 손대지 않는다. 위치 없음(empty)은 하지 않는다. fitSteps 뒤에 매번 부른다 — fitPhoto 가 높이를 지운다
+ */
+function peekNote(frame: HTMLElement) {
+  if (frame.dataset.firstFit === "empty") return;
+  const note = frame.querySelector<HTMLElement>(".loc-tag");
+  const text = note?.querySelector<HTMLElement>(".copy");
+  const bar = frame.querySelector<HTMLElement>(".bottom-bar");
+  const slot = frame.querySelector<HTMLElement>(".rc-photo [data-photo-slot]");
+  if (!note || !text || !slot || slot.offsetHeight === 0) return;
+  const root = getComputedStyle(document.documentElement);
+  const dimension = (name: string) => parseFloat(root.getPropertyValue(name)) || 0;
+  const visible = document.documentElement.clientHeight - ((bar && parseFloat(getComputedStyle(bar).bottom)) || 0);
+  const top = note.getBoundingClientRect().top - frame.getBoundingClientRect().top;
+  const need = top + parseFloat(getComputedStyle(note).paddingTop) + parseFloat(getComputedStyle(text).lineHeight) - visible;
+  const room = slot.offsetHeight - dimension("--seed-dimension-x16") * 2;
+  if (need <= 0 || room < need) return;
+  setPhotoHeight(frame, `${slot.offsetHeight - Math.min(Math.ceil(need + dimension("--seed-dimension-x2")), room)}px`);
+}
+
 /** 보이지 않게 놓은 결과 짜임에 첫 화면 맞춤을 건 값을 불러오는 화면에 그대로 옮긴다 (30-10 · fr-r4-03) */
 function copyFit(ghost: HTMLElement, frame: HTMLElement) {
   ghost.querySelectorAll("[data-testid]").forEach((n) => n.removeAttribute("data-testid"));
   const over = () => ghost.offsetHeight - document.documentElement.clientHeight;
-  fitSteps(ghost, 4, 0, (el, step) => fitPhoto(el, step, over), over);
+  fitSteps(ghost, 4, 0, (el, step) => fitPhoto(el, step, () => fitOverflow(el, step, over())), (next) => fitOverflow(ghost, next, over()));
+  peekNote(ghost);
   if (ghost.dataset.fit) frame.dataset.fit = ghost.dataset.fit;
   else delete frame.dataset.fit;
   const slot = ghost.querySelector<HTMLElement>(".rc-photo [data-photo-slot]");
@@ -490,7 +524,11 @@ function Body({ id, init }: { id?: string; init: Init }) {
     enabled: (frame) => frame.hasAttribute("data-first-fit"),
     frame: () => document.querySelector<HTMLElement>(".rc-frame:not(.rc-ghost .rc-frame)"),
     steps: 4,
-    apply: fitPhoto,
+    // 위치 없음(empty)은 그림 · 간격까지만 — 사진은 줄이지 않는다 (31-1)
+    limit: (frame) => (frame.dataset.firstFit === "empty" ? 2 : 4),
+    overflow: (frame, next) => fitOverflow(frame, next, overflowOf(frame)),
+    apply: (frame, step) => fitPhoto(frame, step, () => fitOverflow(frame, step, overflowOf(frame))),
+    after: peekNote,
   });
   // ── 어떤 모양인가 (응답 · 지금 위치 진행 · 브라우저 사정으로 정한다) ──
   const basis: "photo" | "current" = inCurrent ? "current" : (data?.basis ?? init.basis ?? "photo");
@@ -668,6 +706,7 @@ function Body({ id, init }: { id?: string; init: Init }) {
       </div>
     );
 
+  const tagNote = (state: "empty" | "empty-recent") => <LocationTagNote ns={`${k}.${state}`} align="center" finishFirst iphoneFirst={init.guideIphone || undefined} />;
   const emptyRecent =
     kind === "empty-recent" || showGhost ? (
         <EmptyState
@@ -699,13 +738,15 @@ function Body({ id, init }: { id?: string; init: Init }) {
           notice={<LocationNotice boxed bare />}
           compact
           bodyPhrases
+          // 위치 읽기를 허용하지 않은 모양은 권한 안내가 까닭을 말한다 — 한 화면에 까닭 안내는 하나 (F29-a)
+          after={locationOff ? undefined : tagNote("empty-recent")}
         />
     ) : null;
   const title = changing ? t(`${k}.default.${moveAll ? "pick-place-title" : "change-place-title"}`) : t(`${k}.${kind === "photo-only" ? "default" : kind === "change-no-others" ? "default" : kind}.nav-title`);
 
   return (
     <>
-    <Frame bottom={bottom} className="rc-frame" firstFit={kind === "empty-recent" || kind === "no-candidates"}>
+    <Frame bottom={bottom} className="rc-frame" firstFit={kind === "empty" ? "empty" : kind === "empty-recent" || kind === "no-candidates"}>
       <ScreenTopBar variant="plain" title={title} onBack={onBack} />
       <PhotoBlock data={data ?? ahead} />
 
@@ -748,6 +789,7 @@ function Body({ id, init }: { id?: string; init: Init }) {
           title={t(`${k}.empty.empty-title`)}
           body={t(`${k}.empty.empty-body`)}
           action={searchPlace(true, false)}
+          after={tagNote("empty")}
         />
       ) : null}
 

@@ -3050,6 +3050,34 @@
           "contentKey": "screens.scan.done-read-partial.scan-duplicate-note"
         },
         {
+          "element": "location-tag-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done-location-missing.location-tag-note",
+          "note": "31-1 · F29-a 조건일 때만 · 카드 목록 → first-save-note 다음 · 창은 done-location-missing 과 같음"
+        },
+        {
+          "element": "location-guide-open",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.location-guide-open",
+          "note": "31-1 · 상자 없는 글 버튼 · 누름 x12"
+        },
+        {
           "element": "go-home",
           "kind": "seed",
           "component": "ActionButton",
@@ -3154,6 +3182,409 @@
           "contentKey": "common.photo-location-sheet.skip",
           "note": "주 버튼과 같은 크기 · 결과 화면에서 열면 common.photo-location-sheet.later",
           "overlay": "photo-location-sheet"
+        }
+      ],
+      "done-location-missing": [
+        {
+          "element": "screen-top-bar",
+          "kind": "custom",
+          "component": "ScreenTopBar",
+          "props": {
+            "variant": "plain",
+            "left": "back-button"
+          },
+          "tokens": [
+            "--seed-color-bg-layer-default",
+            "--seed-color-bg-transparent",
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-x14",
+            "--seed-safe-area-top",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "design-rules 13-14 — 화면 위 고정(sticky top, 상단 높이 390↑ x14 · 360 x12). 맨 위 경계 없음 · 스크롤 중 1px 구분선(d2, 6-9)."
+        },
+        {
+          "element": "back-button",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small",
+            "layout": "iconOnly"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.back",
+          "inTopBar": true
+        },
+        {
+          "element": "nav-title",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t5Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.nav-title",
+          "inTopBar": true
+        },
+        {
+          "element": "done-illustration",
+          "kind": "seed",
+          "component": "ImageFrame",
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-dimension-x16",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.done-illustration-alt",
+          "note": "graphic: scan-done-book.svg — 도장 점 없는 변형(다시 간 기록 0 · 연출 없음) · 그림 칸 높이 calc(x16 × 2.5)=160 (26-1)"
+        },
+        {
+          "element": "result-summary",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t8Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x4"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.result-summary"
+        },
+        {
+          "element": "unmatched-explain",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x1"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.unmatched-explain"
+        },
+        {
+          "element": "first-save-note",
+          "kind": "seed",
+          "component": "Callout",
+          "props": {
+            "tone": "neutral"
+          },
+          "tokens": [
+            "--seed-color-bg-neutral-weak",
+            "--seed-radius-r3",
+            "--seed-color-fg-neutral"
+          ],
+          "note": "왼쪽 첫 기록 도장(14절 19행) + 안내 상자(12-4) · export-from-note 링크도 같은 상자(Q-056) · 첫 기록일 때만",
+          "contentKey": "screens.scan.done-first-saved.first-save-note"
+        },
+        {
+          "element": "location-tag-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.scan.done-location-missing.location-tag-note",
+          "note": "31-1 · 왼쪽 · first-save-note 다음 · 앱은 -app 키"
+        },
+        {
+          "element": "location-guide-open",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.location-guide-open",
+          "note": "31-1 · 상자 없는 글 버튼 · 누름 x12"
+        },
+        {
+          "element": "found-list",
+          "kind": "seed",
+          "component": "Box",
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-dimension-x12",
+            "--seed-dimension-spacing-x-global-gutter",
+            "--seed-dimension-x4"
+          ],
+          "note": "26-2 찾은 방문 카드 목록(ul) — 머리 묶음 아래 x12 · 카드 사이에만 1px 구분선 · 최근 날짜 순 · 5건 이하 모두 · 6건 이상 4줄 + show-all-found · 이 상태는 바로 위에 location-tag-note 가 있는 동안 위 간격 x4 (31-1 lt-01)"
+        },
+        {
+          "element": "found-card",
+          "kind": "custom",
+          "component": "FoundVisitCard",
+          "props": {
+            "placeKind": "named | undecided",
+            "nth": "number?"
+          },
+          "tokens": [
+            "--seed-dimension-x12",
+            "--seed-dimension-x16",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2",
+            "--seed-dimension-x1",
+            "--seed-radius-r1",
+            "--seed-color-bg-neutral-weak",
+            "--seed-color-bg-neutral-weak-pressed",
+            "--seed-color-fg-neutral",
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-spacing-x-global-gutter"
+          ],
+          "note": "26-2 격자 [사진 x12 | 글 | n번째] · 열 사이 x3 · 최소 높이 x16 · 이름 t5Bold 두 줄까지 · 식당 미정 t5Regular muted · 날짜 t3Regular muted · 사진 없음 = 25-2 no-photo-tile · 눌림 → open-found-visit · 도장 없음 · done-all-unmatched: 카드 이름 자리는 모두 식당 미정(placeKind=undecided) · 다시 간 0건"
+        },
+        {
+          "element": "needs-check-line",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted",
+            "--seed-dimension-x3"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.needs-check-line",
+          "note": "식당 미정 n건 사실 한 줄(독촉 없음) — 카드에서도 기록함에서도 정할 수 있다는 뜻 · 미정 0건이면 없음 (Q-042 · pc-204)"
+        },
+        {
+          "element": "go-home",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "brandSolid",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-bg-brand-solid",
+            "--seed-color-palette-static-white"
+          ],
+          "contentKey": "screens.scan.done-all-unmatched.go-home"
+        },
+        {
+          "element": "camera-location-guide",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x12"
+          ],
+          "note": "31-2 · Handle · 최대 높이 92dvh · Body 만 스크롤 · 넘칠 때 data-tall",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "camera-location-guide-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.camera-location-guide.title",
+          "note": "BottomSheet.Title",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-after-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.after-note",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-web-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "common.camera-location-guide.web-note",
+          "note": "웹만",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-galaxy",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-title",
+          "note": "묶음 머리글 · 위 1px --op-line",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-1",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-1",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-2",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-2",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-3",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-3",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-iphone",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-title",
+          "note": "묶음 머리글 · 위 1px --op-line",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-1",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-1",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-2",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-2",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-3",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-3",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-4",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-4",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-variation-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "common.camera-location-guide.variation-note",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "camera-location-guide-close",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.camera-location-guide.close",
+          "note": "Footer 고정",
+          "overlay": "camera-location-guide"
         }
       ]
     },
@@ -10557,6 +10988,256 @@
           ],
           "contentKey": "screens.register-confirm.empty.empty-title",
           "note": "위치 없음 전용 제목"
+        },
+        {
+          "element": "location-tag-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.empty.location-tag-note",
+          "note": "31-1 · 가운데 · 하단 바 다음 · 앱은 -app 키 · F29-a 조건일 때만"
+        },
+        {
+          "element": "location-guide-open",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.location-guide-open",
+          "note": "31-1 · 상자 없는 글 버튼 · 누름 x12"
+        },
+        {
+          "element": "camera-location-guide",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x12"
+          ],
+          "note": "31-2 · Handle · 최대 높이 92dvh · Body 만 스크롤 · 넘칠 때 data-tall",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "camera-location-guide-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.camera-location-guide.title",
+          "note": "BottomSheet.Title",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-after-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.after-note",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-finish-first",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.finish-first",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-web-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "common.camera-location-guide.web-note",
+          "note": "웹만",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-galaxy",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-title",
+          "note": "묶음 머리글 · 위 1px --op-line",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-1",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-1",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-2",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-2",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-3",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-3",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-iphone",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-title",
+          "note": "묶음 머리글 · 위 1px --op-line",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-1",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-1",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-2",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-2",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-3",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-3",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-4",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-4",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-variation-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "common.camera-location-guide.variation-note",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "camera-location-guide-close",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.camera-location-guide.close",
+          "note": "Footer 고정",
+          "overlay": "camera-location-guide"
         }
       ],
       "find-place": [
@@ -11271,7 +11952,7 @@
             "--seed-dimension-x3",
             "--seed-dimension-x10"
           ],
-          "note": "올린 사진 · 촬영 일시 그대로 유지 (13-7). A 시안 유지: 인화 3:2"
+          "note": "올린 사진 · 촬영 일시 그대로 유지 (13-7). A 시안 유지: 인화 3:2 · 위치 태그 안내 첫 줄이 가려지면 높이만 더 줄임(최소 x16×2 · 31-1 lt-05)"
         },
         {
           "element": "empty-placeholder",
@@ -11435,6 +12116,256 @@
             "--seed-color-fg-neutral-muted"
           ],
           "contentKey": "screens.register-confirm.empty-recent.blocked-note"
+        },
+        {
+          "element": "location-tag-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "screens.register-confirm.empty-recent.location-tag-note",
+          "note": "31-1 · 가운데 · 하단 바 다음 · 앱은 -app 키 · F29-a 조건일 때만"
+        },
+        {
+          "element": "location-guide-open",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "ghost",
+            "size": "small"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral",
+            "--seed-dimension-x12"
+          ],
+          "contentKey": "common.location-guide-open",
+          "note": "31-1 · 상자 없는 글 버튼 · 누름 x12"
+        },
+        {
+          "element": "camera-location-guide",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [
+            "--seed-color-bg-layer-floating",
+            "--seed-dimension-x12"
+          ],
+          "note": "31-2 · Handle · 최대 높이 92dvh · Body 만 스크롤 · 넘칠 때 data-tall",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "camera-location-guide-title",
+          "kind": "seed",
+          "component": "BottomSheet",
+          "tokens": [],
+          "contentKey": "common.camera-location-guide.title",
+          "note": "BottomSheet.Title",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-after-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.after-note",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-finish-first",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.finish-first",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-web-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "common.camera-location-guide.web-note",
+          "note": "웹만",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-galaxy",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-title",
+          "note": "묶음 머리글 · 위 1px --op-line",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-1",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-1",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-2",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-2",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "galaxy-step-3",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.galaxy-step-3",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-iphone",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t4Bold"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-title",
+          "note": "묶음 머리글 · 위 1px --op-line",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-1",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-1",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-2",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-2",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-3",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-3",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "iphone-step-4",
+          "kind": "custom",
+          "component": "NumberedSteps",
+          "props": {
+            "variant": "plain"
+          },
+          "tokens": [
+            "--seed-dimension-x6",
+            "--seed-dimension-x3",
+            "--seed-dimension-x2"
+          ],
+          "contentKey": "common.camera-location-guide.iphone-step-4",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "location-guide-variation-note",
+          "kind": "seed",
+          "component": "Text",
+          "props": {
+            "textStyle": "t3Regular"
+          },
+          "tokens": [
+            "--seed-color-fg-neutral-muted"
+          ],
+          "contentKey": "common.camera-location-guide.variation-note",
+          "overlay": "camera-location-guide"
+        },
+        {
+          "element": "camera-location-guide-close",
+          "kind": "seed",
+          "component": "ActionButton",
+          "props": {
+            "variant": "neutralOutline",
+            "size": "large"
+          },
+          "tokens": [
+            "--seed-color-stroke-neutral-muted",
+            "--seed-radius-r1"
+          ],
+          "contentKey": "common.camera-location-guide.close",
+          "note": "Footer 고정",
+          "overlay": "camera-location-guide"
         }
       ],
       "locate-denied": [

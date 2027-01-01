@@ -29,13 +29,13 @@ export type VisitView = {
   timeUncertain?: boolean;
   /** 시각 출처 — 일시 줄 · 카드가 이 값으로 라벨을 가른다 (20-17). 예전 기록은 timeUncertain 으로 photo / unknown */
   timeSource?: TimeSource;
+  /** 사진에서 위치를 알 수 없음 — 식당 정하기가 거리순 후보 없이 바로 식당 찾기로(Q-017) · 정리 끝의 위치 태그 안내(F29-a) */
+  noLocation?: boolean;
 };
 
 export type VisitDetail = VisitView & {
   menuLines: MenuLine[];
   timeUncertain?: boolean;
-  /** 사진에서 위치를 알 수 없음 — 식당 정하기가 거리순 후보 없이 바로 식당 찾기로 (Q-017) */
-  noLocation?: boolean;
   /** 사진을 넣은 적이 있는가(F23 · pc-149) — 참이면서 이 기기에 파일이 없으면 「이 기기에는 사진이 없어요」, 아니면 사진 자리를 접는다. 값 없음 · 거짓은 같게 읽는다 */
   hasPhoto?: boolean;
   /** 이 기기에서 사진을 뺐다는 표시(F23-e · 판정 ⓑ) — 참이면 hasPhoto 가 참이어도 접힌 no-photo(설명 없음). 사진 파일과 같은 기기 저장소에만 있다 */

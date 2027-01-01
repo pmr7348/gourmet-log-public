@@ -10,6 +10,7 @@ import "./styles/camera.css";
 import "./styles/account.css";
 import "./styles/intro.css";
 import "./styles/first-run.css";
+import "./styles/location-tag.css";
 import App from "./App.tsx";
 import { AppErrorBoundary, DevCrash } from "./ui/AppError.tsx";
 import { setBeforeNavigate } from "./lib/router.tsx";

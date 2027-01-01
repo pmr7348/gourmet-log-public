@@ -20,12 +20,25 @@ export function splitTail(sentence: string): { head: string; tail: string } {
  * 각 문장의 짧은 끝말은 `.nowrap` 으로 묶어 한 낱말 줄 · 구 가운데 꺾임을 막는다 (13-7a ② ③).
  * content.json 문구는 그대로 두고 여기서만 나눈다.
  */
-export function Sentences({ text }: { text: string }) {
+export function Sentences({ text, phrases = false }: { text: string; phrases?: boolean }) {
   const parts = text.split(/(?<=[.?!])\s+/).filter((s) => s !== "");
   return (
     <>
       {parts.map((s, i) => {
         const { head, tail } = splitTail(s);
+        // phrases — 쉼표 · 「-면」 뒤에서만 꺾는다. 그런 자리가 없는 문장은 끝말 묶음 그대로
+        const chunks = phrases ? s.split(/(?<=[,면])\s+/) : [];
+        if (chunks.length > 1)
+          return (
+            <span key={i} className="copy-sentence">
+              {chunks.map((c, k) => (
+                <Fragment key={k}>
+                  {k > 0 ? " " : null}
+                  <span className="copy-phrase">{c}</span>
+                </Fragment>
+              ))}
+            </span>
+          );
         return (
           <span key={i} className="copy-sentence">
             {head === "" ? (

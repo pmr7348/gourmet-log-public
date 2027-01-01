@@ -253,7 +253,7 @@ function OnboardingPages({ page, setPageRaw, goHome }: { page: number; setPageRa
       {i < TOTAL - 1 ? (
         <div className="ob-body">
           <Text textStyle="t4Regular" color="fg.neutralMuted" className="copy" data-testid={on ? "intro-body" : undefined}>
-            <Sentences text={t(`${keyOf(i)}.intro-body`)} />
+            <Sentences text={t(`${keyOf(i)}.intro-body`)} phrases={keyOf(i).endsWith("page-2")} />
           </Text>
         </div>
       ) : (

@@ -21,6 +21,8 @@ export type ScanResult = {
   scrollTop: number;
   /** 이번 정리의 방문 표시를 이미 두었는가 */
   marked?: boolean;
+  /** 위치 태그 안내를 세우는가 — 처음 정리가 끝났을 때 정하고 그 뒤에는 꺼지기만 한다 (flows F29-a) */
+  tagNote?: boolean;
 };
 
 const store = (): Storage | null => {
@@ -54,7 +56,11 @@ export function patchResult(p: Partial<ScanResult>) {
 export function openResult(init: Omit<ScanResult, "scrollTop">): ScanResult {
   const cur = readResult();
   if (cur && cur.key === init.key) return cur;
-  const made: ScanResult = { ...init, scrollTop: 0 };
+  // 같은 정리에 사진이 더해져 열쇠가 바뀐 것이면 위치 태그 안내의 답은 잇는다 — 다시 켜지 않는다
+  const [ids, seed] = init.key.split("|");
+  const [curIds, curSeed] = cur?.key.split("|") ?? [];
+  const same = seed === curSeed && ids.split(",").some((id) => id && curIds?.split(",").includes(id));
+  const made: ScanResult = { ...init, scrollTop: 0, ...(same ? { tagNote: cur?.tagNote } : {}) };
   writeResult(made);
   return made;
 }

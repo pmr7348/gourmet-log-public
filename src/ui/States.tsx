@@ -16,7 +16,7 @@ function StateArt({ art, image }: { art: Art; image?: string }) {
 }
 
 /** 빈 · 오류 상태 한 짜임 (13-12) — 그림 → 제목 t5Bold → 본문 t4Regular muted(balance) → 같은 하단 고정 바의 주 행동 */
-export function EmptyState({ art, image, title, body, action, secondary, tid, extra, wideExtra, notice, noticeInline, compact, live, titleTid, bodyTid, bodyFlash, titleSentences, bodyPhrases, top, below, noArt }: { art: Art; image?: string; title?: string; body?: string; action?: ReactNode; secondary?: ReactNode; tid?: string; /** 본문 아래 한 줄 · 보조 행동(상태 안내) — 본문과 x4 */ extra?: ReactNode; /** 안내 상자 · 띠 — 화면 gutter 폭(x 17 · 폭 화면−34)으로 본문 아래 x4 에 선다(21-2 pn-04) */ wideExtra?: ReactNode; /** 본문 맨 아래 · 하단 바 바로 위에 붙는 한 줄(위 간격 x3) — 위치 전송 고지 */ notice?: ReactNode; /** notice 를 하단 바 위가 아니라 본문 바로 아래 x3 에 둔다(그림 · 제목 · 본문 · 상자를 한 묶음으로 가운데 정렬 — 20-20 ①) */ noticeInline?: boolean; /** 그림 · 위아래 여백을 줄여 고지 + 두 버튼 바까지 한 화면에 들어오게 한다(empty-recent) */ compact?: boolean; /** 제목 · 본문을 상태가 바뀔 때 한 번 읽히는 알림 영역으로 (role=status · aria-live=polite) */ live?: boolean; titleTid?: string; bodyTid?: string; /** 요청 수 제한 안내 — 숫자가 있으면 본문이 안내 줄 모양(rate-note)이 되고, 값이 바뀔 때마다 한 번 강조된다 */ bodyFlash?: number; /** 제목이 두 문장 이상이면 문장마다 한 줄로 (13-7a) */ titleSentences?: boolean; /** 본문을 뜻 덩어리에서 먼저 꺾는다 (fr-r1-11) */ bodyPhrases?: boolean; /** 위에서부터 쌓는다(세로 가운데 아님) — 위 x8 · 그림 compact (25-7) */ top?: boolean; /** 그림 생략 — 원인을 그림으로 단정하지 않는다 (30-10) */ noArt?: boolean; /** 안내 묶음 아래 화면 폭 전체로 서는 구역들 (25-7) */ below?: ReactNode }) {
+export function EmptyState({ art, image, title, body, action, secondary, tid, extra, wideExtra, notice, noticeInline, compact, live, titleTid, bodyTid, bodyFlash, titleSentences, bodyPhrases, top, below, noArt, after }: { art: Art; image?: string; title?: string; body?: string; action?: ReactNode; secondary?: ReactNode; tid?: string; /** 본문 아래 한 줄 · 보조 행동(상태 안내) — 본문과 x4 */ extra?: ReactNode; /** 안내 상자 · 띠 — 화면 gutter 폭(x 17 · 폭 화면−34)으로 본문 아래 x4 에 선다(21-2 pn-04) */ wideExtra?: ReactNode; /** 본문 맨 아래 · 하단 바 바로 위에 붙는 한 줄(위 간격 x3) — 위치 전송 고지 */ notice?: ReactNode; /** notice 를 하단 바 위가 아니라 본문 바로 아래 x3 에 둔다(그림 · 제목 · 본문 · 상자를 한 묶음으로 가운데 정렬 — 20-20 ①) */ noticeInline?: boolean; /** 그림 · 위아래 여백을 줄여 고지 + 두 버튼 바까지 한 화면에 들어오게 한다(empty-recent) */ compact?: boolean; /** 제목 · 본문을 상태가 바뀔 때 한 번 읽히는 알림 영역으로 (role=status · aria-live=polite) */ live?: boolean; titleTid?: string; bodyTid?: string; /** 요청 수 제한 안내 — 숫자가 있으면 본문이 안내 줄 모양(rate-note)이 되고, 값이 바뀔 때마다 한 번 강조된다 */ bodyFlash?: number; /** 제목이 두 문장 이상이면 문장마다 한 줄로 (13-7a) */ titleSentences?: boolean; /** 본문을 뜻 덩어리에서 먼저 꺾는다 (fr-r1-11) */ bodyPhrases?: boolean; /** 위에서부터 쌓는다(세로 가운데 아님) — 위 x8 · 그림 compact (25-7) */ top?: boolean; /** 그림 생략 — 원인을 그림으로 단정하지 않는다 (30-10) */ noArt?: boolean; /** 안내 묶음 아래 화면 폭 전체로 서는 구역들 (25-7) */ below?: ReactNode; /** 하단 고정 바 뒤(흐름의 맨 끝) — 바 밑으로 스크롤해 나오는 안내 (31-1) */ after?: ReactNode }) {
   return (
     <>
     <Gutter style={{ flex: top ? "none" : 1, display: "flex", flexDirection: "column" }}>
@@ -61,6 +61,7 @@ export function EmptyState({ art, image, title, body, action, secondary, tid, ex
         </VStack>
       </div>
     ) : null}
+    {after}
     </>
   );
 }

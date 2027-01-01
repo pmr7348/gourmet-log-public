@@ -23,7 +23,7 @@
         "onboarding-dot-2": "지금 보는 2장",
         "onboarding-dot-3": "3장으로 가기",
         "intro-title": "사진은 식당을, 영수증은 메뉴를",
-        "intro-body": "사진 속 위치로 근처 식당을 찾아요. 메뉴와 가격은 영수증에서 읽어요",
+        "intro-body": "카메라가 위치를 남긴 사진이면 근처 식당이 나와요. 위치가 없으면 이름으로 찾아요",
         "next-button": "다음",
         "intro-visual-alt": "음식 사진에서는 식당 후보와 날짜가, 영수증에서는 메뉴와 가격이 나오는 그림",
         "input-photo": "음식 사진",
@@ -193,6 +193,10 @@
         "scan-duplicate-note": "이미 저장한 사진 {n}장은 또 저장하지 않았어요",
         "open-found-visit-finding": "{date} 식당 찾는 중인 방문 열기",
         "go-home": "기록함 보기"
+      },
+      "done-location-missing": {
+        "location-tag-note": "카메라 「위치 태그」가 꺼져 있었거나 브라우저가 위치를 뺐을 수 있어요. 켜면 다음에 찍는 사진부터 위치가 남아요",
+        "location-tag-note-app": "카메라 「위치 태그」가 꺼져 있었을 수 있어요. 켜면 다음에 찍는 사진부터 위치가 남아요"
       }
     },
     "home": {
@@ -516,7 +520,9 @@
         "nav-title": "식당 정하기",
         "empty-body": "식당을 직접 찾아 주세요",
         "search-place": "이름으로 찾기",
-        "empty-title": "사진에서 위치를 찾지 못했어요"
+        "empty-title": "사진에서 위치를 찾지 못했어요",
+        "location-tag-note": "카메라 「위치 태그」가 꺼져 있었거나 브라우저가 위치를 뺐을 수 있어요. 켜면 다음에 찍는 사진부터 위치가 남아요",
+        "location-tag-note-app": "카메라 「위치 태그」가 꺼져 있었을 수 있어요. 켜면 다음에 찍는 사진부터 위치가 남아요"
       },
       "empty-recent": {
         "nav-title": "식당 정하기",
@@ -531,7 +537,9 @@
         "open-location-settings": "휴대폰 설정 열기",
         "blocked-note": "권한에서 「사진 및 동영상」을 「항상 모두 허용」으로 바꾼 뒤 사진을 다시 골라 주세요",
         "location-allowed-note": "위치를 허용했어요. 이 사진의 위치는 다시 골라야 읽어요. 지금 위치로도 찾을 수 있어요",
-        "repick-failed-again-note": "다시 고른 사진은 읽지 못했어요. 먼저 고른 사진은 그대로예요"
+        "repick-failed-again-note": "다시 고른 사진은 읽지 못했어요. 먼저 고른 사진은 그대로예요",
+        "location-tag-note": "카메라 「위치 태그」가 꺼져 있었거나 브라우저가 위치를 뺐을 수 있어요. 켜면 다음에 찍는 사진부터 위치가 남아요",
+        "location-tag-note-app": "카메라 「위치 태그」가 꺼져 있었을 수 있어요. 켜면 다음에 찍는 사진부터 위치가 남아요"
       },
       "locate-denied": {
         "nav-title": "식당 정하기",
@@ -2140,6 +2148,24 @@
       "price-2": "9,000",
       "total-label": "합계",
       "total-price": "20,000"
+    },
+    "location-guide-open": "켜는 방법 보기",
+    "camera-location-guide": {
+      "title": "위치 태그 켜는 방법",
+      "after-note": "켠 뒤에 찍은 사진부터 위치가 남아요",
+      "finish-first": "켜려면 지금 기록부터 마쳐 주세요",
+      "web-note": "켜져 있는데도 못 찾으면 브라우저가 위치를 뺐을 수 있어요. 그때는 식당 이름으로 찾으면 돼요",
+      "galaxy-title": "갤럭시",
+      "galaxy-step-1": "「카메라」 앱을 열어요",
+      "galaxy-step-2": "톱니바퀴 모양 「설정」을 눌러요",
+      "galaxy-step-3": "「위치 태그」를 켜요",
+      "iphone-title": "아이폰",
+      "iphone-step-1": "「설정」 앱을 열어요",
+      "iphone-step-2": "「개인정보 보호 및 보안」에서 「위치 서비스」를 눌러요",
+      "iphone-step-3": "「카메라」를 눌러요",
+      "iphone-step-4": "「앱을 사용하는 동안」을 골라요",
+      "variation-note": "기종 · 버전에 따라 메뉴 이름이 다를 수 있어요",
+      "close": "닫기"
     }
   },
   "notes": {
@@ -2161,7 +2187,7 @@
     "scan.done-all-unmatched.unmatched-explain-location-off": "fr-r1-05 · 위치를 읽지 않은 결과에서만. 이유는 아래 위치 안내 상자 하나가 말함",
     "onboarding.default.intro-title": "writing:원칙1 · 질문형 제목을 공감 문장으로 (O-01) · 해요체, 마침표 없음",
     "onboarding.default.intro-body": "first-run fr-05 · 두 짧은 문장(문장당 21자 안쪽) · 도장 풀이 유지 · writing:원칙7 · 1.3배 잘림은 /build measure",
-    "onboarding.page-2.intro-body": "user-decision 2026-12-27 · 짧은 두 문장 · usability:정확성 · 「근처 식당」은 하나로 정해 준다는 뜻이 아님(그림 결과는 「식당 후보」) · 이름으로 찾기는 본문에서 뺌 · 1.3배 잘림은 /build measure",
+    "onboarding.page-2.intro-body": "location-tag-guide 2027-01-01 · flows F29 · 사진에 위치가 있어야 식당이 나옴을 미리 말함 · 영수증 문장은 제목이 말해 뺌 · 「근처 식당」은 하나로 정해 준다는 뜻이 아님 · 기기 전용 말(위치 태그)은 쓰지 않음 · 1.3배 잘림은 /build measure",
     "onboarding.page-3.intro-title": "writing:원칙8 · 사진첩 전체 자동 정리를 되는 것처럼 말하지 않음 · 기존 값 변경",
     "onboarding.page-3.permission-note": "qa-ov · 안내 상자 두 줄 · 옛 onboarding-multi-note(여러 장 · 한 장 모두 된다)를 첫 문장에 합침 · home.empty.empty-photo-note 와 어긋남 (보고 참조) · user-decision · 고른 사진만 읽어요 취지 · 기존 값 변경 (옛 「기기 밖으로 나가지 않아요」는 영수증 OCR 전송과 어긋나 뺌)",
     "scan.loading.leave-note": "prd · EX-09 / AC-F3-14 (찾은 · 기록함 · 남 한 문장, 나가는 길 이름과 다른 글자)",
@@ -2901,6 +2927,12 @@
     "common.csv.list-separator": "writing:원칙6 · 한 칸에 메뉴 여러 개 · 평가 이유 여러 개를 이음 · 가격의 쉼표와 겹치지 않게 가운뎃점",
     "settings.default.export-before-delete": "writing:원칙8 · 지우기 전 창 모두(export-before-logout · -delete-account · -erase-deleted 같은 값) · 파일에 사진이 없음을 누르기 전에 · 「자세히」를 접어도 보이는 링크에 둠",
     "settings.default.export-scope-note": "prd · writing:원칙8 · 파일에 사진이 담기지 않는다는 사실 · signed-in 도 같은 문장",
-    "settings.account-deleted.export-deleted-scope-note": "writing:원칙8 · ec-r1-02 · 「기록 내보내기」와 따로라는 사실 + 다른 범위 안내와 같은 사진 문장 · 「지워진 계정의 기록」은 위 요약 줄과 단추가 말해 뺌"
+    "settings.account-deleted.export-deleted-scope-note": "writing:원칙8 · ec-r1-02 · 「기록 내보내기」와 따로라는 사실 + 다른 범위 안내와 같은 사진 문장 · 「지워진 계정의 기록」은 위 요약 줄과 단추가 말해 뺌",
+    "register-confirm.empty.location-tag-note": "flows F29-a · 웹은 까닭 둘 · 원인 단정 금지 · 「다음에 찍는 사진부터」 · empty-recent 도 같은 값 · -app 은 까닭 하나 · writing:원칙8 · usability:정확성",
+    "scan.done-location-missing.location-tag-note": "flows F29-a · register-confirm 과 같은 값 · F29-a 의 「카드에서 정해 주세요」 취지는 같은 화면의 needs-check-line 이 대신함(조건상 미정 1건 이상이면 늘 섬) · 상태 이름이 아니라 F29 조건이 서는 모든 정리 끝 화면이 이 키를 읽음 · 다른 글은 done-all-unmatched 키를 그대로 씀",
+    "common.camera-location-guide.web-note": "lt-04 · 원인 단정 없이 다음 행동 · 등록 확인(「이름으로 찾기」)과 정리 끝(카드 → 식당 정하기) 둘 다 맞게 버튼 이름을 인용하지 않음 · writing:원칙8 · usability:오류회복성",
+    "common.camera-location-guide.finish-first": "flows F29-b · register-confirm 에서 연 창만 · 「켜려면」 조건을 앞에 두어 켜라고 시키지 않음 · usability:사용자 주도권",
+    "common.camera-location-guide.galaxy-step-2": "location-tag-guide 계획 · 삼성전자서비스 solution/37015 메뉴 이름 · 갤럭시 실제 폰 확인 필요",
+    "common.camera-location-guide.iphone-step-4": "llm-inferred · 아이폰 메뉴 이름은 Apple 커뮤니티 답변 기준, 공식 문서 본문 미확인"
   }
 }

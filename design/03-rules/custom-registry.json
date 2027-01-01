@@ -878,9 +878,10 @@
       "name": "NumberedSteps",
       "reason": "번호 원 + 짧은 이름 + 설명이 한 줄로 이어지는 세 단계 미리보기 목록이 SEED 에 없다(List 는 번호 · 두 줄 글 칸이 없다). 온보딩 3쪽과 scan.default 가 한 부품으로 같은 모양 · 같은 말이어야 한쪽만 바뀌지 않는다(O-04 · pc-163)",
       "spec": {
-        "structure": "순서 목록(ol). 항목 = 한 줄 3열 격자 행(24-5): [번호 원(지름 x6 · 테두리 1px fg-neutral-subtle · 숫자 t2Bold fg-neutral-muted tnum) | 이름 t4Bold fg-neutral(nowrap · 줄 높이 x6 — 세 행 가운데 가장 긴 이름 너비에 맞춰 세 행 같은 칸 너비) | 설명 t3Regular fg-neutral-muted(남는 너비 · 첫 줄 가운데선을 이름 줄에 맞춤 · 둘째 줄은 설명 시작선)]. 번호 원 ↔ 이름 x3 · 이름 ↔ 설명 x2 · 행 사이 x3. 설명은 쉼표 덩어리를 줄 안에서 끊지 않는다(덩어리 nowrap · keep-all · 균형). 높이 ① ② 24 · ③ 두 줄 39 · 목록 111. 눌리지 않는다. 옛 두 줄 모양(이름 위 · 설명 아래)은 폐지",
+        "structure": "순서 목록(ol). 항목 = 한 줄 3열 격자 행(24-5): [번호 원(지름 x6 · 테두리 1px fg-neutral-subtle · 숫자 t2Bold fg-neutral-muted tnum) | 이름 t4Bold fg-neutral(nowrap · 줄 높이 x6 — 세 행 가운데 가장 긴 이름 너비에 맞춰 세 행 같은 칸 너비) | 설명 t3Regular fg-neutral-muted(남는 너비 · 첫 줄 가운데선을 이름 줄에 맞춤 · 둘째 줄은 설명 시작선)]. 번호 원 ↔ 이름 x3 · 이름 ↔ 설명 x2 · 행 사이 x3. 설명은 쉼표 덩어리를 줄 안에서 끊지 않는다(덩어리 nowrap · keep-all · 균형). 높이 ① ② 24 · ③ 두 줄 39 · 목록 111. 눌리지 않는다. 옛 두 줄 모양(이름 위 · 설명 아래)은 폐지 · variant=plain(31-2 camera-location-guide): 2열 [번호 원 x6 | 글 t4Regular fg-neutral] · 이름 칸 없음 · 열 사이 x3 · 행 사이 x2 · 글 첫 줄 가운데를 원 가운데에 · 항목 3~4개 · 눌리지 않음",
         "props": {
-          "items": "{name,description}[3] — name 은 common.steps.name-N · description 은 호출 화면의 step-N 키"
+          "items": "{name,description}[3] — name 은 common.steps.name-N · description 은 호출 화면의 step-N 키",
+          "variant": "'named'(기본 · 위 구조) | 'plain'(items 는 글 문자열)"
         },
         "states": [
           "default"
@@ -895,7 +896,10 @@
         "--seed-color-fg-neutral-muted"
       ],
       "usedIn": [
-        "scan.default"
+        "scan.default",
+        "register-confirm.empty",
+        "register-confirm.empty-recent",
+        "scan.done-location-missing"
       ]
     },
     {

@@ -118,6 +118,47 @@ export function subscribeScreen(fn: () => void) {
   };
 }
 
+// ── 창(시트)의 뒤로 가기 (flows F29-b) ─────────────────────────────
+// 창이 열려 있는 동안 같은 주소의 이력 한 칸을 쌓는다. 그 칸이 빠지는 뒤로 가기는 이탈 막기보다 먼저 창 닫기가 되고,
+// 다른 방법으로 닫으면 그 칸을 걷는다. 앞으로 가기로 그 칸에 닿으면 곧바로 되돌린다(창은 다시 열리지 않는다)
+type SheetState = { i?: number; sheet?: number } | null;
+let held: { id: number; close: () => void } | null = null;
+let heldSeq = 0;
+// 창을 연 채 새로 고쳤으면 남은 창 칸에서 물러난다. 표시는 그대로 둔다 — 앞으로 가기로 다시 닿으면 아래 onPop 이 곧바로 되돌린다
+if ((window.history.state as SheetState)?.sheet !== undefined) window.history.back();
+/** 우리가 칸을 걷는 중 — 그 popstate 는 이동이 아니다 */
+let retreating: Promise<void> | null = null;
+let retreated = () => {};
+function retreat() {
+  retreating = new Promise((resolve) => (retreated = resolve));
+  window.history.back();
+}
+/** 창을 열 때 부른다. 돌려준 함수는 뒤로 가기가 아닌 방법으로 닫을 때(화면에서 사라질 때 포함) 부른다 */
+export function holdBack(close: () => void) {
+  const mine = { id: ++heldSeq, close };
+  held = mine;
+  const push = () => {
+    if (held === mine) window.history.pushState({ i: cur, sheet: mine.id }, "");
+  };
+  if (retreating) void retreating.then(push);
+  else push();
+  return () => {
+    if (held !== mine) return;
+    held = null;
+    if ((window.history.state as SheetState)?.sheet === mine.id) retreat();
+  };
+}
+/** 열린 창이 있으면 닫고 그 칸이 빠질 때까지 기다린다 — 다른 곳으로 옮기기 전에 */
+async function dropSheet() {
+  if (held) {
+    const { close } = held;
+    held = null;
+    close();
+    if ((window.history.state as SheetState)?.sheet !== undefined) retreat();
+  }
+  if (retreating) await retreating;
+}
+
 // ── 미저장 이탈 막기 (Q-021) — 브라우저·제스처 뒤로 가기도 상단 <와 같은 확인을 거친다 ─────────
 let blocker: (() => void) | null = null;
 let skipPops = 0;
@@ -138,6 +179,7 @@ export async function navigate(to: string, opts: { replace?: boolean; rewound?: 
   // 첫 기록 저장 안내는 그 방문 상세에서만 — 다른 화면으로 가면 사라진다
   if (firstSave.visitId && !(next.screen === "visit-detail" && next.id === firstSave.visitId)) firstSave.visitId = null;
   if (attachNote.visitId && !(next.screen === "visit-detail" && next.id === attachNote.visitId)) attachNote.visitId = null;
+  if (held || retreating) await dropSheet();
   if (before) await before(next.screen, next.state, new URLSearchParams(url.search).has("state"));
   stopRestore();
   navKind = opts.replace ? "replace" : "push";
@@ -296,8 +338,24 @@ export function Router({ children }: { children: (loc: Loc) => ReactNode }) {
     };
     listeners.add(sync);
     const onPop = async () => {
-      const st = window.history.state as { i?: number } | null;
+      const st = window.history.state as SheetState;
       const to = typeof st?.i === "number" ? st.i : 0;
+      if (retreating) {
+        retreating = null;
+        retreated();
+        return;
+      }
+      if (held) {
+        const { close } = held;
+        held = null;
+        close();
+        if (to === cur) return;
+      } else if (st?.sheet !== undefined) {
+        // 닫은 창의 칸에 앞으로 가기로 닿았다 — 같은 화면이면 말없이, 다른 화면에서 건너왔으면 아래 칸으로 옮겨 평소대로 처리한다
+        if (to === cur) retreat();
+        else window.history.back();
+        return;
+      }
       if (skipPops > 0) {
         skipPops -= 1;
         cur = to;

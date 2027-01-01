@@ -1,0 +1,94 @@
+/* 카메라 위치 태그 안내 (design-rules 31) */
+
+/* ── 안내 한 줄 + 글 버튼 (31-1) — 상자 · 면 · 선 없음 ── */
+.loc-tag {
+  display: flex;
+  flex-direction: column;
+}
+.loc-tag--center {
+  align-items: center;
+  padding: var(--seed-dimension-x3) var(--seed-dimension-spacing-x-global-gutter) calc(var(--seed-dimension-x4) + var(--seed-safe-area-bottom, 0px));
+  text-align: center;
+}
+.loc-tag--left {
+  align-items: flex-start;
+  padding-top: var(--seed-dimension-x4);
+}
+.loc-tag > .copy {
+  width: 100%;
+}
+.loc-tag__open.loc-tag__open {
+  min-width: var(--seed-dimension-x12);
+  min-height: var(--seed-dimension-x12);
+  padding-inline: var(--seed-dimension-x3);
+  color: var(--seed-color-fg-neutral);
+}
+/* 글 버튼의 글 시작을 안내 글 시작선에 */
+.loc-tag--left > .loc-tag__open {
+  margin-inline-start: calc(var(--seed-dimension-x3) * -1);
+}
+
+/* 안내가 서는 등록 확인 — 고정 바는 안전 영역 위에 붙고(안전 영역을 두 번 더하지 않는다) 안내는 바 밑에서 스크롤해 나온다.
+   안전 영역 자리는 30-13 의 불투명 띠가 덮는다 */
+.rc-frame:has(.loc-tag--center) .bottom-bar {
+  z-index: 1;
+  bottom: var(--seed-safe-area-bottom, 0px);
+  padding-bottom: var(--seed-dimension-x4);
+}
+.app-frame.rc-frame:has(.loc-tag--center)::after {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: calc(var(--seed-dimension-x16) * 7.5);
+  height: var(--seed-safe-area-bottom, 0px);
+  background-color: var(--seed-color-bg-layer-default);
+  transform: translateX(-50%);
+}
+
+/* ── 켜는 방법 창 (31-2) ── */
+.loc-guide.loc-guide {
+  max-height: 92dvh;
+  text-align: start;
+}
+.loc-guide__body.loc-guide__body {
+  display: block;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.loc-guide__body[data-tall] {
+  padding-bottom: var(--seed-dimension-x12);
+  -webkit-mask-image: linear-gradient(to top, transparent 0, var(--seed-color-palette-static-black) var(--seed-dimension-x12));
+  mask-image: linear-gradient(to top, transparent 0, var(--seed-color-palette-static-black) var(--seed-dimension-x12));
+}
+.loc-guide .loc-guide__finish {
+  margin-top: var(--seed-dimension-x1);
+}
+.loc-guide .loc-guide__web {
+  margin-top: var(--seed-dimension-x2);
+}
+.loc-guide__group {
+  margin-top: var(--seed-dimension-x4);
+  padding-top: var(--seed-dimension-x3);
+  border-top: 1px solid var(--op-line);
+}
+.loc-guide .loc-guide__device {
+  margin: 0 0 var(--seed-dimension-x2);
+}
+.loc-guide .loc-guide__variation {
+  margin-top: var(--seed-dimension-x4);
+}
+
+/* NumberedSteps variant=plain — 번호 원 | 글. 글 첫 줄 가운데를 원 가운데에 */
+.steps.steps--plain {
+  grid-template-columns: var(--seed-dimension-x6) minmax(0, 1fr);
+  gap: var(--seed-dimension-x2) var(--seed-dimension-x3);
+}
+.steps--plain .steps__plain.steps__plain {
+  padding-top: calc((var(--seed-dimension-x6) - var(--seed-line-height-t4)) / 2);
+  /* 순서 글은 세 줄 이하 — 줄 길이를 고르게 해 끝 낱말 하나만 내려가지 않게 (13-7a) */
+  text-wrap: balance;
+}

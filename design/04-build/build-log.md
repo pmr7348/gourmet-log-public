@@ -2469,3 +2469,37 @@
 - 검사 때문에 바꾼 값: 없음
 - 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 508/508(겹침 226/226 · 코드 해시 sha256:5f019962c123680a2a2182a56f043365eb835482b3f68ab16a5a2cd900d8a3df)
 - 설계 파일 · 문구 · 버전 그대로 · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2027-01-01 · location-tag-guide 묶음 (F29 · design-rules 31절)
+- 화면: register-confirm(empty · empty-recent) · scan(새 상태 done-location-missing · location-missing 부분 상태) · 필수 상태 142칸 · Custom 새 부품 0(NumberedSteps 에 plain 변형)
+- 설치: 없음
+- 안내 한 줄 + 「켜는 방법 보기」 + 창 camera-location-guide: src/ui/LocationTagNote.tsx · src/styles/location-tag.css 한 조각을 두 화면이 같이 씀. EmptyState 에 after(고정 하단 바 뒤)
+- 첫 화면 맞춤(31-1): useFirstFit 에 limit · overflow 추가 — 그림 생략 · 간격은 안내 포함, 사진 줄임 · 생략은 안내 빼고(안내가 바닥 안전 영역을 차지하는 만큼은 빼지 않음)
+- scan: 목록 응답 noLocation · 정리 끝에 한 번 정하고 이후 꺼지기만 하는 값(scanResult.ts tagNote). 안내 글은 done-location-missing 키를 직접 읽음
+- 닫는 길: src/lib/router.tsx holdBack — 열면 같은 주소 이력 한 칸, 어느 길로 닫아도 그 칸을 거둠. 앞으로 가기로 다시 열리지 않고, 창을 연 채 새로 고치면 남은 칸을 처음에 거둠
+- 검사: checks/location-guide.mjs(새로) 개발 서버 333/333 · 배포용 빌드 101/101(픽스처 · 앱 묶음은 개발 서버에서만)
+- 회귀: scroll-top 138/138 · scan-leave 29/29 · export-csv 168/168 · dialog-steady 4284/4284 · notice-dates · first-run 모두 PASS · logout-erase PASS(연타 4131번 지워짐 0) · geometry 모두 PASS
+- 증거: evidence/ltg--register-confirm--empty@mobile--after.json · ltg--register-confirm--empty-recent@mobile--after.json · ltg--scan--done-location-missing@mobile--after.json · ltg--register-confirm--empty--camera-location-guide@mobile--after.json (안내 13px · 버튼 117.8×48 · 닫기 358×52). 화면 모양은 evidence/location-guide/
+- 검사 때문에 바꾼 값: checks/geometry.mjs ⓢ 1.0 기대값 「그림 있음」 → 「그림 생략 · fit 1 · 넘침 1 이하」(31-1 설계가 안내를 넣으려 그림을 뺌) · 온보딩 점 누른 뒤 쪽 주소가 바뀌기를 기다리게 함(기다리지 않아 ㉡ 360×600 130% 가 간헐 FAIL, 앱 값은 그대로)
+- 반송·질문: 없음
+- 자체 확인(참고): 지도 캡처 타일 뜸 · 창/등록 확인/정리 끝 캡처 열어 봄. 정리 끝 화면에서 「켜는 방법 보기」와 첫 카드 사이가 넓음(버튼 안쪽 여백 + 기존 간격)
+- 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS 7/7 · lint-code-copy PASS 1/1 · check-coverage PASS 8/8 · capture PASS 516/516(겹침 232/232 · 코드 해시 sha256:e0f98e6cc86e2c2bcedebb0c21ec62b2a8e522884f7680dc30bc2d160c265c08)
+- 재작업: 캡처 1회 다시(첫 회 겹침 2장 버튼 누름 10초 초과 — register-confirm.empty 창 mobile · 설정 지우기 경고 mobile-min, 코드 그대로 다시 돌려 516/516)
+- 설계 파일 · 문구 · 버전 그대로 · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2027-01-01 · location-tag-guide 검수 1회차 수정 (lt-01 ~ 07 · G3 재승인 뒤)
+- fix-list: lt-01 · 02 · 03 · 05 · 06 · 07 수정 / lt-04 는 content.json(ux-writer) 반영분을 실측 / lt-08 은 대상 아님
+- lt-01: scan/Done.tsx — 안내가 found-list 바로 위에 올 때(tagNote · done-read-partial 아님) 목록 위 x12 → x4. 버튼 아랫면 ↔ 목록 윗면 16(mobile-min 실측 441 → 457)
+- lt-02: ui/Copy.tsx Sentences 에 phrases(쉼표 · 「-면」 뒤에서만 꺾기), 온보딩 2쪽에만. 360 은 「…남긴 사진이면 / 근처 식당이…」, 375 이상 100% 는 첫 문장 한 줄, 130% 320~430 도 같은 자리에서 꺾임
+- lt-03: location-tag.css .steps__plain text-wrap pretty → balance. 360~430 · 100/130% 한 낱말 줄 0 (지원 폭 밖인 320 · 130% 는 「골라요」 한 줄 남음)
+- lt-05: register-confirm peekNote — fitSteps 뒤에 매번(useFirstFit after · 불러오는 틀 copyFit 에도). 실측(줄임 · 사진 칸): 100% 390×664 38·169 / 375×667 17·180 / 360×660 15·173 / 360×640 35·153 / 360×600 줄이지 않음 · 130% 375×667 37·128 / 390×664 · 360×660 · 360×640 줄이지 않음(여유 < 필수). 31-1 표와 같음. 다른 점: 130% 필수가 35.3~36.3(표 「35 기준」), 130% 360×660 · 640 은 안내 없을 때보다 1px 낮음(반올림). 실제 기록 모드에서 불러오는 화면 → 결과 사진 높이 한 가지(튐 0, 5칸)
+- lt-04: 웹 360×640 창을 연 첫 화면에서 갤럭시 1번 아래 여유 — 등록 확인 227px(100%) · 164px(130%), 정리 끝 293 · 192px
+- lt-06: location-guide.mjs — 순서 1번은 글 요소(.steps__plain)로 잼, 새로 고침은 scan 정리 끝에서. 일부러 망가뜨려 잡히는 것 확인(창 아랫여백 900px → 실패 9 · 새로 고침 때 뒤로 가기 제거 → 실패 5)
+- lt-07: lib/router.tsx — 새로 고친 뒤 창 칸의 표시를 지우지 않고 물러남 → 앞으로 가기로 닿으면 곧바로 되돌림. 옛 코드로 되돌리면 새 검사가 실패함(1건)
+- 같은 원인: lt-03 번호 목록은 두 화면이 같은 부품 하나 · lt-07 이력 칸은 router 한 곳. 그 밖은 없음
+- 검사 때문에 바꾼 값: checks/location-guide.mjs 「사진 높이가 안내 없을 때와 같음」 → 「첫 줄이 걸칠 때만 줄어듦」(31-1 변경). scan-leave.mjs · export-csv.mjs 에 JOBS(동시 실행 수, 기본은 전부 · 검사 칸 같음)
+- 증거: evidence/lt-01--scan--done-location-missing@*--after · lt-02--onboarding--page-2@*--after · lt-03--register-confirm--empty--camera-location-guide@*--after
+- 검사: location-guide 개발 375/375 · 배포용 105/105 · geometry 모두 PASS · first-run · notice-dates 모두 PASS · scroll-top 138/138 · scan-leave 29/29(JOBS=4) · export-csv 168/168(JOBS=2) · dialog-steady 4284/4284(지도 창 153칸은 지도가 뜨는 5279 에서 따로) · logout-erase 연타 4131번 지워짐 0(배포용 빌드 · 폭×글씨 9묶음, 한 묶음은 시간 초과 뒤 다시) · A 자리 306곳 · C 24곳 어긋남 0(개발 서버)
+- 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS 7/7 · lint-code-copy PASS 1/1 · check-coverage PASS 8/8 · capture PASS 516/516(겹침 232/232 · 코드 해시 sha256:3d70a76ba464cd36463042608b2869383209b3a219fa921fa7888c010fe41738)
+- 재작업: 검사 여러 번 다시 — 기계 가상 메모리 부족(남은 1~6GB, OneDrive 동기화 프로세스가 약 16GB 예약)으로 개발 서버 · 브라우저가 0xC0000409 · Target crashed 로 꺼짐. 동시 실행 수를 줄여 다시 돌림
+- 설계 파일 · 문구 · 버전 그대로 · routes.json 변화 없음(이번 수정) · 커밋 · 배포 · android 빌드 안 함

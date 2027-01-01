@@ -205,6 +205,30 @@
     },
     {
       "screen": "scan",
+      "state": "done-location-missing",
+      "url": "/scan?state=done-location-missing",
+      "scenario": "scan.done-location-missing",
+      "overlays": [
+        {
+          "id": "camera-location-guide",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "location-guide-open"
+              }
+            ],
+            "waitFor": "camera-location-guide"
+          }
+        }
+      ],
+      "viewport": [
+        "mobile",
+        "mobile-min"
+      ]
+    },
+    {
+      "screen": "scan",
       "state": "empty",
       "url": "/scan?state=empty",
       "scenario": "scan.empty",
@@ -597,6 +621,20 @@
       "state": "empty",
       "url": "/register-confirm?state=empty",
       "scenario": "register-confirm.empty",
+      "overlays": [
+        {
+          "id": "camera-location-guide",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "location-guide-open"
+              }
+            ],
+            "waitFor": "camera-location-guide"
+          }
+        }
+      ],
       "viewport": [
         "mobile",
         "mobile-min"
@@ -607,6 +645,20 @@
       "state": "empty-recent",
       "url": "/register-confirm?state=empty-recent",
       "scenario": "register-confirm.empty-recent",
+      "overlays": [
+        {
+          "id": "camera-location-guide",
+          "kind": "sheet",
+          "open": {
+            "steps": [
+              {
+                "click": "location-guide-open"
+              }
+            ],
+            "waitFor": "camera-location-guide"
+          }
+        }
+      ],
       "viewport": [
         "mobile",
         "mobile-min"
