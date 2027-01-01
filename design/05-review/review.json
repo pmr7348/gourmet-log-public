@@ -1,10 +1,10 @@
 {
-  "round": 2,
-  "track": "location-tag-guide",
-  "roundNote": "lt-01~07 을 고친 곳과 그 회귀만 재검수. reviewed 는 전체 캡처 목록이고, 이번에 직접 연 것은 온보딩 · scan 끝 화면들 · register-confirm empty · empty-recent 와 창(두 크기)이다. 나머지는 앞 판정을 이어받음(history/review-location-tag-guide-1.json).",
+  "round": 1,
+  "track": "app-1.3.0",
+  "roundNote": "커밋 ac8959b 뒤 바뀐 곳만 판정. 직접 연 캡처: 위치 태그 창 4장(등록 확인 · 정리 끝 × 두 크기) · 설정 4장. 정리 중 나가기는 직접 조작. reviewed 는 전체 캡처 목록이고 나머지는 앞 판정(history/review-location-tag-guide-2.json)을 이어받음.",
   "reviewedAt": "2027-01-01",
-  "captureHash": "sha256:3d70a76ba464cd36463042608b2869383209b3a219fa921fa7888c010fe41738",
-  "currentHash": "sha256:3d70a76ba464cd36463042608b2869383209b3a219fa921fa7888c010fe41738",
+  "captureHash": "sha256:79a450ec3c2f7e9a31537b521547a556a8027edaa8456e630cc45d40a81562e2",
+  "currentHash": "sha256:79a450ec3c2f7e9a31537b521547a556a8027edaa8456e630cc45d40a81562e2",
   "viewports": {
     "mobile": {
       "width": 390,
@@ -280,24 +280,24 @@
       "score": 4,
       "evidence": [
         {
+          "at": "register-confirm.empty.camera-location-guide",
+          "where": "갤럭시 1번",
+          "observation": "웹 글이 세 줄이 되어도 첫 화면에 남는다"
+        },
+        {
           "at": "register-confirm.empty-recent",
           "where": "버튼 묶음 아래",
-          "observation": "낮은 화면에서 안내 첫 줄이 걸쳐 더 있음을 알린다. 가장 작은 화면 일부는 밖(lt-10)"
+          "observation": "이월 Minor lt-10"
         }
       ]
     },
     "readability": {
-      "score": 4,
+      "score": 5,
       "evidence": [
-        {
-          "at": "onboarding.page-2",
-          "where": "본문",
-          "observation": "구 단위로 꺾인다"
-        },
         {
           "at": "register-confirm.empty.camera-location-guide",
           "where": "웹 안내 글",
-          "observation": "「뺐을 / 수 있어요」로 갈린다(lt-09)"
+          "observation": "문장마다 새 줄에서 시작한다"
         }
       ]
     },
@@ -305,9 +305,9 @@
       "score": 5,
       "evidence": [
         {
-          "at": "scan.done-location-missing",
-          "where": "「켜는 방법 보기」 아래",
-          "observation": "안내와 카드가 한 묶음으로 읽힌다 — 측정: design/04-build/evidence/lt-01-r2--scan--done-location-missing@mobile--audit.json"
+          "at": "register-confirm.empty.camera-location-guide",
+          "where": "앞글 · 웹 글 · 갤럭시 묶음",
+          "observation": "한 줄 늘어도 구분선과 간격이 그대로다"
         }
       ]
     },
@@ -315,14 +315,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "scan.done-location-missing.camera-location-guide",
-          "where": "창 전체",
-          "observation": "등록 확인에서 연 창과 같은 틀"
+          "at": "settings.default",
+          "where": "앱 버전 줄",
+          "observation": "1.3.0 이 세 설정 상태에 같은 모양으로 보인다"
         },
         {
           "at": "settings.account-deleted.erase-deleted-final",
-          "where": "세로로 쌓인 두 버튼",
-          "observation": "앞 묶음에서 이월된 Minor ec-r3-02"
+          "where": "버튼 묶음",
+          "observation": "이월 Minor ec-r3-02"
         }
       ]
     },
@@ -330,14 +330,14 @@
       "score": 4,
       "evidence": [
         {
-          "at": "scan.done-location-missing",
-          "where": "새로 고침 · 앞으로 · 뒤로 가기",
-          "observation": "뒤로 가기 한 번에 기록함으로 가고 카드 · 안내가 남는다"
+          "at": "home.default",
+          "where": "정리 중 뒤로 온 기록함",
+          "observation": "저장이 끝나면 줄 수와 「전체 N건」이 실제 기록과 같아지고 뼈대나 빈 화면이 비치지 않는다"
         },
         {
-          "at": "settings.default",
-          "where": "설정을 내린 채 로그인 시트 → 이용약관 · 처리방침 → 뒤로 → 시트 닫기",
-          "observation": "앞 묶음에서 이월된 Minor sr-r1-01 · sl-r1-02 · sl-r1-03 · sl-r2-01 · ec-r4-01 · ec-r4-02"
+          "at": "scan.loading",
+          "where": "저장이 끝나기 전",
+          "observation": "처음 화면이 잠깐 남는다(av-01)"
         }
       ]
     },
@@ -8297,7 +8297,7 @@
       "suggestion": "실제 아이폰에서 확인하고, 맞으면 2번에 「꺼져 있으면 켜요」를 더한다. 갤럭시 메뉴 이름 확인 때 함께",
       "owner": "ux-writer",
       "status": "open",
-      "carried": "사용자가 실제 아이폰 확인 때까지 미루기로 함(2회차 이월)"
+      "carried": "사용자가 실제 아이폰 확인 때까지 미루기로 함 · 다음 업데이트로 이월(app-1.3.0 1회차)"
     },
     {
       "id": "lt-09",
@@ -8313,7 +8313,9 @@
       "observation": "기본 글씨에서 「…위치를 뺐을 / 수 있어요. 그때는 식당 이름으로 찾으면 돼요」로 꺾인다. 「뺐을 수 있어요」가 갈리고 두 문장이 한 줄에 섞여, 새로 넣은 다음 행동이 눈에 덜 띈다. 직접 연 화면 폭 360~430 이 모두 같고 scan 에서 연 창도 같은 글이다. 규칙 13-7 · 13-7a 위반. — 측정: design/04-build/evidence/lt-09--register-confirm--empty--camera-location-guide@mobile--audit.json · 같은 이름 @mobile-min",
       "suggestion": "문구는 그대로 두고 LocationTagNote.tsx 의 이 글을 다른 안내처럼 Sentences 로 그려 문장마다 줄을 나눈다",
       "owner": "prototype-builder",
-      "status": "open"
+      "status": "resolved",
+      "resolvedInRound": "app-1.3.0-1",
+      "resolution": "폭 360~430 · 글씨 1.0 · 1.3 모두 두 문장이 각각 새 줄에서 시작하고 「뺐을 수 있어요」가 갈리지 않는다. 좁은 폭의 세 줄에서도 갤럭시 1번과 닫기가 창 첫 화면에 남는다."
     },
     {
       "id": "lt-10",
@@ -8329,6 +8331,23 @@
       "observation": "표는 338×662+안전 영역 48 을 「원래 보임 → 변화 없음」으로 적었으나, 기본 글씨에서 안내 첫 줄이 화면 밖이다(웹 · 앱 같음). 338×734+안전 영역 48 의 1.3배도 밖인데 승인된 예외 목록에 없다. 사진 여유가 필요한 만큼보다 작아 코드는 식대로 움직였고, 틀린 것은 표다. 주 · 보조 버튼과 위치 고지는 보인다. 참고: 검수 직접 조작(같은 코드 해시)",
       "suggestion": "표의 338×662+48 줄을 고치고 두 경우를 스크롤 허용 예외에 더해 사용자 확인을 받는다. 코드는 그대로",
       "owner": "rules-builder",
+      "status": "open",
+      "carried": "다음 업데이트로 이월(app-1.3.0 1회차)"
+    },
+    {
+      "id": "av-01",
+      "newInRound": "app-1.3.0-1",
+      "at": "scan.loading",
+      "where": "사진을 고른 직후 ~ 저장이 끝나기 전",
+      "dimension": "usability",
+      "severity": "Minor",
+      "tags": [
+        "law:도허티",
+        "usability:반응성"
+      ],
+      "observation": "사진을 고르고 정리 화면에 오면 저장이 끝날 때까지 진행 막대 대신 처음 화면(「고른 사진에서 방문을 찾아요」 · 누를 수 있는 「사진 고르기」)이 보인다. 보통은 1초 안쪽이지만, 저장을 일부러 늦추고 같은 사진을 다시 고르면 방문 3건이 6건으로 겹쳐 남았다. 이번에 바뀐 코드(정리 화면 파일은 그대로)에서 온 것이 아니라 전부터 있던 모습이다. 참고: 검수 직접 조작(같은 코드 해시 · 개발 서버 · 실제 폰 아님)",
+      "suggestion": "고른 사진이 넘어온 순간부터 진행 화면(0%)을 보이고, 저장이 끝날 때까지 「사진 고르기」가 눌리지 않게 한다. 문구는 그대로",
+      "owner": "prototype-builder",
       "status": "open"
     }
   ],
@@ -11227,7 +11246,7 @@
     }
   },
   "verdict": "PASS",
-  "notes": "location-tag-guide 2회차 PASS. lt-01~07 해소, lt-08 이월, 새 Minor 2(lt-09 · lt-10). location-guide.mjs 를 묶음별로 나눠 모두 통과. 사진 높이 검사는 느슨해지지 않음: 배치 검사만 보면 더 줄여도 통과하지만, 걸치기 검사가 14개 크기 · 글씨 조합에서 규칙 식과 ±1 로 대조한다(앱 문구 · 안전 영역 48 은 검사에 없어 직접 잼). 1.3배의 필요 높이 35.3~36.3 과 사진 1 차이는 반올림 수준으로 지적하지 않음. 불러오는 틀과 결과의 사진 높이는 8개 조합에서 같음. NumberedSteps 의 다른 사용처(scan 정리 안내) 영향 없음. 이번에 돌리지 않음: geometry.mjs · scan-leave · scroll-top · export-csv · dialog-steady · 일부러 망가뜨리는 시험 · 배포용 빌드 · 실제 폰.",
+  "notes": "app-1.3.0 1회차 PASS. lt-09 해소, lt-08 · lt-10 이월, 새 Minor 1(av-01). 직접 확인: 저장 전 · 저장 중 뒤로 가기(기록 0건 · 12건에서 시작, 위치 있음 · 없음) → 기록함 건수 일치, 프레임마다 봐서 뼈대 · 페이드 · 빈 화면 0. 다시 고르기(append) 저장 중 나가기, 저장 중 다시 정리 화면으로, 「기록함으로」 버튼, 지도(옮긴 자리 그대로), 등록 확인 검색 입력, 삭제 확인 창(열린 채 12건 → 15건으로 바로잡힘), 검색 · 근처 · 영수증 · 방문 상세. 머문 사람은 저장 완료 알림으로 화면을 다시 받지 않는다. scan-leave.mjs 39칸 모두 통과(나눠 돌림), location-guide.mjs 는 layout-100 76/76 · layout-130 70/70. 배포용 빌드(dist)에서는 저장 전 나가기 4칸과 location-guide real-rc 7/7. 돌리지 않음: location-guide 나머지 묶음 · scroll-top · first-run · geometry · export-csv · dialog-steady · 로그인 상태의 자동 올리기 · 저장 중 로그인 전환이나 모두 지우기 실행 · 가상 폰 · 실제 폰 · 앱 파일 설치(AAB 해시가 기록과 같은 것만 확인).",
   "qaItems": {
     "28-7-capture": "default 맨 위 버튼 보임 · scrolled-down 바(윗선 · 페이드) 화면 밖 · 머리 그대로 · 목록 끝 여백 유지(본문 763/719 = default) — 문자 기준 통과, 다만 빈 바 자리(qs-01)",
     "28-7-a-i": "빌더 조작 확인(Playwright) ⓐ ⓑ ⓒ ⓓ ⓔ(숨김 곡선) ⓕ ⓖ(포커스 · 속성) ⓗ ⓘ 통과 — build-log 기록 그대로 받아들임",

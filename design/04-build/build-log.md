@@ -2503,3 +2503,45 @@
 - 게이트: tsc 0 · ESLint 0 · build 0 · lint-tokens PASS 7/7 · lint-code-copy PASS 1/1 · check-coverage PASS 8/8 · capture PASS 516/516(겹침 232/232 · 코드 해시 sha256:3d70a76ba464cd36463042608b2869383209b3a219fa921fa7888c010fe41738)
 - 재작업: 검사 여러 번 다시 — 기계 가상 메모리 부족(남은 1~6GB, OneDrive 동기화 프로세스가 약 16GB 예약)으로 개발 서버 · 브라우저가 0xC0000409 · Target crashed 로 꺼짐. 동시 실행 수를 줄여 다시 돌림
 - 설계 파일 · 문구 · 버전 그대로 · routes.json 변화 없음(이번 수정) · 커밋 · 배포 · android 빌드 안 함
+
+## 라운드 · 2027-01-01 · 앱 1.3.0 준비 (lt-09 · 버전 1.3.0 · 출시 파일 · 업데이트 시험)
+- 화면: 화면×상태 · Custom · 설치 추가 없음. 설계 파일 · content.json 고치지 않음
+- fix-list: lt-09 → 수정 (LocationTagNote.tsx 웹 안내 글을 Sentences 로 · 웹에만 있는 글)
+- 증거: evidence/lt-09--register-confirm--empty--camera-location-guide@mobile--before.json · --after.json · @mobile-min--after.json. 폭 360·390·430 × 글씨 100·130% × 등록 확인 · 정리 끝: 전 「…위치를 뺐을 / 수 있어요. 그때는…」 → 후 두 문장이 각각 새 줄(360 은 「켜져 있는데도 못 찾으면 / 브라우저가 위치를 뺐을 수 있어요. / 그때는 식당 이름으로 찾으면 돼요」). 글 높이 36 → 36~54(100%) · 47~70 → 70(130%). 갤럭시 1번은 24칸(360×640·800 · 390×844 · 430×932) 모두 첫 화면(창 본문 아래 여유 최소 163px · 흐림 뺀 값)
+- 같은 원인: 같은 창의 다른 글은 한 문장씩 — 없음 (content.json camera-location-guide 키 확인)
+- 버전: build.gradle versionCode 3→4 · versionName 1.2.0→1.3.0, package.json · package-lock.json 루트 두 곳 1.2.0→1.3.0
+- 검사 때문에 바꾼 값: 없음
+- 시안 대조: 표시 없음
+- 게이트(하네스 1.0v 스크립트): tsc 0 · build 0 · ESLint 0 · lint-tokens PASS 7/7 · lint-code-copy PASS 1/1 · check-coverage PASS 8/8 · capture PASS 516/516(겹침 232/232 · 코드 해시 sha256:19b775e07adf773d36c9677200a45eb8b7200e18b6b413b3ff3f90f49098740d) · location-guide.mjs 375/375. capture.mjs 는 이전 폴더 것과 시안(--preview) 부분만 달라 칸 수 · 형식 같음
+- 직전 캡처와 비교: 516장 중 83장 다름 — 설정 버전 줄 1.2.0→1.3.0, 위치 태그 창(lt-09), 촬영 시각 글(캡처 시각), 불러오는 중 · 지도 토스트의 움직임 순간
+- 앱 파일(cap:sync → bundleRelease assembleDebug):
+  - AAB: android/app/build/outputs/bundle/release/app-release.aab · 3,795,885 B · SHA-256 e492e441910bae4354c83111b15d7d00a52fe9bc0ce5ac13edf0569e04f1eb4c
+  - jar verified · CN=Refeat · 인증서 SHA-256 57:93:83:7A:…:AE:C1 (1.2.0 AAB 와 같음) · com.refeat.app 4 / 1.3.0 · target 37 · min 26 · debuggable 없음 · allowBackup=false · data_extraction_rules 있음 · 권한 9개 — 1.2.0 AAB 와 같음(늘고 준 것 없음) · 웹 파일이 dist 와 같음(cordova*.js 는 Capacitor 가 넣음) · sb_secret_ 은 앞머리 이름 1건(값 없음) · PEM · service_role 0
+- 업데이트 시험(가상 폰 Refeat_Release_API_37 · -read-only · -no-window): 1.2.0 디버그(12-29 빌드 · versionCode 3)에서 사진 든 식당 미정 방문 1건 → 1.3.0 install -r → 기록 JSON 같음 · 사진 파일 md5 같음 · 사진 표시됨 · 설정 「앱 버전 1.3.0」
+- 가상 폰 1.3.0:
+  - 위치 없는 사진 → 등록 확인에 앱 문구(location-tag-note-app) · 「켜는 방법 보기」 창(웹 안내 글 없음) · 휴대폰 뒤로 가기 → 창만 닫힘
+  - 여러 장 정리: 저장 중 뒤로 가기 → 방문 3 · 사진 3 남음. 저장 뒤(선택 후 약 2.7초 · 진행 0%) 강제 종료 → 방문 6 · 사진 6 남음. /scan 이 뜨자마자(저장 전) 강제 종료 → 그 묶음은 남지 않음(앞 기록은 그대로)
+  - 기록 내보내기 → 공유 창에 「먹었지 기록 2027-01-01.csv」 · BOM · CRLF · 8칸 · 한글 · 쉼표 든 메뉴 값 맞음(메뉴 값은 시험용으로 저장소에 넣음)
+  - 못 한 것: 받는 앱 · 엑셀에서 열기 · 위치 있는 사진의 식당 자동 찾기 · 실제 휴대폰(바깥 식당 검색 요청 0)
+- 시험 환경: 가상 폰이 PC 가상 메모리 부족으로 세 번 꺼짐(OneDrive 약 18GB) → 게스트 RAM 2GB · 720×1600 · 무거운 앱 끄고 진행. 중간 한 번은 Play 스토어의 WebView 자동 업데이트로 앱이 닫힘(앱 결함 아님). 가상 폰은 종료함
+- 새로 찾은 것(고치지 않음): 정리를 시작하고 저장이 끝나기 전에 뒤로 나가면 홈이 「전체 1건」으로 남음(실제 3건) — 다른 화면에 다녀오면 3건. 데이터는 모두 있음. handlers.ts createFromScan 은 touch() 를 다 만든 뒤 한 번 부르고, 식당 조회가 없으면 화면을 새로 알리지 않음
+- 반송·질문: 없음
+- 자체 확인(참고): 위치 태그 창 360 · 지도 · 앱 설정 버전 줄 캡처를 눈으로 확인
+- 재작업: 가상 폰 다시 켜기 3회 · 코드 재작업 0
+- 커밋 · 푸시 · 웹 배포 · 콘솔 올리기 안 함
+
+## 라운드 · 2027-01-01 · 앱 1.3.0 — 저장 중에 나갈 때 (코디네이터 추가 지시)
+- **바로 위 라운드의 AAB(3,795,885 B · e492e441…)와 디버그 APK 는 쓰지 않는다.** 아래 것으로 바뀜
+- 화면: 화면×상태 · Custom · 설치 추가 없음. 설계 파일 · content.json 고치지 않음 · 버전 1.3.0(4) · lt-09 그대로
+- 문제 1 → 수정: handlers.ts — /api/scan/start 는 저장이 끝난 뒤, /api/scan/append 는 저장 뒤, 정리 화면을 떠났으면(pathname ≠ /scan) 기존 scanHooks.onFilled → refreshScreen 으로 지금 화면을 다시 읽게 함. 머문 사람에게는 부르지 않음
+- 문제 2 → 수정: createFromScan 이 방문 하나를 만들 때마다 touch() (끝의 한 번은 없앰). 넣기 전에 본 것 — 반쯤 만든 방문 없음(사진 저장 뒤 완성된 기록을 한 번에 넣음) · 첫 기록 안내(firstSaved)는 반복 전에 정함 · 사진 정리(GC)는 두 번 이어 고아일 때만 지워 안전 · 로그인 자동 올리기는 1.2초 모아 보내며 사진 한 장이 그보다 오래 걸리면 정리 중 여러 번 올라갈 수 있음(같은 id 라 결과 같음 · 실제 계정으로는 확인 안 함) · 속도(개발 서버 · 30장 → 30건): 기존 0건 29ms → 29ms, 기존 500건 32ms → 151ms
+- 검사: checks/scan-leave.mjs 에 10칸 추가(저장 전 뒤로 · 설정으로 × 위치 있음 · 없음, 저장 중 닫기, 검색 · 고치기 입력 / 열린 창 / 스크롤 2종 유지). saveMs 로 사진 저장을 늦춤. 고치기 전 코드: 위치 없음 2칸 · 저장 중 닫기 FAIL(위치 있음은 식당 조회 알림이 있어 전에도 통과) → 고친 뒤 scan-leave 39/39
+- 회귀: scroll-top 138/138 · location-guide 375/375 · first-run 모두 PASS
+- 검사 때문에 바꾼 값: 없음
+- 게이트: tsc 0 · build 0 · ESLint 0 · lint-tokens PASS · lint-code-copy PASS · check-coverage PASS · capture PASS 516/516(겹침 232/232 · 코드 해시 sha256:79a450ec3c2f7e9a31537b521547a556a8027edaa8456e630cc45d40a81562e2). 첫 실행은 map--default@mobile 타일이 덜 뜬 채 찍혀 다시 돌림. 앞 라운드 캡처와 다른 18장은 불러오는 중 움직임 · 촬영 시각 · 지도 불러오는 표시
+- 앱 파일(cap:sync → bundleRelease assembleDebug):
+  - AAB: android/app/build/outputs/bundle/release/app-release.aab · 3,795,916 B · SHA-256 b284bdf62741713720822720e4c36d6776c485de059668b25fcafdb02583f523
+  - jar verified · CN=Refeat · 인증서 SHA-256 57:93:83:7A:…:AE:C1 · com.refeat.app 4 / 1.3.0 · target 37 · min 26 · debuggable 없음 · allowBackup=false · 권한 9개(1.2.0 과 같음) · 웹 파일이 dist 와 같음 · sb_secret_ 앞머리 이름 1건(값 없음) · PEM · service_role 0
+- 가상 폰(Refeat_Release_API_37 · -read-only · -no-window · 2GB · 720×1600): 1.2.0 에서 사진 기록 1건 → 새 1.3.0 덮어 설치 → 기록 JSON · 사진 md5 같음 · 표시됨 / 3장 저장 중 뒤로 가기(그때 저장 1건) → 홈 「전체 4건」 / 6장 저장 중 2장 저장된 때 강제 종료 → 6건 · 사진 6 남음 · 모두 표시. 가상 폰은 종료함
+- 남는 한계: 첫 방문이 저장되기 전에 앱이 꺼지면 그 묶음은 남지 않고, 도중에 꺼지면 아직 안 만든 나머지 사진은 다시 골라야 함
+- 커밋 · 푸시 · 웹 배포 · 콘솔 올리기 안 함. 실제 휴대폰 미확인

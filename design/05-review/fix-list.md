@@ -1,3 +1,4 @@
+해결됨 — 라운드 app-1.3.0 1 PASS (lt-09 해소 · lt-08 · lt-10 이월 · 새 Minor av-01 은 review.json)
 해결됨 — 라운드 location-tag-guide 2 PASS (lt-01~07 해소 · lt-08 이월 · 새 Minor lt-09 · lt-10 은 review.json)
 해결됨 — 라운드 location-tag-guide 1 PASS (Critical · Major 0 · 새 Minor 8 은 review.json)
 해결됨 — 라운드 export-csv 4 PASS (ec-r3-01 해소 · Minor 는 review.json)

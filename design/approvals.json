@@ -170674,6 +170674,16 @@
         "design/05-review/review.json": "sha256:48c6f29510db5b24bd5796c7976d4c6ecea00f55aeeb13276966bed00222742b",
         "design/04-build/captures/index.json": "sha256:bfa824527bc86772e425ebde768ecfaa7755081562c2888a06511c922dbfcf61"
       }
+    },
+    {
+      "gate": "G5",
+      "approvedAt": "2027-01-01T21:14:58+09:00",
+      "note": "앱 1.3.0 (versionCode 4)",
+      "artifactsHash": "sha256:7522f0557df647de9237f10290313f039b4c7282fb2e8fff8857460ac83763ba",
+      "files": {
+        "design/05-review/review.json": "sha256:c7ea4c523aa4d8bd711d7d23208d93e9a093ffdca321a3fb3665ab2f6c2e525c",
+        "design/04-build/captures/index.json": "sha256:84905e9e3f9dc75a23c213da55ef7f808c30f337ee51e7a897a987e987121b3f"
+      }
     }
   ]
 }

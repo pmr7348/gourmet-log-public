@@ -7,7 +7,12 @@
   "total": 15,
   "failed": [],
   "waiting": [],
-  "held": [],
+  "held": [
+    {
+      "label": "visual-spec craft (완성도)",
+      "reason": "완성도 기준 미적용 프로젝트 — design/config.json 에 visualCraft 없음"
+    }
+  ],
   "unverified": 485,
-  "at": "2027-01-01T16:10:17+09:00"
+  "at": "2027-01-01T17:22:43+09:00"
 }

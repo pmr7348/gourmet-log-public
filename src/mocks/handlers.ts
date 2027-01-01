@@ -287,7 +287,7 @@ async function surePlace(at: Coords | undefined): Promise<KakaoPlace | null> {
 
 // 저장한 뒤에 도는 식당 조회 (방문 id → 끝나면 풀리는 약속) — 다시 읽기 · 다시 고르기는 조회를 기다리지 않고 답한다 (30-11)
 const lookups = new Map<string, Promise<void>>();
-/** 뒤에 채운 식당을 화면에 알리는 자리 — browser.ts 가 refreshScreen 을 건다 */
+/** 뒤에 바뀐 기록(채운 식당 · 나간 뒤 끝난 저장)을 화면에 알리는 자리 — browser.ts 가 refreshScreen 을 건다 */
 export const scanHooks: { onFilled?: () => void } = {};
 function findPlaceLater(id: string, gps: Coords) {
   const job = surePlace(gps)
@@ -306,6 +306,10 @@ function findPlaceLater(id: string, gps: Coords) {
   lookups.set(id, job);
   return job;
 }
+/** 저장이 끝나기 전에 정리 화면을 떠났으면 지금 보는 화면이 다시 읽게 알린다 — 머문 사람은 진행 · 완료 응답으로 받는다 */
+const tellIfLeft = () => {
+  if (window.location.pathname !== "/scan") scanHooks.onFilled?.();
+};
 /** 정리를 시작할 때 만든 방문의 식당을 한 곳씩 차례로 찾는다 (장소 검색을 한꺼번에 부르지 않는다) */
 async function findPlacesInOrder(list: { id: string; gps: Coords }[]) {
   if (!useRealPlaces()) return;
@@ -357,8 +361,9 @@ async function createFromScan(items: ScanItem[], later: { id: string; gps: Coord
     if (real && gps) later.push({ id, gps });
     const kept = await keepPhotoFile(g.find((x) => x.photo)?.photo);
     db.visits.unshift({ id, placeId, at, photo: "photo" in kept ? kept.photo : undefined, ...(g.some((x) => x.photo) ? { hasPhoto: true } : { hasPhoto: false }), lines: [], total: null, auto: true, ...(timed ? { timeSource: "photo" as const } : { timeSource: "unknown" as const, timeUncertain: true }), ...(real ? (gps ? { gps } : { noLocation: true }) : {}) });
+    // 하나 만들 때마다 저장한다 — 도중에 앱이 꺼져도 만든 방문까지는 남는다
+    touch();
   }
-  touch();
   // 이번 정리로 만든 방문 id 와 그 가운데 식당 빈 방문 수 — 결과 화면의 썸네일 띠 · 확인 필요 줄이 이것으로 그려진다 (rv-q03)
   return { photos: items.length, visits: groups.length, places: used.size, firstSaved: wasEmpty, ids: ids.reverse(), needsCheck: unmatched };
 }
@@ -683,6 +688,7 @@ export const handlers: RequestHandler[] = [
       const saved = createFromScan(scan.items, later).then((made) => void Object.assign(scan, made));
       scanJobs.set(scan, { saved, filled: saved.then(() => findPlacesInOrder(later)) });
       await saved;
+      tellIfLeft();
     }
     return HttpResponse.json({ ok: true });
   }),
@@ -719,6 +725,7 @@ export const handlers: RequestHandler[] = [
     const made = rest.length ? await createFromScan(rest, later) : { ids: [] as string[] };
     // 사진 · 위치를 먼저 저장하고 답한다 — 식당 조회가 늦거나 실패해도 잃지 않는다
     touch();
+    tellIfLeft();
     const ids = [...known, ...made.ids];
     if (db.scan.started) {
       db.scan.ids = ids;

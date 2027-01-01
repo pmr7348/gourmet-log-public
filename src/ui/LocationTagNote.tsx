@@ -108,7 +108,7 @@ function Guide({ open, onClose, finishFirst, iphoneFirst }: { open: boolean; onC
               ) : null}
               {IS_APP ? null : (
                 <Text textStyle="t3Regular" color="fg.neutralMuted" className="copy loc-guide__web" data-testid="location-guide-web-note">
-                  {t(`${g}.web-note`)}
+                  <Sentences text={t(`${g}.web-note`)} />
                 </Text>
               )}
               {iphoneFirst ? [groups[1], groups[0]] : groups}
